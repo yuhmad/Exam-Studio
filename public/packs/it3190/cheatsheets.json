@@ -1,0 +1,1138 @@
+[
+  {
+    "id": "it3190-cs-final-master",
+    "subjectId": "it3190",
+    "title": "IT3190 — Tờ tổng hợp toàn diện ôn thi cuối kỳ (12 Chương)",
+    "subtitle": "Công thức, định nghĩa, thuật toán, bảng so sánh & bẫy trắc nghiệm bám sát 14 slide HUST L0–L12",
+    "printColumnsDefault": 2,
+    "estimatedPrintPages": 6,
+    "groups": [
+      {
+        "id": "it3190-cs-grp-01",
+        "topicId": "it3190-tp-ml-overview",
+        "title": "CH1. Tổng quan Học máy, Overfitting & KDD (L0, L1, L1.2)",
+        "order": 1,
+        "entries": [
+          {
+            "id": "it3190-cs-m-01",
+            "kind": "DEFINITION",
+            "title": "Supervised vs Unsupervised",
+            "body": "**Có giám sát:** có nhãn $y_i$ (Phân loại: $y$ rời rạc; Hồi quy: $y \\in \\mathbb{R}$). **Không giám sát:** không có nhãn (Phân cụm, Luật kết hợp).",
+            "sourceRef": {
+              "materialId": "it3190-mat-002",
+              "pdfPage": 22,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "supervised",
+              "unsupervised"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-02",
+            "kind": "DEFINITION",
+            "title": "Định nghĩa Overfitting (Mitchell)",
+            "body": "Hàm $h$ **quá khớp** so với $g$ nếu $h$ chính xác **hơn** trên tập huấn luyện, nhưng dự đoán **kém hơn** trên dữ liệu tương lai (*unseen data*).",
+            "latex": "\\operatorname{err}_{\\text{train}}(h) < \\operatorname{err}_{\\text{train}}(g) \\;\\land\\; \\operatorname{err}_{\\text{test}}(h) > \\operatorname{err}_{\\text{test}}(g)",
+            "sourceRef": {
+              "materialId": "it3190-mat-002",
+              "pdfPage": 33,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "overfitting"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-03",
+            "kind": "TIP",
+            "title": "4 cách giảm Overfitting",
+            "body": "(1) Thêm dữ liệu huấn luyện; (2) Giảm độ phức tạp mô hình / bỏ thuộc tính thừa; (3) **Regularization** (hạn chế không gian hàm $f$); (4) Cắt tỉa (*pruning*) / dừng sớm.",
+            "sourceRef": {
+              "materialId": "it3190-mat-002",
+              "pdfPage": 36,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "regularization",
+              "overfitting"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-04",
+            "kind": "ALGORITHM",
+            "title": "Hai quy trình thực hiện ML",
+            "body": "**Hướng tìm tri thức:** Thu thập → Tiền xử lý → Trực quan hóa (3 bước đầu chiếm **70–90%** thời gian) → Phân tích/ML → Tri thức & quyết định. **Hướng sản phẩm:** Hiểu nghiệp vụ → Cách tiếp cận → Yêu cầu/Thu thập/Hiểu/Chuẩn bị DL → Mô hình hóa → Đánh giá → Triển khai → Phản hồi.",
+            "sourceRef": {
+              "materialId": "it3190-mat-002",
+              "pdfPage": 13,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "workflow"
+            ]
+          },
+          {
+            "id": "it3190-cs-m-05",
+            "kind": "PITFALL",
+            "title": "Biến đổi dữ liệu ≠ Bài toán KDD",
+            "body": "Tác vụ KDD: Phân lớp, Hồi quy, Phát hiện ngoại lai (*tiên đoán*); Phân cụm, Tóm tắt, Mô hình phụ thuộc (*mô tả*). *Data Transformation* là bước **tiền xử lý**, không phải bài toán khai phá!",
+            "sourceRef": {
+              "materialId": "it3190-mat-003",
+              "pdfPage": 14,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "kdd",
+              "data-mining"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it3190-cs-grp-02",
+        "topicId": "it3190-tp-data-cleaning",
+        "title": "CH2. Tiền xử lý & Rời rạc hóa dữ liệu (L2)",
+        "order": 2,
+        "entries": [
+          {
+            "id": "it3190-cs-m-06",
+            "kind": "ALGORITHM",
+            "title": "3 bước làm sạch dữ liệu",
+            "body": "(1) **Điền khuyết** (*bỏ bản ghi, điền tay, hằng số đặc biệt, mean/median/mode, dự đoán bằng mô hình*); (2) **Chuốt nhiễu** (*hồi quy, phân cụm*); (3) **Sửa bất nhất** theo 3 luật: *unique, consecutive, null*.",
+            "sourceRef": {
+              "materialId": "it3190-mat-007",
+              "pdfPage": 10,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "cleaning",
+              "missing-values"
+            ]
+          },
+          {
+            "id": "it3190-cs-m-07",
+            "kind": "TERM",
+            "title": "Mean vs Median vs Mode",
+            "body": "**Mean:** trung bình cộng (nhạy ngoại lai). **Median:** giá trị giữa sau sắp xếp. **Mode:** giá trị **lặp lại nhiều nhất** (dùng được cho biến định danh).",
+            "sourceRef": {
+              "materialId": "it3190-mat-007",
+              "pdfPage": 11,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "mode",
+              "statistics"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-08",
+            "kind": "FORMULA",
+            "title": "Chuẩn hóa Min-Max & Z-score",
+            "body": "Fit $\\min, \\max, \\mu, \\sigma$ **chỉ trên tập train** rồi biến đổi sang tập test để tránh *data leakage*.",
+            "latex": "x' = \\frac{x - \\min(X)}{\\max(X) - \\min(X)}, \\qquad z = \\frac{x - \\mu}{\\sigma}",
+            "sourceRef": {
+              "materialId": "it3190-mat-007",
+              "pdfPage": 15,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "normalization"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-09",
+            "kind": "DEFINITION",
+            "title": "Rời rạc hóa & Giảm chiều",
+            "body": "**Discretization:** chuyển biến **liên tục → hữu hạn khoảng/nhãn rời rạc**. **Giảm chiều:** chọn tập con thuộc tính, mã hóa nén, rời rạc hóa (tăng tốc quá trình học). *Lưu ý:* slide `L2` không dạy công thức PCA/SVD.",
+            "sourceRef": {
+              "materialId": "it3190-mat-007",
+              "pdfPage": 18,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "discretization",
+              "dimension-reduction"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3190-cs-grp-03",
+        "topicId": "it3190-tp-ols-regression",
+        "title": "CH3. Hồi quy tuyến tính: OLS, Ridge & LASSO (L3)",
+        "order": 3,
+        "entries": [
+          {
+            "id": "it3190-cs-m-10",
+            "kind": "FORMULA",
+            "title": "Hàm lỗi RSS & Nghiệm OLS",
+            "body": "Yêu cầu $\\mathbf{A}^T\\mathbf{A}$ **khả nghịch** ($\\mathbf{A} \\in \\mathbb{R}^{M\\times(n+1)}$ có cột đầu bằng $1$).",
+            "latex": "\\mathbf{w}^*_{\\text{OLS}} = \\arg\\min_{\\mathbf{w}} \\|\\mathbf{y} - \\mathbf{A}\\mathbf{w}\\|_2^2 = (\\mathbf{A}^T\\mathbf{A})^{-1}\\mathbf{A}^T\\mathbf{y}",
+            "sourceRef": {
+              "materialId": "it3190-mat-008",
+              "pdfPage": 12,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ols"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-11",
+            "kind": "FORMULA",
+            "title": "Hồi quy Ridge (L2) & Ảnh hưởng λ",
+            "body": "**$\\lambda = 0 \\Rightarrow$ OLS**; **$\\lambda \\to \\infty \\Rightarrow \\mathbf{w}^* \\to \\mathbf{0}$**. Luôn khả nghịch với mọi $\\lambda > 0$.",
+            "latex": "\\mathbf{w}^*_{\\text{Ridge}} = \\arg\\min_{\\mathbf{w}}\\bigl(\\|\\mathbf{y}-\\mathbf{A}\\mathbf{w}\\|_2^2 + \\lambda\\|\\mathbf{w}\\|_2^2\\bigr) = (\\mathbf{A}^T\\mathbf{A} + \\lambda\\mathbf{I})^{-1}\\mathbf{A}^T\\mathbf{y}",
+            "sourceRef": {
+              "materialId": "it3190-mat-008",
+              "pdfPage": 18,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ridge",
+              "l2"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-12",
+            "kind": "FORMULA",
+            "title": "Hồi quy LASSO (L1)",
+            "body": "Phạt chuẩn $L_1$ tạo miền ràng buộc hình thoi có đỉnh trên trục → **đưa nhiều trọng số về đúng $0$ (chọn đặc trưng)**.",
+            "latex": "\\mathbf{w}^*_{\\text{LASSO}} = \\arg\\min_{\\mathbf{w}}\\left(\\|\\mathbf{y}-\\mathbf{A}\\mathbf{w}\\|_2^2 + \\lambda\\sum_{j=1}^{n}|w_j|\\right)",
+            "sourceRef": {
+              "materialId": "it3190-mat-008",
+              "pdfPage": 21,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "lasso",
+              "l1"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-13",
+            "kind": "COMPARISON",
+            "title": "OLS vs Ridge vs LASSO",
+            "body": "Nhớ nhanh cho câu hỏi nhiều lựa chọn (`L3`, tr. 23 — tập Prostate).",
+            "tableData": {
+              "headers": [
+                "Thuộc tính",
+                "OLS",
+                "Ridge (L2)",
+                "LASSO (L1)"
+              ],
+              "rows": [
+                [
+                  "Nghiệm đóng",
+                  "Nếu khả nghịch",
+                  "Luôn có",
+                  "Không"
+                ],
+                [
+                  "Ép $w_j = 0$",
+                  "Không",
+                  "Không (co gần 0)",
+                  "**Có (chọn đặc trưng)**"
+                ],
+                [
+                  "Xử lý đa cộng tuyến",
+                  "Kém",
+                  "Tốt",
+                  "Tốt"
+                ]
+              ]
+            },
+            "sourceRef": {
+              "materialId": "it3190-mat-008",
+              "pdfPage": 23,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "comparison"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-14",
+            "kind": "PITFALL",
+            "title": "Tuyến tính theo tham số w",
+            "body": "OLS vẫn dùng được cho đa thức $w_0 + w_1 x + w_2 x^2$ vì **tuyến tính theo $\\mathbf{w}$**. RSS trên train nhỏ **không** bảo đảm dự đoán tốt trên test!",
+            "sourceRef": {
+              "materialId": "it3190-mat-008",
+              "pdfPage": 14,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ols",
+              "trap"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it3190-cs-grp-04",
+        "topicId": "it3190-tp-kmeans",
+        "title": "CH4. Phân cụm: K-means & Online K-means (L4-5)",
+        "order": 4,
+        "entries": [
+          {
+            "id": "it3190-cs-m-15",
+            "kind": "ALGORITHM",
+            "title": "K-means(D, k) — 2 bước lặp",
+            "body": "Khởi tạo $k$ tâm → Lặp: (1) Gán mỗi $\\mathbf{x}$ vào tâm $\\mathbf{m}_j$ gần nhất; (2) Cập nhật $\\mathbf{m}_j = \\frac{1}{|C_j|}\\sum_{\\mathbf{x}\\in C_j}\\mathbf{x}$. Dừng khi không đổi cụm / SSE giảm $< \\varepsilon$.",
+            "latex": "J = \\sum_{j=1}^{k}\\sum_{\\mathbf{x}\\in C_j}\\|\\mathbf{x} - \\mathbf{m}_j\\|_2^2",
+            "sourceRef": {
+              "materialId": "it3190-mat-009",
+              "pdfPage": 11,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "kmeans"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-16",
+            "kind": "PITFALL",
+            "title": "5 sự thật bắt buộc nhớ về K-means",
+            "body": "(1) **Đảm bảo hội tụ** tới **cực trị địa phương** (KHÔNG phải toàn cục!); (2) **KHÔNG** tự động điều chỉnh $k$; (3) Phụ thuộc khởi tạo tâm ban đầu; (4) Nhạy với **ngoại lai**; (5) Với Euclid, kém với cụm **không hình cầu**.",
+            "sourceRef": {
+              "materialId": "it3190-mat-009",
+              "pdfPage": 18,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "kmeans",
+              "trap"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-17",
+            "kind": "FORMULA",
+            "title": "Online K-means & Tốc độ học",
+            "body": "$\\tau > 0$, $\\kappa \\in (0.5, 1]$. **$\\kappa$ càng lớn → nhớ quá khứ càng lâu**, mẫu mới đóng góp càng ít.",
+            "latex": "\\mathbf{w}_t \\leftarrow (1-\\gamma_t)\\mathbf{w}_t + \\gamma_t\\mathbf{x}_t, \\qquad \\gamma_t = (t+\\tau)^{-\\kappa}",
+            "sourceRef": {
+              "materialId": "it3190-mat-009",
+              "pdfPage": 29,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "online-kmeans"
+            ]
+          },
+          {
+            "id": "it3190-cs-m-18",
+            "kind": "TIP",
+            "title": "Kết quả mẫu tủ A=(0;2), B=(0;1), C=(1;0)",
+            "body": "Với $k=2$, khởi tạo tại $A, B$, khoảng cách Euclid: vòng 1 $C_1=\\{A\\}, C_2=\\{B,C\\}$; vòng 2 $d(B, (0.5;0.5)) = \\sqrt{0.5} \\approx 0.707 < 1$ → hội tụ tại **$A$ và trung điểm $BC = (0.5; 0.5)$**.",
+            "sourceRef": {
+              "materialId": "it3190-mat-009",
+              "pdfPage": 12,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "kmeans",
+              "worked"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3190-cs-grp-05",
+        "topicId": "it3190-tp-validation-methods",
+        "title": "CH5. Đánh giá & Lựa chọn mô hình (L6)",
+        "order": 5,
+        "entries": [
+          {
+            "id": "it3190-cs-m-19",
+            "kind": "DEFINITION",
+            "title": "Model Assessment vs Model Selection",
+            "body": "**Assessment:** ước lượng chất lượng tổng quát trên dữ liệu mới. **Selection:** chọn mô hình / bộ siêu tham số tốt nhất. Hai bước này **KHÔNG độc lập** nhau!",
+            "sourceRef": {
+              "materialId": "it3190-mat-010",
+              "pdfPage": 19,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "model-selection"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-20",
+            "kind": "FORMULA",
+            "title": "Bootstrap Sampling (0.632)",
+            "body": "Lấy mẫu **có lặp lại** $n$ lần từ $D$. Xác suất 1 mẫu rơi vào $D_{\\text{test}}$ là $\\approx 36.8\\%$; tỷ lệ mẫu phân biệt trong $D_{\\text{train}}$ là $\\approx 63.2\\%$.",
+            "latex": "P(\\text{out-of-bag}) = \\left(1 - \\frac{1}{n}\\right)^n \\approx e^{-1} \\approx 0.368",
+            "sourceRef": {
+              "materialId": "it3190-mat-010",
+              "pdfPage": 16,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "bootstrap"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-21",
+            "kind": "FORMULA",
+            "title": "Accuracy, Precision, Recall, F1 & MAE",
+            "body": "$F_1$ là **trung bình điều hòa** (nghiêng về giá trị nhỏ hơn giữa $P$ và $R$). *Confusion matrix chỉ dùng cho phân loại!*",
+            "latex": "\\text{Acc}=\\frac{TP+TN}{N},\\quad P=\\frac{TP}{TP+FP},\\quad R=\\frac{TP}{TP+FN},\\quad F_1=\\frac{2PR}{P+R}",
+            "sourceRef": {
+              "materialId": "it3190-mat-010",
+              "pdfPage": 26,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "metrics",
+              "f1"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-22",
+            "kind": "TIP",
+            "title": "Dữ liệu lệch lớp & Stratified sampling",
+            "body": "**Hold-out** trên tập nhỏ/lệch lớp dễ mất đại diện → khắc phục bằng **Stratified sampling**. Khi $99.9\\%$ email là rác → **KHÔNG dùng Accuracy**, hãy dùng **Precision / Recall / F1**.",
+            "sourceRef": {
+              "materialId": "it3190-mat-010",
+              "pdfPage": 11,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "stratified",
+              "imbalanced"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-23",
+            "kind": "PITFALL",
+            "title": "LOOCV & Phạm vi slide L6",
+            "body": "**LOOCV** có $k = |D|$, không ngẫu nhiên, tận dụng tối đa dữ liệu nhưng chậm. Slide `L6` **không** giảng ROC/AUC.",
+            "sourceRef": {
+              "materialId": "it3190-mat-010",
+              "pdfPage": 14,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "loocv"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it3190-cs-grp-06",
+        "topicId": "it3190-tp-knn-algorithm",
+        "title": "CH6. k láng giềng gần nhất — k-NN (L7)",
+        "order": 6,
+        "entries": [
+          {
+            "id": "it3190-cs-m-24",
+            "kind": "DEFINITION",
+            "title": "Bản chất k-NN",
+            "body": "**Phi tham số** (*non-parametric*), **học lười** (*lazy*): pha **huấn luyện nhanh nhất** (chỉ lưu tập $D$), pha **dự đoán chậm** ($O(Nd)$). Dùng cho **cả phân loại và hồi quy**.",
+            "sourceRef": {
+              "materialId": "it3190-mat-011",
+              "pdfPage": 8,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "knn"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-25",
+            "kind": "FORMULA",
+            "title": "5 hàm khoảng cách trong k-NN",
+            "body": "Số thực: $L_1, L_2, L_p, L_\\infty$ (thỏa $d_1 \\ge d_2 \\ge d_\\infty$). Định danh (*nominal*): **Hamming** $d_H = \\sum \\mathbb{I}(x_i \\neq z_i)$.",
+            "latex": "d_1=\\sum|x_i-z_i|,\\quad d_2=\\sqrt{\\sum(x_i-z_i)^2},\\quad d_p=\\left(\\sum|x_i-z_i|^p\\right)^{1/p},\\quad d_\\infty=\\max_i|x_i-z_i|",
+            "sourceRef": {
+              "materialId": "it3190-mat-011",
+              "pdfPage": 15,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "distance"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-26",
+            "kind": "TIP",
+            "title": "Chọn k & Chuẩn hóa thuộc tính",
+            "body": "$k$ **rất nhỏ** (vd $k=1$) → **dễ overfitting** (nhạy nhiễu). $k$ **rất lớn** → **dễ underfitting**. **Luôn chuẩn hóa** khi các thuộc tính số khác thang đo (vd `Age` vs `Income`).",
+            "sourceRef": {
+              "materialId": "it3190-mat-011",
+              "pdfPage": 17,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "knn",
+              "scaling"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-27",
+            "kind": "FORMULA",
+            "title": "k-NN đánh trọng số khoảng cách",
+            "body": "Giảm ảnh hưởng láng giềng ở xa khi $k$ lớn.",
+            "latex": "w_i = \\frac{1}{d(\\mathbf{x}_i, \\mathbf{z})^2}",
+            "sourceRef": {
+              "materialId": "it3190-mat-011",
+              "pdfPage": 19,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "weighted-knn"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it3190-cs-grp-07",
+        "topicId": "it3190-tp-decision-tree-id3",
+        "title": "CH7. Cây quyết định (ID3/C4.5) & Random Forests (L8)",
+        "order": 7,
+        "entries": [
+          {
+            "id": "it3190-cs-m-28",
+            "kind": "FORMULA",
+            "title": "Entropy & Information Gain (ID3)",
+            "body": "Dùng **$\\log_2$** (bit). Quy ước $0\\log_2 0 = 0$. Mẹo so sánh nhanh: chọn thuộc tính có $\\sum \\frac{|S_v|}{|S|} H(S_v)$ **nhỏ nhất**!",
+            "latex": "H(S)=-\\sum_{i=1}^c p_i\\log_2 p_i,\\qquad \\operatorname{Gain}(S,A)=H(S)-\\sum_{v}\\frac{|S_v|}{|S|}H(S_v)",
+            "sourceRef": {
+              "materialId": "it3190-mat-012",
+              "pdfPage": 17,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "entropy",
+              "id3"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-29",
+            "kind": "FORMULA",
+            "title": "Gain Ratio (C4.5) khắc phục thiên vị IG",
+            "body": "IG **thiên vị thuộc tính nhiều giá trị** (vd `Date`). C4.5 chia IG cho `SplitInfo`.",
+            "latex": "\\operatorname{GainRatio}(S,A)=\\frac{\\operatorname{Gain}(S,A)}{\\operatorname{SplitInfo}(S,A)},\\quad \\operatorname{SplitInfo}=-\\sum_v\\frac{|S_v|}{|S|}\\log_2\\frac{|S_v|}{|S|}",
+            "sourceRef": {
+              "materialId": "it3190-mat-012",
+              "pdfPage": 34,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c4.5",
+              "gain-ratio"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-30",
+            "kind": "DEFINITION",
+            "title": "3 thành phần cơ bản của Random Forests",
+            "body": "(1) **Bagging** (lấy mẫu bootstrap có lặp lại); (2) **Chọn ngẫu nhiên tập con thuộc tính** tại mỗi nút (giảm tương quan giữa các cây); (3) **KHÔNG cắt tỉa** từng cây con. *Cả DT và RF đều dùng cho cả phân loại & hồi quy!*",
+            "sourceRef": {
+              "materialId": "it3190-mat-012",
+              "pdfPage": 39,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "random-forest",
+              "bagging"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-31",
+            "kind": "ALGORITHM",
+            "title": "Cắt tỉa cây đơn (Post-pruning)",
+            "body": "**Reduced-error pruning:** dùng tập validation, thay cây con bằng lá đa số nếu accuracy không giảm. **Rule post-pruning:** đổi cây sang luật IF–THEN, bỏ tiền đề thừa, sắp xếp luật.",
+            "sourceRef": {
+              "materialId": "it3190-mat-012",
+              "pdfPage": 31,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "pruning"
+            ]
+          },
+          {
+            "id": "it3190-cs-m-32",
+            "kind": "PITFALL",
+            "title": "Phạm vi slide L8",
+            "body": "Slide `L8` **không** dạy Gini/CART và **không** dạy lý thuyết Boosting (`AdaBoostM1` chỉ là 1 dòng benchmark).",
+            "sourceRef": {
+              "materialId": "it3190-mat-012",
+              "pdfPage": 41,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "scope"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it3190-cs-grp-08",
+        "topicId": "it3190-tp-probability-bayes",
+        "title": "CH8. Mô hình xác suất, MLE, MAP & Naïve Bayes (L9)",
+        "order": 8,
+        "entries": [
+          {
+            "id": "it3190-cs-m-33",
+            "kind": "FORMULA",
+            "title": "Định lý Bayes & 4 thành phần",
+            "body": "$P(\\theta)$: *Prior* (tiên nghiệm); $P(D\\mid\\theta)$: *Likelihood* (khả năng); **$P(\\theta\\mid D)$: *Posterior* (hậu nghiệm — xác suất mô hình khi biết dữ liệu!)**.",
+            "latex": "P(\\theta \\mid D) = \\frac{P(D \\mid \\theta)\\,P(\\theta)}{P(D)}",
+            "sourceRef": {
+              "materialId": "it3190-mat-013",
+              "pdfPage": 23,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "bayes",
+              "posterior"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-34",
+            "kind": "FORMULA",
+            "title": "MLE vs MAP",
+            "body": "**Cả hai dùng để học mô hình từ tập huấn luyện.** **MLE:** không cần $P(h)$. **MAP:** **CẦN** tri thức tiên nghiệm $P(h)$ (khi $P(h)$ đều, MAP = MLE).",
+            "latex": "h^*_{\\text{MLE}}=\\arg\\max_h P(D\\mid h),\\qquad h^*_{\\text{MAP}}=\\arg\\max_h P(D\\mid h)\\,P(h)",
+            "sourceRef": {
+              "materialId": "it3190-mat-013",
+              "pdfPage": 35,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "mle",
+              "map"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-35",
+            "kind": "FORMULA",
+            "title": "MLE cho Gaussian đơn biến",
+            "body": "Mẫu i.i.d. $x_1,\\dots,x_M$: phương sai MLE **chia cho $M$** (không phải $M-1$).",
+            "latex": "\\hat{\\mu}_{\\text{MLE}}=\\frac{1}{M}\\sum_{i=1}^M x_i,\\qquad \\hat{\\sigma}^2_{\\text{MLE}}=\\frac{1}{M}\\sum_{i=1}^M (x_i-\\hat{\\mu}_{\\text{MLE}})^2",
+            "sourceRef": {
+              "materialId": "it3190-mat-013",
+              "pdfPage": 37,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "gaussian",
+              "mle"
+            ]
+          },
+          {
+            "id": "it3190-cs-m-36",
+            "kind": "DEFINITION",
+            "title": "Gaussian vs Multinomial Naïve Bayes",
+            "body": "Giả định các thuộc tính **độc lập có điều kiện** khi biết nhãn $y$. **Gaussian NB:** thuộc tính số thực liên tục. **Multinomial NB:** dữ liệu rời rạc / tần suất từ (TF) phân loại văn bản.",
+            "sourceRef": {
+              "materialId": "it3190-mat-013",
+              "pdfPage": 39,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "naive-bayes"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3190-cs-grp-09",
+        "topicId": "it3190-tp-em-algorithm",
+        "title": "CH9. Thuật toán EM & GMM (L9.1)",
+        "order": 9,
+        "entries": [
+          {
+            "id": "it3190-cs-m-37",
+            "kind": "FORMULA",
+            "title": "Mật độ GMM & Cận dưới Jensen",
+            "body": "Hệ số trộn $\\phi_k \\ge 0, \\sum_{k=1}^K \\phi_k = 1$. EM tăng đơn điệu log-likelihood nhờ cực đại hóa cận dưới $LB(\\boldsymbol{\\theta})$.",
+            "latex": "p(\\mathbf{x}\\mid\\boldsymbol{\\theta})=\\sum_{k=1}^K \\phi_k\\,\\mathcal{N}(\\mathbf{x}\\mid\\boldsymbol{\\mu}_k,\\boldsymbol{\\Sigma}_k),\\qquad L(\\boldsymbol{\\theta})\\ge LB(\\boldsymbol{\\theta},q)",
+            "sourceRef": {
+              "materialId": "it3190-mat-014",
+              "pdfPage": 7,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "gmm",
+              "em"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-38",
+            "kind": "ALGORITHM",
+            "title": "E-step & M-step cho GMM",
+            "body": "**E-step:** cố định $\\boldsymbol{\\theta}$, tính trách nhiệm $\\gamma_{ik} = P(z_i=k\\mid\\mathbf{x}_i,\\boldsymbol{\\theta})$. **M-step:** cập nhật $\\phi_k = N_k/M$, $\\boldsymbol{\\mu}_k = \\frac{1}{N_k}\\sum \\gamma_{ik}\\mathbf{x}_i$, $\\boldsymbol{\\Sigma}_k = \\frac{1}{N_k}\\sum \\gamma_{ik}(\\mathbf{x}_i-\\boldsymbol{\\mu}_k)(\\mathbf{x}_i-\\boldsymbol{\\mu}_k)^T$.",
+            "latex": "\\gamma_{ik}=\\frac{\\phi_k\\,\\mathcal{N}(\\mathbf{x}_i\\mid\\boldsymbol{\\mu}_k,\\boldsymbol{\\Sigma}_k)}{\\sum_{j=1}^K \\phi_j\\,\\mathcal{N}(\\mathbf{x}_i\\mid\\boldsymbol{\\mu}_j,\\boldsymbol{\\Sigma}_j)},\\qquad N_k=\\sum_{i=1}^M \\gamma_{ik}",
+            "sourceRef": {
+              "materialId": "it3190-mat-014",
+              "pdfPage": 9,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "e-step",
+              "m-step"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-39",
+            "kind": "COMPARISON",
+            "title": "GMM (EM) vs K-means",
+            "body": "**GMM:** gán **mềm** (xác suất), cụm hình **elip** tùy ý, hội tụ cực đại địa phương log-likelihood. **K-means:** gán **cứng**, cụm hình cầu, hội tụ cực tiểu địa phương SSE.",
+            "sourceRef": {
+              "materialId": "it3190-mat-014",
+              "pdfPage": 12,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "gmm",
+              "kmeans"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it3190-cs-grp-10",
+        "topicId": "it3190-tp-perceptron-activations",
+        "title": "CH10. Mạng nơ-ron nhân tạo — ANN (L10)",
+        "order": 10,
+        "entries": [
+          {
+            "id": "it3190-cs-m-40",
+            "kind": "FORMULA",
+            "title": "Hàm kích hoạt & Đạo hàm",
+            "body": "Sigmoid $\\in(0,1)$ ($\\max \\sigma'=0.25$ → dễ *vanishing gradient*); Tanh $\\in(-1,1)$; **ReLU** $\\in[0,\\infty)$ (gradient nhanh hơn Sigmoid, không khả vi tại $0$).",
+            "latex": "\\sigma(z)=\\frac{1}{1+e^{-z}},\\;\\sigma'=\\sigma(1-\\sigma);\\quad \\tanh'=1-\\tanh^2;\\quad \\operatorname{ReLU}(z)=\\max(0,z)",
+            "sourceRef": {
+              "materialId": "it3190-mat-004",
+              "pdfPage": 13,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "activation",
+              "relu",
+              "sigmoid"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-41",
+            "kind": "DEFINITION",
+            "title": "Điều kiện hội tụ Perceptron",
+            "body": "Quy tắc $w_j \\leftarrow w_j + \\eta(d-o)x_j$. Hội tụ **nếu và chỉ nếu** dữ liệu **phân tách tuyến tính** và tốc độ học **$\\eta$ đủ nhỏ**. Không giải được **XOR**!",
+            "sourceRef": {
+              "materialId": "it3190-mat-004",
+              "pdfPage": 24,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "perceptron",
+              "xor"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-42",
+            "kind": "FORMULA",
+            "title": "Backpropagation (Sigmoid) & Momentum",
+            "body": "Luôn dùng **trọng số $w_{hi}$ CŨ** khi tính $\\delta_h$! **Momentum** giảm dao động và tăng tốc hội tụ.",
+            "latex": "\\delta_i^{\\text{out}}=(d_i-o_i)o_i(1-o_i),\\quad \\delta_h^{\\text{hid}}=o_h(1-o_h)\\sum_i \\delta_i^{\\text{out}}w_{hi},\\quad \\Delta w(t+1)=\\eta\\delta o+\\alpha\\Delta w(t)",
+            "sourceRef": {
+              "materialId": "it3190-mat-004",
+              "pdfPage": 64,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "backpropagation",
+              "momentum"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-43",
+            "kind": "PITFALL",
+            "title": "Bẫy Đúng/Sai về ANN",
+            "body": "*“Tất cả mạng nơ-ron đều tính hàm phi tuyến theo bộ tham số?”* → **SAI** (mạng 1 tầng kích hoạt tuyến tính là tuyến tính). *Lỗi train giảm rất chậm?* → có thể $\\eta$ quá nhỏ.",
+            "sourceRef": {
+              "materialId": "it3190-mat-004",
+              "pdfPage": 63,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "trap",
+              "ann"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3190-cs-grp-11",
+        "topicId": "it3190-tp-hard-soft-svm",
+        "title": "CH11. Máy vector hỗ trợ — SVM (L11)",
+        "order": 11,
+        "entries": [
+          {
+            "id": "it3190-cs-m-44",
+            "kind": "FORMULA",
+            "title": "Mức lề & Soft-margin SVM",
+            "body": "Bài toán lồi → **nghiệm tối ưu toàn cục duy nhất**! Tương đương Hinge loss $\\max(0, 1 - y_i(\\mathbf{w}\\cdot\\mathbf{x}_i+b))$.",
+            "latex": "\\text{Margin}=\\frac{2}{\\|\\mathbf{w}\\|_2},\\qquad \\min_{\\mathbf{w},b,\\boldsymbol{\\xi}}\\frac{1}{2}\\|\\mathbf{w}\\|_2^2 + C\\sum_{i=1}^r\\xi_i",
+            "sourceRef": {
+              "materialId": "it3190-mat-005",
+              "pdfPage": 27,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "svm",
+              "margin"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-45",
+            "kind": "DEFINITION",
+            "title": "3 vùng của biến nới lỏng ξ_i",
+            "body": "**$\\xi_i = 0$:** đúng lớp, trên/ngoài lề. **$0 < \\xi_i \\le 1$:** đúng phía nhưng **trong vùng lề**. **$\\xi_i > 1$:** **phân loại sai**. Vậy $\\xi_i > 0 \\Leftrightarrow$ *trong vùng lề HOẶC sai lớp*!",
+            "sourceRef": {
+              "materialId": "it3190-mat-005",
+              "pdfPage": 25,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "slack",
+              "soft-margin"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-46",
+            "kind": "TIP",
+            "title": "Tác động của siêu tham số C",
+            "body": "**$C$ lớn ($\\to\\infty$):** phạt nặng, tiến về Hard-margin, **lề hẹp**, dễ **overfitting**. **Giảm $C$:** chấp nhận vi phạm nhiều hơn, **lề rộng**, giảm overfitting (quá nhỏ → underfitting).",
+            "sourceRef": {
+              "materialId": "it3190-mat-005",
+              "pdfPage": 26,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "regularization-c"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-47",
+            "kind": "FORMULA",
+            "title": "Bài toán đối ngẫu & 3 Kernel chuẩn",
+            "body": "Hard-margin: $\\alpha_i \\ge 0$; Soft-margin: **$0 \\le \\alpha_i \\le C$**. Chỉ SV có $\\alpha_i > 0$. **SVM KHÔNG xuất trực tiếp xác suất hậu nghiệm!**",
+            "latex": "K_{\\text{poly}}=(\\langle\\mathbf{x},\\mathbf{z}\\rangle+\\theta)^d,\\quad K_{\\text{RBF}}=\\exp\\!\\left(-\\frac{\\|\\mathbf{x}-\\mathbf{z}\\|^2}{2\\sigma^2}\\right),\\quad K_{\\text{sig}}=\\tanh(\\beta\\langle\\mathbf{x},\\mathbf{z}\\rangle+\\lambda)",
+            "sourceRef": {
+              "materialId": "it3190-mat-005",
+              "pdfPage": 48,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "kernel",
+              "dual"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3190-cs-grp-12",
+        "topicId": "it3190-tp-support-confidence",
+        "title": "CH12. Khai phá luật kết hợp & Apriori (L12)",
+        "order": 12,
+        "entries": [
+          {
+            "id": "it3190-cs-m-48",
+            "kind": "FORMULA",
+            "title": "Support & Confidence",
+            "body": "$\\sigma(X)$ là **số đếm nguyên**. `sup` đối xứng; **`conf` KHÔNG đối xứng** (chia cho $\\sigma(X)$ vế trái!).",
+            "latex": "\\operatorname{sup}(X\\to Y)=\\frac{\\sigma(X\\cup Y)}{|T|},\\qquad \\operatorname{conf}(X\\to Y)=\\frac{\\sigma(X\\cup Y)}{\\sigma(X)}",
+            "sourceRef": {
+              "materialId": "it3190-mat-006",
+              "pdfPage": 14,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "support",
+              "confidence"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-49",
+            "kind": "DEFINITION",
+            "title": "Nguyên lý Apriori (Anti-monotonicity)",
+            "body": "$X \\subseteq Y \\implies \\sigma(X) \\ge \\sigma(Y)$. Mọi tập con của tập phổ biến đều phổ biến; mọi tập cha của tập không phổ biến đều **không phổ biến**.",
+            "sourceRef": {
+              "materialId": "it3190-mat-006",
+              "pdfPage": 14,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "apriori"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-50",
+            "kind": "ALGORITHM",
+            "title": "Sinh C_k từ F_{k-1} (Join + Prune)",
+            "body": "1) **Nối:** trùng $k-2$ phần tử đầu. 2) **Cắt tỉa:** loại $c \\in C_k$ nếu **có ít nhất 1 tập con $(k-1)$-phần tử $\\notin F_{k-1}$**. Quét $T$ đếm support.",
+            "sourceRef": {
+              "materialId": "it3190-mat-006",
+              "pdfPage": 21,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "candidate-gen",
+              "pruning"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-m-51",
+            "kind": "PITFALL",
+            "title": "Nút thắt cổ chai & 2-itemsets",
+            "body": "Nút thắt lớn nhất của Apriori là **sinh ứng viên**. Bước **2-itemsets** khó nhất vì $|C_2| = \\binom{|F_1|}{2}$ (không cắt tỉa được từ $F_1$). **CARs:** luật có vế phải là nhãn lớp dùng cho phân loại.",
+            "latex": "|C_2| = \\binom{m}{2} = \\frac{m(m-1)}{2}",
+            "sourceRef": {
+              "materialId": "it3190-mat-006",
+              "pdfPage": 26,
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "bottleneck",
+              "cars"
+            ],
+            "highYield": true
+          }
+        ]
+      }
+    ],
+    "updatedAt": "2026-12-08"
+  },
+  {
+    "id": "it3190-cs-formulas-quick",
+    "subjectId": "it3190",
+    "title": "IT3190 — Thẻ công thức nhanh trước giờ thi (2 trang)",
+    "subtitle": "12 cụm công thức cốt lõi phục vụ bài tập tính tay & câu hỏi định lượng",
+    "printColumnsDefault": 2,
+    "estimatedPrintPages": 2,
+    "groups": [
+      {
+        "id": "it3190-cs-q-grp-01",
+        "topicId": "it3190-tp-ols-regression",
+        "title": "1. Chuẩn hóa, Hồi quy & Phân cụm (CH2–CH4)",
+        "order": 1,
+        "entries": [
+          {
+            "id": "it3190-cs-q-01",
+            "kind": "FORMULA",
+            "title": "Min-Max & Z-score",
+            "body": "Dùng tham số từ tập train.",
+            "latex": "x'=\\frac{x-\\min}{\\max-\\min},\\qquad z=\\frac{x-\\mu}{\\sigma}",
+            "sourceRef": {
+              "materialId": "it3190-mat-007",
+              "pdfPage": 15,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-q-02",
+            "kind": "FORMULA",
+            "title": "OLS & Ridge (Normal Equations)",
+            "body": "Ridge luôn khả nghịch khi $\\lambda > 0$.",
+            "latex": "\\mathbf{w}^*_{\\text{OLS}}=(\\mathbf{A}^T\\mathbf{A})^{-1}\\mathbf{A}^T\\mathbf{y},\\qquad \\mathbf{w}^*_{\\text{Ridge}}=(\\mathbf{A}^T\\mathbf{A}+\\lambda\\mathbf{I})^{-1}\\mathbf{A}^T\\mathbf{y}",
+            "sourceRef": {
+              "materialId": "it3190-mat-008",
+              "pdfPage": 18,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-q-03",
+            "kind": "FORMULA",
+            "title": "K-means SSE & Online K-means",
+            "body": "$\\kappa \\in (0.5, 1]$.",
+            "latex": "J=\\sum_{j=1}^k\\sum_{\\mathbf{x}\\in C_j}\\|\\mathbf{x}-\\mathbf{m}_j\\|_2^2,\\qquad \\mathbf{w}_t\\leftarrow(1-\\gamma_t)\\mathbf{w}_t+\\gamma_t\\mathbf{x}_t,\\;\\gamma_t=(t+\\tau)^{-\\kappa}",
+            "sourceRef": {
+              "materialId": "it3190-mat-009",
+              "pdfPage": 29,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3190-cs-q-grp-02",
+        "topicId": "it3190-tp-classification-metrics",
+        "title": "2. Đánh giá mô hình, Khoảng cách k-NN & Cây quyết định (CH5–CH7)",
+        "order": 2,
+        "entries": [
+          {
+            "id": "it3190-cs-q-04",
+            "kind": "FORMULA",
+            "title": "Bootstrap 0.632 & MAE",
+            "body": "Out-of-bag $\\approx 36.8\\%$.",
+            "latex": "\\left(1-\\frac{1}{n}\\right)^n \\approx e^{-1}\\approx 0.368,\\qquad \\operatorname{MAE}=\\frac{1}{|D_{\\text{test}}|}\\sum|o(x)-d(x)|",
+            "sourceRef": {
+              "materialId": "it3190-mat-010",
+              "pdfPage": 16,
+              "evidenceType": "SLIDE"
+            }
+          },
+          {
+            "id": "it3190-cs-q-05",
+            "kind": "FORMULA",
+            "title": "Confusion Matrix Metrics",
+            "body": "Chỉ áp dụng cho phân loại.",
+            "latex": "\\text{Acc}=\\frac{TP+TN}{N},\\; P=\\frac{TP}{TP+FP},\\; R=\\frac{TP}{TP+FN},\\; F_1=\\frac{2TP}{2TP+FP+FN}",
+            "sourceRef": {
+              "materialId": "it3190-mat-010",
+              "pdfPage": 26,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-q-06",
+            "kind": "FORMULA",
+            "title": "Euclid, Manhattan, Hamming & Trọng số",
+            "body": "Chú ý $d_1 \\ge d_2 \\ge d_\\infty$.",
+            "latex": "d_1=\\sum|x_i-z_i|,\\; d_2=\\sqrt{\\sum(x_i-z_i)^2},\\; d_H=\\sum\\mathbb{I}(x_i\\neq z_i),\\; w_i=\\frac{1}{d_i^2}",
+            "sourceRef": {
+              "materialId": "it3190-mat-011",
+              "pdfPage": 15,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-q-07",
+            "kind": "FORMULA",
+            "title": "Entropy, Information Gain & Gain Ratio",
+            "body": "Nhớ dùng $\\log_2$!",
+            "latex": "H(S)=-\\sum p_i\\log_2 p_i,\\quad \\operatorname{Gain}(S,A)=H(S)-\\sum_v\\frac{|S_v|}{|S|}H(S_v),\\quad \\operatorname{GR}=\\frac{\\operatorname{Gain}}{\\operatorname{SplitInfo}}",
+            "sourceRef": {
+              "materialId": "it3190-mat-012",
+              "pdfPage": 34,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3190-cs-q-grp-03",
+        "topicId": "it3190-tp-mle-map-naive-bayes",
+        "title": "3. Xác suất, EM/GMM, ANN, SVM & Apriori (CH8–CH12)",
+        "order": 3,
+        "entries": [
+          {
+            "id": "it3190-cs-q-08",
+            "kind": "FORMULA",
+            "title": "Bayes, MLE, MAP & Gaussian MLE",
+            "body": "Chia $M$ cho phương sai MLE.",
+            "latex": "P(\\theta\\mid D)=\\frac{P(D\\mid\\theta)P(\\theta)}{P(D)},\\quad \\hat{\\mu}=\\frac{1}{M}\\sum x_i,\\quad \\hat{\\sigma}^2=\\frac{1}{M}\\sum(x_i-\\hat{\\mu})^2",
+            "sourceRef": {
+              "materialId": "it3190-mat-013",
+              "pdfPage": 37,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-q-09",
+            "kind": "FORMULA",
+            "title": "EM cho GMM (E-step & M-step)",
+            "body": "Tăng đơn điệu $L(\\boldsymbol{\\theta})$.",
+            "latex": "\\gamma_{ik}=\\frac{\\phi_k\\mathcal{N}(\\mathbf{x}_i\\mid\\boldsymbol{\\mu}_k,\\boldsymbol{\\Sigma}_k)}{\\sum_j\\phi_j\\mathcal{N}(\\mathbf{x}_i\\mid\\boldsymbol{\\mu}_j,\\boldsymbol{\\Sigma}_j)},\\quad \\phi_k=\\frac{N_k}{M},\\quad \\boldsymbol{\\mu}_k=\\frac{1}{N_k}\\sum_i\\gamma_{ik}\\mathbf{x}_i",
+            "sourceRef": {
+              "materialId": "it3190-mat-014",
+              "pdfPage": 9,
+              "evidenceType": "SLIDE"
+            }
+          },
+          {
+            "id": "it3190-cs-q-10",
+            "kind": "FORMULA",
+            "title": "Perceptron, Backprop & Momentum",
+            "body": "Dùng $w_{hi}$ cũ cho $\\delta_h$.",
+            "latex": "\\delta_i^{\\text{out}}=(d_i-o_i)o_i(1-o_i),\\quad \\delta_h^{\\text{hid}}=o_h(1-o_h)\\sum_i\\delta_i^{\\text{out}}w_{hi},\\quad \\Delta w=\\eta\\delta o+\\alpha\\Delta w_{\\text{prev}}",
+            "sourceRef": {
+              "materialId": "it3190-mat-004",
+              "pdfPage": 64,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-q-11",
+            "kind": "FORMULA",
+            "title": "SVM Margin, Slack & Dual",
+            "body": "Soft-margin: $0 \\le \\alpha_i \\le C$.",
+            "latex": "\\text{Margin}=\\frac{2}{\\|\\mathbf{w}\\|_2},\\quad \\xi_i=\\max\\bigl(0,1-y_i(\\mathbf{w}\\cdot\\mathbf{x}_i+b)\\bigr),\\quad \\mathbf{w}^*=\\sum_{i\\in SV}\\alpha_i y_i\\mathbf{x}_i",
+            "sourceRef": {
+              "materialId": "it3190-mat-005",
+              "pdfPage": 27,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3190-cs-q-12",
+            "kind": "FORMULA",
+            "title": "Apriori Support, Confidence & |C₂|",
+            "body": "$\\sigma$ đếm số giao dịch.",
+            "latex": "\\operatorname{sup}(X\\to Y)=\\frac{\\sigma(X\\cup Y)}{|T|},\\quad \\operatorname{conf}(X\\to Y)=\\frac{\\sigma(X\\cup Y)}{\\sigma(X)},\\quad |C_2|=\\frac{m(m-1)}{2}",
+            "sourceRef": {
+              "materialId": "it3190-mat-006",
+              "pdfPage": 14,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          }
+        ]
+      }
+    ],
+    "updatedAt": "2026-12-08"
+  }
+]

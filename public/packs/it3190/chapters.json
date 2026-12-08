@@ -1,0 +1,1059 @@
+[
+  {
+    "id": "it3190-ch-01",
+    "subjectId": "it3190",
+    "order": 1,
+    "code": "CH1",
+    "title": "Tổng quan Học máy & Khai phá dữ liệu",
+    "summary": "Giới thiệu môn học IT3190, phân biệt học có giám sát và không giám sát, quy trình hướng tri thức vs hướng sản phẩm, quá khớp (overfitting), điều chuẩn (regularization) và quy trình khai phá dữ liệu KDD (L0, L1, L1.2).",
+    "examWeightPercent": 8,
+    "estimatedMinutes": 50,
+    "topics": [
+      {
+        "id": "it3190-tp-ml-overview",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-01",
+        "order": 1,
+        "title": "Nhập môn Học máy, quy trình & Quá khớp",
+        "summary": "Định nghĩa Machine Learning, hai bài toán Supervised/Unsupervised, quy trình tìm tri thức vs xây dựng sản phẩm, Overfitting, Underfitting và Regularization.",
+        "examPriority": "CORE",
+        "keywords": [
+          "machine learning",
+          "supervised learning",
+          "unsupervised learning",
+          "classification",
+          "regression",
+          "overfitting",
+          "underfitting",
+          "regularization",
+          "ml workflow"
+        ],
+        "lessonIds": [
+          "it3190-les-01-ml-intro-overfitting"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-001",
+            "pdfPage": 4,
+            "evidenceType": "SLIDE",
+            "section": "L0: Nội dung môn học"
+          },
+          {
+            "materialId": "it3190-mat-002",
+            "pdfPage": 13,
+            "evidenceType": "SLIDE",
+            "section": "L1: Quy trình thực hiện"
+          },
+          {
+            "materialId": "it3190-mat-002",
+            "pdfPage": 33,
+            "evidenceType": "SLIDE",
+            "section": "L1: Overfitting & Regularization"
+          }
+        ]
+      },
+      {
+        "id": "it3190-tp-kdd-data-mining",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-01",
+        "order": 2,
+        "title": "Khai phá dữ liệu & Quy trình KDD",
+        "summary": "Phân biệt dữ liệu – thông tin – tri thức, khai phá dự đoán (predictive) vs mô tả (descriptive), các tác vụ KDD và thách thức dữ liệu thực tế.",
+        "examPriority": "IMPORTANT",
+        "keywords": [
+          "data mining",
+          "kdd",
+          "knowledge discovery",
+          "predictive mining",
+          "descriptive mining",
+          "outlier detection",
+          "summarization",
+          "dependency modeling"
+        ],
+        "lessonIds": [
+          "it3190-les-02-kdd-data-mining"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-003",
+            "pdfPage": 8,
+            "evidenceType": "SLIDE",
+            "section": "L1.2: Phát hiện tri thức và Khai phá dữ liệu"
+          },
+          {
+            "materialId": "it3190-mat-003",
+            "pdfPage": 14,
+            "evidenceType": "SLIDE",
+            "section": "L1.2: KDD tác vụ chính"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3190-mat-001",
+        "pdfPage": 1,
+        "evidenceType": "SLIDE"
+      },
+      {
+        "materialId": "it3190-mat-002",
+        "pdfPage": 1,
+        "evidenceType": "SLIDE"
+      },
+      {
+        "materialId": "it3190-mat-003",
+        "pdfPage": 1,
+        "evidenceType": "SLIDE"
+      }
+    ]
+  },
+  {
+    "id": "it3190-ch-02",
+    "subjectId": "it3190",
+    "order": 2,
+    "code": "CH2",
+    "title": "Tiền xử lý & Rời rạc hóa dữ liệu",
+    "summary": "Quy trình làm sạch dữ liệu (khuyết dữ liệu, nhiễu, bất nhất), tích hợp, biến đổi, chuẩn hóa miền giá trị (normalization), giảm chiều và rời rạc hóa dữ liệu (L2).",
+    "examWeightPercent": 6,
+    "estimatedMinutes": 35,
+    "topics": [
+      {
+        "id": "it3190-tp-data-cleaning",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-02",
+        "order": 1,
+        "title": "Làm sạch, tích hợp & Chuẩn hóa dữ liệu",
+        "summary": "Xử lý giá trị bị thiếu (missing values), làm trơn/chuốt nhiễu (smoothing), sửa bất nhất, mean/median/mode và chuẩn hóa dữ liệu (normalization).",
+        "examPriority": "CORE",
+        "keywords": [
+          "data preprocessing",
+          "data cleaning",
+          "missing values",
+          "noise smoothing",
+          "data integration",
+          "normalization",
+          "mode",
+          "attribute construction"
+        ],
+        "lessonIds": [
+          "it3190-les-03-data-preprocessing"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-007",
+            "pdfPage": 10,
+            "evidenceType": "SLIDE",
+            "section": "L2: Làm sạch dữ liệu"
+          },
+          {
+            "materialId": "it3190-mat-007",
+            "pdfPage": 15,
+            "evidenceType": "SLIDE",
+            "section": "L2: Tích hợp & chuẩn hóa"
+          }
+        ]
+      },
+      {
+        "id": "it3190-tp-dim-reduction-discretization",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-02",
+        "order": 2,
+        "title": "Giảm chiều & Rời rạc hóa dữ liệu",
+        "summary": "Chiến lược giảm kích thước dữ liệu: lựa chọn tập con thuộc tính, mã hóa giảm chiều, rời rạc hóa (discretization) và trừu tượng hóa khái niệm.",
+        "examPriority": "IMPORTANT",
+        "keywords": [
+          "dimension reduction",
+          "feature selection",
+          "discretization",
+          "concept hierarchy",
+          "data transformation"
+        ],
+        "lessonIds": [
+          "it3190-les-03-data-preprocessing"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-007",
+            "pdfPage": 17,
+            "evidenceType": "SLIDE",
+            "section": "L2: Giảm chiều dữ liệu"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3190-mat-007",
+        "pdfPage": 1,
+        "evidenceType": "SLIDE"
+      }
+    ]
+  },
+  {
+    "id": "it3190-ch-03",
+    "subjectId": "it3190",
+    "order": 3,
+    "code": "CH3",
+    "title": "Hồi quy tuyến tính & Điều chuẩn",
+    "summary": "Hàm hồi quy tuyến tính, hàm mất mát và lỗi thực nghiệm, phương pháp bình phương tối thiểu (OLS), điều chuẩn Ridge (L2) và LASSO (L1) (L3).",
+    "examWeightPercent": 9,
+    "estimatedMinutes": 45,
+    "topics": [
+      {
+        "id": "it3190-tp-ols-regression",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-03",
+        "order": 1,
+        "title": "Mô hình hồi quy tuyến tính & OLS",
+        "summary": "Biểu diễn hàm tuyến tính theo tham số, hàm lỗi bình phương, nghiệm dạng đóng OLS và nhược điểm khi ma trận suy biến hoặc quá khớp.",
+        "examPriority": "CORE",
+        "keywords": [
+          "linear regression",
+          "loss function",
+          "empirical error",
+          "ols",
+          "ordinary least squares",
+          "normal equation",
+          "linear model"
+        ],
+        "lessonIds": [
+          "it3190-les-04-linear-regression-regularization"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-008",
+            "pdfPage": 11,
+            "evidenceType": "SLIDE",
+            "section": "L3: Bình phương tối thiểu (OLS)"
+          }
+        ]
+      },
+      {
+        "id": "it3190-tp-ridge-lasso",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-03",
+        "order": 2,
+        "title": "Điều chuẩn Ridge (L2) & LASSO (L1)",
+        "summary": "Hàm mục tiêu Ridge/LASSO, ảnh hưởng của siêu tham số λ (0 vs ∞), nghiệm dạng đóng Ridge và tính chất chọn đặc trưng thưa (sparse) của LASSO.",
+        "examPriority": "CORE",
+        "keywords": [
+          "ridge regression",
+          "lasso",
+          "l2 regularization",
+          "l1 regularization",
+          "lambda",
+          "feature selection",
+          "shrinkage"
+        ],
+        "lessonIds": [
+          "it3190-les-04-linear-regression-regularization"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-008",
+            "pdfPage": 15,
+            "evidenceType": "SLIDE",
+            "section": "L3: Ridge regression"
+          },
+          {
+            "materialId": "it3190-mat-008",
+            "pdfPage": 21,
+            "evidenceType": "SLIDE",
+            "section": "L3: LASSO & So sánh OLS/Ridge/LASSO"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3190-mat-008",
+        "pdfPage": 1,
+        "evidenceType": "SLIDE"
+      }
+    ]
+  },
+  {
+    "id": "it3190-ch-04",
+    "subjectId": "it3190",
+    "order": 4,
+    "code": "CH4",
+    "title": "Phân cụm dữ liệu",
+    "summary": "Học không giám sát, bài toán phân cụm, thuật toán K-means (bước gán, cập nhật tâm cụm, hội tụ, khoảng cách, ưu/nhược điểm) và Online K-means (L4-5).",
+    "examWeightPercent": 10,
+    "estimatedMinutes": 45,
+    "topics": [
+      {
+        "id": "it3190-tp-kmeans",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-04",
+        "order": 1,
+        "title": "Thuật toán K-means, khoảng cách & Hội tụ",
+        "summary": "Khái niệm cụm, 2 bước lặp của K-means(D, k), tính tâm cụm (centroid), điều kiện dừng, hội tụ về cực trị địa phương và tính tay từng vòng lặp.",
+        "examPriority": "CORE",
+        "keywords": [
+          "clustering",
+          "unsupervised learning",
+          "k-means",
+          "centroid",
+          "euclidean distance",
+          "local minimum",
+          "convergence",
+          "initialization"
+        ],
+        "lessonIds": [
+          "it3190-les-05-kmeans-clustering"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-009",
+            "pdfPage": 9,
+            "evidenceType": "SLIDE",
+            "section": "L4-5: Phương pháp K-means"
+          },
+          {
+            "materialId": "it3190-mat-009",
+            "pdfPage": 14,
+            "evidenceType": "SLIDE",
+            "section": "L4-5: Điều kiện hội tụ & khoảng cách"
+          }
+        ]
+      },
+      {
+        "id": "it3190-tp-online-kmeans",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-04",
+        "order": 2,
+        "title": "Online K-means & Hạn chế phân cụm",
+        "summary": "Nhạy cảm với ngoại lai (outliers), hạt nhân khởi tạo, cần biết trước k, không thích hợp cụm phi lồi và thuật toán Online K-means với tốc độ học η.",
+        "examPriority": "IMPORTANT",
+        "keywords": [
+          "online k-means",
+          "learning rate",
+          "outliers",
+          "initial seeds",
+          "non-convex clusters",
+          "fixed k"
+        ],
+        "lessonIds": [
+          "it3190-les-05-kmeans-clustering"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-009",
+            "pdfPage": 18,
+            "evidenceType": "SLIDE",
+            "section": "L4-5: Nhược điểm K-means"
+          },
+          {
+            "materialId": "it3190-mat-009",
+            "pdfPage": 26,
+            "evidenceType": "SLIDE",
+            "section": "L4-5: Online K-means"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3190-mat-009",
+        "pdfPage": 1,
+        "evidenceType": "SLIDE"
+      }
+    ]
+  },
+  {
+    "id": "it3190-ch-05",
+    "subjectId": "it3190",
+    "order": 5,
+    "code": "CH5",
+    "title": "Đánh giá & Lựa chọn mô hình",
+    "summary": "Phân biệt model evaluation và model selection; các phương pháp Hold-out, Stratified sampling, Repeated hold-out, k-fold CV, LOOCV, Bootstrap; ma trận nhầm lẫn, Accuracy, Precision, Recall và F1 (L6).",
+    "examWeightPercent": 11,
+    "estimatedMinutes": 50,
+    "topics": [
+      {
+        "id": "it3190-tp-validation-methods",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-05",
+        "order": 1,
+        "title": "Chiến lược đánh giá & Lựa chọn mô hình",
+        "summary": "Hold-out, Stratified sampling, Repeated hold-out, k-fold Cross-validation, Leave-one-out (LOOCV), Bootstrap (0.632) và quan hệ giữa model evaluation – model selection.",
+        "examPriority": "CORE",
+        "keywords": [
+          "model assessment",
+          "model selection",
+          "hold-out",
+          "stratified sampling",
+          "cross-validation",
+          "k-fold",
+          "loocv",
+          "bootstrap",
+          "hyperparameter tuning"
+        ],
+        "lessonIds": [
+          "it3190-les-06-model-assessment-metrics"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-010",
+            "pdfPage": 9,
+            "evidenceType": "SLIDE",
+            "section": "L6: Các phương pháp đánh giá"
+          },
+          {
+            "materialId": "it3190-mat-010",
+            "pdfPage": 19,
+            "evidenceType": "SLIDE",
+            "section": "L6: Đánh giá và lựa chọn mô hình"
+          }
+        ]
+      },
+      {
+        "id": "it3190-tp-classification-metrics",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-05",
+        "order": 2,
+        "title": "Ma trận nhầm lẫn, Accuracy, Precision, Recall & F1",
+        "summary": "Tính Accuracy, Error rate, Precision, Recall, F1 (và trung bình macro/micro) từ confusion matrix; chọn độ đo phù hợp khi dữ liệu mất cân bằng lớp.",
+        "examPriority": "CORE",
+        "keywords": [
+          "confusion matrix",
+          "accuracy",
+          "precision",
+          "recall",
+          "f1-score",
+          "imbalanced data",
+          "macro average",
+          "micro average"
+        ],
+        "lessonIds": [
+          "it3190-les-06-model-assessment-metrics"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-010",
+            "pdfPage": 22,
+            "evidenceType": "SLIDE",
+            "section": "L6: Accuracy, Confusion matrix, P/R/F1"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3190-mat-010",
+        "pdfPage": 1,
+        "evidenceType": "SLIDE"
+      }
+    ]
+  },
+  {
+    "id": "it3190-ch-06",
+    "subjectId": "it3190",
+    "order": 6,
+    "code": "CH6",
+    "title": "Phân lớp theo láng giềng gần nhất — k-NN",
+    "summary": "Học lười (lazy/instance-based learning), phi tham số; giải thuật k-NN cho phân lớp và hồi quy; chọn k; hàm khoảng cách (Euclid, Manhattan, Hamming/Minkowski); chuẩn hóa thuộc tính và đánh trọng số (L7).",
+    "examWeightPercent": 9,
+    "estimatedMinutes": 40,
+    "topics": [
+      {
+        "id": "it3190-tp-knn-algorithm",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-06",
+        "order": 1,
+        "title": "Giải thuật k-NN cho phân lớp & hồi quy",
+        "summary": "Đặc điểm phi tham số & học lười (huấn luyện tức thời, dự đoán chậm), ảnh hưởng khi k quá nhỏ vs quá lớn, phân biệt phân lớp (bỏ phiếu) và hồi quy (trung bình).",
+        "examPriority": "CORE",
+        "keywords": [
+          "knn",
+          "k-nearest neighbors",
+          "lazy learning",
+          "non-parametric",
+          "instance-based learning",
+          "majority vote",
+          "overfitting",
+          "underfitting"
+        ],
+        "lessonIds": [
+          "it3190-les-07-knn"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-011",
+            "pdfPage": 8,
+            "evidenceType": "SLIDE",
+            "section": "L7: Giải thuật k-NN"
+          },
+          {
+            "materialId": "it3190-mat-011",
+            "pdfPage": 21,
+            "evidenceType": "SLIDE",
+            "section": "L7: Ưu nhược điểm k-NN"
+          }
+        ]
+      },
+      {
+        "id": "it3190-tp-distance-scaling",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-06",
+        "order": 2,
+        "title": "Hàm khoảng cách, Chuẩn hóa & Trọng số láng giềng",
+        "summary": "Khoảng cách Euclid, Manhattan, Minkowski, Cosine/Hamming; chuẩn hóa miền giá trị thuộc tính (Min-Max / Z-score) và k-NN có trọng số nghịch đảo bình phương khoảng cách.",
+        "examPriority": "CORE",
+        "keywords": [
+          "euclidean",
+          "manhattan",
+          "minkowski",
+          "hamming",
+          "cosine",
+          "feature scaling",
+          "distance weighting"
+        ],
+        "lessonIds": [
+          "it3190-les-07-knn"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-011",
+            "pdfPage": 14,
+            "evidenceType": "SLIDE",
+            "section": "L7: Hàm tính khoảng cách & chuẩn hóa"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3190-mat-011",
+        "pdfPage": 1,
+        "evidenceType": "SLIDE"
+      }
+    ]
+  },
+  {
+    "id": "it3190-ch-07",
+    "subjectId": "it3190",
+    "order": 7,
+    "code": "CH7",
+    "title": "Cây quyết định & Rừng ngẫu nhiên",
+    "summary": "Biểu diễn cây quyết định, thuật toán ID3 (Entropy, Information Gain), thiên vị thuộc tính nhiều giá trị & C4.5 (Gain Ratio), thuộc tính liên tục, cắt tỉa (pruning), cây hồi quy, Bagging và Random Forests (L8).",
+    "examWeightPercent": 10,
+    "estimatedMinutes": 60,
+    "topics": [
+      {
+        "id": "it3190-tp-decision-tree-id3",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-07",
+        "order": 1,
+        "title": "Cây quyết định, ID3, Entropy & Gain Ratio",
+        "summary": "Biểu diễn luật IF-THEN (DNF), Entropy, Information Gain, ví dụ Play Tennis & Buy a computer, tìm kiếm tham lam hill-climbing, thiên vị thuộc tính nhiều giá trị và Gain Ratio (C4.5).",
+        "examPriority": "CORE",
+        "keywords": [
+          "decision tree",
+          "id3",
+          "entropy",
+          "information gain",
+          "gain ratio",
+          "c4.5",
+          "inductive bias",
+          "continuous attributes"
+        ],
+        "lessonIds": [
+          "it3190-les-08-decision-trees-id3"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-012",
+            "pdfPage": 11,
+            "evidenceType": "SLIDE",
+            "section": "L8: Học cây quyết định bằng ID3"
+          },
+          {
+            "materialId": "it3190-mat-012",
+            "pdfPage": 34,
+            "evidenceType": "SLIDE",
+            "section": "L8: Lựa chọn thuộc tính (C4.5)"
+          }
+        ]
+      },
+      {
+        "id": "it3190-tp-pruning-random-forest",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-07",
+        "order": 2,
+        "title": "Cắt tỉa cây, Bagging & Random Forests",
+        "summary": "Overfitting trong cây quyết định, Reduced-error pruning, Rule post-pruning, cây hồi quy và 3 thành phần cốt lõi của Random Forests (Bagging, chọn ngẫu nhiên tập con thuộc tính, không cắt tỉa).",
+        "examPriority": "CORE",
+        "keywords": [
+          "overfitting",
+          "reduced-error pruning",
+          "rule post-pruning",
+          "regression tree",
+          "bagging",
+          "random forest",
+          "ensemble"
+        ],
+        "lessonIds": [
+          "it3190-les-09-random-forests-bagging"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-012",
+            "pdfPage": 27,
+            "evidenceType": "SLIDE",
+            "section": "L8: Overfitting & Pruning"
+          },
+          {
+            "materialId": "it3190-mat-012",
+            "pdfPage": 37,
+            "evidenceType": "SLIDE",
+            "section": "L8: Rừng ngẫu nhiên (Random Forests)"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3190-mat-012",
+        "pdfPage": 1,
+        "evidenceType": "SLIDE"
+      }
+    ]
+  },
+  {
+    "id": "it3190-ch-08",
+    "subjectId": "it3190",
+    "order": 8,
+    "code": "CH8",
+    "title": "Mô hình xác suất & Naive Bayes",
+    "summary": "Sự không chắc chắn, biến ngẫu nhiên, xác suất đồng thời & có điều kiện, độc lập thống kê/có điều kiện, định lý Bayes, phân phối Gaussian & GMM, ước lượng MLE, MAP, Gaussian & Multinomial Naïve Bayes (L9).",
+    "examWeightPercent": 8,
+    "estimatedMinutes": 50,
+    "topics": [
+      {
+        "id": "it3190-tp-probability-bayes",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-08",
+        "order": 1,
+        "title": "Xác suất cơ bản, Độc lập & Định lý Bayes",
+        "summary": "Nguồn gốc bất định, quy tắc tổng – quy tắc nhân, xác suất tiên nghiệm (prior), khả năng (likelihood), hậu nghiệm (posterior), độc lập thống kê vs độc lập có điều kiện.",
+        "examPriority": "CORE",
+        "keywords": [
+          "probability",
+          "uncertainty",
+          "conditional probability",
+          "conditional independence",
+          "bayes theorem",
+          "prior",
+          "likelihood",
+          "posterior"
+        ],
+        "lessonIds": [
+          "it3190-les-10-probabilistic-mle-map-nb"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-013",
+            "pdfPage": 13,
+            "evidenceType": "SLIDE",
+            "section": "L9: Xác suất đồng thời, có điều kiện & Bayes"
+          }
+        ]
+      },
+      {
+        "id": "it3190-tp-mle-map-naive-bayes",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-08",
+        "order": 2,
+        "title": "MLE, MAP, Gaussian & Multinomial Naïve Bayes",
+        "summary": "Phân biệt bài toán học (learning) và suy diễn (inference), ước lượng MLE vs MAP, phân phối chuẩn đơn biến/đa biến và hai bộ phân lớp Naïve Bayes.",
+        "examPriority": "CORE",
+        "keywords": [
+          "mle",
+          "maximum likelihood",
+          "map",
+          "maximum a posteriori",
+          "gaussian naive bayes",
+          "multinomial naive bayes",
+          "inference",
+          "learning"
+        ],
+        "lessonIds": [
+          "it3190-les-10-probabilistic-mle-map-nb"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-013",
+            "pdfPage": 35,
+            "evidenceType": "SLIDE",
+            "section": "L9: Suy diễn MLE & MAP"
+          },
+          {
+            "materialId": "it3190-mat-013",
+            "pdfPage": 39,
+            "evidenceType": "SLIDE",
+            "section": "L9: Gaussian & Multinomial Naïve Bayes"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3190-mat-013",
+        "pdfPage": 1,
+        "evidenceType": "SLIDE"
+      }
+    ]
+  },
+  {
+    "id": "it3190-ch-09",
+    "subjectId": "it3190",
+    "order": 9,
+    "code": "CH9",
+    "title": "Thuật toán EM & Hỗn hợp Gaussian — GMM",
+    "summary": "Mô hình hỗn hợp Gaussian (GMM) với biến ẩn, xây dựng cận dưới log-likelihood, hai bước E-step & M-step của thuật toán EM, hội tụ, hạn chế và so sánh GMM với K-means (L9.1).",
+    "examWeightPercent": 4,
+    "estimatedMinutes": 35,
+    "topics": [
+      {
+        "id": "it3190-tp-gmm-latent",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-09",
+        "order": 1,
+        "title": "Mô hình hỗn hợp Gaussian (GMM) & Biến ẩn",
+        "summary": "Khái niệm biến quan sát vs biến ẩn (latent variable), mật độ hỗn hợp Gaussian, phân cụm mềm (soft clustering) và liên hệ với K-means.",
+        "examPriority": "IMPORTANT",
+        "keywords": [
+          "gmm",
+          "gaussian mixture model",
+          "latent variable",
+          "soft clustering",
+          "responsibility",
+          "mixing coefficient"
+        ],
+        "lessonIds": [
+          "it3190-les-11-em-algorithm-gmm"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-014",
+            "pdfPage": 5,
+            "evidenceType": "SLIDE",
+            "section": "L9.1: GMM và K-means"
+          },
+          {
+            "materialId": "it3190-mat-013",
+            "pdfPage": 30,
+            "evidenceType": "SLIDE",
+            "section": "L9: Mô hình Gaussian hỗn hợp"
+          }
+        ]
+      },
+      {
+        "id": "it3190-tp-em-algorithm",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-09",
+        "order": 2,
+        "title": "Cận dưới & Thuật toán Expectation–Maximization",
+        "summary": "Bất đẳng thức Jensen, hàm cận dưới, hai bước E-step & M-step tổng quát và cho GMM, đảm bảo tăng đơn điệu log-likelihood tới cực đại địa phương.",
+        "examPriority": "IMPORTANT",
+        "keywords": [
+          "em algorithm",
+          "expectation maximization",
+          "e-step",
+          "m-step",
+          "lower bound",
+          "log-likelihood",
+          "local optimum"
+        ],
+        "lessonIds": [
+          "it3190-les-11-em-algorithm-gmm"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-014",
+            "pdfPage": 7,
+            "evidenceType": "SLIDE",
+            "section": "L9.1: Cận dưới & Thuật toán EM"
+          },
+          {
+            "materialId": "it3190-mat-014",
+            "pdfPage": 14,
+            "evidenceType": "SLIDE",
+            "section": "L9.1: EM tổng quát & hội tụ"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3190-mat-014",
+        "pdfPage": 1,
+        "evidenceType": "SLIDE"
+      }
+    ]
+  },
+  {
+    "id": "it3190-ch-10",
+    "subjectId": "it3190",
+    "order": 10,
+    "code": "CH10",
+    "title": "Mạng nơ-ron nhân tạo",
+    "summary": "Cấu trúc nơ-ron, 5 hàm kích hoạt (Hard limit, Threshold logic, Sigmoid, Tanh, ReLU), Perceptron & giới hạn phân tách tuyến tính, Gradient Descent, MLP, lan truyền ngược (Backpropagation) và Momentum (L10).",
+    "examWeightPercent": 9,
+    "estimatedMinutes": 55,
+    "topics": [
+      {
+        "id": "it3190-tp-perceptron-activations",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-10",
+        "order": 1,
+        "title": "Hàm kích hoạt, Perceptron & Gradient Descent",
+        "summary": "Đầu vào tổng net, 5 hàm kích hoạt (đặc biệt lợi ích ReLU vs Sigmoid), quy tắc học & điều kiện hội tụ Perceptron, giới hạn XOR, Batch vs Incremental Gradient Descent.",
+        "examPriority": "CORE",
+        "keywords": [
+          "neural network",
+          "activation function",
+          "sigmoid",
+          "tanh",
+          "relu",
+          "perceptron",
+          "xor",
+          "gradient descent",
+          "learning rate"
+        ],
+        "lessonIds": [
+          "it3190-les-12-neural-networks-backprop"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-004",
+            "pdfPage": 9,
+            "evidenceType": "SLIDE",
+            "section": "L10: Các hàm tác động (kích hoạt)"
+          },
+          {
+            "materialId": "it3190-mat-004",
+            "pdfPage": 20,
+            "evidenceType": "SLIDE",
+            "section": "L10: Perceptron & Gradient descent"
+          }
+        ]
+      },
+      {
+        "id": "it3190-tp-mlp-backprop",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-10",
+        "order": 2,
+        "title": "Mạng MLP, Lan truyền ngược (Backpropagation) & Momentum",
+        "summary": "Kiến trúc mạng nhiều tầng (MLP), tính lan truyền xuôi & ngược sai số delta, cập nhật trọng số với tốc độ học η và quán tính (momentum α), khởi tạo trọng số và chọn số nơ-ron ẩn.",
+        "examPriority": "CORE",
+        "keywords": [
+          "mlp",
+          "backpropagation",
+          "chain rule",
+          "delta rule",
+          "momentum",
+          "hidden layer",
+          "vanishing gradient",
+          "weight initialization"
+        ],
+        "lessonIds": [
+          "it3190-les-12-neural-networks-backprop"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-004",
+            "pdfPage": 29,
+            "evidenceType": "SLIDE",
+            "section": "L10: ANN nhiều tầng & giải thuật lan truyền ngược"
+          },
+          {
+            "materialId": "it3190-mat-004",
+            "pdfPage": 64,
+            "evidenceType": "SLIDE",
+            "section": "L10: Momentum & tham số huấn luyện"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3190-mat-004",
+        "pdfPage": 1,
+        "evidenceType": "SLIDE"
+      }
+    ]
+  },
+  {
+    "id": "it3190-ch-11",
+    "subjectId": "it3190",
+    "order": 11,
+    "code": "CH11",
+    "title": "Máy vector hỗ trợ — SVM",
+    "summary": "Siêu phẳng phân tách & cực đại hóa lề (Hard-margin SVM), tối ưu Lagrange & điều kiện KKT, bài toán đối ngẫu (Dual), Soft-margin SVM (biến nới lỏng ξ_i và hệ số C), SVM phi tuyến và Kernel trick (L11).",
+    "examWeightPercent": 9,
+    "estimatedMinutes": 55,
+    "topics": [
+      {
+        "id": "it3190-tp-hard-soft-svm",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-11",
+        "order": 1,
+        "title": "Hard-margin, Đối ngẫu KKT & Soft-margin SVM",
+        "summary": "Độ rộng lề 2/||w||, vector hỗ trợ (α_i > 0), bài toán gốc & đối ngẫu (Lagrange/KKT), biến nới lỏng ξ_i (phân loại các vùng 0, (0,1), >1) và tác động của siêu tham số C.",
+        "examPriority": "CORE",
+        "keywords": [
+          "svm",
+          "support vector",
+          "hyperplane",
+          "margin",
+          "hard-margin",
+          "soft-margin",
+          "slack variable",
+          "lagrange",
+          "kkt",
+          "dual problem",
+          "regularization c"
+        ],
+        "lessonIds": [
+          "it3190-les-13-svm-kernels"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-005",
+            "pdfPage": 10,
+            "evidenceType": "SLIDE",
+            "section": "L11: Mức lề & bài toán cực đại hóa"
+          },
+          {
+            "materialId": "it3190-mat-005",
+            "pdfPage": 25,
+            "evidenceType": "SLIDE",
+            "section": "L11: Soft-margin SVM & biến nới lỏng"
+          }
+        ]
+      },
+      {
+        "id": "it3190-tp-nonlinear-kernels",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-11",
+        "order": 2,
+        "title": "SVM phi tuyến & Kỹ thuật hàm nhân (Kernel trick)",
+        "summary": "Ánh xạ φ(x) sang không gian nhiều chiều, kernel K(x, z) = φ(x)^T φ(z), định lý Mercer và các hàm nhân thông dụng (Linear, Polynomial, RBF/Gaussian, Sigmoid).",
+        "examPriority": "CORE",
+        "keywords": [
+          "non-linear svm",
+          "kernel trick",
+          "mercer theorem",
+          "polynomial kernel",
+          "rbf kernel",
+          "gaussian kernel",
+          "sigmoid kernel"
+        ],
+        "lessonIds": [
+          "it3190-les-13-svm-kernels"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-005",
+            "pdfPage": 39,
+            "evidenceType": "SLIDE",
+            "section": "L11: Chuyển đổi không gian & Kernel trick"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3190-mat-005",
+        "pdfPage": 1,
+        "evidenceType": "SLIDE"
+      }
+    ]
+  },
+  {
+    "id": "it3190-ch-12",
+    "subjectId": "it3190",
+    "order": 12,
+    "code": "CH12",
+    "title": "Khai phá luật kết hợp",
+    "summary": "Bài toán phân tích giỏ hàng, itemset, support count, support, confidence, tính chất đóng ngược (Apriori), thuật toán Apriori (sinh ứng viên, cắt tỉa, nút thắt cổ chai) và mở rộng CARs (L12).",
+    "examWeightPercent": 7,
+    "estimatedMinutes": 40,
+    "topics": [
+      {
+        "id": "it3190-tp-support-confidence",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-12",
+        "order": 1,
+        "title": "Tập mục phổ biến, Support & Confidence",
+        "summary": "Định nghĩa giao dịch, k-itemset, tổng số hỗ trợ (support count σ), độ hỗ trợ (support), độ tin cậy (confidence), ngưỡng minsup/minconf và bài toán 2 bước.",
+        "examPriority": "CORE",
+        "keywords": [
+          "association rules",
+          "itemset",
+          "support count",
+          "support",
+          "confidence",
+          "frequent itemset",
+          "market basket"
+        ],
+        "lessonIds": [
+          "it3190-les-14-association-rules-apriori"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-006",
+            "pdfPage": 4,
+            "evidenceType": "SLIDE",
+            "section": "L12: Các khái niệm cơ bản"
+          }
+        ]
+      },
+      {
+        "id": "it3190-tp-apriori-cars",
+        "subjectId": "it3190",
+        "chapterId": "it3190-ch-12",
+        "order": 2,
+        "title": "Giải thuật Apriori & Luật kết hợp phân lớp (CARs)",
+        "summary": "Nguyên lý Apriori (anti-monotonicity), bước nối F_{k-1} × F_{k-1} và cắt tỉa (prune), sinh luật từ tập phổ biến, nút thắt cổ chai 2-itemsets, số vòng lặp và mở rộng CARs.",
+        "examPriority": "CORE",
+        "keywords": [
+          "apriori",
+          "apriori principle",
+          "candidate generation",
+          "pruning",
+          "2-itemset bottleneck",
+          "cars",
+          "class association rules"
+        ],
+        "lessonIds": [
+          "it3190-les-14-association-rules-apriori"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3190-mat-006",
+            "pdfPage": 13,
+            "evidenceType": "SLIDE",
+            "section": "L12: Giải thuật Apriori"
+          },
+          {
+            "materialId": "it3190-mat-006",
+            "pdfPage": 26,
+            "evidenceType": "SLIDE",
+            "section": "L12: Class Association Rules (CARs)"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3190-mat-006",
+        "pdfPage": 1,
+        "evidenceType": "SLIDE"
+      }
+    ]
+  }
+]

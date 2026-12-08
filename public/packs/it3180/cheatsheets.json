@@ -1,0 +1,1151 @@
+[
+  {
+    "id": "it3180-cs-final",
+    "subjectId": "it3180",
+    "title": "Tổng ôn Cuối kỳ IT3180 — Toàn bộ 9 Chương (C1–C9)",
+    "subtitle": "Bản in 2 cột mật độ cao theo đúng 59 slide BDP-ELearning HUST: định nghĩa chuẩn, bảng so sánh, công thức, quy trình và bẫy trắc nghiệm.",
+    "printColumnsDefault": 2,
+    "estimatedPrintPages": 4,
+    "updatedAt": "2026-12-09",
+    "groups": [
+      {
+        "id": "it3180-csg-c1",
+        "topicId": "it3180-tp-se-fundamentals",
+        "title": "Chương 1 — Tổng quan Công nghệ phần mềm",
+        "order": 1,
+        "entries": [
+          {
+            "id": "it3180-cse-c1-01",
+            "kind": "DEFINITION",
+            "title": "3 thành phần Phần mềm & Đặc trưng cốt lõi",
+            "body": "**Phần mềm** = Chương trình máy tính + Cấu trúc dữ liệu + Tài liệu liên quan.\n- **Không hao mòn vật lý** (*wear out*), nhưng **thoái hóa** (*deteriorate*) do thay đổi/vá lỗi tích lũy.\n- Được **phát triển** (kỹ nghệ), không phải chế tạo hàng loạt như phần cứng.\n- **Generic** (nhà SX kiểm soát SRS) vs **Customized** (khách hàng kiểm soát SRS).",
+            "sourceRef": {
+              "materialId": "it3180-mat-003",
+              "pdfPage": 5,
+              "section": "C1.1 Software",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c1",
+              "software"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-c1-02",
+            "kind": "TERM",
+            "title": "4 lớp CNPM & 3 pha tổng quát",
+            "body": "**4 lớp (từ nền → đỉnh):** `Quality Focus` (nền tảng) → `Process` → `Methods` → `Tools`.\n**3 pha:** (1) **Định nghĩa (*What*)** → (2) **Phát triển (*How*)** → (3) **Hỗ trợ (*Change* — bảo trì, tốn >60% chi phí)**.",
+            "sourceRef": {
+              "materialId": "it3180-mat-004",
+              "pdfPage": 11,
+              "section": "C1.2 Software Engineering",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c1",
+              "4-layers",
+              "3-phases"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-c1-03",
+            "kind": "PITFALL",
+            "title": "Bẫy định nghĩa CNPM vs Phần mềm",
+            "body": "Đề hỏi *'Đâu KHÔNG phải định nghĩa của CNPM?'* → chọn câu chỉ nói *'tạo ra chương trình máy tính, dữ liệu và tài liệu liên quan'* (đó là định nghĩa **phần mềm**).",
+            "sourceRef": {
+              "materialId": "it3180-mat-004",
+              "pdfPage": 5,
+              "section": "C1.2 Definitions",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c1",
+              "trap"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it3180-csg-c2",
+        "topicId": "it3180-tp-process-models",
+        "title": "Chương 2 — Vòng đời & Mô hình phát triển phần mềm",
+        "order": 2,
+        "entries": [
+          {
+            "id": "it3180-cse-c2-01",
+            "kind": "COMPARISON",
+            "title": "Chọn nhanh Mô hình Quy trình theo từ khóa đề thi",
+            "body": "Đối chiếu 3 tiêu chí: độ ổn định yêu cầu, tốc độ giao bản lõi và mức rủi ro.",
+            "tableData": {
+              "headers": [
+                "Mô hình",
+                "Từ khóa nhận diện / Khi chọn",
+                "Hạn chế chính"
+              ],
+              "rows": [
+                [
+                  "Waterfall",
+                  "Yêu cầu **rõ, ổn định, ít đổi**; tuần tự",
+                  "Khó quay lui; thấy sản phẩm muộn"
+                ],
+                [
+                  "V-Model",
+                  "Gắn mỗi pha dev ↔ 1 cấp độ test",
+                  "Vẫn cứng nhắc khi yêu cầu đổi"
+                ],
+                [
+                  "Prototyping",
+                  "Yêu cầu **mơ hồ**, làm rõ UI với khách",
+                  "Throwaway (bỏ) vs Evolutionary (tiếp tục)"
+                ],
+                [
+                  "Incremental",
+                  "Cần **sản phẩm lõi chạy sớm**, giao theo đợt",
+                  "Cần kiến trúc mở từ đầu"
+                ],
+                [
+                  "RAD",
+                  "Nhanh **60–90 ngày**, tái sử dụng thành phần",
+                  "Dễ **thiếu tài liệu chi tiết**"
+                ],
+                [
+                  "Spiral (Boehm)",
+                  "Dự án **lớn, hướng rủi ro** (*risk-driven*)",
+                  "Tốn kém, cần chuyên gia rủi ro"
+                ]
+              ]
+            },
+            "sourceRef": {
+              "materialId": "it3180-mat-009",
+              "pdfPage": 6,
+              "section": "C2.3 Process Models",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c2",
+              "models"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-c2-02",
+            "kind": "TIP",
+            "title": "Chi phí sửa lỗi & 6 đặc tính ISO/IEC 9126",
+            "body": "- Chi phí sửa lỗi tăng mạnh: **Yêu cầu < Thiết kế < Code < Test << Vận hành/Bảo trì**.\n- **ISO 9126 (6 đặc tính):** *Functionality, Reliability, Usability, Efficiency, Maintainability, Portability* (KHÔNG có 'chi phí thấp').\n- **Tài liệu chính (Pr01):** `SRS` (yêu cầu — What), `SDD` (thiết kế — How), `SPMP` (kế hoạch), `Test Plan`.",
+            "sourceRef": {
+              "materialId": "it3180-mat-008",
+              "pdfPage": 10,
+              "section": "C2.2 ISO 9126",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c2",
+              "iso9126",
+              "docs"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it3180-csg-c3",
+        "topicId": "it3180-tp-scrum-framework",
+        "title": "Chương 3 — Phương pháp Agile & Scrum",
+        "order": 3,
+        "entries": [
+          {
+            "id": "it3180-cse-c3-01",
+            "kind": "DEFINITION",
+            "title": "4 Giá trị Agile Manifesto (2001)",
+            "body": "1. **Cá nhân & tương tác** > quy trình & công cụ\n2. **Phần mềm chạy được** > tài liệu đầy đủ *(thước đo tiến độ chính!)*\n3. **Cộng tác khách hàng** > đàm phán hợp đồng\n4. **Phản hồi với thay đổi** > bám sát kế hoạch\n*Lưu ý:* Vế phải **VẪN có giá trị** — Agile không cấm viết tài liệu hay lập kế hoạch!",
+            "sourceRef": {
+              "materialId": "it3180-mat-012",
+              "pdfPage": 5,
+              "section": "C3.2 Agile Principles",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c3",
+              "agile"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-c3-02",
+            "kind": "COMPARISON",
+            "title": "Khung Scrum 3–3–5 chuẩn (Slide C3.4)",
+            "body": "3 trụ cột: **Minh bạch – Thanh tra – Thích nghi**. Sprint cố định **1–4 tuần**.",
+            "tableData": {
+              "headers": [
+                "Nhóm",
+                "Thành phần & Trọng tâm"
+              ],
+              "rows": [
+                [
+                  "3 Vai trò",
+                  "**PO** (1 người, tối đa giá trị, sở hữu Product Backlog, *duy nhất hủy Sprint*); **SM** (phục vụ, gỡ trở ngại, bảo vệ nhóm); **Dev Team** (3–9 người, tự tổ chức, sở hữu Sprint Backlog)"
+                ],
+                [
+                  "3 Tạo tác",
+                  "**Product Backlog** (ưu tiên bởi PO); **Sprint Backlog** (Dev); **Increment** (đạt *Definition of Done*)"
+                ],
+                [
+                  "5 Sự kiện",
+                  "**Sprint** (1–4w); **Planning** (≤8h); **Daily Scrum** (**15 phút**/ngày); **Review** (≤4h — **Sản phẩm**); **Retrospective** (≤3h — **Quy trình**)"
+                ]
+              ]
+            },
+            "sourceRef": {
+              "materialId": "it3180-mat-014",
+              "pdfPage": 12,
+              "section": "C3.4 Scrum Process",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c3",
+              "scrum"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-c3-03",
+            "kind": "TIP",
+            "title": "User Story (INVEST) & Burndown Chart",
+            "body": "- Mẫu: *Là một [vai trò], tôi muốn [chức năng] để [lợi ích]*; tiêu chí **INVEST**.\n- **Burndown Chart:** trục Y = **việc còn lại** (Story Points). Đường thực tế **trên** đường lý tưởng = **chậm tiến độ**; **dưới** = **vượt tiến độ**.",
+            "sourceRef": {
+              "materialId": "it3180-mat-002",
+              "pdfPage": 5,
+              "section": "Pr02 Agile Board",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c3",
+              "burndown"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it3180-csg-c4",
+        "topicId": "it3180-tp-project-planning",
+        "title": "Chương 4 — Quản lý dự án & Rủi ro",
+        "order": 4,
+        "entries": [
+          {
+            "id": "it3180-cse-c4-01",
+            "kind": "TERM",
+            "title": "5 nhóm quy trình PMBOK & WBS",
+            "body": "**5 nhóm:** Initiating → Planning → Executing → **Monitoring & Controlling** *(xuyên suốt, kiểm soát thay đổi & sai lệch)* → Closing.\n**WBS:** *Work Package* nằm ở **mức thấp nhất (Lowest level)**.",
+            "sourceRef": {
+              "materialId": "it3180-mat-016",
+              "pdfPage": 12,
+              "section": "C4.2 PM Processes",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c4",
+              "pmbok",
+              "wbs"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-c4-02",
+            "kind": "FORMULA",
+            "title": "CPM (Đường găng) & PERT 3 điểm",
+            "body": "Đường găng (**Critical Path**) là đường **DÀI NHẤT** (tổng thời gian tối thiểu dự án), mọi nút trên đường găng có $\\text{Slack} = 0$. Đánh số ngày từ 1 (slide C4.3): $EF = ES + d - 1$; mốc từ 0: $EF = ES + d$.",
+            "latex": "\\text{Slack} = LS - ES = LF - EF, \\qquad t_E = \\frac{O + 4M + P}{6}",
+            "sourceRef": {
+              "materialId": "it3180-mat-017",
+              "pdfPage": 23,
+              "section": "C4.3 CPM",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c4",
+              "cpm",
+              "pert"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-c4-03",
+            "kind": "FORMULA",
+            "title": "Mức phơi nhiễm rủi ro & 4 kiểu ứng phó",
+            "body": "**Quy trình 5 bước:** Lập KH → Xác định → Phân tích → Lập KH ứng phó → Giám sát.\n**4 ứng phó (C4.4 tr. 17–18):** **Avoid** (bỏ/đổi yêu cầu, dùng công nghệ quen), **Transfer** (mua sẵn, thuê ngoài, bảo hiểm), **Mitigate** (đào tạo, prototype để giảm $P/I$), **Accept** (lập quỹ dự phòng).",
+            "latex": "RE = P \\times I",
+            "sourceRef": {
+              "materialId": "it3180-mat-018",
+              "pdfPage": 17,
+              "section": "C4.4 Risk Response",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c4",
+              "risk"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3180-csg-c5",
+        "topicId": "it3180-tp-version-control",
+        "title": "Chương 5 — Quản lý cấu hình (SCM) & Git",
+        "order": 5,
+        "entries": [
+          {
+            "id": "it3180-cse-c5-01",
+            "kind": "DEFINITION",
+            "title": "SCI, Baseline, CCB & 4 hoạt động SCM",
+            "body": "- **SCI:** mã nguồn + tài liệu SRS/SDD + test + script build (không chỉ code!).\n- **Baseline:** mốc đã rà soát & phê duyệt chính thức; đổi phải qua **CCB**.\n- **4 nhiệm vụ:** Nhận diện → Kiểm soát thay đổi/phiên bản → Báo cáo trạng thái → Kiểm toán cấu hình.\n- **Revision** (tuần tự theo thời gian) vs **Variant** (song song nhiều môi trường).",
+            "sourceRef": {
+              "materialId": "it3180-mat-019",
+              "pdfPage": 16,
+              "section": "C5.1 SCM Concepts",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c5",
+              "scm",
+              "baseline"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-c5-02",
+            "kind": "FORMULA",
+            "title": "SemVer, CVCS vs DVCS & CI/CD",
+            "body": "- **MAJOR:** thay đổi lớn **mất tương thích ngược**; **MINOR:** thêm tính năng **tương thích ngược**; **PATCH:** sửa lỗi (nhớ reset số bên phải về 0!).\n- **DVCS (Git):** mỗi máy có toàn bộ lịch sử, làm offline, không SPOF (vs **CVCS/SVN** server trung tâm).\n- **CI/CD:** tự động hóa tích hợp, kiểm thử và triển khai.",
+            "latex": "\\text{MAJOR}.\\text{MINOR}.\\text{PATCH}",
+            "sourceRef": {
+              "materialId": "it3180-mat-021",
+              "pdfPage": 22,
+              "section": "C5.3 Versioning",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c5",
+              "semver",
+              "git"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-c5-03",
+            "kind": "TIP",
+            "title": "Lệnh Git thiết yếu & `.gitignore`",
+            "body": "`Working` $\\xrightarrow{\\texttt{git add}}$ `Staging` $\\xrightarrow{\\texttt{git commit}}$ `Local Repo` $\\xrightarrow{\\texttt{git push}}$ `Remote`.",
+            "codeBlock": {
+              "language": "bash",
+              "code": "git status        # xem untracked/modified/staged\ngit log -p        # lịch sử commit KÈM diff chi tiết\ngit fetch         # tải remote về, KHÔNG tự merge\ngit pull          # = git fetch + git merge\n# .gitignore: khai báo file/thư mục KHÔNG để Git theo dõi"
+            },
+            "sourceRef": {
+              "materialId": "it3180-mat-022",
+              "pdfPage": 16,
+              "section": "C5.4 Git Commands",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c5",
+              "git"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it3180-csg-c6",
+        "topicId": "it3180-tp-use-case-modeling",
+        "title": "Chương 6 — Kỹ nghệ yêu cầu & Mô hình hóa UML2",
+        "order": 6,
+        "entries": [
+          {
+            "id": "it3180-cse-c6-01",
+            "kind": "DEFINITION",
+            "title": "FR vs NFR & Quy trình RE",
+            "body": "- **FR:** hệ thống **làm gì** (chức năng/dịch vụ). **NFR:** làm **tốt thế nào / ràng buộc** (hiệu năng, bảo mật, bảo trì, khả chuyển, pháp lý — chia 3 nhóm: *Product / Organizational / External*). NFR phải **đo lường được**.\n- **5 bước RE:** Khả thi → Thu thập (*Elicitation*) → Phân tích & thương lượng → Đặc tả (**SRS**) → Thẩm định (*Validation*) + Quản lý yêu cầu.",
+            "sourceRef": {
+              "materialId": "it3180-mat-023",
+              "pdfPage": 18,
+              "section": "C6.1 RE Classification",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c6",
+              "fr-nfr",
+              "srs"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-c6-02",
+            "kind": "COMPARISON",
+            "title": "4 Quy tắc vàng Biểu đồ Use Case UML2 (SIÊU TRỌNG TÂM!)",
+            "body": "Mẹo tìm tập UC của Actor `T`: **Actor đi LÊN (lấy cha), Use Case đi XUỐNG (lấy con)**!",
+            "tableData": {
+              "headers": [
+                "Quan hệ",
+                "Chiều mũi tên",
+                "Ngữ nghĩa UML2 chuẩn"
+              ],
+              "rows": [
+                [
+                  "`<<include>>`",
+                  "**Base $\\dashrightarrow$ Included**",
+                  "**BẮT BUỘC** gọi Included mỗi khi Base chạy"
+                ],
+                [
+                  "`<<extend>>`",
+                  "**Extending $\\dashrightarrow$ Base**",
+                  "**TÙY CHỌN** chèn vào Base tại *extension point* (KHÔNG phải kế thừa!)"
+                ],
+                [
+                  "Actor `C —▷ B`",
+                  "Con $\\longrightarrow$ Cha (△ rỗng)",
+                  "`C` kế thừa mọi association của `B` (**B KHÔNG kế thừa C!**)"
+                ],
+                [
+                  "UC `Y —▷ X`",
+                  "Con $\\longrightarrow$ Cha (△ rỗng)",
+                  "Actor nối `X` giao tiếp được với `Y` (chuyên biệt hóa)"
+                ]
+              ]
+            },
+            "sourceRef": {
+              "materialId": "it3180-mat-027",
+              "pdfPage": 24,
+              "section": "C6.5 Use Case UML2",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c6",
+              "uml2",
+              "use-case"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-c6-03",
+            "kind": "PITFALL",
+            "title": "3 luật cấm DFD & Fork/Join trong Activity Diagram",
+            "body": "- **DFD:** mọi mũi tên (*Data Flow*) **phải chạm ≥ 1 Process**! CẤM: `Entity→Entity`, `Store→Store`, `Entity↔Store` trực tiếp. *Data Store* chỉ lưu trữ, không tự xử lý. Không biểu diễn vòng lặp/rẽ nhánh!\n- **Activity Diagram:** **Hình thoi** = `Decision/Merge` (1 nhánh điều kiện); **Thanh đậm** = `Fork/Join` (**chạy song song đồng thời**, Join đợi đủ tất cả nhánh); **Swimlane** = phân làn trách nhiệm.",
+            "sourceRef": {
+              "materialId": "it3180-mat-026",
+              "pdfPage": 7,
+              "section": "C6.4 DFD & C6.6 Activity",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c6",
+              "dfd",
+              "activity"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3180-csg-c7",
+        "topicId": "it3180-tp-architecture-design",
+        "title": "Chương 7 — Thiết kế phần mềm, Kiến trúc & Giao diện UI",
+        "order": 7,
+        "entries": [
+          {
+            "id": "it3180-cse-c7-01",
+            "kind": "DEFINITION",
+            "title": "High Cohesion – Low Coupling & 4 dấu hiệu thiết kế xấu",
+            "body": "- **Cohesion (TRONG mô-đun — càng CAO càng tốt):** `Functional` *(tốt nhất)* > `Sequential` > `Communicational` > `Procedural` > `Temporal` > `Logical` > `Coincidental` *(tệ nhất)*.\n- **Coupling (GIỮA mô-đun — càng THẤP càng tốt):** `Data` *(tốt nhất)* < `Stamp` < `Control` < `External` < `Common` *(biến toàn cục)* < `Content` *(tệ nhất)*.\n- **4 Design Smells:** **Rigidity** (khó sửa dây chuyền), **Fragility** (sửa 1 nơi **vỡ/lỗi nơi khác**), **Immobility** (khó tái sử dụng), **Viscosity** (làm đúng khó hơn làm tắt).",
+            "sourceRef": {
+              "materialId": "it3180-mat-033",
+              "pdfPage": 18,
+              "section": "C7.2 Cohesion & Coupling",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c7",
+              "cohesion",
+              "coupling"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-c7-02",
+            "kind": "COMPARISON",
+            "title": "UML Class Relations & Kiến trúc phần mềm",
+            "body": "Đầu hình thoi đặt ở phía **TOÀN THỂ (Whole)**: `Whole ◇— Part` (**Aggregation**, Part sống độc lập) vs `Whole ◆— Part` (**Composition**, Whole chết → Part chết theo!).",
+            "tableData": {
+              "headers": [
+                "Kiểu kiến trúc",
+                "Đặc điểm nhận diện nhanh"
+              ],
+              "rows": [
+                [
+                  "Layered",
+                  "Tầng trên chỉ gọi tầng liền dưới; dễ bảo trì từng tầng"
+                ],
+                [
+                  "MVC",
+                  "Model (dữ liệu/logic) – View (hiển thị) – Controller (điều phối input)"
+                ],
+                [
+                  "Repository",
+                  "1 CSDL trung tâm dùng chung (SPOF, khó đổi schema)"
+                ],
+                [
+                  "Pipe-and-Filter",
+                  "Luồng dữ liệu qua các Filter độc lập (compiler, batch)"
+                ],
+                [
+                  "Client–Server",
+                  "Phân tán dịch vụ qua mạng; server dễ quá tải"
+                ]
+              ]
+            },
+            "sourceRef": {
+              "materialId": "it3180-mat-034",
+              "pdfPage": 10,
+              "section": "C7.3 Architecture",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c7",
+              "architecture",
+              "uml-class"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-c7-03",
+            "kind": "TIP",
+            "title": "3 Quy tắc vàng UI & Phân biệt Mẫu thử",
+            "body": "- **3 quy tắc vàng:** (1) Đặt người dùng làm trung tâm/kiểm soát, (2) Giảm tải bộ nhớ người dùng, (3) Giao diện **nhất quán** *(Bẫy: 'tương tác đa dạng' KHÔNG phải!).*\n- **Usability:** hiệu quả + năng suất + sự hài lòng.\n- **Vùng mắt dễ thấy nhất:** góc **trên–trái** (mẫu F/Z). **Gestalt:** *Proximity, Similarity, Closure*.\n- **Wireframe** (khung dây, bố cục) → **Mockup** (tĩnh, đủ màu/nhãn) → **Prototype** (**có tương tác**).",
+            "sourceRef": {
+              "materialId": "it3180-mat-036",
+              "pdfPage": 6,
+              "section": "C7.5 UI Design",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c7",
+              "ui",
+              "prototype"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3180-csg-c8",
+        "topicId": "it3180-tp-refactoring",
+        "title": "Chương 8 — Xây dựng phần mềm & Refactoring",
+        "order": 8,
+        "entries": [
+          {
+            "id": "it3180-cse-c8-01",
+            "kind": "DEFINITION",
+            "title": "Coding Style, DRY/KISS/YAGNI & Refactoring",
+            "body": "- **Comment tốt:** giải thích **Tại sao (*Why*)**, không lặp lại code hiển nhiên.\n- **DRY** (không lặp code), **KISS** (đơn giản), **YAGNI** (không code thứ chưa cần).\n- **Refactoring:** cải thiện **cấu trúc bên trong**, **KHÔNG đổi hành vi bên ngoài** (bắt buộc chạy Unit Test trước & sau!).\n- **Code Review:** do **người/nhóm KHÁC tác giả** thực hiện.",
+            "sourceRef": {
+              "materialId": "it3180-mat-042",
+              "pdfPage": 6,
+              "section": "C8.3 Refactoring",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c8",
+              "refactoring",
+              "code-review"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-c8-02",
+            "kind": "TERM",
+            "title": "Code Smells hay thi (Martin Fowler)",
+            "body": "*Duplicated Code* → Extract Method; *Long Method* → Extract Method; *Large Class* → Extract Class; *Long Parameter List* → Parameter Object; *Feature Envy* → Move Method; *Dead Code* → xóa bỏ (Git đã lưu); *Magic Number* → Symbolic Constant.",
+            "sourceRef": {
+              "materialId": "it3180-mat-042",
+              "pdfPage": 12,
+              "section": "C8.3 Code Smells",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c8",
+              "code-smell"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it3180-csg-c9",
+        "topicId": "it3180-tp-whitebox-testing",
+        "title": "Chương 9 — SQA, Kiểm thử (Trắng/Đen) & Bảo trì",
+        "order": 9,
+        "entries": [
+          {
+            "id": "it3180-cse-c9-01",
+            "kind": "COMPARISON",
+            "title": "V&V, Error/Fault/Failure, Cấp độ test, Stub vs Driver",
+            "body": "**Nguyên lý Dijkstra:** Test chỉ chứng minh **có lỗi**, không chứng minh **hết lỗi**!",
+            "tableData": {
+              "headers": [
+                "Cặp / Khái niệm",
+                "Tóm tắt chính xác"
+              ],
+              "rows": [
+                [
+                  "Verification vs Validation",
+                  "**Verification:** đúng đặc tả (*product right*); **Validation:** đúng nhu cầu khách (*right product*)"
+                ],
+                [
+                  "Error → Fault → Failure",
+                  "**Error** (sai lầm người) → **Fault/Bug** (lỗi trong mã) → **Failure** (sai lệch khi chạy)"
+                ],
+                [
+                  "Integration: Stub vs Driver",
+                  "**Top-down** dùng **Stub** (giả con); **Bottom-up** dùng **Driver** (giả cha)"
+                ],
+                [
+                  "Alpha vs Beta",
+                  "**Alpha:** tại hãng phát triển (có giám sát); **Beta:** tại môi trường khách hàng thật"
+                ],
+                [
+                  "Regression Testing",
+                  "Chạy lại test cũ **sau khi sửa/nâng cấp** để đảm bảo không hỏng tính năng cũ"
+                ]
+              ]
+            },
+            "sourceRef": {
+              "materialId": "it3180-mat-044",
+              "pdfPage": 8,
+              "section": "C9.1 V-Model & SQA",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c9",
+              "vv",
+              "levels"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-c9-02",
+            "kind": "FORMULA",
+            "title": "Hộp trắng: McCabe Cyclomatic & Quan hệ bao phủ",
+            "body": "Độ mạnh: **Path** $\\supseteq$ **Branch (C1)** $\\supseteq$ **Statement (C0)** (`100%` Branch ⇒ `100%` Statement, chiều ngược **SAI** khi `if` khuyết `else`!). $k$ lệnh `if` nối tiếp ⇒ tối đa $2^k$ đường dẫn.",
+            "latex": "V(G) = E - N + 2 = P + 1 = R",
+            "sourceRef": {
+              "materialId": "it3180-mat-045",
+              "pdfPage": 11,
+              "section": "C9.2–C9.3 Whitebox",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c9",
+              "whitebox",
+              "cyclomatic"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-c9-03",
+            "kind": "FORMULA",
+            "title": "Hộp đen: EP & BVA (4n+1 / 6n+1)",
+            "body": "- **EP:** chia miền hợp lệ & không hợp lệ; mỗi test không hợp lệ chỉ thử **1 biến sai** (tránh che lỗi).\n- **BVA:** test `min-, min, min+, nom, max-, max, max+` bắt lỗi `<` vs `<=`.",
+            "latex": "T_{\\text{BVA}} = 4n + 1, \\qquad T_{\\text{Robust}} = 6n + 1",
+            "sourceRef": {
+              "materialId": "it3180-mat-048",
+              "pdfPage": 10,
+              "section": "C9.5 Blackbox EP/BVA",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c9",
+              "blackbox",
+              "ep",
+              "bva"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-c9-04",
+            "kind": "TERM",
+            "title": "4 Hình thái Bảo trì phần mềm (Slide C9.8 tr. 7–10)",
+            "body": "1. **Corrective** (sửa lỗi bug)\n2. **Adaptive** (thích nghi OS/phần cứng/CSDL/luật mới)\n3. **Perfective** (thêm tính năng, tối ưu hiệu năng — **tốn nhiều chi phí nhất ~50–65%!**)\n4. **Preventive** (tái cấu trúc, tránh lỗi tương lai).",
+            "sourceRef": {
+              "materialId": "it3180-mat-051",
+              "pdfPage": 7,
+              "section": "C9.8 Maintenance",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "c9",
+              "maintenance"
+            ],
+            "highYield": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "it3180-cs-formulas-diagrams",
+    "subjectId": "it3180",
+    "title": "Sổ tay Công thức, Bài toán CPM/CFG/BVA & Đọc sơ đồ UML2",
+    "subtitle": "Tổng hợp toàn bộ công thức tính tay, mẫu mã kiểm thử trên slide và hình minh họa thực tế hay ra thi cuối kỳ IT3180.",
+    "printColumnsDefault": 2,
+    "estimatedPrintPages": 2,
+    "updatedAt": "2026-12-09",
+    "groups": [
+      {
+        "id": "it3180-csg-math-pm",
+        "topicId": "it3180-tp-project-planning",
+        "title": "1. Công thức Quản lý dự án & Rủi ro (C4)",
+        "order": 1,
+        "entries": [
+          {
+            "id": "it3180-cse-m-01",
+            "kind": "FORMULA",
+            "title": "Ước lượng ngày công chức năng (Slide C4.3 tr. 20)",
+            "body": "Hệ số 6 khâu: PT (`0.5`) + TK (`1`) + Code FE (`2`) + Test FE (`1`) + Code BE (`2`) + Test BE (`1`) = **`7.5`**. Ví dụ: $C=4, P=2 \\Rightarrow 15$ man-days.",
+            "latex": "E_{\\text{total}} = 7.5 \\cdot \\frac{C}{P}",
+            "sourceRef": {
+              "materialId": "it3180-mat-017",
+              "pdfPage": 20,
+              "section": "C4.3 Effort Table",
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-m-02",
+            "kind": "ALGORITHM",
+            "title": "Quy trình 3 bước tính CPM & Rút ngắn lịch trình",
+            "body": "1. **Lượt xuôi:** $ES = \\max(EF_{\\text{trước}}) + 1$ *(ngày từ 1)* hoặc $\\max(EF_{\\text{trước}})$ *(mốc từ 0)*.\n2. **Lượt ngược:** $LF = \\min(LS_{\\text{sau}}) - 1$ *(hoặc $\\min(LS_{\\text{sau}})$)*.\n3. **Đường găng:** nối các nút có $\\text{Slack} = LS - ES = 0$. Khi rút ngắn 1 tác vụ găng, **phải tính lại TẤT CẢ nhánh** phòng nhánh phụ trở thành đường găng mới!",
+            "figureRef": {
+              "id": "it3180-fig-m80-p05-01",
+              "src": "/figures/it3180/it3180-fig-m80-p05-01.png",
+              "alt": "Mạng PERT/CPM đề mẫu 20252",
+              "caption": "Mẫu mạng PERT/CPM trong đề mẫu 20252 (`it3180-mat-080`, tr. 5).",
+              "kind": "CHART",
+              "isDerivative": false,
+              "hasOriginalAnswerMarkings": false,
+              "width": 636,
+              "height": 376,
+              "sourceRef": {
+                "materialId": "it3180-mat-080",
+                "pdfPage": 5,
+                "section": "Minh họa từ Công nghệ phần mềm - đề mẫu kì 20252.pdf",
+                "evidenceType": "DIAGRAM"
+              }
+            },
+            "sourceRef": {
+              "materialId": "it3180-mat-017",
+              "pdfPage": 23,
+              "section": "C4.3 CPM",
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-m-03",
+            "kind": "FORMULA",
+            "title": "Kỳ vọng PERT, Độ lệch chuẩn & Risk Exposure",
+            "body": "Xếp hạng rủi ro theo tích $RE = P \\times I$, **không** xếp theo riêng $P$ hay riêng $I$.",
+            "latex": "t_E = \\frac{O + 4M + P}{6},\\quad \\sigma = \\frac{P - O}{6},\\quad RE = P \\times I",
+            "sourceRef": {
+              "materialId": "it3180-mat-018",
+              "pdfPage": 14,
+              "section": "C4.4 Risk Analysis",
+              "evidenceType": "SLIDE"
+            }
+          }
+        ]
+      },
+      {
+        "id": "it3180-csg-math-test",
+        "topicId": "it3180-tp-whitebox-testing",
+        "title": "2. Công thức Kiểm thử Hộp trắng & Hộp đen (C9)",
+        "order": 2,
+        "entries": [
+          {
+            "id": "it3180-cse-t-01",
+            "kind": "FORMULA",
+            "title": "3 cách tính nhanh McCabe Cyclomatic Complexity",
+            "body": "- Đếm cạnh/đỉnh: $E - N + 2$\n- Đếm nút điều kiện nhị phân: $P + 1$\n- Đếm miền kín + **1 miền ngoài**: $R$\n- Hàm `giamgia(tv, km)`: Stmt = **2**, Branch = **2**, Path = **4** ($2^2$).",
+            "latex": "V(G) = E - N + 2 = P + 1 = R",
+            "figureRef": {
+              "id": "it3180-fig-m61-p193-01",
+              "src": "/figures/it3180/it3180-fig-m61-p193-01.png",
+              "alt": "CFG hàm kq(qt, ck)",
+              "caption": "CFG mẫu hàm xét đạt môn (`it3180-mat-061`, tr. 193).",
+              "kind": "CHART",
+              "isDerivative": false,
+              "hasOriginalAnswerMarkings": false,
+              "width": 433,
+              "height": 429,
+              "sourceRef": {
+                "materialId": "it3180-mat-061",
+                "pdfPage": 193,
+                "section": "Minh họa từ Công-nghệ-phần-mềm-quiz-LMS-kì-20242-VN.pdf",
+                "evidenceType": "DIAGRAM"
+              }
+            },
+            "sourceRef": {
+              "materialId": "it3180-mat-047",
+              "pdfPage": 18,
+              "section": "C9.4 kq(qt, ck)",
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-t-02",
+            "kind": "FORMULA",
+            "title": "Tỷ lệ bao phủ & Số ca BVA / Worst-case",
+            "body": "Ví dụ $n = 2$ biến: BVA chuẩn $= 9$, Robust $= 13$, Worst-case $= 25$.",
+            "latex": "T_{\\text{BVA}} = 4n+1,\\; T_{\\text{Robust}} = 6n+1,\\; T_{\\text{WC}} = 5^n,\\; N_{\\text{paths}} = 2^k",
+            "sourceRef": {
+              "materialId": "it3180-mat-048",
+              "pdfPage": 14,
+              "section": "C9.5–C9.6 Blackbox",
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-t-03",
+            "kind": "ALGORITHM",
+            "title": "Checklist thiết kế test `kq(qt, ck)` tránh bị chặn nhánh sớm",
+            "body": "Với `if` lồng nhau (`else if`), test nhánh sâu phải làm **tất cả điều kiện phía trên sai (`False`)**!",
+            "codeBlock": {
+              "language": "c",
+              "code": "bool kq(float qt, float ck) {\n  if ((qt * 0.3 + ck * 0.7) < 4) return false; // TC1: <2, 3> -> 2.7 < 4\n  else if (qt < 3 || ck < 3)     return false; // TC2: <2, 8> -> 6.2>=4, qt<3!\n  else                           return true;  // TC3: <7, 6> -> 6.3>=4\n}"
+            },
+            "sourceRef": {
+              "materialId": "it3180-mat-047",
+              "pdfPage": 18,
+              "section": "C9.4 Ex1",
+              "evidenceType": "SLIDE"
+            }
+          }
+        ]
+      },
+      {
+        "id": "it3180-csg-uml-rules",
+        "topicId": "it3180-tp-use-case-modeling",
+        "title": "3. Sơ đồ mũi tên UML2 (Use Case & Class)",
+        "order": 3,
+        "entries": [
+          {
+            "id": "it3180-cse-u-01",
+            "kind": "DIAGRAM",
+            "title": "So sánh trực quan `<<include>>` vs `<<extend>>`",
+            "body": "- `A --<<include>>--> B`: chạy `A` **bắt buộc** chạy `B`.\n- `Z --<<extend>>--> X`: chạy `X` **có thể** chạy `Z` (mũi tên hướng về **Base `X`**!).",
+            "figureRef": {
+              "id": "it3180-fig-m80-p01-01",
+              "src": "/figures/it3180/it3180-fig-m80-p01-01.png",
+              "alt": "Sơ đồ Use Case UML2 đề mẫu 20252",
+              "caption": "Kiểm tra: Actor con kế thừa cha (`C —▷ B`); Actor nối UC cha gọi được UC con (`Y —▷ X`).",
+              "kind": "UML_DIAGRAM",
+              "isDerivative": false,
+              "hasOriginalAnswerMarkings": false,
+              "width": 268,
+              "height": 182,
+              "sourceRef": {
+                "materialId": "it3180-mat-080",
+                "pdfPage": 1,
+                "section": "Minh họa từ Công nghệ phần mềm - đề mẫu kì 20252.pdf",
+                "evidenceType": "DIAGRAM"
+              }
+            },
+            "sourceRef": {
+              "materialId": "it3180-mat-027",
+              "pdfPage": 24,
+              "section": "C6.5 Use Case",
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3180-cse-u-02",
+            "kind": "DIAGRAM",
+            "title": "Quy tắc đọc đầu hình thoi Class Diagram",
+            "body": "`Whole ◇— Part` (Aggregation: sống độc lập) vs `Whole ◆— Part` (Composition: xóa Whole → xóa Part). Luôn đặt `◇`/`◆` ở phía **Whole**!",
+            "figureRef": {
+              "id": "it3180-fig-m60-p03-01",
+              "src": "/figures/it3180/it3180-fig-m60-p03-01.png",
+              "alt": "Biểu đồ lớp A và B",
+              "caption": "Đọc đúng vai trò Whole–Part (`it3180-mat-060`, tr. 3).",
+              "kind": "UML_DIAGRAM",
+              "isDerivative": false,
+              "hasOriginalAnswerMarkings": false,
+              "width": 306,
+              "height": 102,
+              "sourceRef": {
+                "materialId": "it3180-mat-060",
+                "pdfPage": 3,
+                "section": "Minh họa từ Công-nghệ-phần-mềm-giữa-kì-20242.pdf",
+                "evidenceType": "DIAGRAM"
+              }
+            },
+            "sourceRef": {
+              "materialId": "it3180-mat-033",
+              "pdfPage": 22,
+              "section": "C7.2 OO Design",
+              "evidenceType": "SLIDE"
+            }
+          }
+        ]
+      },
+      {
+        "id": "it3180-csg-brooks-semver",
+        "topicId": "it3180-tp-version-control",
+        "title": "4. Kênh giao tiếp nhóm & SemVer",
+        "order": 4,
+        "entries": [
+          {
+            "id": "it3180-cse-b-01",
+            "kind": "FORMULA",
+            "title": "Số kênh giao tiếp (Định luật Brooks)",
+            "body": "Nhóm $n$ người tăng từ $5 \\to 10$ người làm số kênh giao tiếp vọt từ $10 \\to 45$ (**tăng 4.5 lần**!).",
+            "latex": "K = \\frac{n(n - 1)}{2}",
+            "sourceRef": {
+              "materialId": "it3180-mat-015",
+              "pdfPage": 5,
+              "section": "C4.1 Team Communication",
+              "evidenceType": "SLIDE"
+            }
+          },
+          {
+            "id": "it3180-cse-b-02",
+            "kind": "TIP",
+            "title": "Đổi số phiên bản SemVer `2.4.1`",
+            "body": "• Vá lỗi → `2.4.2` (`PATCH+1`)\n• Thêm API mới tương thích ngược → `2.5.0` (`MINOR+1, PATCH=0`)\n• Đổi/xóa API mất tương thích ngược → `3.0.0` (`MAJOR+1, MINOR=0, PATCH=0`).",
+            "sourceRef": {
+              "materialId": "it3180-mat-021",
+              "pdfPage": 22,
+              "section": "C5.3 Versioning",
+              "evidenceType": "SLIDE"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "it3180-cs-confusables-traps",
+    "subjectId": "it3180",
+    "title": "20 Cặp khái niệm dễ nhầm & Bẫy trắc nghiệm IT3180",
+    "subtitle": "Ôn cấp tốc 15 phút trước giờ thi — tập trung đúng các câu học sinh hay mất điểm nhất trong đề cuối kỳ & quiz nhiều lựa chọn.",
+    "printColumnsDefault": 1,
+    "estimatedPrintPages": 2,
+    "updatedAt": "2026-12-09",
+    "groups": [
+      {
+        "id": "it3180-csg-conf-1",
+        "topicId": "it3180-tp-process-models",
+        "title": "Phần 1 — Quy trình, Agile/Scrum, PM & SCM (C1–C5)",
+        "order": 1,
+        "entries": [
+          {
+            "id": "it3180-cse-cf-01",
+            "kind": "COMPARISON",
+            "title": "10 cặp dễ nhầm nhất Chương 1–5",
+            "body": "Đọc kỹ 1 từ khóa phân biệt ở giữa mỗi cặp!",
+            "tableData": {
+              "headers": [
+                "#",
+                "Khái niệm A",
+                "Khái niệm B",
+                "Điểm phân biệt chí mạng"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "Hao mòn vật lý (Wear out)",
+                  "Thoái hóa (Deteriorate)",
+                  "Phần mềm **KHÔNG** hao mòn vật lý, chỉ **thoái hóa** do thay đổi"
+                ],
+                [
+                  "2",
+                  "Generic Product",
+                  "Customized Product",
+                  "**Ai kiểm soát SRS:** Nhà SX (*Generic*) vs Khách hàng (*Customized*)"
+                ],
+                [
+                  "3",
+                  "Throwaway Prototype",
+                  "Evolutionary Prototype",
+                  "Khám phá yêu cầu mơ hồ rồi **bỏ** vs **nâng cấp trực tiếp** thành sản phẩm"
+                ],
+                [
+                  "4",
+                  "Incremental",
+                  "Iterative",
+                  "Giao từng **mảnh hoàn chỉnh** nối tiếp vs tinh chỉnh **toàn bộ** nhiều vòng"
+                ],
+                [
+                  "5",
+                  "Product Owner",
+                  "Scrum Master",
+                  "PO quản **Product Backlog** & hủy Sprint; SM gỡ trở ngại & huấn luyện"
+                ],
+                [
+                  "6",
+                  "Sprint Review",
+                  "Sprint Retrospective",
+                  "Review xem **Sản phẩm** (với khách); Retro cải tiến **Quy trình** (nội bộ)"
+                ],
+                [
+                  "7",
+                  "Risk (Rủi ro)",
+                  "Issue (Vấn đề)",
+                  "Risk: **chưa xảy ra** ($0<P<1$); Issue: **đã xảy ra** ($P=1$)"
+                ],
+                [
+                  "8",
+                  "Avoid vs Transfer",
+                  "Mitigate vs Accept",
+                  "Avoid=bỏ hẳn; Transfer=mua/thuê ngoài; Mitigate=giảm $P/I$; Accept=dự phòng"
+                ],
+                [
+                  "9",
+                  "Revision",
+                  "Variant",
+                  "Revision: **tuần tự** thay thế; Variant: **song song** nhiều môi trường"
+                ],
+                [
+                  "10",
+                  "`git fetch`",
+                  "`git pull`",
+                  "`fetch` chỉ tải về, **không merge**; `pull` = `fetch` + `merge`"
+                ]
+              ]
+            },
+            "sourceRef": {
+              "materialId": "it3180-mat-009",
+              "pdfPage": 10,
+              "section": "C1–C5 Synthesis",
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3180-csg-conf-2",
+        "topicId": "it3180-tp-sqa-concepts",
+        "title": "Phần 2 — Yêu cầu, UML2, Thiết kế, Refactoring & Kiểm thử (C6–C9)",
+        "order": 2,
+        "entries": [
+          {
+            "id": "it3180-cse-cf-02",
+            "kind": "COMPARISON",
+            "title": "10 cặp dễ nhầm nhất Chương 6–9",
+            "body": "Mọi đề cuối kỳ IT3180 (`20191`, `20201`, `20221`, `20252`) đều ra ít nhất 4–6 cặp trong bảng này.",
+            "tableData": {
+              "headers": [
+                "#",
+                "Khái niệm A",
+                "Khái niệm B",
+                "Điểm phân biệt chí mạng"
+              ],
+              "rows": [
+                [
+                  "11",
+                  "Functional Req (FR)",
+                  "Non-Functional Req (NFR)",
+                  "FR = **làm gì**; NFR = bảo mật, hiệu năng, bảo trì, khả chuyển, luật"
+                ],
+                [
+                  "12",
+                  "`<<include>>`",
+                  "`<<extend>>`",
+                  "`include`: **Base→Inc (bắt buộc)**; `extend`: **Ext→Base (tùy chọn)**"
+                ],
+                [
+                  "13",
+                  "Decision / Merge (◇)",
+                  "Fork / Join (▬)",
+                  "◇ = rẽ **1 nhánh điều kiện**; ▬ = chạy **song song đồng thời**"
+                ],
+                [
+                  "14",
+                  "Cohesion",
+                  "Coupling",
+                  "Cohesion (**trong** 1 module, muốn **CAO**); Coupling (**giữa** module, muốn **THẤP**)"
+                ],
+                [
+                  "15",
+                  "Aggregation (◇)",
+                  "Composition (◆)",
+                  "◇ = Part **sống độc lập**; ◆ = Whole bị xóa → **Part bị xóa theo**"
+                ],
+                [
+                  "16",
+                  "Rigidity",
+                  "Fragility",
+                  "Rigidity = **khó sửa** (dây chuyền); Fragility = sửa 1 chỗ **vỡ/lỗi chỗ khác**"
+                ],
+                [
+                  "17",
+                  "Mockup",
+                  "Prototype",
+                  "Mockup = **ảnh tĩnh**; Prototype = **có tương tác**"
+                ],
+                [
+                  "18",
+                  "Verification",
+                  "Validation",
+                  "Verification = đúng **đặc tả**; Validation = đúng **nhu cầu khách**"
+                ],
+                [
+                  "19",
+                  "Stub (Top-down)",
+                  "Driver (Bottom-up)",
+                  "Stub = **giả con**; Driver = **giả cha** gọi xuống con"
+                ],
+                [
+                  "20",
+                  "Adaptive Maint.",
+                  "Perfective Maint.",
+                  "Adaptive = đổi **môi trường ngoài** (OS/DB); Perfective = thêm tính năng / **tối ưu tốc độ**"
+                ]
+              ]
+            },
+            "sourceRef": {
+              "materialId": "it3180-mat-044",
+              "pdfPage": 8,
+              "section": "C6–C9 Synthesis",
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3180-csg-traps-multi",
+        "topicId": "it3180-tp-use-case-modeling",
+        "title": "Phần 3 — Chiến thuật tránh bẫy câu Nhiều lựa chọn & Phủ định",
+        "order": 3,
+        "entries": [
+          {
+            "id": "it3180-cse-tr-01",
+            "kind": "PITFALL",
+            "title": "5 từ khóa cảnh báo trong đề IT3180",
+            "body": "1. **Từ phủ định:** *'KHÔNG phải', 'NGOẠI TRỪ', 'SAI'* → gạch chân ngay trước khi đọc đáp án.\n2. **Từ tuyệt đối:** *'luôn luôn', 'tất cả', 'không bao giờ', 'loại bỏ hoàn toàn'* (vd. *'yêu cầu luôn thống nhất'*, *'loại bỏ hoàn toàn rủi ro'*, *'kiểm thử chứng minh hết lỗi'*, *'Agile bỏ sạch tài liệu'*) → **90% là SAI**!\n3. **Câu tổ hợp `1, 2, 3, 4, 5` (đề mẫu `20252`):** đánh dấu `Đ/S` cho **từng mệnh đề** rồi mới đối chiếu tổ hợp `A/B/C/D`.\n4. **Câu `multiple_choice` (quiz LMS):** chấm khớp **chính xác toàn bộ tập đáp án** — kiểm tra từng phương án độc lập như một câu Đúng/Sai.\n5. **Câu UML2 quyền hạn:** người có **NHIỀU quyền hơn** kế thừa từ người có **ÍT quyền hơn** (`Admin —▷ User`, `Director —▷ Secretary`).",
+            "sourceRef": {
+              "materialId": "it3180-mat-027",
+              "pdfPage": 24,
+              "section": "Exam Strategy",
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,99 @@
+# Worker Log — library-notes-pages (Task W2-LIB-NOTES-UI)
+
+- **Timestamp:** 2026-12-09 (UTC+7)
+- **Workspace:** `/Users/huy/Documents/Web ôn thi/Exam Web` (APFS NFD normalized to NFC in display/search)
+- **Board Assignment:** `#28` (`W2-LIB-NOTES-UI`) + `#29` (`materialId` contract tip)
+- **Git / Source Hygiene:** 0 `git add` / `git commit`, 0 edits outside owned paths, 3 raw source dirs untouched, 0 secrets/PII.
+
+## Owned Files Created (8/8)
+
+1. `src/features/library/LibraryPage.tsx` (1,861 lines)
+   - Full searchable inventory of active subject's `pack.materials` (keyed by `materialId`, strictly filtered by `subjectId`).
+   - Quick category pills w/ live counts (`Đề thi cuối kỳ`, `Đề mẫu`, `Giữa kỳ`, `Quiz LMS`, `Đáp án` [`ANSWER_KEY`+`QUIZ_ANSWER_KEY`], `Slide bài giảng`, `Bài tập/Lab`, `Tổng ôn`, `Khác`), plus selects for `semester`, `hasAnswers`, `textLayerStatus`, `publicationStatus`, Vietnamese diacritic-insensitive search across title/filename/`materialId`/`sha256` prefix/source/notes/duplicate aliases, and 1-click reset.
+   - Displays all required metadata fields: stable `materialId`, NFC display title, original filename, extension, category, semester, source origin, file size, short SHA-256 w/ clipboard copy button (full 64-char hash + fallback + toast), page count, text layer badge, answer status badge, `PublicationBadge`, PII check badge (`CLEAN`/`NEEDS_MANUAL_REVIEW`/`REDACTION_REQUIRED`), duplicate alias indicators (`duplicateOf` link + `duplicateAliases` list + `nearDuplicateNote`), and Dexie `readingProgress` resume-reading chip.
+   - Actions gated transparently via `resolveMaterialAccess()` (`PDF`: `Xem PDF`, `Mở tab mới`, `Tải xuống` when viewable; honest lock reason + `Chi tiết nguồn` + canonical link when restricted in prod — never dead 404s; `DOCX`/non-PDF: `Tải DOCX` + honest browser PDF-only preview notice, zero broken `<iframe>`).
+   - Local Custom PDF Loader ("Nạp PDF cá nhân — chỉ lưu trên trình duyệt", supports `?tab=local`): explicit local-only IndexedDB privacy banner, drag-drop & `.pdf` file picker, `%PDF-` magic header validation (`[0x25, 0x50, 0x44, 0x46, 0x2D]`), SHA-256 dedup & same-name mismatch notice (`REG-019`), >50 MiB & `checkStorageHealth()` (>85% quota / projected quota) warning via `ConfirmModal`, typed `application/pdf` Blob storage strictly in Dexie `customPdfs` (`localOnly: true`, scoped to `subjectId`), quota bar, list with `Mở xem` (incl. resume page), size, date added, and `Xóa` (`ConfirmModal` -> `deleteCustomPdf`).
+
+2. `src/features/library/MaterialViewerPage.tsx` (1,557 lines)
+   - Handles `/subject/:subjectId/library/:materialId` for both official pack materials and local custom PDFs (`local-...` or `?custom=1` from Dexie `customPdfs`, strict `subjectId` guard).
+   - Isolates `pdfjs-dist` inside this lazy route chunk (none of the other 4 pages import `PdfViewer`).
+   - Parses `?page=N&returnTo=<encodedPath>&returnLabel=<encodedLabel>` (plus `location.state` fallback) and sanitizes `returnTo` strictly via `sanitizeInternalReturnPath` (same-origin relative `/` paths only — blocks `//`, absolute URLs, `\`, control chars).
+   - Starts `PdfViewer` at explicit `?page=N` or falls back to saved Dexie `readingProgress.lastPage`; debounces (~400ms) saving `lastPage` + `totalPages` + `updatedAt` (preserving `pageBookmarks` & `zoomPercent`, syncing `customPdfs.pageCount`, flushing pending writes safely on unmount/switch).
+   - Enforces `examNavigationLock` guard before loading PDF bytes (`REG-009`/`REG-019`); revokes `URL.createObjectURL` on unmount/change (`REG-019`).
+   - Prominent `← Quay lại <returnLabel | câu hỏi / bài học>` button whenever `returnTo` is present + always-present `← Về thư viện học liệu`.
+   - Collapsible provenance sidebar/drawer (slide-over overlay `<=1080px` w/ backdrop, Escape close & ref-counted `esScrollLocks` body scroll restore per `REG-006`): full metadata, SHA-256 copy, duplicate aliases, linked exams, linked lessons, **questions on current PDF page**, and all linked questions (`?question=<id>`).
+   - Graceful restricted/unavailable card in prod (`PENDING_OWNER_REVIEW`/`HOLD_PRIVACY`/`REDACTION_REQUIRED`/`DUPLICATE_ALIAS`/`MATERIALS_HOST_NOT_CONFIGURED`) with canonical link & CTA to local PDF loader (`?tab=local`), plus honest non-PDF/DOCX card (zero `<iframe>`).
+
+3. `src/features/mistakes/MistakesPage.tsx` (1,106 lines)
+   - Lists Dexie `mistakes` strictly filtered to active `subjectId` with immediate reset on subject switch & monotonic async token guard (`REG-003`).
+   - Tabs: `Cần khắc phục` (`unresolved` + `reviewing`) | `Đã khắc phục` (`resolved`) | `Tất cả` w/ live counts; chapter filter (human-readable labels per `REG-018`); sort `Sai nhiều nhất` / `Mới sai gần đây`; Vietnamese diacritic-insensitive search.
+   - Cards show: `Sai X lần` badge, review status chip, last wrong timestamp, `VerificationBadge`/`SourceTypeBadge`/`DifficultyBadge`, `MathText` stem, side-by-side comparison of user's last chosen wrong option(s) vs answer box strictly respecting `VERIFIED` / `PROVISIONAL` / `CONFLICTING` / `UNVERIFIED` labels, toggleable brief explanation, editable personal note (`textarea` persisted to Dexie `mistakes` on blur & `Lưu ghi chú` button w/ dirty/saved indicator), `SourceLinkChip` (explicit `/subject/:id/library/:mat?page=&returnTo=&returnLabel=`), `Mở lại câu hỏi` (`?question=`), `Đánh dấu đã khắc phục` / `Mở lại ôn`.
+   - Batch CTA: `Luyện lại X câu chưa khắc phục` -> `/subject/:subjectId/practice?mode=mistakes` (verified compatible with `PracticePage.tsx`).
+   - Clear separation banner linking to `Đánh dấu` (`routes.subjectBookmarks(subjectId)`).
+
+4. `src/features/bookmarks/BookmarksPage.tsx` (908 lines)
+   - Lists Dexie `bookmarks` strictly for active `subjectId`, completely separate from `mistakes` (with banner link to `Sổ tay lỗi sai`).
+   - Chapter filter, sort (`Mới đánh dấu` / `Đánh dấu sớm nhất` / `Theo thứ tự chương`), Vietnamese search, personal note editor persisted to Dexie `bookmarks.note` on blur & save button.
+   - Spoiler-safe by default (`REG-015`): optional `Xem nhanh đáp án` toggle respecting 4-tier verification labels.
+   - Actions: `Mở câu hỏi`, `Xem nguồn gốc` (`SourceLinkChip` w/ exact PDF page & `returnTo`), `Luyện tất cả câu đã đánh dấu` (`?mode=bookmarks`), `Bỏ đánh dấu` (with undo toast).
+
+5. `src/features/stats/StatsPage.tsx` (1,302 lines)
+   - Strictly real per-subject analytics powered by `computeSubjectAnalytics()` + `summarizeFlashcardsByChapter()` (never fabricated; friendly honest starter banner when 0 activity).
+   - 8 KPI cards, Verification Status stacked distribution bar + 4-tile legend, Question Source horizontal bar breakdown (all 5 `QuestionSourceType` values).
+   - Chapter performance table (`.table-scroll`) with inline CSS accuracy bars + `Luyện chương` links.
+   - Mock Exam history chronological CSS bar chart + detailed newest-first table (`VERIFIED` score %, simulated 10-point score explicitly labeled mô phỏng, delta `+/-` vs prior attempt, duration, `Xem lại` link).
+   - Theory completion (overall + per-chapter bars) & Flashcard mastery (stacked `Thành thạo`/`Đang ôn`/`Đang học`/`Thẻ mới` + per-chapter bars).
+   - Real-data study priority suggestions (`analytics.recommendations`).
+
+6. `src/features/library-notes.css` (2,199 lines, 43,914 B)
+   - Scoped `.ln-*` Ivory Light / Ivory Dark editorial CSS using 100% tokens from `src/styles/tokens.css`.
+   - Anti-regression rules: `width: 100%; min-width: 0;`, `.ln-scroll-col > * { flex-shrink: 0 }`, `.ln-viewer-sidebar__body > * { flex-shrink: 0 }`, `minmax(0, 1fr)` grids, `overscroll-behavior-y: auto` (contain only on mobile overlay drawer), `@media (max-height: 620px)` unstick sticky topbar, `>=40px` (`var(--touch-target-min)`) mobile/coarse touch targets.
+
+7. `src/features/library-notes-index.ts` (13 lines)
+   - Barrel exporting `LibraryPage`, `MaterialViewerPage`, `MistakesPage`, `BookmarksPage`, `StatsPage` + `*Props` types.
+
+## Verification Commands & Results
+
+1. `npm run check:tokens`
+   - Result: **PASS** — `3667 refs (130 unique) across 10 CSS + 71 TS(X) files. Defined: 108 tokens.css + 26 scoped. Undefined: 0.`
+2. `node scripts/check-css-tokens.mjs --strict-fallbacks`
+   - Result: **PASS** — `0` undefined tokens (even under `--strict-fallbacks`).
+3. `npx eslint --max-warnings=0 src/features/library/LibraryPage.tsx src/features/library/MaterialViewerPage.tsx src/features/mistakes/MistakesPage.tsx src/features/bookmarks/BookmarksPage.tsx src/features/stats/StatsPage.tsx src/features/library-notes-index.ts`
+   - Result: **PASS** (`0 errors, 0 warnings`; fixed initial missing `: null` ternary branch at `MaterialViewerPage.tsx:1550`).
+4. `npm run typecheck` (`tsc --noEmit`)
+   - Result: **0 errors** across ALL owned files (`src/features/library/*`, `src/features/mistakes/*`, `src/features/bookmarks/*`, `src/features/stats/*`, `src/features/library-notes-index.ts`).
+   - Note: 5 unrelated errors remain in sibling `src/features/exams/*` (`MockExamPage.tsx`, `MockExamRunnerPage.tsx`, `OriginalExamDetailPage.tsx`), owned by `@exam-pages` (not touched).
+5. Static hygiene scan (`<iframe|dangerouslySetInnerHTML|innerHTML|window\.open`): **0 matches**.
+6. Integration check against `src/app/App.tsx` and `src/features/practice/PracticePage.tsx`:
+   - All 5 named lazy exports match `App.tsx` lines 87–107 verbatim.
+   - `?mode=mistakes`, `?mode=bookmarks`, and `?question=<id>` match `PracticePage.tsx` lines 233–296 verbatim.
+
+---
+
+## Update — Task W5-VIEWER-BOOKMARKS (`NEW-014`, board `#77`)
+
+- **Timestamp:** 2026-12-09 (UTC+7)
+- **Strict File Ownership:** `src/features/library/MaterialViewerPage.tsx`, `src/features/library-notes.css`, `logs/workers/library-notes-pages.log` (0 edits outside ownership, 0 `git add`/`commit`).
+
+### Changes Implemented
+1. **`src/features/library/MaterialViewerPage.tsx`:**
+   - Added atomic Dexie helper `mutatePageBookmarksAtomic()` running inside `db.transaction('rw', db.readingProgress, ...)` — preserves `lastPage`, `totalPages`, `zoomPercent`, sorts `pageBookmarks` ascending by `page`, and enforces `ReadingPageBookmarkSchema` (`label.trim().slice(0, 160)` with fallback `Trang N`).
+   - Added topbar toolbar controls (for both official viewable PDFs and local custom PDFs):
+     - Toggle button `Đánh dấu trang này` / `Đã đánh dấu tr. N` (`aria-pressed`, filled `BookmarkCheck` + `.ln-btn--tint` when active).
+     - Adjacent pencil button toggling a sleek inline label/note form (`.ln-page-bm-bar`, `maxLength=160`) to add or update the current page's short bookmark label.
+     - Displays saved bookmark count badge inside the collapsed `Nguồn & liên kết (N)` toggle button.
+   - Added compact `Trang đã đánh dấu` section at top of `#ln-viewer-provenance-sidebar` (works across both official PDFs & local custom PDFs, plus shows historical bookmarks gracefully on restricted PDFs):
+     - Quick inline add/rename form for the active page.
+     - Compact sorted list highlighting the current page (`.ln-page-bm-item--active`), with **1-click jump** (`viewerTargetPage` synced with `PdfViewer`'s `initialPage` effect — zero `pdfDoc` reload/teardown, updates Dexie `lastPage`, auto-closes mobile drawer on `<=1080px`), inline rename (`Pencil`), and atomic delete (`Trash2`).
+   - Added stale-async token guards (`REG-003`), strict `subjectId`/`materialId` state reset, and `dataVersion` reload hook (e.g. after JSON backup restore) without firing `bumpDataVersion()` during inline bookmark toggles (prevents viewer flash).
+
+2. **`src/features/library-notes.css`:**
+   - Added scoped `.ln-page-bm-*` styles using 100% tokens from `src/styles/tokens.css` (zero undefined variables).
+   - Included `>=40px` (`var(--touch-target-min)`) mobile/coarse pointer touch targets on `.ln-page-bm-input`, `.ln-page-bm-item__jump`, and `.ln-page-bm-icon-btn`.
+
+### Verification Evidence (fresh, all exit 0)
+- `npm run check:tokens` → **PASS** (`3805 refs (130 unique) across 10 CSS + 71 TS(X) files. Defined: 108 tokens.css + 26 scoped. Undefined: 0.`)
+- `node scripts/check-css-tokens.mjs --strict-fallbacks` → **PASS** (`0` undefined tokens)
+- `npx eslint --max-warnings=0 src/features/library/MaterialViewerPage.tsx` → **PASS** (`0 errors, 0 warnings`)
+- `npx tsc --noEmit` → **PASS** (`0 errors` repo-wide)
+- Hygiene scan (`TODO|FIXME|HACK|STUB|from '@/components'|<iframe`) → **CLEAN** (`0` matches)

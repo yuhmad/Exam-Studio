@@ -1,0 +1,148 @@
+# Worker Log — exam-pages (Task W2-EXAMS-UI)
+Timestamp: 2026-12-09T04:19:00+07:00
+Workspace: /Users/huy/Documents/Web ôn thi/Exam Web (APFS NFD)
+
+## Owned Files Created
+- `src/features/exams/OriginalExamsPage.tsx` (1,006 lines)
+  - Lists `pack.exams` for active `subjectId` grouped/sorted by semester (desc), `sourceType`, or question count (desc).
+  - Filters: Vietnamese diacritic-insensitive search, `semester`, `sourceType` (`ORIGINAL_FINAL_EXAM` / `SAMPLE_EXAM` / `ORIGINAL_QUIZ`), `completeness` (`COMPLETE` / `PARTIAL` / `EXCERPT`), `answerKeyStatus` (`COMPLETE_OFFICIAL` / `PARTIAL_KEY` / `COMMUNITY_KEY` / `MIXED` / `NO_KEY`), 1-click reset.
+  - Cards display: title, semester/year, exam code, honest `actual / expected` question count with explicit amber warning banner for `PARTIAL`/`EXCERPT` or missing counts, duration (`ước tính` when `durationIsEstimated`), answer key status badge, 4-tier verification stacked bar & counts, real progress bar (`attempted / actual` from Dexie `questionProgress` scoped by `subjectId`), actions (`Mở đề gốc`, `Xem PDF gốc` w/ `page` + `returnTo` + `resolveMaterialAccess` lock indicator, `Thi thử theo đề này`).
+  - Academic integrity banner: "Đề gốc giữ nguyên thứ tự và số câu; tuyệt đối không trộn câu tự biên soạn vào đề thật."
+- `src/features/exams/OriginalExamDetailPage.tsx` (1,558 lines)
+  - Preserves exact `exam.questionOrder` (guards against `GENERATED_PRACTICE`) and original question numbers/sections from `originalExamRefs`.
+  - Mode toggle: `Luyện từng câu` (focused view w/ collapsible jump grid, check, incremental hints level 1→2→3, reveal solution, bookmark, `SourceLinkChip` w/ exact PDF page & `?q=<qid>` return link, keyboard shortcuts `A-F`/`1-6`/`Enter`/`←`/`→`/`H`/`B`) | `Luyện toàn bộ đề` (scrollable full paper w/ section headers, per-question & batch check, expand/collapse all explanations, reset draft w/ `ConfirmModal`) | `Xem PDF gốc` deep link with exact page & return link back to active exam & question.
+  - Transparent `missingQuestionNotes` warning banner when `completeness !== 'COMPLETE'` or missing questions exist.
+  - Persists drafts on every click in Dexie `questionDrafts` (stamped `answerContractVersion`/`contentVersion` per `REG-013`), clears stale verdict into `previousCheck` on edit (`REG-008`), decoupled per-question `CollapsiblePanel` modes (`REG-002`), auto-logs wrong `VERIFIED` answers only into `mistakes` (`REG-018`), persists bookmarks in `bookmarks`.
+- `src/features/exams/MockExamPage.tsx` (1,805 lines)
+  - Live resume banner for any `in_progress` attempt in Dexie (`"Tiếp tục bài thi đang làm dở"`) with 1s wall-clock countdown (`getExamCountdownState`), answered/flagged counts, `Tiếp tục làm bài`, and `Hủy` (`ConfirmModal`).
+  - Mode A (`Thi thử theo đề thật`): exam picker (pre-selects `?exam=<examId>`), preserve original order vs shuffle questions, shuffle options, default/custom duration (`DURATION_OPTIONS`, honestly flags `Thời lượng ước tính` when `durationIsEstimated` or unstated), `autoSubmitOnTimeout` toggle, live `VERIFIED`/`PROVISIONAL`/`CONFLICTING`/`UNVERIFIED` summary & non-penalized warning.
+  - Mode B (`Thi thử tổng hợp tùy chỉnh` + 1-click `defaultMockBlueprint` preset): chapter multi-select (with real `VERIFIED`/`PROVISIONAL` counts), topic multi-select scoped to active chapters, difficulty filter (`FOUNDATION`/`STANDARD`/`ADVANCED`/`UNCLASSIFIED`), shared `QUESTION_COUNT_OPTIONS` / `DURATION_OPTIONS` (`REG-010`) strictly capped at real eligible pool with explicit `clampedByPool` banner, `autoSubmitOnTimeout` toggle, optional `includeProvisional` toggle (kept strictly separated from official score), `shuffleOptions` toggle.
+  - Transparent grading notice: simulated 10-point scale applies only to `VERIFIED` questions.
+  - History & comparison (`observeClosedExamAttempts`): desktop `.table-scroll` + mobile stacked cards, date/time, title & mode, `VERIFIED` score & `%`, simulated `/10`, separate `PROVISIONAL`/ungraded badges, delta `+/-` vs previous attempt of same `examId`/mode (`compareExamAttempts`), duration spent, `Xem lại bài`, `Thi lại đề này`.
+- `src/features/exams/MockExamRunnerPage.tsx` (2,036 lines)
+  - Loads `:attemptId` from Dexie `examAttempts` with strict `subjectId` check (redirects cleanly to `routes.subjectMock(subjectId)` if mismatched).
+  - While `status === 'in_progress'`: engages `useApp().setExamNavigationLock` (`REG-009`/`REG-010`) + `beforeunload` browser guard; 1s wall-clock countdown (`deadlineAt - Date.now()`, reload-safe); auto-submits cleanly on timeout when `autoSubmitOnTimeout` is enabled or locks edits + opens timeout submit prompt when disabled; strictly uses `<QuestionCard mode="exam" gradeResult={null} showSolution={false} />` hiding all hints, verification badges, answers, explanations, and source links (`REG-015`); collapsible navigator rail with `Tất cả`/`Chưa làm`/`Phân vân` filters; serialized optimistic write queue (`committedRevisionRef` + `saveExamAttemptAtomic`) handling `ExamAttemptConflictError` cleanly without false-positiving rapid same-tab clicks (`REG-012`); `Nộp bài` `ConfirmModal` summarizing answered/unanswered/flagged counts; keyboard shortcuts (`A-F`/`1-6`/`←`/`→`/`F`).
+  - When `status === 'submitted' | 'expired'`: disengages `examNavigationLock`; stale `answerContractVersion` warning if updated; Scorecard hero with `VERIFIED` `%`, `correct/total`, simulated `/10` (explicitly labeled mô phỏng), delta vs previous attempt, strictly separated `PROVISIONAL`/`CONFLICTING`/`UNVERIFIED` counters; chapter-by-chapter CSS bar chart + delta + `Ôn chương này` links; idempotent atomic wrong `VERIFIED` mistake sync (`attemptKey = mock:${subjectId}:${attemptId}:${qid}`, `mistakesSynced: true`); Review tab with `Tất cả`/`Câu sai`/`Câu đúng`/`Đã đánh dấu`/`Chưa chấm (chưa xác minh)`/`Tạm tính`/`Bỏ trống` filters preserving outer `scrollTop` in `useLayoutEffect` (`REG-005`) and full-width stability (`REG-004`), displaying full explanations, `CONFLICTING` competing sources, `UNVERIFIED` notices, and `SourceLinkChip` w/ exact PDF page & `returnTo`; actions `Thi lại đề này`, `Quay về trang Thi thử`, `Mở Sổ tay lỗi sai`.
+- `src/features/exams/exams.css` (1,771 lines)
+  - Ivory Light/Dark + per-subject `[data-subject]` accent compatible; strictly references `src/styles/tokens.css` variables (0 undefined tokens, no `--space-7`, no legacy banned vars).
+  - Anti-regression baked in: `> * { flex-shrink: 0 }` on all 3 vertical flex scroll containers (`.ex-workspace__rail`, `.ex-picker-list`, `.ex-review-pane`), `minmax(0, 1fr)` on all primary grids, `overscroll-behavior-y: auto`, `overflow-anchor: none; scrollbar-gutter: stable`, `min-height: var(--touch-target-min)` (`>=40px`) on mobile/coarse pointers, `@media (max-height: 620px)` unstick rule.
+- `src/features/exams/index.ts` (18 lines)
+
+## Verification Results (Fresh Evidence)
+1. `npm run check:tokens` -> PASS (`3667 refs (130 unique) across 10 CSS + 71 TS(X) files. Defined: 108 tokens.css + 26 scoped. Undefined: 0.`)
+2. `node scripts/check-css-tokens.mjs --strict-fallbacks` -> PASS (`Undefined: 0.`)
+3. `npx eslint src/features/exams --max-warnings 0` -> PASS (`0 errors, 0 warnings`)
+4. Isolated strict `tsc --noEmit` (`strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`) on `src/features/exams/**/*.{ts,tsx}` -> PASS (`0 errors`, scratch config removed)
+5. Full repo `npm run typecheck` (`tsc --noEmit`) -> PASS (`exit 0`, `0 errors`)
+6. CSS anti-regression & static hygiene check -> PASS (`ALL_CSS_CONTRACTS_PASS`, `STATIC_HYGIENE_CLEAN`: 0 `overscroll-behavior-y: contain`, 0 `@ts-ignore`, 0 `any`, 0 `console.log`, 0 `smoke-pack` imports, 0 `localhost:` URLs)
+
+## Defects Caught & Fixed During Build
+- Aligned `Difficulty` filter options in `MockExamPage.tsx` from `BASIC`/`INTERMEDIATE` to schema enum `FOUNDATION`/`STANDARD` (`DIFFICULTY_BADGE_META`).
+- Changed `<SubjectBadge compact />` to `<SubjectBadge variant="code" />` in `MockExamRunnerPage.tsx`.
+- Changed `<CollapsiblePanelReopenButton onClick=... />` to `onReopen=...` in `OriginalExamDetailPage.tsx`.
+- Tightened `if ((!propPack && packState.error) || !pack)` narrowing across all 4 pages.
+- Replaced closure-captured `current.revision` check with `committedRevisionRef` in `MockExamRunnerPage.tsx` write queue so rapid local option clicks never false-positive trigger multi-tab `REG-012` conflict notices.
+- Stabilized `examNavigationLock` `useEffect` dependencies to primitive `activeAttemptId` / `activeAttemptTitle` so selecting answers never churns `beforeunload` listeners.
+
+## Git & Scope Hygiene
+- Zero files edited outside strict ownership list.
+- Zero `git add` / `git commit` executed.
+- Zero modifications to read-only source material directories (`CNPM IT3180/`, `ML&DM IT3190/`, `PTTKHT IT3120/`).
+
+## Blockers
+- None. Ready for `App.tsx` route integration (`OriginalExamsPage`, `OriginalExamDetailPage`, `MockExamPage`, `MockExamRunnerPage` exported from `src/features/exams/index.ts`).
+
+---
+
+# Task W2-BUILD-CHECK (Read-Only Build & Unit Verification)
+Timestamp: 2026-12-09T04:22:20+07:00
+Scope: Strictly READ-ONLY on `src/` and `public/`; logged only to `logs/workers/exam-pages.log`.
+
+## Command Results (All 6 PASS — exit 0)
+1. `npm run typecheck` (`tsc --noEmit`): **PASS** (`exit 0`, `0` errors)
+2. `npm run lint` (`eslint .`): **PASS** (`exit 0`, `0` errors, `0` warnings across entire repo)
+3. `node scripts/check-css-tokens.mjs --strict-fallbacks`: **PASS** (`exit 0`, `3667 refs (130 unique) across 10 CSS + 71 TS(X) files. Defined: 108 tokens.css + 26 scoped. Undefined: 0.`)
+4. `npm run test` (`vitest run`): **PASS** (`exit 0`, **`4/4` test files, `71/71` tests passed** in `1.50s`)
+   - `tests/unit/storage.test.ts`: 8/8 passed (128ms)
+   - `tests/unit/components.test.tsx`: 12/12 passed (179ms)
+   - `tests/unit/engine.test.ts`: 18/18 passed (23ms)
+   - `tests/unit/utils.test.ts`: 33/33 passed (15ms)
+5. `npm run build` (`tsc --noEmit && vite build`, single-process): **PASS** (`exit 0`, `2,337 modules transformed`, built in `3.59s`, **0 Vite warnings**)
+   - `dist/` size: `632` regular files, `29.41 MiB` (`30,835,247 B`):
+     - `figures/`: `428` files (`23.73 MiB`)
+     - `assets/`: `195` files (`5.39 MiB`)
+     - `packs/`: `6` files (`0.29 MiB`)
+     - `(root)`: `3` files (`index.html`, `favicon.svg`, `_headers`)
+   - Raw source PDFs / DOCXs / source dirs (`CNPM IT3180/`, `ML&DM IT3190/`, `PTTKHT IT3120/`) in `dist/`: **0**
+   - `localhost:` / `127.0.0.1:` dev leaks in `dist/`: **0**
+   - Top chunks (Vite base-1000 `kB` / gzip):
+     - `assets/pdf.worker.min-CIqJB0yW.mjs`: `1,271.92 kB` raw (`370.66 KiB` gzip via Python zlib level 6; lazy worker asset)
+     - `assets/pdfjs-Be6aZI0i.js`: `449.71 kB` | gzip `135.11 kB`
+     - `assets/react-vendor-BYMoU_K9.js`: `263.61 kB` | gzip `83.71 kB`
+     - `assets/katex-DkaDG2PN.js`: `261.81 kB` | gzip `77.88 kB`
+     - `assets/index-BT1s1936.js`: `132.76 kB` | gzip `36.87 kB`
+     - `assets/dexie-C1s-naok.js`: `99.65 kB` | gzip `32.60 kB`
+     - `assets/index-VhUz29gw.css`: `101.22 kB` | gzip `27.34 kB`
+     - `assets/PracticePage-D9nDDN66.js`: `59.47 kB` | gzip `17.28 kB`
+     - `assets/MaterialViewerPage-DjdBDnWL.js`: `51.85 kB` | gzip `14.75 kB`
+     - `assets/MockExamRunnerPage-BWPtKi2x.js`: `40.88 kB` | gzip `11.71 kB`
+     - `assets/SettingsPage-Cq0kfHOM.js`: `40.29 kB` | gzip `11.41 kB`
+     - `assets/RoadmapPage-DdUsBuOv.js`: `35.52 kB` | gzip `10.94 kB`
+     - `assets/lucide-C0sCu17s.js`: `34.48 kB` | gzip `10.88 kB`
+     - `assets/LibraryPage-COAMWeeP.js`: `36.69 kB` | gzip `10.86 kB`
+     - `assets/MockExamPage-DGW_DH21.js`: `38.56 kB` | gzip `10.36 kB`
+     - `assets/katex-C-EwFotM.css`: `30.25 kB` | gzip `8.09 kB`
+     - `dist/index.html`: `2.01 kB` | gzip `0.88 kB`
+   - `pdfjs-dist` lazy-load verification:
+     - `dist/index.html` asset refs: `index-BT1s1936.js`, `react-vendor-BYMoU_K9.js`, `katex-DkaDG2PN.js`, `lucide-C0sCu17s.js`, `dexie-C1s-naok.js`, `katex-C-EwFotM.css`, `index-VhUz29gw.css`.
+     - `pdfjs` in `dist/index.html`: **NONE** (`[]`).
+     - Static import graph from entry bundle (`5` files): **NONE** referencing `pdf*` (`[]`). `pdfjs-dist` is NOT eagerly loaded on `/`!
+6. `npx wrangler deploy --dry-run`: **PASS** (`exit 0`, no auth token required for `--dry-run`; `wrangler 4.172.0`, read `641` files from `dist`, `Total Upload: 0.31 KiB / gzip: 0.22 KiB`, `No bindings found. --dry-run: exiting now.`).
+
+## Non-Blocking Optimization Finding (Reported, NOT Edited per Read-Only Rule)
+- The 4 lazy exam route chunks (`OriginalExamsPage`, `OriginalExamDetailPage`, `MockExamPage`, `MockExamRunnerPage`) statically reference `pdfjs-Be6aZI0i.js` (`135.11 kB` gzip) because they import from the barrel `from '@/components'`:
+  - `src/features/exams/OriginalExamsPage.tsx:22`
+  - `src/features/exams/OriginalExamDetailPage.tsx:40`
+  - `src/features/exams/MockExamPage.tsx:27`
+  - `src/features/exams/MockExamRunnerPage.tsx:44`
+  - Barrel `src/components/index.ts:56` re-exports `PdfViewer` (`src/components/PdfViewer.tsx:11` statically imports `pdfjs-dist`).
+- Fix recommendation (for Wave 5 polish): replace `from '@/components'` in those 4 exam pages with direct submodule imports (`@/components/StatusBadge`, `@/components/ConfirmModal`, etc.) so `pdfjs-Be6aZI0i.js` loads strictly on `MaterialViewerPage`.
+- Note also: `public/figures/` accounts for `23.73 MiB` of `dist/` (`428` PNGs — verify during Wave 5 if WebP/PNG optimization is worthwhile; still within Cloudflare Workers Static Assets per-file 25 MiB limit).
+
+---
+
+# Task W2-EXAMS-LAZY-FIX (Barrel Import Cleanup for `pdfjs-dist` Isolation)
+Timestamp: 2026-12-09T04:24:10+07:00
+Owned files updated (4 files + log; `src/components/index.ts` untouched):
+- `src/features/exams/OriginalExamsPage.tsx`: replaced `from '@/components'` with direct imports (`EmptyState`, `LoadingSkeleton`, `StatusBadge`, `SubjectBadge`).
+- `src/features/exams/OriginalExamDetailPage.tsx`: replaced `from '@/components'` with direct imports (`CollapsiblePanel`, `ConfirmModal`, `EmptyState`, `LoadingSkeleton`, `MathText`, `SourceLinkChip`, `StatusBadge`).
+- `src/features/exams/MockExamPage.tsx`: replaced `from '@/components'` with direct imports (`ConfirmModal`, `EmptyState`, `LoadingSkeleton`, `StatusBadge`, `SubjectBadge`).
+- `src/features/exams/MockExamRunnerPage.tsx`: replaced `from '@/components'` with direct imports (`ConfirmModal`, `EmptyState`, `LoadingSkeleton`, `SubjectBadge`).
+- Verified `src/main.tsx:17` imports `@/components/components.css` directly (no style regression).
+
+Verification (fresh PASS, exit 0):
+- `npx eslint --max-warnings=0 src/features/exams` -> PASS (`0` errors, `0` warnings)
+- `npx tsc --noEmit` -> PASS (`0` errors)
+- `rg -n "from ['\"]@/components['\"]" src/` -> `0` matches (`pdfjs-dist` now imported strictly via `PdfViewer.tsx` / `MaterialViewerPage.tsx`)
+- Full `vite build` skipped per `#68` until all 3 subject packs land.
+
+---
+
+# Task W5-EXAMS-POLISH (Wave 5 Parity Polish: FP-040, FP-036, FP-038, NEW-011)
+Timestamp: 2026-12-09T04:33:05+07:00
+Owned files updated (strictly 3 files + log; 0 edits outside ownership; 0 `git add`/`commit`):
+- `src/features/exams/MockExamRunnerPage.tsx`:
+  - **`FP-040`:** Added `resolveResultTabFromSearch()` + query-sync `useEffect` + `handleSwitchResultTab()` accepting **both** `?mode=review` and `?tab=review` (with explicit `?tab=summary` override on post-submit landing so `finalizeAttempt` opens the Scorecard overview while `routes.subjectMockAttempt(..., { mode: 'review' })` links open straight on the Review tab; also synced the `Xem X câu sai` & `Xem lại chi tiết` CTAs).
+  - **`FP-036`:** Subscribed to `observeClosedExamAttempts` (Dexie `liveQuery`) plus optional same-origin `BroadcastChannel('exam-studio:attempt-closed')` while `status === 'in_progress'`. When another browser tab submits the same attempt (guarded by `!submittingRef.current` to avoid self-triggering), this tab updates `attempt` + `committedRevisionRef`, disengages `examNavigationLock`, closes any open submit modal, switches to Scorecard summary, and shows both banner and toast notice. Also broadcasts completion after `saveExamAttemptAtomic` in `finalizeAttempt`.
+  - **`FP-038`:** Inside the submit `ConfirmModal`, added compact quick-jump buttons `"Tới câu chưa làm đầu tiên (Câu X)"` and `"Tới câu phân vân đầu tiên (Câu Y)"` when `unansweredCount > 0` / `flaggedCount > 0`. Clicking closes the modal, jumps directly to that question (`handleJumpTo`), scrolls smoothly, and focuses the active question container (`activeQuestionWrapRef`, `tabIndex={-1}`).
+- `src/features/exams/MockExamPage.tsx`:
+  - **`NEW-011`:** In the History & Comparison section, when `closedAttempts.length >= 2`, added a collapsible `"So sánh 2 lần thi"` button revealing a lightweight side-by-side Attempt A vs Attempt B selector powered by `compareExamAttempts()`. Shows `VERIFIED` `%` + delta badge, correct/total + câu delta, simulated `/10`, elapsed duration + time delta (`+MM:SS`/`-MM:SS`), and a `.table-scroll` chapter-by-chapter diff table using human-readable Vietnamese chapter titles (zero raw slugs!). Reuses memoized `snapshotByAttempt` and resets cleanly on `subjectId` switch.
+- `src/features/exams/exams.css`:
+  - Added `.ex-confirm-jumps`, `.ex-confirm-jumps__actions`, `.ex-workspace__main--focusable:focus:not(:focus-visible)`, and `.ex-compare-panel` using strictly defined `src/styles/tokens.css` variables.
+
+## Verification (Fresh PASS, exit 0)
+- `npm run check:tokens` -> PASS (`3761 refs (130 unique) across 10 CSS + 71 TS(X) files. Defined: 108 tokens.css + 26 scoped. Undefined: 0.`)
+- `node scripts/check-css-tokens.mjs --strict-fallbacks` -> PASS (`Undefined: 0.`)
+- `npx eslint --max-warnings=0 src/features/exams` -> PASS (`0` errors, `0` warnings)
+- `npx tsc --noEmit` -> PASS (`0` errors across full repo)
+- Static hygiene (`rg` for `from '@/components'`, `TODO|FIXME|HACK|STUB`, `: any`) -> PASS (`HYGIENE_CLEAN`, 0 matches)

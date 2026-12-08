@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Exam Studio">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#264653" />
+  <rect x="4.5" y="4.5" width="55" height="55" rx="11.5" fill="none" stroke="#89BFD2" stroke-opacity="0.35" stroke-width="1.5" />
+  <!-- Geometric academic folio spine + monogram E -->
+  <path d="M17 17.5C17 16.12 18.12 15 19.5 15H31V49H19.5C18.12 49 17 47.88 17 46.5V17.5Z" fill="#F5F4EF" fill-opacity="0.14" />
+  <path d="M21 19H44V24.5H27V29.25H40.5V34.75H27V39.5H44V45H21V19Z" fill="#F5F4EF" />
+  <!-- Subtle bookmark ribbon mark distinguishing three-subject study studio -->
+  <path d="M44 15H49V25L46.5 22.8L44 25V15Z" fill="#89BFD2" />
+</svg>

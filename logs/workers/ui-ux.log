@@ -1,0 +1,39 @@
+# Worker Log: ui-ux — Task W2-UI-COMP
+Timestamp: 2026-12-09 04:03 +07:00
+Workspace: /Users/huy/Documents/Web ôn thi/Exam Web
+Status: DONE
+
+## Owned Files Created (15 component files + this log)
+- src/components/MathText.tsx (796 lines) — Safe Markdown + KaTeX (`$...$`, `$$...$$`, `trust: false`, `throwOnError: false`, `strict: false`), imports `katex/dist/katex.min.css`, currency/`\$` guards, trailing inline punctuation nowrap, fenced code blocks (soft-wrap), pipe tables safe with `$P(A|B)$` wrapped in `.table-scroll`, display math in `.math-scroll`, zero raw user HTML injection.
+- src/components/StatusBadge.tsx (341 lines) — Accessible badges + convenience wrappers + exported meta maps for `verification`, `source`, `difficulty`, `completeness`, `publication` using `lucide-react@1.89.0` icons and Vietnamese labels + tooltips.
+- src/components/SubjectBadge.tsx (58 lines) — Per-subject pill badges (`it3190` Indigo, `it3180` Deep Teal, `it3120` Plum-Slate) via named `tokens.css` vars (`--subject-*-*`) + `SUBJECT_REGISTRY`.
+- src/components/ThemeToggle.tsx (233 lines) — Controlled/uncontrolled `cycle` and `segmented` modes, `localStorage['exam-studio-theme']`, `data-theme` (`light`/`dark`), `colorScheme`, `matchMedia` listener.
+- src/components/FigureViewer.tsx (456 lines) — Inline thumbnail on fixed `#FAF8F3` (`--visual-paper-bg`) matte, `Minh họa chuyển thể` badge when `isDerivative`, caption/source ref, `default`/`compact`/`option` height caps, full-screen portal lightbox (zoom `50%–300%`, wheel/buttons/keys `+`/`-`/`0`, Pointer Events drag-to-pan, double-click 200%, Esc close, focus restore, ref-counted `body` scroll lock cleanup `REG-006`).
+- src/components/CollapsiblePanel.tsx (225 lines) — Controlled `mode: 'expanded' | 'collapsed' | 'closed'` + `CollapsiblePanelReopenButton` (`REG-002`), independent collapse (`aria-expanded`/`aria-controls`) & close (`×`) buttons, `byKeyboard` meta, non-trapping `.scroll-region > * { flex-shrink: 0 }` + `overscroll-behavior-y: auto` (`REG-001`, `REG-006`).
+- src/components/ConfirmModal.tsx (290 lines) — Accessible portal dialog (`role="dialog"`, `aria-modal="true"`), Escape & configurable backdrop close, Tab focus trap, focus restore, ref-counted `body` scroll lock cleanup, `default`/`warning`/`danger` tones (`danger` defaults initial focus to Cancel), optional typed `requireConfirmText`.
+- src/components/EmptyState.tsx (44 lines) — Academic dashed-border empty state with `role="status"`.
+- src/components/ErrorBoundary.tsx (140 lines) — React class error boundary (`noImplicitOverride` clean), `resetKeys`, fallback render prop, Vietnamese copy, expandable technical error details.
+- src/components/LoadingSkeleton.tsx (149 lines) — Variants `line | heading | block | card | circle | question | pdf`, accessible `aria-busy`/`sr-only`, respects `prefers-reduced-motion`.
+- src/components/Toast.tsx (256 lines) — `ToastProvider`, `useToast`, `ToastViewport`, `ToastItem`, polite/assertive ARIA live regions, pause-on-hover/focus timer management, action button.
+- src/components/PdfViewer.tsx (1,439 lines) — Local worker via Vite `?url` (`pdfjs-dist/build/pdf.worker.min.mjs?url`), compatible with installed `pdfjs-dist@6.5.438` (handles `doc.cleanup(false)` + `doc.loadingTask.destroy()` as well as legacy `doc.destroy()`), `source: string | Uint8Array | ArrayBuffer | Blob | null | undefined`, Range request chunking (`65536`), prev/next + editable page jump, zoom `50%–250%` + ResizeObserver Fit Width, optional PDF outline sidebar, native `requestFullscreen` + CSS fallback fullscreen, cross-page Vietnamese diacritic-insensitive in-PDF text search (`matchIndex / totalMatches`, prev/next, safe DOM `<mark>` highlighting without `innerHTML`, scanned-PDF detection & notice when `<20` extracted chars), open new tab, download, managed ObjectURL revocation (`REG-019`), return button, loading/error/unavailable states, strict stale-async tokens + `renderTask.cancel()` + `textLayer.cancel()` (`REG-003`).
+- src/components/SourceLinkChip.tsx (244 lines) — Aligned with `src/app/routes.ts` (`/subject/:subjectId/library/:materialId?page=N&search=...&returnTo=...&returnLabel=...`), same-origin relative `returnTo` sanitization, shows short title + `tr. N` + `Câu X`, Router `state` payload, works outside Router context, unavailable muted variant.
+- src/components/components.css (2,126 lines) — Ivory Light / Ivory Dark stylesheet, `>=40px` touch targets on `@media (pointer: coarse), (max-width: 768px)`, `@media print` rules, `.math-scroll` & `.table-scroll`, PDF.js v5/v6 `.es-pdf-text-layer` alignment, 0 undefined CSS custom properties.
+- src/components/index.ts (61 lines) — Barrel exporting all components, hooks, meta maps, and types, importing `./components.css`.
+
+## Commands & Verification Evidence
+1. `npx eslint --max-warnings=0 "src/components/**/*.{ts,tsx}"`
+   -> PASS (0 errors, 0 warnings). (Initial run flagged 1 `react-hooks/exhaustive-deps` ref warning in `FigureViewer.tsx` and 5 `react-refresh/only-export-components` warnings for badge meta maps in `StatusBadge.tsx`; both resolved and re-verified.)
+2. `node scripts/check-css-tokens.mjs --strict-fallbacks`
+   -> PASS: `578 refs (114 unique) across 4 CSS + 42 TS(X) files. Defined: 108 tokens.css + 20 scoped. Undefined: 0.`
+3. `npx tsc --noEmit`
+   -> `src/components/`: **0 TypeScript errors** (initially 2 errors in `PdfViewer.tsx` because `env-architect` upgraded `pdfjs-dist` to `6.5.438` where `PDFDocumentProxy.destroy()` was removed in favor of `cleanup()` + `loadingTask.destroy()`; fixed with `destroyPdfDocument()` helper supporting v4/v5 & v6).
+   -> Note: 6 unrelated TS errors exist in sibling in-progress file `src/core/engine/packLoader.ts` (owned by `env-architect`, NOT touched).
+4. Security check `rg -n "innerHTML|dangerouslySetInnerHTML" src/components/`
+   -> Only KaTeX output in `MathText.tsx` (`trust: false, strict: false, throwOnError: false`). Zero raw user HTML, zero `innerHTML` in `PdfViewer.tsx` search highlighting.
+5. Source preservation check `git status --short -- "CNPM IT3180" "ML&DM IT3190" "PTTKHT IT3120" src/components/`
+   -> Raw source dirs completely untouched; only `src/components/` untracked. Zero git add/commit executed.
+
+## Notes for Integrators / Blockers
+- `SourceLinkChip` defaults to `/subject/:subjectId/library/:materialId` matching `src/app/routes.ts` (`routes.subjectMaterial`).
+- `PdfViewer` targets `pdfjs-dist@6.5.438` (`page.render({ canvas, viewport, transform })`, `new TextLayer(...)`, `setLayerDimensions(...)`, `cleanup(false)` + `loadingTask.destroy()`).
+- No blockers on `W2-UI-COMP`; awaiting sibling workers (`packLoader.ts`) for repo-wide `tsc --noEmit` & `vite build` pass.

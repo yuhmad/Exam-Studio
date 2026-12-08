@@ -1,0 +1,53 @@
+# Worker Log: ui-ux — Task W3-IT3180-EXAMS-A
+Timestamp: 2026-12-09 04:36 +07:00
+Workspace: /Users/huy/Documents/Web ôn thi/Exam Web
+Status: DONE
+
+## Owned Files Created (4/4 Strict Ownership)
+1. `scripts/build_it3180_exams_a.py` — Deterministic read-only extractor, geometric PyMuPDF `rawdict` space-recovery parser (`gap >= max(font_size, 6.0) * 0.22` fixing pdfTeX T5 Vietnamese kerning artifacts), edX/MOOC radio-button coordinate parser, cross-exam deduplicator, pixel/SHA-256 figure linker, and concept-grounded Vietnamese pedagogy generator (3 incremental non-spoiling hints + explanation + tailored per-option rationales).
+2. `.work/it3180/batch-official-exams.json` (`1,572,285` bytes) — `{ schemaVersion, subjectId, batchName, generatedAt, stats, contexts: [], questions: [255 unique Question] }`.
+3. `.work/it3180/batch-official-exam-defs.json` (`16,917` bytes) — Array of `7` schema-valid `OriginalExam` objects.
+4. `logs/workers/it3180-exams-a.log` — This log.
+
+## Summary Counts
+- **Unique canonical questions:** **255** (covering **298** unique exam slots across **7** `OriginalExam` definitions; **32** exact intra/cross-exam dedup merges + **20** shared `m83`→`m82` slots preserving all `originalExamRefs[]` & `sourceRefs[]`; generic diagram stems NEVER merged without matching image SHA-256!).
+- **By Verification Status:**
+  - `VERIFIED`: **232** (`147` `OFFICIAL_KEY`, `65` `EMBEDDED_LMS_KEY`, `14` `LECTURER_SLIDE_PROOF`, `6` `TEXTBOOK_OR_MATH_PROOF`)
+  - `PROVISIONAL`: **11** (`10` `COMMUNITY_OR_STUDENT_KEY`, `1` `INDEPENDENT_SOLVE`)
+  - `CONFLICTING`: **4** (`CONFLICTING_SOURCES`, each with 2 structured `competingAnswers`: `it3180-q-m82-003`, `it3180-q-m82-015`, `it3180-q-m67-005`, `it3180-q-m67-011`)
+  - `UNVERIFIED`: **8** (`NO_KEY_AVAILABLE`, `correctOptionIds: []`: `it3180-q-m67-006`, `023`, `034`, `036`, `040`, `it3180-q-m74-010`, `012`, `014`)
+- **By Question Type:** `single_choice`: **253** | `multiple_choice`: **1** (`it3180-q-m63-008`, `['opt-d', 'opt-e']`) | `true_false`: **1** (`it3180-q-m74-012`)
+- **By Source Type:** `ORIGINAL_OTHER_SOURCE`: **162** | `ORIGINAL_FINAL_EXAM`: **64** | `ORIGINAL_QUIZ`: **29**
+- **By Chapter (`it3180-ch-01`..`09`):**
+  - `ch-01`: 17 | `ch-02`: 30 | `ch-03`: 22 | `ch-04`: 21 | `ch-05`: 32 | `ch-06`: 47 | `ch-07`: 40 | `ch-08`: 21 | `ch-09`: 25
+- **Figures attached:** **30** unique questions with figures (**33** total `figureRef` links, incl. 4 option-level `figureId`s `it3180-fig-m67-p15-01..04` on `m67` Q36). Every PNG verified on disk under `public/figures/it3180/` with valid `\x89PNG` header.
+- **Lesson links (`relatedLessonIds`):** **255 / 255** linked to valid canonical IDs in `public/packs/it3180/lessons.json` (`0` invalid).
+
+## Per-Exam Breakdown (7 OriginalExam Definitions)
+1. `it3180-exam-20252-sample` (`it3180-mat-080`, `SAMPLE_EXAM`, AMC `A-32`, 60m): **54/54** `VERIFIED` (`OFFICIAL_KEY`, 0 inline↔OMR mismatches), 11 figures (`m80-p04-01` verified on Q28!).
+2. `it3180-exam-it4082e-review` (`it3180-mat-076`, `SAMPLE_EXAM`, AMC `Corrected #1` bilingual VI/EN, C1–C9): **94/94** `VERIFIED` (`OFFICIAL_KEY`, 0 inline↔OMR mismatches; Q51 has 7 options `A–G`; Q53/54 5 opts; Q55 6 opts; Q49 PDF typo `mộtaaaa…` normalized to `một` & noted), 9 figure-questions.
+3. `it3180-exam-lms-final` (`it3180-mat-063`, `ORIGINAL_QUIZ`, Moodle LMS `20242`, 200/200): **50 raw slots → 42 unique** `VERIFIED` (`EMBEDDED_LMS_KEY`, 41 single + 1 true `multiple_choice` Q8 — fixed parser substring false-positives on Q24/Q25!; 8 Moodle random-draw repeats merged & documented in `missingQuestionNotes`), 5 figures.
+4. `it3180-exam-20191-final` (`it3180-mat-082`, `ORIGINAL_FINAL_EXAM`, Đề 1 `20191`, `PARTIAL` due to 6đ essay): **20/20** MCQ (`10 VERIFIED`, `8 PROVISIONAL`, `2 CONFLICTING`: Q3 vs `m83` Q7 and Q15 vs `m83` Q15!).
+5. `it3180-exam-20201-final` (`it3180-mat-083`, `ORIGINAL_FINAL_EXAM`, Đề 2 `20201`, `PARTIAL` due to 6đ essay): **20/20** MCQ — shares exact 20 canonical questions with `mat-082` in `mat-083`'s exact shuffled `questionOrder` (`originalExamRefs` + `sourceRefs` record both semesters; zero double-counting!).
+6. `it3180-exam-20221-kip31-final` (`it3180-mat-067`, `ORIGINAL_FINAL_EXAM`, MOOC Kíp 3.1 `20221`): **45 raw slots → 44 unique** (Q11==Q29 repeat merged). Caught **12+** wrong student blue-radio clicks vs official Moodle keys! Verified **35** (`27` verbatim LMS + `1` Q45 semantic LMS + `3` pixel/SHA-256 identical figure LMS: Q25 `MAE=0.00` `m64-p56-01`, Q27 SHA-256 `m63` p.8, Q35 `MAE=0.00` `m63-p14-01` + `4` slide/textbook proof Q8/Q19/Q31/Q43), `2 PROVISIONAL` (Q7, Q13), `2 CONFLICTING` (Q5 blue vs ink, Q11/Q29 Scrum no-Tester rule vs student pick), `5 UNVERIFIED` (Q6, Q23, Q34, Q36, Q40). 6 figure-questions.
+7. `it3180-exam-20221-mock` (`it3180-mat-074`, `SAMPLE_EXAM`, MOOC Thi thử `20221`, `PARTIAL`): **24** slots (`20/20` full-text p.16–22 + `4` clean unique OCR items from `.work/ocr/it3180-mat-074.json` p.1–15: `#68efcc` p.2, `#411655` p.9, `#ead9e2` p.12, `#cd5ae0` p.14; 1 vector-outlined UML diagram question `#f28ddf`/`#496bf2` documented in `missingQuestionNotes` pending crop). Breakdown: `20 VERIFIED`, `1 PROVISIONAL` (Q2), `3 UNVERIFIED` (Q10, Q12 `true_false`, Q14).
+
+## Key Forensic Findings
+- **pdfTeX T5 font kerning (`mat-080` & `mat-076`):** Gap/font-size histogram showed clean separation (`0` intra-word gaps in `0.08..0.22`, `100%` missing word spaces at `>= 0.26`). Threshold `0.22` yielded **`0` merged Vietnamese word hits** across all 255 questions.
+- **`mat-082` Q3 vs `mat-083` Q7 student red-highlight error:** `mat-082` p.1 tô đỏ nhầm `"Thẩm định lại tính đúng đắn…"` (Testing/Validation) cho câu hỏi về giai đoạn Thiết kế, trái với `mat-083` p.1 & slide `C7.1` p.5 (`"Xây dựng giải pháp cho vấn đề"`). Flagged `CONFLICTING` with both competing sources.
+- **`mat-082` Q15 vs `mat-083` Q15 conflict:** `mat-082` tô đỏ `"Ưu điểm là biểu diễn được luồng dữ liệu"` vs `mat-083` tô đỏ `"Không có đáp án nào sai"`. Flagged `CONFLICTING` with both competing sources.
+- **`mat-063` Q24 & Q25:** Confirmed via raw text (`Select one:` + single `[MARKED:moodle_check]`) that both are `single_choice` (only `Q8` is `Select one or more:` `multiple_choice`).
+- **`mat-067` ungraded student picks:** Over 12 student blue-radio clicks disagreed with official Moodle LMS keys (e.g. Q4, Q15, Q16, Q17, Q18, Q25, Q32, Q33, Q35, Q37, Q42, Q44, Q45) — none trusted blindly.
+
+## Verification Evidence (Fresh Run)
+1. `/opt/anaconda3/bin/python3 -m py_compile scripts/build_it3180_exams_a.py && /opt/anaconda3/bin/python3 scripts/build_it3180_exams_a.py` → exit `0`.
+2. Live Zod v3 (`node --experimental-strip-types`, importing `QuestionSchema` & `OriginalExamSchema` from `src/core/schemas/content.schema.ts`) + `katex.renderToString(..., { throwOnError: true, strict: false })`:
+   `{"qTotal":255,"qFail":0,"eTotal":7,"eFail":0,"withLesson":255,"badLesson":0,"kOk":47,"kFail":0,"bytesBatch":1572285,"bytesExams":16917}` → exit `0`.
+3. Text hygiene scans across `.work/it3180/batch-official-exams.json`:
+   - Merged Vietnamese word heuristic: `0` hits
+   - Lazy boilerplate (`"đáp án đúng theo khóa"`): `0` hits
+   - Raw PUA / control / zero-width chars (`\u200b\u200c\u200d\ufeff\ue000-\uf8ff`): `0` hits
+   - Raw student emails / `?attempt=` / 8-digit MSSV: `0` hits
+   - Hint-1 spoiler & hardcoded option-letter check: `0` violations
+   - Duplicate option text within any question: `0` violations
+4. `git status --short -- "CNPM IT3180" "ML&DM IT3190" "PTTKHT IT3120"` → empty (all raw source dirs completely untouched). Zero `git add` / `git commit`.

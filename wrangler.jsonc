@@ -1,0 +1,39 @@
+{
+  // Cloudflare Workers Static Assets configuration for Exam Studio v1.0.0
+  // Do NOT use Cloudflare Pages presets for new projects (use Workers Static Assets).
+  // Validate packaging before remote deploy with: npm run cf:deploy:dry-run
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "exam-studio",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+
+  // Optional: If hosting explicitly APPROVED raw PDFs on Cloudflare R2
+  // (requires payment card activation on the Cloudflare account even within
+  // the 10 GB-month free tier — see docs/audit/ENVIRONMENT-AND-CLOUDFLARE-AUDIT.md).
+  //
+  // Option A1 (Recommended — static SPA + public R2 custom domain):
+  //   Configure CORS + HTTP Range (206) + Cache-Control on the R2 bucket and pass
+  //   VITE_MATERIALS_BASE_URL="https://materials.your-domain.example" at `vite build` time.
+  //
+  // Option A2 (If adding a dynamic Worker script `"main": "src/worker.ts"` to proxy R2):
+  //   Remember to enable observability when adding a Worker script:
+  // "observability": {
+  //   "enabled": true,
+  //   "traces": { "enabled": true }
+  // },
+  // "r2_buckets": [
+  //   {
+  //     "binding": "MATERIALS_BUCKET",
+  //     "bucket_name": "exam-studio-materials"
+  //   }
+  // ],
+  // "vars": {
+  //   "MATERIALS_BASE_URL": "https://materials.your-domain.example"
+  // }
+  //
+  // Note: NEVER put secrets or API tokens in this file. Use CLOUDFLARE_API_TOKEN and
+  // CLOUDFLARE_ACCOUNT_ID via environment variables / CI secrets.
+}

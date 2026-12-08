@@ -1,0 +1,129 @@
+# Worker Log: it3120-extractor (Task EXT-IT3120, Board #13)
+Timestamp: 2026-12-08T21:05:00Z
+Workspace: /Users/huy/Documents/Web ôn thi/Exam Web (APFS NFD handled properly)
+Source Dir (READ-ONLY): PTTKHT IT3120/
+
+## Commands Run
+1. `pwd` + Python SHA-256 directory walk of `PTTKHT IT3120/` -> 38 files (37 PDF, 1 DOCX; 1 `.DS_Store` skipped; 38 unique SHA-256).
+2. Read-only inspection of `docs/audit/SOURCE-INVENTORY.json` & `SOURCE-COVERAGE-LEDGER.json` for `it3120-mat-001`..`it3120-mat-038` and 2 near-duplicate groups.
+3. PyMuPDF structure probe (page counts, chars, embedded images, drawings, span colors, vector highlights, Moodle/daotao.ai selected radio dots, PDF annotations `Ink`/`Highlight`/`FreeText`).
+4. `chmod +x scripts/extract_it3120.py && /opt/anaconda3/bin/python3 scripts/extract_it3120.py --max-ocr 35` -> exit 0 (single-threaded Python + single-process Swift Vision `vi-VT` + `en-US` OCR on 35 priority scanned exam pages).
+5. Quality audit of PNGs (`mean_lum < 45` check = 0 dark images), reused image slots, corner logos, drag-and-drop badges, residual PII scan.
+6. Refined `scripts/extract_it3120.py`:
+   - Track distinct `rect` slots per page (fixed `mat-024 p2` & `mat-025 p2/p8` shared base-xref with distinct `smask` diagrams).
+   - Skip top-corner small SoICT header logos (`mat-021 p1`, `mat-031 p1`).
+   - Expand `page_rect_render_clean` clip box for edge-overlapping Moodle drag-and-drop badges (`mat-027 p9`, overlap >= 0.25, `annots=False`).
+   - Preserve compact UML arrow/option symbols whose natural px >= 100x60 after white-border trimming (`tw >= 40, th >= 24`).
+   - Enable 2 OCR-verified PII-free UML class diagrams on `mat-035 p9`.
+   - Redact standalone 8-digit HUST MSSV lines in student-header PDFs (`mat-035` caught remaining 3/20 hits -> 0 residual).
+   - Strip invisible zero-width Unicode (`\u200b`, `\u200c`, `\ufeff` -> 2,771 chars cleaned across `mat-038`, `mat-019`, `mat-034`).
+   - Cache `page.get_image_rects(xref)` per page & use PNG `compress_level=6`.
+7. Final run: `python3 -m py_compile scripts/extract_it3120.py && /opt/anaconda3/bin/python3 scripts/extract_it3120.py --skip-ocr --max-ocr 35` -> exit 0.
+8. Verification script: validated all 5 JSON files, 38/38 catalog entries & `.txt` files, 0 residual email/phone/MSSV PII, 281/281 PNG `PIL.Image.verify()` pass, 0 bad ASCII filenames, `git status --short "PTTKHT IT3120"` empty (untouched).
+
+## Files Written (Strictly Owned)
+- `scripts/extract_it3120.py`
+- `.work/it3120/catalog.json` (159,933 bytes)
+- `.work/it3120/texts/*.txt` (38 files, 426,219 text-layer chars + 14,131 OCR chars)
+- `.work/it3120/uml-and-figures.json` (604,821 bytes)
+- `.work/it3120/scanned-pages.json` (61,601 bytes)
+- `.work/it3120/answer-markers.json` (130,663 bytes)
+- `.work/it3120/ocr-cache.json` (22,965 bytes)
+- `.work/it3120/outline.md`
+- `public/figures/it3120/it3120-fig-m<NN>-p<NN>-<NN>.png` (281 clean unique PNGs, 15,207,590 bytes: 207 exam + 74 curated slide)
+- `logs/workers/it3120-extractor.log`
+
+## Key Extraction Highlights
+- 38/38 source files accounted for (0 exact byte dupes; 2 near-dup groups: `ndup-it3120-20221-merged` and `ndup-it3120-20202-exam-plus-scan`).
+- 14 Slide/Admin files (13 PDF = 514p + 1 DOCX) + 24 Exam/Quiz PDFs (287p) = 801 PDF pages.
+- Core directly verifiable MCQ pool: ~127 MCQs (`mat-026` 60 + `mat-036` 20 + `mat-024` 20 + `mat-025` 16 + `mat-027` 11 [4.00/4.00 radio dots matched]) + 5 drag-and-drop visual items (`mat-027`).
+- Visual/annotation markers discovered in PDFs previously flagged `hasAnswers=NONE`:
+  - `mat-029` (giữa kì 20242, ~158-160 Qs): 211 yellow vector highlights + 16 red spans.
+  - `mat-023` (CK 20222, 47 unique Qs): 37 PDF Highlight annots + 31 vector highlights + 24 Ink + 1 FreeText.
+  - `mat-022` (CK 20221, 48 Qs): 40 red Ink vs `mat-015` (11 Ink + 2 FreeText), `mat-016` (16 blue Ink), `mat-017` (17 blue Ink) — conflict-check required!
+  - `mat-032` (thi thử 20221): 22 red Ink.
+  - `mat-035` (thi thử 20242): 19 blue unscored selected radios.
+  - `mat-020` (CK 20211 scan): 40 Ink + 1 FreeText.
+- Scanned exam pages: 63 `<40` chars + 1 overlay (`mat-020` p25) = 64 entries. 35 OCR'd (`mat-023` p10/11/21, `mat-035` p9, `mat-024` p9, `mat-020` p1–30; conf 0.894–1.000, 0 PII). 29 remaining: 16 `mat-020` p31–46 (deferred beyond 35 budget; full OCR also available in `.work/ocr/it3120-mat-020.json`), 12 `mat-019` p3–14 (`HOLD_PRIVACY` handwritten student PII), 1 `mat-035` p7 (blank).
+
+## Blockers / Git
+- Blockers: None.
+- Git: 0 staged, 0 commits (per swarm discipline). `PTTKHT IT3120/` strictly untouched.
+
+---
+# Worker Log: it3120-extractor (Task W3-IT3120-EXAMS, Board #46)
+Timestamp: 2026-12-08T21:30:20Z
+Workspace: /Users/huy/Documents/Web ôn thi/Exam Web
+
+## Files Written (Strictly Owned)
+- `scripts/build_it3120_exams.py` (geometry-aware PyMuPDF parser + deduplicator + pedagogy builder)
+- `public/packs/it3120/contexts.json` (`0` shared contexts)
+- `public/packs/it3120/questions.json` (`321` unique questions = `318` authentic source + `3` slide-grounded `GENERATED_PRACTICE`)
+- `public/packs/it3120/exams.json` (`18` real past final / sample / quiz exams: `11 COMPLETE / 5 PARTIAL / 2 EXCERPT`, **0** `GENERATED_PRACTICE` inside any exam!)
+- `public/packs/it3120/manifest.json` (synced 100% across all 9 shards incl. sibling `@env-architect`'s `chapters=10, topics=19, lessons=14, cheatsheets=2, flashcards=80, materials=38`)
+- Additive wide horizontal UML symbol strips/arrows (`public/figures/it3120/it3120-fig-m<NN>-p<NN>-s<NN>.png`): **32** additive PNGs (`281 -> 313` total PNGs in our `public/figures/it3120/` dir; 0 existing PNGs modified/overwritten; ensures `mat-024` Q7–8, `mat-025` Q3–8, `mat-026` p19/p41, `mat-036` p8, `mat-022`, `mat-032`, `mat-034`, `mat-035` p5/p10 all render real UML symbol images!).
+- `logs/workers/it3120-extractor.log`
+- Did NOT touch `chapters.json`, `lessons.json`, `cheatsheets.json`, `flashcards.json`, `materials.json`, or `PTTKHT IT3120/`.
+
+## Exact Exam & Question Counts
+- **Total exams (`18`):**
+  - *Tier 1 Direct `VERIFIED` (7 exams, 127 raw MCQs = 100% verified!):*
+    - `it3120-exam-20242-kip3` (`mat-026` p1–18): 20/20 MCQ (`COMPLETE`, 10 multi-select, `EMBEDDED_LMS_KEY`)
+    - `it3120-exam-20242-kip4` (`mat-026` p19–36): 20/20 MCQ (`COMPLETE`, 12 multi-select, `EMBEDDED_LMS_KEY`)
+    - `it3120-exam-20242-kip5` (`mat-026` p37–53): 20/20 MCQ (`COMPLETE`, 10 multi-select, `EMBEDDED_LMS_KEY`)
+    - `it3120-exam-20242-tongon1` (`mat-036` p1–17): 20/20 MCQ (`COMPLETE`, `SAMPLE_EXAM`, 4 multi-select, `EMBEDDED_LMS_KEY`)
+    - `it3120-exam-20232-final` (`mat-024` p1–9): 20/20 MCQ (`COMPLETE`, 6 w/ UML figs, `OFFICIAL_KEY` p6)
+    - `it3120-exam-20241-final` (`mat-025` p1–8): 16/16 MCQ (`COMPLETE`, 11 w/ UML figs, `OFFICIAL_KEY` p5 + verbatim notes Q5/Q8/Q16)
+    - `it3120-exam-20251-final` (`mat-027` p1–11): 11/16 MCQ (`PARTIAL`, 4.00/4.00 = 100% Moodle radio dots incl. `Q2 c. -> m27-p02-04`; 5 drag-drop items logged in `missingQuestionNotes`)
+  - *Tier 2 Real Past Final / Mock Exams (11 exams):*
+    - `it3120-exam-20222-kip3-a` (`mat-023` p1–11): 23/24 MCQ (`PARTIAL`, student highlight/ink)
+    - `it3120-exam-20222-kip3-b` (`mat-023` p12–21): 23/24 MCQ (`PARTIAL`, student highlight/ink)
+    - `it3120-exam-20221-le` (`mat-022` p1–4): 24/24 MCQ (`COMPLETE`, cross-checked against `mat-015` & `mat-016` Ink -> 5 `CONFLICTING`!)
+    - `it3120-exam-20221-chan` (`mat-022` p5–8): 24/24 MCQ (`COMPLETE`, cross-checked against `mat-017` Ink -> 5 `CONFLICTING`!)
+    - `it3120-exam-20242-tongon2` (`mat-037` p1–8): 16/16 MCQ (`COMPLETE`, `SAMPLE_EXAM`, Q17–18 essay logged; inherits `VERIFIED` keys via cross-exam dedup!)
+    - `it3120-exam-20242-mock` (`mat-035` p1–23): 17/20 MCQ (`PARTIAL`, `SAMPLE_EXAM`, blue unscored radios; Q4/5/10 widget items & p7 blank logged)
+    - `it3120-exam-20241-mock` (`mat-034` p1–3): 16/16 MCQ (`COMPLETE`, `SAMPLE_EXAM`)
+    - `it3120-exam-20232-mock` (`mat-033` p1–3): 5/5 MCQ (`EXCERPT`, `SAMPLE_EXAM`)
+    - `it3120-exam-20221-mock` (`mat-032` p1–4): 24/24 MCQ (`COMPLETE`, `SAMPLE_EXAM`, relabeled duplicate `C.` typo on Q1 -> C/D)
+    - `it3120-exam-20212-mock` (`mat-031` p1–4): 3/20 sample MCQ (`EXCERPT`, `SAMPLE_EXAM`)
+    - `it3120-exam-20211-final` (`mat-020` p1–46): 5/46 clean text-only OCR MCQ (`PARTIAL`, 41 diagram/noisy scan pages logged)
+  - *Tier 3 Supplementary Pool (NO standalone midterm exam!):*
+    - `mat-029` (20242 midterm): **46** clean curated UML/OOAD theory MCQs (`ORIGINAL_OTHER_SOURCE`, tag `midterm-supplementary`, `originalExamRefs: []`).
+  - *Tiny slide-grounded `GENERATED_PRACTICE` (outside all `OriginalExam`s):* **3** Qs (`2` for `ch-02` Feasibility/ROI, `1` for `ch-08` SOLID OCP) so every chapter (`ch-01`..`ch-10`) has `>= 5` `VERIFIED` Qs (`10, 5, 5, 19, 25, 29, 11, 5, 11, 9`).
+- **Unique questions (`321`):**
+  - By verification: `VERIFIED=129` (126 unique real + 3 gen), `PROVISIONAL=137`, `CONFLICTING=11` (all w/ `competingAnswers >= 2`), `UNVERIFIED=44`.
+  - By sourceType: `ORIGINAL_FINAL_EXAM=184`, `ORIGINAL_QUIZ=88`, `ORIGINAL_OTHER_SOURCE=46`, `ADAPTED_SOURCE=0`, `GENERATED_PRACTICE=3`.
+  - Multi-exam deduplicated: **33** unique Qs (`+35` extra `originalExamRefs`).
+  - Questions with UML/diagram figures: **115** (referencing verified on-disk `/figures/it3120/*.png`).
+  - `multiple_choice` questions: **42** (`10+12+10` in `mat-026`, `4` in `mat-036`, `6` in Tier 2).
+
+## Verification Results
+- `python3 scripts/build_it3120_exams.py` -> **exit 0**.
+- `node scripts/validate-content.mjs --subject it3120` -> **PASS — `0 error(s), 0 warning(s), 0 broken source link(s), 0 exam contamination(s)`**.
+- Live TypeScript Zod `SubjectPackSchema.safeParse` + `validateSubjectPackIntegrity` (all 9 shards) -> **PASS (`ZOD=PASS`, `INTEGRITY=0`)**.
+- KaTeX `renderToString(..., { throwOnError: true })` -> **`10/10` expressions PASS**.
+- Private Use Area glyphs (`[\ue000-\uf8ff]`) -> **`0`**.
+- Residual PII / zero-width chars / LMS URL tokens -> **`0` leaks**.
+- Independent Tier 1 key cross-check vs `.work/parsed/it3120-exams-structured.json` (`116` checked): 113 identical; 3 diffs (`mat-026` p4 Q6, p5 Q8, p28 Q17) manually verified against raw PDF — our geometry parser was **100% exact (`3/3`)** (`.work/parsed/` flat regex shifted by stacked Moodle header!).
+- All referenced `/figures/it3120/*.png` verified on disk via `PIL.Image.verify()` (0 missing, 0 corrupt).
+- `PTTKHT IT3120/` strictly untouched; 0 staged, 0 commits.
+
+---
+# Worker Log: it3120-extractor (Task W4-FIX-IT3120, Board #89)
+Timestamp: 2026-12-08T21:40:45Z
+Fixes Applied (4/4 P1_QUALITY items from VERIFICATION-REPORT-IT3120.md):
+1. `it3120-q-ck222a-013` (`mat-023` p8) & `it3120-q-ck222b-011` (`mat-023` p15): skipped empty decorative vector square control in `parse_mat023`, eliminating the stray `"Phương án A"` placeholder, cleanly deduplicating `ck222b-011` into `ck222a-013` (4 real options A–D, both agree on `Trình tự, Cộng tác, Trạng thái, Hoạt động` -> `opt-a`), retiring `it3120-q-ck222b-011` so ALL 320 other published question IDs stayed **100% immutable** (0 ID shifts!), and remapping `it3120-exam-20222-kip3-b.questionOrder` cleanly (`23` Qs, contains `it3120-q-ck222a-013`).
+2. Topic/chapter classification: boosted stem matching `2x` over option text + explicit disambiguation so distractors mentioning UI don't hijack chapters:
+   - `it3120-q-ck242k3-008` (*lớp lĩnh vực*) moved `ch-09` -> **`it3120-ch-05`** (`it3120-tp-oo-fundamentals`, `it3120-les-06-oo-class-fundamentals`).
+   - `it3120-q-to242a-019` (*thiết kế lưu trữ cố định*) moved `ch-09` -> **`it3120-ch-10`** (`it3120-tp-or-mapping`, `it3120-les-14-detailed-class-db-mapping`).
+   - Also corrected secondary stem moves (`ck242k4-006` -> `ch-04`, `ck242k3-007` -> `ch-01`, `ck242k4-018` Circle SRP kept in `ch-08`, `ck242k4-016` & `ck242k5-017` -> `ch-09`, `ck241-001` & `ck251-005` & `to242a-003` -> `ch-05`). Because removing the 2 misclassified Qs left `ch-02` with 1 real `VERIFIED` MCQ (`ck251-009`), 2 additional slide-grounded `l02` p10 Feasibility Qs (`it3120-q-gen-003` NPV, `it3120-q-gen-004` BEP) were automatically added outside all `OriginalExam`s (`5` total `GENERATED_PRACTICE`; `gen-002/003/004` verified against `l02-Planning.pdf` p10).
+3. `it3120-q-gen-006` (OCP): updated `sourceRefs[0].pdfPage` from `16` (SRP) -> **`17`** (`Open/close` in `l08-Design.pdf`) and `topicId` -> `it3120-tp-design-principles` (same `ch-08` & `les-12`).
+4. Fixed `dịch vụcó` -> `dịch vụ có` (and `vẽ(` -> `vẽ (`) in `ck221l-021` & `ck221c-012`; replaced boilerplate `correctReasoning` with `specific_concept_note()` (35+ IT3120 sub-concept diagnostics + question focus + option/distractor rationale + exact slide page ref), dropping `WARN:REPETITIVE_EXPLANATION` from `11` -> **`0`**!
+
+## Updated Counts & Verification
+- `public/packs/it3120/questions.json`: **322** unique Qs (`317` authentic source [down `318 -> 317` via `ck222a-013`/`ck222b-011` merge] + `5` `GENERATED_PRACTICE` strictly outside all exams). `VERIFIED=131 | PROVISIONAL=136 | CONFLICTING=11 | UNVERIFIED=44`. Multi-exam dedup: `34 (+36)`.
+- Per-chapter `VERIFIED` counts (all `>= 5`): `ch-01:11, ch-02:5, ch-03:5, ch-04:17, ch-05:29, ch-06:27, ch-07:11, ch-08:5, ch-09:11, ch-10:10`.
+- `node scripts/validate-content.mjs --subject it3120` -> **PASS** (`0 error(s), 0 warning(s), 0 broken source link(s), 0 exam contamination(s)`).
+- `node scripts/audit_content_quality.mjs --subject it3120` -> **PASS** (`ERROR=0 | WARN=0 | INFO=3 | KaTeX=70 (err=0) | Figures=207 ref / 313 disk`).
+- Live Zod `SubjectPackSchema.safeParse` + `validateSubjectPackIntegrity` -> **`ZOD_PASS=1 INTEGRITY=0`**.
+- `lessons.json` untouched; `PTTKHT IT3120/` untouched; 0 staged, 0 commits.

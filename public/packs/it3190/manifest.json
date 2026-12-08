@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0",
+  "subjectId": "it3190",
+  "courseCode": "IT3190",
+  "nameVi": "Nhập môn Học máy & Khai phá dữ liệu",
+  "nameEn": "Machine Learning & Data Mining",
+  "shortName": "ML & DM",
+  "description": "Gói ôn thi cuối kỳ môn IT3190 (HUST SoICT), gồm 12 chương (L0–L12), 14 bài giảng trọng tâm, 5 đề thi cuối kỳ gốc đã khử trùng đa học kỳ (20211–20242, gồm IT3191E 20222), ngân hàng bổ trợ GK 20261 và câu luyện tập có chủ đích.",
+  "packVersion": "1.0.0",
+  "updatedAt": "2026-12-09T05:05:00+07:00",
+  "examDate": null,
+  "defaultMockBlueprint": {
+    "questionCount": 40,
+    "durationMinutes": 60,
+    "chapterQuotas": {
+      "it3190-ch-01": 4,
+      "it3190-ch-02": 3,
+      "it3190-ch-03": 4,
+      "it3190-ch-04": 4,
+      "it3190-ch-05": 4,
+      "it3190-ch-06": 4,
+      "it3190-ch-07": 4,
+      "it3190-ch-08": 3,
+      "it3190-ch-09": 2,
+      "it3190-ch-10": 3,
+      "it3190-ch-11": 3,
+      "it3190-ch-12": 2
+    }
+  },
+  "counts": {
+    "chapters": 12,
+    "topics": 24,
+    "lessons": 14,
+    "questions": 140,
+    "questionsByVerification": {
+      "VERIFIED": 125,
+      "PROVISIONAL": 10,
+      "CONFLICTING": 4,
+      "UNVERIFIED": 1
+    },
+    "questionsBySourceType": {
+      "ORIGINAL_FINAL_EXAM": 103,
+      "ORIGINAL_QUIZ": 0,
+      "ORIGINAL_OTHER_SOURCE": 15,
+      "ADAPTED_SOURCE": 4,
+      "GENERATED_PRACTICE": 18
+    },
+    "exams": 5,
+    "cheatsheets": 2,
+    "flashcards": 72,
+    "materials": 20,
+    "contexts": 3
+  },
+  "shards": {
+    "manifest": "/packs/it3190/manifest.json",
+    "chapters": "/packs/it3190/chapters.json",
+    "lessons": "/packs/it3190/lessons.json",
+    "questions": "/packs/it3190/questions.json",
+    "exams": "/packs/it3190/exams.json",
+    "cheatsheets": "/packs/it3190/cheatsheets.json",
+    "flashcards": "/packs/it3190/flashcards.json",
+    "materials": "/packs/it3190/materials.json",
+    "contexts": "/packs/it3190/contexts.json"
+  }
+}

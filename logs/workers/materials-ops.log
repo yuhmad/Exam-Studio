@@ -1,0 +1,233 @@
+# Worker Log — materials-ops (Task OPS-SCALE)
+
+- **Timestamp (UTC):** `2026-12-08T21:00:00Z`
+- **Workspace (`pwd`):** `/Users/huy/Documents/Web ôn thi/Exam Web` (macOS APFS NFD preserved)
+- **Board Assignment:** `#10` (`OPS-SCALE`)
+- **Git actions:** None (no `git add` / `git commit` while parallel workers active)
+
+## 1. Files Created / Modified (Strict Ownership — 12/12)
+
+### Modified (Governance & Ignore — Surgical Updates)
+1. `.gitignore` — appended `.work/` and `.extracted/` ignore entries; all 53 existing lines preserved verbatim.
+2. `AGENTS.md` — updated Section 3 (`Swarm & File Ownership Conventions`) from fixed max-3 cap to Dynamic Swarm Scheduling (8–12+ cloud implementation workers excluding `coordinator` & `@monitor`, dependency-aware scheduling, separate local heavy-tool throttle `<= 2` concurrent jobs / sequential 1-process Vision OCR on M1 Pro 10 CPU / 16 GiB RAM). All other sections preserved verbatim.
+3. `PROJECT_CONTRACT.md` — appended Section 10 (`Governance Amendment — Dynamic Swarm Scaling`). All scope, exclusions, §04.1–§04.12, tech stack, data contracts, G0–G6, DoD, and Final Status Protocol preserved verbatim.
+4. `docs/MASTER-PLAN.md` — updated Section 1 (`Concurrency & Resource Policy`) & Section 2 table header/note to Dynamic Swarm Scheduling + local heavy-tool separation. Preserved all Waves 0–8 deliverables, batching strategy, handover ZIP checklist, and 18 screenshot specs.
+5. `docs/DECISIONS.md` — appended **`ADR-007: Dynamic Swarm Scaling & Cloud vs Local Resource Separation`** (with explicit note that `ADR-006` was already assigned to *Browser-Only IndexedDB Storage for Local Custom PDFs*, so existing IDs were preserved without collision/renumbering).
+6. `docs/project-state.json` — added `schedulingPolicy` (`ADR-007`), updated `concurrencyCap` metadata, preserved all existing top-level fields (`externalPrerequisites`, `evidence`, `releaseGates`, etc.), recorded `completedTasks`: `["W0-ENV", "W0-DBS", "W0-SRC"]` (per #5, #6, #9/#16; `G0: "PASS"`), and `runningTasks`: `["W1-SCAFFOLD", "W1-CONTRACTS", "OPS-SCALE", "OCR-MAT", "EXT-IT3190", "EXT-IT3180", "EXT-IT3120", "W2-UTILS", "W2-UI-COMP"]`.
+
+### Created (Ops Scripts & Deployment)
+7. `scripts/validate-content.mjs` — pure Node ESM (zero external deps), aligned with `src/core/schemas/content.schema.ts`. Supports `--subject`, `--allow-partial`, `--packs-dir`, `--public-dir`, `--json`, `--max-errors`. Validates all 9 shards, stable ID regex, global ID uniqueness across all 3 subjects, question/option/correctOptionIds/answerProvenance rules (`VERIFIED`/`PROVISIONAL`/`CONFLICTING`/`UNVERIFIED`), `sourceRefs` & `1 <= pdfPage <= pageCount`, disk existence of `public/` `figureRef.src`, `relatedLessonIds`, `sharedContextId`, strict `OriginalExam` anti-contamination (`GENERATED_PRACTICE` forbidden), manifest counts + verification/sourceType breakdowns, multi-exam dedup appearances, lightweight PII/secret scan (allowlisting placeholder `@example.com` etc.), and staged `materials.json`-only validation under `--allow-partial`.
+8. `scripts/generate-content-reports.mjs` — pure Node ESM (zero external deps). Reads `public/packs/<subjectId>/*`, `docs/audit/SOURCE-COVERAGE-LEDGER.json`, and `docs/content/PUBLICATION-MANIFEST.json`; writes `QUALITY-REPORT-IT3190.md`, `QUALITY-REPORT-IT3180.md`, `QUALITY-REPORT-IT3120.md`, and `CONTENT-SUMMARY.json` covering source ledger coverage, publication posture, verification/sourceType/basis/type/difficulty breakdowns, pedagogical depth, chapter coverage & gap flags, exam table with anti-contamination check, multi-exam dedup table, `CONFLICTING`/`UNVERIFIED` triage tables, and asset/sourceRef integrity. Supports `--subject`, `--allow-partial`, `--dry-run`, `--out-dir`.
+9. `scripts/upload-r2-materials.mjs` — pure Node ESM (zero external deps), **DRY-RUN safe default**. Refuses `--execute` without `--confirm-rights` (or `--confirm-takedown` for `--takedown`). Allowlists strictly `['APPROVED_PUBLIC', 'APPROVED_OPEN_LICENSE']` AND enforces PII defense-in-depth (`piiStatus` blocklist). Resolves `DUPLICATE_ALIAS` entries to single canonical content-addressed key `materials/<subjectId>/<sha256-12>-<slug>.<ext>`, resolves macOS APFS NFD/NFC paths safely, verifies SHA-256 right before upload, sets exact `Content-Type` and `Cache-Control: public, max-age=31536000, immutable`, invokes `npx wrangler r2 object put|delete` via `spawnSync` array args (no shell injection, zero embedded secrets).
+10. `docs/deployment/CLOUDFLARE-DEPLOY.md` — complete Vietnamese production runbook covering Workers Static Assets vs R2 (Options A & B), scoped token env vars, CORS for PDF.js (`Range`, `Accept-Ranges`, `Content-Range`, `Content-Length`, `206 Partial Content`), custom domain, content-addressed cache invalidation, emergency takedown workflow, cost/free-tier checklist (including R2 billing card prerequisite + live re-verify reminder), rollback (`wrangler rollback`), and post-deploy smoke test checklist.
+11. `public/_headers` — Workers Static Assets security & caching headers (`X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, commented CSP template, immutable 1y cache for `/assets/*` & `/figures/*`, `max-age=300, must-revalidate` for `/packs/*`, `max-age=0, must-revalidate` for `/index.html`).
+12. `logs/workers/materials-ops.log` — this log.
+
+## 2. Verification Commands & Results
+
+- `python3 -m json.tool docs/project-state.json > /dev/null` → **PASS** (exit 0)
+- `node --check scripts/validate-content.mjs scripts/generate-content-reports.mjs scripts/upload-r2-materials.mjs` → **PASS** (exit 0, all 3 clean)
+- `git check-ignore -v .work/foo .extracted/bar "CNPM IT3180/x" "ML&DM IT3190/x" "PTTKHT IT3120/x"` → **PASS** (all 5 matched `.gitignore` lines 56, 57, 48, 49, 50)
+- `node scripts/validate-content.mjs --allow-partial` → **PASS** (exit 0; validated all 3 staged `materials.json` = 141 materials: IT3190=20, IT3180=83, IT3120=38, 0 errors, 3 `SUBJECT_STAGED_ONLY` warnings)
+- `node scripts/validate-content.mjs --json` (default strict) → **PASS** (exited `1` as expected because remaining 8 shards are unauthored)
+- `node scripts/generate-content-reports.mjs --allow-partial --dry-run` → **PASS** (exit 0; read ledger files 20 / 83 / 38, wrote 0 files in dry-run)
+- `node scripts/upload-r2-materials.mjs` (dry-run on real `PUBLICATION-MANIFEST.json`) → **PASS** (exit 0; inspected `141`, eligible `0`, refused `141`: `PENDING_OWNER_REVIEW=132`, `HOLD_PRIVACY=8`, `DUPLICATE_ALIAS=1`; `CLOUDFLARE_API_TOKEN=NOT_SET`, `CLOUDFLARE_ACCOUNT_ID=NOT_SET`)
+- `node scripts/upload-r2-materials.mjs --material it3180-mat-066` → **PASS** (refused `HOLD_PRIVACY`, exit `2`)
+- `node scripts/upload-r2-materials.mjs --execute` → **PASS** (refused missing `--confirm-rights`, exit `2`)
+- `node scripts/upload-r2-materials.mjs --takedown it3180-mat-069` → **PASS** (exit 0 dry-run; resolved alias `it3180-mat-069` → canonical `it3180-mat-060`, key `materials/it3180/a71e4d298d65-cong-nghe-phan-mem-giua-ki-20242.pdf`)
+- Synthetic smoke harness (in scratch, removed after run):
+  - Positive pack `validate-content.mjs` → **PASS** (exit 0; 3 unique Qs, 2 source, 1 gen, 1 multi-exam dup `(+1)`, 2 exams `1/1/0`, 0 broken links)
+  - Positive `generate-content-reports.mjs` → **PASS** (exit 0; valid `CONTENT-SUMMARY.json` + 211-line `QUALITY-REPORT-IT3190.md`)
+  - Negative pack `validate-content.mjs --json` → **PASS** (caught all 12 injected violations: `VERIFIED_INVALID_BASIS`, `PDF_PAGE_OUT_OF_RANGE`, `MISSING_FIGURE_ASSET`, `PII_EMAIL`, `PII_STUDENT_ID_LIST`, `SECRET_TOKEN`, `BROKEN_LESSON_REF`, `BROKEN_CONTEXT_REF`, `CONFLICTING_NEEDS_COMPETING`, `MISSING_SOURCE_REF`, `EXAM_CONTAMINATION`, `MANIFEST_COUNT_MISMATCH`)
+  - Mock R2 manifest (`APPROVED_PUBLIC` + `DUPLICATE_ALIAS` + `APPROVED_OPEN_LICENSE`/`HOLD_PRIVACY` + `PENDING_OWNER_REVIEW` + `REDACTION_REQUIRED`) → **PASS** (1 eligible unique PDF resolving real NFD path `623,986 B`, 1 alias deduplicated, 3 refused including PII defense-in-depth, exact `application/pdf` & `public, max-age=31536000, immutable`)
+- `rg` secret & raw email scan across all 11 owned output files → **CLEAN** (only regex definitions in `scripts/validate-content.mjs`)
+
+## 3. Notes / Follow-Ups
+- **ADR numbering note:** Existing `docs/DECISIONS.md` already occupied `ADR-006` (*Browser-Only IndexedDB Storage for Local Custom PDFs*), so the new Dynamic Swarm Scaling decision was recorded as **`ADR-007`** with a cross-reference note.
+- **`project-state.json` sync note:** Folded in `W0-SRC` completion (`#9`, accepted `#16` → `G0: "PASS"`) and newly spawned `OCR-MAT` alongside the tasks listed in `#10`.
+- **Unowned files untouched:** `package.json`, `src/`, `docs/audit/SOURCE-*`, `docs/content/PUBLICATION-*`, raw source dirs, and DB Studio were not modified.
+- **Blockers:** None.
+
+---
+
+# Task W7-PACKAGER-DOCS (`#32`)
+
+- **Timestamp (UTC):** `2026-12-08T21:11:30Z`
+- **Board Assignment:** `#32` (`W7-PACKAGER-DOCS`)
+- **Git actions:** None (no `git add` / `git commit` while parallel workers active)
+
+## 1. Files Created / Modified (Strict Ownership — 6/6)
+
+1. `scripts/pack_handover.mjs` — pure Node ESM using system `zip`/`unzip` + `crypto` SHA-256. Supports `--dry-run`, `--out` (default `Exam-Studio-v1.0.0-Final-Review.zip`), `--allow-missing-screenshots`, `--manifest-out`, `--sha-out`, `--screenshots-dir`, `--max-file-bytes` (default `5 MiB` = `5,242,880 B`), `--json`. Includes exact §21 whitelist (`PROJECT_CONTRACT.md`, `AGENTS.md`, `README.md`, `wrangler.jsonc`, `docs/MASTER-PLAN.md`, `docs/PROGRESS.md`, `docs/DECISIONS.md`, `docs/RISK-REGISTER.md`, `docs/project-state.json`, optional `RELEASE-REPORT.md`, `docs/architecture/*.md`, `docs/audit/*`, `docs/content/*`, `docs/deployment/*`, `docs/evidence/**/*`, `public/packs/*/manifest.json`). Strictly refuses `node_modules/`, raw source dirs (`CNPM IT3180/`, `ML&DM IT3190/`, `PTTKHT IT3120/`), `.env*`, `.dev.vars*`, `.work/`, `.extracted/`, `dist/`, `.git/`, `.wrangler/`, `public/materials-local/`, symlinks, raw PDF/Office/archive/key binaries, and any file `> 5 MiB`. Checks all 18 mandatory non-empty screenshot filenames under `docs/evidence/screenshots/` (exits non-zero on real build unless `--allow-missing-screenshots`). Writes `docs/evidence/HANDOVER-MANIFEST.json` (included in ZIP) + `docs/evidence/HANDOVER-ZIP.sha256` (`shasum -a 256 -c` compatible) and prints absolute path, size, and SHA-256.
+2. `scripts/sync_readme_stats.mjs` — pure Node ESM (zero external deps). Reads `docs/content/CONTENT-SUMMARY.json` + `docs/project-state.json` (optional/graceful) and updates `<!-- STATS:START --> ... <!-- STATS:END -->` in `README.md` with exact real numbers (never fabricates metrics). Supports `--readme`, `--summary`, `--state`, `--url`, `--dry-run`, `--check`.
+3. `scripts/verify_math_it3190.py` — pure Python stdlib (`/opt/anaconda3/bin/python3`, 57 exported functions) library + CLI (`--self-test`, `--list`, `--call <fn> --args '<json>'`). Covers OLS (1D & multivariate) + Ridge, MSE/RMSE/MAE/R²/Adjusted R², binary & multiclass confusion metrics + exact tie-aware ROC-AUC, Entropy / Conditional Entropy / Information Gain / SplitInfo / Gain Ratio / Gini impurity / Gini Gain, KNN distances (Euclidean, Manhattan, Minkowski/Chebyshev, Cosine) & classify/regress, K-means assign/centroid/SSE/loop, Categorical Naive Bayes (Laplace smoothing) & Gaussian Naive Bayes (`sample_var` option), sigmoid / numerically stable BCE loss / softmax / cross-entropy, Perceptron (signed/binary) & 1-hidden-layer MLP forward + backprop + SGD (`sigmoid`/`tanh`/`relu`/`linear`, `half_mse`/`mse`/`bce`), SVM margin `2/||w||` / point distance / hinge / poly & RBF kernels, Apriori support / confidence / lift / conviction / leverage, 1D Gaussian Mixture EM (E-step & M-step), and 2×2 PCA covariance / closed-form eigenvalues & eigenvectors / projections.
+4. `README.md` — clean academic Vietnamese documentation covering 3 supported subjects, exclusions (no DB/SQL Lab — DB Studio is independent), synchronized `<!-- STATS:START --> ... <!-- STATS:END -->` block (honest pending-authoring status + Website URL notice), all 12 feature groups (§04.1–§04.12), 4 verification statuses, quick start guide, local IndexedDB/privacy & backup warning, local dev + `/local-materials/` HTTP 206 Range middleware & scripts guide, static-first architecture & step-by-step new Subject Pack guide, rights/licensing, academic disclaimer, and issue reporting / takedown instructions.
+5. `docs/deployment/PUBLICATION-CHECKLIST.md` — concise owner sign-off checklist covering all 141 raw files (`140` unique + `1` exact duplicate alias `it3180-mat-069` → `it3180-mat-060`), exact table of all 8 `HOLD_PRIVACY` files with page hits & redaction actions (0 raw PII), 22 `NEEDS_MANUAL_REVIEW` files, 110 `CLEAN` files by category, Cloudflare credentials & R2 billing card prerequisite decision (Option A vs Option B), GitHub repo visibility decision (`private` vs `public`), and final sign-off block.
+6. `logs/workers/materials-ops.log` — appended this log entry.
+
+## 2. Verification Commands & Results
+
+- `node --check scripts/pack_handover.mjs scripts/sync_readme_stats.mjs` → **PASS** (exit 0)
+- `node scripts/pack_handover.mjs --dry-run` → **PASS** (exit 0; 21 files staged, `1.01 MiB` uncompressed, 0 missing req docs, 0 policy violations, 0/18 screenshots reported cleanly, 0 files written)
+- `pack_handover.mjs` real-build guard (without `--allow-missing-screenshots`) → **PASS** (refused exit `1`)
+- `pack_handover.mjs --allow-missing-screenshots` into scratch → **PASS** (`206,748 B` / `201.9 KiB`, `unzip -t` OK, `HANDOVER-MANIFEST.json` valid JSON, `shasum -a 256 -c` OK, forbidden-content regex scan CLEAN, `docs/evidence/` not created prematurely in repo; scratch removed)
+- `node scripts/sync_readme_stats.mjs --check` → **PASS** (`README.md` stats block in sync) + mock `CONTENT-SUMMARY.json` sync & re-`--check` in scratch → **PASS**
+- `/opt/anaconda3/bin/python3 scripts/verify_math_it3190.py --self-test` → **PASS** (`ALL 13 FORMULA SUITES PASSED (0 failures)`, including finite-difference MLP backprop gradient checks across `sigmoid/sigmoid/half_mse`, `tanh/linear/mse`, `relu/sigmoid/bce` and EM monotonic log-likelihood)
+- `/opt/anaconda3/bin/python3 scripts/verify_math_it3190.py --call svm_margin --args '{"w": [3, 4]}'` → **PASS** (`margin: 0.4`, `57` exported functions)
+- `rg` secret & raw PII scan on all 5 new files → **CLEAN**
+- **Blockers:** None.
+
+---
+
+# Task W3-IT3180-MERGER (`#54`)
+
+- **Timestamp (UTC):** `2026-12-08T21:20:35Z`
+- **Board Assignment:** `#54` (`W3-IT3180-MERGER`)
+- **Git actions:** None (no `git add` / `git commit` while parallel workers active)
+- **Strict Ownership:** `scripts/merge_it3180_pack.py`, `logs/workers/materials-ops.log` (did NOT touch `public/packs/it3180/` or any `.work/` file).
+
+## 1. Implementation Summary (`scripts/merge_it3180_pack.py`)
+- Pure stdlib `/opt/anaconda3/bin/python3` CLI supporting `--official`, `--official-exams`, `--lms`, `--lms-exams`, optional `--official-contexts`/`--lms-contexts` (also accepts `{questions, contexts}` & `{exams}` wrapper objects), `--out-dir`, `--conflicts-out` (default `.work/it3180/merge-conflicts.json`), `--report` (optional JSON with suggested `selfCheckQuestionIds` per lesson), `--strict-refs`, `--dry-run`, `--json`, `--self-test`.
+- Keeps `chapters.json`, `lessons.json`, `cheatsheets.json`, `flashcards.json`, and `materials.json` strictly **read-only** while validating `chapterId`, `topicId` (incl. chapter membership), `relatedLessonIds`, and `sourceRefs` (`materialId` + `1 <= pdfPage <= pageCount`) and computing exact `manifest.json` counts matching `SubjectManifestSchema` (`src/core/schemas/content.schema.ts`).
+- **Smart dedup key:** `(normalizedStem, sortedNormalizedOptionTexts, tuple(figureBasenames))` (plus sharedContext figure/body, `codeBlock`, and `tableData` signatures when present) — never collapses generic stems that have different figures or option sets (protects the 7 generic-stem trap from `#49`).
+- **Canonical winner ranking:** `OFFICIAL_KEY (6) > EMBEDDED_LMS_KEY (5) > LECTURER_SLIDE_PROOF / TEXTBOOK_OR_MATH_PROOF (4) > COMMUNITY_OR_STUDENT_KEY (3) > INDEPENDENT_SOLVE (2) > CONFLICTING_SOURCES (1) > NO_KEY_AVAILABLE (0)`, tie-broken by `verificationStatus`, `sourceType`, `len(explanation.correctReasoning)`, non-empty `optionExplanations`, `hints`, and input order (`official` before `lms`).
+- **Unions & remapping:** unions `sourceRefs` (deduped by `(materialId, pdfPage, originalQuestionNumber)`), `originalExamRefs`, `tags`, `relatedLessonIds`; merges non-empty `optionExplanations` mapped via normalized option text (invariant to shuffled option order); remaps all merged duplicate IDs across `OriginalExam.questionOrder` preserving exact exam order and enforcing strict `GENERATED_PRACTICE` anti-contamination rejection.
+- **Cross-batch conflict auto-downgrade:** when merged keyed instances (`VERIFIED`/`PROVISIONAL` or existing `CONFLICTING`) disagree on normalized option text sets, automatically downgrades to `verificationStatus: "CONFLICTING"`, `answerProvenance.basis: "CONFLICTING_SOURCES"`, `correctOptionIds: []`, populates `competingAnswers` (`>= 2`) mapped to canonical winner `option.id`s, and writes `.work/it3180/merge-conflicts.json`.
+- **Safe Vietnamese pdfTeX cleaner:** NFC normalization, strips stray `U+200C`/`U+200B`/`U+FEFF`/`U+00AD`, repairs curated known broken pdfTeX Vietnamese pairs + case-sensitive `VN_OPEN_BEFORE_UPPER_RE` while skipping URLs, fenced/inline code blocks, and KaTeX math (`$...$`/`$$...$$`). *(Caught & fixed an `re.IGNORECASE` bug on `VN_OPEN_BEFORE_UPPER_RE` during `--self-test` before shipping!)*
+
+## 2. Verification Evidence
+- `PYTHONDONTWRITEBYTECODE=1 /opt/anaconda3/bin/python3 scripts/merge_it3180_pack.py --self-test` → **PASS** (exit 0; covers kerning/code/URL/KaTeX safety, shuffled-option dedup, generic-stem different-figure preservation, conflict auto-downgrade + `competingAnswers` remap, `OriginalExam.questionOrder` remap, byte-identical read-only `lessons.json`, end-to-end `node scripts/validate-content.mjs --subject it3180` pass, and `GENERATED_PRACTICE` anti-contamination `ValueError`).
+- Valid-word safety suite (37 Vietnamese/loanword/English words incl. `kết`, `sống`, `chỉnh`, `sửa`, `résumé`, `JavaScript`, `useCase`) → **0 false positives**.
+- Read-only corpus kerning audit across **1,387 real IT3180 questions** (`.work/parsed/it3180-mat-076.json` + `080.json` + `it3180-lms-quizzes.json`):
+  - `076+080`: `181` unique broken tokens (`480` total occurrences) fixed; `0` short-piece suspects.
+  - `LMS` (1,239 Qs): `15` unique token changes, 100% genuine broken pdfTeX pairs (`Bộphận`, `Hệthống`, `kỹthuật`, `xửlý`, `sốlượng`, ...); **0 false positives**.
+- Confirmed `public/packs/it3180/` untouched (`chapters.json`, `materials.json` only) and `scripts/__pycache__` absent.
+- **Blockers:** None.
+
+---
+
+# Task W5-CSS-TESTS (`#78`)
+
+- **Timestamp (UTC):** `2026-12-08T21:30:57Z`
+- **Board Assignment:** `#78` (`W5-CSS-TESTS`, ref `#73` `FP-073`)
+- **Strict Ownership:** `tests/unit/css-contracts.test.ts`, `logs/workers/materials-ops.log` (0 `git add` / `git commit`).
+
+## 1. Test Coverage (`tests/unit/css-contracts.test.ts`, 10 tests, `@vitest-environment node`)
+1. `scripts/check-css-tokens.mjs --strict-fallbacks` exit 0 + `Undefined: 0` across all `src/` CSS/TSX (`REG-020` — 3,667 refs / 130 unique).
+2. `REG-001` `.scroll-region > * { flex-shrink: 0; }` in `src/styles/base.css`.
+3. `REG-007` `@media (max-height: 620px)` sticky-bar `position: static;` unstick in `src/styles/base.css`.
+4. `REG-021` `@page { size: A4 ... }`, `@media print`, and `overflow: visible !important;` in `src/styles/print.css`.
+5. Fixed `#FAF8F3` diagram matte `--visual-paper-bg` pinned in both Ivory Light and Ivory Dark themes (`src/styles/tokens.css`).
+6. Direct WCAG 2.1 relative luminance & contrast ratio verification (`>= 4.5:1`): Light `--text-muted` `#666B65` vs `#F5F4EF` (`4.945:1`) & `#FFFEFB` (`5.400:1`), plus Dark `--text-muted` `#869189` vs `#151716` (`5.510:1`) & `#1C1F1D` (`5.087:1`).
+7. `0` `<iframe>` elements across `src/**/*.{ts,tsx}` (`REG-019`).
+8. `0` barrel imports from `@/components` (or `@/components/index`) across `src/**/*.{ts,tsx}` (keeps `pdfjs-dist` lazy-isolated).
+9. `0` `TODO` / `FIXME` / `HACK` / `STUB` markers across `src/**/*.{ts,tsx,css}`.
+10. `0` excluded SQL / MySQL / SQL-Lab / Monaco / Fastify dependencies in `package.json`.
+
+## 2. Verification Evidence
+- `npx vitest run tests/unit/css-contracts.test.ts` → **PASS** (`1 passed (1)`, `10 passed (10)`, `405ms`, total `733ms`).
+- `npx eslint --max-warnings=0 tests/unit/css-contracts.test.ts` → **PASS** (`0 errors, 0 warnings`).
+- **Blockers:** None.
+
+---
+
+# Task W3-IT3180-MERGE-RUN (`#95`)
+
+- **Timestamp (UTC):** `2026-12-08T21:41:51Z`
+- **Board Assignment:** `#95` (`W3-IT3180-MERGE-RUN`)
+- **Strict Ownership:** updated `scripts/merge_it3180_pack.py` (tiny perf + Vietnamese ortho-dedup tweak), wrote `public/packs/it3180/{contexts,questions,exams,manifest}.json`, `.work/it3180/merge-conflicts.json`, `.work/it3180/merge-report.json`, and `logs/workers/materials-ops.log`. Input `batch-*.json` and read-only shards (`chapters.json`, `lessons.json`, `cheatsheets.json`, `flashcards.json`, `materials.json`) untouched. (0 `git add` / `git commit`.)
+
+## 1. Surgical Tweaks to `scripts/merge_it3180_pack.py`
+- Combined `PAIR_PATTERNS` (~150 individual regexes) into single-pass `CS_PAIR_RE` + `CI_PAIR_RE` alternation regexes → runtime on 4.4 MB real batches dropped from `~11s` to **`~1.2s`**.
+- Added `VN_DEDUP_ORTHO_MAP` inside `normalize_for_dedup` (comparison key ONLY — preserves clean canonical text) to catch old/new Vietnamese tone placement & source typo (`taọ`→`tạo`, `hoà`→`hòa`, `kĩ`→`kỹ`, ...), cleanly merging `it3180-q-m67-004 ↔ it3180-q-lms-070` (retaining `m67-004` with clean `"tạo"` spelling and eliminating the lone `UNMERGED_DUPLICATE_QUESTION` warning).
+
+## 2. Final Merged `public/packs/it3180/` Totals (9/9 shards)
+- **Inputs:** `757` questions (`official=255`, `lms=502`), `17` exams (`official=7`, `lms=10`), `0` contexts.
+- **Unique canonical questions:** **`723`** (`34` duplicates collapsed; `16` generic-stem groups / `38` distinct questions preserved; `62` multi-exam questions with `+69` duplicate refs; `0` `GENERATED_PRACTICE`).
+- **Verification:** `VERIFIED`: **`683`** | `PROVISIONAL`: **`11`** | `CONFLICTING`: **`6`** | `UNVERIFIED`: **`23`**.
+- **Source types:** `ORIGINAL_FINAL_EXAM`: **`64`** | `ORIGINAL_QUIZ`: **`488`** | `ORIGINAL_OTHER_SOURCE`: **`171`** | `ADAPTED_SOURCE`: `0` | `GENERATED_PRACTICE`: `0`.
+- **Question types:** `single_choice`: **`655`** | `multiple_choice`: **`40`** | `true_false`: **`28`**.
+- **Answer basis:** `EMBEDDED_LMS_KEY`: `516`, `OFFICIAL_KEY`: `146`, `NO_KEY_AVAILABLE`: `23`, `LECTURER_SLIDE_PROOF`: `15`, `COMMUNITY_OR_STUDENT_KEY`: `10`, `TEXTBOOK_OR_MATH_PROOF`: `6`, `CONFLICTING_SOURCES`: `6`, `INDEPENDENT_SOLVE`: `1`.
+- **Chapters (`ch-01..09`):** `C1:36 | C2:71 | C3:66 | C4:50 | C5:84 | C6:129 | C7:125 | C8:54 | C9:108`.
+- **Figures:** **`65`** questions with `figureRefs` (`72` referenced PNGs / `137` on disk, `7.87 MiB`).
+- **Exams:** **`17`** (`13 COMPLETE / 4 PARTIAL / 0 EXCERPT`, `577` raw slots, `28` `questionOrder` IDs remapped; `it3180-exam-20242-lms-ch06` collapsed same-exam duplicate `lms-192` → cleaner canonical `lms-171`).
+- **Read-only shards linked in `manifest.json`:** `9` chapters, `23` topics, `16` lessons, `3` cheatsheets, `81` flashcards, `83` materials.
+- **Suggested `selfCheckQuestionIds`:** populated for **`16/16`** lessons (all non-empty) in `.work/it3180/merge-report.json`.
+- **All `6` `CONFLICTING` questions (`correctOptionIds: []`, `2` `competingAnswers` each):**
+  1. **`it3180-q-m80-043`** *(NEW cross-batch auto-conflict merged from `lms-331`! Caught because options B↔D were shuffled: `mat-080` p.7 Q43 `OFFICIAL_KEY` marks `"Thực hiện các test case."` [`opt-d`] vs `mat-064` p.234 Q10 / `mat-061` `EMBEDDED_LMS_KEY` marks `"Xác định các test case."` [`opt-b`].)*
+  2. `it3180-q-m82-003` (Batch A)
+  3. `it3180-q-m82-015` (Batch A)
+  4. `it3180-q-m67-005` (Batch A)
+  5. `it3180-q-m67-011` (Batch A)
+  6. `it3180-q-lms-188` (Batch B — `usecase A includes B`)
+
+## 3. Verification Evidence
+- `PYTHONDONTWRITEBYTECODE=1 /opt/anaconda3/bin/python3 scripts/merge_it3180_pack.py --self-test` → **PASS** (exit 0).
+- `node scripts/validate-content.mjs --subject it3180` → **PASS** (`0 error(s), 0 warning(s), 0 broken source link(s), 0 exam contamination(s)`).
+- `node --experimental-strip-types` live `SubjectPackSchema.safeParse` + `validateSubjectPackIntegrity` → **`ZOD: OK | integrity: []`**.
+- `node scripts/audit_content_quality.mjs --subject it3180` → **PASS** (`ERROR=0 | WARN=4 | INFO=1 | KaTeX=501 (err=0) | figs=72 ref / 137 disk (65 unused)`):
+  - `WARN:ANTISHUFFLE_HARDCODED_LETTER` (1): `it3180-q-m67-005` (`REG-016`)
+  - `WARN:MULTI_CHOICE_SINGLE_KEY` (3): `it3180-q-lms-293`, `it3180-q-lms-294`, `it3180-q-lms-296`
+  - `INFO:UNUSED_FIGURES` (1): `65/137` unreferenced PNGs in `public/figures/it3180/`.
+- **Blockers:** None.
+
+---
+
+# Task W4-FIX-IT3180 (`#106`)
+
+- **Timestamp (UTC):** `2026-12-08T21:54:48Z`
+- **Board Assignment:** `#106` (`W4-FIX-IT3180`, ref `#104` `docs/content/VERIFICATION-REPORT-IT3180.md`)
+- **Strict Ownership:** `scripts/merge_it3180_pack.py`, `public/packs/it3180/questions.json`, `public/packs/it3180/manifest.json`, `logs/workers/materials-ops.log` (confirmed via `stat` mtimes that `contexts.json`, `exams.json`, `.work/it3180/merge-conflicts.json`, and all 5 read-only shards remained untouched; 0 `git add` / `git commit`).
+
+## 1. Changes in `scripts/merge_it3180_pack.py`
+- Added deterministic `apply_verified_overrides()` (preserved across every re-run of `merge_it3180_pack.py`):
+  - **`P1-1` (`it3180-q-lms-293`, `it3180-q-lms-294`, `it3180-q-lms-296`):** set `questionType` from `"multiple_choice"` → `"single_choice"` (raw `mat-061` p193/194/196 verified singular `The correct answer is:`). Updated distribution: `single_choice: 658` (+3), `multiple_choice: 37` (-3), `true_false: 28`.
+  - **`P1-2` (`it3180-q-m67-005`):**
+    - Updated `answerProvenance.competingAnswers[1].rationale` (`opt-d`) to match verbatim `opt-d.text` accurately (*extends the core definition with the triple-constraint clause `chất lượng, thời hạn và kinh phí` at the end of the sentence — still includes `thời hạn` in the constraint clause rather than repeating `có thời hạn` right after `tập công việc` as in Slide C4.1 p.5*).
+    - Rephrased `"chọn phương án có "` → `"chọn phương án nêu "` in `explanation.correctReasoning` & `answerProvenance.verificationNotes`, clearing the false-positive `WARN:ANTISHUFFLE_HARDCODED_LETTER` (`\bc` before `ó`).
+- Skips rewriting unchanged `contexts.json`, `exams.json`, and `merge-conflicts.json` bytes; prints `countsByQuestionType` & `overridesApplied` in merge summary (`manifest.counts` kept strictly aligned with `SubjectManifestSchema`).
+- All `15/15` `mat-071` `UNVERIFIED` questions kept intact with `correctOptionIds: []`.
+
+## 2. Verification Evidence
+- `PYTHONDONTWRITEBYTECODE=1 /opt/anaconda3/bin/python3 scripts/merge_it3180_pack.py --self-test` → **PASS**.
+- `node scripts/validate-content.mjs --subject it3180` → **PASS** (`0 error(s), 0 warning(s), 0 broken source link(s), 0 exam contamination(s)`).
+- Live Zod `SubjectPackSchema.safeParse` + `validateSubjectPackIntegrity()` → **`ZOD: OK | integrity issues: 0`**.
+- `node scripts/audit_content_quality.mjs --subject it3180` → **PASS (`TOTALS: ERROR=0 | WARN=0 | INFO=1 | KaTeX=501 (err=0) | Figures=137 (7.87 MiB)`)** *(WARN dropped `4 → 0`! Only `INFO:UNUSED_FIGURES` 65/137 remains.)*
+- Verified `15/15` `it3180-q-f71-*` `UNVERIFIED` items intact (`correctOptionIds: []`).
+- **Blockers:** None.
+
+---
+
+# Task W4-QUALITY-REPORTS (`#118`, after `#119` `W4-FINAL-LEDGER`)
+
+- **Timestamp (UTC):** `2026-12-08T22:10:23Z`
+- **Board Assignment:** `#118` (`W4-QUALITY-REPORTS`, unblocked by `@source-auditor` `#119`)
+- **Strict Ownership (6/6):**
+  1. `docs/content/QUALITY-REPORT-IT3190.md` (`15K`)
+  2. `docs/content/QUALITY-REPORT-IT3180.md` (`22K`)
+  3. `docs/content/QUALITY-REPORT-IT3120.md` (`28K`)
+  4. `docs/content/CONTENT-SUMMARY.json` (`198K`)
+  5. `README.md` (`18K` — ONLY `<!-- STATS:START --> ... <!-- STATS:END -->` updated via `scripts/sync_readme_stats.mjs`)
+  6. `logs/workers/materials-ops.log`
+- **Git actions:** None (0 `git add` / `git commit`).
+
+## 1. Final Cross-Subject Totals (`CONTENT-SUMMARY.json`, 100% synced with `#119`)
+- **Ledger sources:** `141` total (`140` unique + `1` exact duplicate alias), `4,000` unique PDF pages.
+  - `it3190` (`20` files): `EXTRACTED=15, PARTIALLY_EXTRACTED=4, ADMIN_OR_SYLLABUS=1`
+  - `it3180` (`83` files): `EXTRACTED=66, PARTIALLY_EXTRACTED=3, ESSAY_OR_RUBRIC_REFERENCE=4, NOT_YET_EXTRACTED=6, NEAR_DUPLICATE_SKIPPED=3, DUPLICATE_ALIAS=1`
+  - `it3120` (`38` files): `EXTRACTED=23, PARTIALLY_EXTRACTED=6, ESSAY_OR_RUBRIC_REFERENCE=5, NEAR_DUPLICATE_SKIPPED=2, ADMIN_OR_SYLLABUS=2`
+- **Unique canonical questions:** **`1,185`** (`1,162` source-backed + `23` generated practice):
+  - `it3190`: `140` (`122` src / `18` gen) — `125 VER (89.3%) / 10 PROV / 4 CONF / 1 UNVER` | `5` exams | `14` lessons | `72` flashcards | `2` cheatsheets (`63` entries) | `3` contexts
+  - `it3180`: `723` (`723` src / `0` gen) — `683 VER (94.5%) / 11 PROV / 6 CONF / 23 UNVER` | `17` exams | `16` lessons | `81` flashcards | `3` cheatsheets (`39` entries) | `0` contexts
+  - `it3120`: `322` (`317` src / `5` gen) — `131 VER (40.7%) / 136 PROV / 11 CONF / 44 UNVER` | `18` exams | `14` lessons | `80` flashcards | `2` cheatsheets (`27` entries) | `0` contexts
+  - **TOTAL:** **`939 VER (79.2%) / 157 PROV / 21 CONF / 68 UNVER`** | **`40`** exams (`1,080` raw appearances, `159` multi-exam unique Qs, `198` merged dup appearances) | **`31`** chapters / **`66`** topics | **`44`** lessons | **`233`** flashcards | **`7`** cheatsheets (`129` entries) | **`3`** contexts | **`141`** materials.
+- **Integrity:** `brokenSourceRefsTotal=0`, `missingFiguresTotal=0`, `examContaminationsTotal=0`.
+- **Publication rights posture:** `APPROVED=0`, `PENDING_OWNER_REVIEW=132`, `HOLD_PRIVACY=8`, `DUPLICATE_ALIAS=1`.
+
+## 2. Verification Evidence
+- `node scripts/generate-content-reports.mjs` (strict, no `--allow-partial`) → **PASS** (exit 0).
+- `node scripts/sync_readme_stats.mjs` + `node scripts/sync_readme_stats.mjs --check` → **PASS** (`OK: README.md stats block is up to date.`).
+- `python3 -m json.tool docs/content/CONTENT-SUMMARY.json > /dev/null` → **PASS** (`VALID JSON`).
+- Python regex PII & secret scan (secrets, non-example emails, single 8-digit `20xxxxxx` MSSV, VN mobile phones) across all 5 files → **`total hits = 0` (`VERIFIED_CLEAN`)**.
+- **Note:** `README.md` gate line reflects current `docs/project-state.json` (`wave-1-2-dynamic`, `G0: PASS`); re-run `node scripts/sync_readme_stats.mjs` whenever `docs/project-state.json` advances waves/gates.
+- **Blockers:** None.

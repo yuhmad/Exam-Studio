@@ -1,0 +1,223 @@
+[2026-12-09T03:43:00+07:00 | UTC 2026-12-08T20:43:00Z] worker=source-auditor task=W0-SRC status=DONE
+
+== Scope & Ownership ==
+- Strictly READ-ONLY on: `ML&DM IT3190/`, `CNPM IT3180/`, `PTTKHT IT3120/`.
+- Zero files moved, renamed, edited, or deleted inside the 3 subject directories.
+- Newest mtime across all 141 raw source files: `2026-12-09T02:41:04.836948` (`CNPM IT3180/Slide/IT3180_0908_C9.8-Maintaince_final.pdf`), predating worker start (`03:22:05+07:00`).
+- Zero git staging/commits performed (`git diff --cached --stat` empty).
+
+== Files Created / Updated (owned paths only) ==
+1. `scripts/pdf_inspect.swift` — macOS native `PDFKit` batch NDJSON inspector (page count, security/encryption, metadata, per-page text, nil-page check, outline count).
+2. `scripts/audit_sources.py` — deterministic read-only source auditor & report generator (Python 3 stdlib + temp-compiled `pdf_inspect.swift` + optional `/opt/anaconda3/bin/python3` `PyMuPDF/fitz` cross-check + built-in PII leak self-test).
+3. `docs/audit/SOURCE-INVENTORY.json` — full byte-level inventory of all 141 files (`it3190-mat-001..020`, `it3180-mat-001..083`, `it3120-mat-001..038`), near-duplicate groups, redacted PII findings, sanitized text samples.
+4. `docs/audit/SOURCE-INVENTORY.md` — summary tables by subject, content classifications, duplicates & near-duplicates, OCR queue, encoding/metadata anomalies, redacted PII summary, Wave 2/3 tooling recommendations, 54-file non-slide quick index.
+5. `docs/audit/SOURCE-COVERAGE-LEDGER.json` — 141 extraction tracking rows (`140 NOT_YET_EXTRACTED`, `1 DUPLICATE_ALIAS`), priorities (`P0_EXAM: 43`, `P1_QUIZ: 10`, `P2_SLIDE: 84`, `P4_ADMIN: 3`), OCR page estimates (`377`), planned actions.
+6. `docs/content/PUBLICATION-MANIFEST.json` — default-deny publication manifest for all 141 files (`140` unique + `1` duplicate alias) with planned R2 object keys (`materials/<subject>/<sha256-12>-<slug>.<ext>`).
+7. `docs/content/PUBLICATION-REVIEW.md` — owner sign-off checklist & redaction remediation table (zero raw PII).
+8. `logs/workers/source-auditor.log` — this log.
+
+== Key Verified Metrics ==
+- Total files (excl. `.DS_Store`): **141** (140 PDF + 1 DOCX; 0 archives `.zip`/`.rar`/`.7z`; 0 symlinks)
+- Unique files: **140** | Exact SHA-256 duplicates: **1** (`it3180-mat-069` -> `it3180-mat-060`, `623,986` bytes / `609.4 KiB` saved)
+- Total size: `257,310,725` bytes (`245.39 MiB`) | Unique size: `256,686,739` bytes (`244.80 MiB`) | Max file: `19,509,025` bytes (`18.61 MiB`, all `< 25 MiB`)
+- PDF pages: **4,012** total (**4,000** unique); `PDFKit` vs `PyMuPDF/fitz` page count mismatches: **0**
+- Text layer status (all 141): `FULL_TEXT=123` (2,852p), `PARTIAL_TEXT=9` (925p), `SCANNED_IMAGE_ONLY=8` (235p), `NON_PDF=1` (`NoiDungBaoCaoBTL.docx`, 44 paragraphs), `EMPTY_OR_UNREADABLE=0`
+- Estimated pages needing OCR: **377** (incl. 1 blank p7 in `it3120-mat-035`; **355** excl. near-duplicate `it3180-mat-073`)
+- Corrupt files: **0** | Encrypted/locked PDFs: **0** | `fitz` repaired PDFs: **0**
+- APFS NFD Unicode paths: **54 / 141** (4 Vietnamese subdirs + 45 NFD filenames); filename mojibake: **0** (internal PDF metadata mojibake noted on `it3180-mat-074`, dropped diacritics on `it3120-mat-014`, stale PPTX template title on 9 `it3120` slides, `U+200C` zero-width joiners on `it3120-mat-019` & `it3120-mat-038`).
+- Near-duplicate / merged-superset groups documented: **5** (`064`↔`073`, `064`↔`061`, `065`↔`081`↔`082+083`, `015`↔`016`↔`017`↔`022`, `019`↔`038`).
+- By subject (unique files):
+  - `it3190` (`ML&DM IT3190/`): 20 files (20 unique), 573 PDF pages — `ORIGINAL_FINAL_EXAM=5`, `MIDTERM_EXAM=1`, `SLIDE=13`, `SYLLABUS_OR_ADMIN=1`; OCR est. 74p (`3` scanned + `1` partial).
+  - `it3180` (`CNPM IT3180/`): 83 files (82 unique, 1 dup), 2,638 PDF pages (2,626 unique) — `ORIGINAL_FINAL_EXAM=7`, `SAMPLE_EXAM=5`, `MIDTERM_EXAM=2` (+1 dup), `LMS_QUIZ=4`, `QUIZ_ANSWER_KEY=3`, `ANSWER_KEY=2`, `SLIDE=38`, `EXERCISE_OR_LAB=21`; OCR est. 240p (`4` scanned + `5` partial).
+  - `it3120` (`PTTKHT IT3120/`): 38 files (38 unique; 37 PDF + 1 DOCX), 801 PDF pages — `ORIGINAL_FINAL_EXAM=15`, `SAMPLE_EXAM=7`, `MIDTERM_EXAM=1`, `LMS_QUIZ=1`, `SLIDE=12`, `SYLLABUS_OR_ADMIN=2`; OCR est. 63p (`1` scanned + `3` partial).
+- Publication & PII status (all 141):
+  - `APPROVED_OPEN_LICENSE`: **0** (`L3-linear-regression.pdf` p22 `CC BY 4.0` verified as Wikimedia credit for 1 diagram only).
+  - `HOLD_PRIVACY` (`REDACTION_REQUIRED`): **8** unique (`it3190-mat-019`, `it3190-mat-020`, `it3180-mat-066`, `it3180-mat-072`, `it3180-mat-078`, `it3120-mat-001`, `it3120-mat-019`, `it3120-mat-035`) — incl. 2 scanned-image student name+MSSV leaks detected via Vision OCR probe (`it3180-mat-066` p1, `it3120-mat-019` p3).
+  - `PENDING_OWNER_REVIEW` (`NEEDS_MANUAL_REVIEW`): **22** unique (LMS/MOOC/LAN print-footer URLs, Studocu watermarks, un-OCR'd screenshot pages).
+  - `PENDING_OWNER_REVIEW` (`CLEAN`): **110** unique.
+  - `DUPLICATE_ALIAS`: **1** (`it3180-mat-069`).
+
+== Commands Run & Evidence ==
+- `swiftc -O -framework Foundation -framework PDFKit scripts/pdf_inspect.swift -o <tmp>` -> exit 0.
+- `/opt/anaconda3/bin/python3` PyMuPDF cross-check -> `fitz scanned 140 PDFs | total pages=4012 | failed=0 | repaired=0 | encrypted=0`.
+- macOS Vision OCR probe (`VNRecognizeTextRequest`, `.accurate`, 16 sample scanned pages across 13 PDFs) -> exit 0; `swift -e` confirmed canonical Vietnamese locale is `["vi-VT"]`.
+- `/opt/miniconda3/bin/python3 scripts/audit_sources.py` -> exit 0 (`OK | files=141 unique=140 dups=1 (623986B saved) | pdfPages=4012 (unique=4000) | full=123 partial=9 scanned=8 nonPdf=1 | ocrPagesEst=377 | corrupt=0 encrypted=0 | piiRedaction=8 piiManual=22 piiClean=110`), built-in `assert_no_pii_leaks` passed on all 5 outputs.
+- `python3 -m json.tool` on `SOURCE-INVENTORY.json`, `SOURCE-COVERAGE-LEDGER.json`, `PUBLICATION-MANIFEST.json` -> `ALL 3 JSON VALID`.
+- Disk parity check: `disk_files == inv_files == led_files == pub_files` (`141`), `141` unique `materialId`s, `140` unique `plannedR2ObjectKey`s, `0` `UNKNOWN` classifications.
+- Note: temporary compiled binaries and scratch caches were kept strictly outside the repo under Antigravity brain scratch directory.
+
+== Blockers ==
+- None for W0-SRC. Downstream W8 publication gate requires owner copyright review (`140` unique files) and PII redaction for `8` `HOLD_PRIVACY` files before any public PDF upload.
+
+========================================================================
+[2026-12-09T03:57:05+07:00 | UTC 2026-12-08T20:57:05Z] worker=source-auditor task=OCR-MAT status=DONE
+
+== Scope & Ownership ==
+- Strictly READ-ONLY on raw source dirs; zero writes outside assigned paths.
+- Did NOT touch `.work/it3190/`, `.work/it3180/`, `.work/it3120/`, `docs/audit/*`, or `git add`/`git commit`.
+- Newest raw source mtime re-verified: `2026-12-09T02:41:04.836948` (unchanged).
+
+== Files Created / Updated (owned paths only) ==
+1. `scripts/ocr_pages.swift` — single-process sequential Apple Vision OCR runner (`VNRecognizeTextRequest`, `.accurate`, `["vi-VT", "en-US"]`, ~190 DPI `PDFKit` render capped at 2400px, `autoreleasepool` per page, reading-order line sort, confidence stats, math/diagram risk flags, built-in PII redactor).
+2. `scripts/detect_vector_keys.py` — PyMuPDF (`fitz`) vector-box, graphical radio-button, checkmark glyph, and red/blue color-highlight answer-key detector (tags every item `REQUIRES_VISUAL_OR_LOGIC_CROSSCHECK`).
+3. `scripts/build_materials_json.py` — transforms `SOURCE-INVENTORY.json` + `PUBLICATION-MANIFEST.json` + `.work/ocr/vector-keys.json` into `public/packs/{it3190,it3180,it3120}/materials.json` conforming to `MaterialRecordSchema[]` (`src/core/schemas/content.schema.ts`).
+4. `.work/ocr/*.json` (18 files): 16 per-material OCR dumps + `summary.json` + `vector-keys.json`.
+5. `public/packs/it3190/materials.json` (20 records), `public/packs/it3180/materials.json` (83 records), `public/packs/it3120/materials.json` (38 records) — total **141** records.
+
+== Vision OCR Results (single-process sequential, 151.35s total) ==
+- **16 PDFs, 354 pages OCR'd, 295,620 chars extracted, 0 errors** (`354 + 22 skipped [it3180-mat-073 near-dup of 064] + 1 skipped [it3120-mat-035 blank p7] = 377` exact match with `SOURCE-INVENTORY.json`).
+  - `it3190` (4 files, **74p**, 71,536 chars): `015` (7p, conf 0.923), `016` (13p, conf 0.997), `017` (40p, conf 0.910), `018` (14p, conf 0.963).
+  - `it3120` (4 files, **62p**, 30,376 chars): `019` (12p, conf 0.981, **4p PII redacted**), `020` (46p, conf 0.979), `023` (3p, conf 1.000), `035` (1p p9, conf 1.000; blank p7 skipped).
+  - `it3180` (8 files, **218p**, 193,708 chars): `066` (23p, conf 0.990, **3p PII redacted**), `070` (2p, conf 0.967), `079` (3p, conf 0.936), `074` (15p vector-outlined, conf 0.660 — text verified crisp), `075` (88p, conf 0.993), `064` (22p Ch.9 quizzes, conf 0.996), `061` (30p Ch.3 quizzes, conf 0.979), `062` (35p, conf 0.874).
+- Risk flags: `lowConf=26p`, `mathRisk=39p`, `diagramRisk=166p`, `piiRedacted=7p` (`it3120-mat-019` 4p + `it3180-mat-066` 3p; extra HOLD_PRIVACY sweep redacted 1 additional handwritten `MSSV` line in `019`).
+
+== Vector & Color Answer-Key Detection (`.work/ocr/vector-keys.json`) ==
+- Authoritative candidate sources (**258** selections extracted, all marked `REQUIRES_VISUAL_OR_LOGIC_CROSSCHECK`):
+  - `it3180-mat-076` (AMC LaTeX `Corrected Mã đề: 1`): **94 / 94** exact inline ↔ OMR sheet matches (`0` mismatches).
+  - `it3180-mat-080` (AMC LaTeX `Mã đề: A-32`, **NEW DISCOVERY!**): **54 / 54** exact inline ↔ OMR sheet matches (`0` mismatches) — `hasAnswers` upgraded to `OFFICIAL` in `public/packs/it3180/materials.json`.
+  - `it3120-mat-027` (Moodle `Grade 4.00/4.00 = 100%`): **11 / 11** radio-button MCQs extracted (`Q3, Q4, Q7, Q8, Q12` are image drag-and-drop/labeling questions).
+  - `it3180-mat-071` (MS Forms `Points: 100/100`): **99 / 100** selections extracted (only `Q59` missing selection — inspect visually).
+- Supplementary non-authoritative markings (NOT official keys):
+  - `it3180-mat-072` (p1–30 attempt `10/50`): 27 selections (**9** `SELECTED_CORRECT` green glyph `0x8000`).
+  - `it3120-mat-029`: 16 red (`0xee0000`) lines.
+  - `it3180-mat-082`: 19 red (`0xff0000`) lines; `it3180-mat-083`: 111 red (`0xff0000`) lines.
+  - `it3190-mat-019` (51) & `it3190-mat-020` (35): ungraded live-exam blue radio selections (`UNGRADED_STUDENT_SELECTION_NOT_A_KEY`).
+
+== Verification Evidence ==
+- Compiled `scripts/ocr_pages.swift` to scratch dir & ran 16 jobs -> `ALL_DONE | jobs=16 | pages=354 | elapsed=151.3758s` (exit 0).
+- `/opt/anaconda3/bin/python3 scripts/detect_vector_keys.py` -> exit 0.
+- `/opt/miniconda3/bin/python3 scripts/build_materials_json.py` -> exit 0 (`it3190=20, it3180=83, it3120=38, total=141`).
+- Live Zod validation via `node --experimental-strip-types` importing `MaterialRecordSchema` from `src/core/schemas/content.schema.ts`:
+  - `ZOD_OK it3190: 20 MaterialRecords validated`
+  - `ZOD_OK it3180: 83 MaterialRecords validated`
+  - `ZOD_OK it3120: 38 MaterialRecords validated`
+- All **21** JSON files (18 in `.work/ocr/` + 3 `materials.json`) parsed validly & passed strict PII leak scan (`0` raw emails, `0` phones, `0` MSSVs).
+
+========================================================================
+[2026-12-09T04:11:00+07:00 | UTC 2026-12-08T21:11:00Z] worker=source-auditor task=PARSE-OFFICIAL status=DONE
+
+== Scope & Ownership ==
+- Strictly READ-ONLY on source PDFs; zero modifications outside `scripts/parse_structured_exams.py`, `.work/parsed/*.json`, and `logs/workers/source-auditor.log`.
+- Did NOT touch `.work/it3190/`, `.work/it3180/`, `.work/it3120/`, `public/packs/*/questions.json`, or run `git add`/`git commit`.
+
+== Files Written ==
+- `scripts/parse_structured_exams.py` — lossless coordinate-aware parser suite (AMC 2-col baseline-clustered, MS Forms Section A + B, Moodle y-sorted 2-col + OCR merge, Open edX EN/VI, numbered printed/Google Docs exams, cross-source normalized-stem dedup, option-overlap conflict classifier, built-in PII leak guard).
+- `.work/parsed/it3180-mat-076.json` (168,380 B) — **94 / 94** parsed, **94 / 94** inline↔OMR match, **0 warnings** (`single_choice=94, multiple_choice=0, withFigure=10, withCode=1`).
+- `.work/parsed/it3180-mat-080.json` (106,407 B) — **54 / 54** parsed, **54 / 54** inline↔OMR match, **0 warnings** (`single_choice=54, multiple_choice=0, withFigure=11, withCode=1`).
+- `.work/parsed/it3180-mat-071.json` (277,739 B) — **2 merged MS Forms attempts discovered**:
+  - Section A (`p1–48`, 20231, `Points: 100/100`): **100 / 100** parsed, **100 / 100** selected keys (**Q59 FIXED** on p27 2×2 grid: `Option 4` at `[318.7, 452.3, 333.8, 467.3]`), `multiple_choice=5`, `withFigure=3`.
+  - Section B (`p49–103`, 07/03/2023 `Quiz nhập môn CNPM 1`, `Điểm: 97/100`, rasterized controls): **98** parsed (`96` full-credit `Đúng 1/1`, `2` incorrect).
+- `.work/parsed/it3180-lms-quizzes.json` (2,824,681 B) — **1,239** parsed across 11 sources (`064`: 485 incl. 22p OCR Ch.9; `061`: 445 incl. 30p OCR Ch.3; `063`: 50; `060`: 30; `072`: 53; `067`: 45; `068`: 11; `082`: 20; `083`: 20; `065`: 40 [=082+083]; `081`: 40 [=082+083]; skipped dup `069` & near-dup `073`). Pooled dedup (`1,487` instances incl. `076`/`080`/`071A`): **819** unique stem clusters, **345** multi-occurrence, **320** cross-material.
+- `.work/parsed/it3120-exams-structured.json` (1,086,478 B) — **599** parsed across `015..038` (`014` noted as slide) + **46p** OCR bundled (`020`): `015`=26, `016`=26, `017`=26, `022`=52 (=Lẻ+Chẵn), `018`=4, `019`=5 (=clean `038`), `021`=1, `023`=48, `024`=23 (20 official keys parsed), `025`=16 (16 official keys parsed), `026`=69, `027`=16 (11 radio MCQ w/ 100% dot key + 5 interactive diagram Qs), `028`=8, `029`=158, `030`=4, `031`=3 (essay/top headers; remaining MCQs use inline layout), `032`=25, `033`=5, `034`=18, `035`=20, `036`=23, `037`=18, `038`=5. Dedup: **473** unique stem clusters, **42** cross-material.
+- `.work/parsed/it3190-exams-structured.json` (288,990 B) — **79** structured (`019`: 39, `13` ungraded blue picks; `020`: 40, `29` ungraded blue picks — ALL strictly tagged `UNGRADED_STUDENT_SELECTION — DO NOT AUTO-VERIFY`!) + **74p** OCR bundled (`015`: 7p, `016`: 13p + student text notes `23/40`, `017`: 40p, `018`: 14p `IT3191E`).
+- `.work/parsed/conflicts-detected.json` (20,993 B) — **8** total discrepancies (`it3180`: 7, `it3120`: 1, `it3190`: 0): **1 `POTENTIAL_TRUE_ANSWER_CONFLICT`** (`it3180` actor–usecase association cardinalities: `064` p114/142 & `061` p97 vs `061` p125 `"Tất cả các phương án còn lại"`) + **7 `GENERIC_STEM_DIFFERENT_FIGURE_OR_OPTIONS`** (distinct diagrams or distinct option sets; do NOT merge by stemHash).
+- `.work/parsed/parse-summary.json` (8,891 B) — aggregate stats (`structuredQuestionsParsed=2,263`, `ocrExamPagesBundled=120`, `multipleChoiceHintCount=126`, `crossSourceConflicts=8`).
+
+== Minor Parser Notes for Downstream Authors ==
+- Minor pdfTeX kerning `<1.7pt` occasionally glues a space after Vietnamese accented glyphs in `076`/`080` (e.g. `công nghệphần mềm`) — normalize spacing when authoring final `questions.json`.
+- `it3120-mat-031` (`thi thử 20212`) matched 3 blocks; check text lines directly for its full 20-MCQ section.
+
+== Verification Evidence ==
+- `/opt/anaconda3/bin/python3 scripts/parse_structured_exams.py` -> exit 0 (`ALL_PARSED_OK | PII_CLEAN`).
+- `/opt/miniconda3/bin/python3 -m json.tool` on all **8/8** `.work/parsed/*.json` files -> exit 0 (100% valid JSON).
+- Built-in PII leak guard passed across all 8 files (`0` raw emails, `0` VN mobile phones, `0` 8-digit MSSVs).
+
+========================================================================
+[2026-12-09T04:18:15+07:00 | UTC 2026-12-08T21:18:15Z] worker=source-auditor task=W4-VERIFY-TOOLS status=DONE
+
+== Scope & Ownership ==
+- Wrote ONLY: `scripts/update_coverage_ledger.py`, `scripts/audit_content_quality.mjs`, `logs/workers/source-auditor.log`.
+- Tested strictly in `--dry-run` mode: `docs/audit/SOURCE-COVERAGE-LEDGER.json` mtime unchanged; `docs/audit/COVERAGE-LEDGER-SUMMARY.md` NOT created yet (ready for full Wave 4 run once all 3 subject packs land).
+- Removed temporary `scripts/__pycache__` after `py_compile`. Zero changes to `public/packs/*` or `.work/it31*/*`.
+
+== Tools Created ==
+1. `scripts/update_coverage_ledger.py` (`/opt/anaconda3/bin/python3`):
+   - Cross-references `docs/audit/SOURCE-INVENTORY.json` (141 files) + optional `.work/ocr/summary.json` + `.work/parsed/parse-summary.json` against `public/packs/{it3190,it3180,it3120}/{questions,lessons,exams,cheatsheets,flashcards,materials,contexts}.json`.
+   - CLI flags: `--dry-run`, `--allow-partial`, `--json`, `--subject <id>`.
+   - Assigns honest evidence-backed statuses: `EXTRACTED`, `PARTIALLY_EXTRACTED`, `ESSAY_OR_RUBRIC_REFERENCE`, `NEAR_DUPLICATE_SKIPPED`, `DUPLICATE_ALIAS`, `ADMIN_OR_SYLLABUS`, `UNREADABLE_SCANNED`, `NOT_YET_EXTRACTED` (with exact per-file question V/P/C/U, lesson, exam, cheat-sheet, flashcard, context, and covered PDF page counts; caps rounding below 100.0% whenever any actionable file remains unprocessed).
+   - Writes `docs/audit/SOURCE-COVERAGE-LEDGER.json` + `docs/audit/COVERAGE-LEDGER-SUMMARY.md` when run without `--dry-run`.
+2. `scripts/audit_content_quality.mjs` (Node ESM, imports `katex` from `node_modules`):
+   - CLI flags: `--subject <id>`, `--allow-partial`, `--json`, `--smoke-fixture`, `--fail-on-warn`, `--max-examples N`.
+   - Implements all 8 checks (a–h):
+     - (a) `katex.renderToString({ throwOnError: true, strict: false })` over all `$...$` / `$$...$$` + raw `latex` fields, replicating exact `src/core/utils/markdown.ts` Pandoc/currency guard (`$10`, `$5-$10`, code spans/fences).
+     - (b) Zero-width/BOM, PUA (`\uE000-\uF8FF`), `\uFFFD`, ASCII control chars, `REG-017` JSON-escaped LaTeX (`\f`/`\b`/`\t`), heuristic Vietnamese pdfTeX missing-space kerning.
+     - (c) Hint-1 spoiler check (`REG-015`), ascending hint level order, anti-shuffle hardcoded option letter check (`REG-016`).
+     - (d) Shallow/boilerplate explanations, repetitive copy-paste `correctReasoning` (`>= 5` shared), missing `optionExplanations` (`WARN` for `VERIFIED`/`PROVISIONAL`, `INFO` for `UNVERIFIED`).
+     - (e) Duplicate option text, answer-key integrity, intra-subject duplicate stem check split into `UNMERGED_DUPLICATE_QUESTION` (same options/figures) vs generic stem collision.
+     - (f) Figure file existence under `public/` (traversal-safe) + PNG/JPEG/WebP/GIF/SVG magic-byte verification + disk size & unused figure report.
+     - (g) `sourceRef.materialId` & `1 <= pdfPage <= pageCount` bounds validation.
+     - (h) Anti-contamination (`0` `GENERATED_PRACTICE` inside `OriginalExam.questionOrder`) & raw PII scan (emails excl. example domains, VN mobile phones, 8-digit MSSVs excl. dates/hex, LMS tokens/Studocu footers excl. `<name>` placeholder).
+
+== Verification Evidence ==
+- `/opt/anaconda3/bin/python3 -m py_compile scripts/update_coverage_ledger.py` -> exit 0.
+- `/opt/anaconda3/bin/python3 scripts/update_coverage_ledger.py --allow-partial --dry-run` -> exit 0 (`141` files, `130` actionable, `0.0%` full/touched, `18` missing shards, `DUP=1`, `NEAR_DUP=7`, `ADMIN=3`, `NOT_YET=130`, `ocrWorkPages=354`; `--json` valid; `SOURCE-COVERAGE-LEDGER.json` mtime unchanged; `COVERAGE-LEDGER-SUMMARY.md` not created).
+- Strict `/opt/anaconda3/bin/python3 scripts/update_coverage_ledger.py --dry-run` -> exited non-zero as expected (missing shards).
+- `npx eslint --max-warnings=0 scripts/audit_content_quality.mjs` -> exit 0 (`0 errors, 0 warnings`).
+- `node scripts/audit_content_quality.mjs --allow-partial` -> exit 0 (`2/9` shards per subject on disk: `chapters.json` + `materials.json`; `ERROR=0 | WARN=0 | INFO=0 | Figures=428 (23.73 MiB): it3190=10 [1.35 MiB], it3180=137 [7.87 MiB], it3120=281 [14.50 MiB]`; `--subject it3180 --json` valid).
+- `node --experimental-strip-types scripts/audit_content_quality.mjs --smoke-fixture` -> exit 0 (`SMOKE_PACK_IT3190`: `9/9` shards, **`66` KaTeX expressions tested, `0` errors**, `ERROR=0 | WARN=0 | INFO=4` for `UNVERIFIED` smoke question missing optionExplanations).
+
+========================================================================
+[2026-12-09T04:35:00+07:00 | UTC 2026-12-08T21:35:00Z] worker=source-auditor task=W4-VERIFY-IT3120 status=DONE verdict=PASS_WITH_P1_POLISH
+
+== Scope & Ownership ==
+- Strictly READ-ONLY on `public/packs/it3120/` and raw PDFs.
+- Wrote ONLY: `docs/content/VERIFICATION-REPORT-IT3120.md`, `logs/workers/source-auditor.log`.
+
+== Commands & Evidence ==
+- `node scripts/validate-content.mjs --subject it3120 --json` -> exit 0 (`ok: true`, `321` Qs [`129 V / 137 P / 11 C / 44 U`; `318` source + `3` generated], `18` exams [`11 COMPLETE / 5 PARTIAL / 2 EXCERPT`], `14` lessons, `80` flashcards, `2` cheatsheets, `38` materials, `0` broken links, `0` missing figures, `0` contaminations).
+- `node scripts/audit_content_quality.mjs --subject it3120` -> exit 0 (`ERROR: 0, WARN: 12, INFO: 3`, **`66/66` KaTeX OK**, `207` ref / `313` disk figures [`14.61 MiB`, `106` unused], `0` PII/spoilers/anti-shuffle/zero-width/PUA).
+- `scripts/update_coverage_ledger.py --subject it3120 --allow-partial --dry-run` -> exit 0 (`38` total / `34` actionable: `23 EXTRACTED, 6 PARTIAL, 5 ESSAY/RUBRIC, 2 NEAR_DUP, 2 ADMIN, 0 NOT_YET`; `82.4%` full, `100.0%` touched).
+- Independent raw-PDF answer-key check (75 questions): `mat-024` **20/20**, `mat-025` **16/16**, `mat-027` **11/11** (incl. Q2 `C`), `mat-026` **10/10** incl. all 3 geometry fixes (`p4 Q6 -> B`, `p5 Q8 -> A,B`, `p28 Q17 -> A,B`), `mat-036` **4/4**, all `CONFLICTING` **11/11** (`competingAnswers=2`, `correctOptionIds=[]`), all `GENERATED_PRACTICE` **3/3** isolated from `exams.json` & ROI math verified (`20%`).
+- `defaultMockBlueprint` quotas: 10/10 chapters satisfied (`VERIFIED >= 5` vs quota `1–3`).
+
+== Findings ==
+- `P0_BLOCKER`: **0**
+- `P1_QUALITY`: **5** — (1) stray `'Phương án A'` on `it3120-q-ck222a-013` + unmerged duplicate `↔ it3120-q-ck222b-011`; (2) keyword chapter misclassification (`ck242k3-008`, `to242a-019` in `ch-09`); (3) off-by-1 slide page on `gen-006` (OCP is `l08` `p17`, cited `p16` SRP); (4) `95/321` Qs share template `correctReasoning` across 11 clusters; (5) `selfCheckQuestionIds: []` on 14/14 lessons (28 unique `VERIFIED` IDs suggested in report).
+- `INFO`: **3** — 2 kerning typos (`dịch vụcó`), `106/313` unused figures, `6` `PARTIALLY_EXTRACTED` materials honestly flagged.
+
+## [2026-12-08T21:49:27Z] W4-VERIFY-IT3180 (Independent Read-Only Verification)
+- Scope: Read-only audit of `public/packs/it3180/` (9/9 shards, packVersion 1.0.0, updatedAt 2026-12-08T21:41:33Z + post-#103 `lessons.json` self-check update).
+- Commands executed:
+  - `node scripts/validate-content.mjs --subject it3180 --json` (and post-#103 re-run) -> exit 0 (`ok: true`, `723` Qs, `683` VER, `11` PROV, `6` CONF, `23` UNVER, `17` exams [13C/4P/0E], `16` lessons, `81` flashcards, `3` cheatsheets, `83` materials, `0` brokenSrc, `0` missingFigs, `0` examContam).
+  - `node scripts/audit_content_quality.mjs --subject it3180 --max-examples 10` (post-#103) -> exit 0 (`ERROR=0 | WARN=4 | INFO=1 | KaTeX=501 err=0 | figs=72 ref / 137 disk [7.87 MiB, 65 unused]`).
+  - `/opt/anaconda3/bin/python3 scripts/update_coverage_ledger.py --subject it3180 --allow-partial --dry-run` -> exit 0 (`total=83, actionable=79 | EXTRACTED=66, PARTIAL=3, ESSAY=4, NEAR_DUP=3, DUP=1, ADMIN=0, NOT_YET=6 | full=88.6%, touched=92.4%`).
+  - Read-only Python cross-check & raw PDF spot-check (`fitz`): `mat-080` 54/54 (53 exact + 1 intentional CONFLICTING `m80-043`), `mat-076` 94/94 semantic (93 label + `m80-001` shuffled A/D), `mat-063` 42/42 (40 auto + `m63-024/025` raw p10), `mat-071` 100/100 linked (85/85 VERIFIED match [73 prefix + 12 de-interleaved wrapped lines] + 15 UNVERIFIED missing diagrams), `mat-064/061` raw PDF verbatim (`4/4` MC, `4/4` TF, `4/4` SC incl. `lms-169` 4/4 identical, `3/3` WARN single-key `lms-293/294/296`), `mat-082/083/067/074` 6/6 spot-checks, `6/6` CONFLICTING verified (`competingAnswers=2`, `correctOptionIds=[]`), `48/48` `selfCheckQuestionIds` unique `VERIFIED` & chapter-matched.
+  - Checked `resolveShardUrl()` (`src/core/engine/packLoader.ts:255-273`): relative shard paths in `it3180/manifest.json` resolve safely.
+  - Checked `HARDCODED_LETTER_REF_RE` (`scripts/audit_content_quality.mjs:219-220`): `m67-005` WARN is a false positive on Vietnamese `"chọn phương án có"` (`/i` + ASCII `\b`).
+- Files written (owned): `docs/content/VERIFICATION-REPORT-IT3180.md`, `logs/workers/source-auditor.log`. Zero edits to `public/packs/it3180/` or raw subject folders; no git staging/commit.
+- Verdict: `PASS_WITH_P1_POLISH` (`0 P0_BLOCKER`, `3 P1_QUALITY`, `4 INFO`, `0` wrong answer keys).
+
+## [2026-12-08T21:53:04Z] W4-AUDIT-REGEX-FIX
+- File edited: `scripts/audit_content_quality.mjs` (line 219-220, `HARDCODED_LETTER_REF_RE`: case-sensitive `[A-F]` + Unicode lookahead `(?![\p{L}\p{N}])` with `/u`, preserving Vietnamese capitalized stems `[Cc]họn`, `[Đđ]áp án`, `[Pp]hương án`).
+- Verification:
+  - `npx eslint --max-warnings=0 scripts/audit_content_quality.mjs` -> exit 0 (0 errors, 0 warnings).
+  - 10/10 regex unit cases PASS (Vietnamese false-positive probes `"chọn phương án có/dài/đúng/Cà Mau"`, `"chọn đáp án ẩn"` -> `false`; real hardcoded letters `"chọn phương án A"`, `"Chọn đáp án D."`, `"Đáp án B là đúng"`, `"Phương án C đúng nhất"`, `"chọn phương án F)"` -> `true`).
+  - `node scripts/audit_content_quality.mjs --smoke-fixture` -> exit 0 (`ERROR=0 | WARN=0 | INFO=4`).
+  - `node scripts/audit_content_quality.mjs --subject it3120` -> exit 0 (`ERROR=0 | WARN=0 | INFO=3`).
+  - `node scripts/audit_content_quality.mjs --subject it3180` -> exit 0 (`ERROR=0 | WARN=3 | INFO=1`; `ANTISHUFFLE_HARDCODED_LETTER` on `m67-005` cleared, leaving only the 3 `MULTI_CHOICE_SINGLE_KEY` items assigned to `materials-ops` in #106).
+
+## [2026-12-08T22:00:26Z] W4-VERIFY-IT3190 (Independent Read-Only Verification)
+- Scope: Read-only audit of `public/packs/it3190/` (9/9 shards, packVersion 1.0.0, updatedAt 2026-12-09T04:45:00+07:00 + post-#112 `lessons.json` self-check update).
+- Commands executed:
+  - `node scripts/validate-content.mjs --subject it3190 --json` (+ post-#112 re-run) -> exit 0 (`ok: true`, `140` Qs: `125 VER / 10 PROV / 4 CONF / 1 UNVER`, `122` source + `18` gen, `5` exams [0C/5P/0E], `14` lessons, `72` cards, `2` sheets, `20` mats, `3` contexts, `0` brokenSrc/missingFigs/examContam).
+  - `node scripts/audit_content_quality.mjs --subject it3190` (post-#112) -> exit 0 (`ERROR=0 | WARN=0 | INFO=1 | KaTeX=4383 (err=0) | figs=5 ref / 10 disk [1.35 MiB, 5 unused]`).
+  - `/opt/anaconda3/bin/python3 -B scripts/update_coverage_ledger.py --subject it3190 --dry-run` -> exit 0 (`total=20, act=19 | EXTRACTED=15, PARTIAL=4, ADMIN=1, NOT_YET=0 | full=78.9%, touched=100.0%`).
+  - `/opt/anaconda3/bin/python3 -B .work/it3190/math-verification.py` -> exit 0 (`23/23 PASS`).
+  - Independent recomputation using `scripts/verify_math_it3190.py` (`-B`, no pycache) -> **`23/23 PASS, 0 FAIL`** across K-means, k-NN (Euclid & Manhattan), OLS, Ridge (`lam=0.4`, `penalize_intercept=True` verified vs raw `L3` p15 & `mat-020` p9-10 Q24), ID3 Entropy/IG/GainRatio, Confusion/P/R/F1, Gaussian MLE std (`mat-020` p1 Q1), Bayes posterior, EM/GMM E-step & M-step, Sigmoid deriv, Poly kernel, SVM margin `2/||w||`, Apriori pruning & sup/conf, Min-Max, Bootstrap 63.2%.
+  - Conceptual & provenance checks (`58/140 = 41.4%` unique Qs, `58/58` valid, `0` wrong keys): `21` conceptual `VERIFIED` vs raw `L0-L12` slides, `7` `ck-20212` `23/40` corrections (`Q9/22/23/24/31/35/38`), `2` `ck-20222` Open edX banner recoveries (`Q34/38`), `4/4` `CONFLICTING`, `1/1` `UNVERIFIED` (`ck222-045` truncated p14), `0` out-of-bounds `pdfPage` refs, `0/18` `GENERATED_PRACTICE` & `0/4` `ADAPTED_SOURCE` in `exams.json`, `12/12` `defaultMockBlueprint` quotas PASS, `42/42` unique `VERIFIED` `selfCheckQuestionIds` post-#112.
+- Findings: `0 P0_BLOCKER`, `2 P1_QUALITY` (1: duplicate `StructuredTable` on 6 questions carrying both `sharedContext.tableData` and identical `question.tableData` per `QuestionCard.tsx:709,753`; 2: `opt-a` position bias on `17/17` `GENERATED_PRACTICE` & `4/4` `ADAPTED_SOURCE` `single_choice`), `3 INFO`.
+- Files written (owned): `docs/content/VERIFICATION-REPORT-IT3190.md`, `logs/workers/source-auditor.log`. Zero edits to `public/packs/it3190/` or raw subject folders; no git staging/commit.
+- Verdict: `PASS_WITH_P1_POLISH`.
+
+## [2026-12-08T22:07:35Z] W4-FINAL-LEDGER (All-Subject Coverage Ledger & Combined Audit Summary)
+- Commands executed:
+  - `/opt/anaconda3/bin/python3 -B scripts/update_coverage_ledger.py` -> wrote `docs/audit/SOURCE-COVERAGE-LEDGER.json` (220K, valid JSON, 141 rows) + `docs/audit/COVERAGE-LEDGER-SUMMARY.md` (18K). Exit code 1 intentional (honest non-100% guard: 6 `NOT_YET_EXTRACTED`, 13 `PARTIALLY_EXTRACTED`, 0 missing shards).
+    - `it3190`: `20` (`19` act) | `EXTRACTED=15, PARTIAL=4, ADMIN=1, NOT_YET=0` | `full=78.9%, touched=100.0%` | `ocr=74p`
+    - `it3180`: `83` (`79` act) | `EXTRACTED=66, PARTIAL=3, ESSAY=4, NEAR_DUP=3, DUP=1, NOT_YET=6` | `full=88.6%, touched=92.4%` | `ocr=218p`
+    - `it3120`: `38` (`34` act) | `EXTRACTED=23, PARTIAL=6, ESSAY=5, NEAR_DUP=2, ADMIN=2, NOT_YET=0` | `full=82.4%, touched=100.0%` | `ocr=62p`
+    - `TOTAL`: `141` (`132` act) | `EXTRACTED=104, PARTIAL=13, ESSAY=9, NOT_YET=6, NEAR_DUP=5, DUP=1, ADMIN=3` | `full=85.6%, touched=95.5%` | `ocr=354p`
+  - `node scripts/validate-content.mjs` (strict, no `--allow-partial`) -> exit 0 (`1,185` Qs: `939 VER / 157 PROV / 21 CONF / 68 UNVER`; `1,162` source + `23` gen; `40` exams [24C/14P/2E]; `44` lessons [118/118 unique VERIFIED self-checks]; `233` cards; `7` sheets; `3` contexts; `141` mats; `0` err/warn/brokenSrc/missingFigs/examContam).
+  - `node scripts/audit_content_quality.mjs` (strict, all 3) -> exit 0 (`ERROR=0 | WARN=0 | INFO=5 | KaTeX=4,954 (err=0) | figs=284 ref / 460 disk [23.84 MiB]`).
+  - Verified P1 closures on disk (`it3180` `lms-293/294/296` = `single_choice`; `it3190` `dup_ctx_tbl = []`, `21` authored `single_choice` = `5A/6B/5C/5D`; `118/118` self-checks `VERIFIED`; `0` auto-grade violations) & PII-clean scan on ledger JSON/MD.
+- Files written (owned): `docs/audit/SOURCE-COVERAGE-LEDGER.json`, `docs/audit/COVERAGE-LEDGER-SUMMARY.md`, `docs/content/CONTENT-AUDIT-SUMMARY.md`, `logs/workers/source-auditor.log`. Read-only on `public/packs/`, raw subject dirs, and `dist/`. Zero git stage/commit.
+- Handed off to `@materials-ops` for `W4-QUALITY-REPORTS` (#118).

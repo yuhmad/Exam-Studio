@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "subjectId": "it3120",
+  "courseCode": "IT3120",
+  "nameVi": "Phân tích & Thiết kế Hệ thống",
+  "nameEn": "Systems Analysis & Design",
+  "shortName": "PTTKHT",
+  "description": "Gói ôn thi cuối kỳ học phần IT3120 (HUST SoICT): lý thuyết OOSAD & UML 2.0 theo slide l00–l10, 18 bộ đề thi thật/thi thử/tổng ôn (20211–20251) giữ nguyên sơ đồ UML gốc và phân tầng xác minh đáp án minh bạch.",
+  "packVersion": "1.0.0",
+  "updatedAt": "2026-12-08T21:40:40Z",
+  "examDate": null,
+  "defaultMockBlueprint": {
+    "questionCount": 20,
+    "durationMinutes": 35,
+    "chapterQuotas": {
+      "it3120-ch-01": 2,
+      "it3120-ch-02": 1,
+      "it3120-ch-03": 2,
+      "it3120-ch-04": 3,
+      "it3120-ch-05": 3,
+      "it3120-ch-06": 3,
+      "it3120-ch-07": 2,
+      "it3120-ch-08": 1,
+      "it3120-ch-09": 1,
+      "it3120-ch-10": 2
+    }
+  },
+  "counts": {
+    "chapters": 10,
+    "topics": 19,
+    "lessons": 14,
+    "questions": 322,
+    "questionsByVerification": {
+      "VERIFIED": 131,
+      "PROVISIONAL": 136,
+      "CONFLICTING": 11,
+      "UNVERIFIED": 44
+    },
+    "questionsBySourceType": {
+      "ORIGINAL_FINAL_EXAM": 183,
+      "ORIGINAL_QUIZ": 88,
+      "ORIGINAL_OTHER_SOURCE": 46,
+      "ADAPTED_SOURCE": 0,
+      "GENERATED_PRACTICE": 5
+    },
+    "exams": 18,
+    "cheatsheets": 2,
+    "flashcards": 80,
+    "materials": 38,
+    "contexts": 0
+  },
+  "shards": {
+    "manifest": "/packs/it3120/manifest.json",
+    "chapters": "/packs/it3120/chapters.json",
+    "lessons": "/packs/it3120/lessons.json",
+    "questions": "/packs/it3120/questions.json",
+    "exams": "/packs/it3120/exams.json",
+    "cheatsheets": "/packs/it3120/cheatsheets.json",
+    "flashcards": "/packs/it3120/flashcards.json",
+    "materials": "/packs/it3120/materials.json",
+    "contexts": "/packs/it3120/contexts.json"
+  }
+}

@@ -1,0 +1,1400 @@
+[
+  {
+    "id": "it3190-fc-01-001",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-01",
+    "topicId": "it3190-tp-ml-overview",
+    "kind": "CONCEPT",
+    "front": "Định nghĩa chính xác **Overfitting** của hàm $h$ so với hàm $g$ (slide `L1`)?",
+    "back": "$h$ bị quá khớp so với $g$ nếu $h$ **chính xác hơn** $g$ trên tập huấn luyện ($\\text{err}_{\\text{train}}(h) < \\text{err}_{\\text{train}}(g)$), nhưng **kém chính xác hơn** $g$ trên dữ liệu tương lai ($\\text{err}_{\\text{test}}(h) > \\text{err}_{\\text{test}}(g)$).",
+    "hint": "Kiểm tra hai vế ngược chiều giữa train và test.",
+    "sourceRef": {
+      "materialId": "it3190-mat-002",
+      "pdfPage": 33,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "overfitting"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-01-002",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-01",
+    "topicId": "it3190-tp-ml-overview",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **Overfitting** và **Underfitting** qua độ chính xác train/test?",
+    "back": "**Overfitting:** Train rất cao, Test thấp (chênh lệch lớn). **Underfitting:** **Cả** Train và Test đều thấp (mô hình quá đơn giản).",
+    "hint": "So sánh cả lỗi train lẫn khoảng cách train–test.",
+    "sourceRef": {
+      "materialId": "it3190-mat-002",
+      "pdfPage": 33,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "overfitting",
+      "underfitting"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-01-003",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-01",
+    "topicId": "it3190-tp-ml-overview",
+    "kind": "CONCEPT",
+    "front": "Liệt kê **4 biện pháp** chính giúp giảm **Overfitting**?",
+    "back": "1) Thu thập **thêm dữ liệu** huấn luyện; 2) **Giảm độ phức tạp** mô hình / bỏ tham số thừa; 3) Áp dụng **Regularization**; 4) Cắt tỉa (*pruning*) / dừng sớm.",
+    "hint": "Nghĩ về lượng dữ liệu và không gian giả thuyết.",
+    "sourceRef": {
+      "materialId": "it3190-mat-002",
+      "pdfPage": 36,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "regularization"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-01-004",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-01",
+    "topicId": "it3190-tp-ml-overview",
+    "kind": "TERM",
+    "front": "**Regularization** là gì trong Học máy?",
+    "back": "Là kỹ thuật **hạn chế không gian chứa hàm $f$** (thường bằng cách cộng thành phần phạt $\\lambda\\Omega(w)$ vào hàm mất mát) để tăng khả năng **tổng quát hóa**.",
+    "hint": "Mục tiêu chính của ML là generalization.",
+    "sourceRef": {
+      "materialId": "it3190-mat-002",
+      "pdfPage": 36,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "regularization"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-01-005",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-01",
+    "topicId": "it3190-tp-ml-overview",
+    "kind": "CONFUSABLE",
+    "front": "Sự khác nhau căn bản nhất giữa **học có giám sát** và **học không giám sát**?",
+    "back": "Trong học có giám sát, **tập huấn luyện có sẵn nhãn / đầu ra $y_i$** cho từng quan sát để học hàm dự đoán $y=f(\\mathbf{x})$; học không giám sát chỉ có $\\mathbf{x}_i$ không nhãn nhằm khám phá cấu trúc ẩn.",
+    "hint": "Không phải do con người chỉ dẫn từng bước thuật toán.",
+    "sourceRef": {
+      "materialId": "it3190-mat-002",
+      "pdfPage": 22,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "supervised",
+      "unsupervised"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-01-006",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-01",
+    "topicId": "it3190-tp-kdd-data-mining",
+    "kind": "CONFUSABLE",
+    "front": "**Data Transformation** (biến đổi dữ liệu) có phải là một bài toán cốt lõi của Khai phá dữ liệu (KDD) không?",
+    "back": "**Không.** Data Transformation thuộc bước **tiền xử lý dữ liệu**; các tác vụ KDD chính là phân lớp, hồi quy, phát hiện ngoại lai, phân cụm, tóm tắt và mô hình phụ thuộc.",
+    "hint": "Câu hỏi hay ra trong CK 20221 & GK 20261.",
+    "sourceRef": {
+      "materialId": "it3190-mat-003",
+      "pdfPage": 14,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "kdd"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-02-001",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-02",
+    "topicId": "it3190-tp-data-cleaning",
+    "kind": "TERM",
+    "front": "Định nghĩa **Mode** (yếu vị) là gì?",
+    "back": "Là **giá trị lặp lại (xuất hiện) nhiều nhất** trong một tập dữ liệu. Dùng được cho cả thuộc tính định danh (*categorical*).",
+    "hint": "Đừng nhầm với trung vị (*median*) hay trung bình (*mean*).",
+    "sourceRef": {
+      "materialId": "it3190-mat-007",
+      "pdfPage": 11,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "mode"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-02-002",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-02",
+    "topicId": "it3190-tp-data-cleaning",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **Mean**, **Median** và **Mode** khi dữ liệu có ngoại lai lớn?",
+    "back": "**Mean** (trung bình cộng) bị kéo lệch **rất mạnh** bởi ngoại lai; **Median** (giá trị đứng giữa sau sắp xếp) và **Mode** (giá trị xuất hiện nhiều nhất) **bền vững** hơn.",
+    "hint": "Thử với tập `{10, 12, 12, 14, 200}`.",
+    "sourceRef": {
+      "materialId": "it3190-mat-007",
+      "pdfPage": 11,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "statistics"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-02-003",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-02",
+    "topicId": "it3190-tp-data-cleaning",
+    "kind": "CONCEPT",
+    "front": "Nêu **3 bước chính** của thủ tục **Làm sạch dữ liệu** (`L2`, tr. 10)?",
+    "back": "1) Điền đầy các **giá trị bị mất** (*missing values*); 2) **Chuốt dữ liệu** (*smoothing*) để loại nhiễu; 3) Kiểm tra và sửa **tính không nhất quán** (*unique, consecutive, null rules*).",
+    "hint": "Missing → Noise → Inconsistency.",
+    "sourceRef": {
+      "materialId": "it3190-mat-007",
+      "pdfPage": 10,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "cleaning"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-02-004",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-02",
+    "topicId": "it3190-tp-data-cleaning",
+    "kind": "FORMULA",
+    "front": "Công thức chuẩn hóa **Min-Max** về $[0, 1]$ và **Z-score**?",
+    "back": "$$x' = \\frac{x - \\min(X)}{\\max(X) - \\min(X)}, \\qquad z = \\frac{x - \\mu}{\\sigma}$$ Lưu ý: tính $\\min, \\max, \\mu, \\sigma$ **chỉ trên tập train**.",
+    "hint": "Co giãn miền giá trị để tránh thuộc tính lớn lấn át.",
+    "sourceRef": {
+      "materialId": "it3190-mat-007",
+      "pdfPage": 15,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "normalization"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-02-005",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-02",
+    "topicId": "it3190-tp-dim-reduction-discretization",
+    "kind": "TERM",
+    "front": "**Rời rạc hóa dữ liệu (Data discretization)** là gì?",
+    "back": "Là quá trình chuyển đổi thuộc tính có **giá trị liên tục** (số thực) thành một tập **hữu hạn các khoảng / khái niệm rời rạc** (vd Tuổi → Trẻ / Trung niên / Cao tuổi).",
+    "hint": "Liên tục $\\to$ rời rạc.",
+    "sourceRef": {
+      "materialId": "it3190-mat-007",
+      "pdfPage": 18,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "discretization"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-02-006",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-02",
+    "topicId": "it3190-tp-dim-reduction-discretization",
+    "kind": "CONCEPT",
+    "front": "3 chiến lược **giảm kích thước / giảm chiều dữ liệu** trong `L2` (tr. 18)?",
+    "back": "1) **Lựa chọn tập con thuộc tính** (bỏ thuộc tính thừa/không liên quan); 2) **Mã hóa giảm chiều**; 3) **Rời rạc hóa & trừu tượng khái niệm**. *(Slide `L2` không dạy công thức PCA/SVD.)*",
+    "hint": "Giúp tăng tốc học mà vẫn giữ ngữ nghĩa cốt lõi.",
+    "sourceRef": {
+      "materialId": "it3190-mat-007",
+      "pdfPage": 18,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "dimension-reduction"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-03-001",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-03",
+    "topicId": "it3190-tp-ols-regression",
+    "kind": "FORMULA",
+    "front": "Công thức nghiệm dạng đóng của **OLS** (bình phương tối thiểu) và điều kiện tồn tại?",
+    "back": "$$\\mathbf{w}^*_{\\text{OLS}} = (\\mathbf{A}^T \\mathbf{A})^{-1} \\mathbf{A}^T \\mathbf{y}$$ Điều kiện: **$\\mathbf{A}^T\\mathbf{A}$ phải khả nghịch** (các cột của $\\mathbf{A}$ độc lập tuyến tính).",
+    "hint": "Ký hiệu $\\mathbf{A} \\in \\mathbb{R}^{M\\times(n+1)}$ trong slide `L3` tr. 12.",
+    "sourceRef": {
+      "materialId": "it3190-mat-008",
+      "pdfPage": 12,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "ols"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-03-002",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-03",
+    "topicId": "it3190-tp-ols-regression",
+    "kind": "CONCEPT",
+    "front": "Nêu **3 nhược điểm** chính của phương pháp **OLS** (`L3`, tr. 14)?",
+    "back": "1) **Không giải được** nếu $\\mathbf{A}^T\\mathbf{A}$ không khả nghịch (thuộc tính phụ thuộc tuyến tính hoặc $n+1>M$); 2) Tính nghịch đảo ma trận **tốn kém** khi số chiều lớn; 3) Dễ **overfitting**.",
+    "hint": "Liên hệ tới lý do ra đời của Ridge.",
+    "sourceRef": {
+      "materialId": "it3190-mat-008",
+      "pdfPage": 14,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "ols"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-03-003",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-03",
+    "topicId": "it3190-tp-ols-regression",
+    "kind": "CONFUSABLE",
+    "front": "Hàm $f(x) = w_0 + w_1 x + w_2 x^2$ có giải được bằng **OLS** không? Vì sao?",
+    "back": "**Có!** Vì mô hình tuyến tính nghĩa là **tuyến tính theo các tham số $\\mathbf{w}$** ($w_0, w_1, w_2$), không nhất thiết tuyến tính theo biến đầu vào $x$.",
+    "hint": "Phân biệt tuyến tính theo $x$ vs tuyến tính theo $\\mathbf{w}$.",
+    "sourceRef": {
+      "materialId": "it3190-mat-008",
+      "pdfPage": 11,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "ols",
+      "linear-model"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-03-004",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-03",
+    "topicId": "it3190-tp-ridge-lasso",
+    "kind": "FORMULA",
+    "front": "Hàm mục tiêu và nghiệm dạng đóng của **Hồi quy Ridge ($L_2$)**?",
+    "back": "$$\\mathbf{w}^*_{\\text{Ridge}} = \\arg\\min_{\\mathbf{w}}\\bigl(\\|\\mathbf{y}-\\mathbf{A}\\mathbf{w}\\|_2^2 + \\lambda\\|\\mathbf{w}\\|_2^2\\bigr) = (\\mathbf{A}^T\\mathbf{A} + \\lambda\\mathbf{I})^{-1}\\mathbf{A}^T\\mathbf{y}$$ Luôn khả nghịch với mọi $\\lambda > 0$.",
+    "hint": "Cộng $\\lambda\\mathbf{I}$ vào đường chéo chính.",
+    "sourceRef": {
+      "materialId": "it3190-mat-008",
+      "pdfPage": 18,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "ridge"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-03-005",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-03",
+    "topicId": "it3190-tp-ridge-lasso",
+    "kind": "CONCEPT",
+    "front": "Trong **Ridge regression**, điều gì xảy ra khi **$\\lambda = 0$** và khi **$\\lambda \\to \\infty$**?",
+    "back": "- **$\\lambda = 0$:** quay về đúng nghiệm **OLS**.\n- **$\\lambda \\to \\infty$:** bị phạt cực nặng nên hội tụ về nghiệm tầm thường **$\\mathbf{w}^* \\to \\mathbf{0}$** (underfitting).",
+    "hint": "Câu tủ xuất hiện trong CK 20211 & CK 20212.",
+    "sourceRef": {
+      "materialId": "it3190-mat-008",
+      "pdfPage": 20,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "ridge",
+      "lambda"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-03-006",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-03",
+    "topicId": "it3190-tp-ridge-lasso",
+    "kind": "CONFUSABLE",
+    "front": "Giữa **Ridge ($L_2$)** và **LASSO ($L_1$)**, phương pháp nào loại bỏ được thuộc tính không quan trọng ($w_j = 0$)?",
+    "back": "**Chỉ LASSO ($L_1$)** thường xuyên ép nhiều trọng số về **đúng $0$** (tạo nghiệm thưa nhờ miền ràng buộc hình thoi có đỉnh trên trục). **Ridge ($L_2$)** chỉ co trọng số gần $0$ chứ hiếm khi bằng đúng $0$.",
+    "hint": "Nhớ ví dụ Prostate trong `L3` tr. 23.",
+    "sourceRef": {
+      "materialId": "it3190-mat-008",
+      "pdfPage": 21,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "lasso",
+      "ridge"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-04-001",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-04",
+    "topicId": "it3190-tp-kmeans",
+    "kind": "FORMULA",
+    "front": "Hàm mục tiêu SSE và công thức cập nhật tâm cụm của **K-means**?",
+    "back": "$$J = \\sum_{j=1}^{k} \\sum_{\\mathbf{x} \\in C_j} \\|\\mathbf{x} - \\mathbf{m}_j\\|_2^2, \\qquad \\mathbf{m}_j = \\frac{1}{|C_j|}\\sum_{\\mathbf{x}\\in C_j}\\mathbf{x}$$",
+    "hint": "Mỗi bước lặp đảm bảo $J^{(t+1)} \\le J^{(t)}$.",
+    "sourceRef": {
+      "materialId": "it3190-mat-009",
+      "pdfPage": 11,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "kmeans"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-04-002",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-04",
+    "topicId": "it3190-tp-kmeans",
+    "kind": "CONFUSABLE",
+    "front": "K-means (với Euclid) đảm bảo hội tụ tới **cực trị địa phương** hay **cực trị toàn cục**?",
+    "back": "Chỉ đảm bảo hội tụ tới **cực trị địa phương (*local optimum*) hoặc điểm dừng** — **KHÔNG** đảm bảo cực trị toàn cục! Kết quả phụ thuộc mạnh vào tâm khởi tạo ban đầu.",
+    "hint": "Cực trị *địa phương* = True; *toàn cục* = False.",
+    "sourceRef": {
+      "materialId": "it3190-mat-009",
+      "pdfPage": 14,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "kmeans",
+      "convergence"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-04-003",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-04",
+    "topicId": "it3190-tp-kmeans",
+    "kind": "CONCEPT",
+    "front": "K-means có **tự động điều chỉnh số lượng cụm $k$** không?",
+    "back": "**Không (False).** Số cụm $k$ là siêu tham số bắt buộc phải chỉ định trước.",
+    "hint": "Nhìn chữ ký hàm `K-means(D, k)`.",
+    "sourceRef": {
+      "materialId": "it3190-mat-009",
+      "pdfPage": 11,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "kmeans"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-04-004",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-04",
+    "topicId": "it3190-tp-kmeans",
+    "kind": "CONCEPT",
+    "front": "Tâm cụm (*centroid*) của K-means có nhất thiết là một điểm nằm trong tập dữ liệu gốc $D$ không?",
+    "back": "**Không.** Tâm cụm là **trung bình cộng tọa độ** các điểm trong cụm nên có thể nằm ngoài $D$ (ví dụ trung điểm $BC = (0.5; 0.5)$).",
+    "hint": "Đừng nhầm với K-medoids.",
+    "sourceRef": {
+      "materialId": "it3190-mat-009",
+      "pdfPage": 15,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "centroid"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-04-005",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-04",
+    "topicId": "it3190-tp-online-kmeans",
+    "kind": "CONCEPT",
+    "front": "Liệt kê **4 nhược điểm kinh điển** của K-means (`L4-5`, tr. 18–24)?",
+    "back": "1) Phải biết trước $k$; 2) **Nhạy cảm với ngoại lai** (*outliers*); 3) **Phụ thuộc khởi tạo tâm** ban đầu; 4) Với Euclid, **chỉ hợp cụm hình cầu** (kém với cụm phi lồi/mật độ lệch).",
+    "hint": "Hiệu năng cũng phụ thuộc hàm khoảng cách.",
+    "sourceRef": {
+      "materialId": "it3190-mat-009",
+      "pdfPage": 18,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "kmeans"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-04-006",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-04",
+    "topicId": "it3190-tp-online-kmeans",
+    "kind": "FORMULA",
+    "front": "Công thức cập nhật tâm và tốc độ học $\\gamma_t$ trong **Online K-means**?",
+    "back": "$$\\mathbf{w}_t \\leftarrow (1-\\gamma_t)\\mathbf{w}_t + \\gamma_t \\mathbf{x}_t, \\qquad \\gamma_t = (t + \\tau)^{-\\kappa}$$ với $\\tau > 0,\\; \\kappa \\in (0.5, 1]$. $\\kappa$ **càng lớn → nhớ quá khứ càng lâu**.",
+    "hint": "Cập nhật ngay mỗi khi nhận 1 điểm $\\mathbf{x}_t$.",
+    "sourceRef": {
+      "materialId": "it3190-mat-009",
+      "pdfPage": 29,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "online-kmeans"
+    ],
+    "difficulty": "ADVANCED"
+  },
+  {
+    "id": "it3190-fc-05-001",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-05",
+    "topicId": "it3190-tp-validation-methods",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **Đánh giá mô hình** (*Model assessment*) và **Lựa chọn mô hình** (*Model selection*)?",
+    "back": "**Assessment:** đo hiệu quả tổng quát trên dữ liệu mới/test. **Selection:** tìm mô hình hoặc bộ siêu tham số tối ưu nhất. Hai bước này **KHÔNG độc lập** — chọn mô hình cần dựa trên kết quả đánh giá nhiều ứng viên.",
+    "hint": "Đề hay gài bẫy “hai thứ độc lập với nhau”.",
+    "sourceRef": {
+      "materialId": "it3190-mat-010",
+      "pdfPage": 19,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "model-selection"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-05-002",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-05",
+    "topicId": "it3190-tp-validation-methods",
+    "kind": "CONCEPT",
+    "front": "**Stratified sampling** (lấy mẫu phân tầng) khắc phục nhược điểm nào của **Hold-out**?",
+    "back": "Khắc phục việc tập train/test **không giữ đúng phân bố (tỷ lệ) các lớp** như tập gốc $D$, đặc biệt khi dữ liệu **nhỏ hoặc mất cân bằng lớp**.",
+    "hint": "Đảm bảo mọi lớp đều xuất hiện đúng tỷ lệ.",
+    "sourceRef": {
+      "materialId": "it3190-mat-010",
+      "pdfPage": 11,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "stratified"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-05-003",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-05",
+    "topicId": "it3190-tp-validation-methods",
+    "kind": "CONFUSABLE",
+    "front": "So sánh **k-fold CV**, **LOOCV** và **Bootstrap sampling** về kiểu lấy mẫu?",
+    "back": "**k-fold CV & LOOCV ($k=|D|$):** lấy mẫu **không lặp lại** (*without replacement*). **Bootstrap:** lấy mẫu **có lặp lại** (*with replacement*) $n$ lần.",
+    "hint": "LOOCV còn có ưu điểm là **không ngẫu nhiên**.",
+    "sourceRef": {
+      "materialId": "it3190-mat-010",
+      "pdfPage": 15,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "cross-validation",
+      "bootstrap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-05-004",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-05",
+    "topicId": "it3190-tp-validation-methods",
+    "kind": "FORMULA",
+    "front": "Trong **Bootstrap sampling** ($n$ mẫu), tỷ lệ mẫu phân biệt nằm trong $D_{\\text{train}}$ và $D_{\\text{test}}$ xấp xỉ bao nhiêu?",
+    "back": "$$P(\\text{không được chọn}) = \\left(1 - \\frac{1}{n}\\right)^n \\approx e^{-1} \\approx \\mathbf{36.8\\%}$$ Vậy $D_{\\text{train}}$ chứa **$\\approx 63.2\\%$** mẫu phân biệt, $D_{\\text{test}}$ chứa **$\\approx 36.8\\%$**.",
+    "hint": "Nhớ cặp số `63.2% / 36.8%`.",
+    "sourceRef": {
+      "materialId": "it3190-mat-010",
+      "pdfPage": 16,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "bootstrap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-05-005",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-05",
+    "topicId": "it3190-tp-classification-metrics",
+    "kind": "FORMULA",
+    "front": "Công thức **Precision**, **Recall** và **F1-score** từ Ma trận nhầm lẫn?",
+    "back": "$$P = \\frac{TP}{TP + FP}, \\qquad R = \\frac{TP}{TP + FN}, \\qquad F_1 = \\frac{2PR}{P+R} = \\frac{2TP}{2TP + FP + FN}$$ **$F_1$ là trung bình điều hòa**, nghiêng về số nhỏ hơn giữa $P$ và $R$.",
+    "hint": "Precision: mẫu số là tổng *dự đoán* dương; Recall: tổng *thực tế* dương.",
+    "sourceRef": {
+      "materialId": "it3190-mat-010",
+      "pdfPage": 26,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "precision",
+      "recall",
+      "f1"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-05-006",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-05",
+    "topicId": "it3190-tp-classification-metrics",
+    "kind": "CONCEPT",
+    "front": "Tập dữ liệu có **$99.9\\%$ email rác** — nên dùng độ đo nào thay cho Accuracy? Ma trận nhầm lẫn dùng cho hồi quy được không?",
+    "back": "Dùng **Precision, Recall, F1** (vì đoán toàn “rác” vẫn đạt $99.9\\%$ Accuracy nhưng vô dụng!). Ma trận nhầm lẫn **CHỈ dùng cho phân loại**, **KHÔNG** dùng cho hồi quy.",
+    "hint": "Hồi quy trong slide `L6` dùng MAE.",
+    "sourceRef": {
+      "materialId": "it3190-mat-010",
+      "pdfPage": 23,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "imbalanced",
+      "confusion-matrix"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-06-001",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-06",
+    "topicId": "it3190-tp-knn-algorithm",
+    "kind": "TERM",
+    "front": "Tại sao **k-NN** được gọi là **học lười** (*lazy*) và **phi tham số** (*non-parametric*)?",
+    "back": "**Học lười:** pha huấn luyện chỉ **lưu lại dữ liệu** (nhanh nhất, $O(1)$), mọi tính toán dồn sang pha **dự đoán** ($O(Nd)$). **Phi tham số:** không giả định dạng hàm cố định theo tập tham số hữu hạn.",
+    "hint": "Phân biệt thời gian train (rất nhỏ) vs test (lớn).",
+    "sourceRef": {
+      "materialId": "it3190-mat-011",
+      "pdfPage": 8,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "knn",
+      "lazy"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-06-002",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-06",
+    "topicId": "it3190-tp-knn-algorithm",
+    "kind": "CONFUSABLE",
+    "front": "Trong **k-NN**, chọn $k$ **rất nhỏ** vs $k$ **rất lớn** gây hiện tượng gì?",
+    "back": "- **$k$ rất nhỏ** (vd $k=1$): nhạy nhiễu, biên phức tạp → dễ **Overfitting**.\n- **$k$ rất lớn** (vd $k \\approx N$): biên quá mượt, đoán theo lớp đa số → dễ **Underfitting**.",
+    "hint": "Ngược lại hoàn toàn nếu nhớ nhầm chiều!",
+    "sourceRef": {
+      "materialId": "it3190-mat-011",
+      "pdfPage": 13,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "knn",
+      "overfitting"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-06-003",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-06",
+    "topicId": "it3190-tp-knn-algorithm",
+    "kind": "CONCEPT",
+    "front": "k-NN áp dụng được cho những bài toán nào?",
+    "back": "**Cả phân loại** (bỏ phiếu đa số *majority vote*) **và hồi quy** (lấy trung bình giá trị $y$ của $k$ láng giềng gần nhất).",
+    "hint": "Slide `L7` tr. 8–9.",
+    "sourceRef": {
+      "materialId": "it3190-mat-011",
+      "pdfPage": 9,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "knn"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-06-004",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-06",
+    "topicId": "it3190-tp-distance-scaling",
+    "kind": "FORMULA",
+    "front": "Công thức khoảng cách **Manhattan ($L_1$)**, **Euclid ($L_2$)** và **Chebyshev ($L_\\infty$)**?",
+    "back": "$$d_1 = \\sum_{i=1}^n |x_i - z_i|, \\quad d_2 = \\sqrt{\\sum_{i=1}^n (x_i - z_i)^2}, \\quad d_\\infty = \\max_i |x_i - z_i|$$ Luôn có $d_1 \\ge d_2 \\ge d_\\infty$.",
+    "hint": "Ví dụ $X(1,7), Y(4,3) \\Rightarrow d_1=7, d_2=5, d_\\infty=4$.",
+    "sourceRef": {
+      "materialId": "it3190-mat-011",
+      "pdfPage": 15,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "distance"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-06-005",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-06",
+    "topicId": "it3190-tp-distance-scaling",
+    "kind": "TERM",
+    "front": "Với thuộc tính **định danh** (*nominal / categorical*), k-NN dùng hàm khoảng cách nào trong slide `L7`?",
+    "back": "**Khoảng cách Hamming:** $$d_H(\\mathbf{x}, \\mathbf{z}) = \\sum_{i=1}^n \\mathbb{I}(x_i \\neq z_i)$$ (đếm số thuộc tính khác giá trị giữa hai mẫu).",
+    "hint": "KHÔNG áp dụng Euclid trực tiếp lên chữ/mã định danh.",
+    "sourceRef": {
+      "materialId": "it3190-mat-011",
+      "pdfPage": 16,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "hamming"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-06-006",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-06",
+    "topicId": "it3190-tp-distance-scaling",
+    "kind": "CONCEPT",
+    "front": "Tại sao cần **chuẩn hóa miền giá trị thuộc tính** khi dùng k-NN với dữ liệu số?",
+    "back": "Để tránh thuộc tính có **khoảng giá trị lớn** (vd `Income` hàng triệu) **lấn át hoàn toàn** thuộc tính có khoảng nhỏ (vd `Age` $18$–$80$) khi tính khoảng cách — đúng **bất kể số lượng thuộc tính là ít hay nhiều**!",
+    "hint": "Câu tủ GK 20261 tr. 14.",
+    "sourceRef": {
+      "materialId": "it3190-mat-011",
+      "pdfPage": 17,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "scaling"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-07-001",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-07",
+    "topicId": "it3190-tp-decision-tree-id3",
+    "kind": "FORMULA",
+    "front": "Công thức **Shannon Entropy** $H(S)$ và **Information Gain** $\\operatorname{Gain}(S, A)$ trong **ID3**?",
+    "back": "$$H(S) = -\\sum_{i=1}^c p_i \\log_2 p_i, \\qquad \\operatorname{Gain}(S, A) = H(S) - \\sum_{v} \\frac{|S_v|}{|S|} H(S_v)$$ Với nhị phân, $H(S) \\in [0, 1]$ bit (đạt $1$ khi $50/50$, $0$ khi thuần nhất).",
+    "hint": "Nhớ dùng logarit cơ số $2$ và $0\\log_2 0 = 0$.",
+    "sourceRef": {
+      "materialId": "it3190-mat-012",
+      "pdfPage": 17,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "entropy",
+      "id3"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-07-002",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-07",
+    "topicId": "it3190-tp-decision-tree-id3",
+    "kind": "CONCEPT",
+    "front": "Hàm đánh giá **Information Gain** có **thiên vị (bias)** gì? Giải thuật nào và độ đo nào khắc phục?",
+    "back": "IG **ưu tiên các thuộc tính có nhiều giá trị** phân biệt (vd `Date`, `ID`). Giải thuật **C4.5** khắc phục bằng **Gain Ratio**: $\\operatorname{GainRatio}(S,A) = \\dfrac{\\operatorname{Gain}(S,A)}{\\operatorname{SplitInfo}(S,A)}$.",
+    "hint": "Chia cho Entropy của phân bố nhánh `SplitInfo`.",
+    "sourceRef": {
+      "materialId": "it3190-mat-012",
+      "pdfPage": 34,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "c4.5",
+      "gain-ratio"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-07-003",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-07",
+    "topicId": "it3190-tp-decision-tree-id3",
+    "kind": "CONCEPT",
+    "front": "Chiến lược tìm kiếm của **ID3** là gì? Một cây quyết định phân loại ví dụ mới như thế nào?",
+    "back": "ID3 tìm kiếm **tham lam leo đồi** (*top-down greedy*), **không quay lui**. Khi phân loại ví dụ mới: duyệt **1 đường đi duy nhất từ nút gốc tới nút lá** theo giá trị thuộc tính của ví dụ đó.",
+    "hint": "Mỗi cây tương đương một biểu thức DNF (OR của các AND).",
+    "sourceRef": {
+      "materialId": "it3190-mat-012",
+      "pdfPage": 22,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "id3"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-07-004",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-07",
+    "topicId": "it3190-tp-pruning-random-forest",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **Reduced-error pruning** và **Rule post-pruning**?",
+    "back": "**Reduced-error pruning:** cắt trực tiếp cây con thành nút lá đa số nếu accuracy trên **tập validation** không giảm. **Rule post-pruning:** đổi cây sang **luật IF–THEN**, cắt từng điều kiện tiền đề thừa rồi sắp xếp luật.",
+    "hint": "Cả hai đều là *post-pruning* (cắt sau khi dựng cây đầy đủ).",
+    "sourceRef": {
+      "materialId": "it3190-mat-012",
+      "pdfPage": 31,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "pruning"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-07-005",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-07",
+    "topicId": "it3190-tp-pruning-random-forest",
+    "kind": "CONCEPT",
+    "front": "Nêu **3 thành phần cốt lõi** của **Random Forests** (`L8`, tr. 39)?",
+    "back": "1) **Bagging** (lấy mẫu bootstrap có lặp lại để tạo tập $D_i$ cho từng cây); 2) **Chọn ngẫu nhiên tập con thuộc tính** tại mỗi nút khi chia; 3) **Không cắt tỉa** từng cây con.",
+    "hint": "Hai tầng ngẫu nhiên: hàng (mẫu) + cột (thuộc tính).",
+    "sourceRef": {
+      "materialId": "it3190-mat-012",
+      "pdfPage": 39,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "random-forest"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-07-006",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-07",
+    "topicId": "it3190-tp-pruning-random-forest",
+    "kind": "CONFUSABLE",
+    "front": "**Cây quyết định** và **Random Forests**: mỗi phương pháp dùng cho *phân loại* hay *hồi quy*?",
+    "back": "**CẢ HAI** phương pháp đều dùng được cho **CẢ phân loại LẪN hồi quy**! (Khi hồi quy, lá dự đoán giá trị trung bình $\\bar{y}$, tiêu chí chia là giảm phương sai/SSE).",
+    "hint": "Bẫy hay ra trong GK 20261.",
+    "sourceRef": {
+      "materialId": "it3190-mat-012",
+      "pdfPage": 36,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "decision-tree",
+      "random-forest"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-08-001",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-08",
+    "topicId": "it3190-tp-probability-bayes",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **Prior**, **Likelihood** và **Posterior** trong Định lý Bayes?",
+    "back": "- **Prior $P(\\theta)$:** xác suất giả thuyết **trước khi** thấy dữ liệu.\n- **Likelihood $P(D\\mid\\theta)$:** xác suất **dữ liệu** khi biết giả thuyết.\n- **Posterior $P(\\theta\\mid D)$:** xác suất **giả thuyết** khi ĐÃ biết dữ liệu.",
+    "hint": "Đừng bao giờ đảo Posterior với Likelihood!",
+    "sourceRef": {
+      "materialId": "it3190-mat-013",
+      "pdfPage": 23,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "bayes",
+      "posterior"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-08-002",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-08",
+    "topicId": "it3190-tp-probability-bayes",
+    "kind": "TERM",
+    "front": "Định nghĩa **Độc lập có điều kiện** (*Conditional independence*) của $A$ và $C$ cho trước $B$?",
+    "back": "$$P(A \\mid B, C) = P(A \\mid B) \\iff P(A, C \\mid B) = P(A \\mid B)\\,P(C \\mid B)$$ Khác với độc lập thống kê $P(A\\mid C) = P(A)$.",
+    "hint": "Là giả định cốt lõi của Naïve Bayes.",
+    "sourceRef": {
+      "materialId": "it3190-mat-013",
+      "pdfPage": 20,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "independence"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-08-003",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-08",
+    "topicId": "it3190-tp-mle-map-naive-bayes",
+    "kind": "FORMULA",
+    "front": "So sánh công thức và yêu cầu tri thức tiên nghiệm của **MLE** và **MAP**?",
+    "back": "$$h^*_{\\text{MLE}} = \\arg\\max_h P(D\\mid h), \\qquad h^*_{\\text{MAP}} = \\arg\\max_h P(D\\mid h)\\,P(h)$$ **MAP CẦN** tri thức tiên nghiệm $P(h)$; **MLE KHÔNG cần**. Khi $P(h)$ đều, **MAP = MLE**.",
+    "hint": "Bẫy: “MAP không cần biết gì về tham số” là SAI!",
+    "sourceRef": {
+      "materialId": "it3190-mat-013",
+      "pdfPage": 35,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "mle",
+      "map"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-08-004",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-08",
+    "topicId": "it3190-tp-mle-map-naive-bayes",
+    "kind": "CONCEPT",
+    "front": "Mục đích sử dụng chính của **MLE** và **MAP** trong Học máy là gì?",
+    "back": "Dùng để **học (ước lượng tham số) một mô hình từ tập dữ liệu huấn luyện** — *không* phải để “đo độ chính xác” hay “khám phá tri thức mô hình đã học”.",
+    "hint": "Câu tủ xuất hiện ở CK 20211, CK 20222, CK 20242.",
+    "sourceRef": {
+      "materialId": "it3190-mat-013",
+      "pdfPage": 35,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "mle",
+      "map"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-08-005",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-08",
+    "topicId": "it3190-tp-mle-map-naive-bayes",
+    "kind": "FORMULA",
+    "front": "Công thức ước lượng **MLE** cho kỳ vọng và phương sai của **phân phối chuẩn đơn biến**?",
+    "back": "$$\\hat{\\mu}_{\\text{MLE}} = \\frac{1}{M}\\sum_{i=1}^M x_i, \\qquad \\hat{\\sigma}^2_{\\text{MLE}} = \\frac{1}{M}\\sum_{i=1}^M (x_i - \\hat{\\mu}_{\\text{MLE}})^2$$",
+    "hint": "Chú ý mẫu số phương sai MLE là **$M$** (không phải $M-1$).",
+    "sourceRef": {
+      "materialId": "it3190-mat-013",
+      "pdfPage": 37,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "gaussian",
+      "mle"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-08-006",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-08",
+    "topicId": "it3190-tp-mle-map-naive-bayes",
+    "kind": "CONFUSABLE",
+    "front": "Khi nào dùng **Gaussian Naïve Bayes** vs **Multinomial Naïve Bayes**?",
+    "back": "**Gaussian NB:** dữ liệu thuộc tính **số thực liên tục** ($\\mathbf{x}\\in\\mathbb{R}^n$). **Multinomial NB:** dữ liệu **rời rạc / đếm tần suất từ (TF)** trong phân loại văn bản.",
+    "hint": "Cả hai đều là phân loại Bayes (dựa trên tính toán xác suất).",
+    "sourceRef": {
+      "materialId": "it3190-mat-013",
+      "pdfPage": 42,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "naive-bayes"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-09-001",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-09",
+    "topicId": "it3190-tp-gmm-latent",
+    "kind": "TERM",
+    "front": "Trong **GMM** (Gaussian Mixture Model), **biến ẩn** $z_i$ và **hệ số trộn** $\\phi_k$ là gì?",
+    "back": "$z_i \\in \\{1,\\dots,K\\}$ là **chỉ số thành phần Gaussian** đã sinh ra mẫu $\\mathbf{x}_i$ (không quan sát được). $\\phi_k = P(z_i = k)$ thỏa $\\phi_k \\ge 0$ và $\\sum_{k=1}^K \\phi_k = 1$.",
+    "hint": "Bộ tham số của GMM là $(\\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k, \\phi_k)$.",
+    "sourceRef": {
+      "materialId": "it3190-mat-014",
+      "pdfPage": 6,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "gmm",
+      "latent"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-09-002",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-09",
+    "topicId": "it3190-tp-gmm-latent",
+    "kind": "FORMULA",
+    "front": "Viết hàm mật độ xác suất $p(\\mathbf{x} \\mid \\boldsymbol{\\theta})$ của **GMM** $K$ thành phần?",
+    "back": "$$p(\\mathbf{x} \\mid \\boldsymbol{\\theta}) = \\sum_{k=1}^{K} \\phi_k \\, \\mathcal{N}(\\mathbf{x} \\mid \\boldsymbol{\\mu}_k, \\boldsymbol{\\Sigma}_k)$$",
+    "hint": "Do có tổng bên trong $\\log$, không giải đạo hàm MLE trực tiếp được.",
+    "sourceRef": {
+      "materialId": "it3190-mat-014",
+      "pdfPage": 7,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "gmm"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-09-003",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-09",
+    "topicId": "it3190-tp-em-algorithm",
+    "kind": "CONCEPT",
+    "front": "**Thuật toán EM** (Dempster–Laird–Rubin, 1977) cực đại hóa đại lượng gì?",
+    "back": "EM cực đại hóa **cận dưới $LB(\\boldsymbol{\\theta})$** của hàm log-likelihood biên $L(\\boldsymbol{\\theta}; D)$ (xây dựng từ **bất đẳng thức Jensen**), đảm bảo $L(\\boldsymbol{\\theta}^{(t+1)}) \\ge L(\\boldsymbol{\\theta}^{(t)})$.",
+    "hint": "Mỗi vòng lặp log-likelihood không bao giờ giảm.",
+    "sourceRef": {
+      "materialId": "it3190-mat-014",
+      "pdfPage": 14,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "em",
+      "lower-bound"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-09-004",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-09",
+    "topicId": "it3190-tp-em-algorithm",
+    "kind": "FORMULA",
+    "front": "Công thức **bước E (E-step)** tính trách nhiệm $\\gamma_{ik}$ trong GMM?",
+    "back": "$$\\gamma_{ik} = P(z_i=k \\mid \\mathbf{x}_i, \\boldsymbol{\\theta}^{(t)}) = \\frac{\\phi_k^{(t)}\\,\\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k^{(t)}, \\boldsymbol{\\Sigma}_k^{(t)})}{\\sum_{j=1}^K \\phi_j^{(t)}\\,\\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_j^{(t)}, \\boldsymbol{\\Sigma}_j^{(t)})}$$",
+    "hint": "Cố định tham số, tính xác suất gán mềm; $\\sum_{k=1}^K \\gamma_{ik} = 1$.",
+    "sourceRef": {
+      "materialId": "it3190-mat-014",
+      "pdfPage": 9,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "e-step"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-09-005",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-09",
+    "topicId": "it3190-tp-em-algorithm",
+    "kind": "FORMULA",
+    "front": "Công thức **bước M (M-step)** cập nhật $\\phi_k$ và $\\boldsymbol{\\mu}_k$ cho GMM?",
+    "back": "$$N_k = \\sum_{i=1}^M \\gamma_{ik}, \\qquad \\phi_k^{\\text{new}} = \\frac{N_k}{M}, \\qquad \\boldsymbol{\\mu}_k^{\\text{new}} = \\frac{1}{N_k}\\sum_{i=1}^M \\gamma_{ik}\\mathbf{x}_i$$",
+    "hint": "Cố định $\\gamma_{ik}$, tính trung bình **có trọng số**.",
+    "sourceRef": {
+      "materialId": "it3190-mat-014",
+      "pdfPage": 9,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "m-step"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-09-006",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-09",
+    "topicId": "it3190-tp-gmm-latent",
+    "kind": "CONFUSABLE",
+    "front": "Điểm khác biệt chính giữa **GMM (EM)** và **K-means**?",
+    "back": "**GMM:** gán **mềm** (xác suất $\\gamma_{ik}\\in[0,1]$) và cho phép cụm hình **elip** có kích thước/hướng khác nhau nhờ $\\boldsymbol{\\Sigma}_k$. **K-means:** gán **cứng** ($0/1$) và giả định cụm hình cầu.",
+    "hint": "Cả hai đều chỉ hội tụ về **cực trị địa phương**!",
+    "sourceRef": {
+      "materialId": "it3190-mat-014",
+      "pdfPage": 12,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "gmm",
+      "kmeans"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-10-001",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-10",
+    "topicId": "it3190-tp-perceptron-activations",
+    "kind": "CONCEPT",
+    "front": "Lợi ích chính của hàm kích hoạt **ReLU** so với **Sigmoid** là gì?",
+    "back": "1) **Tính toán xuôi & lan truyền ngược gradient nhanh hơn** (đạo hàm đơn giản $0$ hoặc $1$, không tính hàm mũ); 2) Giảm hiện tượng **triệt tiêu gradient** (*vanishing gradient*) ở vùng $z > 0$.",
+    "hint": "Cả hai đều tạo phi tuyến; Sigmoid vẫn dùng được ở tầng đầu ra!",
+    "sourceRef": {
+      "materialId": "it3190-mat-004",
+      "pdfPage": 13,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "relu",
+      "sigmoid"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-10-002",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-10",
+    "topicId": "it3190-tp-perceptron-activations",
+    "kind": "FORMULA",
+    "front": "Miền giá trị và đạo hàm của **Sigmoid** $\\sigma(z)$ và **Tanh** $\\tanh(z)$?",
+    "back": "- $\\sigma(z) \\in (0, 1)$, $\\sigma'(z) = \\sigma(z)(1-\\sigma(z)) \\le 0.25$.\n- $\\tanh(z) \\in (-1, 1)$, $\\tanh'(z) = 1 - \\tanh^2(z) \\le 1$.",
+    "hint": "$\\max \\sigma'(z) = 0.25$ xảy ra tại $z = 0$.",
+    "sourceRef": {
+      "materialId": "it3190-mat-004",
+      "pdfPage": 11,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "sigmoid",
+      "tanh"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-10-003",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-10",
+    "topicId": "it3190-tp-perceptron-activations",
+    "kind": "CONCEPT",
+    "front": "Thuật toán **Perceptron** đảm bảo **hội tụ** khi nào? Có giải được **XOR** không?",
+    "back": "Hội tụ sau hữu hạn bước khi: (1) dữ liệu **phân tách tuyến tính** (*linearly separable*) và (2) tốc độ học **$\\eta$ đủ nhỏ**. **Không** giải được hàm **XOR** (cần MLP có tầng ẩn).",
+    "hint": "Quy tắc cập nhật: $w_j \\leftarrow w_j + \\eta(d-o)x_j$.",
+    "sourceRef": {
+      "materialId": "it3190-mat-004",
+      "pdfPage": 24,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "perceptron"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-10-004",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-10",
+    "topicId": "it3190-tp-mlp-backprop",
+    "kind": "FORMULA",
+    "front": "Công thức tín hiệu lỗi $\\delta$ tầng ra và tầng ẩn của **Backpropagation** (hàm Sigmoid)?",
+    "back": "$$\\delta_i^{\\text{out}} = (d_i - o_i)\\,o_i(1-o_i), \\qquad \\delta_h^{\\text{hid}} = o_h(1-o_h)\\sum_i \\delta_i^{\\text{out}} w_{hi}$$ Cập nhật: $w_{ji} \\leftarrow w_{ji} + \\eta\\,\\delta_i\\,o_j$.",
+    "hint": "Nhớ dùng trọng số $w_{hi}$ **CŨ** khi tính $\\delta_h$!",
+    "sourceRef": {
+      "materialId": "it3190-mat-004",
+      "pdfPage": 35,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "backpropagation"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-10-005",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-10",
+    "topicId": "it3190-tp-mlp-backprop",
+    "kind": "FORMULA",
+    "front": "Công thức và vai trò của **Momentum** ($\\alpha$) trong huấn luyện mạng nơ-ron?",
+    "back": "$$\\Delta w(t+1) = -\\eta \\nabla E(t+1) + \\alpha\\,\\Delta w(t)$$ Giúp **giảm dao động**, **tăng tốc hội tụ** và hỗ trợ vượt cực tiểu địa phương nông.",
+    "hint": "Thường chọn $\\alpha \\in [0.5, 0.9]$.",
+    "sourceRef": {
+      "materialId": "it3190-mat-004",
+      "pdfPage": 64,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "momentum"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-10-006",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-10",
+    "topicId": "it3190-tp-mlp-backprop",
+    "kind": "CONFUSABLE",
+    "front": "Đúng hay Sai: *“Tất cả các mạng nơ-ron đều tính toán các hàm phi tuyến theo bộ tham số của nó”*?",
+    "back": "**Sai (False)!** Mạng nơ-ron **1 tầng với hàm kích hoạt tuyến tính** $f(z)=z$ chỉ tính hàm tuyến tính $y = w_0 + \\sum w_i x_i$. Chỉ khi có hàm kích hoạt phi tuyến / nhiều tầng mới tạo hàm phi tuyến.",
+    "hint": "Cảnh giác từ “Tất cả” (CK 20211 Q39, CK 20221 Q3).",
+    "sourceRef": {
+      "materialId": "it3190-mat-004",
+      "pdfPage": 29,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "ann",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-11-001",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-11",
+    "topicId": "it3190-tp-hard-soft-svm",
+    "kind": "FORMULA",
+    "front": "Công thức **mức lề (margin)** và bài toán gốc **Hard-margin SVM**?",
+    "back": "$$\\text{Margin} = \\frac{2}{\\|\\mathbf{w}\\|_2}, \\qquad \\min_{\\mathbf{w}, b} \\frac{1}{2}\\|\\mathbf{w}\\|_2^2 \\;\\text{ s.t. }\\; y_i(\\langle\\mathbf{w},\\mathbf{x}_i\\rangle + b) \\ge 1$$",
+    "hint": "Khoảng cách từ $H_0$ tới mỗi lề $H_+, H_-$ là $1/\\|\\mathbf{w}\\|_2$.",
+    "sourceRef": {
+      "materialId": "it3190-mat-005",
+      "pdfPage": 12,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "svm",
+      "margin"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-11-002",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-11",
+    "topicId": "it3190-tp-hard-soft-svm",
+    "kind": "CONCEPT",
+    "front": "Trong **Hard-margin SVM**, các **vector hỗ trợ** nằm ở đâu? Xóa 1 điểm *không* phải SV có đổi siêu phẳng không?",
+    "back": "Trong Hard-margin, các vector hỗ trợ ($\\alpha_i > 0$) nằm **đúng trên 2 siêu phẳng lề $H_+$ và $H_-$**. Xóa điểm không phải SV ($\\alpha_i = 0$) **KHÔNG làm thay đổi** siêu phẳng tối ưu!",
+    "hint": "Vì $\\mathbf{w}^* = \\sum_{i\\in SV} \\alpha_i y_i \\mathbf{x}_i$.",
+    "sourceRef": {
+      "materialId": "it3190-mat-005",
+      "pdfPage": 21,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "support-vector"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-11-003",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-11",
+    "topicId": "it3190-tp-hard-soft-svm",
+    "kind": "CONFUSABLE",
+    "front": "Trong **Soft-margin SVM**, những mẫu nào có **biến nới lỏng $\\xi_i > 0$** (khác $0$)?",
+    "back": "Gồm **CẢ** các mẫu nằm **bên trong vùng lề** ($0 < \\xi_i \\le 1$, vẫn đúng phía hoặc trên $H_0$) **LẪN** các mẫu **bị phân loại sai** ($\\xi_i > 1$). *Không chỉ riêng mẫu sai lớp!*",
+    "hint": "$\\xi_i = 0$ khi đúng lớp và nằm trên hoặc ngoài lề.",
+    "sourceRef": {
+      "materialId": "it3190-mat-005",
+      "pdfPage": 25,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "slack",
+      "soft-margin"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-11-004",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-11",
+    "topicId": "it3190-tp-hard-soft-svm",
+    "kind": "CONCEPT",
+    "front": "Trong Soft-margin SVM ($\\frac{1}{2}\\|\\mathbf{w}\\|^2 + C\\sum \\xi_i$), **giảm $C$** vs **tăng $C$** ảnh hưởng thế nào?",
+    "back": "- **Giảm $C$:** chấp nhận vi phạm lề nhiều hơn → **lề rộng hơn, giảm overfitting** (quá nhỏ → underfitting).\n- **Tăng $C$ ($\\to\\infty$):** phạt lỗi cực nặng → **lề hẹp**, tiến về Hard-margin, dễ **overfitting**.",
+    "hint": "Tương đương $\\lambda \\propto 1/C$ trong Hinge loss.",
+    "sourceRef": {
+      "materialId": "it3190-mat-005",
+      "pdfPage": 27,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "regularization-c"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-11-005",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-11",
+    "topicId": "it3190-tp-hard-soft-svm",
+    "kind": "CONFUSABLE",
+    "front": "SVM có **trực tiếp** xuất ra xác suất hậu nghiệm $P(y=1\\mid\\mathbf{x})$ không? Ràng buộc $\\alpha_i$ trong **đối ngẫu Soft-margin** là gì?",
+    "back": "**Không (False)!** SVM chỉ tìm siêu phẳng phân tách (dấu $\\mathbf{w}\\cdot\\mathbf{x}+b$). Ràng buộc đối ngẫu Soft-margin là **$0 \\le \\alpha_i \\le C$** và $\\sum y_i\\alpha_i = 0$ (khác Hard-margin chỉ $\\alpha_i \\ge 0$).",
+    "hint": "Hàm lỗi SVM là **lồi** → nghiệm tối ưu toàn cục duy nhất.",
+    "sourceRef": {
+      "materialId": "it3190-mat-005",
+      "pdfPage": 32,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "dual",
+      "svm"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-11-006",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-11",
+    "topicId": "it3190-tp-nonlinear-kernels",
+    "kind": "FORMULA",
+    "front": "Ý nghĩa **Kernel trick** và viết 3 hàm nhân chuẩn trong slide `L11` (tr. 48)?",
+    "back": "Tính trực tiếp $\\langle\\phi(\\mathbf{x}),\\phi(\\mathbf{z})\\rangle$ mà không cần tìm tường minh $\\phi$:\n$$K_{\\text{poly}}=(\\langle\\mathbf{x},\\mathbf{z}\\rangle+\\theta)^d,\\quad K_{\\text{RBF}}=e^{-\\frac{\\|\\mathbf{x}-\\mathbf{z}\\|^2}{2\\sigma^2}},\\quad K_{\\text{sig}}=\\tanh(\\beta\\langle\\mathbf{x},\\mathbf{z}\\rangle+\\lambda)$$",
+    "hint": "Điều kiện hợp lệ: **Định lý Mercer** (nửa xác định dương).",
+    "sourceRef": {
+      "materialId": "it3190-mat-005",
+      "pdfPage": 48,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "kernel"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-12-001",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-12",
+    "topicId": "it3190-tp-support-confidence",
+    "kind": "FORMULA",
+    "front": "Công thức **Support count**, **Support** và **Confidence** của luật $X \\to Y$ ($X\\cap Y = \\emptyset$)?",
+    "back": "$$\\sigma(X) = |\\{t \\in T \\mid X \\subseteq t\\}|, \\quad \\operatorname{sup}(X\\to Y) = \\frac{\\sigma(X\\cup Y)}{|T|}, \\quad \\operatorname{conf}(X\\to Y) = \\frac{\\sigma(X\\cup Y)}{\\sigma(X)}$$",
+    "hint": "$\\operatorname{conf}$ chia cho vế **trái** $\\sigma(X)$!",
+    "sourceRef": {
+      "materialId": "it3190-mat-006",
+      "pdfPage": 14,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "support",
+      "confidence"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-12-002",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-12",
+    "topicId": "it3190-tp-support-confidence",
+    "kind": "CONFUSABLE",
+    "front": "Giữa **Support** và **Confidence**, độ đo nào **đối xứng** giữa $X\\to Y$ và $Y\\to X$?",
+    "back": "**Support đối xứng**: $\\operatorname{sup}(X\\to Y) = \\operatorname{sup}(Y\\to X)$ (cùng là $\\frac{\\sigma(X\\cup Y)}{|T|}$). **Confidence KHÔNG đối xứng** (trừ khi $\\sigma(X) = \\sigma(Y)$)!",
+    "hint": "Ví dụ `L12` p17: $\\operatorname{conf}(BC\\to E)=100\\%$ nhưng $\\operatorname{conf}(BE\\to C)=66.7\\%$.",
+    "sourceRef": {
+      "materialId": "it3190-mat-006",
+      "pdfPage": 17,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "confidence"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-12-003",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-12",
+    "topicId": "it3190-tp-apriori-cars",
+    "kind": "CONCEPT",
+    "front": "Phát biểu **thuộc tính (nguyên lý) Apriori** (*anti-monotonicity*)?",
+    "back": "Nếu $X \\subseteq Y$ thì $\\sigma(X) \\ge \\sigma(Y)$. Do đó: mọi **tập con** của tập phổ biến đều phổ biến; mọi **tập cha** của tập **không** phổ biến đều **không** phổ biến.",
+    "hint": "Cơ sở để cắt tỉa (prune) ứng viên $C_k$.",
+    "sourceRef": {
+      "materialId": "it3190-mat-006",
+      "pdfPage": 14,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "apriori"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-12-004",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-12",
+    "topicId": "it3190-tp-apriori-cars",
+    "kind": "CONCEPT",
+    "front": "Đâu là **nút thắt cổ chai** của Apriori, và tại sao bước tìm **2-itemsets** thường khó nhất?",
+    "back": "Nút thắt lớn nhất là **sinh ứng viên** (và quét CSDL nhiều lần). Bước **2-itemsets** tốn kém nhất vì sinh đủ **$|C_2| = \\binom{|F_1|}{2} = \\frac{m(m-1)}{2}$** cặp mà **không cắt tỉa được cặp nào** từ $F_1$!",
+    "hint": "Với $m=10^4$, $|C_2| \\approx 5\\times 10^7$ cặp!",
+    "sourceRef": {
+      "materialId": "it3190-mat-006",
+      "pdfPage": 15,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "bottleneck",
+      "2-itemset"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-12-005",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-12",
+    "topicId": "it3190-tp-apriori-cars",
+    "kind": "CONCEPT",
+    "front": "Nêu 2 bước sinh ứng viên $C_k$ từ $F_{k-1}$ trong **Apriori** (và lỗi dễ mắc khi làm tay)?",
+    "back": "1) **Nối (*Join*):** ghép hai tập $(k-1)$ đã sắp xếp trùng $k-2$ phần tử đầu. 2) **Cắt tỉa (*Prune*):** kiểm tra **tất cả $k$ tập con kích thước $(k-1)$** phải thuộc $F_{k-1}$ — nếu thiếu dù chỉ 1 tập con thì **loại ngay**!",
+    "hint": "Lỗi hay gặp: nối $\\{AB\\},\\{AC\\}\\to\\{ABC\\}$ nhưng quên kiểm tra $\\{BC\\}\\in F_2$!",
+    "sourceRef": {
+      "materialId": "it3190-mat-006",
+      "pdfPage": 21,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "candidate-gen"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-12-006",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-12",
+    "topicId": "it3190-tp-apriori-cars",
+    "kind": "TERM",
+    "front": "**Class Association Rules (CARs)** là gì? **Giá sản phẩm** có dùng trong Apriori cơ bản không?",
+    "back": "**CARs** là luật kết hợp có **vế phải cố định là nhãn lớp** ($X \\to c_i$), dùng cho bài toán **phân loại**. Apriori cơ bản chỉ xét **sự có mặt/vắng mặt** của món hàng (nhị phân), không dùng giá trực tiếp.",
+    "hint": "Slide `L12` tr. 26 & đọc thêm `FP-tree` ở tr. 27.",
+    "sourceRef": {
+      "materialId": "it3190-mat-006",
+      "pdfPage": 26,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "cars"
+    ],
+    "difficulty": "STANDARD"
+  }
+]

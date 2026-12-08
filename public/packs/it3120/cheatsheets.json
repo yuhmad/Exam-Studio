@@ -1,0 +1,722 @@
+[
+  {
+    "id": "it3120-cs-uml-notations",
+    "subjectId": "it3120",
+    "title": "Cheat Sheet 1 — Bảng tra nhanh Ký pháp & Mũi tên UML 2.0",
+    "subtitle": "Tổng hợp cô đọng mọi mũi tên, khuôn dập, bội số, khung kết hợp và quy tắc đọc biểu đồ cho kỳ thi cuối kỳ IT3120",
+    "printColumnsDefault": 2,
+    "estimatedPrintPages": 3,
+    "updatedAt": "2026-12-08",
+    "groups": [
+      {
+        "id": "it3120-csg-uml-map",
+        "topicId": "it3120-tp-rup-uml-overview",
+        "title": "1. Bản đồ 13 biểu đồ UML 2.0 & Cơ chế mở rộng",
+        "order": 1,
+        "entries": [
+          {
+            "id": "it3120-cse-uml-13",
+            "kind": "COMPARISON",
+            "title": "6 biểu đồ Cấu trúc vs 7 biểu đồ Hành vi",
+            "body": "Ghi nhớ nhanh để không xếp nhầm **Use Case** vào nhóm cấu trúc! *(UML 2.2/2.5 bổ sung thêm Profile Diagram thành 14.)*",
+            "tableData": {
+              "headers": [
+                "Nhóm",
+                "Danh sách biểu đồ (slide l01 tr. 51)"
+              ],
+              "rows": [
+                [
+                  "Cấu trúc (6)",
+                  "Class, Object, Package, Component, Deployment, Composite Structure"
+                ],
+                [
+                  "Hành vi (7)",
+                  "Use Case, Activity, State Machine + 4 Interaction (Sequence, Communication, Timing, Interaction Overview)"
+                ]
+              ]
+            },
+            "sourceRef": {
+              "materialId": "it3120-mat-002",
+              "pdfPage": 51,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3120-cse-ext-mech",
+            "kind": "TERM",
+            "title": "Ký hiệu mở rộng UML",
+            "body": "`<<stereotype>>` = **khuôn dập** (tạo loại phần tử mới); `{tag = value}` = **giá trị gán nhãn**; `{condition}` = **ràng buộc**; `[guard]` = **điều kiện cảnh giới**.",
+            "sourceRef": {
+              "materialId": "it3120-mat-002",
+              "pdfPage": 53,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3120-csg-uc-activity",
+        "topicId": "it3120-tp-use-case",
+        "title": "2. Use Case & Activity Diagram",
+        "order": 2,
+        "entries": [
+          {
+            "id": "it3120-cse-uc-arrows",
+            "kind": "COMPARISON",
+            "title": "Chiều mũi tên <<include>>, <<extend>>, Generalization",
+            "body": "Lỗi sai #1 trong đề thi là vẽ ngược chiều `<<extend>>`!",
+            "tableData": {
+              "headers": [
+                "Quan hệ",
+                "Chiều & nét vẽ",
+                "Tính chất"
+              ],
+              "rows": [
+                [
+                  "`<<include>>`",
+                  "**Base** `- - ->` **Included**",
+                  "Bắt buộc; Base chứa Included"
+                ],
+                [
+                  "`<<extend>>`",
+                  "**Extension** `- - ->` **Base**",
+                  "Tùy chọn; Base chứa Extension khi thỏa đ/k"
+                ],
+                [
+                  "Generalization",
+                  "**Con** `──▷` **Cha**",
+                  "Nét liền, tam giác rỗng; kế thừa"
+                ]
+              ]
+            },
+            "sourceRef": {
+              "materialId": "it3120-mat-005",
+              "pdfPage": 36,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3120-cse-act-nodes",
+            "kind": "COMPARISON",
+            "title": "Decision/Merge vs Fork/Join",
+            "body": "**Decision/Merge (`◇`)** là chọn nhánh (OR, không chờ nhau). **Fork/Join (`▬`)** là song song (AND, Join **bắt buộc chờ tất cả**).",
+            "tableData": {
+              "headers": [
+                "Ký hiệu",
+                "Tên",
+                "Vào → Ra"
+              ],
+              "rows": [
+                [
+                  "`●`",
+                  "Initial node",
+                  "0 → 1"
+                ],
+                [
+                  "`◉`",
+                  "Activity Final",
+                  "Kết thúc **toàn bộ** biểu đồ"
+                ],
+                [
+                  "`⊗`",
+                  "Flow Final",
+                  "Chỉ kết thúc **1 nhánh**"
+                ],
+                [
+                  "`◇`",
+                  "Decision / Merge",
+                  "1 → ≥2 (`[guard]`) / ≥2 → 1"
+                ],
+                [
+                  "`▬`",
+                  "Fork / Join",
+                  "1 → ≥2 (song song) / ≥2 → 1 (đồng bộ)"
+                ]
+              ]
+            },
+            "sourceRef": {
+              "materialId": "it3120-mat-005",
+              "pdfPage": 18,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3120-cse-act-pitfall",
+            "kind": "PITFALL",
+            "title": "Bẫy Deadlock trên Activity Diagram",
+            "body": "Các nhánh tách từ **Decision (`◇`)** KHÔNG ĐƯỢC gom bằng **Join (`▬`)** (sẽ treo vĩnh viễn). Nhánh tách từ **Fork (`▬`)** phải đóng bằng **Join (`▬`)**.",
+            "sourceRef": {
+              "materialId": "it3120-mat-005",
+              "pdfPage": 18,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3120-csg-class-arrows",
+        "topicId": "it3120-tp-class-relationships",
+        "title": "3. Class Diagram — Visibility & 6 loại quan hệ",
+        "order": 3,
+        "entries": [
+          {
+            "id": "it3120-cse-visibility",
+            "kind": "TERM",
+            "title": "Tầm nhìn, thuộc tính dẫn xuất & định dạng chữ",
+            "body": "`+` public · `-` private · `#` protected · `~` package · `/` dẫn xuất (derived) · **gạch chân** = static (`class-scope`) hoặc đối tượng (`a : A`) · ***in nghiêng*** = `abstract`.",
+            "sourceRef": {
+              "materialId": "it3120-mat-006",
+              "pdfPage": 10,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3120-cse-6-rels",
+            "kind": "COMPARISON",
+            "title": "6 mũi tên Biểu đồ lớp (yếu → mạnh)",
+            "body": "Hình thoi `◇`/`◆` **luôn gắn phía Toàn thể (Whole)**; đầu `◆` chỉ mang cơ số `1` hoặc `0..1`.",
+            "tableData": {
+              "headers": [
+                "Quan hệ",
+                "Ký hiệu",
+                "OOP"
+              ],
+              "rows": [
+                [
+                  "Dependency",
+                  "`A - - -> B`",
+                  "Tham số / biến cục bộ"
+                ],
+                [
+                  "Association",
+                  "`A ─── B` / `──>`",
+                  "Thuộc tính tham chiếu"
+                ],
+                [
+                  "Aggregation",
+                  "`Whole ◇─── Part`",
+                  "Chứa lỏng, Part sống độc lập"
+                ],
+                [
+                  "Composition",
+                  "`Whole ◆─── Part`",
+                  "Sở hữu chặt, hủy theo Whole"
+                ],
+                [
+                  "Generalization",
+                  "`Con ──▷ Cha`",
+                  "`extends`"
+                ],
+                [
+                  "Realization",
+                  "`Lớp - - ▷ Interface`",
+                  "`implements`"
+                ]
+              ]
+            },
+            "sourceRef": {
+              "materialId": "it3120-mat-006",
+              "pdfPage": 32,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3120-cse-qual-assoc",
+            "kind": "DEFINITION",
+            "title": "Qualifier & Association Class",
+            "body": "**Qualifier** (`NgânHàng [sốTK] ── 0..1 TàiKhoản`): hộp nhỏ gắn phía **nguồn** thu hẹp bội số phía đích. **Association Class**: nối vào đường liên kết bằng nét **đứt** `- - -`.",
+            "sourceRef": {
+              "materialId": "it3120-mat-006",
+              "pdfPage": 28,
+              "evidenceType": "SLIDE"
+            }
+          },
+          {
+            "id": "it3120-cse-class-fig",
+            "kind": "DIAGRAM",
+            "title": "Đối chiếu nhanh Dependency vs Association",
+            "body": "Phân biệt khi đọc mã nguồn OOP và biểu đồ lớp.",
+            "figureRef": {
+              "id": "it3120-fig-m06-p33-01-cs",
+              "src": "/figures/it3120/it3120-fig-m06-p33-01.png",
+              "alt": "Đối chiếu Dependency vs Association",
+              "caption": "Slide l05, tr. 33.",
+              "kind": "UML_DIAGRAM",
+              "isDerivative": false,
+              "sourceRef": {
+                "materialId": "it3120-mat-006",
+                "pdfPage": 33,
+                "evidenceType": "DIAGRAM"
+              },
+              "width": 1320,
+              "height": 640
+            },
+            "sourceRef": {
+              "materialId": "it3120-mat-006",
+              "pdfPage": 33,
+              "evidenceType": "SLIDE"
+            }
+          }
+        ]
+      },
+      {
+        "id": "it3120-csg-interaction-state",
+        "topicId": "it3120-tp-interaction-diagrams",
+        "title": "4. BCE, Sequence, Communication & State Machine",
+        "order": 4,
+        "entries": [
+          {
+            "id": "it3120-cse-bce",
+            "kind": "TIP",
+            "title": "Quy tắc giao tiếp BCE",
+            "body": "`Actor` ↔ **`<<boundary>>`** ↔ **`<<control>>`** ↔ **`<<entity>>`**. Không nối trực tiếp `Actor` vào `Control`/`Entity`. 3 loại Boundary: *người dùng*, *hệ thống ngoài*, *thiết bị*.",
+            "sourceRef": {
+              "materialId": "it3120-mat-007",
+              "pdfPage": 10,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3120-cse-seq-msgs",
+            "kind": "COMPARISON",
+            "title": "Thông điệp & Combined Fragments (Sequence)",
+            "body": "Đầu `▶` (đặc) = đồng bộ (chờ); `>` (mở) = bất đồng bộ (không chờ); `- - ->` = trả về; `──>●` = Lost; `●──>` = Found; `X` = hủy đối tượng.",
+            "tableData": {
+              "headers": [
+                "Fragment",
+                "Tương đương",
+                "Đặc điểm"
+              ],
+              "rows": [
+                [
+                  "`opt`",
+                  "`if`",
+                  "1 ngăn có `[guard]`"
+                ],
+                [
+                  "`alt`",
+                  "`if / else`",
+                  "Nhiều ngăn cách bởi **nét đứt ngang**"
+                ],
+                [
+                  "`loop`",
+                  "`for / while`",
+                  "Lặp theo `[điều kiện]`"
+                ],
+                [
+                  "`par` / `ref`",
+                  "Song song / Gọi lại",
+                  "Nhiều luồng / tham chiếu SD khác"
+                ]
+              ]
+            },
+            "sourceRef": {
+              "materialId": "it3120-mat-007",
+              "pdfPage": 37,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3120-cse-comm-num",
+            "kind": "TERM",
+            "title": "Đánh số Communication Diagram",
+            "body": "`1.1, 2.3/` = **bước trước** (chờ cả `1.1` và `2.3`); `3.1.2:` = lồng cấp chấm; `* [i:=1..n]:` = lặp; `[x<0]:` = điều kiện.",
+            "sourceRef": {
+              "materialId": "it3120-mat-007",
+              "pdfPage": 53,
+              "evidenceType": "SLIDE"
+            }
+          },
+          {
+            "id": "it3120-cse-sm-syntax",
+            "kind": "DEFINITION",
+            "title": "Cú pháp & thứ tự thực thi State Machine",
+            "body": "Dịch chuyển: `event(args) [guard] / action` (hoặc `^ target.ev()`). Thứ tự chuyển `S1 → S2`: **`exit(S1)` → `action` chuyển → `entry(S2)` → `do(S2)`**. Internal transition KHÔNG chạy `exit`/`entry`!",
+            "sourceRef": {
+              "materialId": "it3120-mat-008",
+              "pdfPage": 21,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3120-cse-sm-events",
+            "kind": "COMPARISON",
+            "title": "4 loại sự kiện State Machine",
+            "body": "Chỉ khoảng 10–20% lớp cần vẽ State Machine; không cần vẽ khi `< 3` trạng thái. Đúng 1 `●` đầu, có thể nhiều `◉` cuối.",
+            "tableData": {
+              "headers": [
+                "Loại",
+                "Đồng bộ?",
+                "Ví dụ"
+              ],
+              "rows": [
+                [
+                  "Call",
+                  "Đồng bộ",
+                  "`pay(amount)`"
+                ],
+                [
+                  "Signal",
+                  "Bất đồng bộ",
+                  "`<<signal>> Cancel`"
+                ],
+                [
+                  "Time",
+                  "Khách quan",
+                  "`after(30s)`"
+                ],
+                [
+                  "Change",
+                  "Khách quan",
+                  "`when(temp > 100)`"
+                ]
+              ]
+            },
+            "sourceRef": {
+              "materialId": "it3120-mat-008",
+              "pdfPage": 9,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "it3120-cs-theory-design-db",
+    "subjectId": "it3120",
+    "title": "Cheat Sheet 2 — Khả thi, Yêu cầu, Kiến trúc, SOLID, UI & O-R Mapping",
+    "subtitle": "Công thức tài chính, khung BABOK 3.0, 4+1 Views, 5 nguyên lý SOLID, 8 nguyên tắc vàng UI và bảng quy tắc ánh xạ CSDL",
+    "printColumnsDefault": 2,
+    "estimatedPrintPages": 3,
+    "updatedAt": "2026-12-08",
+    "groups": [
+      {
+        "id": "it3120-csg-planning-req",
+        "topicId": "it3120-tp-feasibility-planning",
+        "title": "1. Công thức Khả thi kinh tế & Yêu cầu BABOK",
+        "order": 1,
+        "entries": [
+          {
+            "id": "it3120-cse-roi",
+            "kind": "FORMULA",
+            "title": "ROI — Return on Interest / Investment",
+            "body": "Tỷ suất lợi nhuận ròng trên tổng chi phí (càng cao càng tốt).",
+            "latex": "\\text{ROI} = \\frac{\\text{Tổng lợi ích} - \\text{Tổng chi phí}}{\\text{Tổng chi phí}}",
+            "sourceRef": {
+              "materialId": "it3120-mat-003",
+              "pdfPage": 10,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3120-cse-bep",
+            "kind": "FORMULA",
+            "title": "BEP — Điểm hòa vốn (năm)",
+            "body": "Số năm có dòng tiền tích lũy âm cộng phần năm hòa vốn (càng ngắn càng tốt).",
+            "latex": "\\text{BEP} = N_{\\text{âm}} + \\frac{CF_k - CCF_k}{CF_k}",
+            "sourceRef": {
+              "materialId": "it3120-mat-003",
+              "pdfPage": 10,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3120-cse-npv",
+            "kind": "FORMULA",
+            "title": "PV & NPV — Giá trị hiện tại ròng",
+            "body": "Có chiết khấu theo tỷ lệ thu hồi $r$. Dự án khả thi tài chính khi $\\text{NPV} > 0$.",
+            "latex": "\\text{PV}_n = \\frac{CF_n}{(1+r)^n}, \\quad \\text{NPV} = \\sum \\text{PV}_{\\text{lợi ích}} - \\sum \\text{PV}_{\\text{chi phí}}",
+            "sourceRef": {
+              "materialId": "it3120-mat-003",
+              "pdfPage": 10,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3120-cse-babok",
+            "kind": "COMPARISON",
+            "title": "4 loại yêu cầu BABOK 3.0 & 5 tiêu chí thẩm định",
+            "body": "5 tiêu chí thẩm định: **Validity** (hiệu lực), **Consistency** (nhất quán), **Completeness** (đầy đủ), **Realism** (thực tế), **Verifiability** (kiểm định được).",
+            "tableData": {
+              "headers": [
+                "Loại yêu cầu",
+                "Ghi nhớ nhanh"
+              ],
+              "rows": [
+                [
+                  "Business",
+                  "Mục tiêu cấp doanh nghiệp (*tại sao làm*)"
+                ],
+                [
+                  "Stakeholder",
+                  "Nhu cầu từng nhóm vai trò (HR, Sales...)"
+                ],
+                [
+                  "Solution",
+                  "**Functional** (hành vi) + **Non-functional** (chất lượng)"
+                ],
+                [
+                  "Transition",
+                  "**Tạm thời** lúc chuyển đổi (đào tạo, nạp dữ liệu)"
+                ]
+              ]
+            },
+            "sourceRef": {
+              "materialId": "it3120-mat-004",
+              "pdfPage": 6,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3120-cse-rup4",
+            "kind": "ALGORITHM",
+            "title": "4 pha RUP & 3 trụ cột khả thi",
+            "body": "**4 pha RUP:** `Inception` (Khởi đầu) → `Elaboration` (Triển khai) → `Construction` (Xây dựng) → `Transition` (Chuyển giao). **3 khả thi:** Kỹ thuật, Kinh tế, Tổ chức.",
+            "sourceRef": {
+              "materialId": "it3120-mat-002",
+              "pdfPage": 27,
+              "evidenceType": "SLIDE"
+            }
+          }
+        ]
+      },
+      {
+        "id": "it3120-csg-arch-solid",
+        "topicId": "it3120-tp-arch-views-patterns",
+        "title": "2. Kiến trúc 4+1, Component/Deployment & SOLID",
+        "order": 2,
+        "entries": [
+          {
+            "id": "it3120-cse-4plus1",
+            "kind": "COMPARISON",
+            "title": "4+1 Views & Khuôn dập chuẩn",
+            "body": "Package: **high cohesion, low coupling, NO cyclic dependencies**. Tiến trình: **Inside-Out** (gom lớp hay gọi nhau) vs **Outside-In** (1 luồng / sự kiện ngoài rồi gom).",
+            "tableData": {
+              "headers": [
+                "Góc nhìn",
+                "Biểu đồ chính",
+                "Ký hiệu / Khuôn dập"
+              ],
+              "rows": [
+                [
+                  "+1 Use Case",
+                  "Use Case",
+                  "Trung tâm liên kết"
+                ],
+                [
+                  "Logic",
+                  "Class, Package",
+                  "Layered, MVC, Microservices, Event-bus"
+                ],
+                [
+                  "Thực hiện",
+                  "Component",
+                  "**5 chuẩn:** `executable, library, table, file, document`"
+                ],
+                [
+                  "Triển khai",
+                  "Deployment",
+                  "`<<device>>`, `<<execution env>>`"
+                ],
+                [
+                  "Tiến trình",
+                  "Active Class",
+                  "`<<process>>`, 2 vạch dọc"
+                ]
+              ]
+            },
+            "sourceRef": {
+              "materialId": "it3120-mat-009",
+              "pdfPage": 31,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3120-cse-solid",
+            "kind": "DEFINITION",
+            "title": "5 nguyên lý SOLID + DRY/KISS/YAGNI",
+            "body": "**S**RP (1 trách nhiệm) · **O**CP (mở rộng, đóng sửa) · **L**SP (con thay cha — bẫy *HìnhVuông/HìnhChữNhật*) · **I**SP (tách interface nhỏ) · **D**IP (phụ thuộc interface). Thêm: **DRY** (không lặp), **KISS** (đơn giản), **YAGNI** (chỉ làm khi cần).",
+            "sourceRef": {
+              "materialId": "it3120-mat-010",
+              "pdfPage": 14,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3120-cse-subsys-gof",
+            "kind": "TERM",
+            "title": "Subsystem & 23 mẫu GoF (1994)",
+            "body": "`<<subsystem>>` = gói **đóng** bộc lộ qua `<<interface>>` (+ lớp **Proxy**). GoF 23 mẫu = **Creational** (Khởi tạo) + **Structural** (Cấu trúc) + **Behavioral** (Hành vi, vd *Command*). Công nghệ: *RMI*, *JDBC*.",
+            "sourceRef": {
+              "materialId": "it3120-mat-010",
+              "pdfPage": 34,
+              "evidenceType": "SLIDE"
+            }
+          }
+        ]
+      },
+      {
+        "id": "it3120-csg-ui",
+        "topicId": "it3120-tp-ui-design",
+        "title": "3. Thiết kế UI — Nguyên mẫu & 8 nguyên tắc vàng",
+        "order": 3,
+        "entries": [
+          {
+            "id": "it3120-cse-ui-levels",
+            "kind": "ALGORITHM",
+            "title": "4 mức độ nguyên mẫu UI (thô → tương tác)",
+            "body": "**Sketch** (giấy, brainstorming) → **Wireframe** (khung xương, luồng) → **Mockup** (tĩnh, màu/font thật) → **Prototype** (**có tương tác** bề mặt; tránh làm khách nhầm là bản hoàn thiện!).",
+            "sourceRef": {
+              "materialId": "it3120-mat-011",
+              "pdfPage": 8,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3120-cse-shneiderman",
+            "kind": "TIP",
+            "title": "8 nguyên tắc vàng của Shneiderman",
+            "body": "(1) Nhất quán · (2) Phím tắt (*shortcut*) · (3) Phản hồi giàu thông tin · (4) Hội thoại có tính đóng (*closure*) · (5) Xử lý lỗi đơn giản · (6) Dễ quay ngược (*Undo*) · (7) Người dùng làm chủ kiểm soát · (8) Giảm tải bộ nhớ ngắn hạn.",
+            "sourceRef": {
+              "materialId": "it3120-mat-011",
+              "pdfPage": 9,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3120-csg-or-mapping",
+        "topicId": "it3120-tp-or-mapping",
+        "title": "4. Thiết kế chi tiết & Ánh xạ O-R Mapping",
+        "order": 4,
+        "entries": [
+          {
+            "id": "it3120-cse-props-rules",
+            "kind": "TERM",
+            "title": "Tính chất thuộc tính & 3 luật James Martin",
+            "body": "`{changeable}` = `get` + `set` · `{frozen}` = gán trong **constructor** · `{readOnly}` = chỉ `get`. **3 luật:** *Toàn vẹn* (1..5), *Dẫn xuất* (`tiền = giá × SL`), *Hành vi* (mở cửa → bật đèn).",
+            "sourceRef": {
+              "materialId": "it3120-mat-012",
+              "pdfPage": 17,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3120-cse-or-assoc",
+            "kind": "COMPARISON",
+            "title": "Bảng ánh xạ liên kết sang RDBMS",
+            "body": "Lưu ý: NoSQL gồm 4 nhóm (**Key-value, Column, Document, Graph**).",
+            "tableData": {
+              "headers": [
+                "Liên kết",
+                "Số bảng",
+                "Khóa ngoại / Ghi chú"
+              ],
+              "rows": [
+                [
+                  "`1 – 1`",
+                  "**1 bảng** (tốt nhất)",
+                  "Gộp giảm JOIN"
+                ],
+                [
+                  "`1 – 0..1`",
+                  "2 bảng",
+                  "PK ↔ FK, tránh `NULL`"
+                ],
+                [
+                  "`1 – n`",
+                  "2 bảng",
+                  "**PK đầu Một → FK đầu Nhiều**"
+                ],
+                [
+                  "`n – n`",
+                  "**3 bảng**",
+                  "Thêm bảng giao chứa 2 FK"
+                ],
+                [
+                  "`◆` Composition",
+                  "1 (`1-1`) hoặc 2",
+                  "Bật `ON DELETE CASCADE`"
+                ],
+                [
+                  "`◇` Aggregation",
+                  "2 bảng",
+                  "Bộ phận sống độc lập"
+                ],
+                [
+                  "Đệ quy",
+                  "1 bảng",
+                  "FK tự trỏ về PK cùng bảng"
+                ]
+              ]
+            },
+            "sourceRef": {
+              "materialId": "it3120-mat-012",
+              "pdfPage": 47,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          },
+          {
+            "id": "it3120-cse-or-inherit",
+            "kind": "COMPARISON",
+            "title": "3 chiến lược ánh xạ kế thừa (Generalization)",
+            "body": "Chọn tùy theo số thuộc tính riêng, tần suất `JOIN` và nhu cầu mở rộng lớp con.",
+            "tableData": {
+              "headers": [
+                "Chiến lược",
+                "Bảng",
+                "Đánh đổi chính"
+              ],
+              "rows": [
+                [
+                  "Class Table (mỗi lớp 1 bảng)",
+                  "$1 + k$",
+                  "Dễ thêm con, sạch `NULL`; tốn **`JOIN`**"
+                ],
+                [
+                  "Single Table (1 bảng cha)",
+                  "$1$",
+                  "Nhanh, không `JOIN`; nhiều **`NULL`**, khó thêm con"
+                ],
+                [
+                  "Concrete Table (mỗi con 1 bảng)",
+                  "$k$",
+                  "Dễ thêm con; **lặp cột cha**, sửa cha phải sửa hết"
+                ]
+              ]
+            },
+            "sourceRef": {
+              "materialId": "it3120-mat-012",
+              "pdfPage": 49,
+              "evidenceType": "SLIDE"
+            },
+            "highYield": true
+          }
+        ]
+      }
+    ]
+  }
+]

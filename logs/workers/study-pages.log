@@ -1,0 +1,160 @@
+# Worker Log: study-pages (Task W2-STUDY-UI)
+Timestamp: 2026-12-09T04:16:00+07:00
+Workspace: /Users/huy/Documents/Web ôn thi/Exam Web
+Assignment: Board #27 — Subject Overview (§04.2), Adaptive Study Roadmap (§04.3), Knowledge & Lessons (§04.4), Printable Cheat Sheet (§04.9), Spaced-Repetition Flashcards (§04.10)
+
+## Owned Files Created (9/9)
+1. `src/features/overview/SubjectOverviewPage.tsx` (1012 lines, 38.6 KB)
+   - Subject hero card with `SubjectBadge`, 5px left subject accent bar (`var(--accent)`), Vietnamese + English name, inline optional exam date editor (`AppContext.setExamDate`) & real countdown via `formatRelativeDaysUntil` (never fabricated).
+   - Active unfinished session resume banners for THIS `subjectId` (`activeMockAttempt` with live 1s wall-clock countdown via `computeRemainingSeconds`, plus `activePracticeSession`).
+   - Real KPI cards via `computeSubjectAnalytics` + live Dexie `liveQuery` (total Qs + `VERIFIED` count, attempted/correct/wrong/accuracy %, unresolved mistakes, bookmarks, theory lessons completed, flashcards mastered, latest mock score + simulated 10-point note) & 4-tier verification distribution bar.
+   - Honest real-data study recommendation list (`analytics.recommendations`).
+   - Chapter mastery overview grid linking directly to Knowledge (`?chapter=...`) & Practice (`?chapter=...`).
+   - Quick-action tile grid linking to all 11 other subject workspace sections (`SUBJECT_NAV_ITEMS`).
+2. `src/features/roadmap/RoadmapPage.tsx` (1396 lines, 53 KB)
+   - Mode toggle: `Ôn thông thường` (`STANDARD`) vs `Ôn cấp tốc` (`INTENSIVE`).
+   - Schedule controls: uses user-entered exam date (`AppContext.examDates`) OR custom days remaining (`1–90` days) + daily target study minutes (`30–360` min) with quick presets (`45/60/90/120/180p`), persisted cleanly to Dexie `roadmapPlans` (strictly matching `RoadmapPlanRecordSchema`, `completedTaskIds: []`, never fabricating an official exam date).
+   - Adaptive phases (`FOUNDATION_AND_THEORY`, `CORE_PRACTICE`, `FINAL_MOCK_AND_REVIEW`) and collapsible daily blocks generated via `generateStudyRoadmap()` with real completion percentages strictly derived from Dexie `lessonProgress` & `questionProgress` (zero fake manual whole-day checkboxes).
+   - Each unit displays lesson read/unread status & open link, `SourceLinkChip` deep-links to `/subject/:subjectId/library/:materialId?page=N&returnTo=...&returnLabel=...` (with `resolveMaterialAccess` availability indicator), practice queue link with `done / total`, and checkpoint buttons (focused practice + direct timed checkpoint custom mock quiz launcher via `buildCustomMockExam` + `createExamAttemptRecord` + `saveExamAttemptAtomic`).
+3. `src/features/knowledge/KnowledgePage.tsx` (899 lines, 34 KB)
+   - Chapter accordion/outline ordered by `chapter.order` / `topic.order` / `lesson.order`, with URL `?chapter=` deep-link sync (preserving active search & completion filter on chapter change).
+   - Displays read/unread status from Dexie `lessonProgress`, estimated read time, formula/diagram/worked-calculation/self-check counts, chapter `SourceLinkChip`s, and `Luyện chương` / `Luyện chủ đề` CTAs.
+   - Vietnamese diacritic-insensitive search (`matchesVietnameseSearch`) filtering chapters, topics, lessons, and definitions (showing inline matched definition snippets).
+4. `src/features/knowledge/LessonDetailPage.tsx` (1298 lines, 49 KB)
+   - Calm academic textbook layout (`Lora` headings, `Be Vietnam Pro` body, `72ch` `.lesson-prose` column, `.math-scroll` & `.table-scroll` horizontal scroll wrappers, sticky right-side TOC collapsing cleanly on `<1120px` and unsticking at `max-height: 620px`).
+   - Dynamic sequential section letters `A, B, C...` computed strictly from present sections (`REG-017`).
+   - Renders all 13 §04.4 sections: `objectives`, `foundations`, `definitions`, `keyPoints`, `formulas` (display KaTeX + variable table + conditions/note), `examples`, `workedCalculations` (collapsible `CollapsiblePanel` step cards), `comparisonTables`, `diagrams` (zoomable `FigureViewer` on `#FAF8F3` matte), `commonMistakes`, `mcqTraps`, interactive inline `selfCheckQuestionIds` widget (using `gradeQuestion()`, clearing stale verdict on option change per `REG-008`, side-by-side `CONFLICTING` competing sources, persisting attempts to Dexie `questionProgress`), and `sourceRefs` (`SourceLinkChip` returning to exact lesson).
+   - Tracks `openedAt` / `lastViewedAt` and toggles `completedAt` in Dexie `lessonProgress`; includes `Đánh dấu đã học`, `Bài trước / Bài tiếp`, and `Luyện trắc nghiệm chuyên đề này`.
+5. `src/features/cheatsheet/CheatSheetPage.tsx` (843 lines, 30 KB)
+   - High-density revision sheet with Vietnamese diacritic-insensitive search, chapter & cascading topic filter, all 8 entry-kind pills (`Công thức`, `Thuật ngữ`, `Định nghĩa`, `Bảng phân biệt`, `Quy trình thuật toán`, `Mẹo làm bài`, `Lỗi dễ nhầm`, `Sơ đồ`) with live facet counts, `Chỉ mục trọng tâm` (`highYield`) toggle, and `2 cột` / `1 cột` layout toggle.
+   - Renders KaTeX in `.math-scroll`, tables in `.table-scroll`, soft-wrapped code blocks, zoomable `FigureViewer` (`size="compact"`), and `SourceLinkChip` per entry.
+   - `In / Xuất PDF` invoking `window.print()` with compact A4 print header, `.no-print` hidden toolbars, and `break-inside: avoid` cards.
+6. `src/features/flashcards/FlashcardsPage.tsx` (1126 lines, 39 KB)
+   - Filters by chapter, card kind (`FORMULA`, `CONCEPT`, `TERM`, `CONFUSABLE`, `DIAGRAM`), and queue mode (`Cần ôn ưu tiên`, `Chưa thành thạo`, `Tất cả`, `Chỉ thẻ mới`).
+   - Stats bar (`Cần ôn hôm nay`, `Đang học`, `Thành thạo`, `Tổng thẻ`) + collapsible per-chapter mastery summary (`summarizeFlashcardsByChapter`).
+   - Crisp accessible card flip (click or `Space`, no 3D jank, respects `prefers-reduced-motion`), KaTeX, optional zoomable `FigureViewer`, optional `Xem gợi ý` toggle, `SourceLinkChip`.
+   - SM-2 self-assessment buttons after flip (`1 Chưa nhớ` / `2 Khó` / `3 Nhớ` / `4 Rất thuộc` with live computed next-interval previews from `rateFlashcard`), keyboard shortcuts (`Space`, `1–4`, `H`, `ArrowLeft`/`ArrowRight`) strictly guarded by `isEditableTarget()`. Persists to Dexie `flashcardProgress` and tracks in-session `again` count for immediate re-study prompt.
+7. `src/features/study.css` (2303 lines, 50 KB)
+   - Shared Ivory Light/Dark + `[data-subject]` accent styles using exclusively tokens from `src/styles/tokens.css` (0 undefined tokens).
+   - Enforces `min-width: 0`, `width: 100%`, `minmax(0, 1fr)`, `.study-scroll-region > * { flex-shrink: 0 }`, `overscroll-behavior-y: auto`, `>=40px` mobile/coarse-pointer touch targets, `@media (max-height: 620px)` unstick, `@media (prefers-reduced-motion: reduce)`, and `@media print` rules.
+8. `src/features/study-index.ts` (18 lines, 550 B)
+   - Barrel exports for all 6 page components and their `*Props` types.
+9. `logs/workers/study-pages.log` (this file)
+
+## Anti-Regression & Hygiene Checks
+- Strict `subjectId` isolation across `it3190` / `it3180` / `it3120` (synchronous render-time snapshot guard + monotonic `requestId` + `liveQuery` cleanup + filter resets on switch).
+- Zero edits outside strict file ownership; zero `git add`/`git commit`; zero secrets/PII; 3 raw source dirs untouched.
+- Post-review surgical fixes applied before final verification:
+  - `RoadmapPage.tsx`: separated `subjectId` reset effect from `defaultMinutes`/`subjectExamDate` sync so saving a plan does not collapse open day cards or reset phase filter.
+  - `KnowledgePage.tsx`: separated `subjectId` reset effect from URL `?chapter=` sync so changing chapter does not wipe active search query.
+  - `SubjectOverviewPage.tsx`: prevented `dateDraft` overwrite while inline date editor is actively open.
+  - `FlashcardsPage.tsx`: tracked `sessionAgainIds` to surface immediate re-study CTA when finishing `PRIORITY` queue with 10-min-deferred cards.
+
+## Verification Commands & Evidence
+- `npm run check:tokens`
+  -> PASS: `3666 refs (130 unique) across 10 CSS + 68 TS(X) files. Defined: 108 tokens.css + 26 scoped. Undefined: 0.`
+- `node scripts/check-css-tokens.mjs --strict-fallbacks`
+  -> PASS: `3666 refs (130 unique) across 10 CSS + 68 TS(X) files. Defined: 108 tokens.css + 26 scoped. Undefined: 0.`
+- `npx eslint --max-warnings=0 src/features/overview/SubjectOverviewPage.tsx src/features/roadmap/RoadmapPage.tsx src/features/knowledge/KnowledgePage.tsx src/features/knowledge/LessonDetailPage.tsx src/features/cheatsheet/CheatSheetPage.tsx src/features/flashcards/FlashcardsPage.tsx src/features/study-index.ts`
+  -> PASS: exit 0 (`0` errors, `0` warnings).
+- `npx tsc --noEmit`
+  -> `0` errors across all owned files (`src/features/{overview,roadmap,knowledge,cheatsheet,flashcards}/*`, `src/features/study-index.ts`).
+  -> 1 unrelated error reported in sibling file `src/features/library/MaterialViewerPage.tsx:1550:16` (`TS1005: ':' expected`, owned by `@library-notes-pages`).
+
+## Blockers
+- None on owned files.
+
+---
+
+# Worker Log: study-pages (Task W5-PARITY-SYNC)
+Timestamp: 2026-12-09T04:27:30+07:00
+Assignment: Board #65 — Feature Parity Matrix Sync (`FP-001`–`FP-094` + `NEW-001`–`NEW-018`) & §04.1–§04.12 Spot-Check
+
+## Owned Files Modified (2/2; `src/` strictly untouched)
+- `docs/architecture/DB-STUDIO-FEATURE-PARITY.md` (314 lines)
+- `logs/workers/study-pages.log` (appended)
+
+## Verified Exact Counts (112 total rows = 94 FP + 18 NEW)
+- **DB Studio Parity (`FP-001`–`FP-094`):**
+  - `IMPLEMENTED_AWAITING_E2E`: **55**
+  - `PARTIAL`: **19** (`FP-004, 005, 018, 026, 028, 031, 033, 036, 038, 051, 054, 057, 062, 069, 071, 073, 074, 075, 077`)
+  - `NOT_STARTED`: **3** (`FP-007` Focus Mode toggle, `FP-052` in-practice `KnowledgeDrawer`, `FP-067` `layoutPreferences.ts`)
+  - `NOT_APPLICABLE`: **17** (`FP-078`–`FP-094` — all verified absent: `0` leaks in `package.json` & `src/`)
+- **Exam Studio NEW (`NEW-001`–`NEW-018`):**
+  - `IMPLEMENTED_AWAITING_E2E`: **14**
+  - `PARTIAL`: **4** (`NEW-010` issueReports export UI in Settings, `NEW-011` arbitrary 2-attempt comparator, `NEW-013` global `?` shortcuts modal, `NEW-014` per-PDF page bookmarks UI)
+  - `NOT_STARTED`: **0**
+- **Combined Total (`112` rows = 95 in-scope + 17 excluded):**
+  - `IMPLEMENTED_AWAITING_E2E`: **69**
+  - `PARTIAL`: **23**
+  - `NOT_STARTED`: **3**
+  - `NOT_APPLICABLE`: **17**
+
+## Static Spot-Check & Verification Evidence
+- `npx vitest run` → **4/4 files, 71/71 tests PASS** (`utils.test.ts`: 33, `engine.test.ts`: 18, `components.test.tsx`: 12, `storage.test.ts`: 8).
+- `npx tsc --noEmit` → **PASS** (`0` errors across entire repo).
+- `npm run check:tokens` → **PASS** (`3667 refs (130 unique) across 10 CSS + 71 TS(X) files. Defined: 108 tokens.css + 26 scoped. Undefined: 0.`).
+- Hygiene scan (`src/` + `package.json`): `0` `TODO`/`FIXME`/`HACK`/`XXX`/`STUB` comments, `0` `console.log()`, `0` empty `onClick={() => {}}`, `0` `href="#"`, `0` legacy `/s/` or `/documents/` routes, `0` hardcoded stub `disabled` controls (only 2 legitimate: review `QuestionCard` `MockExamRunnerPage.tsx:2011`, empty-exam guard `OriginalExamsPage.tsx:987`), `0` excluded DB/SQL/MySQL/Monaco/desktop-installer leaks.
+- Concrete top Wave 5 polish gap caught: `routes.subjectMockAttempt` (`src/app/routes.ts:265`) emits `?mode=review`, while `MockExamRunnerPage.tsx:267` checks `searchParams.get('tab') === 'review'`.
+- Python Markdown table parser verification → `94/94` FP rows (8 cols), `18/18` NEW rows (7 cols), exact counts match summary table (`ASSERTIONS_ALL_PASS`).
+
+---
+
+# Worker Log: study-pages (Task W5-PARITY-UPDATE)
+Timestamp: 2026-12-09T04:38:33+07:00
+Assignment: Board #92 — Sync 5 completed Wave 5 deliverables (#81, #83, #85, #86, #87) into `docs/architecture/DB-STUDIO-FEATURE-PARITY.md`
+
+## Owned Files Modified (2/2; `src/` strictly untouched)
+- `docs/architecture/DB-STUDIO-FEATURE-PARITY.md` (310 lines)
+- `logs/workers/study-pages.log` (appended)
+
+## Rows Updated (11 rows verified directly on disk)
+- `FP-007` (`NOT_STARTED` → `IMPLEMENTED_AWAITING_E2E`): `Layout.tsx` (`FOCUS_MODE_KEY = 'exam-studio-focus-mode'`, `focusMode`, floating `.no-print` pill) + `layout.css` (#85).
+- `FP-028` (`PARTIAL` → `IMPLEMENTED_AWAITING_E2E`): `SettingsPage.tsx` (`issueReports` list/filter/Markdown copy/JSON export `exam-studio-issue-reports[-<subject>]-YYYY-MM-DD.json`, `open`→`exported`, delete w/ `ConfirmModal`) (#85).
+- `FP-036` (`PARTIAL` → `IMPLEMENTED_AWAITING_E2E`): `MockExamRunnerPage.tsx` (`observeClosedExamAttempts` `liveQuery` + `BroadcastChannel('exam-studio:attempt-closed')` auto-sync while `in_progress`) (#86).
+- `FP-038` (`PARTIAL` → `IMPLEMENTED_AWAITING_E2E`): `MockExamRunnerPage.tsx` (`ConfirmModal` quick-jump to first unanswered / first flagged question w/ smooth scroll & focus) (#86).
+- `FP-040` (`IMPLEMENTED_AWAITING_E2E`, minor note resolved): `MockExamRunnerPage.tsx` (`resolveResultTabFromSearch` accepting both `?mode=review` & `?tab=review`) (#86).
+- `FP-054` (`PARTIAL` → `IMPLEMENTED_AWAITING_E2E`): `PracticePage.tsx` (`parseRoadmapDay` `1..365`, dismissible `[data-roadmap-day]` banner, `REG-011` auto-clear on chapter/exam change or reset) (#83).
+- `FP-073` (`PARTIAL` → `IMPLEMENTED_AWAITING_E2E`): `tests/unit/css-contracts.test.ts` (10/10 tests PASS) + `scripts/check-css-tokens.mjs` (#81).
+- `NEW-010` (`PARTIAL` → `IMPLEMENTED_AWAITING_E2E`): `IssueReportModal.tsx` + `SettingsPage.tsx` `issueReports` export panel (#85).
+- `NEW-011` (`PARTIAL` → `IMPLEMENTED_AWAITING_E2E`): `MockExamPage.tsx` `"So sánh 2 lần thi"` `.ex-compare-panel` arbitrary A vs B comparator using `compareExamAttempts()` (#86).
+- `NEW-013` (`PARTIAL` → `IMPLEMENTED_AWAITING_E2E`): `Layout.tsx` global `?` modal shortcuts overlay (`shortcutsOpen`, `openShortcutsModal`, 4 groups, focus restore, ref-counted `esScrollLocks`) (#85).
+- `NEW-014` (`PARTIAL` → `IMPLEMENTED_AWAITING_E2E`): `MaterialViewerPage.tsx` (`mutatePageBookmarksAtomic`, topbar button + `.ln-page-bm-bar`, sidebar `Trang đã đánh dấu`, 1-click jump without reload, inline edit/delete) (#87).
+
+## Refreshed Verified Counts (112 total rows)
+- **FP (`FP-001`–`FP-094`, 94):** `IMPLEMENTED_AWAITING_E2E`: **61** (+6) · `PARTIAL`: **14** (-5) · `NOT_STARTED`: **2** (-1: `FP-052`, `FP-067`) · `NOT_APPLICABLE`: **17**.
+- **NEW (`NEW-001`–`NEW-018`, 18):** `IMPLEMENTED_AWAITING_E2E`: **18** (+4 — **100%!**) · `PARTIAL`: **0** (-4) · `NOT_STARTED`: **0**.
+- **Combined (`112`):** `IMPLEMENTED_AWAITING_E2E`: **79** (+10) · `PARTIAL`: **14** (-9) · `NOT_STARTED`: **2** (-1) · `NOT_APPLICABLE`: **17**.
+
+## Verification Evidence
+- `rg` spot-check confirmed live symbols in `Layout.tsx`, `SettingsPage.tsx`, `PracticePage.tsx`, `MockExamRunnerPage.tsx`, `MockExamPage.tsx`, `MaterialViewerPage.tsx`.
+- `npx vitest run` → **5/5 files, 81/81 tests PASS** (`2.28s`).
+- Python Markdown parser validator on `docs/architecture/DB-STUDIO-FEATURE-PARITY.md` → **ALL_VALIDATIONS_PASS** (`94/94` FP 8-col, `18/18` NEW 7-col, 0 odd backticks, exact counts asserted, 310 lines).
+
+---
+
+# Worker Log: study-pages (Task W7-FINAL-PARITY)
+Timestamp: 2026-12-09T05:19:06+07:00
+Assignment: Board #123 — Final post-`W6-RUN-E2E` (`#121`) parity matrix sync
+
+## Owned Files Modified (2/2; `src/` & `public/` strictly untouched)
+- `docs/architecture/DB-STUDIO-FEATURE-PARITY.md` (317 lines)
+- `logs/workers/study-pages.log` (appended)
+
+## Final Honest Verification Counts (112 total rows = 95 in-scope + 17 excluded)
+- **DB Studio Parity (`FP-001`–`FP-094`, 94):**
+  - `PASS_E2E` *(Chromium `159.0.8154.59`)*: **46**
+  - `PASS_UNIT`: **15** (incl. `FP-073` `css-contracts` `10/10`, `FP-074` & `FP-075` `content-integrity` `22/22`, `FP-076` `storage` `8/8`)
+  - `IMPLEMENTED_UNVERIFIED_E2E`: **3** (`FP-007` Focus Mode, `FP-025` Practice scratchpad text reload, `FP-054` `?roadmapDay=N` banner)
+  - `PARTIAL`: **11** (4 optional UX: `FP-031`, `FP-051`, `FP-069`, `FP-071`; 7 intentional simplifications: `FP-004`, `FP-005`, `FP-018`, `FP-026`, `FP-033`, `FP-057`, `FP-062` — **0** test gates remaining!)
+  - `NOT_STARTED`: **2** (`FP-052` `KnowledgeDrawer`, `FP-067` `layoutPreferences.ts`)
+  - `NOT_APPLICABLE`: **17** (`FP-078`–`FP-094`, verified 0 leaks)
+- **Exam Studio NEW (`NEW-001`–`NEW-018`, 18):**
+  - `PASS_E2E` *(Chromium `159.0.8154.59`)*: **13**
+  - `PASS_UNIT`: **4** (`NEW-009` `true_false`, `NEW-011` `compareExamAttempts`, `NEW-013` shortcuts util, `NEW-015` Cloudflare build & dry-run)
+  - `IMPLEMENTED_UNVERIFIED_E2E`: **1** (`NEW-017` `/guide` route)
+  - `PARTIAL`: **0** · `NOT_STARTED`: **0**
+- **Combined (`112`):** `PASS_E2E`: **59** · `PASS_UNIT`: **19** · `IMPLEMENTED_UNVERIFIED_E2E`: **4** · `PARTIAL`: **11** · `NOT_STARTED`: **2** · `NOT_APPLICABLE`: **17**.
+- Zero leftover `IMPLEMENTED_AWAITING_E2E` / `PENDING_W6_E2E` tags.
+- Explicit Chromium-only disclosure preserved (no cached WebKit binary; Safari not claimed).
+- Evidence cited strictly from `docs/evidence/E2E-TEST-REPORT.md` & `#121` (`6/6` Vitest `103/103 PASS`, Playwright `34 passed / 6 skipped / 0 failed`, `14/14` → `18/18` PNGs `3.82 MiB` `PIL`-audited, `0` console/404 errors).

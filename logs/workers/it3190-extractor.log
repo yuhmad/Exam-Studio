@@ -1,0 +1,106 @@
+# Worker Log — it3190-extractor (Task EXT-IT3190)
+# Timestamp: 2026-12-09T04:02+07:00
+# Workspace: /Users/huy/Documents/Web ôn thi/Exam Web (APFS NFD path preserved on open; NFC normalized in outputs)
+
+## Commands Run
+1. `pwd && ls -la "ML&DM IT3190" && find "ML&DM IT3190" -type f | wc -l` -> 21 entries (20 PDFs + 1 `.DS_Store`).
+2. Inspected `docs/audit/SOURCE-INVENTORY.json` -> matched 20 `it3190-mat-001`..`it3190-mat-020` entries.
+3. `/opt/anaconda3/bin/python3 scripts/extract_it3190.py --skip-ocr --dpi 160` -> exit 0 (9.55s; 20 PDFs, 573 pages, 74 exam pages rendered at 160 DPI).
+4. `/opt/anaconda3/bin/python3 scripts/extract_it3190.py --ocr-only --dpi 160` -> exit 0 (37.19s; single-process macOS Vision `VNRecognizeTextRequest` `.accurate` on 74 exam pages).
+5. `/opt/anaconda3/bin/python3 scripts/extract_it3190.py --ocr-only --only-slug ck-20211` -> exit 0 (11.14s; upgraded `ck-20211` to native-embedded-image OCR across 44 ~1500px Moodle screenshots: 471 lines, meanConf 0.921 -> 0.949).
+6. Re-redacted `ocr/ck-20212.{txt,json}` (`studocu_footer: 1` for `messages. downloaded_by`) and `ocr/ck-20222.{txt,json}` (`lms_courseware_url: 14` for `soict.daotao.ai` courseware hashes).
+7. `/opt/anaconda3/bin/python3 scripts/extract_it3190.py --figures-only` -> exit 0 (exported `ck-20242-visual.txt`, `gk-20261-visual.txt`, and 10 optimized exam table/matrix PNGs totaling 1,420,144 bytes).
+8. `/opt/anaconda3/bin/python3 -m py_compile scripts/extract_it3190.py` + full verification script -> exit 0.
+
+## Files Created / Owned
+- `scripts/extract_it3190.py` (deterministic single-threaded PyMuPDF + embedded Swift Vision OCR + Pillow figure cropper)
+- `.work/it3190/catalog.json` (20 files, 0 SHA-256 duplicates, 20/20 matched to `materialId`, per-page metrics, verified `topicTags`)
+- `.work/it3190/scanned-pages.json` (41 slide `<40`-char divider pages skipped; 74 exam pages queued & completed)
+- `.work/it3190/texts/` (20 `.txt` files: 14 slides + `ck-20211` p7 note + `ck-20212` student notes + `ck-20242` + `gk-20261` + 2 visually sorted companions `ck-20242-visual.txt` & `gk-20261-visual.txt`)
+- `.work/it3190/ocr/` (4 `.txt` + 4 `.json`: `ck-20211` [44 native imgs, 471 lines, conf=0.949], `ck-20212` [13p, 667 lines, conf=0.994], `ck-20221` [40p, 537 lines, conf=0.922], `ck-20222` [14p, 517 lines, conf=0.983])
+- `.work/it3190/renders/` (74 PNGs at 160 DPI across `ck-20211`, `ck-20212`, `ck-20221`, `ck-20222`)
+- `.work/it3190/figures-index.json` (metadata, SHA-256, captions, OCR previews for 10 figures)
+- `.work/it3190/outline.md` (full subject map, real topic presence matrix, exam audit, hand-calc list, OCR/layout caveats)
+- `.work/it3190/_vision_ocr.swift` & `.work/it3190/_vision_ocr_bin` (compiled helper kept inside `.work/it3190/`)
+- `public/figures/it3190/it3190-fig-*.png` (10 optimized PNGs, 1,420,144 bytes)
+- `logs/workers/it3190-extractor.log` (this file)
+
+## Verification Results
+- `CHECK_OK: disk_files=20, sha_mismatches=0, inventory_id_matched=20/20` (read-only source dir untouched)
+- `CHECK_OK: texts=20, ocr_txt=4, renders=74, figures=10`
+- `CHECK_OK: pii_and_lms_leaks=0 -> []`
+- Disk footprint: `.work/it3190` = 52M, `public/figures/it3190` = 1.5M.
+
+## Blockers / Downstream Notes
+- None blocking.
+- Zero `OFFICIAL` answer keys exist across the 6 exam PDFs; `ck-20211`/`ck-20212`/`ck-20221` contain `COMMUNITY`/student marks only (`ck-20212` notes `Final: 23/40` — verify every answer against slides!).
+- `gk-20261` (`it3190-mat-020`) is a midterm exam (40 Qs) stored inside `Đề thi cuối kì/` — supplementary concept pool only (no standalone midterm mode per AGENTS.md §1).
+- `ck-20222` (`it3190-mat-018`) is English-track `IT3191E`, 44 `point possible` blocks with p14 truncated after the 6-transaction table.
+- `ck-20221` has 7 exact byte-identical duplicate page pairs (`33` unique images across `40` pages, ~28–30 unique questions across 2 attempts).
+- Use `ck-20242-visual.txt` and `gk-20261-visual.txt` (visually sorted) instead of raw PDF streams due to print-to-PDF block ordering.
+
+
+---
+# Worker Log — it3190-extractor (Task W3-IT3190-THEORY)
+# Timestamp: 2026-12-09T04:30+07:00
+
+## Files Created / Owned
+- `public/packs/it3190/chapters.json` (34 KB — 12 frozen canonical chapters `it3190-ch-01`..`12`, `examWeightPercent` sum = 100%, 24 `it3190-tp-*` topics, linked to 14 `it3190-les-*` IDs; published first and shared with `@it3190-questions` in board #45)
+- `public/packs/it3190/lessons.json` (200 KB — 14 rich Vietnamese lessons grounded in `L0`–`L12`, explicit scope notes for absent/name-only topics; 62 definitions, 44 KaTeX formulas, 15 examples, 19 Python-verified worked calculations, 17 comparison tables, 2 embedded authentic exam table PNGs `it3190-fig-gk261-p11-01.png` & `it3190-fig-ck242-p10-01.png`, `selfCheckQuestionIds: []`)
+- `public/packs/it3190/cheatsheets.json` (46 KB — 2 printable cheatsheets: `it3190-cs-final-master` [12 groups, 51 entries, ~6 pages] & `it3190-cs-formulas-quick` [3 groups, 12 entries, ~2 pages]; total 15 groups, 63 entries)
+- `public/packs/it3190/flashcards.json` (55 KB — 72 flashcards, 6 per chapter × 12 chapters: `25 CONCEPT`, `20 FORMULA`, `19 CONFUSABLE`, `8 TERM`)
+- `scripts/build_it3190_theory.py` (deterministic generator + `verify_all_math()` arithmetic assertion suite + control-char & `SourceReference` page-bounds checks)
+- Did NOT touch `materials.json`, `questions.json`, `exams.json`, `contexts.json`, or `manifest.json`.
+
+## Bugs Caught & Fixed During Verification
+- Python `-W error` caught 2 single-backslash `\%` escapes (L6 & FC CH5) and fixed `\min`/`\max` escape in L2.
+- `verify_all_math()` caught a mental sum-of-squares slip on the L9 10-height Gaussian MLE dataset (`0.02961` -> exact **`0.02921`**, `var_mle = 0.002921`).
+- Fixed f-string single-brace interpolations (`{{Precision}}`, `{{Recall}}`, `{{Accuracy}}`, `e^{{-0.5}}`, `e^{{-18}}`, `e^{{-12.5}}`).
+
+## Verification Results
+1. `/opt/anaconda3/bin/python3 -W error scripts/build_it3190_theory.py` -> exit 0 (`[OK] All Python arithmetic assertions passed!`, 0 warnings).
+2. Live Zod v3 (`node --experimental-strip-types`, `ChapterSchema`, `LessonSchema`, `CheatSheetSchema`, `FlashcardSchema`, `MaterialRecordSchema`) -> `ZOD_PASS`.
+3. `SubjectPackSchema` + `validateSubjectPackIntegrity()` (in-memory stub for sibling empty shards) -> `INTEGRITY_PASS: issues=0, extraIssues=0, examWeightSum=100%`.
+4. Source reference page-bounds audit -> `REFS_PASS: checked=304, pageErrors=0`.
+5. Strict KaTeX compile (`katex.renderToString(..., { throwOnError: true, strict: false })`) -> `KATEX_CHECK: rawLatex=190, blockMath=21, inlineMath=1478, total=1689, errors=0`.
+6. `node scripts/validate-content.mjs --subject it3190 --allow-partial` -> only expected `MISSING_SHARD` for sibling `@it3190-questions`'s 4 pending files (`manifest.json`, `questions.json`, `exams.json`, `contexts.json`), 0 warnings, 0 broken source links.
+7. Hygiene scan -> `0` control chars, `0` emails, `0` MSSVs, `0` broken f-string math patterns.
+
+
+---
+# Worker Log — it3190-extractor (Task W4-IT3190-SELFCHECK)
+# Timestamp: 2026-12-09T04:57+07:00
+
+## Files Modified (strict ownership — sibling shards untouched)
+- `scripts/build_it3190_theory.py`: added `SELF_CHECK_QUESTION_IDS` (14 lessons × 3 unique `VERIFIED` IDs = 42), `attach_and_verify_self_checks()` (asserts existence, `VERIFIED` status, `chapterId` match, `lesson.id in q.relatedLessonIds`, and global uniqueness), and `--lessons-only` CLI flag.
+- `public/packs/it3190/lessons.json`: regenerated with `--lessons-only` (42 unique `VERIFIED` `selfCheckQuestionIds` across 14 lessons).
+- `logs/workers/it3190-extractor.log`: appended this entry.
+
+## Linked Breakdown (42 unique VERIFIED IDs — 3 per lesson × 14 lessons)
+- By type: `27` `single_choice`, `13` `multiple_choice`, `2` `true_false`
+- By sourceType: `30` `ORIGINAL_FINAL_EXAM`, `2` `ORIGINAL_OTHER_SOURCE`, `1` `ADAPTED_SOURCE`, `9` `GENERATED_PRACTICE`
+- `scriptVerified` KaTeX math questions: `14`
+- Per-lesson mapping:
+  - `les-01`: `ck211-008, ck212-037, ck242-032`
+  - `les-02`: `ck221-009, ck222-004, gk261-017`
+  - `les-03`: `ck211-032, ck242-018, gen-001`
+  - `les-04`: `ck211-013, ck211-016, gk261-034`
+  - `les-05`: `ck211-002, ck212-006, gen-003`
+  - `les-06`: `ck211-017, ck212-015, ck221-022`
+  - `les-07`: `ck211-018, ck211-035, ck242-015`
+  - `les-08`: `ck211-006, ck211-031, ck242-028`
+  - `les-09`: `ck212-034, ck212-035, gk261-012`
+  - `les-10`: `ck211-020, ck212-025, gen-007`
+  - `les-11`: `gen-009, gen-010, gen-011`
+  - `les-12`: `ck211-003, ck211-039, gen-012`
+  - `les-13`: `ck211-011, ck212-029, gen-013`
+  - `les-14`: `ck211-024, ck211-033, gen-015`
+
+## Verification Results (fresh, exit 0)
+- `python3 -W error scripts/build_it3190_theory.py --lessons-only` → exit `0` (`0` warnings, all math & cross-ref assertions PASS).
+- Byte-identical preservation verified via `shasum -a 256`:
+  - `cheatsheets.json`: `c1759e02b597a26dcf00929353f97c41c1576daa795d331975c1befdbc81ed8d` (unchanged)
+  - `flashcards.json`: `adf9a7e010e31d8a5ecef981ce9ba371ec2aa6b610c3524fe4431357824d16aa` (unchanged)
+- `node scripts/validate-content.mjs --subject it3190` → `PASS — 0 error(s), 0 warning(s), 0 broken source link(s), 0 exam contamination(s)`.
+- `node scripts/audit_content_quality.mjs --subject it3190` → `ERROR=0 | WARN=0 | INFO=1 | KaTeX=4383 (err=0)`.
+- `npx vitest run tests/unit/content-integrity.test.ts` → `22/22 PASS`.

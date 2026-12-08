@@ -1,0 +1,242 @@
+# Worker Audit Log — dbstudio-auditor (Task W0-DBS)
+Date (UTC): 2026-12-08T20:22:05Z – 2026-12-08T20:40:00Z
+Date (Local +07): 2026-12-09 03:22 – 03:40
+Workspace: /Users/huy/Documents/Web ôn thi/Exam Web
+Reference Repos (STRICTLY READ-ONLY):
+  1. /Users/huy/Documents/CSDL/Database-exam-sql-lab (priority, v1.0.0, linked git worktree)
+  2. /Users/huy/Documents/CSDL/Database-exam-main (secondary, v0.1.0, main git worktree)
+
+Policy Compliance:
+- Zero writes, edits, deletes, staging, commits, checkouts, or process modifications inside either DB Studio directory.
+- Zero `git add` / `git commit` run inside Exam Web or DB Studio.
+- Zero `.env`, secrets, tokens, personal user profiles, or screenshot image binaries (`.png`/`.jpg`/`.webp`) loaded into context.
+- Only owned paths written:
+  - docs/architecture/DB-STUDIO-FEATURE-PARITY.md
+  - docs/architecture/DESIGN-SYSTEM-TOKENS.md
+  - docs/architecture/DB-STUDIO-REGRESSIONS.md
+  - logs/workers/dbstudio-auditor.log
+
+========================================================================
+1. INITIAL GIT STATE (BEFORE AUDIT) — 2026-12-09 03:22:21 +07:00
+========================================================================
+--- /Users/huy/Documents/CSDL/Database-exam-sql-lab ---
+BRANCH: feature/sql-lab
+HEAD: 2d96c0e608ce6717ce74625c54851e766253d033
+CHECK 10c6359e0da895555b62b3d44cbdeb1dd10184ac: commit (on release/v1.0.0-hotfix-h1-ci-r2; not ancestor of HEAD; 0-byte diff vs HEAD on src/, shared/, data/)
+CHECK df06bff2ea70f979713eedabf8df8d3db85e6f09: fatal: git cat-file: could not get object info (absent from rev-list --all; documented in docs/PROGRESS.md:9 and H4 zip 12-docs-commit-stat.txt as public main docs/screenshot-only commit: 5 files, 0 runtime files)
+git status --short:
+ M docs/PROGRESS.md
+?? docs/screenshots/phase3.2a/
+?? docs/screenshots/phase3.2b/
+?? docs/screenshots/phase3.2c/
+?? docs/screenshots/phase3.3a/
+?? docs/screenshots/phase3.3b/
+?? docs/screenshots/phase3.3c1/
+?? docs/screenshots/phase3.3c2/
+?? docs/screenshots/phase3.4a1/
+?? docs/screenshots/phase3.4a2/
+?? docs/screenshots/phase3.4b1/
+?? docs/screenshots/phase3.4b2/
+?? docs/screenshots/phase3.4b3a/
+?? docs/screenshots/phase3.4b3b/
+?? docs/screenshots/phase3.4b3c/
+?? docs/screenshots/phase3.5a1/
+?? docs/screenshots/phase3.5a2a/
+?? docs/screenshots/phase3.5a2b/
+?? docs/screenshots/phase3.5b/
+
+--- /Users/huy/Documents/CSDL/Database-exam-main ---
+BRANCH: main
+HEAD: 2a723e264a9fc76184afbf26f89af119f6e8b5e8
+CHECK 10c6359e0da895555b62b3d44cbdeb1dd10184ac: commit (shared git object store)
+CHECK df06bff2ea70f979713eedabf8df8d3db85e6f09: fatal: git cat-file: could not get object info
+git status --short:
+ M docs/PROGRESS.md
+ M scripts/smoke-release.mjs
+
+========================================================================
+2. READ-ONLY COMMANDS EXECUTED
+========================================================================
+1. `pwd && ls -la && ls -la docs` — verified Exam Web workspace path.
+2. `git -C <repo> rev-parse HEAD`, `rev-parse --abbrev-ref HEAD`, `status --short`, `cat-file -t 10c6359...`, `cat-file -t df06bff...`, `log --oneline -n 25` on both reference repos.
+3. `find <repo>` (read-only tree listing excluding node_modules/.git/dist/coverage).
+4. `git -C <repo> ls-files` on `src/`, `shared/`, `docs/`, `tests/`, `server/`, `data/`, root config files, `branch -a`, `tag -l`, `show --stat --oneline 10c6359...`, `worktree list`, `merge-base --is-ancestor`, `rev-list --all`, `grep -rn "df06bff"`.
+5. Parallel ranged `read_file` calls (<=200 lines each) across:
+   - `sql-lab`: `package.json`, `vite.config.ts`, `tsconfig.json`, `vitest.config.ts`, `eslint.config.js`, `index.html`, `README.md`, `README-RELEASE.md`, `RELEASE-NOTES-v1.0.0.md`, `RELEASE-NOTES-v0.2.0.md`, `docs/PROGRESS.md` (lines 1-200, 305-495), `.release-output/publication-v1.0.0-hotfix-h4/prepared/docs/user-guide.md`
+   - `sql-lab/src`: `main.tsx`, `App.tsx`, `types/spec.ts`, `components/layout/AppShell.tsx`, `storage/db.ts`, `storage/migration.ts`, `storage/progressSync.ts`, `lib/layoutPreferences.ts`, `lib/scrollRestoration.ts`, `lib/personalDocumentLibrary.ts`, `lib/finalTheoryGrader.ts`, `lib/finalOptionOrder.ts`, `lib/mistakeService.ts`, `lib/demoGrader.ts`, `lib/sourceProvenance.ts`, `lib/practiceFilters.ts`, `features/documents/DocumentViewerScreen.tsx`, `features/documents/PersonalDocumentContext.tsx`, `features/final-theory/FinalTheoryWorkspace.tsx`, `features/final-theory/FinalMockExamScreen.tsx`, `features/final-theory/finalMockExam.ts`, `features/final-theory/finalMockExamPersistence.ts`, `features/practice/ProgressiveHints.tsx`, `features/practice/KnowledgeDrawer.tsx`, `features/library/KnowledgeLibraryScreen.tsx`, `features/mistakes/MistakeNotebookScreen.tsx`, `features/roadmap/RoadmapScreen.tsx`, `features/settings/SettingsScreen.tsx`, `features/cheat-sheet/CheatSheetScreen.tsx`, `features/sql/sqlGradePanelState.ts`, `components/ui/{OriginalSourcePanel,MathText,ResizablePanels,WorkspaceActionToolbar,QuestionVisualPanel,Overlay,ExamReviewPrimitives,ExamPrimitives}.tsx`
+   - `sql-lab/src/styles`: `tokens.css`, `base.css`, `print.css`, `layout.css` (ranged), `components.css` (ranged)
+   - `sql-lab/data & tests & scripts`: `data/questions/final/index.json`, `tests/sql-grade-panel-ux.test.ts`, `tests/wp4-wp5-review-stability.test.ts`, `tests/final-mock-config-mismatch.test.ts`, `scripts/verify-sql-lab-ux-hotfix.mjs`, `scripts/verify-browser-smoke.mjs`
+   - `main`: `package.json`, `src/styles/tokens.css`, `scripts/release-assets/THIRD_PARTY_NOTICES.txt`, `docs/DATA_STORAGE.md`, `src/config/releaseProfile.ts`
+   - Exam Web contract alignment: `PROJECT_CONTRACT.md` (read-only)
+6. `grep` & inline `node -e` read-only scans for: keyboard shortcuts, flashcards, report issue, overwrite warnings, CSS `@media` breakpoints, undefined CSS custom properties (`--accent-primary` x3, `--border-subtle` x11, `--font-display` x3), manifest counts (`bundled-docs`: 56 / 141,857,068 B; `visuals`: 14; `knowledge`: 36; `ch4`: 91 verified; `final`: 278 verified + 9 real exam manifests + 15 archived), test file counts (53 Vitest `.test.ts`, 12 `node:test` `.test.mjs`, 11 MySQL `.test.ts`, 7 `scripts/verify-*.mjs`).
+7. `unzip -l` & `unzip -p` (read-only stdout streaming, NO extraction) on `DB-Studio-v1.0.0-Hotfix-H1-Review.zip` (`03-reproduction-and-root-cause.md`) and `DB-Studio-v1.0.0-Hotfix-H4-Publication-Review.zip` (`12-docs-commit-stat.txt`).
+8. `git -C Database-exam-sql-lab diff --stat 10c6359..HEAD -- src/ shared/ data/` (confirmed empty / 0 bytes diff) and `git -C Database-exam-main show --stat --oneline 7350120 05ffbc8 00d6c97 1ab5978`.
+9. Inline `node -e` WCAG 2.1 contrast calculation verifying DB Studio tokens & proposed Exam Studio Ivory/Oxford-Slate + per-subject (`it3190`, `it3180`, `it3120`) accent tokens.
+10. Inline `node -e` integrity check verifying sequential `FP-001`..`FP-094` counts (`REUSE: 28`, `ADAPT: 43`, `REIMPLEMENT: 6`, `NOT_APPLICABLE: 17`, `NEW: 18`, `REG: 22`).
+
+========================================================================
+3. DELIVERABLES WRITTEN (WITHIN EXAM WEB ONLY)
+========================================================================
+- docs/architecture/DB-STUDIO-FEATURE-PARITY.md (94 FP rows + 18 NEW rows)
+- docs/architecture/DESIGN-SYSTEM-TOKENS.md (Ivory Light/Dark inventory, layout/print specs, Exam Studio differentiation & WCAG-verified per-subject tokens)
+- docs/architecture/DB-STUDIO-REGRESSIONS.md (22 REG items + Top 10 anti-regression checklist)
+- logs/workers/dbstudio-auditor.log (this file)
+
+========================================================================
+4. FINAL GIT STATE (AFTER AUDIT) — 2026-12-09 03:39:20 +07:00
+========================================================================
+--- /Users/huy/Documents/CSDL/Database-exam-sql-lab ---
+HEAD: 2d96c0e608ce6717ce74625c54851e766253d033  [UNCHANGED]
+git status --short:                             [IDENTICAL TO INITIAL]
+ M docs/PROGRESS.md
+?? docs/screenshots/phase3.2a/
+?? docs/screenshots/phase3.2b/
+?? docs/screenshots/phase3.2c/
+?? docs/screenshots/phase3.3a/
+?? docs/screenshots/phase3.3b/
+?? docs/screenshots/phase3.3c1/
+?? docs/screenshots/phase3.3c2/
+?? docs/screenshots/phase3.4a1/
+?? docs/screenshots/phase3.4a2/
+?? docs/screenshots/phase3.4b1/
+?? docs/screenshots/phase3.4b2/
+?? docs/screenshots/phase3.4b3a/
+?? docs/screenshots/phase3.4b3b/
+?? docs/screenshots/phase3.4b3c/
+?? docs/screenshots/phase3.5a1/
+?? docs/screenshots/phase3.5a2a/
+?? docs/screenshots/phase3.5a2b/
+?? docs/screenshots/phase3.5b/
+
+--- /Users/huy/Documents/CSDL/Database-exam-main ---
+HEAD: 2a723e264a9fc76184afbf26f89af119f6e8b5e8  [UNCHANGED]
+git status --short:                             [IDENTICAL TO INITIAL]
+ M docs/PROGRESS.md
+ M scripts/smoke-release.mjs
+
+ZERO MODIFICATIONS VERIFIED across both DB Studio repositories.
+
+========================================================================
+TASK W1-CONTRACTS — 2026-12-09 03:43 – 03:56 (+07:00)
+========================================================================
+Strict file ownership (13 files created + this log appended; zero edits to package.json/lockfile; zero git add/commit):
+- src/core/schemas/content.schema.ts
+- src/core/schemas/backup.schema.ts
+- src/core/schemas/index.ts
+- src/core/types/content.ts
+- src/core/types/index.ts
+- content/schemas/README.md
+- src/styles/tokens.css
+- src/styles/base.css
+- src/styles/print.css
+- src/storage/db.ts
+- src/storage/backup.ts
+- src/storage/index.ts
+- src/data/fixtures/smoke-pack.ts
+
+Key implementation notes:
+- Checked docs/audit/SOURCE-INVENTORY.json first record to align `MaterialRecordSchema` enums (`textLayerStatus`, `hasAnswers`, `piiStatus`, `contentClassification`) seamlessly with `source-auditor`.
+- Zod v3 strict content schemas + refinements: stable ASCII hyphenated IDs, 3-subject scope (`it3190`/`it3180`/`it3120`), `QuestionType` (`single_choice`/`multiple_choice`/`true_false`), `VerificationStatus` (`VERIFIED`/`PROVISIONAL`/`CONFLICTING`/`UNVERIFIED`), `PublicationStatus` (7 `#8` values, with mapping note in README), `SourceReference`, `CompetingAnswer` (>=2 required for `CONFLICTING`), `AnswerProvenance`, `Question`, `SharedContext`, `Chapter`, `Topic`, `Lesson` (all §04.4 fields), `OriginalExam` (blocks `GENERATED_PRACTICE` inside `questionOrder`), `CheatSheet`, `Flashcard`, `MaterialRecord`, `SubjectManifest` (9 lazy pack shards + verified count sums), `SubjectPackSchema`, and cross-entity `validateSubjectPackIntegrity()`.
+- Design system CSS (`tokens.css`, `base.css`, `print.css`): Ivory Light (`:root, [data-theme="light"]`) & Ivory Dark (`[data-theme="dark"]`), Oxford Slate global brand (`#264653`/`#89BFD2`), WCAG AAA per-subject `[data-subject]` overrides, WCAG AA `--text-muted: #666B65`, 4-tier verification tokens, `#FAF8F3` fixed diagram matte, `.scroll-region > * { flex-shrink: 0 }` (`REG-001`), `min-w-0`/`width: 100%` (`REG-004`/`007`), `.fixed-pane` (`overflow-anchor: none; scrollbar-gutter: stable`, `REG-005`), `overscroll-behavior-y: auto` (`REG-006`), touch targets >=40px on coarse pointers/mobile, `@media (max-height: 620px)` unstick, A4 print stylesheet (`break-inside: avoid`, unlocks `height`/`overflow`/`transform`).
+- Dexie 4 persistence (`exam_studio_v1`, v1): 12 subject-indexed tables + singleton `appSettings`, `ExamAttemptConflictError` + `saveExamAttemptAtomic` (`REG-012`), `observeClosedExamAttempts` (`liveQuery`), local-only `customPdfs` (`localOnly: true`), atomic `resetSubjectData(subjectId)` isolation, `checkStorageHealth()` (>85% quota warning + private-mode handling).
+- Backup (`backup.ts`): `format: 'exam-studio-backup'`, `schemaVersion: 1`, `exportBackup`/`exportBackupJson` (metadata-only for `customPdfs`, zero binary PDFs), `migrateBackup` (fail-closed on future `schemaVersion`), `inspectBackupFile` (counts + warnings for confirm modal), transactional `importBackup(data, 'replace'|'merge')` preserving `customPdfs` Blobs and never downgrading higher `answerContractVersion` (`REG-013`).
+
+Verification run & outputs (all EXIT 0):
+1. `npm run typecheck` (`tsc --noEmit`): PASS (0 errors under strict + noUncheckedIndexedAccess + noUnusedLocals/Parameters).
+2. `npm run check:tokens`: PASS (`57` refs / `35` unique across 3 CSS + 25 TS(X) files; `108` tokens defined in `tokens.css`; `0` undefined).
+3. `npx eslint src/core src/storage src/data/fixtures/smoke-pack.ts`: PASS (0 errors, 0 warnings).
+4. Runtime smoke test (esbuild bundle in artifact scratch dir, removed after run; `fake-indexeddb/auto` + `katex` `throwOnError: true`):
+   - `SubjectPackSchema.parse(SMOKE_PACK_IT3190)` + `validateSubjectPackIntegrity()` = `[]`
+   - 4 negative guards verified (`GENERATED_IN_ORIGINAL_EXAM`, empty `VERIFIED` `correctOptionIds`, `<2` `competingAnswers`, 3-option `true_false`)
+   - 72/72 KaTeX expressions parsed with `throwOnError: true`, 0 ASCII control chars
+   - Dexie 4 isolation (`resetSubjectData('it3190')` kept `it3180` & `customPdfs`), optimistic concurrency conflict (`ExamAttemptConflictError`), atomic idempotent mistake sync, binary-free backup export + custom PDF warning, future `schemaVersion: 99` rejection, `REG-013` `answerContractVersion` merge protection, `replace` restore, `checkStorageHealth()` -> PASS.
+
+---
+## [2026-12-09 04:15 +07] Task W2-PRACTICE-UI (board #25) — COMPLETE
+
+### Files Created (strictly within assigned ownership)
+- `src/features/practice/QuestionCard.tsx` (1,219 lines, 45,196 bytes) — Reusable `QuestionCard` (`mode: 'practice' | 'exam' | 'review'`), `getDisplayOptionLetter`, strict `mode === 'exam'` anti-spoiler guard (`REG-009`/`REG-015`), deduplicated figures (`sharedContext` + `question.figureRefs` + option `figureId` rendered in sibling container outside `<button role="radio|checkbox">`), `SharedContext` collapsible callout, `.table-scroll` structured tables, code blocks, `CONFLICTING` side-by-side competing answer comparison cards with inline `<MathText>`, honest `PROVISIONAL` / `UNVERIFIED` distinction, per-option explanations synced to displayed letters `A, B, C...` (even under deterministic option shuffle), `CollapsiblePanel` decoupled explanation panel (`REG-002`), explicit canonical `routes.subjectMaterial(...)` links with `?page=&returnTo=&returnLabel=`, and `routes.subjectLesson(...)` cross-links. Supports both `Record<string, T>` and `ReadonlyMap<string, T>` lookup collections for `@exam-pages` ergonomics.
+- `src/features/practice/IssueReportModal.tsx` (437 lines, 14,676 bytes) — Accessible portal modal (`role="dialog" aria-modal="true"`, Tab focus trap, `Escape` close, focus restoration, ref-counted `body.dataset.esScrollLocks` per `REG-004`/`REG-006`). Supports all 6 `IssueReportCategory` values, validates description (`>= 5` chars, max `2000`), optional `suggestedFix` (max `1000`), Markdown clipboard copy helper, and saves directly to Dexie `db.issueReports` (local-only notice).
+- `src/features/practice/PracticePage.tsx` (2,685 lines, 97,540 bytes) — Full §04.5 Multiple-Choice Practice Engine:
+  - Strict `subjectId` isolation (`parseSubjectId`, `useSubjectPack`, full state reset on subject switch, monotonic `dbRequestIdRef` + `cancelled` guard per `REG-003`, reloads on `useApp().dataVersion`).
+  - Bidirectional URL query param sync (`?chapter=&topic=&exam=&semester=&source=&status=&difficulty=&type=&figure=&formula=&search=&q=&mode=mistakes|bookmarks|all`, plus alias `?filter=unanswered|unseen|correct|wrong|bookmarked|mistakes` and `?question=`) with `pendingUrlSearchesRef` race-free external deep-link support.
+  - Multi-facet collapsible filter bar reusing `createPracticeFilterContext`, `filterPracticeQuestions`, and `computePracticeFacetCounts` (`@/core/engine/filters`): quick pills (`Tất cả`, `Đề thi thật`, `Quiz LMS`, `Tự biên soạn`), diacritic-insensitive search, live cross-filtered counts, 1-click `Xóa bộ lọc`, full-width `EmptyState` stability (`REG-005`/`REG-006`, `overflow-anchor: none`).
+  - Immediate Dexie `questionDrafts` autosave on every option click + debounced scratchpad (350ms, flushed on switch/unmount) + active `practiceSessions` (`practice-active-${subjectId}`) reload restoration with dismissible notice.
+  - `REG-008` selection change after check clears active verdict and preserves `draft.previousCheck` notice; `REG-013` stale `answerContractVersion` warning via `detectAnswerContractStaleness` and automatic `legacyAnswers` archival on retry/edit.
+  - Honest grading via `gradeQuestion`: auto-logs mistakes to Dexie `mistakes` (`history` capped at 30) **ONLY** when `result.shouldRecordMistake` (`VERIFIED` incorrect). Never penalizes `PROVISIONAL`, `CONFLICTING`, or `UNVERIFIED`. Verified correct re-attempt moves `unresolved` mistake to `reviewing` and records `lastPracticedCorrectAt` without erasing history.
+  - Incremental hints (`1 → 2 → 3`) via decoupled `CollapsiblePanel` + `CollapsiblePanelReopenButton` (`REG-002`) with `ConfirmModal` before revealing level 3.
+  - Deterministic option shuffle toggle (`seededShuffle` + `hashStringToSeed`, honors `question.disableOptionShuffle`), bookmark toggle (`db.bookmarks`), retry question (preserves mistake history & scratchpad), right-side `QuestionJumpDrawer` portal (color + icon + bookmark indicators, ref-counted `esScrollLocks`), keyboard shortcuts (`A`–`F` / `1`–`6`, `Enter`, `ArrowLeft`/`ArrowRight`, `H`, `B`, guarded by `isEditableTarget`, modifiers, and active overlays).
+- `src/features/practice/practice.css` (1,838 lines, 38,712 bytes) — Ivory Light / Dark styling strictly using `src/styles/tokens.css` variables, `min-width: 0`, `flex-shrink: 0` inside vertical flex stacks, `overscroll-behavior-y: auto` on main page (`contain` only on modal/drawer bodies), `>= 40px` touch targets on coarse/mobile, unstick sticky action bar on `max-height: 620px` (`REG-020`).
+- `src/features/practice/index.ts` (13 lines, 316 bytes) — Barrel exports (`QuestionCard`, `getDisplayOptionLetter`, `IssueReportModal`, `ISSUE_CATEGORY_OPTIONS`, `PracticePage`, plus prop types).
+
+### Verification Commands & Fresh Results
+- `npm run check:tokens` -> **PASS** (exit 0: `3649 refs (130 unique) across 10 CSS + 63 TS(X) files. Defined: 108 tokens.css + 26 scoped. Undefined: 0.`)
+- `npx eslint --max-warnings=0 src/features/practice` -> **PASS** (exit 0: `0 errors, 0 warnings`)
+- `npm run typecheck` -> **0 errors** in `src/features/practice/*` (1 unrelated error in parallel sibling file `src/features/library/MaterialViewerPage.tsx:1550` — left untouched per strict ownership).
+- Quick `esbuild`/line checks: confirmed zero duplicate function blocks, `.sr-only` verified at `src/styles/base.css:37`, zero files modified outside ownership, zero `git add`/`git commit`.
+
+---
+## [2026-12-09 04:22 +07] Task W6-E2E-AUTHOR (board #56) — COMPLETE (zero browser launch)
+
+### Files Created (strictly within assigned ownership)
+- `tests/e2e/helpers.ts` (590 lines) — Shared runtime issue collector (`attachRuntimeIssueCollector`: console errors, uncaught `pageerror`, `requestfailed` ignoring benign `ERR_ABORTED`, HTTP `>= 400`), `clearClientStorage` (Dexie `exam_studio_v1` + Web Storage), event-driven `waitForAppReady` (`REG-022`, zero arbitrary sleeps), `setThemeViaSettings` / `setThemeViaToggle`, `assertNoHorizontalOverflow`, `assertBodyScrollUnlocked` (`body.dataset.esScrollLocks`), `assertZeroKatexErrors`, `waitForVisibleImages`, dynamic subject pack shard loaders (`loadSubject{Questions,Lessons,Exams,Materials}` so tests adapt to real pack IDs), `getMistakeIdsInIndexedDb`, `buildSamplePdfBuffer` (in-memory valid 2-page `%PDF-1.4`, zero binary PDF committed), and `MANDATORY_SCREENSHOT_FILES` (18/18 exact filenames matching `scripts/pack_handover.mjs`).
+- `tests/e2e/critical-flows.spec.ts` (737 lines, 11 tests `CF-01`..`CF-11`) — Full §15 coverage: Hub `/` + 0 console/404 errors + scope exclusion check + all 3 subjects (`it3190`/`it3180`/`it3120`), theory lesson KaTeX + source PDF page jump & return button, `single_choice` practice + KaTeX + incremental hints 1→2→3 (incl. Level 3 `ConfirmModal`) + right/wrong check + draft reload/switch preservation, `multiple_choice` checkbox semantics & partial diagnostic, UML/diagram `FigureViewer` lightbox zoom + scroll unlock, honest grading (`CONFLICTING` side-by-side cards >= 2 & `UNVERIFIED` never added to Dexie `mistakes`), Mistake Notebook personal note + `Đánh dấu đã khắc phục` separated strictly from Bookmarks, timed mock exam anti-spoiler + reload recovery + `ConfirmModal` submit + score report + review tab, versioned JSON backup export & `replace` import w/ `ConfirmModal` overwrite warning (cancel vs confirm) + theme reload persistence, cross-subject isolation (zero filter/bookmark bleed), local custom PDF upload into IndexedDB + PDF.js `<canvas>` reload + HTTP `206` Range check on `/local-materials/` + deep-link reload.
+- `tests/e2e/regressions.spec.ts` (504 lines, 9 tests) — Verifies `REG-001` (no flexbox collapse `height > 20px`, `.scroll-region > *` `flex-shrink: 0`, wheel scroll), `REG-002` (decoupled hint & explanation collapse vs close + per-question preservation across Q1→Q2→Q1), `REG-004`/`REG-005` (0-match filter preserves full stage width, `overflow-anchor: none`, no `scrollTop` jump), `REG-006` (`IssueReportModal`, `QuestionJumpDrawer`, mobile nav drawer close & restore `body` scroll), `REG-007` (short viewport `1280×600` unsticks `.es-pr-actions`), `REG-008` (editing answer after check clears stale verdict & persists `previousCheck` note), `REG-009`/`REG-010` (active timed mock exam triggers nav-lock `ConfirmModal` on desktop sidebar Subject Switcher), `REG-021` (`@media print` hides `.no-print` chrome & unlocks overflow), and 4-viewport responsive matrix (`1440×900`, `1280×800`, `768×1024`, `390×844`) asserting zero horizontal overflow & touch targets `>= 40px` on tablet/mobile.
+- `tests/e2e/screenshots.spec.ts` (619 lines, 14 serial tests) — Captures all **18 mandatory screenshots** (`01-hub-desktop-light.png`..`18-mistakes-backup-mobile.png`) into `docs/evidence/screenshots/` with authentic UI-created user state (hints, checked answers, competing-source conflict view, active & submitted mock exam, local custom PDF, mobile `390×844` populated Mistake Notebook) + final existence/non-empty/`< 5 MiB` assertion. Runs cleanly under `--project=desktop-chromium` (skips `mobile-chromium` via `browserName` guard without creating extra pages to avoid duplicate overwrites).
+
+### Verification Commands & Fresh Results (zero Chromium launch)
+- `npx playwright test --list` -> **PASS** (exit 0: `Total: 68 tests in 3 files` — 34 specs × 2 projects: `desktop-chromium`, `mobile-chromium`).
+- `npx eslint --max-warnings=0 tests/e2e` -> **PASS** (exit 0: `0 errors, 0 warnings`).
+- `npx tsc --noEmit --strict --noUncheckedIndexedAccess --noUnusedLocals --noUnusedParameters --target ES2022 --module ESNext --moduleResolution bundler --lib ES2023,DOM,DOM.Iterable --types node --skipLibCheck tests/e2e/*.ts` -> **PASS** (exit 0: `0 errors`).
+- Exact screenshot filename parity script (`scripts/pack_handover.mjs` vs `tests/e2e/helpers.ts`) -> **PASS** (`{ countPack: 18, countHelpers: 18, exactMatch: true }`).
+- Zero `src/` modifications, zero `git add`/`git commit`, zero browser processes launched.
+
+---
+## [2026-12-09 04:31 +07] Task W5-PRACTICE-POLISH (board #75) — COMPLETE
+
+### Files Modified (strictly within assigned ownership)
+- `src/features/practice/PracticePage.tsx` (+82/-6 lines) — Implemented `FP-054` optional `?roadmapDay=N` scope banner (plus `REG-011` sticky-scope guard):
+  - Added `parseRoadmapDay()` validating positive integer days `1..365` (matches `day.dayIndex` emitted by `RoadmapPage.tsx:1307,1323`).
+  - Integrated `roadmapDay` into `parseUrlParams`, `serializeToSearchParams`, Dexie `practiceSessions.scopeLabel` (`Lộ trình Ngày N`), subject-switch reset, initial hydration, and external in-subject deep-link sync.
+  - Added clean dismissible banner (`es-pr-banner es-pr-banner--roadmap`, `role="status"`, `data-roadmap-day={roadmapDay}`) showing `"Đang luyện theo Lộ trình — Ngày N"` (with active chapter/topic label when filtered), `<Link to={routes.subjectRoadmap(subjectId)}>Quay về Lộ trình</Link>`, and `×` button (`handleDismissRoadmapScope`) that removes `roadmapDay` from the URL via `replace: true` **without** resetting active filters, current question, or draft/verdict state.
+  - Clears `roadmapDay` automatically when the user manually changes chapter/exam select (`REG-011`) or clicks `Xóa bộ lọc` / `Bắt đầu lại`.
+- `src/features/practice/practice.css` (+15/-0 lines) — Added `.es-pr-banner--roadmap` (using existing `--accent-border`, `--accent-tint`, `--accent-text` tokens), `.es-pr-banner-link`, `overflow-wrap: anywhere` and `svg { flex-shrink: 0 }` on `.es-pr-banner-text`.
+
+### Verification Commands & Fresh Results
+- `npm run check:tokens` -> **PASS** (exit 0: `3670 refs (130 unique) across 10 CSS + 71 TS(X) files. Defined: 108 tokens.css + 26 scoped. Undefined: 0.`).
+- `npx eslint --max-warnings=0 src/features/practice` -> **PASS** (exit 0: `0 errors, 0 warnings`).
+- `npx tsc --noEmit` -> **PASS** (exit 0: `0 errors` across entire workspace).
+- Zero files modified outside ownership, zero `git add`/`git commit`.
+
+---
+## [2026-12-09 05:11 +07] Task W6-RUN-E2E (board #113) — COMPLETE (ALL GREEN)
+
+### Summary & Browser Info
+- Browser: System `Google Chrome 159.0.8154.59` (`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`), sequential `--workers=1`.
+- WebKit: No cached Playwright WebKit binary (`~/Library/Caches/ms-playwright` and `~/.cache/ms-playwright` absent); recorded honestly without claiming Safari support or downloading new binaries.
+- Zero `src/` or `public/packs/` modifications; zero `git add`/`git commit`.
+
+### Test Harness Fixes in `tests/e2e/*.ts` (0 real `src/` app bugs, 0 weakened assertions)
+- `tests/e2e/helpers.ts`: added `readIndexedDbRecord(page, storeName, key)` for event-driven `expect.poll(...)` confirmation of async Dexie writes prior to `page.reload()` (`setThemeViaSettings` now confirms `appSettings.singleton.theme === target`).
+- `tests/e2e/critical-flows.spec.ts`: fixed submit confirm button regex to `/Xác nhận nộp bài/i` (`MockExamRunnerPage.tsx:1590`), waited for IndexedDB commit toast (`Đã lưu vào mục Đánh dấu ôn lại`) and `readIndexedDbRecord` (`questionDrafts`, `mistakes.personalNote`, `mistakes.reviewStatus`) before reload/navigation, replaced synchronous `evaluateAll` in `CF-07` with auto-retry `expect(locator).toBeVisible()` / `toHaveCount(0)`.
+- `tests/e2e/regressions.spec.ts`: replaced synchronous `expect(page.url()).toMatch(...)` with `await expect(page).toHaveURL(...)` in `REG-009/010`; added `readIndexedDbRecord` poll in `REG-008` before `page.reload()`.
+- `tests/e2e/screenshots.spec.ts`: fixed submit confirm label `/Xác nhận nộp bài/i`, added `readIndexedDbRecord` poll in Capture 18, and added explicit content-hydration waits for Captures `03–05` (overview chapters), `09` (Cheat Sheet cards/KaTeX before print), `10` (Flashcards stage before `Space` flip), and `16` (`MaterialViewerPage` heading) after initial Python `PIL` audit caught 6 early skeleton captures (`~50 KiB` / `7.4 KiB`).
+
+### Fresh Verification Outputs (post-`W4-FIX-IT3190` `#116`)
+- `npm run test` (`vitest run`): **PASS** — `6/6` files, **`103/103` tests passed** (`2.19s`).
+- `npm run build`: **PASS** — `2,336` modules, `✓ built in 3.51s`; `dist/`: `684` files, `36.98 MiB`, `27/27` pack shards (`7.71 MiB`), `460` figures (`23.84 MiB`), `0` raw PDFs/Office docs; `pdfjs-Be6aZI0i.js` strictly isolated to `MaterialViewerPage-Cgx66aFb.js` (0 static imports in entry; `index-DSKZ8Pro.js` only holds Vite `__vitePreload` string table); `0` app `localhost:`/`127.0.0.1:` leaks.
+- `npx playwright test tests/e2e/critical-flows.spec.ts tests/e2e/regressions.spec.ts --workers=1 --reporter=list`: **PASS** — **`34 passed, 6 skipped, 0 failed`** (`47.9s`; `desktop-chromium` 20/20 + `mobile-chromium` 14/14, 6 intentional desktop-only skips).
+- `npx playwright test --project=desktop-chromium tests/e2e/screenshots.spec.ts --workers=1 --reporter=list`: **PASS** — **`14/14 passed, 0 failed`** (`11.6s`), `18/18` PNGs written to `docs/evidence/screenshots/`.
+- Python `PIL` audit (`18/18` valid `\x89PNG`, `0 < size < 5 MiB`, total **`3.82 MiB`**, `rgb_std` range `17.8–44.9`, 0 blank/skeleton frames; `01-hub-desktop-light` `luma=238.7` vs `02-hub-desktop-dark` `luma=43.3`; post-fix jumps: `03` `191.6 KiB`, `04` `192.4 KiB`, `05` `187.5 KiB`, `09` `173.2 KiB`, `10` `156.1 KiB`, `16` `107.5 KiB`).
+- `node scripts/pack_handover.mjs --dry-run`: **PASS** — `51` files staged (`5.27 MiB` uncompressed), `Missing req docs: 0`, `Policy violations: 0`, `All 18 mandatory screenshots are present and non-empty.`
+- `npx eslint --max-warnings=0 tests/e2e` & strict `tsc --noEmit` on `tests/e2e/*.ts`: **PASS** (`0 errors, 0 warnings`).
+- Report written: `docs/evidence/E2E-TEST-REPORT.md`.
+
+---
+## [2026-12-09 05:15 +07] Task W7-PDF-SHOT (board #122) — COMPLETE
+
+### Files Written (strictly within assigned ownership; `dist/` & `src/` untouched)
+- `docs/evidence/screenshots/16b-pdf-viewer-prod-gate.png` — Byte-identical copy of prior production-gate capture (`1440×900`, `110,103 B` / `107.5 KiB`, SHA-256 `dddd11e0e6ac`, `luma=245.5`, `std=21.0`) proving §17 `PENDING_OWNER_REVIEW` lock-gate in `dist/`.
+- `docs/evidence/screenshots/16-pdf-document-viewer.png` — Live PDF.js `<canvas>` (`727×545`) capture against temporary local `vite` dev server (`127.0.0.1:4179`, killed cleanly after capture — `lsof :4179` empty) opening `CLEAN` slide `it3190-mat-008` (`L3-linear-regression.pdf`, `piiStatus: "CLEAN"`, `24` pages, `3,796,076 B`) at exact source page `15` with `returnTo=/subject/it3190/knowledge/it3190-les-04-linear-regression-regularization` (`returnText: "Quay lại bài học L3"`, `pageInputVal: "15"`, `0` console/page/HTTP errors). PIL: `1440×900`, `315,737 B` (`308.3 KiB`), SHA-256 `68fef331d8fd`, `luma=236.2`, `std=47.5`.
+- Verified HTTP `206 Partial Content` on `/local-materials/it3190-mat-008`: `status=206`, `Content-Range: bytes 0-1023/3796076`, `Accept-Ranges: bytes`, `Content-Type: application/pdf`.
+- `docs/evidence/E2E-TEST-REPORT.md` — Updated §5 screenshot table and §6 note documenting both `16-pdf-document-viewer.png` and `16b-pdf-viewer-prod-gate.png`.

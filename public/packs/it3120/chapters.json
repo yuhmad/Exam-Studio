@@ -1,0 +1,470 @@
+[
+  {
+    "id": "it3120-ch-01",
+    "subjectId": "it3120",
+    "order": 1,
+    "code": "CH1",
+    "title": "Tổng quan hệ thống, SDLC, RUP và UML",
+    "summary": "Khái niệm hệ thống và hệ thống thông tin, vòng đời phát triển hệ thống (SDLC), các mô hình phát triển (Waterfall, Prototyping, V-model, Evolutionary, Spiral, Unified, Agile), tiến trình RUP (4 pha, 10 bước) và ngôn ngữ mô hình hóa hợp nhất UML 2.0.",
+    "examWeightPercent": 8,
+    "estimatedMinutes": 45,
+    "topics": [
+      {
+        "id": "it3120-tp-system-sdlc",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-01",
+        "order": 1,
+        "title": "Hệ thống thông tin & Mô hình phát triển SDLC",
+        "summary": "Cấu trúc, môi trường, đầu vào/ra, trạng thái, hành vi của hệ thống; phân loại HTTT; vòng đời SDLC và các mô hình Waterfall, Prototyping, V-model, Evolutionary, Spiral, Unified, Agile.",
+        "examPriority": "CORE",
+        "keywords": ["hệ thống thông tin", "sdlc", "waterfall", "prototyping", "v-model", "spiral", "agile"],
+        "lessonIds": ["it3120-les-01-system-sdlc-rup"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-002", "pdfPage": 5, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-002", "pdfPage": 15, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-002", "pdfPage": 35, "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3120-tp-rup-uml-overview",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-01",
+        "order": 2,
+        "title": "Tiến trình RUP & Tổng quan UML 2.0",
+        "summary": "Nguyên tắc lặp-tăng trưởng và dẫn dắt theo ca sử dụng của RUP, 4 pha, tiến trình 10 bước; so sánh PTTK cấu trúc vs hướng đối tượng; 5 góc nhìn, 13 biểu đồ UML 2.0 (cấu trúc vs hành vi) và cơ chế mở rộng.",
+        "examPriority": "IMPORTANT",
+        "keywords": ["rup", "inception", "elaboration", "construction", "transition", "uml", "stereotype"],
+        "lessonIds": ["it3120-les-01-system-sdlc-rup"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-002", "pdfPage": 24, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-002", "pdfPage": 30, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-002", "pdfPage": 51, "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3120-mat-001", "pdfPage": 4, "evidenceType": "SLIDE" },
+      { "materialId": "it3120-mat-002", "pdfPage": 2, "evidenceType": "SLIDE" }
+    ]
+  },
+  {
+    "id": "it3120-ch-02",
+    "subjectId": "it3120",
+    "order": 2,
+    "code": "CH2",
+    "title": "Phân tích môi trường, khả thi và Lập kế hoạch",
+    "summary": "Xác định dự án (system request), đánh giá 3 khía cạnh khả thi (kỹ thuật, kinh tế với ROI/BEP/NPV/PV, tổ chức), lựa chọn dự án, phương pháp luận, nhân sự và đánh đổi kích thước–thời gian–chi phí.",
+    "examWeightPercent": 6,
+    "estimatedMinutes": 30,
+    "topics": [
+      {
+        "id": "it3120-tp-feasibility-planning",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-02",
+        "order": 1,
+        "title": "Đánh giá khả thi (ROI, BEP, NPV) & Lập kế hoạch dự án",
+        "summary": "Đề xuất xây dựng hệ thống, khả thi kỹ thuật–kinh tế–tổ chức, phân tích dòng tiền (ROI, BEP, PV, NPV), chọn phương pháp luận và quản lý đánh đổi phạm vi–thời gian–chi phí.",
+        "examPriority": "IMPORTANT",
+        "keywords": ["khả thi", "system request", "roi", "bep", "npv", "cash flow", "tradeoff"],
+        "lessonIds": ["it3120-les-02-feasibility-planning"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-003", "pdfPage": 6, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-003", "pdfPage": 7, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-003", "pdfPage": 10, "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3120-mat-003", "pdfPage": 2, "evidenceType": "SLIDE" }
+    ]
+  },
+  {
+    "id": "it3120-ch-03",
+    "subjectId": "it3120",
+    "order": 3,
+    "code": "CH3",
+    "title": "Phân tích và Kỹ nghệ yêu cầu",
+    "summary": "Khái niệm yêu cầu, 4 nhóm phân loại yêu cầu theo BABOK 3.0 (Business, Stakeholder, Solution chức năng/phi chức năng, Transition) và 4 hoạt động kỹ nghệ yêu cầu: thu thập, phân tích, đặc tả SRS và thẩm định.",
+    "examWeightPercent": 8,
+    "estimatedMinutes": 35,
+    "topics": [
+      {
+        "id": "it3120-tp-req-classification",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-03",
+        "order": 1,
+        "title": "Phân loại yêu cầu theo BABOK 3.0",
+        "summary": "Phân biệt Business, Stakeholder, Solution (Functional vs Non-functional) và Transition requirements cùng 7 đặc trưng của yêu cầu tốt.",
+        "examPriority": "CORE",
+        "keywords": ["babok", "functional requirement", "non-functional", "stakeholder", "transition", "business requirement"],
+        "lessonIds": ["it3120-les-03-requirements-engineering"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-004", "pdfPage": 6, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-004", "pdfPage": 8, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-004", "pdfPage": 9, "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3120-tp-req-engineering",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-03",
+        "order": 2,
+        "title": "Quy trình kỹ nghệ yêu cầu (SRS & Thẩm định)",
+        "summary": "Kỹ thuật thu thập (Interview, Workshop, Observation, Survey, Prototype...), phân tích, đặc tả SRS (IEEE) và thẩm định yêu cầu (5 tiêu chí: Validity, Consistency, Completeness, Realism, Verifiability).",
+        "examPriority": "IMPORTANT",
+        "keywords": ["thu thập yêu cầu", "srs", "thẩm định", "validity", "consistency", "verifiability"],
+        "lessonIds": ["it3120-les-03-requirements-engineering"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-004", "pdfPage": 14, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-004", "pdfPage": 18, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-004", "pdfPage": 21, "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3120-mat-004", "pdfPage": 2, "evidenceType": "SLIDE" }
+    ]
+  },
+  {
+    "id": "it3120-ch-04",
+    "subjectId": "it3120",
+    "order": 4,
+    "code": "CH4",
+    "title": "Phân tích yêu cầu chức năng (Activity & Use Case)",
+    "summary": "Mô hình hóa nghiệp vụ với Biểu đồ hoạt động (Activity Diagram) và mô hình hóa yêu cầu chức năng bằng đặc tả & Biểu đồ ca sử dụng (Use Case Diagram).",
+    "examWeightPercent": 14,
+    "estimatedMinutes": 70,
+    "topics": [
+      {
+        "id": "it3120-tp-activity-diagram",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-04",
+        "order": 1,
+        "title": "Mô hình hóa nghiệp vụ & Biểu đồ hoạt động (Activity)",
+        "summary": "Quy trình nghiệp vụ và ký pháp Activity Diagram: initial/final node, action, guard condition, decision/merge, thanh đồng bộ fork/join, swimlane/pool, object flow và xuất nhập sự kiện.",
+        "examPriority": "CORE",
+        "keywords": ["activity diagram", "swimlane", "pool", "fork", "join", "guard", "decision", "merge"],
+        "lessonIds": ["it3120-les-04-business-activity-diagram"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-005", "pdfPage": 13, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-005", "pdfPage": 17, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-005", "pdfPage": 18, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-005", "pdfPage": 19, "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3120-tp-use-case",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-04",
+        "order": 2,
+        "title": "Đặc tả & Biểu đồ ca sử dụng (Use Case)",
+        "summary": "Đặc tả UC (trigger, pre/post-condition, luồng chính/ngoại lệ); Actor chính/phụ, khái quát hóa actor và quan hệ <<include>> vs <<extend>> giữa các ca sử dụng.",
+        "examPriority": "CORE",
+        "keywords": ["use case", "actor", "include", "extend", "generalization", "pre-condition", "post-condition"],
+        "lessonIds": ["it3120-les-05-use-case-modeling"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-005", "pdfPage": 24, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-005", "pdfPage": 26, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-005", "pdfPage": 32, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-005", "pdfPage": 36, "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3120-mat-005", "pdfPage": 2, "evidenceType": "SLIDE" }
+    ]
+  },
+  {
+    "id": "it3120-ch-05",
+    "subjectId": "it3120",
+    "order": 5,
+    "code": "CH5",
+    "title": "Tổng quan PTTK hướng đối tượng và Biểu đồ lớp",
+    "summary": "Nền tảng hướng đối tượng (đối tượng, lớp, cú pháp thuộc tính/thao tác, visibility, kế thừa, đa hình, giao diện), 3 nhóm quan hệ lớp (khái quát hóa, phụ thuộc, liên kết — kết nhập, hợp thành, hạn định, lớp liên kết) và quy trình A&D trong RUP.",
+    "examWeightPercent": 14,
+    "estimatedMinutes": 75,
+    "topics": [
+      {
+        "id": "it3120-tp-oo-fundamentals",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-05",
+        "order": 1,
+        "title": "Đối tượng, Lớp, Thuộc tính, Thao tác & Giao diện",
+        "summary": "Trạng thái, hành vi, định danh đối tượng; cú pháp thuộc tính & thao tác UML; tầm nhìn + - # ~; thuộc tính dẫn xuất (/), class-scope (gạch chân); lớp trừu tượng và giao diện.",
+        "examPriority": "CORE",
+        "keywords": ["object", "class", "visibility", "derived attribute", "abstract class", "interface", "polymorphism"],
+        "lessonIds": ["it3120-les-06-oo-class-fundamentals"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-006", "pdfPage": 6, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-006", "pdfPage": 10, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-006", "pdfPage": 14, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-014", "pdfPage": 17, "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3120-tp-class-relationships",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-05",
+        "order": 2,
+        "title": "Quan hệ lớp & Phân tích vs Thiết kế trong RUP",
+        "summary": "Generalization, Dependency, Association (navigability, role, multiplicity, qualifier, association class, n-ary), Aggregation (thoi rỗng), Composition (thoi đặc), biểu đồ đối tượng và so sánh Phân tích vs Thiết kế.",
+        "examPriority": "CORE",
+        "keywords": ["association", "aggregation", "composition", "generalization", "dependency", "multiplicity", "qualifier", "association class"],
+        "lessonIds": ["it3120-les-07-class-relationships-ad"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-006", "pdfPage": 17, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-006", "pdfPage": 27, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-006", "pdfPage": 31, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-006", "pdfPage": 42, "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3120-mat-006", "pdfPage": 2, "evidenceType": "SLIDE" },
+      { "materialId": "it3120-mat-014", "pdfPage": 1, "evidenceType": "SLIDE" }
+    ]
+  },
+  {
+    "id": "it3120-ch-06",
+    "subjectId": "it3120",
+    "order": 6,
+    "code": "CH6",
+    "title": "Phân tích ca sử dụng và Phân tích ứng xử",
+    "summary": "Phân tích cấu trúc UC theo mô hình BCE (Boundary–Control–Entity), phân tích tương tác bằng Biểu đồ trình tự (Sequence) và Biểu đồ giao tiếp (Communication), và phân tích ứng xử bằng Biểu đồ máy trạng thái (State Machine).",
+    "examWeightPercent": 18,
+    "estimatedMinutes": 110,
+    "topics": [
+      {
+        "id": "it3120-tp-bce-analysis",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-06",
+        "order": 1,
+        "title": "Phân tích cấu trúc UC: Mô hình BCE (Boundary–Control–Entity)",
+        "summary": "Ba loại lớp phân tích <<boundary>> (giao diện người dùng, hệ thống, thiết bị), <<entity>>, <<control>>; quy tắc phát hiện lớp, liên kết và tổng hợp biểu đồ lớp cho ca sử dụng.",
+        "examPriority": "CORE",
+        "keywords": ["bce", "boundary", "control", "entity", "lớp phân tích", "vopc"],
+        "lessonIds": ["it3120-les-08-uc-structural-bce"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-007", "pdfPage": 7, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-007", "pdfPage": 10, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-007", "pdfPage": 16, "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3120-tp-interaction-diagrams",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-06",
+        "order": 2,
+        "title": "Biểu đồ trình tự (Sequence) & Giao tiếp (Communication)",
+        "summary": "Lifeline, focus of control, thông điệp đồng bộ/không đồng bộ/trả về/lost/found, combined fragments (opt, alt, loop); đánh số lồng nhau và bước trước trên Communication Diagram; đối chiếu với biểu đồ lớp.",
+        "examPriority": "CORE",
+        "keywords": ["sequence diagram", "communication diagram", "lifeline", "synchronous", "asynchronous", "alt", "opt", "loop", "lost message", "found message"],
+        "lessonIds": ["it3120-les-09-interaction-sequence-comm"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-007", "pdfPage": 28, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-007", "pdfPage": 35, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-007", "pdfPage": 47, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-007", "pdfPage": 66, "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3120-tp-state-machine",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-06",
+        "order": 3,
+        "title": "Biểu đồ máy trạng thái (State Machine Diagram)",
+        "summary": "Đối tượng chủ động vs bị động; 4 loại sự kiện (call, signal, after, when); dịch chuyển event [guard] / action; entry/do/exit; 6 thời điểm hành động/hoạt động; đối chiếu mô hình động ↔ tĩnh.",
+        "examPriority": "CORE",
+        "keywords": ["state machine", "call event", "signal event", "after", "when", "guard", "entry", "do", "exit", "transition"],
+        "lessonIds": ["it3120-les-10-state-machine-diagram"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-008", "pdfPage": 8, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-008", "pdfPage": 17, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-008", "pdfPage": 21, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-008", "pdfPage": 38, "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3120-mat-007", "pdfPage": 2, "evidenceType": "SLIDE" },
+      { "materialId": "it3120-mat-008", "pdfPage": 1, "evidenceType": "SLIDE" }
+    ]
+  },
+  {
+    "id": "it3120-ch-07",
+    "subjectId": "it3120",
+    "order": 7,
+    "code": "CH7",
+    "title": "Kiến trúc hệ thống (4+1 Views, Package, Component, Deployment)",
+    "summary": "Mô hình 4+1 góc nhìn kiến trúc, Biểu đồ gói (cố kết/tương liên), 4 mẫu kiến trúc (Layered, MVC, Microservices, Event-bus), Biểu đồ thành phần, Biểu đồ triển khai và góc nhìn tiến trình.",
+    "examWeightPercent": 10,
+    "estimatedMinutes": 55,
+    "topics": [
+      {
+        "id": "it3120-tp-arch-views-patterns",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-07",
+        "order": 1,
+        "title": "Mô hình 4+1, Biểu đồ gói (Package) & Mẫu kiến trúc",
+        "summary": "Góc nhìn Use Case, Logic, Thực hiện, Triển khai, Tiến trình; cố kết mạnh trong gói, tương liên lỏng giữa các gói, tránh phụ thuộc vòng; Layered, MVC, Microservices và Event-bus.",
+        "examPriority": "CORE",
+        "keywords": ["4+1 view", "package diagram", "cohesion", "coupling", "layered", "mvc", "microservices", "event-bus"],
+        "lessonIds": ["it3120-les-11-architecture-views-patterns"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-009", "pdfPage": 9, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-009", "pdfPage": 13, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-009", "pdfPage": 17, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-009", "pdfPage": 20, "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3120-tp-component-deployment",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-07",
+        "order": 2,
+        "title": "Biểu đồ thành phần, Triển khai & Góc nhìn tiến trình",
+        "summary": "3 loại thành phần, 5 khuôn dập chuẩn (<<executable>>, <<library>>, <<table>>, <<file>>, <<document>>); nút <<device>> và <<execution env>>, khuôn dập kết nối; chiến lược phân phối Inside-Out và Outside-In.",
+        "examPriority": "IMPORTANT",
+        "keywords": ["component diagram", "deployment diagram", "device", "execution env", "inside-out", "outside-in", "active class"],
+        "lessonIds": ["it3120-les-11-architecture-views-patterns"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-009", "pdfPage": 29, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-009", "pdfPage": 31, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-009", "pdfPage": 42, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-009", "pdfPage": 50, "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3120-mat-009", "pdfPage": 2, "evidenceType": "SLIDE" }
+    ]
+  },
+  {
+    "id": "it3120-ch-08",
+    "subjectId": "it3120",
+    "order": 8,
+    "code": "CH8",
+    "title": "Thiết kế hệ thống (SOLID, Subsystem và Mẫu thiết kế)",
+    "summary": "Ánh xạ lớp phân tích sang yếu tố thiết kế, nguyên lý SOLID, DRY/KISS/YAGNI, đóng gói hệ thống con (<<subsystem>>, proxy/interface) và mẫu thiết kế (23 mẫu GoF, Command, RMI/JDBC).",
+    "examWeightPercent": 8,
+    "estimatedMinutes": 45,
+    "topics": [
+      {
+        "id": "it3120-tp-design-principles",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-08",
+        "order": 1,
+        "title": "Nguyên lý thiết kế SOLID, DRY, KISS & YAGNI",
+        "summary": "Single Responsibility, Open/Closed, Liskov Substitution (ví dụ Hình chữ nhật/Hình vuông), Interface Segregation, Dependency Inversion cùng DRY, KISS, YAGNI.",
+        "examPriority": "CORE",
+        "keywords": ["solid", "srp", "ocp", "lsp", "isp", "dip", "dry", "kiss", "yagni"],
+        "lessonIds": ["it3120-les-12-system-design-solid-patterns"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-010", "pdfPage": 14, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-010", "pdfPage": 18, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-010", "pdfPage": 20, "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3120-tp-subsystem-patterns",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-08",
+        "order": 2,
+        "title": "Hệ thống con (Subsystem) & Mẫu thiết kế (Design Patterns)",
+        "summary": "Gói đóng <<subsystem>>, giao diện & lớp ủy thác (proxy); 3 nhóm 23 mẫu GoF (Creational, Structural, Behavioral), parameterized collaboration, ví dụ Command Pattern và RDBMS:JDBC.",
+        "examPriority": "IMPORTANT",
+        "keywords": ["subsystem", "proxy", "design pattern", "gof", "command pattern", "jdbc", "rmi"],
+        "lessonIds": ["it3120-les-12-system-design-solid-patterns"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-010", "pdfPage": 21, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-010", "pdfPage": 25, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-010", "pdfPage": 34, "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3120-mat-010", "pdfPage": 2, "evidenceType": "SLIDE" }
+    ]
+  },
+  {
+    "id": "it3120-ch-09",
+    "subjectId": "it3120",
+    "order": 9,
+    "code": "CH9",
+    "title": "Thiết kế giao diện người dùng (UI)",
+    "summary": "4 mức độ nguyên mẫu UI (Sketch, Wireframe, Mockup, Prototype), 8 nguyên tắc vàng của Shneiderman, quy trình lặp 3 hoạt động (phân tích, làm nguyên mẫu, đánh giá) và các nhóm mẫu thiết kế UI.",
+    "examWeightPercent": 6,
+    "estimatedMinutes": 30,
+    "topics": [
+      {
+        "id": "it3120-tp-ui-design",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-09",
+        "order": 1,
+        "title": "Nguyên mẫu UI, 8 nguyên tắc vàng & Đánh giá UI",
+        "summary": "Phân biệt Sketch, Wireframe, Mockup, Prototype; 8 nguyên tắc vàng thiết kế UI; phân tích người dùng/tác vụ/nội dung; 6 lưu ý khi làm nguyên mẫu; kỹ thuật đánh giá và nhóm mẫu UI.",
+        "examPriority": "IMPORTANT",
+        "keywords": ["ui", "sketch", "wireframe", "mockup", "prototype", "shneiderman", "8 nguyên tắc vàng", "consistency"],
+        "lessonIds": ["it3120-les-13-ui-interface-design"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-011", "pdfPage": 6, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-011", "pdfPage": 8, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-011", "pdfPage": 9, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-011", "pdfPage": 24, "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3120-mat-011", "pdfPage": 2, "evidenceType": "SLIDE" }
+    ]
+  },
+  {
+    "id": "it3120-ch-10",
+    "subjectId": "it3120",
+    "order": 10,
+    "code": "CH10",
+    "title": "Thiết kế chi tiết lớp và Cơ sở dữ liệu (O-R Mapping)",
+    "summary": "Vòng lặp thiết kế chi tiết lớp–liên kết–thuộc tính–thao tác, thiết kế 3 tầng (Trình bày, Ứng dụng, Nghiệp vụ), lựa chọn công nghệ lưu trữ và ánh xạ mô hình lớp HĐT sang CSDL quan hệ (1-1, 1-n, n-n, kế thừa).",
+    "examWeightPercent": 8,
+    "estimatedMinutes": 55,
+    "topics": [
+      {
+        "id": "it3120-tp-detailed-class-tiers",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-10",
+        "order": 1,
+        "title": "Thiết kế chi tiết lớp, liên kết, 3 tầng & Sinh mã Java",
+        "summary": "Thêm lớp thiết kế (meta-class, lớp dẫn xuất, lớp cha), cài đặt liên kết & lớp liên kết, tính chất {changeable}/{frozen}/{readOnly}, 3 loại luật nghiệp vụ James Martin, catalô OID và sinh khung Java.",
+        "examPriority": "CORE",
+        "keywords": ["meta-class", "frozen", "readonly", "changeable", "james martin", "oid", "3 tầng", "java"],
+        "lessonIds": ["it3120-les-14-detailed-class-db-mapping"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-012", "pdfPage": 6, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-012", "pdfPage": 15, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-012", "pdfPage": 17, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-012", "pdfPage": 28, "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3120-tp-or-mapping",
+        "subjectId": "it3120",
+        "chapterId": "it3120-ch-10",
+        "order": 2,
+        "title": "Ánh xạ lớp HĐT sang CSDL quan hệ (O-R Mapping)",
+        "summary": "File, RDBMS, OODBMS, NoSQL (Key-value, Column, Document, Graph); nhược điểm ánh xạ 1-1 máy móc; ánh xạ 1-1, 1-n, n-n, Aggregation/Composition, đệ quy và 3 chiến lược ánh xạ kế thừa.",
+        "examPriority": "CORE",
+        "keywords": ["o-r mapping", "rdbms", "oodbms", "nosql", "single table", "class table", "concrete table", "foreign key"],
+        "lessonIds": ["it3120-les-14-detailed-class-db-mapping"],
+        "sourceRefs": [
+          { "materialId": "it3120-mat-012", "pdfPage": 38, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-012", "pdfPage": 46, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-012", "pdfPage": 49, "evidenceType": "SLIDE" },
+          { "materialId": "it3120-mat-012", "pdfPage": 50, "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3120-mat-012", "pdfPage": 2, "evidenceType": "SLIDE" }
+    ]
+  }
+]

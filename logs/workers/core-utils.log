@@ -1,0 +1,172 @@
+[2026-12-09 03:54 +07:00] Worker: core-utils | Task: W2-UTILS | Status: DONE
+Workspace: /Users/huy/Documents/Web ôn thi/Exam Web (APFS NFD path verified via pwd)
+
+Files created (strictly within owned paths):
+- src/core/utils/vietnamese.ts
+- src/core/utils/random.ts
+- src/core/utils/format.ts
+- src/core/utils/theme.ts
+- src/core/utils/shortcuts.ts
+- src/core/utils/markdown.ts
+- src/core/utils/id.ts
+- src/core/utils/index.ts
+- tests/unit/utils.test.ts
+- logs/workers/core-utils.log
+
+Verification commands & results:
+1. npx vitest run tests/unit/utils.test.ts
+   -> PASS: 1 test file, 33/33 tests passed (17ms test runtime, 779ms total, Vitest v3.2.7)
+2. ./node_modules/.bin/eslint --max-warnings=0 src/core/utils tests/unit/utils.test.ts
+   -> PASS: exit code 0 (0 errors, 0 warnings)
+3. ./node_modules/.bin/tsc --noEmit --strict --noUncheckedIndexedAccess --noUnusedLocals --noUnusedParameters --noFallthroughCasesInSwitch --noImplicitOverride --isolatedModules --target ES2022 --lib ES2023,DOM,DOM.Iterable --module ESNext --moduleResolution bundler --skipLibCheck src/core/utils/*.ts
+   -> PASS: exit code 0
+4. Programmatic TypeScript check using tsconfig.json options across src/core/utils/**/*.ts + tests/unit/utils.test.ts
+   -> PASS: TSC_STRICT_OWNED=OK (9 files, 0 diagnostics)
+
+Key exports:
+- vietnamese: normalizeNfc, stripVietnameseDiacritics, normalizeSearchQuery, tokenizeSearchQuery, matchesVietnameseSearch
+- random: mulberry32, hashStringToSeed, seededShuffle, sampleDeterministic
+- format: formatDurationSeconds, formatBytes, formatPercent, formatDateVi, formatRelativeDaysUntil, computeRemainingSeconds, RelativeDaysResult
+- theme: THEME_STORAGE_KEY ('exam-studio-theme'), resolveTheme, readStoredTheme, applyTheme, watchSystemTheme, ThemePreference, ResolvedTheme
+- shortcuts: isEditableTarget, normalizeShortcut, KeyboardEventLike
+- markdown: tokenizeMarkdown, tokenizeMarkdownBlocks, tokenizeInlineMarkdown, BlockNode, InlineNode, TableAlignment
+- id: STABLE_ID_REGEX, isValidStableId, slugifyAscii, createRuntimeId
+
+Blockers: none. No git add/commit performed.
+
+[2026-12-09 04:11 +07:00] Worker: core-utils | Task: W2-APP-SHELL | Status: DONE
+Workspace: /Users/huy/Documents/Web ôn thi/Exam Web
+
+Files created (strictly within owned paths; left src/app/App.tsx and src/main.tsx untouched):
+- src/app/routes.ts
+- src/app/AppContext.tsx
+- src/app/useSubjectPack.ts
+- src/app/Layout.tsx
+- src/app/layout.css
+- src/pages/HomePage.tsx
+- src/pages/SettingsPage.tsx
+- src/pages/GuidePage.tsx
+- src/pages/home-settings.css
+
+Key implementation details:
+- routes.ts: SUBJECT_IDS, SUBJECT_NAV_ITEMS (12 canonical workspace links), isSubjectId/parseSubjectId, sanitizeInternalReturnPath (anti open-redirect), parseMaterialViewerQuery, typed `routes` builders for `/`, `/settings`, `/guide`, `/subject/:subjectId`, all 12 sections + detail routes (`knowledge/:lessonId`, `exams/:examId`, `mock/:attemptId`, `library/:materialId`), extractSubjectIdFromPath, extractSectionFromPath, isSameMockAttemptPath.
+- AppContext.tsx: theme (`light|dark|system` synced w/ localStorage `exam-studio-theme` + OS watcher), fontSize (`sm|md|lg` -> `data-font-size`), compactMode (`data-compact`), per-subject `examDates` & `dailyMinutes` (clamped 10..720), `storageHealth` (`checkStorageHealth()`), `dataVersion` + `reloadSettings()` for reload-free re-hydration (REG-014), toast queue (`pushToast`/`dismissToast`/`clearToasts` via `@/components/Toast` `ToastViewport`), strict `examNavigationLock` with `<ConfirmModal tone="warning">` + `beforeunload` warning (REG-009/REG-010).
+- useSubjectPack.ts: `fetchSubjectManifest`, `fetchFullSubjectPack`, `clearSubjectPackCache`, `useSubjectPack` (AbortController + monotonic requestId + synchronous render-time subjectId isolation guard, evicts failed shard promises for retry — REG-003), `useSubjectManifests` (lightweight 3x `manifest.json` only for `/`), ref-counted `useSubjectDocumentAttribute` (sets `data-subject` inside `/subject/:id/*`, removes on `/`, `/settings`, `/guide`).
+- Layout.tsx + layout.css: collapsible desktop sidebar (256px -> 68px persisted safely), inline Oxford Slate monogram mark matching `public/favicon.svg`, Hub + IT3190/IT3180/IT3120 Subject Switcher pills with accent dots, 12 workspace links inside `.scroll-region` (`> * { flex-shrink: 0 }`, REG-001), bottom utilities (Settings, Guide, ThemeToggle), mobile `<960px` topbar (`>=44px` menu target, unsticks at `max-height: 620px` per REG-006/REG-007), slide-over drawer with Escape close & ref-counted `body.dataset.esScrollLocks` matching `ConfirmModal.tsx`, storage warning banner, skip-to-content link, `@media print` cleanup (REG-021).
+- HomePage.tsx: academic overview header w/ real aggregate counts, local-storage notice strip, active unfinished session resume banner (timed mock w/ live 1s wall-clock countdown only when active + practice session, hidden when none), 3 Subject Cards (`minmax(0, 1fr)` grid, real `questions` + `VERIFIED` badge, local KPIs, theory progress bar, latest mock score or "Chưa thi thử", inline optional exam-date setter & countdown — zero invented dates), evidence-based study recommendations from real Dexie unresolved mistakes (honest starter steps when 0 attempts, readable `Chương N` labels per REG-018).
+- SettingsPage.tsx: appearance (ThemeToggle segmented, font size radio, compact density), per-subject exam dates & daily target minutes (presets 30/60/90/120), storage quota bar + warning (>85% or unavailable), versioned JSON export (`exam-studio-backup-YYYY-MM-DD.json` or per-subject), JSON import with hard `MAX_BACKUP_FILE_BYTES = 10 MiB` pre-read & pre-parse size gate (mitigating zod `GHSA-mrhx-c7xc-m3w5`), Zod `inspectBackupFile` preview counts + warnings, `merge` vs `replace` radio, mandatory `<ConfirmModal>` before import + immediate re-hydration, local custom PDFs overview + privacy note + clear modal, isolated per-subject reset with `<ConfirmModal requireConfirmText={courseCode}>` + optional include-PDFs checkbox.
+- GuidePage.tsx: Vietnamese guide covering navigation/3 subjects, 4 verification statuses (live `VerificationBadge` + why `CONFLICTING`/`UNVERIFIED` never penalized), source badges (live `SourceTypeBadge`), mock exam simulated scoring notice, keyboard shortcuts table, local backup & custom PDFs, academic disclaimer.
+
+Verification commands & results:
+1. npm run check:tokens
+   -> PASS: 3620 refs (130 unique) across 10 CSS + 53 TS(X) files. Defined: 108 tokens.css + 26 scoped. Undefined: 0.
+2. ./node_modules/.bin/eslint --max-warnings=0 src/app/routes.ts src/app/AppContext.tsx src/app/useSubjectPack.ts src/app/Layout.tsx src/pages/HomePage.tsx src/pages/SettingsPage.tsx src/pages/GuidePage.tsx
+   -> PASS: exit code 0 (0 errors, 0 warnings)
+3. Programmatic strict TypeScript check (tsconfig.json options) across all 7 owned TS/TSX files + transitive imports
+   -> PASS: TSC_STRICT_OWNED=OK (7 files, total repo-trans diags=0)
+4. npm run typecheck (full repo)
+   -> 0 errors in owned files; 1 unrelated error in parallel worker file `src/features/library/MaterialViewerPage.tsx:1550` (`TS1005: ':' expected`).
+
+Blockers: none. No git add/commit performed.
+
+[2026-12-09 04:17 +07:00] Worker: core-utils | Task: W2-WIRE-TESTS | Status: DONE
+Workspace: /Users/huy/Documents/Web ôn thi/Exam Web
+
+Files created (strictly within owned paths; 0 edits to src/features/**):
+- src/pages/NotFoundPage.tsx
+- src/app/App.tsx
+- src/main.tsx
+- tests/unit/components.test.tsx
+
+Key implementation details:
+- NotFoundPage.tsx: accessible academic 404 fallback displaying current pathname, Hub CTA, browser back button, and quick links to IT3190/IT3180/IT3120.
+- App.tsx: BrowserRouter -> ErrorBoundary -> ToastProvider -> AppProvider -> Layout -> 100% wired routes (3 global + all 16 subject sub-routes including `/subject/:id/overview`, `roadmap`, `knowledge`, `knowledge/:lessonId`, `practice`, `exams`, `exams/:examId`, `mock`, `mock/:attemptId`, `mistakes`, `bookmarks`, `cheatsheet`, `flashcards`, `library`, `library/:materialId`, `stats`, plus catch-all 404). Every page uses direct per-file `React.lazy` import so Rollup isolates `pdfjs-dist` strictly inside `MaterialViewerPage` and keeps `/` lightweight. `SubjectRouteGuard` validates `subjectId ∈ {it3190,it3180,it3120}` and keys `ErrorBoundary` by `subjectId` for clean cross-subject state isolation. Confirmed every feature page directly imports its own CSS (`study.css`, `practice.css`, `exams.css`, `library-notes.css`).
+- main.tsx: imports self-hosted `@fontsource/be-vietnam-pro/{400,500,600,700}.css`, `@fontsource/lora/{500,600,700}.css`, `@fontsource/jetbrains-mono/{400,500}.css`, `katex/dist/katex.min.css`, `@/styles/tokens.css`, `@/styles/base.css`, `@/components/components.css`, `@/styles/print.css` (without importing barrel `@/components` so `pdfjs-dist` stays lazy), mounts `<StrictMode><App /></StrictMode>`.
+- tests/unit/components.test.tsx: 11 Vitest + Testing Library + jest-dom tests covering `MathText` (inline/display KaTeX, `$10`/`$10-$20` currency preserved, `\$` escaped, pipe table wrapped in `.table-scroll`, no `<script>`/`<img>` HTML injection), `StatusBadge` / `VerificationBadge` (4 Vietnamese statuses) + `SourceTypeBadge` (5 Vietnamese source labels), `CollapsiblePanel` (`expanded`/`collapsed`/`closed`/`reopen` per REG-002), `ConfirmModal` (Escape close, `body.style.overflow` & `esScrollLocks` cleanup on unmount per REG-006, `requireConfirmText` guard), `SourceLinkChip` (`/subject/:id/library/:mat?page=N&returnTo=...`, strips external `https://evil.com` and `//evil.com` `returnTo` from `href`).
+
+Non-blocking findings noticed while writing tests (outside owned files, untouched):
+- `src/components/MathText.tsx` parses intraword `__...__` as `<strong>` (e.g. `window.__xss...window.__xss` strips `__`), whereas `src/core/utils/markdown.ts` preserves underscores inside identifiers verbatim.
+- `src/components/SourceLinkChip.tsx:219` sanitizes `returnTo` in `href` query params cleanly, while `routeState.returnTo` passes `resolvedReturnTo` raw (target viewer should sanitize via `sanitizeInternalReturnPath`).
+
+Verification commands & results:
+1. npx vitest run tests/unit/components.test.tsx
+   -> PASS: 1 test file, 11/11 tests passed (161ms test runtime, 1.12s total)
+2. ./node_modules/.bin/eslint --max-warnings=0 src/pages/NotFoundPage.tsx src/app/App.tsx src/main.tsx tests/unit/components.test.tsx
+   -> PASS: exit code 0 (0 errors, 0 warnings)
+3. npm run check:tokens
+   -> PASS: 3667 refs (130 unique) across 10 CSS + 71 TS(X) files. Defined: 108 tokens.css + 26 scoped. Undefined: 0.
+4. Strict tsc (tsconfig.json) on the 4 owned files
+   -> PASS: TSC_OWNED_W2_WIRE_TESTS=OK (4 files, 0 owned diags)
+5. npm run typecheck (full repo)
+   -> 0 errors in owned files; 5 remaining errors in parallel `src/features/exams/*` files:
+      - MockExamPage.tsx:96,97 ('BASIC'/'INTERMEDIATE' vs 'FOUNDATION'|'STANDARD'|'ADVANCED'|'UNCLASSIFIED')
+      - MockExamPage.tsx:1249 ('pack' is possibly 'null')
+      - MockExamRunnerPage.tsx:1183 (SubjectBadge `compact` prop doesn't exist)
+      - OriginalExamDetailPage.tsx:932 (CollapsiblePanelReopenButton expects `onReopen`, not `onClick`)
+
+Blockers: none for W2-WIRE-TESTS. No git add/commit performed.
+
+[2026-12-09 04:20 +07:00] Worker: core-utils | Task: W2-COMP-FIX | Status: DONE
+Workspace: /Users/huy/Documents/Web ôn thi/Exam Web
+
+Files edited (strictly within owned paths):
+- src/components/MathText.tsx: restricted bold delimiter to `**...**` (matching `src/core/utils/markdown.ts`) and guarded single `_..._` italic against adjacent `_` (open `beforeDelim !== '_'` and close `src[i + len] !== '_'`) so Python/pseudocode identifiers like `__init__`, `foo__bar__baz`, `max_depth_val`, and `window.__xss` stay verbatim without producing `<strong>` or `_<em>...</em>_`.
+- src/components/SourceLinkChip.tsx: hardened `sanitizeInternalReturnTo` to also reject backslashes (`\`), computed `sanitizedReturnTo` once, and passed it to both `buildSourceHref` (`href` query param) and `routeState.returnTo` (React Router `location.state`).
+- tests/unit/components.test.tsx: restored `window.__xss` in XSS test, added regression test verifying `__init__(self)`, `foo__bar__baz`, `max_depth_val` stay verbatim while `**đậm**` and `_nghiêng_` still format, and expanded `SourceLinkChip` test to assert `location.state.returnTo === undefined` for `https://evil.com/phish`, `//evil.com/phish`, and `/\evil.com`.
+
+Verification commands & results:
+1. npx vitest run tests/unit/components.test.tsx -> PASS (12/12 tests passed, 177ms)
+2. ./node_modules/.bin/eslint --max-warnings=0 src/components/MathText.tsx src/components/SourceLinkChip.tsx tests/unit/components.test.tsx -> PASS (0 errors, 0 warnings)
+3. Strict tsc on the 3 edited files -> PASS (TSC_W2_COMP_FIX=OK, 0 diags)
+
+Blockers: none. No git add/commit performed.
+
+[2026-12-09 04:32 +07:00] Worker: core-utils | Task: W5-SHELL-POLISH | Status: DONE
+Workspace: /Users/huy/Documents/Web ôn thi/Exam Web
+
+Files edited (strictly within owned paths):
+- src/pages/SettingsPage.tsx + src/pages/home-settings.css (`FP-028` / `NEW-010`): added "Báo lỗi câu hỏi đã ghi nhận" card reading `db.issueReports` sorted newest-first, with total count badge, per-subject filter chips (`Tất cả`, `IT3190`, `IT3180`, `IT3120`), expandable list (`aria-expanded` / `aria-controls`), Vietnamese category/status labels, deep links to question/lesson/material, 1-click `Sao chép Markdown` (clipboard + textarea fallback, per-item & bulk), `Xuất JSON` (downloads `exam-studio-issue-reports[-<subject>]-YYYY-MM-DD.json` and marks `open` entries `exported`), `Xóa mục` & `Xóa tất cả` guarded by `<ConfirmModal tone="danger">`.
+- src/app/Layout.tsx + src/app/layout.css (`NEW-013` & `FP-007`):
+  - Global keyboard shortcut help modal (`?` key guarded by `isEditableTarget` & ignoring modifier keys or open dialogs, plus keyboard icon trigger in sidebar/drawer footer) displaying 4 categorized groups (`Toàn cục`, `Luyện tập & Thi thử`, `Flashcard`, `Trình xem PDF & Sơ đồ`), portal-mounted with `role="dialog" aria-modal="true"`, Escape & backdrop dismiss, focus restore, and shared ref-counted `body.dataset.esScrollLocks` (`REG-006`).
+  - Lightweight Focus Mode (`Chế độ tập trung`) toggle in desktop sidebar footer persisted safely in `localStorage` (`exam-studio-focus-mode`), smoothly collapsing/hiding sidebar (`width: 0; visibility: hidden; aria-hidden="true"`) with an unobtrusive bottom-left floating `Thoát tập trung` pill (`.no-print`, hidden on `<960px` mobile).
+
+Verification commands & results:
+1. node scripts/check-css-tokens.mjs --strict-fallbacks
+   -> PASS: 3761 refs (130 unique) across 10 CSS + 71 TS(X) files. Defined: 108 tokens.css + 26 scoped. Undefined: 0.
+2. ./node_modules/.bin/eslint --max-warnings=0 src/pages/SettingsPage.tsx src/app/Layout.tsx
+   -> PASS (0 errors, 0 warnings)
+3. ./node_modules/.bin/tsc --noEmit
+   -> PASS (full repo 0 errors!)
+4. rg TODO|FIXME|HACK|STUB on edited files -> PASS (0 hits)
+
+Blockers: none. No git add/commit performed.
+
+[2026-12-09 04:40 +07:00] Worker: core-utils | Task: W5-CONTENT-TESTS | Status: DONE
+Workspace: /Users/huy/Documents/Web ôn thi/Exam Web
+
+Files created (strictly within owned paths):
+- tests/unit/content-integrity.test.ts (`@vitest-environment node`)
+
+Checks covered per subject pack (`public/packs/{it3190,it3180,it3120}/`):
+1. Presence gate: default strict mode (`EXAM_ALLOW_PARTIAL !== '1'`) asserts all 3 complete 9/9 subject packs (`it3190`, `it3180`, `it3120`); `EXAM_ALLOW_PARTIAL=1` skips unfinished subjects gracefully while asserting >= 1 complete 9/9 pack.
+2. Live Zod `SubjectPackSchema.safeParse` across all 9 shards (`manifest`, `chapters`, `lessons`, `questions`, `exams`, `cheatsheets`, `flashcards`, `materials`, `contexts`) + `validateSubjectPackIntegrity()`.
+3. Zero `GENERATED_PRACTICE` and zero duplicate/dangling question IDs inside `exams.json`.
+4. Answer-key invariants: `VERIFIED` has non-empty `correctOptionIds` (length 1 for `single_choice`/`true_false`) & never `NO_KEY_AVAILABLE`/`CONFLICTING_SOURCES`; `PROVISIONAL` valid `correctOptionIds`; `CONFLICTING` has `competingAnswers.length >= 2` referencing valid options.
+5. `hints[0]` Level-1 anti-spoiler check (`REG-015`: direct Vietnamese/English answer phrasing, `chọn A-F`, raw `opt-*`).
+6. Zero broken ASCII control chars (`REG-017`: `0x00-0x08`, `0x0B`, `0x0C`, `0x0E-0x1F`) across all text shards.
+7. KaTeX `renderToString(..., { throwOnError: true, strict: false, trust: false })` over all markdown `$...$`/`$$...$$` expressions (parsed via `tokenizeMarkdown` skipping currency like `$10` & code blocks) + direct `formula.latex` (`lessons`) and `entry.latex` (`cheatsheets`).
+8. Every `figureRef.src` and optional `originalSrc` across `questions`, `contexts`, `lessons.diagrams`, `cheatsheets`, and `flashcards` resolves inside `public/` (no path traversal) and exists as a file on disk.
+
+Verification commands & results:
+1. EXAM_ALLOW_PARTIAL=1 npx vitest run tests/unit/content-integrity.test.ts
+   -> PASS: 15 passed | 7 skipped (22) in 130ms (704ms total)
+      - presence gate: PASS (1/1)
+      - IT3120 (9/9 shards): PASS (7/7)
+      - IT3180 (9/9 shards — also landed!): PASS (7/7)
+      - IT3190 (partial — still authoring): skipped (7) under EXAM_ALLOW_PARTIAL=1
+2. ./node_modules/.bin/eslint --max-warnings=0 tests/unit/content-integrity.test.ts
+   -> PASS (0 errors, 0 warnings)
+3. Strict tsc on tests/unit/content-integrity.test.ts
+   -> PASS (TSC_CONTENT_INTEGRITY=OK, 0 diags)
+
+Blockers: none. No git add/commit performed.

@@ -1,0 +1,89 @@
+# Worker Log — it3190-questions (Task W3-IT3190-EXAMS)
+- Timestamp: 2026-12-09T04:52:00+07:00
+- Workspace: `/Users/huy/Documents/Web ôn thi/Exam Web` (APFS NFD checked via `pwd`)
+- Status: DONE (0 errors, 0 warnings, all gates PASS)
+
+## Owned Files Created / Updated (strict scope — sibling shards untouched)
+- `public/packs/it3190/contexts.json` (3 SharedContexts: `it3190-ctx-knn-8rows`, `it3190-ctx-tx6-apriori`, `it3190-ctx-ols-4pts`)
+- `public/packs/it3190/questions.json` (140 canonical unique questions)
+- `public/packs/it3190/exams.json` (5 real `OriginalExam` papers, 196 total slots, 0 `GENERATED_PRACTICE`)
+- `public/packs/it3190/manifest.json` (synced counts across all 9 shards + 40Q/60m verified `defaultMockBlueprint`)
+- `scripts/build_it3190_exams.py` (reproducible generator with control-char & PII assertions)
+- `.work/it3190/math-verification.py` (23 numerical assertions)
+- `.work/it3190/math-verification-report.json` (23/23 PASS report)
+- `logs/workers/it3190-questions.log` (this file)
+
+Sibling files NOT modified: `chapters.json`, `lessons.json`, `cheatsheets.json`, `flashcards.json`, `materials.json`.
+Read-only source directory `ML&DM IT3190/` untouched (20 PDFs).
+
+## Exact Inventory & Counts
+- **Unique canonical questions:** **140**
+  - **Source questions (`!= GENERATED_PRACTICE`):** **122**
+    - `ORIGINAL_FINAL_EXAM`: **103** (across 5 final exams, covering **196** total final-exam slots)
+    - `ORIGINAL_OTHER_SOURCE`: **15** (unique final-relevant MCQs from `gk-20261` `it3190-mat-020`, tagged `midterm-supplementary`, NO standalone midterm exam)
+    - `ADAPTED_SOURCE`: **4** (hand-calculation fill-in questions from `gk-20261` Q1/Q9/Q24/Q34 converted to 4-option MCQs, tagged `midterm-supplementary`)
+  - `GENERATED_PRACTICE`: **18** (targeted slide coverage gaps — including 5 VERIFIED Qs for `it3190-ch-09` EM & GMM which had 0 raw final-exam questions; strictly ZERO inside any `OriginalExam.questionOrder`)
+- **Cross-semester deduplication:** **63** multi-exam questions with **+93** deduplicated repeat appearances across the 5 final exams (`103 + 93 = 196` total exam slots).
+- **Verification breakdown (strict §05 / §10 — zero fake `VERIFIED`):**
+  - `VERIFIED`: **125** (every one backed by exact `LECTURER_SLIDE_PROOF` `materialId` + `pdfPage` or `TEXTBOOK_OR_MATH_PROOF`; **`scriptVerified: 23`**)
+  - `PROVISIONAL`: **10** (`ck211-012`, `ck211-015`, `ck211-025`, `ck211-030`, `ck211-045`, `ck222-005`, `ck222-033`, `ck222-037`, `ck242-022`, `gk261-021`)
+  - `CONFLICTING`: **4** (`competingAnswers.length >= 2`, `correctOptionIds: []`, NOT auto-graded):
+    - `it3190-q-ck211-010` (linear SVM #SVs depends on `m` vs independent of `m`)
+    - `it3190-q-ck211-037` (soft-margin SVM lowering `C`: original Moodle used `Select one:` radio although both reducing overfitting & lower outlier sensitivity are mathematically true)
+    - `it3190-q-ck212-010` (linear regression classification+regression `B & C` vs regression-only `B & E`)
+    - `it3190-q-ck221-003` (Apriori bottleneck: `candidate generation` vs `frequent itemset mining`)
+  - `UNVERIFIED`: **1** (`correctOptionIds: []`, `NO_KEY_AVAILABLE`, NOT auto-graded):
+    - `it3190-q-ck222-045` (`IT3191E 20222` p.14 `#352277` truncated right after 6-transaction table `T1..T6`)
+- **Per-chapter coverage (`VERIFIED / total` — every chapter >= 5 `VERIFIED`):**
+  - `it3190-ch-01`: 15 / 16 | `it3190-ch-02`: 8 / 9 | `it3190-ch-03`: 13 / 15 | `it3190-ch-04`: 14 / 14
+  - `it3190-ch-05`: 12 / 13 | `it3190-ch-06`: 16 / 16 | `it3190-ch-07`: 12 / 13 | `it3190-ch-08`: 8 / 9
+  - `it3190-ch-09`: 5 / 5   | `it3190-ch-10`: 7 / 10 | `it3190-ch-11`: 8 / 10 | `it3190-ch-12`: 7 / 10
+- **5 `OriginalExam` papers (all honestly `PARTIAL`):**
+  1. `it3190-exam-20211-final` (`it3190-mat-015`, 44/45, Q2–Q45, missing Q1, `COMMUNITY_KEY`)
+  2. `it3190-exam-20212-final` (`it3190-mat-016`, 39/40, Q1–Q40, missing Q30, `COMMUNITY_KEY` — student 23/40 errors exposed & fixed in Q9, Q22, Q23, Q24, Q31 `C=0`, Q35, Q38)
+  3. `it3190-exam-20221-final` (`it3190-mat-017`, 29/45 unique Qs after deduping 7 byte-identical pairs + 4 cross-attempt repeats from 40 pages, `COMMUNITY_KEY` — student tick errors noted on p.4 Bayes, p.10 ML, p.16 ID3 `Age`, p.21/32 all NN nonlinear)
+  4. `it3190-exam-20222-final` (`it3190-mat-018`, `IT3191E` EN, 45/45 slots: 44 complete + Q45 p.14 truncated `UNVERIFIED`, `NO_KEY` — recovered sticky-header-occluded vector paths on p.2, 5, 6, 10, 11, 12, 13 incl. Q34 `#c42a8e` & Q38 `#c02f95`!)
+  5. `it3190-exam-20242-final` (`it3190-mat-019`, 39/40, missing Q40, `NO_KEY` — radio vs checkbox verified from PDF vector drawings; Q4 `#4d49c0` 3pt weight noted)
+- **Pedagogical & hygiene checks:**
+  - 3 incremental anti-spoiler hints (`level: 1 -> 2 -> 3`) on 140/140 questions.
+  - Full Vietnamese `optionExplanations` on every option of 140/140 questions.
+  - Clean unmarked table figures attached from `public/figures/it3190/` (`ck222-p08-01`, `ck211-p06-01`, `ck242-p10-01`, `gk261-p11-01`, `ck222-p14-01`) + structured `tableData`.
+  - Zero raw PII (no `@sis.hust.edu.vn`, no 8-digit MSSV, no LMS courseware URLs, no Studocu watermark IDs).
+  - Zero ASCII control characters (`\b`, `\f`, `\t`, `\r`) leaked from LaTeX.
+  - Zero hardcoded option letter references (`REG-016` anti-shuffle).
+- **Synced sibling counts in `manifest.json`:** `chapters=12, topics=24, lessons=14, cheatsheets=2, flashcards=72, materials=20`.
+
+## Verification Commands & Outputs
+1. `/opt/anaconda3/bin/python3 .work/it3190/math-verification.py` -> **PASS (23/23)** -> `.work/it3190/math-verification-report.json`.
+2. `/opt/anaconda3/bin/python3 -W error scripts/build_it3190_exams.py` -> **exit 0** (zero `SyntaxWarning`s, all internal assertions PASS).
+3. Live Zod v3 `SubjectPackSchema.safeParse(pack)` + `validateSubjectPackIntegrity(pack)` (`node --experimental-strip-types`) -> **PASS (all 9 shards, 0 issues)**.
+4. Live `katex.renderToString(..., { throwOnError: true })` over all strings in `contexts.json`, `questions.json`, `exams.json` -> **2,820 expressions checked, 0 errors**.
+5. `node scripts/validate-content.mjs --subject it3190 --allow-partial` -> **PASS — 0 error(s), 0 warning(s), 0 broken source link(s), 0 exam contamination(s)**.
+6. `node scripts/validate-content.mjs --subject it3190` (strict full-pack mode) -> **PASS — 0 error(s), 0 warning(s), 0 broken source link(s), 0 exam contamination(s)**.
+7. `node scripts/audit_content_quality.mjs --subject it3190` -> **PASS — `ERROR=0 | WARN=0 | INFO=1` | `KaTeX=4383 (err=0)`** (`5/10` disk figures unused intentionally: lower-res / student-marked Moodle crops replaced by 5 crisp unmarked table crops; fixed `gk261-009` option labels `Nhãn dương ($+1$)` / `Nhãn âm ($-1$)` and normalized `ck222-034`, `ck242-027` to `single_choice`).
+8. `npx vitest run tests/unit/content-integrity.test.ts` -> **22/22 PASS** (all 3 subjects green, incl. full IT3190 KaTeX compile).
+9. Question types: `104` `single_choice`, `29` `multiple_choice`, `7` `true_false` (`23` `disableOptionShuffle: true`, `7` with `figureRefs`, `9` with `tableData`, `6` with `sharedContextId`). Git `staged=0`.
+
+## Blockers
+- None.
+
+---
+## Follow-up Polish — W4-FIX-IT3190 (2026-12-09T05:06:00+07:00)
+Addresses both `P1_QUALITY` findings from `#114` (`docs/content/VERIFICATION-REPORT-IT3190.md`).
+
+### Owned Files Updated (4/4; `contexts.json`, `exams.json`, `lessons.json`, `dist/` untouched)
+- `scripts/build_it3190_exams.py`:
+  1. Added deterministic `SharedContext` duplicate `tableData` strip + assertion (`6/6`: `it3190-q-ck211-018`, `it3190-q-ck212-017`, `it3190-q-ck222-045`, `it3190-q-gk261-024`, `it3190-q-gk261-034`, `it3190-q-gen-015`). Standalone `tableData` kept intact on 3 questions (`ck211-033`, `ck242-028`, `ck221-022`). Confirmed `QuestionCard.tsx:758` already deduplicates `stemFigures` vs `contextFigures`.
+  2. Added deterministic cyclic slot-balancing pass for all 21 authored `single_choice` questions (`4 ADAPTED_SOURCE`: `1A/1B/1C/1D`; `17 GENERATED_PRACTICE`: `4A/5B/4C/4D` -> combined **`5A, 6B, 5C, 5D`**), remapping `options[].id`, `options[].label`, `correctOptionIds`, and `optionExplanations` with exact before/after text & explanation assertions (`answerContractVersion` kept at `1` pre-release). Overall IT3190 `single_choice` distribution: `A=33, B=27, C=23, D=14, E=3`.
+  3. Added byte-identical write guard (`write_if_changed()`) so `contexts.json` (`mtime=1796766779`, `sha256=87206cb9...`) and `exams.json` (`mtime=1796766779`, `sha256=8b12e959...`) stay completely untouched.
+- `public/packs/it3190/questions.json`
+- `public/packs/it3190/manifest.json` (`updatedAt` -> `2026-12-09T05:05:00+07:00`)
+- `logs/workers/it3190-questions.log`
+
+### Verification Evidence (fresh, exit 0)
+- `/opt/anaconda3/bin/python3 -W error scripts/build_it3190_exams.py` -> `Written shards: ['questions.json', 'manifest.json']`, `Deduped ctx tbls: 6`, `Authored slots: {'A': 5, 'B': 6, 'C': 5, 'D': 5}`.
+- Semantic check: `21/21` rotated questions assert `optionExplanations[correctId].startswith("Đúng:")` and `0` distractors marked `"Đúng:"`; `0` `SharedContext` questions carry `tableData`.
+- `node scripts/validate-content.mjs --subject it3190` -> **PASS (`0 err, 0 warn, 0 brokenSrc, 0 examContam`)**.
+- `node scripts/audit_content_quality.mjs --subject it3190` -> **PASS (`ERROR=0 | WARN=0 | INFO=1 | KaTeX=4383 (err=0)`)**.
+- `npx vitest run tests/unit/content-integrity.test.ts` -> **`22/22 PASS`**.
+- `STAGED=0`.

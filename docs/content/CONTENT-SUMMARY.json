@@ -1,0 +1,5381 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-08T22:10:10.557Z",
+  "inputs": {
+    "packsDir": "public/packs",
+    "ledgerPath": "docs/audit/SOURCE-COVERAGE-LEDGER.json",
+    "publicationManifestPath": "docs/content/PUBLICATION-MANIFEST.json"
+  },
+  "overall": {
+    "subjectsIncluded": [
+      "it3190",
+      "it3180",
+      "it3120"
+    ],
+    "subjectsWithPacks": [
+      "it3190",
+      "it3180",
+      "it3120"
+    ],
+    "sourceLedgerFilesTotal": 141,
+    "sourceLedgerFilesUnique": 140,
+    "sourceLedgerPagesUnique": 4000,
+    "uniqueQuestions": 1185,
+    "sourceBackedQuestions": 1162,
+    "generatedPracticeQuestions": 23,
+    "byVerification": {
+      "VERIFIED": 939,
+      "PROVISIONAL": 157,
+      "CONFLICTING": 21,
+      "UNVERIFIED": 68
+    },
+    "rawExamAppearances": 1080,
+    "multiExamUniqueQuestions": 159,
+    "mergedDuplicateAppearances": 198,
+    "examsTotal": 40,
+    "chaptersTotal": 31,
+    "topicsTotal": 66,
+    "lessonsTotal": 44,
+    "cheatsheetsTotal": 7,
+    "cheatSheetEntriesTotal": 129,
+    "flashcardsTotal": 233,
+    "contextsTotal": 3,
+    "materialsTotal": 141,
+    "brokenSourceRefsTotal": 0,
+    "missingFiguresTotal": 0,
+    "examContaminationsTotal": 0,
+    "publicationApprovedTotal": 0,
+    "publicationPendingTotal": 132,
+    "publicationHeldTotal": 8
+  },
+  "subjects": {
+    "it3190": {
+      "subjectId": "it3190",
+      "courseCode": "IT3190",
+      "nameVi": "Nhập môn Học máy & Khai phá dữ liệu",
+      "nameEn": "Machine Learning & Data Mining",
+      "packPresent": true,
+      "packVersion": "1.0.0",
+      "updatedAt": "2026-12-09T05:05:00+07:00",
+      "ledger": {
+        "present": true,
+        "totalFiles": 20,
+        "uniqueFiles": 20,
+        "duplicateAliases": 0,
+        "totalPages": 573,
+        "uniquePages": 573,
+        "totalEstimatedOcrPages": 74,
+        "byPriority": {
+          "P4_ADMIN": 1,
+          "P2_SLIDE": 13,
+          "P0_EXAM": 6
+        },
+        "byClassification": {
+          "SYLLABUS_OR_ADMIN": 1,
+          "SLIDE": 13,
+          "ORIGINAL_FINAL_EXAM": 5,
+          "MIDTERM_EXAM": 1
+        },
+        "byTextLayerStatus": {
+          "FULL_TEXT": 16,
+          "SCANNED_IMAGE_ONLY": 3,
+          "PARTIAL_TEXT": 1
+        },
+        "byExtractionStatus": {
+          "ADMIN_OR_SYLLABUS": 1,
+          "EXTRACTED": 15,
+          "PARTIALLY_EXTRACTED": 4
+        },
+        "byPiiStatus": {
+          "CLEAN": 14,
+          "NEEDS_MANUAL_REVIEW": 4,
+          "REDACTION_REQUIRED": 2
+        }
+      },
+      "publication": {
+        "source": "PUBLICATION-MANIFEST.json",
+        "totalEntries": 20,
+        "byStatus": {
+          "PENDING_OWNER_REVIEW": 18,
+          "HOLD_PRIVACY": 2
+        },
+        "byPiiStatus": {
+          "CLEAN": 14,
+          "NEEDS_MANUAL_REVIEW": 4,
+          "REDACTION_REQUIRED": 2
+        },
+        "approvedCount": 0,
+        "heldCount": 2,
+        "pendingCount": 18
+      },
+      "questions": {
+        "uniqueTotal": 140,
+        "sourceBacked": 122,
+        "generatedPractice": 18,
+        "sourceBackedRatioPct": 87.14,
+        "verifiedRatioPct": 89.29,
+        "autoGradableVerified": 125,
+        "provisionalSeparate": 10,
+        "nonAutoGradable": 5,
+        "byVerification": {
+          "VERIFIED": 125,
+          "PROVISIONAL": 10,
+          "CONFLICTING": 4,
+          "UNVERIFIED": 1
+        },
+        "bySourceType": {
+          "ORIGINAL_FINAL_EXAM": 103,
+          "ORIGINAL_QUIZ": 0,
+          "ORIGINAL_OTHER_SOURCE": 15,
+          "ADAPTED_SOURCE": 4,
+          "GENERATED_PRACTICE": 18
+        },
+        "byQuestionType": {
+          "single_choice": 104,
+          "multiple_choice": 29,
+          "true_false": 7
+        },
+        "byDifficulty": {
+          "FOUNDATION": 92,
+          "STANDARD": 41,
+          "ADVANCED": 6,
+          "UNCLASSIFIED": 1
+        },
+        "byAnswerBasis": {
+          "TEXTBOOK_OR_MATH_PROOF": 26,
+          "LECTURER_SLIDE_PROOF": 99,
+          "CONFLICTING_SOURCES": 4,
+          "INDEPENDENT_SOLVE": 10,
+          "NO_KEY_AVAILABLE": 1
+        },
+        "scriptVerifiedCount": 23,
+        "pedagogy": {
+          "withFullOptionExplanations": 140,
+          "withCalculationSteps": 23,
+          "withCommonPitfalls": 38,
+          "withKeyTakeaway": 140,
+          "byHintCount": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 140
+          },
+          "withRelatedLessons": 140,
+          "withFigures": 7,
+          "withTableData": 3,
+          "withCodeBlock": 0,
+          "withKatex": 114,
+          "withSharedContext": 6
+        },
+        "deduplication": {
+          "rawExamAppearances": 196,
+          "multiExamUniqueQuestions": 63,
+          "mergedDuplicateAppearances": 93
+        }
+      },
+      "exams": {
+        "total": 5,
+        "byCompleteness": {
+          "COMPLETE": 0,
+          "PARTIAL": 5,
+          "EXCERPT": 0
+        },
+        "bySourceType": {
+          "ORIGINAL_FINAL_EXAM": 5,
+          "SAMPLE_EXAM": 0,
+          "ORIGINAL_QUIZ": 0
+        },
+        "byKeyStatus": {
+          "COMMUNITY_KEY": 3,
+          "NO_KEY": 2
+        },
+        "items": [
+          {
+            "id": "it3190-exam-20211-final",
+            "title": "Đề thi cuối kỳ IT3190 — Học kỳ 20211 (Moodle, Q2–Q45)",
+            "semester": "20211",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "PARTIAL",
+            "expectedQuestionCount": 45,
+            "actualQuestionCount": 44,
+            "answerKeyStatus": "COMMUNITY_KEY",
+            "sourceMaterialId": "it3190-mat-015",
+            "verification": {
+              "VERIFIED": 37,
+              "PROVISIONAL": 5,
+              "CONFLICTING": 2,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3190-exam-20212-final",
+            "title": "Đề thi cuối kỳ IT3190 — Học kỳ 20212 (Moodle, Q1–Q40, thiếu Q30)",
+            "semester": "20212",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "PARTIAL",
+            "expectedQuestionCount": 40,
+            "actualQuestionCount": 39,
+            "answerKeyStatus": "COMMUNITY_KEY",
+            "sourceMaterialId": "it3190-mat-016",
+            "verification": {
+              "VERIFIED": 37,
+              "PROVISIONAL": 1,
+              "CONFLICTING": 1,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3190-exam-20221-final",
+            "title": "Đề thi cuối kỳ IT3190 — Học kỳ 20221 (Tổng hợp 29 câu duy nhất / 40 trang ảnh)",
+            "semester": "20221",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "PARTIAL",
+            "expectedQuestionCount": 45,
+            "actualQuestionCount": 29,
+            "answerKeyStatus": "COMMUNITY_KEY",
+            "sourceMaterialId": "it3190-mat-017",
+            "verification": {
+              "VERIFIED": 25,
+              "PROVISIONAL": 1,
+              "CONFLICTING": 3,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3190-exam-20222-final",
+            "title": "Đề thi cuối kỳ IT3191E (tiếng Anh) — Học kỳ 20222 (Open edX, 44 đủ + Q45 cắt cụt)",
+            "semester": "20222",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "PARTIAL",
+            "expectedQuestionCount": 45,
+            "actualQuestionCount": 45,
+            "answerKeyStatus": "NO_KEY",
+            "sourceMaterialId": "it3190-mat-018",
+            "verification": {
+              "VERIFIED": 39,
+              "PROVISIONAL": 5,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 1
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3190-exam-20242-final",
+            "title": "Đề thi cuối kỳ IT3190 — Học kỳ 20242 (Open edX, 39/40 câu)",
+            "semester": "20242",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "PARTIAL",
+            "expectedQuestionCount": 40,
+            "actualQuestionCount": 39,
+            "answerKeyStatus": "NO_KEY",
+            "sourceMaterialId": "it3190-mat-019",
+            "verification": {
+              "VERIFIED": 36,
+              "PROVISIONAL": 3,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          }
+        ]
+      },
+      "syllabus": {
+        "chaptersCount": 12,
+        "topicsCount": 24,
+        "topicsByPriority": {
+          "CORE": 19,
+          "IMPORTANT": 5,
+          "SUPPORTING": 0
+        },
+        "chapters": [
+          {
+            "id": "it3190-ch-01",
+            "order": 1,
+            "title": "Tổng quan Học máy & Khai phá dữ liệu",
+            "examWeightPercent": 8,
+            "topics": 2,
+            "lessons": 2,
+            "questions": 16,
+            "sourceQuestions": 16,
+            "generatedQuestions": 0,
+            "VERIFIED": 15,
+            "PROVISIONAL": 1,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 0,
+            "flashcards": 6,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3190-ch-02",
+            "order": 2,
+            "title": "Tiền xử lý & Rời rạc hóa dữ liệu",
+            "examWeightPercent": 6,
+            "topics": 2,
+            "lessons": 1,
+            "questions": 9,
+            "sourceQuestions": 8,
+            "generatedQuestions": 1,
+            "VERIFIED": 8,
+            "PROVISIONAL": 1,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 0,
+            "flashcards": 6,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3190-ch-03",
+            "order": 3,
+            "title": "Hồi quy tuyến tính & Điều chuẩn",
+            "examWeightPercent": 9,
+            "topics": 2,
+            "lessons": 1,
+            "questions": 15,
+            "sourceQuestions": 14,
+            "generatedQuestions": 1,
+            "VERIFIED": 13,
+            "PROVISIONAL": 1,
+            "CONFLICTING": 1,
+            "UNVERIFIED": 0,
+            "flashcards": 6,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3190-ch-04",
+            "order": 4,
+            "title": "Phân cụm dữ liệu",
+            "examWeightPercent": 10,
+            "topics": 2,
+            "lessons": 1,
+            "questions": 14,
+            "sourceQuestions": 13,
+            "generatedQuestions": 1,
+            "VERIFIED": 14,
+            "PROVISIONAL": 0,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 0,
+            "flashcards": 6,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3190-ch-05",
+            "order": 5,
+            "title": "Đánh giá & Lựa chọn mô hình",
+            "examWeightPercent": 11,
+            "topics": 2,
+            "lessons": 1,
+            "questions": 13,
+            "sourceQuestions": 11,
+            "generatedQuestions": 2,
+            "VERIFIED": 12,
+            "PROVISIONAL": 1,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 0,
+            "flashcards": 6,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3190-ch-06",
+            "order": 6,
+            "title": "Phân lớp theo láng giềng gần nhất — k-NN",
+            "examWeightPercent": 9,
+            "topics": 2,
+            "lessons": 1,
+            "questions": 16,
+            "sourceQuestions": 15,
+            "generatedQuestions": 1,
+            "VERIFIED": 16,
+            "PROVISIONAL": 0,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 0,
+            "flashcards": 6,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3190-ch-07",
+            "order": 7,
+            "title": "Cây quyết định & Rừng ngẫu nhiên",
+            "examWeightPercent": 10,
+            "topics": 2,
+            "lessons": 2,
+            "questions": 13,
+            "sourceQuestions": 13,
+            "generatedQuestions": 0,
+            "VERIFIED": 12,
+            "PROVISIONAL": 1,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 0,
+            "flashcards": 6,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3190-ch-08",
+            "order": 8,
+            "title": "Mô hình xác suất & Naive Bayes",
+            "examWeightPercent": 8,
+            "topics": 2,
+            "lessons": 1,
+            "questions": 9,
+            "sourceQuestions": 7,
+            "generatedQuestions": 2,
+            "VERIFIED": 8,
+            "PROVISIONAL": 1,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 0,
+            "flashcards": 6,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3190-ch-09",
+            "order": 9,
+            "title": "Thuật toán EM & Hỗn hợp Gaussian — GMM",
+            "examWeightPercent": 4,
+            "topics": 2,
+            "lessons": 1,
+            "questions": 5,
+            "sourceQuestions": 0,
+            "generatedQuestions": 5,
+            "VERIFIED": 5,
+            "PROVISIONAL": 0,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 0,
+            "flashcards": 6,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3190-ch-10",
+            "order": 10,
+            "title": "Mạng nơ-ron nhân tạo",
+            "examWeightPercent": 9,
+            "topics": 2,
+            "lessons": 1,
+            "questions": 10,
+            "sourceQuestions": 9,
+            "generatedQuestions": 1,
+            "VERIFIED": 7,
+            "PROVISIONAL": 3,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 0,
+            "flashcards": 6,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3190-ch-11",
+            "order": 11,
+            "title": "Máy vector hỗ trợ — SVM",
+            "examWeightPercent": 9,
+            "topics": 2,
+            "lessons": 1,
+            "questions": 10,
+            "sourceQuestions": 8,
+            "generatedQuestions": 2,
+            "VERIFIED": 8,
+            "PROVISIONAL": 0,
+            "CONFLICTING": 2,
+            "UNVERIFIED": 0,
+            "flashcards": 6,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3190-ch-12",
+            "order": 12,
+            "title": "Khai phá luật kết hợp",
+            "examWeightPercent": 7,
+            "topics": 2,
+            "lessons": 1,
+            "questions": 10,
+            "sourceQuestions": 8,
+            "generatedQuestions": 2,
+            "VERIFIED": 7,
+            "PROVISIONAL": 1,
+            "CONFLICTING": 1,
+            "UNVERIFIED": 1,
+            "flashcards": 6,
+            "cheatSheetEntries": 0
+          }
+        ],
+        "gaps": {
+          "chaptersWithoutQuestions": [],
+          "chaptersWithoutLessons": [],
+          "topicsWithoutQuestions": []
+        }
+      },
+      "lessons": {
+        "count": 14,
+        "totalEstimatedMinutes": 560,
+        "objectives": 56,
+        "definitions": 62,
+        "keyPoints": 72,
+        "formulas": 44,
+        "examples": 15,
+        "workedCalculations": 19,
+        "comparisonTables": 17,
+        "diagrams": 2,
+        "commonMistakes": 42,
+        "mcqTraps": 52,
+        "selfCheckLinks": 42
+      },
+      "cheatsheets": {
+        "count": 2,
+        "groups": 15,
+        "entries": 63,
+        "highYieldEntries": 50,
+        "estimatedPrintPages": 8,
+        "byKind": {
+          "DEFINITION": 10,
+          "TIP": 5,
+          "ALGORITHM": 6,
+          "PITFALL": 7,
+          "TERM": 1,
+          "FORMULA": 32,
+          "COMPARISON": 2
+        }
+      },
+      "flashcards": {
+        "count": 72,
+        "byKind": {
+          "CONCEPT": 25,
+          "CONFUSABLE": 19,
+          "TERM": 8,
+          "FORMULA": 20
+        }
+      },
+      "contextsCount": 3,
+      "materialsCount": 20,
+      "materialsReferencedCount": 20,
+      "integrity": {
+        "totalSourceRefs": 834,
+        "brokenSourceRefs": 0,
+        "withoutSourceRefNonGenerated": 0,
+        "examContaminations": 0,
+        "uniqueFiguresReferenced": 5,
+        "originalCropRefs": 11,
+        "derivativeFigureRefs": 0,
+        "missingFiguresCount": 0,
+        "missingFigures": []
+      },
+      "conflictingItems": [
+        {
+          "id": "it3190-q-ck211-010",
+          "chapterId": "it3190-ch-11",
+          "stemPreview": "Những phát biểu nào sau đây là **SAI** khi huấn luyện bộ phân loại SVM tuyến tính từ một tập h…",
+          "competingCount": 2,
+          "competingSummary": "Phân tích toán học Soft-margin SVM & lý thuyết thống kê → [opt-a,opt-d,opt-e] vs Dấu chọn bài làm sinh viên CK 20221 (tr. 20, chưa chấm) → [opt-a,opt-c,opt-d]"
+        },
+        {
+          "id": "it3190-q-ck211-037",
+          "chapterId": "it3190-ch-11",
+          "stemPreview": "Nhắc lại hàm mục tiêu của soft-margin SVM có dạng $\\\\|\\mathbf{w}\\\\|^2 + C \\sum_i \\xi_i$. Giảm …",
+          "competingCount": 2,
+          "competingSummary": "Slide L11 tr. 27 — Hiệu chỉnh lambda = 1/C trong Hinge loss → [opt-b] vs Slide L11 tr. 32 & bài làm sinh viên CK 20221 p.38 (Q15) → [opt-c]"
+        },
+        {
+          "id": "it3190-q-ck212-010",
+          "chapterId": "it3190-ch-03",
+          "stemPreview": "Cho các phát biểu về hồi quy tuyến tính: - **A.** Một mô hình hồi quy tuyến tính được học bằng…",
+          "competingCount": 2,
+          "competingSummary": "Ghi chú sinh viên CK 20212 (tr. 4) & giáo trình ESL Ch. 4 (Least-squares classification) → [opt-c] vs Slide bài giảng L1 tr. 22–24 & L3 tr. 5 → [opt-e]"
+        },
+        {
+          "id": "it3190-q-ck221-003",
+          "chapterId": "it3190-ch-12",
+          "stemPreview": "Một nút thắt cổ chai (bottleneck) nghiêm trọng của thuật toán Apriori là gì?",
+          "competingCount": 2,
+          "competingSummary": "Giáo trình Han–Kamber–Pei (Data Mining, Ch. 6 — TL tham khảo L0 tr. 10) → [opt-a] vs Dấu chọn sinh viên CK 20221 (tr. 3, Q34, chưa chấm) → [opt-b]"
+        }
+      ],
+      "unverifiedItems": [
+        {
+          "id": "it3190-q-ck222-045",
+          "chapterId": "it3190-ch-12",
+          "stemPreview": "*(IT3191E EN — **BỊ CẮT CỤT TRONG PDF GỐC**)* Consider a set of $6$ transactions as shown in t…",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "File PDF nguồn `it3190-mat-018` (`Học máy - cuối kì 20222.pdf`, tr. 14, Open edX `#352277…"
+        }
+      ],
+      "multiExamTopItems": [
+        {
+          "id": "it3190-q-ck211-028",
+          "chapterId": "it3190-ch-07",
+          "examCount": 5,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20212-final",
+            "it3190-exam-20221-final",
+            "it3190-exam-20222-final",
+            "it3190-exam-20242-final"
+          ],
+          "stemPreview": "Với một cây quyết định học được, nhãn phân loại đối với $1$ ví dụ mới được xác định …"
+        },
+        {
+          "id": "it3190-q-ck211-008",
+          "chapterId": "it3190-ch-01",
+          "examCount": 4,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20212-final",
+            "it3190-exam-20222-final",
+            "it3190-exam-20242-final"
+          ],
+          "stemPreview": "Hãy chọn phát biểu đúng về **Quá khớp (Overfitting)**."
+        },
+        {
+          "id": "it3190-q-ck211-012",
+          "chapterId": "it3190-ch-03",
+          "examCount": 4,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20212-final",
+            "it3190-exam-20222-final",
+            "it3190-exam-20242-final"
+          ],
+          "stemPreview": "Trong hồi quy tuyến tính, ta thường muốn tìm một hàm $f(\\mathbf{x}; \\mathbf{w}) = w_…"
+        },
+        {
+          "id": "it3190-q-ck211-042",
+          "chapterId": "it3190-ch-08",
+          "examCount": 4,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20212-final",
+            "it3190-exam-20221-final",
+            "it3190-exam-20242-final"
+          ],
+          "stemPreview": "Phân loại Bayes (Bayesian classifiers) là gì?"
+        },
+        {
+          "id": "it3190-q-ck211-043",
+          "chapterId": "it3190-ch-01",
+          "examCount": 4,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20212-final",
+            "it3190-exam-20221-final",
+            "it3190-exam-20242-final"
+          ],
+          "stemPreview": "Nhận định sau đúng hay sai? *“Học máy (Machine Learning) cung cấp các phương pháp để…"
+        },
+        {
+          "id": "it3190-q-ck211-002",
+          "chapterId": "it3190-ch-04",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20222-final",
+            "it3190-exam-20242-final"
+          ],
+          "stemPreview": "Cho tập dữ liệu gồm các điểm dữ liệu sau: $A = (0; 2)$, $B = (0; 1)$ và $C = (1; 0)$…"
+        },
+        {
+          "id": "it3190-q-ck211-004",
+          "chapterId": "it3190-ch-07",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20221-final",
+            "it3190-exam-20222-final"
+          ],
+          "stemPreview": "Cây quyết định (Decision Tree) ..."
+        },
+        {
+          "id": "it3190-q-ck211-005",
+          "chapterId": "it3190-ch-08",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20221-final",
+            "it3190-exam-20242-final"
+          ],
+          "stemPreview": "Trong mô hình hóa xác suất, một biến quan sát được (observed variable) có thể biểu d…"
+        },
+        {
+          "id": "it3190-q-ck211-009",
+          "chapterId": "it3190-ch-03",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20222-final",
+            "it3190-exam-20242-final"
+          ],
+          "stemPreview": "Phương pháp bình phương tối thiểu (OLS) chỉ có thể áp dụng được khi hàm hồi quy có đ…"
+        },
+        {
+          "id": "it3190-q-ck211-011",
+          "chapterId": "it3190-ch-11",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20221-final",
+            "it3190-exam-20242-final"
+          ],
+          "stemPreview": "Với soft-margin SVM (ràng buộc $y_i(\\langle \\mathbf{w}, \\mathbf{x}_i \\rangle + b) \\g…"
+        },
+        {
+          "id": "it3190-q-ck211-013",
+          "chapterId": "it3190-ch-03",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20222-final",
+            "it3190-exam-20242-final"
+          ],
+          "stemPreview": "Mô hình hồi quy sau đây thuộc lớp nào? $f(\\mathbf{x}) = w_0 + w_1 x_1 + \\dots + w_n …"
+        },
+        {
+          "id": "it3190-q-ck211-014",
+          "chapterId": "it3190-ch-02",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20212-final",
+            "it3190-exam-20222-final"
+          ],
+          "stemPreview": "Trong thống kê mô tả và tiền xử lý dữ liệu, định nghĩa **\"mode\"** (yếu vị / mốt) là …"
+        },
+        {
+          "id": "it3190-q-ck211-017",
+          "chapterId": "it3190-ch-05",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20222-final",
+            "it3190-exam-20242-final"
+          ],
+          "stemPreview": "Cái gì là nhược điểm của phương pháp Hold-out ngẫu nhiên, nhưng lại có thể được giải…"
+        },
+        {
+          "id": "it3190-q-ck211-018",
+          "chapterId": "it3190-ch-06",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20212-final",
+            "it3190-exam-20222-final"
+          ],
+          "stemPreview": "Xét tập học $8$ điểm dữ liệu dưới đây, trong đó $x_1, x_2$ là hai thuộc tính đầu vào…"
+        },
+        {
+          "id": "it3190-q-ck211-023",
+          "chapterId": "it3190-ch-01",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20222-final",
+            "it3190-exam-20242-final"
+          ],
+          "stemPreview": "Hãy chọn phát biểu đúng về **Kém khớp (Underfitting)**."
+        },
+        {
+          "id": "it3190-q-ck211-025",
+          "chapterId": "it3190-ch-08",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20222-final",
+            "it3190-exam-20242-final"
+          ],
+          "stemPreview": "Cực đại hóa khả năng (Maximum Likelihood Estimation — MLE) có thể được sử dụng để là…"
+        },
+        {
+          "id": "it3190-q-ck211-032",
+          "chapterId": "it3190-ch-02",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20221-final",
+            "it3190-exam-20222-final"
+          ],
+          "stemPreview": "Rời rạc hóa dữ liệu (Data discretization) là gì?"
+        },
+        {
+          "id": "it3190-q-ck211-034",
+          "chapterId": "it3190-ch-03",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20212-final",
+            "it3190-exam-20242-final"
+          ],
+          "stemPreview": "Phương pháp bình phương tối thiểu (OLS) học một hàm $f(\\mathbf{x}) = w_0 + w_1 x_1 +…"
+        },
+        {
+          "id": "it3190-q-ck211-035",
+          "chapterId": "it3190-ch-06",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20212-final",
+            "it3190-exam-20222-final"
+          ],
+          "stemPreview": "Đối với giải thuật học láng giềng gần nhất (k-NN), điều gì xảy ra nếu sử dụng một số…"
+        },
+        {
+          "id": "it3190-q-ck212-006",
+          "chapterId": "it3190-ch-04",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20212-final",
+            "it3190-exam-20221-final",
+            "it3190-exam-20242-final"
+          ],
+          "stemPreview": "Những phát biểu nào sau đây **SAI** về thuật toán K-means?"
+        },
+        {
+          "id": "it3190-q-ck212-015",
+          "chapterId": "it3190-ch-05",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20212-final",
+            "it3190-exam-20222-final",
+            "it3190-exam-20242-final"
+          ],
+          "stemPreview": "Công việc của bạn yêu cầu xây dựng một bộ phân loại phán đoán một email cho trước là…"
+        },
+        {
+          "id": "it3190-q-ck212-022",
+          "chapterId": "it3190-ch-02",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20212-final",
+            "it3190-exam-20221-final",
+            "it3190-exam-20222-final"
+          ],
+          "stemPreview": "Tiền xử lý dữ liệu (Data preprocessing) có thể xem như ..."
+        },
+        {
+          "id": "it3190-q-ck212-039",
+          "chapterId": "it3190-ch-05",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20212-final",
+            "it3190-exam-20222-final",
+            "it3190-exam-20242-final"
+          ],
+          "stemPreview": "Phát biểu nào sau đây là **SAI** về đánh giá mô hình và lựa chọn mô hình?"
+        },
+        {
+          "id": "it3190-q-ck221-038",
+          "chapterId": "it3190-ch-07",
+          "examCount": 3,
+          "examIds": [
+            "it3190-exam-20221-final",
+            "it3190-exam-20222-final",
+            "it3190-exam-20242-final"
+          ],
+          "stemPreview": "Giải thuật học cây quyết định **ID3** nguyên bản ..."
+        },
+        {
+          "id": "it3190-q-ck211-003",
+          "chapterId": "it3190-ch-10",
+          "examCount": 2,
+          "examIds": [
+            "it3190-exam-20211-final",
+            "it3190-exam-20221-final"
+          ],
+          "stemPreview": "Trong mạng nơ-ron nhân tạo, đâu là lợi ích của hàm kích hoạt ReLU so với hàm kích ho…"
+        }
+      ],
+      "materialUsage": [
+        {
+          "materialId": "it3190-mat-001",
+          "displayTitle": "IT3190 — L0: Giới thiệu và cấu trúc môn học",
+          "classification": "SYLLABUS_OR_ADMIN",
+          "priority": "P4_ADMIN",
+          "pageCount": 12,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "ADMIN_OR_SYLLABUS",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3190-mat-002",
+          "displayTitle": "IT3190 — Slide L1-introduction",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 38,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 16,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3190-mat-003",
+          "displayTitle": "IT3190 — Slide L1.2-data-mining",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 29,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 4,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3190-mat-004",
+          "displayTitle": "IT3190 — Slide L10-neural-network",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 71,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 9,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3190-mat-005",
+          "displayTitle": "IT3190 — Slide L11-SVM",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 52,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 10,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3190-mat-006",
+          "displayTitle": "IT3190 — Slide L12-assoc-rules",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 28,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 10,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3190-mat-007",
+          "displayTitle": "IT3190 — Slide L2-preprocess",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 20,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 10,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3190-mat-008",
+          "displayTitle": "IT3190 — Slide L3-linear-regression",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 24,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 15,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3190-mat-009",
+          "displayTitle": "IT3190 — Slide L4-5-clustering",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 32,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 13,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3190-mat-010",
+          "displayTitle": "IT3190 — Slide L6-model-assessment",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 30,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 13,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3190-mat-011",
+          "displayTitle": "IT3190 — Slide L7-KNN",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 23,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 17,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3190-mat-012",
+          "displayTitle": "IT3190 — Slide L8-random-forests",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 43,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 14,
+          "referencedByLessons": 2,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3190-mat-013",
+          "displayTitle": "IT3190 — Slide L9-prob-model",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 47,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 10,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3190-mat-014",
+          "displayTitle": "IT3190 — Slide L9.1-pro-models-em",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 21,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 5,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3190-mat-015",
+          "displayTitle": "IT3190 — Đề thi cuối kì 20211 (bản ảnh chụp LMS)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 7,
+          "textLayerStatus": "SCANNED_IMAGE_ONLY",
+          "extractionStatus": "PARTIALLY_EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 44,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3190-mat-016",
+          "displayTitle": "IT3190 — Đề thi cuối kì 20212 (ảnh chụp LMS + ghi chú SV)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 13,
+          "textLayerStatus": "PARTIAL_TEXT",
+          "extractionStatus": "PARTIALLY_EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 39,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3190-mat-017",
+          "displayTitle": "IT3190 — Đề thi cuối kì 20221 (bản ảnh chụp LMS, 40 trang)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 40,
+          "textLayerStatus": "SCANNED_IMAGE_ONLY",
+          "extractionStatus": "PARTIALLY_EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 29,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3190-mat-018",
+          "displayTitle": "IT3191E — Đề thi cuối kì 20222 (ảnh chụp MOOC, 04/08/2023)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 14,
+          "textLayerStatus": "SCANNED_IMAGE_ONLY",
+          "extractionStatus": "PARTIALLY_EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 45,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3190-mat-019",
+          "displayTitle": "IT3190 — Đề thi cuối kì 20242 (MOOC timed exam)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 13,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "HOLD_PRIVACY",
+          "piiStatus": "REDACTION_REQUIRED",
+          "referencedByQuestions": 39,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3190-mat-020",
+          "displayTitle": "IT3190 — Đề thi giữa kì 20261 (40 câu Microsoft Forms)",
+          "classification": "MIDTERM_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 16,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "HOLD_PRIVACY",
+          "piiStatus": "REDACTION_REQUIRED",
+          "referencedByQuestions": 39,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        }
+      ]
+    },
+    "it3180": {
+      "subjectId": "it3180",
+      "courseCode": "IT3180",
+      "nameVi": "Nhập môn Công nghệ phần mềm",
+      "nameEn": "Software Engineering",
+      "packPresent": true,
+      "packVersion": "1.0.0",
+      "updatedAt": "2026-12-08T21:54:48Z",
+      "ledger": {
+        "present": true,
+        "totalFiles": 83,
+        "uniqueFiles": 82,
+        "duplicateAliases": 1,
+        "totalPages": 2638,
+        "uniquePages": 2626,
+        "totalEstimatedOcrPages": 240,
+        "byPriority": {
+          "P2_SLIDE": 59,
+          "P1_QUIZ": 8,
+          "P0_EXAM": 15
+        },
+        "byClassification": {
+          "EXERCISE_OR_LAB": 21,
+          "SLIDE": 38,
+          "MIDTERM_EXAM": 2,
+          "LMS_QUIZ": 4,
+          "QUIZ_ANSWER_KEY": 3,
+          "ORIGINAL_FINAL_EXAM": 7,
+          "SAMPLE_EXAM": 5,
+          "ANSWER_KEY": 2
+        },
+        "byTextLayerStatus": {
+          "FULL_TEXT": 73,
+          "PARTIAL_TEXT": 5,
+          "SCANNED_IMAGE_ONLY": 4
+        },
+        "byExtractionStatus": {
+          "EXTRACTED": 66,
+          "NOT_YET_EXTRACTED": 6,
+          "PARTIALLY_EXTRACTED": 3,
+          "NEAR_DUPLICATE_SKIPPED": 3,
+          "DUPLICATE_ALIAS": 1,
+          "ESSAY_OR_RUBRIC_REFERENCE": 4
+        },
+        "byPiiStatus": {
+          "CLEAN": 67,
+          "NEEDS_MANUAL_REVIEW": 12,
+          "REDACTION_REQUIRED": 3
+        }
+      },
+      "publication": {
+        "source": "PUBLICATION-MANIFEST.json",
+        "totalEntries": 83,
+        "byStatus": {
+          "PENDING_OWNER_REVIEW": 79,
+          "HOLD_PRIVACY": 3,
+          "DUPLICATE_ALIAS": 1
+        },
+        "byPiiStatus": {
+          "CLEAN": 67,
+          "NEEDS_MANUAL_REVIEW": 13,
+          "REDACTION_REQUIRED": 3
+        },
+        "approvedCount": 0,
+        "heldCount": 3,
+        "pendingCount": 79
+      },
+      "questions": {
+        "uniqueTotal": 723,
+        "sourceBacked": 723,
+        "generatedPractice": 0,
+        "sourceBackedRatioPct": 100,
+        "verifiedRatioPct": 94.47,
+        "autoGradableVerified": 683,
+        "provisionalSeparate": 11,
+        "nonAutoGradable": 29,
+        "byVerification": {
+          "VERIFIED": 683,
+          "PROVISIONAL": 11,
+          "CONFLICTING": 6,
+          "UNVERIFIED": 23
+        },
+        "bySourceType": {
+          "ORIGINAL_FINAL_EXAM": 64,
+          "ORIGINAL_QUIZ": 488,
+          "ORIGINAL_OTHER_SOURCE": 171,
+          "ADAPTED_SOURCE": 0,
+          "GENERATED_PRACTICE": 0
+        },
+        "byQuestionType": {
+          "single_choice": 658,
+          "multiple_choice": 37,
+          "true_false": 28
+        },
+        "byDifficulty": {
+          "FOUNDATION": 284,
+          "STANDARD": 396,
+          "ADVANCED": 43,
+          "UNCLASSIFIED": 0
+        },
+        "byAnswerBasis": {
+          "OFFICIAL_KEY": 146,
+          "CONFLICTING_SOURCES": 6,
+          "EMBEDDED_LMS_KEY": 516,
+          "LECTURER_SLIDE_PROOF": 15,
+          "COMMUNITY_OR_STUDENT_KEY": 10,
+          "TEXTBOOK_OR_MATH_PROOF": 6,
+          "NO_KEY_AVAILABLE": 23,
+          "INDEPENDENT_SOLVE": 1
+        },
+        "scriptVerifiedCount": 207,
+        "pedagogy": {
+          "withFullOptionExplanations": 723,
+          "withCalculationSteps": 4,
+          "withCommonPitfalls": 723,
+          "withKeyTakeaway": 723,
+          "byHintCount": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 723
+          },
+          "withRelatedLessons": 723,
+          "withFigures": 65,
+          "withTableData": 0,
+          "withCodeBlock": 0,
+          "withKatex": 29,
+          "withSharedContext": 0
+        },
+        "deduplication": {
+          "rawExamAppearances": 577,
+          "multiExamUniqueQuestions": 62,
+          "mergedDuplicateAppearances": 69
+        }
+      },
+      "exams": {
+        "total": 17,
+        "byCompleteness": {
+          "COMPLETE": 13,
+          "PARTIAL": 4,
+          "EXCERPT": 0
+        },
+        "bySourceType": {
+          "ORIGINAL_FINAL_EXAM": 3,
+          "SAMPLE_EXAM": 3,
+          "ORIGINAL_QUIZ": 11
+        },
+        "byKeyStatus": {
+          "COMPLETE_OFFICIAL": 11,
+          "MIXED": 3,
+          "PARTIAL_KEY": 3
+        },
+        "items": [
+          {
+            "id": "it3180-exam-20252-sample",
+            "title": "Đề mẫu thi cuối kỳ IT3180 — Kỳ 20252 (Mã đề A-32)",
+            "semester": "20252",
+            "sourceType": "SAMPLE_EXAM",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 54,
+            "actualQuestionCount": 54,
+            "answerKeyStatus": "COMPLETE_OFFICIAL",
+            "sourceMaterialId": "it3180-mat-080",
+            "verification": {
+              "VERIFIED": 53,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 1,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3180-exam-it4082e-review",
+            "title": "Đề ôn tập trắc nghiệm song ngữ IT4082E / IT3180 (94 câu — Bản Corrected)",
+            "semester": "20242",
+            "sourceType": "SAMPLE_EXAM",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 94,
+            "actualQuestionCount": 94,
+            "answerKeyStatus": "COMPLETE_OFFICIAL",
+            "sourceMaterialId": "it3180-mat-076",
+            "verification": {
+              "VERIFIED": 94,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3180-exam-lms-final",
+            "title": "Bài kiểm tra cuối kỳ Moodle LMS — BL-IT4082/IT3180 (Kỳ 20242)",
+            "semester": "20242",
+            "sourceType": "ORIGINAL_QUIZ",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 50,
+            "actualQuestionCount": 42,
+            "answerKeyStatus": "COMPLETE_OFFICIAL",
+            "sourceMaterialId": "it3180-mat-063",
+            "verification": {
+              "VERIFIED": 42,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3180-exam-20191-final",
+            "title": "Đề thi cuối kỳ IT3180 — Kỳ 20191 (Đề 1 — Phần trắc nghiệm)",
+            "semester": "20191",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "PARTIAL",
+            "expectedQuestionCount": 20,
+            "actualQuestionCount": 20,
+            "answerKeyStatus": "MIXED",
+            "sourceMaterialId": "it3180-mat-082",
+            "verification": {
+              "VERIFIED": 10,
+              "PROVISIONAL": 8,
+              "CONFLICTING": 2,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3180-exam-20201-final",
+            "title": "Đề thi cuối kỳ IT3180 — Kỳ 20201 (Đề 2 — Phần trắc nghiệm)",
+            "semester": "20201",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "PARTIAL",
+            "expectedQuestionCount": 20,
+            "actualQuestionCount": 20,
+            "answerKeyStatus": "MIXED",
+            "sourceMaterialId": "it3180-mat-083",
+            "verification": {
+              "VERIFIED": 10,
+              "PROVISIONAL": 8,
+              "CONFLICTING": 2,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3180-exam-20221-kip31-final",
+            "title": "Đề thi cuối kỳ IT3180 — Kỳ 20221 (Kíp 3.1, MOOC daotao.ai)",
+            "semester": "20221",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 45,
+            "actualQuestionCount": 44,
+            "answerKeyStatus": "PARTIAL_KEY",
+            "sourceMaterialId": "it3180-mat-067",
+            "verification": {
+              "VERIFIED": 35,
+              "PROVISIONAL": 2,
+              "CONFLICTING": 2,
+              "UNVERIFIED": 5
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3180-exam-20221-mock",
+            "title": "Đề thi thử cuối kỳ IT3180 — Kỳ 20221 (MOOC daotao.ai)",
+            "semester": "20221",
+            "sourceType": "SAMPLE_EXAM",
+            "completeness": "PARTIAL",
+            "expectedQuestionCount": 25,
+            "actualQuestionCount": 24,
+            "answerKeyStatus": "PARTIAL_KEY",
+            "sourceMaterialId": "it3180-mat-074",
+            "verification": {
+              "VERIFIED": 20,
+              "PROVISIONAL": 1,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 3
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3180-exam-20231-forms100",
+            "title": "Ôn tập tổng hợp IT3180 — MS Forms 100 câu (Kỳ 20231)",
+            "semester": "20231",
+            "sourceType": "ORIGINAL_QUIZ",
+            "completeness": "PARTIAL",
+            "expectedQuestionCount": 100,
+            "actualQuestionCount": 100,
+            "answerKeyStatus": "PARTIAL_KEY",
+            "sourceMaterialId": "it3180-mat-071",
+            "verification": {
+              "VERIFIED": 85,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 15
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3180-exam-20242-lms-ch01",
+            "title": "Quiz Kết thúc Chương 1 — Tổng quan về Công nghệ phần mềm (LMS 20242)",
+            "semester": "20242",
+            "sourceType": "ORIGINAL_QUIZ",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 20,
+            "actualQuestionCount": 20,
+            "answerKeyStatus": "COMPLETE_OFFICIAL",
+            "sourceMaterialId": "it3180-mat-064",
+            "verification": {
+              "VERIFIED": 20,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3180-exam-20242-lms-ch02",
+            "title": "Quiz Kết thúc Chương 2 — Vòng đời & Quy trình phát triển phần mềm (LMS 20242)",
+            "semester": "20242",
+            "sourceType": "ORIGINAL_QUIZ",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 20,
+            "actualQuestionCount": 20,
+            "answerKeyStatus": "COMPLETE_OFFICIAL",
+            "sourceMaterialId": "it3180-mat-064",
+            "verification": {
+              "VERIFIED": 20,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3180-exam-20242-lms-ch03",
+            "title": "Quiz Kết thúc Chương 3 — Phương pháp Agile & Scrum (LMS 20242)",
+            "semester": "20242",
+            "sourceType": "ORIGINAL_QUIZ",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 20,
+            "actualQuestionCount": 20,
+            "answerKeyStatus": "COMPLETE_OFFICIAL",
+            "sourceMaterialId": "it3180-mat-064",
+            "verification": {
+              "VERIFIED": 20,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3180-exam-20242-lms-ch04",
+            "title": "Quiz Kết thúc Chương 4 — Quản lý dự án phần mềm (LMS 20242)",
+            "semester": "20242",
+            "sourceType": "ORIGINAL_QUIZ",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 19,
+            "actualQuestionCount": 19,
+            "answerKeyStatus": "COMPLETE_OFFICIAL",
+            "sourceMaterialId": "it3180-mat-064",
+            "verification": {
+              "VERIFIED": 19,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3180-exam-20242-lms-ch05",
+            "title": "Quiz Kết thúc Chương 5 — Quản lý cấu hình phần mềm (LMS 20242)",
+            "semester": "20242",
+            "sourceType": "ORIGINAL_QUIZ",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 20,
+            "actualQuestionCount": 20,
+            "answerKeyStatus": "COMPLETE_OFFICIAL",
+            "sourceMaterialId": "it3180-mat-064",
+            "verification": {
+              "VERIFIED": 20,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3180-exam-20242-lms-ch06",
+            "title": "Quiz Kết thúc Chương 6 — Kỹ nghệ yêu cầu phần mềm (LMS 20242)",
+            "semester": "20242",
+            "sourceType": "ORIGINAL_QUIZ",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 21,
+            "actualQuestionCount": 20,
+            "answerKeyStatus": "MIXED",
+            "sourceMaterialId": "it3180-mat-064",
+            "verification": {
+              "VERIFIED": 19,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 1,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3180-exam-20242-lms-ch07",
+            "title": "Quiz Kết thúc Chương 7 — Thiết kế phần mềm & Giao diện người dùng (LMS 20242)",
+            "semester": "20242",
+            "sourceType": "ORIGINAL_QUIZ",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 20,
+            "actualQuestionCount": 20,
+            "answerKeyStatus": "COMPLETE_OFFICIAL",
+            "sourceMaterialId": "it3180-mat-064",
+            "verification": {
+              "VERIFIED": 20,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3180-exam-20242-lms-ch08",
+            "title": "Quiz Kết thúc Chương 8 — Xây dựng phần mềm (LMS 20242)",
+            "semester": "20242",
+            "sourceType": "ORIGINAL_QUIZ",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 20,
+            "actualQuestionCount": 20,
+            "answerKeyStatus": "COMPLETE_OFFICIAL",
+            "sourceMaterialId": "it3180-mat-064",
+            "verification": {
+              "VERIFIED": 20,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3180-exam-20242-lms-ch09",
+            "title": "Quiz Kết thúc Chương 9 — Đảm bảo chất lượng, Kiểm thử & Bảo trì phần mềm (LMS 20242)",
+            "semester": "20242",
+            "sourceType": "ORIGINAL_QUIZ",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 20,
+            "actualQuestionCount": 20,
+            "answerKeyStatus": "COMPLETE_OFFICIAL",
+            "sourceMaterialId": "it3180-mat-064",
+            "verification": {
+              "VERIFIED": 19,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 1,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          }
+        ]
+      },
+      "syllabus": {
+        "chaptersCount": 9,
+        "topicsCount": 23,
+        "topicsByPriority": {
+          "CORE": 18,
+          "IMPORTANT": 5,
+          "SUPPORTING": 0
+        },
+        "chapters": [
+          {
+            "id": "it3180-ch-01",
+            "order": 1,
+            "title": "Tổng quan về Công nghệ phần mềm",
+            "examWeightPercent": 5,
+            "topics": 2,
+            "lessons": 1,
+            "questions": 36,
+            "sourceQuestions": 36,
+            "generatedQuestions": 0,
+            "VERIFIED": 35,
+            "PROVISIONAL": 1,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 0,
+            "flashcards": 9,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3180-ch-02",
+            "order": 2,
+            "title": "Vòng đời & Quy trình phát triển phần mềm",
+            "examWeightPercent": 10,
+            "topics": 2,
+            "lessons": 2,
+            "questions": 71,
+            "sourceQuestions": 71,
+            "generatedQuestions": 0,
+            "VERIFIED": 70,
+            "PROVISIONAL": 1,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 0,
+            "flashcards": 9,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3180-ch-03",
+            "order": 3,
+            "title": "Phương pháp Agile & Scrum",
+            "examWeightPercent": 11,
+            "topics": 2,
+            "lessons": 2,
+            "questions": 66,
+            "sourceQuestions": 66,
+            "generatedQuestions": 0,
+            "VERIFIED": 65,
+            "PROVISIONAL": 0,
+            "CONFLICTING": 1,
+            "UNVERIFIED": 0,
+            "flashcards": 9,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3180-ch-04",
+            "order": 4,
+            "title": "Quản lý dự án phần mềm",
+            "examWeightPercent": 10,
+            "topics": 3,
+            "lessons": 2,
+            "questions": 50,
+            "sourceQuestions": 50,
+            "generatedQuestions": 0,
+            "VERIFIED": 48,
+            "PROVISIONAL": 0,
+            "CONFLICTING": 1,
+            "UNVERIFIED": 1,
+            "flashcards": 9,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3180-ch-05",
+            "order": 5,
+            "title": "Quản lý cấu hình phần mềm",
+            "examWeightPercent": 9,
+            "topics": 2,
+            "lessons": 1,
+            "questions": 84,
+            "sourceQuestions": 84,
+            "generatedQuestions": 0,
+            "VERIFIED": 81,
+            "PROVISIONAL": 2,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 1,
+            "flashcards": 9,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3180-ch-06",
+            "order": 6,
+            "title": "Kỹ nghệ yêu cầu phần mềm",
+            "examWeightPercent": 17,
+            "topics": 3,
+            "lessons": 3,
+            "questions": 129,
+            "sourceQuestions": 129,
+            "generatedQuestions": 0,
+            "VERIFIED": 112,
+            "PROVISIONAL": 2,
+            "CONFLICTING": 1,
+            "UNVERIFIED": 14,
+            "flashcards": 9,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3180-ch-07",
+            "order": 7,
+            "title": "Thiết kế phần mềm & Giao diện người dùng",
+            "examWeightPercent": 16,
+            "topics": 3,
+            "lessons": 2,
+            "questions": 125,
+            "sourceQuestions": 125,
+            "generatedQuestions": 0,
+            "VERIFIED": 112,
+            "PROVISIONAL": 5,
+            "CONFLICTING": 2,
+            "UNVERIFIED": 6,
+            "flashcards": 9,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3180-ch-08",
+            "order": 8,
+            "title": "Xây dựng phần mềm",
+            "examWeightPercent": 8,
+            "topics": 2,
+            "lessons": 1,
+            "questions": 54,
+            "sourceQuestions": 54,
+            "generatedQuestions": 0,
+            "VERIFIED": 54,
+            "PROVISIONAL": 0,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 0,
+            "flashcards": 9,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3180-ch-09",
+            "order": 9,
+            "title": "Đảm bảo chất lượng, Kiểm thử & Bảo trì phần mềm",
+            "examWeightPercent": 14,
+            "topics": 4,
+            "lessons": 2,
+            "questions": 108,
+            "sourceQuestions": 108,
+            "generatedQuestions": 0,
+            "VERIFIED": 106,
+            "PROVISIONAL": 0,
+            "CONFLICTING": 1,
+            "UNVERIFIED": 1,
+            "flashcards": 9,
+            "cheatSheetEntries": 0
+          }
+        ],
+        "gaps": {
+          "chaptersWithoutQuestions": [],
+          "chaptersWithoutLessons": [],
+          "topicsWithoutQuestions": []
+        }
+      },
+      "lessons": {
+        "count": 16,
+        "totalEstimatedMinutes": 555,
+        "objectives": 66,
+        "definitions": 87,
+        "keyPoints": 85,
+        "formulas": 12,
+        "examples": 18,
+        "workedCalculations": 8,
+        "comparisonTables": 29,
+        "diagrams": 18,
+        "commonMistakes": 50,
+        "mcqTraps": 46,
+        "selfCheckLinks": 48
+      },
+      "cheatsheets": {
+        "count": 3,
+        "groups": 16,
+        "entries": 39,
+        "highYieldEntries": 29,
+        "estimatedPrintPages": 8,
+        "byKind": {
+          "DEFINITION": 6,
+          "TERM": 4,
+          "PITFALL": 3,
+          "COMPARISON": 7,
+          "TIP": 5,
+          "FORMULA": 10,
+          "ALGORITHM": 2,
+          "DIAGRAM": 2
+        }
+      },
+      "flashcards": {
+        "count": 81,
+        "byKind": {
+          "CONCEPT": 23,
+          "CONFUSABLE": 25,
+          "TERM": 16,
+          "DIAGRAM": 10,
+          "FORMULA": 7
+        }
+      },
+      "contextsCount": 0,
+      "materialsCount": 83,
+      "materialsReferencedCount": 68,
+      "integrity": {
+        "totalSourceRefs": 2335,
+        "brokenSourceRefs": 0,
+        "withoutSourceRefNonGenerated": 0,
+        "examContaminations": 0,
+        "uniqueFiguresReferenced": 72,
+        "originalCropRefs": 112,
+        "derivativeFigureRefs": 0,
+        "missingFiguresCount": 0,
+        "missingFigures": []
+      },
+      "conflictingItems": [
+        {
+          "id": "it3180-q-m80-043",
+          "chapterId": "it3180-ch-09",
+          "stemPreview": "Thứ tự các bước để giải quyết bài toán kiểm thử hộp trắng với luồng điều khiển là",
+          "competingCount": 2,
+          "competingSummary": "it3180-mat-080 p.7 QCâu 43 (OFFICIAL_KEY) → [opt-d] vs it3180-mat-064 p.234 QCâu 10 (EMBEDDED_LMS_KEY) → [opt-b]"
+        },
+        {
+          "id": "it3180-q-m82-003",
+          "chapterId": "it3180-ch-07",
+          "stemPreview": "Trong quá trình phát triển phần mềm, giai đoạn thiết kế phần mềm có nghĩa là?",
+          "competingCount": 2,
+          "competingSummary": "Đề 2 20201 (it3180-mat-083, Câu 7, tô đỏ) + Slide C7.1 (it3180-mat-032, tr. 5) → [opt-a] vs Đề 1 20191 (it3180-mat-082, Câu 3, tô đỏ sinh viên) → [opt-d]"
+        },
+        {
+          "id": "it3180-q-m82-015",
+          "chapterId": "it3180-ch-07",
+          "stemPreview": "Điều gì trong các điều sau là phát biểu không đúng về thiết kế cấu trúc?",
+          "competingCount": 2,
+          "competingSummary": "Đề 1 20191 (it3180-mat-082, Câu 15, tô đỏ sinh viên) → [opt-b] vs Đề 2 20201 (it3180-mat-083, Câu 15, tô đỏ sinh viên) → [opt-d]"
+        },
+        {
+          "id": "it3180-q-m67-005",
+          "chapterId": "it3180-ch-04",
+          "stemPreview": "Chọn phát biểu đúng nhất về dự án:",
+          "competingCount": 2,
+          "competingSummary": "Khoanh mực đỏ trên đề + Slide C4.1 (it3180-mat-015, tr. 5) → [opt-a] vs Nút chọn xanh chưa chấm của sinh viên (it3180-mat-067, tr. 3) → [opt-d]"
+        },
+        {
+          "id": "it3180-q-m67-011",
+          "chapterId": "it3180-ch-03",
+          "stemPreview": "Trong mô hình Agile Scrum, đâu là vai trò của kĩ sư kiểm thử phần mềm?",
+          "competingCount": 2,
+          "competingSummary": "Scrum Guide & Slide C3.4 (it3180-mat-014, tr. 7) → [opt-b] vs Lựa chọn chưa chấm của sinh viên (it3180-mat-067, tr. 5) → [opt-d]"
+        },
+        {
+          "id": "it3180-q-lms-188",
+          "chapterId": "it3180-ch-06",
+          "stemPreview": "Trong sơ đồ use-case của UML, một usecase A bao gồm (includes) một usecase B có nghĩa là:",
+          "competingCount": 2,
+          "competingSummary": "Đề mẫu CK 20252 chính thức (Câu 8, AMC), IT4082E (Câu 51) & Slide C6.5 (tr.24) — Chuẩn UML 2.x → [opt-b] vs Khóa nhúng Moodle LMS 20242 (BL-IT3180 mat-064, BL-IT4082 mat-061 & GK mat-060) → [opt-c]"
+        }
+      ],
+      "unverifiedItems": [
+        {
+          "id": "it3180-q-m67-006",
+          "chapterId": "it3180-ch-06",
+          "stemPreview": "Phát biểu nào sau đây là đúng với biểu đồ lớp sau đây?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Câu sơ đồ lớp Tenant/Flat/Leasing Contract trong đề MOOC 20221 chưa công bố đáp án chính …"
+        },
+        {
+          "id": "it3180-q-m67-023",
+          "chapterId": "it3180-ch-07",
+          "stemPreview": "Khái niệm về thiết kế phần mềm:",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề MOOC 20221 không công bố đáp án chính thức; giữa 'Thiết kế chương trình, dữ liệu và gi…"
+        },
+        {
+          "id": "it3180-q-m67-034",
+          "chapterId": "it3180-ch-06",
+          "stemPreview": "Phát biểu nào sau đây là đúng với biểu đồ lớp sau đây",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Câu sơ đồ lớp A/A1/A2/B trong đề MOOC 20221 chưa công bố đáp án chính thức và không có bả…"
+        },
+        {
+          "id": "it3180-q-m67-036",
+          "chapterId": "it3180-ch-06",
+          "stemPreview": "Hãy mô hình hoá tình huống sau đây bằng biểu đồ UML usecase (2.0): *A mother cooks dinner toge…",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Câu 4 phương án ảnh UML Use Case ('mother cooks dinner'): cả hai bản xuất LMS (mat-064 tr…"
+        },
+        {
+          "id": "it3180-q-m67-040",
+          "chapterId": "it3180-ch-05",
+          "stemPreview": "Sự cần thiết của QL cấu hình phần mềm:",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề MOOC 20221 ẩn kết quả chấm; chưa có khóa LMS/slide khớp nguyên văn giữa kiểm soát mọi …"
+        },
+        {
+          "id": "it3180-q-m74-010",
+          "chapterId": "it3180-ch-04",
+          "stemPreview": "Rủi ro của quá trình phát triển phần mềm đến từ việc.......",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề thi thử MOOC 20221 ẩn kết quả chấm và chưa có bản khớp nguyên văn trong ngân hàng LMS …"
+        },
+        {
+          "id": "it3180-q-m74-012",
+          "chapterId": "it3180-ch-09",
+          "stemPreview": "Kỹ thuật kiểm thử dựa trên bao phủ các câu lệnh mã nguồn cho phép kiểm chứng được tất cả mọi c…",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Câu Đúng/Sai trên đề thi thử MOOC không công bố khóa gốc; cần phân biệt giữa định nghĩa b…"
+        },
+        {
+          "id": "it3180-q-m74-014",
+          "chapterId": "it3180-ch-07",
+          "stemPreview": "Đâu là mô tả đúng về qui trình đánh giá giao diện người dùng?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề thi thử MOOC 20221 không công bố khóa chấm; các phương án về đánh giá UI lặp/theo giai…"
+        },
+        {
+          "id": "it3180-q-f71-006",
+          "chapterId": "it3180-ch-06",
+          "stemPreview": "Hình sau thuộc loại biểu đồ nào trong UML?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Ảnh biểu đồ UML có trong PDF gốc (mat-071 tr.4, 527x320) nhưng chưa được crop sang public…"
+        },
+        {
+          "id": "it3180-q-f71-009",
+          "chapterId": "it3180-ch-06",
+          "stemPreview": "Hình sau thuộc loại biểu đồ nào trong UML?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Ảnh biểu đồ UML có trong PDF gốc (mat-071 tr.6, 726x332) nhưng chưa được crop sang public…"
+        },
+        {
+          "id": "it3180-q-f71-012",
+          "chapterId": "it3180-ch-06",
+          "stemPreview": "Hình sau thuộc loại biểu đồ nào trong UML?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Ảnh biểu đồ UML không được tải/nhúng trong bản in PDF gốc (mat-071 tr.7, 0 ảnh). Dù bản n…"
+        },
+        {
+          "id": "it3180-q-f71-023",
+          "chapterId": "it3180-ch-07",
+          "stemPreview": "Các minh họa (mockup) của 3 màn hình trong một ứng dụng sau mắc phải lỗi thiết kế giao diện nà…",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Ảnh 3 mockup màn hình giao diện không được tải/nhúng trong bản in PDF gốc (mat-071 tr.12,…"
+        },
+        {
+          "id": "it3180-q-f71-036",
+          "chapterId": "it3180-ch-07",
+          "stemPreview": "Kiểu liên kết nào được thể hiện trong sơ đồ lớp sau?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Ảnh sơ đồ lớp UML không được tải/nhúng trong bản in PDF gốc (mat-071 tr.17, 0 ảnh). Dù bả…"
+        },
+        {
+          "id": "it3180-q-f71-037",
+          "chapterId": "it3180-ch-06",
+          "stemPreview": "Lựa chọn nào sau đây KHÔNG được ngụ ý bởi sơ đồ lớp được đưa ra dưới đây?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Ảnh sơ đồ lớp UML không được tải/nhúng trong bản in PDF gốc (mat-071 tr.17, 0 ảnh). Dù bả…"
+        },
+        {
+          "id": "it3180-q-f71-052",
+          "chapterId": "it3180-ch-07",
+          "stemPreview": "Minh họa thiết kế nhập dữ liệu trên màn hình trong một ứng dụng di động sau mắc phải lỗi thiết…",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Ảnh minh họa màn hình di động không được tải/nhúng trong bản in PDF gốc (mat-071 tr.24, 0…"
+        },
+        {
+          "id": "it3180-q-f71-054",
+          "chapterId": "it3180-ch-06",
+          "stemPreview": "Cho biết ký hiệu trong hình biểu diễn cho quan hệ nào?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Ảnh ký hiệu quan hệ UML không được tải/nhúng trong bản in PDF gốc (mat-071 tr.25, 0 ảnh).…"
+        },
+        {
+          "id": "it3180-q-f71-059",
+          "chapterId": "it3180-ch-06",
+          "stemPreview": "Biểu đồ Lớp UML nào sau đây mô hình hóa chính xác nhất cho phát biểu: \"A Person keeps animals …",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Lưới 4 ảnh biểu đồ lớp UML (Option 1–4) không được tải/nhúng trong bản in PDF gốc (mat-07…"
+        },
+        {
+          "id": "it3180-q-f71-068",
+          "chapterId": "it3180-ch-06",
+          "stemPreview": "Hình sau thuộc loại biểu đồ nào trong UML?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Ảnh biểu đồ UML không được tải/nhúng trong bản in PDF gốc (mat-071 tr.31, 0 ảnh). Dù bản …"
+        },
+        {
+          "id": "it3180-q-f71-079",
+          "chapterId": "it3180-ch-06",
+          "stemPreview": "Hình sau thuộc loại biểu đồ nào trong UML?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Ảnh biểu đồ UML không được tải/nhúng trong bản in PDF gốc (mat-071 tr.36, 0 ảnh). Dù bản …"
+        },
+        {
+          "id": "it3180-q-f71-081",
+          "chapterId": "it3180-ch-06",
+          "stemPreview": "Ký hiệu sau được sử dụng trong biểu đồ UML nào?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Ảnh ký hiệu UML không được tải/nhúng trong bản in PDF gốc (mat-071 tr.37, 0 ảnh). Dù bản …"
+        },
+        {
+          "id": "it3180-q-f71-085",
+          "chapterId": "it3180-ch-06",
+          "stemPreview": "Hình sau thuộc loại biểu đồ nào trong UML?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Ảnh biểu đồ UML không được tải/nhúng trong bản in PDF gốc (mat-071 tr.39, 0 ảnh). Dù bản …"
+        },
+        {
+          "id": "it3180-q-f71-090",
+          "chapterId": "it3180-ch-07",
+          "stemPreview": "Minh họa màn hình trong một ứng dụng sau mắc phải lỗi thiết kế giao diện nào?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Ảnh minh họa màn hình giao diện không được tải/nhúng trong bản in PDF gốc (mat-071 tr.41,…"
+        },
+        {
+          "id": "it3180-q-f71-100",
+          "chapterId": "it3180-ch-06",
+          "stemPreview": "Hình sau thuộc loại biểu đồ nào trong UML?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Ảnh biểu đồ UML không được tải/nhúng trong bản in PDF gốc (mat-071 tr.45, 0 ảnh). Dù bản …"
+        }
+      ],
+      "multiExamTopItems": [
+        {
+          "id": "it3180-q-m63-012",
+          "chapterId": "it3180-ch-08",
+          "examCount": 4,
+          "examIds": [
+            "it3180-exam-20221-kip31-final",
+            "it3180-exam-20221-mock",
+            "it3180-exam-20242-lms-ch08",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Lựa chọn nào sau đây không phải là một quy tắc cơ bản của phong cách lập trình tốt?"
+        },
+        {
+          "id": "it3180-q-m63-013",
+          "chapterId": "it3180-ch-06",
+          "examCount": 3,
+          "examIds": [
+            "it3180-exam-20221-kip31-final",
+            "it3180-exam-20221-mock",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Mục tiêu của bước phân tích yêu cầu trong quy trình xây dựng phần mềm là:"
+        },
+        {
+          "id": "it3180-q-m63-015",
+          "chapterId": "it3180-ch-01",
+          "examCount": 3,
+          "examIds": [
+            "it3180-exam-20221-kip31-final",
+            "it3180-exam-20221-mock",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Trong các liệt kê sau, liệt kê nào chỉ chứa các ứng dụng hệ thống?"
+        },
+        {
+          "id": "it3180-q-m63-048",
+          "chapterId": "it3180-ch-08",
+          "examCount": 3,
+          "examIds": [
+            "it3180-exam-20221-kip31-final",
+            "it3180-exam-20242-lms-ch08",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Lựa chọn nào sau đây không phải là một mục tiêu của việc xây dựng phần mềm?"
+        },
+        {
+          "id": "it3180-q-m67-010",
+          "chapterId": "it3180-ch-02",
+          "examCount": 3,
+          "examIds": [
+            "it3180-exam-20221-kip31-final",
+            "it3180-exam-20221-mock",
+            "it3180-exam-20242-lms-ch03"
+          ],
+          "stemPreview": "Mô hình phần mềm nào sau đây nên được lựa chọn nếu đội phát triển có ít kinh nghiệm …"
+        },
+        {
+          "id": "it3180-q-m67-030",
+          "chapterId": "it3180-ch-06",
+          "examCount": 3,
+          "examIds": [
+            "it3180-exam-20221-kip31-final",
+            "it3180-exam-20221-mock",
+            "it3180-exam-20242-lms-ch03"
+          ],
+          "stemPreview": "Hai mô hình phần mềm cho phép các yêu cầu phần mềm chưa cần xác định rõ ràng ở các g…"
+        },
+        {
+          "id": "it3180-q-f71-014",
+          "chapterId": "it3180-ch-06",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20231-forms100",
+            "it3180-exam-20242-lms-ch07"
+          ],
+          "stemPreview": "Hoàn chỉnh phát biểu sau: \"...... là cách biểu diễn tốt để mô tả hành vi của một số …"
+        },
+        {
+          "id": "it3180-q-lms-018",
+          "chapterId": "it3180-ch-01",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20242-lms-ch01",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Phát biểu nào sau đây không phải là đặc trưng cho một sản phẩm phần mềm?"
+        },
+        {
+          "id": "it3180-q-lms-071",
+          "chapterId": "it3180-ch-03",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20221-mock",
+            "it3180-exam-20242-lms-ch03"
+          ],
+          "stemPreview": "Phát biểu nào sau đây đúng về Scrum Master trong mô hình Agile Scrum khi phát triển …"
+        },
+        {
+          "id": "it3180-q-lms-082",
+          "chapterId": "it3180-ch-03",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20242-lms-ch03",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Hình vẽ sau mô tả loại mô hình chế thử nào?"
+        },
+        {
+          "id": "it3180-q-lms-083",
+          "chapterId": "it3180-ch-03",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20242-lms-ch03",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Thế nào là một mẫu thử?"
+        },
+        {
+          "id": "it3180-q-lms-155",
+          "chapterId": "it3180-ch-06",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20242-lms-ch06",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Một trong các đầu ra của bước phát hiện yêu cầu phần mềm?"
+        },
+        {
+          "id": "it3180-q-lms-163",
+          "chapterId": "it3180-ch-06",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20221-mock",
+            "it3180-exam-20242-lms-ch06"
+          ],
+          "stemPreview": "Trong lược đồ DFDs, các tương tác giữa người dùng với hệ thống được biểu thị bằng:"
+        },
+        {
+          "id": "it3180-q-lms-187",
+          "chapterId": "it3180-ch-06",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20221-mock",
+            "it3180-exam-20242-lms-ch06"
+          ],
+          "stemPreview": "Đâu là bước đầu tiên trong quá trình phân tích yêu cầu phần mềm?"
+        },
+        {
+          "id": "it3180-q-lms-248",
+          "chapterId": "it3180-ch-07",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20231-forms100",
+            "it3180-exam-20242-lms-ch07"
+          ],
+          "stemPreview": "Những nguyên lý thiết kế giao diện cho phép người dùng ít phải ghi nhớ?"
+        },
+        {
+          "id": "it3180-q-lms-252",
+          "chapterId": "it3180-ch-07",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20231-forms100",
+            "it3180-exam-20242-lms-ch07"
+          ],
+          "stemPreview": "Việc đo “độ mạnh” của sự kết nối giữa hai thành phần hệ thống được biết như là?"
+        },
+        {
+          "id": "it3180-q-m63-001",
+          "chapterId": "it3180-ch-09",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20221-mock",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Một hoạt động cho phép kiểm tra xem liệu chúng ta đã phát triển một sản phẩm đúng ha…"
+        },
+        {
+          "id": "it3180-q-m63-005",
+          "chapterId": "it3180-ch-03",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20221-kip31-final",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Mục đích của lược đồ Burndown Chart là gì?"
+        },
+        {
+          "id": "it3180-q-m63-007",
+          "chapterId": "it3180-ch-04",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20221-kip31-final",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Trong những vấn đề sau, vấn đề nào không thuộc phạm vi quản trị dự án?"
+        },
+        {
+          "id": "it3180-q-m63-009",
+          "chapterId": "it3180-ch-08",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20221-kip31-final",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Lựa chọn nào là quá trình cải thiện mã nguồn mà không cần viết thêm các chức năng mớ…"
+        },
+        {
+          "id": "it3180-q-m63-010",
+          "chapterId": "it3180-ch-09",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20221-kip31-final",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Kiểm thử được thực hiện bằng cách xác thực mã nguồn được gọi là gì?."
+        },
+        {
+          "id": "it3180-q-m63-014",
+          "chapterId": "it3180-ch-09",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20221-kip31-final",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Thực hiện kiểm thử lại toàn bộ hệ thống phần mềm sau khi một thay đổi được tạo ra đư…"
+        },
+        {
+          "id": "it3180-q-m63-019",
+          "chapterId": "it3180-ch-07",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20221-kip31-final",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Hình ảnh sau đây mô tả kiến trúc đơn giản của một hệ điều hành, hãy cho biết hình ản…"
+        },
+        {
+          "id": "it3180-q-m63-021",
+          "chapterId": "it3180-ch-08",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20242-lms-ch08",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Lợi ích của việc rà soát mã nguồn?"
+        },
+        {
+          "id": "it3180-q-m63-026",
+          "chapterId": "it3180-ch-07",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20221-mock",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Các kết quả trong giai đoạn thiết kế biểu diễn một bức tranh hoàn chỉnh của phần mềm…"
+        }
+      ],
+      "materialUsage": [
+        {
+          "materialId": "it3180-mat-001",
+          "displayTitle": "IT3180 — Slide Pr01: Hướng dẫn bài tập:Giới thiệu một số tài liệu trong quy trình phát triển phần mềm",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 19,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-002",
+          "displayTitle": "IT3180 — Slide Pr02: Hướng dẫn bài tập:Lập bảng quản lý theo mô hình Agile",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 23,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-003",
+          "displayTitle": "IT3180 — Slide 0101: Khái niệm và các đặc trưng của phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 15,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-004",
+          "displayTitle": "IT3180 — Slide 0102: Các khái niệm trong Công nghệ phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 21,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-005",
+          "displayTitle": "IT3180 — Slide 0103: Vai trò của Công nghệ phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 18,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-006",
+          "displayTitle": "IT3180 — Slide 0104: Các vấn đề trong Công nghệ phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 21,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-007",
+          "displayTitle": "IT3180 — Slide 0201: Tổng quan vòng đời phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 22,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-008",
+          "displayTitle": "IT3180 — Slide 0202: Tổng quan về quy trình phát triển phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 21,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-009",
+          "displayTitle": "IT3180 — Slide 0203: Một số mô hình phát triển phần mềm phổ biến",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 24,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-010",
+          "displayTitle": "IT3180 — Slide 0204: Hướng dẫn bài tập:Ứng dụng quy trình phần mềm trong thực tế",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 18,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-011",
+          "displayTitle": "IT3180 — Slide 0301: Tổng quan về phương pháp Agile",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 19,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-012",
+          "displayTitle": "IT3180 — Slide 0302: Các nguyên lý, nguyên tắc cơ bản của Agile",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 19,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-013",
+          "displayTitle": "IT3180 — Slide 0303: Ưu- nhược điểm của phương pháp Agile",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 22,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-014",
+          "displayTitle": "IT3180 — Slide 0304: Giới thiệu về Scrum",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 25,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-015",
+          "displayTitle": "IT3180 — Slide 0401: Tổng quan về quản lý dự án phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 23,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-016",
+          "displayTitle": "IT3180 — Slide 0402: Các quy trình quản lý dự án phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 19,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-017",
+          "displayTitle": "IT3180 — Slide 0403: Hướng dẫn bài tập:Lập kế hoạch dự án phần mềm",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 29,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-018",
+          "displayTitle": "IT3180 — Slide 0404: Quản lý rủi ro dự án phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 23,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-019",
+          "displayTitle": "IT3180 — Slide 0501: Khái niệm quản lý cấu hình phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 28,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-020",
+          "displayTitle": "IT3180 — Slide 0502: Quy trình quản lý cấu hình phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 19,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-021",
+          "displayTitle": "IT3180 — Slide 0503: Quản lý phiên bản",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 26,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-022",
+          "displayTitle": "IT3180 — Slide 0504: Hướng dẫn bài tập:Quản lý phiên bản với hệ thống Git",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 23,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-023",
+          "displayTitle": "IT3180 — Slide 0601: Yêu cầu phần mềm – Khái niệm, phân loại",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 27,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-024",
+          "displayTitle": "IT3180 — Slide 0602: Quy trình phân tích yêu cầu phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 26,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-025",
+          "displayTitle": "IT3180 — Slide 0603: Tổng quan về mô hình hóa trong phát triển phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 29,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-026",
+          "displayTitle": "IT3180 — Slide 0604: Các công cụ mô hình hoá yêu cầu phần mềm (Phần 1)",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 26,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-027",
+          "displayTitle": "IT3180 — Slide 0605: Các công cụ mô hình hoá yêu cầu phần mềm (Phần 2)",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 31,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-028",
+          "displayTitle": "IT3180 — Slide 0606: Các công cụ mô hình hoá yêu cầu phần mềm (Phần 3)",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 22,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-029",
+          "displayTitle": "IT3180 — Slide 0607: Hướng dẫn bài tập:Mô hình hoá yêu cầu phần mềm – UC1",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 29,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-030",
+          "displayTitle": "IT3180 — Slide 0608: Hướng dẫn bài tập:Mô hình hoá yêu cầu phần mềm – UC2",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 28,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-031",
+          "displayTitle": "IT3180 — Slide 0609: Hướng dẫn bài tập: Mô hình hoá yêu cầu phần mềm – Activity Diagram",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 18,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-032",
+          "displayTitle": "IT3180 — Slide 0701: Tổng quan về thiết kế phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 21,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-033",
+          "displayTitle": "IT3180 — Slide 0702: Các khái niệm trong thiết kế phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 30,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-034",
+          "displayTitle": "IT3180 — Slide 0703: Thiết kế kiến trúc và thiết kế chi tiết",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 29,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-035",
+          "displayTitle": "IT3180 — Slide 0704: Hướng dẫn bài tập:Thiết kế phần mềm",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 20,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "NOT_YET_EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-036",
+          "displayTitle": "IT3180 — Slide 0705: Tổng quan về thiết kế giao diện người dùng",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 26,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-037",
+          "displayTitle": "IT3180 — Slide 0706: Hướng dẫn bài tập:Xác định bối cảnh và yêu cầu sử dụng",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 23,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-038",
+          "displayTitle": "IT3180 — Slide 0707: Thiết kế nội dung và kết xuất nội dung",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 26,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-039",
+          "displayTitle": "IT3180 — Slide 0708: Thiết kế điều hướng và hỗ trợ tương tác",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 21,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-040",
+          "displayTitle": "IT3180 — Slide 0801: Các khái niệm trong xây dựng phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 15,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-041",
+          "displayTitle": "IT3180 — Slide 0802: Phong cách lập trình",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 25,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-042",
+          "displayTitle": "IT3180 — Slide 0803: Tái cấu trúc mã nguồn",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 23,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 1,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-043",
+          "displayTitle": "IT3180 — Slide 0804: Hướng dẫn bài tập:Xây dựng phần mềm",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 18,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "NOT_YET_EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-044",
+          "displayTitle": "IT3180 — Slide 0901: Các khái niệm cơ bản về đảm bảo chất lượng phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 19,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-045",
+          "displayTitle": "IT3180 — Slide 0902: Phương pháp kiểm thử hộp trắng (phần 1)",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 23,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-046",
+          "displayTitle": "IT3180 — Slide 0903: Phương pháp kiểm thử hộp trắng (phần 2)",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 23,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-047",
+          "displayTitle": "IT3180 — Slide 0904: Hướng dẫn bài tập: Phương pháp kiểm thử hộp trắng",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 28,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-048",
+          "displayTitle": "IT3180 — Slide 0905: Phương pháp kiểm thử hộp đen",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 24,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-049",
+          "displayTitle": "IT3180 — Slide 0906: Hướng dẫn bài tập: Phương pháp kiểm thử hộp đen",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 19,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-050",
+          "displayTitle": "IT3180 — Slide 0907: Quy trình đảm bảo chất lượng phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 21,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-051",
+          "displayTitle": "IT3180 — Slide 0908: Bảo trì phần mềm",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 22,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-052",
+          "displayTitle": "IT3180 — Slide Pr05: Hướng dẫn bài tập: Kỹ nghệ yêu cầu phần mềm (Phần 1)",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 22,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-053",
+          "displayTitle": "IT3180 — Slide Pr06: Hướng dẫn bài tập: Kỹ nghệ yêu cầu phần mềm (Phần 2)",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 25,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-054",
+          "displayTitle": "IT3180 — Slide Pr07: Hướng dẫn bài tập:Thiết kế kiến trúc và thiết kế chi tiết",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 21,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-055",
+          "displayTitle": "IT3180 — Slide Pr08: Hướng dẫn bài tập:Tạo mẫu thử",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 33,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-056",
+          "displayTitle": "IT3180 — Slide Pr09: Hướng dẫn bài tập: Biểu đồ lớp chi tiết",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 16,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-057",
+          "displayTitle": "IT3180 — Slide Pr10: Hướng dẫn bài tập: Xây dựng quy ước mã nguồn & phong cách lập trình",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 22,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-058",
+          "displayTitle": "IT3180 — Slide Pr11: Hướng dẫn bài tập: Kiểm thử phần mềm (phần 1)",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 28,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-059",
+          "displayTitle": "IT3180 — Slide Pr12: Hướng dẫn bài tập: Kiểm thử phần mềm (Phần 2)",
+          "classification": "EXERCISE_OR_LAB",
+          "priority": "P2_SLIDE",
+          "pageCount": 34,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-060",
+          "displayTitle": "IT4082/IT3180 — Kiểm tra giữa kì 20242 (LMS Attempt review, 30 câu)",
+          "classification": "MIDTERM_EXAM",
+          "priority": "P1_QUIZ",
+          "pageCount": 12,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 29,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-061",
+          "displayTitle": "IT4082/IT3180 — Tổng hợp Quiz LMS kì 20242 (41 quiz, 254 trang)",
+          "classification": "LMS_QUIZ",
+          "priority": "P1_QUIZ",
+          "pageCount": 254,
+          "textLayerStatus": "PARTIAL_TEXT",
+          "extractionStatus": "PARTIALLY_EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 320,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-062",
+          "displayTitle": "IT3180 — Tổng hợp ảnh chụp Quiz có đáp án (35 trang)",
+          "classification": "LMS_QUIZ",
+          "priority": "P1_QUIZ",
+          "pageCount": 35,
+          "textLayerStatus": "SCANNED_IMAGE_ONLY",
+          "extractionStatus": "NOT_YET_EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-063",
+          "displayTitle": "IT4082/IT3180 — Quiz kiểm tra cuối kì LMS 20242 (50 câu)",
+          "classification": "LMS_QUIZ",
+          "priority": "P1_QUIZ",
+          "pageCount": 20,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 42,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3180-mat-064",
+          "displayTitle": "IT3180 — Đáp án Quiz LMS hàng tuần (42 quiz, 275 trang — bản gốc)",
+          "classification": "QUIZ_ANSWER_KEY",
+          "priority": "P1_QUIZ",
+          "pageCount": 275,
+          "textLayerStatus": "PARTIAL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 348,
+          "referencedByLessons": 0,
+          "referencedByExams": 9
+        },
+        {
+          "materialId": "it3180-mat-065",
+          "displayTitle": "IT3180 — Đề thi cuối kì 20191 Đề 1 + 20201 Đề 2 (bản gộp 7 trang)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 7,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "NEAR_DUPLICATE_SKIPPED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-066",
+          "displayTitle": "IT3180 — Đề thi cuối kì 20211 (trắc nghiệm ảnh + tự luận)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 25,
+          "textLayerStatus": "PARTIAL_TEXT",
+          "extractionStatus": "NOT_YET_EXTRACTED",
+          "publicationStatus": "HOLD_PRIVACY",
+          "piiStatus": "REDACTION_REQUIRED",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-067",
+          "displayTitle": "IT3180 — Đề thi cuối kì 20221 (kíp 3.1, MOOC daotao.ai)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 19,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 44,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3180-mat-068",
+          "displayTitle": "IT3180 — Đề thi giữa kì 20231 (lớp 144913, tiếng Anh)",
+          "classification": "MIDTERM_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 7,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "PARTIALLY_EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-069",
+          "displayTitle": "IT4082/IT3180 — Kiểm tra giữa kì 20242 (bản trùng lặp của it3180-mat-060)",
+          "classification": "MIDTERM_EXAM",
+          "priority": "P1_QUIZ",
+          "pageCount": 12,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "DUPLICATE_ALIAS",
+          "publicationStatus": "DUPLICATE_ALIAS",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-070",
+          "displayTitle": "IT3180 — Đề thi cuối kì 20231 phần tự luận (ảnh chụp 18/01/2024)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 2,
+          "textLayerStatus": "SCANNED_IMAGE_ONLY",
+          "extractionStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-071",
+          "displayTitle": "IT3180 — Quiz ôn tập tổng hợp 100 câu kì 20231 (100/100 điểm)",
+          "classification": "QUIZ_ANSWER_KEY",
+          "priority": "P1_QUIZ",
+          "pageCount": 103,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 100,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3180-mat-072",
+          "displayTitle": "IT3180 — Quiz cô Mai Anh (Google Form/Quilgo + 30 câu slide Use Case)",
+          "classification": "LMS_QUIZ",
+          "priority": "P1_QUIZ",
+          "pageCount": 61,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "NOT_YET_EXTRACTED",
+          "publicationStatus": "HOLD_PRIVACY",
+          "piiStatus": "REDACTION_REQUIRED",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-073",
+          "displayTitle": "IT3180 — Quiz LMS hàng tuần (bản nén iLovePDF của it3180-mat-064)",
+          "classification": "QUIZ_ANSWER_KEY",
+          "priority": "P1_QUIZ",
+          "pageCount": 275,
+          "textLayerStatus": "PARTIAL_TEXT",
+          "extractionStatus": "NEAR_DUPLICATE_SKIPPED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-074",
+          "displayTitle": "IT3180 — Đề thi thử kì 20221 (MOOC daotao.ai)",
+          "classification": "SAMPLE_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 22,
+          "textLayerStatus": "PARTIAL_TEXT",
+          "extractionStatus": "PARTIALLY_EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 24,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3180-mat-075",
+          "displayTitle": "IT3180 — Bộ câu hỏi ôn tập cuối kì 20252 (ảnh chụp MS Forms, 88 trang)",
+          "classification": "SAMPLE_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 88,
+          "textLayerStatus": "SCANNED_IMAGE_ONLY",
+          "extractionStatus": "NOT_YET_EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-076",
+          "displayTitle": "IT4082E/IT3180 — Đề ôn tập trắc nghiệm 94 câu (bản Corrected có đáp án)",
+          "classification": "SAMPLE_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 16,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 94,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3180-mat-077",
+          "displayTitle": "IT3180 — Đề ôn tập tự luận Case Study (20242, LuaTeX)",
+          "classification": "SAMPLE_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 5,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-078",
+          "displayTitle": "IT4082/IT3180 — Đáp án & barem tự luận cuối kì 20242 (Kíp 5)",
+          "classification": "ANSWER_KEY",
+          "priority": "P0_EXAM",
+          "pageCount": 3,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+          "publicationStatus": "HOLD_PRIVACY",
+          "piiStatus": "REDACTION_REQUIRED",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-079",
+          "displayTitle": "IT3180 — Đáp án & barem tự luận cuối kì 20251 (Kíp 3, bản ảnh)",
+          "classification": "ANSWER_KEY",
+          "priority": "P0_EXAM",
+          "pageCount": 3,
+          "textLayerStatus": "SCANNED_IMAGE_ONLY",
+          "extractionStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-080",
+          "displayTitle": "IT3180 — Đề mẫu cuối kì 20252 (Mã đề A-32, 54 câu)",
+          "classification": "SAMPLE_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 10,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 54,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3180-mat-081",
+          "displayTitle": "IT3180 — Tổng hợp đề thi cuối kì 20191 Đề 1 + 20201 Đề 2 (7 trang)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 7,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "NEAR_DUPLICATE_SKIPPED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3180-mat-082",
+          "displayTitle": "IT3180 — Đề thi cuối kì 20191 Đề 1 (13/01/2020, bản gốc 4 trang)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 4,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 20,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3180-mat-083",
+          "displayTitle": "IT3180 — Đề thi cuối kì 20201 Đề 2 (bản gốc 3 trang)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 3,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 20,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        }
+      ]
+    },
+    "it3120": {
+      "subjectId": "it3120",
+      "courseCode": "IT3120",
+      "nameVi": "Phân tích & Thiết kế Hệ thống",
+      "nameEn": "Systems Analysis & Design",
+      "packPresent": true,
+      "packVersion": "1.0.0",
+      "updatedAt": "2026-12-08T21:40:40Z",
+      "ledger": {
+        "present": true,
+        "totalFiles": 38,
+        "uniqueFiles": 38,
+        "duplicateAliases": 0,
+        "totalPages": 801,
+        "uniquePages": 801,
+        "totalEstimatedOcrPages": 63,
+        "byPriority": {
+          "P4_ADMIN": 2,
+          "P2_SLIDE": 12,
+          "P0_EXAM": 22,
+          "P1_QUIZ": 2
+        },
+        "byClassification": {
+          "SYLLABUS_OR_ADMIN": 2,
+          "SLIDE": 12,
+          "ORIGINAL_FINAL_EXAM": 15,
+          "MIDTERM_EXAM": 1,
+          "SAMPLE_EXAM": 7,
+          "LMS_QUIZ": 1
+        },
+        "byTextLayerStatus": {
+          "FULL_TEXT": 33,
+          "NON_PDF": 1,
+          "PARTIAL_TEXT": 3,
+          "SCANNED_IMAGE_ONLY": 1
+        },
+        "byExtractionStatus": {
+          "ADMIN_OR_SYLLABUS": 2,
+          "EXTRACTED": 23,
+          "PARTIALLY_EXTRACTED": 6,
+          "NEAR_DUPLICATE_SKIPPED": 2,
+          "ESSAY_OR_RUBRIC_REFERENCE": 5
+        },
+        "byPiiStatus": {
+          "REDACTION_REQUIRED": 3,
+          "CLEAN": 29,
+          "NEEDS_MANUAL_REVIEW": 6
+        }
+      },
+      "publication": {
+        "source": "PUBLICATION-MANIFEST.json",
+        "totalEntries": 38,
+        "byStatus": {
+          "HOLD_PRIVACY": 3,
+          "PENDING_OWNER_REVIEW": 35
+        },
+        "byPiiStatus": {
+          "REDACTION_REQUIRED": 3,
+          "CLEAN": 29,
+          "NEEDS_MANUAL_REVIEW": 6
+        },
+        "approvedCount": 0,
+        "heldCount": 3,
+        "pendingCount": 35
+      },
+      "questions": {
+        "uniqueTotal": 322,
+        "sourceBacked": 317,
+        "generatedPractice": 5,
+        "sourceBackedRatioPct": 98.45,
+        "verifiedRatioPct": 40.68,
+        "autoGradableVerified": 131,
+        "provisionalSeparate": 136,
+        "nonAutoGradable": 55,
+        "byVerification": {
+          "VERIFIED": 131,
+          "PROVISIONAL": 136,
+          "CONFLICTING": 11,
+          "UNVERIFIED": 44
+        },
+        "bySourceType": {
+          "ORIGINAL_FINAL_EXAM": 183,
+          "ORIGINAL_QUIZ": 88,
+          "ORIGINAL_OTHER_SOURCE": 46,
+          "ADAPTED_SOURCE": 0,
+          "GENERATED_PRACTICE": 5
+        },
+        "byQuestionType": {
+          "single_choice": 280,
+          "multiple_choice": 42,
+          "true_false": 0
+        },
+        "byDifficulty": {
+          "FOUNDATION": 46,
+          "STANDARD": 260,
+          "ADVANCED": 16,
+          "UNCLASSIFIED": 0
+        },
+        "byAnswerBasis": {
+          "EMBEDDED_LMS_KEY": 90,
+          "OFFICIAL_KEY": 36,
+          "COMMUNITY_OR_STUDENT_KEY": 136,
+          "NO_KEY_AVAILABLE": 44,
+          "CONFLICTING_SOURCES": 11,
+          "LECTURER_SLIDE_PROOF": 5
+        },
+        "scriptVerifiedCount": 0,
+        "pedagogy": {
+          "withFullOptionExplanations": 322,
+          "withCalculationSteps": 0,
+          "withCommonPitfalls": 322,
+          "withKeyTakeaway": 322,
+          "byHintCount": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 322
+          },
+          "withRelatedLessons": 322,
+          "withFigures": 115,
+          "withTableData": 0,
+          "withCodeBlock": 0,
+          "withKatex": 2,
+          "withSharedContext": 0
+        },
+        "deduplication": {
+          "rawExamAppearances": 307,
+          "multiExamUniqueQuestions": 34,
+          "mergedDuplicateAppearances": 36
+        }
+      },
+      "exams": {
+        "total": 18,
+        "byCompleteness": {
+          "COMPLETE": 11,
+          "PARTIAL": 5,
+          "EXCERPT": 2
+        },
+        "bySourceType": {
+          "ORIGINAL_FINAL_EXAM": 11,
+          "SAMPLE_EXAM": 7,
+          "ORIGINAL_QUIZ": 0
+        },
+        "byKeyStatus": {
+          "COMPLETE_OFFICIAL": 7,
+          "MIXED": 5,
+          "PARTIAL_KEY": 1,
+          "NO_KEY": 4,
+          "COMMUNITY_KEY": 1
+        },
+        "items": [
+          {
+            "id": "it3120-exam-20251-final",
+            "title": "Đề thi cuối kỳ IT3120 — Kỳ 20251 (Phần trắc nghiệm 4.00/4.00)",
+            "semester": "20251",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "PARTIAL",
+            "expectedQuestionCount": 16,
+            "actualQuestionCount": 11,
+            "answerKeyStatus": "COMPLETE_OFFICIAL",
+            "sourceMaterialId": "it3120-mat-027",
+            "verification": {
+              "VERIFIED": 11,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3120-exam-20242-kip3",
+            "title": "Đề thi cuối kỳ IT3120 — Kỳ 20242 (Kíp 3)",
+            "semester": "20242",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 20,
+            "actualQuestionCount": 20,
+            "answerKeyStatus": "COMPLETE_OFFICIAL",
+            "sourceMaterialId": "it3120-mat-026",
+            "verification": {
+              "VERIFIED": 20,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3120-exam-20242-kip4",
+            "title": "Đề thi cuối kỳ IT3120 — Kỳ 20242 (Kíp 4)",
+            "semester": "20242",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 20,
+            "actualQuestionCount": 20,
+            "answerKeyStatus": "COMPLETE_OFFICIAL",
+            "sourceMaterialId": "it3120-mat-026",
+            "verification": {
+              "VERIFIED": 20,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3120-exam-20242-kip5",
+            "title": "Đề thi cuối kỳ IT3120 — Kỳ 20242 (Kíp 5)",
+            "semester": "20242",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 20,
+            "actualQuestionCount": 20,
+            "answerKeyStatus": "COMPLETE_OFFICIAL",
+            "sourceMaterialId": "it3120-mat-026",
+            "verification": {
+              "VERIFIED": 20,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3120-exam-20242-mock",
+            "title": "Đề thi thử IT3120 — Kỳ 20242 (Kíp 3 SEB)",
+            "semester": "20242",
+            "sourceType": "SAMPLE_EXAM",
+            "completeness": "PARTIAL",
+            "expectedQuestionCount": 20,
+            "actualQuestionCount": 17,
+            "answerKeyStatus": "MIXED",
+            "sourceMaterialId": "it3120-mat-035",
+            "verification": {
+              "VERIFIED": 1,
+              "PROVISIONAL": 16,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3120-exam-20242-tongon1",
+            "title": "Đề tổng ôn 1 IT3120 — Kỳ 20242 (Moodle LMS)",
+            "semester": "20242",
+            "sourceType": "SAMPLE_EXAM",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 20,
+            "actualQuestionCount": 20,
+            "answerKeyStatus": "COMPLETE_OFFICIAL",
+            "sourceMaterialId": "it3120-mat-036",
+            "verification": {
+              "VERIFIED": 20,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3120-exam-20242-tongon2",
+            "title": "Đề tổng ôn 2 (Demo) IT3120 — Kỳ 20242",
+            "semester": "20242",
+            "sourceType": "SAMPLE_EXAM",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 16,
+            "actualQuestionCount": 16,
+            "answerKeyStatus": "PARTIAL_KEY",
+            "sourceMaterialId": "it3120-mat-037",
+            "verification": {
+              "VERIFIED": 11,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 5
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3120-exam-20241-final",
+            "title": "Đề thi cuối kỳ IT3120 — Kỳ 20241 (Đáp án chính thức)",
+            "semester": "20241",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 16,
+            "actualQuestionCount": 16,
+            "answerKeyStatus": "COMPLETE_OFFICIAL",
+            "sourceMaterialId": "it3120-mat-025",
+            "verification": {
+              "VERIFIED": 16,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3120-exam-20241-mock",
+            "title": "Đề thi thử IT3120 — Kỳ 20241",
+            "semester": "20241",
+            "sourceType": "SAMPLE_EXAM",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 16,
+            "actualQuestionCount": 16,
+            "answerKeyStatus": "NO_KEY",
+            "sourceMaterialId": "it3120-mat-034",
+            "verification": {
+              "VERIFIED": 0,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 16
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3120-exam-20232-final",
+            "title": "Đề thi cuối kỳ IT3120 — Kỳ 20232 (Đáp án chính thức)",
+            "semester": "20232",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 20,
+            "actualQuestionCount": 20,
+            "answerKeyStatus": "COMPLETE_OFFICIAL",
+            "sourceMaterialId": "it3120-mat-024",
+            "verification": {
+              "VERIFIED": 20,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3120-exam-20232-mock",
+            "title": "Đề thi thử IT3120 — Kỳ 20232 (Trích mẫu 5 câu TN)",
+            "semester": "20232",
+            "sourceType": "SAMPLE_EXAM",
+            "completeness": "EXCERPT",
+            "expectedQuestionCount": 5,
+            "actualQuestionCount": 5,
+            "answerKeyStatus": "NO_KEY",
+            "sourceMaterialId": "it3120-mat-033",
+            "verification": {
+              "VERIFIED": 0,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 5
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3120-exam-20222-kip3-a",
+            "title": "Đề thi cuối kỳ IT3120 — Kỳ 20222 (Kíp 3 — Bản A)",
+            "semester": "20222",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "PARTIAL",
+            "expectedQuestionCount": 24,
+            "actualQuestionCount": 23,
+            "answerKeyStatus": "MIXED",
+            "sourceMaterialId": "it3120-mat-023",
+            "verification": {
+              "VERIFIED": 0,
+              "PROVISIONAL": 13,
+              "CONFLICTING": 2,
+              "UNVERIFIED": 8
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3120-exam-20222-kip3-b",
+            "title": "Đề thi cuối kỳ IT3120 — Kỳ 20222 (Kíp 3 — Bản B)",
+            "semester": "20222",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "PARTIAL",
+            "expectedQuestionCount": 24,
+            "actualQuestionCount": 23,
+            "answerKeyStatus": "MIXED",
+            "sourceMaterialId": "it3120-mat-023",
+            "verification": {
+              "VERIFIED": 0,
+              "PROVISIONAL": 17,
+              "CONFLICTING": 2,
+              "UNVERIFIED": 4
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3120-exam-20221-chan",
+            "title": "Đề thi cuối kỳ IT3120 — Kỳ 20221 (Đề Chẵn)",
+            "semester": "20221",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 24,
+            "actualQuestionCount": 24,
+            "answerKeyStatus": "MIXED",
+            "sourceMaterialId": "it3120-mat-022",
+            "verification": {
+              "VERIFIED": 0,
+              "PROVISIONAL": 17,
+              "CONFLICTING": 7,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3120-exam-20221-le",
+            "title": "Đề thi cuối kỳ IT3120 — Kỳ 20221 (Đề Lẻ)",
+            "semester": "20221",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 24,
+            "actualQuestionCount": 24,
+            "answerKeyStatus": "MIXED",
+            "sourceMaterialId": "it3120-mat-022",
+            "verification": {
+              "VERIFIED": 0,
+              "PROVISIONAL": 19,
+              "CONFLICTING": 5,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3120-exam-20221-mock",
+            "title": "Đề thi thử IT3120 — Kỳ 20221",
+            "semester": "20221",
+            "sourceType": "SAMPLE_EXAM",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 24,
+            "actualQuestionCount": 24,
+            "answerKeyStatus": "COMMUNITY_KEY",
+            "sourceMaterialId": "it3120-mat-032",
+            "verification": {
+              "VERIFIED": 0,
+              "PROVISIONAL": 24,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3120-exam-20212-mock",
+            "title": "Đề mẫu IT3120 — Kỳ 20212 (Trích 3 câu TN mẫu)",
+            "semester": "20212",
+            "sourceType": "SAMPLE_EXAM",
+            "completeness": "EXCERPT",
+            "expectedQuestionCount": 20,
+            "actualQuestionCount": 3,
+            "answerKeyStatus": "NO_KEY",
+            "sourceMaterialId": "it3120-mat-031",
+            "verification": {
+              "VERIFIED": 0,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 3
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3120-exam-20211-final",
+            "title": "Đề thi cuối kỳ IT3120 — Kỳ 20211 (OCR ảnh chụp Moodle — Một phần)",
+            "semester": "20211",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "PARTIAL",
+            "expectedQuestionCount": 46,
+            "actualQuestionCount": 5,
+            "answerKeyStatus": "NO_KEY",
+            "sourceMaterialId": "it3120-mat-020",
+            "verification": {
+              "VERIFIED": 0,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 5
+            },
+            "generatedInExam": 0
+          }
+        ]
+      },
+      "syllabus": {
+        "chaptersCount": 10,
+        "topicsCount": 19,
+        "topicsByPriority": {
+          "CORE": 13,
+          "IMPORTANT": 6,
+          "SUPPORTING": 0
+        },
+        "chapters": [
+          {
+            "id": "it3120-ch-01",
+            "order": 1,
+            "title": "Tổng quan hệ thống, SDLC, RUP và UML",
+            "examWeightPercent": 8,
+            "topics": 2,
+            "lessons": 1,
+            "questions": 27,
+            "sourceQuestions": 27,
+            "generatedQuestions": 0,
+            "VERIFIED": 11,
+            "PROVISIONAL": 7,
+            "CONFLICTING": 4,
+            "UNVERIFIED": 5,
+            "flashcards": 7,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3120-ch-02",
+            "order": 2,
+            "title": "Phân tích môi trường, khả thi và Lập kế hoạch",
+            "examWeightPercent": 6,
+            "topics": 1,
+            "lessons": 1,
+            "questions": 5,
+            "sourceQuestions": 1,
+            "generatedQuestions": 4,
+            "VERIFIED": 5,
+            "PROVISIONAL": 0,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 0,
+            "flashcards": 6,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3120-ch-03",
+            "order": 3,
+            "title": "Phân tích và Kỹ nghệ yêu cầu",
+            "examWeightPercent": 8,
+            "topics": 2,
+            "lessons": 1,
+            "questions": 10,
+            "sourceQuestions": 10,
+            "generatedQuestions": 0,
+            "VERIFIED": 5,
+            "PROVISIONAL": 3,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 2,
+            "flashcards": 6,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3120-ch-04",
+            "order": 4,
+            "title": "Phân tích yêu cầu chức năng (Activity & Use Case)",
+            "examWeightPercent": 14,
+            "topics": 2,
+            "lessons": 2,
+            "questions": 51,
+            "sourceQuestions": 51,
+            "generatedQuestions": 0,
+            "VERIFIED": 17,
+            "PROVISIONAL": 27,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 7,
+            "flashcards": 9,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3120-ch-05",
+            "order": 5,
+            "title": "Tổng quan PTTK hướng đối tượng và Biểu đồ lớp",
+            "examWeightPercent": 14,
+            "topics": 2,
+            "lessons": 2,
+            "questions": 83,
+            "sourceQuestions": 83,
+            "generatedQuestions": 0,
+            "VERIFIED": 29,
+            "PROVISIONAL": 40,
+            "CONFLICTING": 1,
+            "UNVERIFIED": 13,
+            "flashcards": 10,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3120-ch-06",
+            "order": 6,
+            "title": "Phân tích ca sử dụng và Phân tích ứng xử",
+            "examWeightPercent": 18,
+            "topics": 3,
+            "lessons": 3,
+            "questions": 68,
+            "sourceQuestions": 68,
+            "generatedQuestions": 0,
+            "VERIFIED": 27,
+            "PROVISIONAL": 22,
+            "CONFLICTING": 5,
+            "UNVERIFIED": 14,
+            "flashcards": 12,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3120-ch-07",
+            "order": 7,
+            "title": "Kiến trúc hệ thống (4+1 Views, Package, Component, Deployment)",
+            "examWeightPercent": 10,
+            "topics": 2,
+            "lessons": 1,
+            "questions": 20,
+            "sourceQuestions": 20,
+            "generatedQuestions": 0,
+            "VERIFIED": 11,
+            "PROVISIONAL": 9,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 0,
+            "flashcards": 7,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3120-ch-08",
+            "order": 8,
+            "title": "Thiết kế hệ thống (SOLID, Subsystem và Mẫu thiết kế)",
+            "examWeightPercent": 8,
+            "topics": 2,
+            "lessons": 1,
+            "questions": 17,
+            "sourceQuestions": 16,
+            "generatedQuestions": 1,
+            "VERIFIED": 5,
+            "PROVISIONAL": 10,
+            "CONFLICTING": 1,
+            "UNVERIFIED": 1,
+            "flashcards": 7,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3120-ch-09",
+            "order": 9,
+            "title": "Thiết kế giao diện người dùng (UI)",
+            "examWeightPercent": 6,
+            "topics": 1,
+            "lessons": 1,
+            "questions": 23,
+            "sourceQuestions": 23,
+            "generatedQuestions": 0,
+            "VERIFIED": 11,
+            "PROVISIONAL": 12,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 0,
+            "flashcards": 6,
+            "cheatSheetEntries": 0
+          },
+          {
+            "id": "it3120-ch-10",
+            "order": 10,
+            "title": "Thiết kế chi tiết lớp và Cơ sở dữ liệu (O-R Mapping)",
+            "examWeightPercent": 8,
+            "topics": 2,
+            "lessons": 1,
+            "questions": 18,
+            "sourceQuestions": 18,
+            "generatedQuestions": 0,
+            "VERIFIED": 10,
+            "PROVISIONAL": 6,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 2,
+            "flashcards": 10,
+            "cheatSheetEntries": 0
+          }
+        ],
+        "gaps": {
+          "chaptersWithoutQuestions": [],
+          "chaptersWithoutLessons": [],
+          "topicsWithoutQuestions": [
+            "it3120-tp-req-engineering",
+            "it3120-tp-bce-analysis"
+          ]
+        }
+      },
+      "lessons": {
+        "count": 14,
+        "totalEstimatedMinutes": 420,
+        "objectives": 56,
+        "definitions": 64,
+        "keyPoints": 64,
+        "formulas": 3,
+        "examples": 14,
+        "workedCalculations": 1,
+        "comparisonTables": 29,
+        "diagrams": 36,
+        "commonMistakes": 41,
+        "mcqTraps": 38,
+        "selfCheckLinks": 28
+      },
+      "cheatsheets": {
+        "count": 2,
+        "groups": 8,
+        "entries": 27,
+        "highYieldEntries": 22,
+        "estimatedPrintPages": 6,
+        "byKind": {
+          "COMPARISON": 10,
+          "TERM": 5,
+          "PITFALL": 1,
+          "DEFINITION": 3,
+          "DIAGRAM": 1,
+          "TIP": 2,
+          "FORMULA": 3,
+          "ALGORITHM": 2
+        }
+      },
+      "flashcards": {
+        "count": 80,
+        "byKind": {
+          "CONCEPT": 27,
+          "TERM": 14,
+          "CONFUSABLE": 32,
+          "FORMULA": 3,
+          "DIAGRAM": 4
+        }
+      },
+      "contextsCount": 0,
+      "materialsCount": 38,
+      "materialsReferencedCount": 28,
+      "integrity": {
+        "totalSourceRefs": 1228,
+        "brokenSourceRefs": 0,
+        "withoutSourceRefNonGenerated": 0,
+        "examContaminations": 0,
+        "uniqueFiguresReferenced": 207,
+        "originalCropRefs": 223,
+        "derivativeFigureRefs": 0,
+        "missingFiguresCount": 0,
+        "missingFigures": []
+      },
+      "conflictingItems": [
+        {
+          "id": "it3120-q-ck222a-003",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Các thông điệp messageB và messageC được gửi ...",
+          "competingCount": 2,
+          "competingSummary": "it3120-mat-023 (Câu 16, tr. 17) → [opt-a] vs it3120-mat-023 (Câu 4, tr. 2) → [opt-b]"
+        },
+        {
+          "id": "it3120-q-ck222a-009",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Thông điệp messageA được gửi ...",
+          "competingCount": 2,
+          "competingSummary": "it3120-mat-023 (Câu 14, tr. 6) → [opt-a] vs it3120-mat-023 (Câu 5, tr. 13) → [opt-b]"
+        },
+        {
+          "id": "it3120-q-ck221l-003",
+          "chapterId": "it3120-ch-01",
+          "stemPreview": "Chọn nhận xét đúng nhất về khái niệm Hệ thống thông tin?",
+          "competingCount": 2,
+          "competingSummary": "Khoanh mực xanh/đen SV (oosad-pp2-1 (1).pdf) → [opt-b] vs Khoanh mực đỏ SV (cuối kì 20221.pdf) & Khoanh mực xanh SV (oosad-pp2-1.pdf) → [opt-d]"
+        },
+        {
+          "id": "it3120-q-ck221l-018",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Chọn nhận xét đúng nhất về vấn đề cân bằng biểu đồ tuần tự và ma trận CRUD?",
+          "competingCount": 2,
+          "competingSummary": "Khoanh mực đỏ SV (cuối kì 20221.pdf) & Khoanh mực xanh SV (oosad-pp2-1.pdf) → [opt-c] vs Khoanh mực xanh/đen SV (oosad-pp2-1 (1).pdf) → [opt-d]"
+        },
+        {
+          "id": "it3120-q-ck221l-020",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Xét 1 phương thức tìm kiếm (TimKiem) của 1 lớp được thiết kế để lưu 1 danh sách người dùng. Gi…",
+          "competingCount": 2,
+          "competingSummary": "Khoanh mực đỏ SV (cuối kì 20221.pdf) → [opt-a] vs Khoanh mực xanh/đen SV (oosad-pp2-1 (1).pdf) → [opt-c]"
+        },
+        {
+          "id": "it3120-q-ck221l-021",
+          "chapterId": "it3120-ch-08",
+          "stemPreview": "Giả sử trong 1 hệ thống đang được phát triển khách hàng sử dụng dịch vụ có thể là người hoặc c…",
+          "competingCount": 2,
+          "competingSummary": "Khoanh mực đỏ SV (cuối kì 20221.pdf) → [opt-c] vs Khoanh mực xanh/đen SV (oosad-pp2-1 (1).pdf) → [opt-d]"
+        },
+        {
+          "id": "it3120-q-ck221l-024",
+          "chapterId": "it3120-ch-01",
+          "stemPreview": "Trong số các phương pháp phát triển hệ thống được liệt kê phương pháp nào được cho là lựa chọn…",
+          "competingCount": 2,
+          "competingSummary": "Khoanh mực đỏ SV (cuối kì 20221.pdf) & Khoanh mực xanh SV (oosad-pp2-1.pdf) → [opt-c] vs Khoanh mực xanh/đen SV (oosad-pp2-1 (1).pdf) → [opt-d]"
+        },
+        {
+          "id": "it3120-q-ck221c-001",
+          "chapterId": "it3120-ch-01",
+          "stemPreview": "Loại biểu đồ nào không thuộc nhóm mô hình cấu trúc?",
+          "competingCount": 2,
+          "competingSummary": "Khoanh mực đỏ SV (cuối kì 20221.pdf) → [opt-b] vs Khoanh mực xanh SV (oosad-pp2-2.pdf) → [opt-d]"
+        },
+        {
+          "id": "it3120-q-ck221c-006",
+          "chapterId": "it3120-ch-05",
+          "stemPreview": "Chọn cơ số hợp lệ cho vị trí y?",
+          "competingCount": 2,
+          "competingSummary": "Khoanh mực đỏ SV (cuối kì 20221.pdf) → [opt-d] vs Khoanh mực xanh SV (oosad-pp2-2.pdf) → [opt-b]"
+        },
+        {
+          "id": "it3120-q-ck221c-009",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Hãy chọn biểu đồ tuần tự tương thích với biểu đồ lớp như trong hình?",
+          "competingCount": 2,
+          "competingSummary": "Khoanh mực đỏ SV (cuối kì 20221.pdf) → [opt-c] vs Khoanh mực xanh SV (oosad-pp2-2.pdf) → [opt-d]"
+        },
+        {
+          "id": "it3120-q-ck221c-015",
+          "chapterId": "it3120-ch-01",
+          "stemPreview": "Trong số các phương pháp phát triển hệ thống được liệt kê phương pháp nào được cho là lựa chọn…",
+          "competingCount": 2,
+          "competingSummary": "Khoanh mực đỏ SV (cuối kì 20221.pdf) → [opt-b] vs Khoanh mực xanh SV (oosad-pp2-2.pdf) → [opt-a]"
+        }
+      ],
+      "unverifiedItems": [
+        {
+          "id": "it3120-q-ck222a-001",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Trong sơ đồ trình tự thì ký hiệu ”[ ]” biểu diễn ...",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Có 2 đánh dấu highlight/mực chồng chéo trên cùng câu đơn chọn (#01ef47, tr. 1) — giữ UNVE…"
+        },
+        {
+          "id": "it3120-q-ck222a-002",
+          "chapterId": "it3120-ch-04",
+          "stemPreview": "Đối với sơ đồ ca sử dụng sau, phát biểu nào là đúng? 1:07:10",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề daotao.ai CK 20222 (#9e7625, tr. 1) chưa có đáp án xác nhận."
+        },
+        {
+          "id": "it3120-q-ck222a-004",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Sự ứng xử (đầu ra của máy trạng thái) của một đối tượng được thể hiện ...",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề daotao.ai CK 20222 (#44905f, tr. 2) chưa có đáp án xác nhận."
+        },
+        {
+          "id": "it3120-q-ck222a-008",
+          "chapterId": "it3120-ch-04",
+          "stemPreview": "Đâu là thiết kế chi tiết phù hợp nhất cho lớp \"Lop\"?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề daotao.ai CK 20222 (#39034b, tr. 5) chưa có đáp án xác nhận."
+        },
+        {
+          "id": "it3120-q-ck222a-010",
+          "chapterId": "it3120-ch-05",
+          "stemPreview": "Cái nào dưới đây không phải là biểu diễn hợp lệ của cơ số (multiplicity) của 1 liên kết giữa 2…",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề daotao.ai CK 20222 (#faa757, tr. 6) chưa có đáp án xác nhận."
+        },
+        {
+          "id": "it3120-q-ck222a-011",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Trong phân tích tương tác, đối tượng lớp A gửi một thông điệp gọi (call message) methodX tới đ…",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề daotao.ai CK 20222 (#3ebee7, tr. 7) chưa có đáp án xác nhận."
+        },
+        {
+          "id": "it3120-q-ck222a-014",
+          "chapterId": "it3120-ch-05",
+          "stemPreview": "1:07:10 Những trường hợp nào nên đưa các lớp vào cùng một gói (Chọn các đáp án phù hợp)",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề daotao.ai CK 20222 (#b2911e, tr. 8) chưa có đáp án xác nhận."
+        },
+        {
+          "id": "it3120-q-ck222a-015",
+          "chapterId": "it3120-ch-05",
+          "stemPreview": "Trong việc thiết kế chi tiết, những hình thức nào thường được sử dụng để tư liệu hóa phương th…",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề daotao.ai CK 20222 (#05938e, tr. 9) chưa có đáp án xác nhận."
+        },
+        {
+          "id": "it3120-q-ck222b-012",
+          "chapterId": "it3120-ch-05",
+          "stemPreview": "Những trường hợp nào nên đưa các lớp vào cùng một gói (Chọn các đáp án phù hợp)",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Có 2 đánh dấu highlight/mực chồng chéo trên cùng câu đơn chọn (#11e60b, tr. 15) — giữ UNV…"
+        },
+        {
+          "id": "it3120-q-ck222b-014",
+          "chapterId": "it3120-ch-03",
+          "stemPreview": "Các yêu cầu nào sau đây là yêu cầu phi chức năng?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Có 2 đánh dấu highlight/mực chồng chéo trên cùng câu đơn chọn (#19c88a, tr. 16) — giữ UNV…"
+        },
+        {
+          "id": "it3120-q-to242b-001",
+          "chapterId": "it3120-ch-04",
+          "stemPreview": "Loại liên kết nào có trong sơ đồ CSD?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề demo Tổng ôn 2 (27/02/2025, tr. 2) chưa có đáp án đi kèm."
+        },
+        {
+          "id": "it3120-q-to242b-002",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Chọn các nhận xét đùng về mô tả hoạt động sau? Người dùng nhập các thông tin chi tiết về sản p…",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề demo Tổng ôn 2 (27/02/2025, tr. 3) chưa có đáp án đi kèm."
+        },
+        {
+          "id": "it3120-q-to242b-003",
+          "chapterId": "it3120-ch-05",
+          "stemPreview": "Mô hình nào phù hợp với mô tả một đơn hàng có thể bao gồm nhiều mục hàng và mỗi mục hàng phải …",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề demo Tổng ôn 2 (27/02/2025, tr. 3) chưa có đáp án đi kèm."
+        },
+        {
+          "id": "it3120-q-to242b-004",
+          "chapterId": "it3120-ch-05",
+          "stemPreview": "Khi giản lược sơ đồ lớp trong mô hình hóa lĩnh vực (mô hình hóa cấu trúc) thành phần nào trong…",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề demo Tổng ôn 2 (27/02/2025, tr. 4) chưa có đáp án đi kèm."
+        },
+        {
+          "id": "it3120-q-to242b-005",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Chọn các thành phần có trong SSD?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề demo Tổng ôn 2 (27/02/2025, tr. 4) chưa có đáp án đi kèm."
+        },
+        {
+          "id": "it3120-q-tt241-001",
+          "chapterId": "it3120-ch-01",
+          "stemPreview": "Loại sơ đồ nào thuộc nhóm hành vi?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt241-002",
+          "chapterId": "it3120-ch-04",
+          "stemPreview": "Mô hình hóa chức năng là hoạt động tiêu biểu trong pha nào trong SDLC?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt241-003",
+          "chapterId": "it3120-ch-04",
+          "stemPreview": "Các thành phần nào được tập trung làm rõ trong mô hình hóa chức năng? (chọn tất cả)",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt241-004",
+          "chapterId": "it3120-ch-04",
+          "stemPreview": "Chọn biểu diễn đúng mô tả trong tiến trình thực hiện CSD Do A luôn thực hiện CSD Do B?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt241-005",
+          "chapterId": "it3120-ch-04",
+          "stemPreview": "Trong sơ đồ ca sử dụng quan hệ nào có nghĩa khi kết nối tác nhân và CSD?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt241-006",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Những thành phần nào có trong SSD? (chọn tất cả)",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt241-007",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Trong sơ đồ tuần tự đường kẻ đứt nét thẳng đứng gắn với đối tượng biểu diễn thông tin gì?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt241-008",
+          "chapterId": "it3120-ch-05",
+          "stemPreview": "Trong biểu diễn lớp đầy đủ các thuộc tính được liệt kê ở ngăn nào?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt241-009",
+          "chapterId": "it3120-ch-05",
+          "stemPreview": "Khi giản lược biểu diễn lớp thành phần nào không thể lược bỏ?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt241-010",
+          "chapterId": "it3120-ch-05",
+          "stemPreview": "Trong quan hệ kế thừa như trong sơ đồ 1 đối tượng A có thể kế thừa bao nhiêu đối tượng B?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt241-011",
+          "chapterId": "it3120-ch-05",
+          "stemPreview": "Chọn nhận xét đúng về thuộc tính x trong sơ đồ?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20241-mock (tr. 2) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt241-012",
+          "chapterId": "it3120-ch-05",
+          "stemPreview": "Khi giản lược sơ đồ lớp trong mô hình hóa lĩnh vực thành phần nào trong các thành phần được li…",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20241-mock (tr. 2) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt241-013",
+          "chapterId": "it3120-ch-05",
+          "stemPreview": "Sơ đồ nào biểu diễn A là 1 bộ phận của B tuy nhiên B không sở hữu A?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20241-mock (tr. 2) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt241-014",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Chọn các nhận xét đúng về đối tượng gửi thông điệp? (chọn tất cả)",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20241-mock (tr. 2) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt241-015",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Chọn các sơ đồ tuần tự tương thích với sơ đồ lớp? (chọn tất cả)",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20241-mock (tr. 2) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt241-016",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Chọn SSD đúng cú pháp?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20241-mock (tr. 2) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt232-001",
+          "chapterId": "it3120-ch-01",
+          "stemPreview": "Sản phẩm nào là đầu ra của pha Phân tích?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20232-mock (tr. 1) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt232-002",
+          "chapterId": "it3120-ch-03",
+          "stemPreview": "Khái niệm nào không phải là 1 loại yêu cầu trong phân loại FURPS?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20232-mock (tr. 1) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt232-003",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Hãy chọn nhận xét đúng về sơ đồ sau:",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20232-mock (tr. 1) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt232-004",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Theo sơ đồ máy trạng thái: Ở thời điểm bắt đầu, đối tượng có trạng thái nào:",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20232-mock (tr. 1) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt232-005",
+          "chapterId": "it3120-ch-08",
+          "stemPreview": "Hãy chọn mức thống nhất được đánh giá tốt nhất đối với phương thức trong các mức sau:",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20232-mock (tr. 2) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt212-001",
+          "chapterId": "it3120-ch-01",
+          "stemPreview": "Hệ thống thông tin được hiểu là gì? (Chọn một đáp án)",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20212-mock (tr. 1) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt212-002",
+          "chapterId": "it3120-ch-01",
+          "stemPreview": "Cái nào dưới đây không phải là mục tiêu của mô hình hóa UML? (Chọn một đáp án)",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20212-mock (tr. 1) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-tt212-003",
+          "chapterId": "it3120-ch-01",
+          "stemPreview": "Mục đích chính của phát triển một hệ thống thông tin là: (Chọn một đáp án)",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Đề gốc it3120-exam-20212-mock (tr. 1) không kèm bảng đáp án chính thức."
+        },
+        {
+          "id": "it3120-q-ck211-001",
+          "chapterId": "it3120-ch-10",
+          "stemPreview": "saved Việc thiết kế cơ sở dữ liệu được thực hiện dưa trên biểu đỗ nào trong UML?",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Trích từ OCR Vision trang ảnh scan Moodle CK 20211 (tr. 11, conf=1.00); ảnh gốc không kèm…"
+        },
+        {
+          "id": "it3120-q-ck211-002",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "(=0.9) messageA() participant1 : ParticipantClassA participant2 : ParticipantClassB 2a: messag…",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Trích từ OCR Vision trang ảnh scan Moodle CK 20211 (tr. 22, conf=0.94); ảnh gốc không kèm…"
+        },
+        {
+          "id": "it3120-q-ck211-003",
+          "chapterId": "it3120-ch-10",
+          "stemPreview": "dion 22 lswer saved Khi ánh xa các liên kết từ biểu đò lớp sang cơ sở dữ liệu, liên kết 1-1 có…",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Trích từ OCR Vision trang ảnh scan Moodle CK 20211 (tr. 25, conf=0.93); ảnh gốc không kèm…"
+        },
+        {
+          "id": "it3120-q-ck211-004",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Answet saved Sơ đò nào mó tả các kiếu của các đổi tượng và các mỗi quan hệ tĩnh khác nhau giữa…",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Trích từ OCR Vision trang ảnh scan Moodle CK 20211 (tr. 31, conf=0.94); ảnh gốc không kèm…"
+        },
+        {
+          "id": "it3120-q-ck211-005",
+          "chapterId": "it3120-ch-05",
+          "stemPreview": "Anpwer saved Một láp con thừa kế từ lợp cha -",
+          "basis": "NO_KEY_AVAILABLE",
+          "note": "Trích từ OCR Vision trang ảnh scan Moodle CK 20211 (tr. 32, conf=1.00); ảnh gốc không kèm…"
+        }
+      ],
+      "multiExamTopItems": [
+        {
+          "id": "it3120-q-ck232-001",
+          "chapterId": "it3120-ch-01",
+          "examCount": 3,
+          "examIds": [
+            "it3120-exam-20232-final",
+            "it3120-exam-20242-tongon1",
+            "it3120-exam-20242-tongon2"
+          ],
+          "stemPreview": "Mục nào là tên 1 pha của tiến trình hợp nhất?"
+        },
+        {
+          "id": "it3120-q-to242a-005",
+          "chapterId": "it3120-ch-09",
+          "examCount": 3,
+          "examIds": [
+            "it3120-exam-20242-mock",
+            "it3120-exam-20242-tongon1",
+            "it3120-exam-20242-tongon2"
+          ],
+          "stemPreview": "Chọn mô tả đúng về sơ đồ bố cục giao diện như trong hình vẽ:"
+        },
+        {
+          "id": "it3120-q-ck221l-003",
+          "chapterId": "it3120-ch-01",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20221-chan",
+            "it3120-exam-20221-le"
+          ],
+          "stemPreview": "Chọn nhận xét đúng nhất về khái niệm Hệ thống thông tin?"
+        },
+        {
+          "id": "it3120-q-ck221l-005",
+          "chapterId": "it3120-ch-04",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20221-chan",
+            "it3120-exam-20221-le"
+          ],
+          "stemPreview": "Quan hệ nào không được sử dụng giữa các ca sử dụng trong biểu đồ ca sử dụng?"
+        },
+        {
+          "id": "it3120-q-ck221l-006",
+          "chapterId": "it3120-ch-04",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20221-chan",
+            "it3120-exam-20221-le"
+          ],
+          "stemPreview": "Loại tác nhân nào trong các trường hợp được liệt kê có trọng số được đánh giá cao nh…"
+        },
+        {
+          "id": "it3120-q-ck221l-007",
+          "chapterId": "it3120-ch-04",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20221-chan",
+            "it3120-exam-20221-le"
+          ],
+          "stemPreview": "Kịch bản phổ biến của 1 ca sử dụng được tập trung mô tả ở mục nào trong đặc tả ca sử…"
+        },
+        {
+          "id": "it3120-q-ck221l-011",
+          "chapterId": "it3120-ch-05",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20221-chan",
+            "it3120-exam-20221-le"
+          ],
+          "stemPreview": "Chọn nhận xét đúng nhất về sự khác biệt của w so với các thuộc tính còn lại?"
+        },
+        {
+          "id": "it3120-q-ck221l-013",
+          "chapterId": "it3120-ch-05",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20221-chan",
+            "it3120-exam-20221-le"
+          ],
+          "stemPreview": "Chọn hình là biểu diễn của đối tượng?"
+        },
+        {
+          "id": "it3120-q-ck221l-018",
+          "chapterId": "it3120-ch-06",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20221-chan",
+            "it3120-exam-20221-le"
+          ],
+          "stemPreview": "Chọn nhận xét đúng nhất về vấn đề cân bằng biểu đồ tuần tự và ma trận CRUD?"
+        },
+        {
+          "id": "it3120-q-ck221l-019",
+          "chapterId": "it3120-ch-08",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20221-chan",
+            "it3120-exam-20221-le"
+          ],
+          "stemPreview": "Cho biết trường hợp ghép nối nào được đánh giá phức tạp nhất trong các trường hợp sa…"
+        },
+        {
+          "id": "it3120-q-ck221l-020",
+          "chapterId": "it3120-ch-06",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20221-chan",
+            "it3120-exam-20221-le"
+          ],
+          "stemPreview": "Xét 1 phương thức tìm kiếm (TimKiem) của 1 lớp được thiết kế để lưu 1 danh sách ngườ…"
+        },
+        {
+          "id": "it3120-q-ck222a-003",
+          "chapterId": "it3120-ch-06",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20222-kip3-a",
+            "it3120-exam-20222-kip3-b"
+          ],
+          "stemPreview": "Các thông điệp messageB và messageC được gửi ..."
+        },
+        {
+          "id": "it3120-q-ck222a-005",
+          "chapterId": "it3120-ch-04",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20222-kip3-a",
+            "it3120-exam-20222-kip3-b"
+          ],
+          "stemPreview": "Sơ đồ nào sau đây phù hợp nhất để biểu diễn hành vi của nhiều đối tượng trong một ca…"
+        },
+        {
+          "id": "it3120-q-ck222a-009",
+          "chapterId": "it3120-ch-06",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20222-kip3-a",
+            "it3120-exam-20222-kip3-b"
+          ],
+          "stemPreview": "Thông điệp messageA được gửi ..."
+        },
+        {
+          "id": "it3120-q-ck222a-011",
+          "chapterId": "it3120-ch-06",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20222-kip3-a",
+            "it3120-exam-20222-kip3-b"
+          ],
+          "stemPreview": "Trong phân tích tương tác, đối tượng lớp A gửi một thông điệp gọi (call message) met…"
+        },
+        {
+          "id": "it3120-q-ck222a-013",
+          "chapterId": "it3120-ch-06",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20222-kip3-a",
+            "it3120-exam-20222-kip3-b"
+          ],
+          "stemPreview": "Các sơ đồ nào thể hiện khía cạnh động của hệ thống?"
+        },
+        {
+          "id": "it3120-q-ck222a-015",
+          "chapterId": "it3120-ch-05",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20222-kip3-a",
+            "it3120-exam-20222-kip3-b"
+          ],
+          "stemPreview": "Trong việc thiết kế chi tiết, những hình thức nào thường được sử dụng để tư liệu hóa…"
+        },
+        {
+          "id": "it3120-q-ck222b-001",
+          "chapterId": "it3120-ch-01",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20222-kip3-a",
+            "it3120-exam-20222-kip3-b"
+          ],
+          "stemPreview": "Phát biểu nào sau đây về quy trình thác nước (waterfall) là đúng?"
+        },
+        {
+          "id": "it3120-q-ck222b-002",
+          "chapterId": "it3120-ch-09",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20222-kip3-a",
+            "it3120-exam-20222-kip3-b"
+          ],
+          "stemPreview": "Mục đích xây dựng nguyên mẫu giao diện người dùng để ...?"
+        },
+        {
+          "id": "it3120-q-ck222b-003",
+          "chapterId": "it3120-ch-05",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20222-kip3-a",
+            "it3120-exam-20222-kip3-b"
+          ],
+          "stemPreview": "Đâu là mục đích cho việc phát hiện các lớp lĩnh vực?"
+        },
+        {
+          "id": "it3120-q-ck222b-004",
+          "chapterId": "it3120-ch-07",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20222-kip3-a",
+            "it3120-exam-20222-kip3-b"
+          ],
+          "stemPreview": "Kiến trúc phân tầng thường được sử dụng để"
+        },
+        {
+          "id": "it3120-q-ck222b-005",
+          "chapterId": "it3120-ch-04",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20222-kip3-a",
+            "it3120-exam-20222-kip3-b"
+          ],
+          "stemPreview": "Phát biểu nào phù hợp nhất cho biểu đồ sau?"
+        },
+        {
+          "id": "it3120-q-ck222b-006",
+          "chapterId": "it3120-ch-07",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20222-kip3-a",
+            "it3120-exam-20222-kip3-b"
+          ],
+          "stemPreview": "Biểu đồ triển khai (deployment diagram) trong UML có thể được dùng để ... (Chọn các …"
+        },
+        {
+          "id": "it3120-q-ck222b-007",
+          "chapterId": "it3120-ch-10",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20222-kip3-a",
+            "it3120-exam-20222-kip3-b"
+          ],
+          "stemPreview": "Việc thiết kế cơ sở dữ liệu được thực hiện dựa trên biểu đồ nào trong UML?"
+        },
+        {
+          "id": "it3120-q-ck222b-008",
+          "chapterId": "it3120-ch-06",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20222-kip3-a",
+            "it3120-exam-20222-kip3-b"
+          ],
+          "stemPreview": "Phát biểu nào dưới đây không chính xác về phân tich thiết kế hướng đối tượng?"
+        }
+      ],
+      "materialUsage": [
+        {
+          "materialId": "it3120-mat-001",
+          "displayTitle": "IT3120 — L00: Tổng quan môn học & thông tin giảng viên",
+          "classification": "SYLLABUS_OR_ADMIN",
+          "priority": "P4_ADMIN",
+          "pageCount": 10,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "ADMIN_OR_SYLLABUS",
+          "publicationStatus": "HOLD_PRIVACY",
+          "piiStatus": "REDACTION_REQUIRED",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-002",
+          "displayTitle": "IT3120 — Slide l01-Introduction: Chương 1 Tổng quan",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 55,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-003",
+          "displayTitle": "IT3120 — Slide l02-Planning: Chương 2 Phân tích môi trường và nhu cầu",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 16,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 4,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-004",
+          "displayTitle": "IT3120 — Slide l03-Requirement: Chương 3 Phân tích yêu cầu",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 23,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-005",
+          "displayTitle": "IT3120 — Slide l04-FunctionalAnalysis: Chương 4 Phân tích yêu cầu chức năng",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 43,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 2,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-006",
+          "displayTitle": "IT3120 — Slide l05-AD Overview: Chương 5 Tổng quan về Phân tích và Thiết kế Hướng đối tượng",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 47,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 2,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-007",
+          "displayTitle": "IT3120 — Slide l06-UC Analysis: Chương 6 Phân tích ca sử dụng",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 71,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 2,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-008",
+          "displayTitle": "IT3120 — Slide l06.1_behavioral_analysis: Systems analysis activities Behavioral analysis Viet-Trung Tran trungt",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 42,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-009",
+          "displayTitle": "IT3120 — Slide l07-Architecture: Chương 7 Kiến trúc",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 53,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-010",
+          "displayTitle": "IT3120 — Slide l08-Design: Chương 8 Thiết kế",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 46,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 1,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-011",
+          "displayTitle": "IT3120 — Slide l09_interface_design: Thiết kế giao diện người dùng",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 25,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-012",
+          "displayTitle": "IT3120 — Slide l10_design_the_classes_and_database: Thiết kế chi tiết lớp và CSDL",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 58,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-013",
+          "displayTitle": "IT3120 — Hướng dẫn nội dung báo cáo Bài tập lớn (DOCX)",
+          "classification": "SYLLABUS_OR_ADMIN",
+          "priority": "P4_ADMIN",
+          "pageCount": null,
+          "textLayerStatus": "NON_PDF",
+          "extractionStatus": "ADMIN_OR_SYLLABUS",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-014",
+          "displayTitle": "IT3120 — Bài 2: Mô hình hóa hướng đối tượng (Beamer 2018)",
+          "classification": "SLIDE",
+          "priority": "P2_SLIDE",
+          "pageCount": 25,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 1,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-015",
+          "displayTitle": "IT3120 — Đề thi cuối kì 20221 Đề Lẻ (oosad-pp2-1, bản tải 276 KB)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 4,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "PARTIALLY_EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-016",
+          "displayTitle": "IT3120 — Đề thi cuối kì 20221 Đề Lẻ (oosad-pp2-1, bản 254 KB)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 4,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "NEAR_DUPLICATE_SKIPPED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-017",
+          "displayTitle": "IT3120 — Đề thi cuối kì 20221 Đề Chẵn (oosad-pp2-2)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 4,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "PARTIALLY_EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-018",
+          "displayTitle": "IT3120 — Đề thi cuối kì 20181 (03/01/2019, 5 trang)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 5,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-019",
+          "displayTitle": "IT3120 — Đề thi cuối kì 20202 + ảnh bài làm viết tay SV (14 trang)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 14,
+          "textLayerStatus": "PARTIAL_TEXT",
+          "extractionStatus": "NEAR_DUPLICATE_SKIPPED",
+          "publicationStatus": "HOLD_PRIVACY",
+          "piiStatus": "REDACTION_REQUIRED",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-020",
+          "displayTitle": "IT3120 — Đề thi cuối kì 20211 (ảnh chụp LMS, 46 trang)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 46,
+          "textLayerStatus": "SCANNED_IMAGE_ONLY",
+          "extractionStatus": "PARTIALLY_EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 5,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3120-mat-021",
+          "displayTitle": "IT3120 — Đề thi cuối kì 20212 Đề Chẵn (12/08/2022)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 2,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-022",
+          "displayTitle": "IT3120 — Đề thi cuối kì 20221 (gộp Đề Lẻ + Đề Chẵn, 8 trang)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 8,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 39,
+          "referencedByLessons": 0,
+          "referencedByExams": 2
+        },
+        {
+          "materialId": "it3120-mat-023",
+          "displayTitle": "IT3120 — Đề thi cuối kì 20222 (kíp 3, MOOC daotao.ai)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 21,
+          "textLayerStatus": "PARTIAL_TEXT",
+          "extractionStatus": "PARTIALLY_EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 32,
+          "referencedByLessons": 0,
+          "referencedByExams": 2
+        },
+        {
+          "materialId": "it3120-mat-024",
+          "displayTitle": "IT3120 — Đề thi cuối kì 20232 + Lời giải tham chiếu (official)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 9,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 20,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3120-mat-025",
+          "displayTitle": "IT3120E/IT3120 — Đề thi cuối kì 20241 + Đáp án (official)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 8,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 16,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3120-mat-026",
+          "displayTitle": "IT3120 — Đề thi cuối kì 20242 (Kíp 3, 4, 5 — BLEARNING HUST, 53 trang)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 53,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 60,
+          "referencedByLessons": 0,
+          "referencedByExams": 3
+        },
+        {
+          "materialId": "it3120-mat-027",
+          "displayTitle": "IT3120 — Đề thi cuối kì 20251 trắc nghiệm (16 câu, 4/4 điểm)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 11,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "PARTIALLY_EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 11,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3120-mat-028",
+          "displayTitle": "IT3120 — Đề thi cuối kì 20252 tự luận + Barem điểm (official)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 7,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-029",
+          "displayTitle": "IT3120 — Bộ 4 đề thi giữa kì 20242 (lớp 157517, ~158 câu)",
+          "classification": "MIDTERM_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 16,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "PARTIALLY_EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 46,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-030",
+          "displayTitle": "IT3120 — Đề thi thử kì 20202 Đề Chẵn (05/09/2021)",
+          "classification": "SAMPLE_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 2,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        },
+        {
+          "materialId": "it3120-mat-031",
+          "displayTitle": "IT3120 — Đề mẫu kì 20212 (12/08/2022)",
+          "classification": "SAMPLE_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 4,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 3,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3120-mat-032",
+          "displayTitle": "IT3120 — Đề thi thử kì 20221 (oosad-pp1)",
+          "classification": "SAMPLE_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 4,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 24,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3120-mat-033",
+          "displayTitle": "IT3120 — Đề thi thử kì 20232 (cauhoi-tracnghiem)",
+          "classification": "SAMPLE_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 3,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 5,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3120-mat-034",
+          "displayTitle": "IT3120 — Đề thi thử kì 20241 (it3120-pp-24-01)",
+          "classification": "SAMPLE_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 3,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 16,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3120-mat-035",
+          "displayTitle": "IT3120 — Đề thi thử kì 20242 (kíp 3 SEB, 26 trang)",
+          "classification": "SAMPLE_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 26,
+          "textLayerStatus": "PARTIAL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "HOLD_PRIVACY",
+          "piiStatus": "REDACTION_REQUIRED",
+          "referencedByQuestions": 17,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3120-mat-036",
+          "displayTitle": "IT3120 — Tổng ôn 1: Quiz Moodle có đáp án (27/05/2025, 17/20)",
+          "classification": "LMS_QUIZ",
+          "priority": "P1_QUIZ",
+          "pageCount": 23,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 20,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3120-mat-037",
+          "displayTitle": "IT3120 — Tổng ôn 2: ExamDemo BLEARNING HUST (18 câu)",
+          "classification": "SAMPLE_EXAM",
+          "priority": "P1_QUIZ",
+          "pageCount": 8,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "EXTRACTED",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "NEEDS_MANUAL_REVIEW",
+          "referencedByQuestions": 16,
+          "referencedByLessons": 0,
+          "referencedByExams": 1
+        },
+        {
+          "materialId": "it3120-mat-038",
+          "displayTitle": "IT3120 — Đề thi cuối kì 20202 Kíp 3 (bản sạch 2 trang)",
+          "classification": "ORIGINAL_FINAL_EXAM",
+          "priority": "P0_EXAM",
+          "pageCount": 2,
+          "textLayerStatus": "FULL_TEXT",
+          "extractionStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "piiStatus": "CLEAN",
+          "referencedByQuestions": 0,
+          "referencedByLessons": 0,
+          "referencedByExams": 0
+        }
+      ]
+    }
+  }
+}

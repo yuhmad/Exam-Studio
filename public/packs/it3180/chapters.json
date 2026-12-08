@@ -1,0 +1,525 @@
+[
+  {
+    "id": "it3180-ch-01",
+    "subjectId": "it3180",
+    "order": 1,
+    "code": "C1",
+    "title": "Tổng quan về Công nghệ phần mềm",
+    "summary": "Khái niệm, thành phần và đặc trưng của phần mềm (không hao mòn vật lý, thoái hóa do thay đổi, tính vô hình, phức tạp); phân loại phần mềm; định nghĩa, các pha (định nghĩa, phát triển, hỗ trợ), vai trò, thành phần cốt lõi và các vấn đề thách thức của Công nghệ phần mềm (Software Engineering).",
+    "examWeightPercent": 5,
+    "estimatedMinutes": 35,
+    "topics": [
+      {
+        "id": "it3180-tp-software-overview",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-01",
+        "order": 1,
+        "title": "Khái niệm, đặc trưng & phân loại phần mềm",
+        "summary": "Định nghĩa phần mềm (chương trình, dữ liệu, tài liệu), đường cong hỏng hóc bathtub phần cứng vs phần mềm, đặc trưng phần mềm, phần mềm dùng chung vs đặt hàng và 7 loại ứng dụng phần mềm.",
+        "examPriority": "IMPORTANT",
+        "keywords": ["software", "phan-mem", "bathtub-curve", "generic-vs-custom", "dac-trung"],
+        "lessonIds": ["it3180-les-01-software-overview"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-003", "pdfPage": 1, "section": "C1.1 Software", "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3180-tp-se-fundamentals",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-01",
+        "order": 2,
+        "title": "Khái niệm, vai trò & vấn đề của Công nghệ phần mềm",
+        "summary": "Định nghĩa SE (IEEE, Sommerville, Pressman), 4 lớp công nghệ phần mềm (chất lượng, quy trình, phương pháp, công cụ), 3 pha chính, thuộc tính phần mềm tốt, vai trò kinh tế-xã hội và khủng hoảng/thách thức phần mềm.",
+        "examPriority": "CORE",
+        "keywords": ["software-engineering", "ieee", "4-layers", "se-problems", "software-crisis", "chat-luong"],
+        "lessonIds": ["it3180-les-01-software-overview"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-004", "pdfPage": 1, "section": "C1.2 Software Engineering", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-005", "pdfPage": 1, "section": "C1.3 SE Roles", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-006", "pdfPage": 1, "section": "C1.4 SE Problems", "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3180-mat-003", "pdfPage": 1, "section": "C1.1", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-004", "pdfPage": 1, "section": "C1.2", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-005", "pdfPage": 1, "section": "C1.3", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-006", "pdfPage": 1, "section": "C1.4", "evidenceType": "SLIDE" }
+    ]
+  },
+  {
+    "id": "it3180-ch-02",
+    "subjectId": "it3180",
+    "order": 2,
+    "code": "C2",
+    "title": "Vòng đời & Quy trình phát triển phần mềm",
+    "summary": "Vòng đời phần mềm (SDLC), 4 hoạt động nền tảng (đặc tả, phát triển, kiểm định, tiến hóa), tài liệu trong quy trình phần mềm (Pr01) và so sánh chuyên sâu các mô hình quy trình cổ điển/hiện đại: Waterfall, V-Model, Incremental, Prototyping (Throwaway & Evolutionary), Spiral, RAD, RUP, Reuse-oriented.",
+    "examWeightPercent": 10,
+    "estimatedMinutes": 60,
+    "topics": [
+      {
+        "id": "it3180-tp-software-lifecycle",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-02",
+        "order": 1,
+        "title": "Vòng đời, hoạt động khung & tài liệu quy trình phần mềm",
+        "summary": "Các giai đoạn SDLC, hoạt động khung (framework) và hoạt động bảo trợ (umbrella), Plan-driven vs Agile, cùng các tài liệu đầu ra chuẩn (SRS, SDD, Test Plan, User Manual).",
+        "examPriority": "IMPORTANT",
+        "keywords": ["sdlc", "software-process", "framework-activities", "umbrella-activities", "srs", "sdd"],
+        "lessonIds": ["it3180-les-02-lifecycle-process"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-007", "pdfPage": 1, "section": "C2.1 Intro", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-008", "pdfPage": 1, "section": "C2.2 Software Process", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-001", "pdfPage": 1, "section": "Pr01 Project Docs", "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3180-tp-process-models",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-02",
+        "order": 2,
+        "title": "Các mô hình phát triển phần mềm phổ biến",
+        "summary": "Cơ chế, ưu nhược điểm và bối cảnh áp dụng của Waterfall, V-Model, Incremental, Throwaway/Evolutionary Prototyping, Spiral (Boehm — 4 góc phần tư, hướng rủi ro), RAD và RUP.",
+        "examPriority": "CORE",
+        "keywords": ["waterfall", "v-model", "incremental", "prototyping", "spiral", "rad", "rup"],
+        "lessonIds": ["it3180-les-03-process-models"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-009", "pdfPage": 1, "section": "C2.3 Process Models", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-010", "pdfPage": 1, "section": "C2.4 Exercise", "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3180-mat-007", "pdfPage": 1, "section": "C2.1", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-008", "pdfPage": 1, "section": "C2.2", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-009", "pdfPage": 1, "section": "C2.3", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-010", "pdfPage": 1, "section": "C2.4", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-001", "pdfPage": 1, "section": "Pr01", "evidenceType": "SLIDE" }
+    ]
+  },
+  {
+    "id": "it3180-ch-03",
+    "subjectId": "it3180",
+    "order": 3,
+    "code": "C3",
+    "title": "Phương pháp Agile & Scrum",
+    "summary": "Tuyên ngôn Agile (4 giá trị cốt lõi, 12 nguyên tắc), thực hành XP/Kanban cơ bản, ưu nhược điểm và so sánh Agile vs Waterfall; khung làm việc Scrum (3 vai trò, 3 tạo tác, 4–5 sự kiện) và lập bảng quản lý Agile (Pr02).",
+    "examWeightPercent": 11,
+    "estimatedMinutes": 60,
+    "topics": [
+      {
+        "id": "it3180-tp-agile-principles",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-03",
+        "order": 1,
+        "title": "Tuyên ngôn Agile, 12 nguyên tắc & Ưu nhược điểm",
+        "summary": "Bối cảnh ra đời Agile Manifesto (2001), 4 giá trị cốt lõi, 12 nguyên tắc, so sánh phát triển linh hoạt (Agile) với định hướng kế hoạch (Plan-driven), ưu nhược điểm và rào cản mở rộng.",
+        "examPriority": "CORE",
+        "keywords": ["agile", "manifesto", "12-principles", "plan-driven", "xp", "kanban"],
+        "lessonIds": ["it3180-les-04-agile-principles"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-011", "pdfPage": 1, "section": "C3.1 Intro", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-012", "pdfPage": 1, "section": "C3.2 Agile Principles", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-013", "pdfPage": 1, "section": "C3.3 Discussion Agile", "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3180-tp-scrum-framework",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-03",
+        "order": 2,
+        "title": "Quy trình Scrum & Bảng quản lý Agile",
+        "summary": "3 vai trò (Product Owner, Scrum Master, Development Team), 3 tạo tác (Product Backlog, Sprint Backlog, Increment), các sự kiện (Sprint, Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective), User Story, Burndown Chart và Scrum Board.",
+        "examPriority": "CORE",
+        "keywords": ["scrum", "product-owner", "scrum-master", "sprint", "backlog", "user-story", "burndown"],
+        "lessonIds": ["it3180-les-05-scrum-process"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-014", "pdfPage": 1, "section": "C3.4 Scrum Process", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-002", "pdfPage": 1, "section": "Pr02 Agile Board", "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3180-mat-011", "pdfPage": 1, "section": "C3.1", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-012", "pdfPage": 1, "section": "C3.2", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-013", "pdfPage": 1, "section": "C3.3", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-014", "pdfPage": 1, "section": "C3.4", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-002", "pdfPage": 1, "section": "Pr02", "evidenceType": "SLIDE" }
+    ]
+  },
+  {
+    "id": "it3180-ch-04",
+    "subjectId": "it3180",
+    "order": 4,
+    "code": "C4",
+    "title": "Quản lý dự án phần mềm",
+    "summary": "Đặc thù dự án phần mềm, tam giác ràng buộc (Scope–Time–Cost/Quality), 5 nhóm quy trình quản lý dự án (Initiating, Planning, Executing, Monitoring & Controlling, Closing), WBS, biểu đồ Gantt, mạng PERT/CPM (đường găng Critical Path, float/slack), ước lượng (COCOMO/FP/3-point nếu có) và quản lý rủi ro phần mềm.",
+    "examWeightPercent": 10,
+    "estimatedMinutes": 60,
+    "topics": [
+      {
+        "id": "it3180-tp-pm-processes",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-04",
+        "order": 1,
+        "title": "Tổng quan & 5 nhóm quy trình quản lý dự án",
+        "summary": "Định nghĩa dự án, tam giác ràng buộc, vai trò người quản lý dự án (PM), 4P (People, Product, Process, Project) và 5 nhóm quy trình PMBOK cùng các lĩnh vực kiến thức.",
+        "examPriority": "IMPORTANT",
+        "keywords": ["project-management", "pmbok", "iron-triangle", "initiating", "planning", "monitoring"],
+        "lessonIds": ["it3180-les-06-project-planning"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-015", "pdfPage": 1, "section": "C4.1 Intro", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-016", "pdfPage": 1, "section": "C4.2 PM Processes", "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3180-tp-project-planning",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-04",
+        "order": 2,
+        "title": "Lập kế hoạch, WBS, Gantt & PERT/CPM",
+        "summary": "Cấu trúc phân rã công việc (WBS), ước lượng nỗ lực/thời gian/chi phí, phụ thuộc tác vụ (FS/SS/FF/SF), biểu đồ Gantt, mạng PERT/CPM, tính ES/EF/LS/LF, độ trễ (Slack/Float) và đường găng (Critical Path).",
+        "examPriority": "CORE",
+        "keywords": ["wbs", "gantt", "pert", "cpm", "critical-path", "slack", "estimation"],
+        "lessonIds": ["it3180-les-06-project-planning"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-017", "pdfPage": 1, "section": "C4.3 Ex Planning", "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3180-tp-risk-management",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-04",
+        "order": 3,
+        "title": "Quản lý rủi ro dự án phần mềm",
+        "summary": "Phân loại rủi ro (dự án, sản phẩm/kỹ thuật, kinh doanh), 4 bước quản lý rủi ro (nhận diện, phân tích/đánh giá mức phơi nhiễm RE = P × I, lập kế hoạch ứng phó RMMM, giám sát) và chiến lược tránh/giảm thiểu/chuyển giao/chấp nhận.",
+        "examPriority": "CORE",
+        "keywords": ["risk-management", "risk-exposure", "mitigation", "contingency", "rmmm"],
+        "lessonIds": ["it3180-les-07-risk-management"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-018", "pdfPage": 1, "section": "C4.4 Risk Management", "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3180-mat-015", "pdfPage": 1, "section": "C4.1", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-016", "pdfPage": 1, "section": "C4.2", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-017", "pdfPage": 1, "section": "C4.3", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-018", "pdfPage": 1, "section": "C4.4", "evidenceType": "SLIDE" }
+    ]
+  },
+  {
+    "id": "it3180-ch-05",
+    "subjectId": "it3180",
+    "order": 5,
+    "code": "C5",
+    "title": "Quản lý cấu hình phần mềm",
+    "summary": "Khái niệm quản lý cấu hình phần mềm (SCM), hạng mục cấu hình (SCI/CI), đường cơ sở (Baseline), kho lưu trữ (Repository), hội đồng kiểm soát thay đổi (CCB), quy trình kiểm soát thay đổi/kiểm toán/báo cáo trạng thái; quản lý phiên bản (CVCS vs DVCS), đánh số phiên bản (SemVer), branching/merging và lệnh Git cơ bản.",
+    "examWeightPercent": 9,
+    "estimatedMinutes": 50,
+    "topics": [
+      {
+        "id": "it3180-tp-scm-concepts",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-05",
+        "order": 1,
+        "title": "Khái niệm & Quy trình SCM",
+        "summary": "Mục tiêu SCM, Configuration Item (SCI), Baseline, Release, 4 hoạt động SCM (nhận diện, kiểm soát thay đổi & CCB, báo cáo trạng thái, kiểm toán cấu hình), System Building & CI/CD.",
+        "examPriority": "CORE",
+        "keywords": ["scm", "sci", "baseline", "ccb", "change-control", "audit", "ci-cd"],
+        "lessonIds": ["it3180-les-08-scm-version-control"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-019", "pdfPage": 1, "section": "C5.1 SCM Concepts", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-020", "pdfPage": 1, "section": "C5.2 SCM Process", "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3180-tp-version-control",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-05",
+        "order": 2,
+        "title": "Quản lý phiên bản, Git & SemVer",
+        "summary": "Local vs Centralized (CVCS: SVN) vs Distributed (DVCS: Git), Revision vs Variant, Codeline/Mainline, Branching & Merging, giải quyết conflict, Semantic Versioning (MAJOR.MINOR.PATCH), `.gitignore` và các lệnh Git cốt lõi.",
+        "examPriority": "CORE",
+        "keywords": ["version-control", "git", "dvcs", "cvcs", "branch", "merge", "semver", "gitignore"],
+        "lessonIds": ["it3180-les-08-scm-version-control"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-021", "pdfPage": 1, "section": "C5.3 Version Control", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-022", "pdfPage": 1, "section": "C5.4 Exercise", "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3180-mat-019", "pdfPage": 1, "section": "C5.1", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-020", "pdfPage": 1, "section": "C5.2", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-021", "pdfPage": 1, "section": "C5.3", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-022", "pdfPage": 1, "section": "C5.4", "evidenceType": "SLIDE" }
+    ]
+  },
+  {
+    "id": "it3180-ch-06",
+    "subjectId": "it3180",
+    "order": 6,
+    "code": "C6",
+    "title": "Kỹ nghệ yêu cầu phần mềm",
+    "summary": "Khái niệm & phân loại yêu cầu (User vs System, Functional vs Non-Functional: sản phẩm/tổ chức/bên ngoài, Domain), quy trình kỹ nghệ yêu cầu (khảo sát/thu thập, phân tích & thương lượng, đặc tả SRS, thẩm định, quản lý thay đổi), và các công cụ mô hình hóa yêu cầu trọng tâm thi cuối kỳ: Biểu đồ Use Case chuẩn UML2 (`<<include>>`, `<<extend>>`, kế thừa actor/use case), Biểu đồ Hoạt động (Activity Diagram), DFD, ERD/Class phân tích, State Machine.",
+    "examWeightPercent": 17,
+    "estimatedMinutes": 95,
+    "topics": [
+      {
+        "id": "it3180-tp-requirements-basics",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-06",
+        "order": 1,
+        "title": "Khái niệm, phân loại & quy trình kỹ nghệ yêu cầu",
+        "summary": "Yêu cầu chức năng (FR) vs phi chức năng (NFR), User vs System requirements, tiêu chí chất lượng SRS (nhất quán, đầy đủ, kiểm chứng được, truy vết được), kỹ thuật thu thập (phỏng vấn, kịch bản, quan sát/ethnography, prototyping) và thẩm định yêu cầu.",
+        "examPriority": "CORE",
+        "keywords": ["requirements", "functional", "non-functional", "srs", "elicitation", "validation", "traceability"],
+        "lessonIds": ["it3180-les-09-requirements-engineering"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-023", "pdfPage": 1, "section": "C6.1 RE Introduction", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-024", "pdfPage": 1, "section": "C6.2 RE Process", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-052", "pdfPage": 1, "section": "Pr05 RE P1", "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3180-tp-use-case-modeling",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-06",
+        "order": 2,
+        "title": "Mô hình hóa yêu cầu & Biểu đồ Use Case (UML2)",
+        "summary": "Actor (chính/phụ), System boundary, Use Case, chiều mũi tên và ngữ nghĩa chính xác của Association, `<<include>>`, `<<extend>>` (extension points), Generalization giữa Actor và giữa Use Case theo chuẩn UML2, cùng đặc tả kịch bản Use Case.",
+        "examPriority": "CORE",
+        "keywords": ["use-case", "uml2", "include", "extend", "generalization", "actor", "boundary"],
+        "lessonIds": ["it3180-les-10-use-case-modeling"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-025", "pdfPage": 1, "section": "C6.3 RE Modeling", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-027", "pdfPage": 1, "section": "C6.5 Modeling Tool 2 (Use Case)", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-029", "pdfPage": 1, "section": "C6.7 Ex UC1", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-030", "pdfPage": 1, "section": "C6.8 Ex UC2", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-053", "pdfPage": 1, "section": "Pr06 RE P2", "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3180-tp-activity-dfd-modeling",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-06",
+        "order": 3,
+        "title": "Activity Diagram, DFD, ERD/Class & State Modeling",
+        "summary": "Các góc nhìn mô hình hóa (ngữ cảnh, dữ liệu, chức năng, hành vi): Data Flow Diagram (DFD — External Entity, Process, Data Store, Data Flow), Activity Diagram (decision/merge, fork/join, swimlane), Sequence/State và mô hình lớp phân tích.",
+        "examPriority": "CORE",
+        "keywords": ["activity-diagram", "dfd", "swimlane", "fork-join", "erd", "state-machine", "class-diagram"],
+        "lessonIds": ["it3180-les-11-req-modeling-tools"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-026", "pdfPage": 1, "section": "C6.4 Modeling Tool 1 (DFD/FSM/ERD)", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-028", "pdfPage": 1, "section": "C6.6 Modeling Tool 3 (Activity)", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-031", "pdfPage": 1, "section": "C6.9 Ex Activity", "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3180-mat-023", "pdfPage": 1, "section": "C6.1", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-026", "pdfPage": 1, "section": "C6.4", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-027", "pdfPage": 1, "section": "C6.5", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-028", "pdfPage": 1, "section": "C6.6", "evidenceType": "SLIDE" }
+    ]
+  },
+  {
+    "id": "it3180-ch-07",
+    "subjectId": "it3180",
+    "order": 7,
+    "code": "C7",
+    "title": "Thiết kế phần mềm & Giao diện người dùng",
+    "summary": "Tổng quan và nguyên lý thiết kế (trừu tượng hóa, mô-đun hóa, che giấu thông tin, Cohesion cao – Coupling thấp, SOLID & dấu hiệu thiết kế xấu: Rigidity/Fragility/Immobility/Viscosity); thiết kế kiến trúc (Layered, MVC, Client-Server, Pipe-and-Filter, Repository, Microservices/SOA) & thiết kế chi tiết (UML Class/Component/Sequence, Design Patterns); quy trình thiết kế giao diện người dùng (UI), nguyên tắc khả dụng, bố cục nội dung, điều hướng, hỗ trợ tương tác và tạo mẫu thử (Wireframe/Mockup/Prototype).",
+    "examWeightPercent": 16,
+    "estimatedMinutes": 90,
+    "topics": [
+      {
+        "id": "it3180-tp-design-concepts",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-07",
+        "order": 1,
+        "title": "Nguyên lý thiết kế (Cohesion, Coupling, Modularity)",
+        "summary": "Trừu tượng hóa, tinh chỉnh từng bước, mô-đun hóa, đóng gói/che giấu thông tin, 7 mức Cohesion (Coincidental → Functional), các mức Coupling (Content → Data/Message), đặc trưng thiết kế xấu (Fragility, Rigidity, Immobility, Viscosity) và quan hệ hướng đối tượng (Association, Aggregation, Composition, Inheritance, Dependency).",
+        "examPriority": "CORE",
+        "keywords": ["cohesion", "coupling", "modularity", "information-hiding", "fragility", "composition", "aggregation", "solid"],
+        "lessonIds": ["it3180-les-12-design-architecture"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-032", "pdfPage": 1, "section": "C7.1 Design Overview", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-033", "pdfPage": 1, "section": "C7.2 Design Concepts", "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3180-tp-architecture-design",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-07",
+        "order": 2,
+        "title": "Thiết kế kiến trúc & Thiết kế chi tiết",
+        "summary": "Các phong cách/mẫu kiến trúc (Layered, MVC, Client-Server, Repository, Pipe-and-Filter, Event-driven, Microservices), biểu đồ Component/Deployment, thiết kế dữ liệu & giao diện thành phần, cấu trúc thuật toán/giả mã và mẫu thiết kế cơ bản (Composite, Observer, Singleton, Factory...).",
+        "examPriority": "CORE",
+        "keywords": ["architecture", "mvc", "layered", "client-server", "pipe-and-filter", "repository", "component-diagram", "detailed-design"],
+        "lessonIds": ["it3180-les-12-design-architecture"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-034", "pdfPage": 1, "section": "C7.3 Arch & Detailed Design", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-035", "pdfPage": 1, "section": "C7.4 Exercise", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-054", "pdfPage": 1, "section": "Pr07 Arch & Detailed", "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3180-tp-ui-design",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-07",
+        "order": 3,
+        "title": "Thiết kế giao diện người dùng (UI) & Tạo mẫu thử",
+        "summary": "Quy trình thiết kế UI lấy người dùng làm trung tâm, bối cảnh sử dụng, 3 quy tắc vàng & nguyên tắc khả dụng (nhất quán, giảm tải trí nhớ, phản hồi), quy luật đọc/vùng nhìn (F-pattern, Gestalt), kết xuất nội dung, điều hướng, hỗ trợ tương tác (tooltip, wizard, undo, thông báo lỗi) và Sketch/Wireframe/Mockup/Prototype (Low-fi vs High-fi).",
+        "examPriority": "CORE",
+        "keywords": ["ui-design", "usability", "gestalt", "navigation", "interaction-support", "wireframe", "mockup", "prototype"],
+        "lessonIds": ["it3180-les-13-ui-design"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-036", "pdfPage": 1, "section": "C7.5 UI Design Process", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-037", "pdfPage": 1, "section": "C7.6 Context & Usage", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-038", "pdfPage": 1, "section": "C7.7 Content & Rendering", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-039", "pdfPage": 1, "section": "C7.8 Navigation & Support", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-055", "pdfPage": 1, "section": "Pr08 Prototyping", "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3180-mat-032", "pdfPage": 1, "section": "C7.1", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-033", "pdfPage": 1, "section": "C7.2", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-034", "pdfPage": 1, "section": "C7.3", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-036", "pdfPage": 1, "section": "C7.5", "evidenceType": "SLIDE" }
+    ]
+  },
+  {
+    "id": "it3180-ch-08",
+    "subjectId": "it3180",
+    "order": 8,
+    "code": "C8",
+    "title": "Xây dựng phần mềm",
+    "summary": "Khái niệm xây dựng phần mềm (Software Construction), tối thiểu hóa độ phức tạp, lường trước thay đổi, thiết kế lớp chi tiết (Pr09), phong cách lập trình & quy ước mã nguồn (naming, formatting, commenting, defensive programming — Pr10), tái cấu trúc mã nguồn (Refactoring — cải thiện cấu trúc trong mà không đổi hành vi ngoài) và nhận diện Code Smells.",
+    "examWeightPercent": 8,
+    "estimatedMinutes": 45,
+    "topics": [
+      {
+        "id": "it3180-tp-construction-style",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-08",
+        "order": 1,
+        "title": "Khái niệm xây dựng, Thiết kế lớp chi tiết & Phong cách lập trình",
+        "summary": "Nguyên tắc cơ bản của Software Construction (giảm phức tạp, dự liệu thay đổi, xây dựng để kiểm chứng, dùng chuẩn), quy ước đặt tên, định dạng, chú thích, cấu trúc điều khiển rõ ràng và biểu đồ lớp chi tiết.",
+        "examPriority": "IMPORTANT",
+        "keywords": ["construction", "coding-convention", "programming-style", "defensive-programming", "detailed-class"],
+        "lessonIds": ["it3180-les-14-construction-refactoring"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-040", "pdfPage": 1, "section": "C8.1 Concepts", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-041", "pdfPage": 1, "section": "C8.2 Programming Style", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-056", "pdfPage": 1, "section": "Pr09 Detailed Class", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-057", "pdfPage": 1, "section": "Pr10 Coding Convention", "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3180-tp-refactoring",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-08",
+        "order": 2,
+        "title": "Tái cấu trúc mã nguồn (Refactoring) & Code Smells",
+        "summary": "Định nghĩa Refactoring (giữ nguyên hành vi quan sát được bên ngoài), nợ kỹ thuật (Technical Debt), nhận diện Code Smells (Duplicated Code, Long Method, Large Class, Long Parameter List, Feature Envy, Switch Statements...) và các kỹ thuật Refactoring phổ biến (Extract Method, Rename, Move Method...).",
+        "examPriority": "CORE",
+        "keywords": ["refactoring", "code-smell", "technical-debt", "extract-method", "duplicated-code", "long-method"],
+        "lessonIds": ["it3180-les-14-construction-refactoring"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-042", "pdfPage": 1, "section": "C8.3 Refactoring", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-043", "pdfPage": 1, "section": "C8.4 Exercise", "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3180-mat-040", "pdfPage": 1, "section": "C8.1", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-041", "pdfPage": 1, "section": "C8.2", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-042", "pdfPage": 1, "section": "C8.3", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-043", "pdfPage": 1, "section": "C8.4", "evidenceType": "SLIDE" }
+    ]
+  },
+  {
+    "id": "it3180-ch-09",
+    "subjectId": "it3180",
+    "order": 9,
+    "code": "C9",
+    "title": "Đảm bảo chất lượng, Kiểm thử & Bảo trì phần mềm",
+    "summary": "Đảm bảo chất lượng (SQA), Verification vs Validation, Error/Fault/Failure, Static vs Dynamic testing, kiểm thử hộp trắng (CFG, độ phức tạp Cyclomatic McCabe V(G) = E - N + 2 = P + 1 = R, bao phủ câu lệnh/nhánh/điều kiện/đường cơ sở), kiểm thử hộp đen (Phân hoạch tương đương EP, Phân tích giá trị biên BVA, bảng quyết định), các cấp độ & quy trình kiểm thử (Unit/Integration với Stub & Driver/System/Acceptance — Alpha & Beta, Regression) và 4 loại bảo trì phần mềm.",
+    "examWeightPercent": 14,
+    "estimatedMinutes": 95,
+    "topics": [
+      {
+        "id": "it3180-tp-sqa-concepts",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-09",
+        "order": 1,
+        "title": "Khái niệm SQA, V&V, Error/Fault/Failure & Quy trình kiểm thử",
+        "summary": "Chất lượng phần mềm (ISO/IEC 25010 / McCall), Verification vs Validation, Error/Mistake – Fault/Defect/Bug – Failure, Testing vs Debugging, QA vs QC, các cấp độ kiểm thử (Unit, Integration: Top-down/Stub vs Bottom-up/Driver/Big-bang, System, Acceptance: Alpha vs Beta) và Regression Testing.",
+        "examPriority": "CORE",
+        "keywords": ["sqa", "verification", "validation", "error-fault-failure", "stub", "driver", "alpha-beta", "regression"],
+        "lessonIds": ["it3180-les-15-testing-whitebox-sqa"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-044", "pdfPage": 1, "section": "C9.1 SQA Def", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-050", "pdfPage": 1, "section": "C9.7 SQA Process", "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3180-tp-whitebox-testing",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-09",
+        "order": 2,
+        "title": "Kiểm thử hộp trắng (CFG, Cyclomatic & Bao phủ)",
+        "summary": "Đồ thị dòng điều khiển (CFG), độ phức tạp Cyclomatic V(G) = E - N + 2 = P + 1 = R, kiểm thử đường cơ sở (Basis Path), các độ đo bao phủ: Statement (C0), Branch/Decision (C1), Condition, MC/DC, Path và kiểm thử vòng lặp.",
+        "examPriority": "CORE",
+        "keywords": ["whitebox", "cfg", "cyclomatic-complexity", "mccabe", "statement-coverage", "branch-coverage", "basis-path"],
+        "lessonIds": ["it3180-les-15-testing-whitebox-sqa"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-045", "pdfPage": 1, "section": "C9.2 Whitebox 1", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-046", "pdfPage": 1, "section": "C9.3 Whitebox 2", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-047", "pdfPage": 1, "section": "C9.4 Ex Whitebox", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-058", "pdfPage": 1, "section": "Pr11 Testing P1", "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3180-tp-blackbox-testing",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-09",
+        "order": 3,
+        "title": "Kiểm thử hộp đen (EP, BVA & Bảng quyết định)",
+        "summary": "Thiết kế test case từ đặc tả không xem mã nguồn: Phân hoạch tương đương (Equivalence Partitioning — lớp hợp lệ/không hợp lệ), Phân tích giá trị biên (Boundary Value Analysis — 4n+1 / 6n+1, min-/min/min+/nom/max-/max/max+), Bảng quyết định (Decision Table), chuyển trạng thái & đoán lỗi.",
+        "examPriority": "CORE",
+        "keywords": ["blackbox", "equivalence-partitioning", "bva", "boundary-value", "decision-table", "test-case"],
+        "lessonIds": ["it3180-les-16-blackbox-maintenance"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-048", "pdfPage": 1, "section": "C9.5 Blackbox", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-049", "pdfPage": 1, "section": "C9.6 Ex Blackbox", "evidenceType": "SLIDE" },
+          { "materialId": "it3180-mat-059", "pdfPage": 1, "section": "Pr12 Testing P2", "evidenceType": "SLIDE" }
+        ]
+      },
+      {
+        "id": "it3180-tp-maintenance",
+        "subjectId": "it3180",
+        "chapterId": "it3180-ch-09",
+        "order": 4,
+        "title": "Bảo trì & Tiến hóa phần mềm",
+        "summary": "Chi phí và tầm quan trọng của bảo trì, 4 loại bảo trì (Corrective — sửa lỗi, Adaptive — thích nghi, Perfective — hoàn thiện, Preventive — phòng ngừa), quy trình bảo trì, tái kỹ nghệ (Reengineering) và định luật Lehman về tiến hóa phần mềm.",
+        "examPriority": "IMPORTANT",
+        "keywords": ["maintenance", "corrective", "adaptive", "perfective", "preventive", "evolution", "reengineering"],
+        "lessonIds": ["it3180-les-16-blackbox-maintenance"],
+        "sourceRefs": [
+          { "materialId": "it3180-mat-051", "pdfPage": 1, "section": "C9.8 Maintenance", "evidenceType": "SLIDE" }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      { "materialId": "it3180-mat-044", "pdfPage": 1, "section": "C9.1", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-045", "pdfPage": 1, "section": "C9.2", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-048", "pdfPage": 1, "section": "C9.5", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-050", "pdfPage": 1, "section": "C9.7", "evidenceType": "SLIDE" },
+      { "materialId": "it3180-mat-051", "pdfPage": 1, "section": "C9.8", "evidenceType": "SLIDE" }
+    ]
+  }
+]

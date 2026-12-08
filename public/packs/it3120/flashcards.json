@@ -1,0 +1,1650 @@
+[
+  {
+    "id": "it3120-fc-01-001",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-01",
+    "topicId": "it3120-tp-rup-uml-overview",
+    "kind": "CONCEPT",
+    "front": "RUP (Rational Unified Process) là một **chuẩn**, một **ngôn ngữ**, hay một **tiến trình**?",
+    "back": "RUP là một **tiến trình phát triển phần mềm** (lặp và tăng trưởng, dẫn dắt bởi ca sử dụng) sử dụng ngôn ngữ UML — **KHÔNG** phải là một chuẩn hay ngôn ngữ.",
+    "hint": "Phân biệt vai trò giữa RUP và UML.",
+    "sourceRef": {
+      "materialId": "it3120-mat-002",
+      "pdfPage": 24,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "rup",
+      "uml"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-01-002",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-01",
+    "topicId": "it3120-tp-rup-uml-overview",
+    "kind": "TERM",
+    "front": "Kể tên đúng thứ tự **4 pha** của tiến trình RUP.",
+    "back": "1. **Inception** (Khởi đầu)\n2. **Elaboration** (Triển khai / Tinh chế)\n3. **Construction** (Xây dựng)\n4. **Transition** (Chuyển giao).",
+    "hint": "Viết tắt I – E – C – T.",
+    "sourceRef": {
+      "materialId": "it3120-mat-002",
+      "pdfPage": 27,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "rup",
+      "phases"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-01-003",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-01",
+    "topicId": "it3120-tp-system-sdlc",
+    "kind": "CONFUSABLE",
+    "front": "Khi nào nên chọn **Spiral (Xoắn ốc)** thay vì **Waterfall (Thác nước)**?",
+    "back": "**Spiral** phù hợp dự án lớn, yêu cầu phức tạp, **nhiều rủi ro** (mỗi vòng lặp đều phân tích rủi ro). **Waterfall** chỉ phù hợp khi yêu cầu đã **rõ ràng, ổn định** từ đầu.",
+    "hint": "Điểm đặc trưng nổi bật nhất của mỗi vòng xoắn ốc là gì?",
+    "sourceRef": {
+      "materialId": "it3120-mat-002",
+      "pdfPage": 20,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "sdlc",
+      "spiral",
+      "waterfall"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-01-004",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-01",
+    "topicId": "it3120-tp-system-sdlc",
+    "kind": "CONCEPT",
+    "front": "Sự khác biệt cốt lõi giữa tiếp cận **Cấu trúc** và tiếp cận **Hướng đối tượng**?",
+    "back": "**Cấu trúc** phân rã theo chức năng (hàm) và **tách rời** dữ liệu với xử lý. **Hướng đối tượng** đóng gói dữ liệu (thuộc tính) và hành vi (thao tác) trong cùng **đối tượng/lớp**.",
+    "hint": "Xét cách tổ chức dữ liệu và hàm xử lý.",
+    "sourceRef": {
+      "materialId": "it3120-mat-002",
+      "pdfPage": 38,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "oosad",
+      "structured"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-01-005",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-01",
+    "topicId": "it3120-tp-rup-uml-overview",
+    "kind": "CONFUSABLE",
+    "front": "**Use Case Diagram** thuộc nhóm biểu đồ *Cấu trúc (tĩnh)* hay *Hành vi (động)* trong UML 2.0?",
+    "back": "Thuộc nhóm **Hành vi (Behavioral)**! 7 biểu đồ hành vi: Use Case, Activity, State Machine, Sequence, Communication, Timing, Interaction Overview.",
+    "hint": "Nó mô tả chức năng và tương tác bên ngoài, không phải cấu trúc bộ nhớ/lớp.",
+    "sourceRef": {
+      "materialId": "it3120-mat-002",
+      "pdfPage": 51,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "uml",
+      "use-case"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-01-006",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-01",
+    "topicId": "it3120-tp-rup-uml-overview",
+    "kind": "TERM",
+    "front": "Kể tên **6 biểu đồ cấu trúc** của UML 2.0 (theo slide IT3120).",
+    "back": "1. Class (Lớp) · 2. Object (Đối tượng) · 3. Package (Gói) · 4. Component (Thành phần) · 5. Deployment (Bố trí/Triển khai) · 6. Composite Structure (Cấu trúc đa hợp). *(UML 2.2+ thêm Profile.)*",
+    "hint": "Tất cả đều mô tả thành phần tĩnh.",
+    "sourceRef": {
+      "materialId": "it3120-mat-002",
+      "pdfPage": 51,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "uml",
+      "structural"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-01-007",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-01",
+    "topicId": "it3120-tp-rup-uml-overview",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt ký hiệu `<<...>>` và `{...}` khi mở rộng biểu đồ UML.",
+    "back": "- `<<...>>`: **Stereotype (khuôn dập)** — tạo loại phần tử mới (vd: `<<interface>>`, `<<boundary>>`).\n- `{...}`: **Tagged value** (`{tácGiả = A}`) hoặc **Constraint** (ràng buộc, vd `{readOnly}`, `{ordered}`).",
+    "hint": "Ngoặc kép góc vs ngoặc nhọn.",
+    "sourceRef": {
+      "materialId": "it3120-mat-002",
+      "pdfPage": 53,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "uml",
+      "stereotype",
+      "constraint"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-02-001",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-02",
+    "topicId": "it3120-tp-feasibility-planning",
+    "kind": "CONCEPT",
+    "front": "Phân tích khả thi (Feasibility Analysis) gồm **3 phương diện** nào?",
+    "back": "1. **Kỹ thuật** (*Technical*): quen thuộc bài toán/công nghệ, quy mô, tương thích.\n2. **Kinh tế** (*Economic*): chi phí, lợi ích hữu hình/vô hình, ROI/BEP/NPV.\n3. **Tổ chức** (*Organizational*): phù hợp nghiệp vụ, người chủ trì, quản lý, người dùng.",
+    "hint": "T – E – O.",
+    "sourceRef": {
+      "materialId": "it3120-mat-003",
+      "pdfPage": 7,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "feasibility"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-02-002",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-02",
+    "topicId": "it3120-tp-feasibility-planning",
+    "kind": "FORMULA",
+    "front": "Công thức tính **ROI** (Return on Interest / Investment)?",
+    "back": "$$\\text{ROI} = \\frac{\\text{Tổng lợi ích} - \\text{Tổng chi phí}}{\\text{Tổng chi phí}}$$\nNhớ **trừ** tổng chi phí trên tử số!",
+    "hint": "Lợi nhuận ròng chia cho tổng chi phí.",
+    "sourceRef": {
+      "materialId": "it3120-mat-003",
+      "pdfPage": 10,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "roi",
+      "formula"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-02-003",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-02",
+    "topicId": "it3120-tp-feasibility-planning",
+    "kind": "FORMULA",
+    "front": "Công thức tính **BEP** (Break-Even Point — điểm hòa vốn)?",
+    "back": "$$\\text{BEP} = N_{\\text{âm}} + \\frac{CF_k - CCF_k}{CF_k}$$\nTrong đó $N_{\\text{âm}}$ là số năm có dòng tiền tích lũy âm, $CF_k$ là dòng tiền năm hòa vốn $k$, $CCF_k$ là dòng tiền tích lũy cuối năm $k$.",
+    "hint": "BEP tính bằng đơn vị năm; càng nhỏ càng hoàn vốn nhanh.",
+    "sourceRef": {
+      "materialId": "it3120-mat-003",
+      "pdfPage": 10,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "bep",
+      "formula"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-02-004",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-02",
+    "topicId": "it3120-tp-feasibility-planning",
+    "kind": "FORMULA",
+    "front": "Công thức tính **PV** và **NPV** (Net Present Value)? Khi nào dự án đáng đầu tư?",
+    "back": "$$\\text{PV}_n = \\frac{CF_n}{(1 + r)^n}, \\quad \\text{NPV} = \\sum \\text{PV}(\\text{Lợi ích}) - \\sum \\text{PV}(\\text{Chi phí})$$\nDự án khả thi tài chính khi **$\\text{NPV} > 0$**.",
+    "hint": "Có xét giá trị thời gian của tiền nhờ tỷ lệ chiết khấu r.",
+    "sourceRef": {
+      "materialId": "it3120-mat-003",
+      "pdfPage": 10,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "npv",
+      "formula"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-02-005",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-02",
+    "topicId": "it3120-tp-feasibility-planning",
+    "kind": "CONFUSABLE",
+    "front": "Sự ủng hộ của người chủ trì dự án (*champion*) và phản ứng của người dùng thuộc loại khả thi nào?",
+    "back": "**Khả thi tổ chức (Organizational Feasibility)** — không phải khả thi kỹ thuật hay kinh tế.",
+    "hint": "Liên quan đến con người & văn hóa doanh nghiệp.",
+    "sourceRef": {
+      "materialId": "it3120-mat-003",
+      "pdfPage": 7,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "feasibility"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-02-006",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-02",
+    "topicId": "it3120-tp-feasibility-planning",
+    "kind": "TERM",
+    "front": "Ba đỉnh của tam giác đánh đổi (*Tradeoff*) trong quản lý dự án ở slide `l02` là gì?",
+    "back": "**Kích thước (Phạm vi) – Thời gian – Chi phí**.",
+    "hint": "Scope – Time – Cost.",
+    "sourceRef": {
+      "materialId": "it3120-mat-003",
+      "pdfPage": 15,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "planning",
+      "tradeoff"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-03-001",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-03",
+    "topicId": "it3120-tp-req-classification",
+    "kind": "CONCEPT",
+    "front": "4 nhóm phân loại yêu cầu theo chuẩn **BABOK 3.0** trong slide `l03` là gì?",
+    "back": "1. **Business** (nghiệp vụ)\n2. **Stakeholder** (bên liên quan)\n3. **Solution** (giải pháp: *Functional* & *Non-functional*)\n4. **Transition** (dịch chuyển).",
+    "hint": "B – S – S – T.",
+    "sourceRef": {
+      "materialId": "it3120-mat-004",
+      "pdfPage": 6,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "babok",
+      "requirements"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-03-002",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-03",
+    "topicId": "it3120-tp-req-classification",
+    "kind": "CONFUSABLE",
+    "front": "Yêu cầu *\"Tổ chức 3 buổi đào tạo cho người dùng cuối trước khi vận hành\"* thuộc loại nào?",
+    "back": "**Yêu cầu dịch chuyển (Transition Requirement)** — vì chỉ cần tạm thời để chuyển từ hiện trạng sang trạng thái mới, không còn cần sau khi chuyển đổi hoàn tất.",
+    "hint": "Nó có còn tồn tại mãi trong phần mềm sau khi golive không?",
+    "sourceRef": {
+      "materialId": "it3120-mat-004",
+      "pdfPage": 9,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "transition",
+      "babok"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-03-003",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-03",
+    "topicId": "it3120-tp-req-classification",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **Functional** và **Non-functional requirement**.",
+    "back": "- **Functional (chức năng):** năng lực/hành vi/thông tin hệ thống thực hiện (vd: CRUD đơn hàng, nhập số lượng mua).\n- **Non-functional (phi chức năng):** điều kiện chất lượng đảm bảo hệ thống hoạt động tốt (bảo mật, hiệu năng, tiết kiệm bộ nhớ, độ sẵn sàng).",
+    "hint": "Hệ thống *làm gì* vs *làm tốt đến mức nào*.",
+    "sourceRef": {
+      "materialId": "it3120-mat-004",
+      "pdfPage": 8,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "functional",
+      "non-functional"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-03-004",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-03",
+    "topicId": "it3120-tp-req-engineering",
+    "kind": "CONCEPT",
+    "front": "Kể tên **5 tiêu chí thẩm định yêu cầu** (Requirement Validation).",
+    "back": "1. **Validity** (hiệu lực — đúng cái khách cần)\n2. **Consistency** (nhất quán — không xung đột)\n3. **Completeness** (đầy đủ)\n4. **Realism** (thực tế — khả thi nguồn lực)\n5. **Verifiability** (kiểm định được).",
+    "hint": "V – C – C – R – V.",
+    "sourceRef": {
+      "materialId": "it3120-mat-004",
+      "pdfPage": 21,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "validation",
+      "requirements"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-03-005",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-03",
+    "topicId": "it3120-tp-req-engineering",
+    "kind": "TERM",
+    "front": "3 kỹ thuật thẩm định yêu cầu nêu trong slide `l03` là gì?",
+    "back": "1. **Duyệt yêu cầu** (*Review*)\n2. **Tạo bản thử nghiệm** (*Prototyping*)\n3. **Viết ca kiểm thử** (*Test case*).",
+    "hint": "Đọc duyệt, chạy thử mẫu, và kiểm tra khả năng test.",
+    "sourceRef": {
+      "materialId": "it3120-mat-004",
+      "pdfPage": 22,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "validation"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-03-006",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-03",
+    "topicId": "it3120-tp-req-engineering",
+    "kind": "CONCEPT",
+    "front": "Khi cần thu thập ý kiến từ **hàng nghìn** người dùng phân tán địa lý, kỹ thuật nào hiệu quả nhất?",
+    "back": "**Survey (Khảo sát bằng bảng hỏi)** — chi phí thấp, bao phủ rộng; khác với Interview phù hợp đào sâu nhóm nhỏ chuyên gia.",
+    "hint": "So sánh chi phí giữa phỏng vấn trực tiếp và bảng hỏi.",
+    "sourceRef": {
+      "materialId": "it3120-mat-004",
+      "pdfPage": 14,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "elicitation"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-04-001",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-04",
+    "topicId": "it3120-tp-use-case",
+    "kind": "CONFUSABLE",
+    "front": "Chiều mũi tên của quan hệ **`<<include>>`** giữa `Mua tem` (gốc) và `Thanh toán` (bắt buộc)?",
+    "back": "**`Mua tem` `- - <<include>> - ->` `Thanh toán`** (mũi tên **đứt nét**, đầu mở, đi từ **Base** sang **Included**).",
+    "hint": "Base phụ thuộc vào Included nên trỏ sang Included.",
+    "sourceRef": {
+      "materialId": "it3120-mat-005",
+      "pdfPage": 37,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "use-case",
+      "include"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-04-002",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-04",
+    "topicId": "it3120-tp-use-case",
+    "kind": "CONFUSABLE",
+    "front": "Chiều mũi tên của quan hệ **`<<extend>>`** giữa `Áp mã giảm giá` (mở rộng) và `Đặt hàng` (cơ sở)?",
+    "back": "**`Áp mã giảm giá` `- - <<extend>> - ->` `Đặt hàng`** (mũi tên **đứt nét**, đi **từ Extension trỏ về Base**!).",
+    "hint": "Base không cần biết sự tồn tại của Extension; Extension phụ thuộc Base.",
+    "sourceRef": {
+      "materialId": "it3120-mat-005",
+      "pdfPage": 38,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "use-case",
+      "extend"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-04-003",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-04",
+    "topicId": "it3120-tp-use-case",
+    "kind": "CONFUSABLE",
+    "front": "Trong Use Case Diagram, khi **`A` mở rộng `B`** (`A - - <<extend>> - -> B`), chuỗi sự kiện của ai chứa chuỗi sự kiện của ai?",
+    "back": "Chuỗi sự kiện của **`B` (UC cơ sở)** chứa chuỗi sự kiện của **`A` (UC mở rộng)** tại điểm mở rộng (*extension point*) khi điều kiện thỏa mãn.",
+    "hint": "Trái ngược trực giác tên gọi nếu đọc vội! (`l04` tr. 38).",
+    "sourceRef": {
+      "materialId": "it3120-mat-005",
+      "pdfPage": 38,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "use-case",
+      "extend"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-04-004",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-04",
+    "topicId": "it3120-tp-use-case",
+    "kind": "CONCEPT",
+    "front": "Actor (tác nhân) trong Use Case Diagram có thể đại diện cho **3 loại thực thể** nào?",
+    "back": "1. Người dùng tương tác trực tiếp\n2. Hệ thống bên ngoài tương tác trực tiếp\n3. Thiết bị đặc thù được hệ thống sử dụng.\n*(Luôn nằm **NGOÀI** ranh giới hệ thống!)*",
+    "hint": "Không chỉ có con người!",
+    "sourceRef": {
+      "materialId": "it3120-mat-005",
+      "pdfPage": 32,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "actor",
+      "use-case"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-04-005",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-04",
+    "topicId": "it3120-tp-use-case",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **Actor chính (primary)** và **Actor phụ (secondary)**.",
+    "back": "- **Actor chính:** chủ động kích hoạt UC để đạt mục tiêu (đặt bên trái).\n- **Actor phụ:** bị động, hỗ trợ dịch vụ cho hệ thống hoàn thành UC (đặt bên phải, vd: Ngân hàng).",
+    "hint": "Ai là người bấm nút bắt đầu Use Case?",
+    "sourceRef": {
+      "materialId": "it3120-mat-005",
+      "pdfPage": 32,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "actor"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-04-006",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-04",
+    "topicId": "it3120-tp-use-case",
+    "kind": "TERM",
+    "front": "Một **đặc tả ca sử dụng** bằng văn bản gồm những mục cơ bản nào?",
+    "back": "Tên, Mô tả ngắn, Sự kiện kích hoạt (*trigger*), Điều kiện trước (*pre-condition*), Điều kiện sau (*post-condition*), Chuỗi sự kiện chính, Chuỗi sự kiện khác (rẽ nhánh/ngoại lệ/xử lý lỗi).",
+    "hint": "Pre → Trigger → Main/Alt flows → Post.",
+    "sourceRef": {
+      "materialId": "it3120-mat-005",
+      "pdfPage": 26,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "use-case-spec"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-04-007",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-04",
+    "topicId": "it3120-tp-activity-diagram",
+    "kind": "CONFUSABLE",
+    "front": "Trong Activity Diagram, điều gì xảy ra nếu gom 2 nhánh xuất phát từ **Decision (`◇`)** vào một thanh **Join (`▬`)**?",
+    "back": "**Deadlock (treo luồng)!** Vì Decision chỉ cho chạy **1** nhánh, trong khi Join chờ **cả 2** nhánh cùng đi tới mới mở khóa.",
+    "hint": "Decision đi với Merge; Fork đi với Join.",
+    "sourceRef": {
+      "materialId": "it3120-mat-005",
+      "pdfPage": 18,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "activity",
+      "fork-join"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-04-008",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-04",
+    "topicId": "it3120-tp-activity-diagram",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **Activity Final (`◉`)** và **Flow Final (`⊗`)** trong Activity Diagram.",
+    "back": "- **`◉` (Activity Final):** chấm dứt **toàn bộ** biểu đồ hoạt động (hủy cả các nhánh song song khác).\n- **`⊗` (Flow Final):** chỉ chấm dứt **riêng luồng/nhánh** đi tới nó.",
+    "hint": "Toàn cục vs cục bộ một luồng.",
+    "sourceRef": {
+      "materialId": "it3120-mat-005",
+      "pdfPage": 16,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "activity"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-04-009",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-04",
+    "topicId": "it3120-tp-activity-diagram",
+    "kind": "DIAGRAM",
+    "front": "Các làn dọc/ngang phân chia trách nhiệm phòng ban/vai trò trong Activity Diagram này gọi là gì?",
+    "back": "**Phân tuyến (Swimlane / Activity Partition)** (và **Pool** ở mức tổ chức/quy trình lớn).",
+    "hint": "Nghĩa đen là \"làn bơi\".",
+    "sourceRef": {
+      "materialId": "it3120-mat-005",
+      "pdfPage": 20,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "activity",
+      "swimlane"
+    ],
+    "difficulty": "FOUNDATION",
+    "figureRef": {
+      "id": "it3120-fig-m05-p20-01-fc",
+      "src": "/figures/it3120/it3120-fig-m05-p20-01.png",
+      "alt": "Activity Diagram có phân tuyến Swimlane",
+      "caption": "Slide l04, tr. 20.",
+      "kind": "UML_DIAGRAM",
+      "isDerivative": false,
+      "sourceRef": {
+        "materialId": "it3120-mat-005",
+        "pdfPage": 20,
+        "evidenceType": "DIAGRAM"
+      },
+      "width": 884,
+      "height": 831
+    }
+  },
+  {
+    "id": "it3120-fc-05-001",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-05",
+    "topicId": "it3120-tp-oo-fundamentals",
+    "kind": "CONCEPT",
+    "front": "Ba yếu tố đặc trưng của một **đối tượng (Object)** là gì?",
+    "back": "1. **Trạng thái (State)** — giá trị thuộc tính & kết nối\n2. **Hành vi (Behavior)** — các thao tác phản ứng\n3. **Định danh (Identity)** — duy nhất kể cả khi 2 đối tượng có cùng trạng thái.",
+    "hint": "S – B – I.",
+    "sourceRef": {
+      "materialId": "it3120-mat-014",
+      "pdfPage": 7,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "object",
+      "oop"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-05-002",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-05",
+    "topicId": "it3120-tp-oo-fundamentals",
+    "kind": "TERM",
+    "front": "Ý nghĩa 4 ký hiệu tầm nhìn (visibility) **`+`**, **`-`**, **`#`**, **`~`** trong UML?",
+    "back": "- `+` **public** (công cộng)\n- `-` **private** (riêng tư)\n- `#` **protected** (bảo vệ — lớp con kế thừa truy cập được)\n- `~` **package** (cùng gói hẹp nhất).",
+    "hint": "Nhớ `#` là protected, `~` là package.",
+    "sourceRef": {
+      "materialId": "it3120-mat-006",
+      "pdfPage": 10,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "visibility",
+      "class-diagram"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-05-003",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-05",
+    "topicId": "it3120-tp-oo-fundamentals",
+    "kind": "TERM",
+    "front": "Trong khai báo thuộc tính `- /thànhTiền : double`, dấu **`/`** có ý nghĩa gì?",
+    "back": "Biểu thị **thuộc tính dẫn xuất (derived attribute)** — giá trị được tính toán suy ra từ các thuộc tính khác (vd: `đơnGiá × sốLượng`).",
+    "hint": "Không phải phạm vi truy cập!",
+    "sourceRef": {
+      "materialId": "it3120-mat-006",
+      "pdfPage": 10,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "attribute",
+      "derived"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-05-004",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-05",
+    "topicId": "it3120-tp-oo-fundamentals",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt chữ **gạch chân (underline)** và chữ **in nghiêng (italic)** trên biểu đồ UML.",
+    "back": "- **Gạch chân:** thuộc tính/thao tác **static (`class-scope`)** trong Class Diagram, hoặc **đối tượng (`tên : Lớp`)** trong Object/Interaction Diagram.\n- **In nghiêng:** lớp hoặc thao tác **trừu tượng (`abstract`)**.",
+    "hint": "Underline = static/instance; Italic = abstract.",
+    "sourceRef": {
+      "materialId": "it3120-mat-006",
+      "pdfPage": 13,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "uml",
+      "static",
+      "abstract"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-05-005",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-05",
+    "topicId": "it3120-tp-class-relationships",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **Aggregation (`◇`)** và **Composition (`◆`)**.",
+    "back": "- **Aggregation (thoi rỗng `◇`):** chứa lỏng; bộ phận **tồn tại độc lập** khi toàn thể bị hủy, có thể chia sẻ.\n- **Composition (thoi đặc `◆`):** sở hữu chặt; bộ phận thuộc **tối đa 1 toàn thể** (`1` hoặc `0..1`), **bị hủy theo** toàn thể.",
+    "hint": "Thoi gắn phía Toàn thể (Whole); đặc = chặt!",
+    "sourceRef": {
+      "materialId": "it3120-mat-006",
+      "pdfPage": 32,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "aggregation",
+      "composition"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-05-006",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-05",
+    "topicId": "it3120-tp-class-relationships",
+    "kind": "CONFUSABLE",
+    "front": "Đầu gắn hình thoi đặc **`◆` (Composition)** có được ghi cơ số `*` hoặc `1..*` không?",
+    "back": "**KHÔNG!** Đầu `◆` chỉ được mang cơ số **`1`** hoặc **`0..1`**, vì một đối tượng bộ phận không thể bị sở hữu vòng đời đồng thời bởi nhiều toàn thể.",
+    "hint": "Xét quy tắc 1 bộ phận chỉ thuộc 1 chủ sở hữu duy nhất.",
+    "sourceRef": {
+      "materialId": "it3120-mat-006",
+      "pdfPage": 32,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "composition",
+      "multiplicity"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-05-007",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-05",
+    "topicId": "it3120-tp-class-relationships",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **Generalization (`──▷`)** và **Realization (`- - ▷`)**.",
+    "back": "- **Generalization (nét liền, tam giác rỗng):** kế thừa lớp–lớp (`extends`).\n- **Realization (nét đứt, tam giác rỗng):** lớp hiện thực hóa giao diện `<<interface>>` (`implements`).",
+    "hint": "Cùng tam giác rỗng, chỉ khác nét liền vs nét đứt.",
+    "sourceRef": {
+      "materialId": "it3120-mat-014",
+      "pdfPage": 17,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "generalization",
+      "realization"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-05-008",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-05",
+    "topicId": "it3120-tp-class-relationships",
+    "kind": "DIAGRAM",
+    "front": "Trong OOP, khi nào một lớp `A` có quan hệ **Dependency (`- - ->`)** thay vì **Association (`──>`)** với `B`?",
+    "back": "**Dependency:** `B` chỉ dùng tạm (tham số phương thức, biến cục bộ, giá trị trả về, gọi static). **Association:** `A` lưu trữ tham chiếu tới `B` dưới dạng **thuộc tính (field)**.",
+    "hint": "Biến cục bộ/tham số vs biến thành viên.",
+    "sourceRef": {
+      "materialId": "it3120-mat-006",
+      "pdfPage": 33,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "dependency",
+      "association"
+    ],
+    "difficulty": "STANDARD",
+    "figureRef": {
+      "id": "it3120-fig-m06-p33-01-fc",
+      "src": "/figures/it3120/it3120-fig-m06-p33-01.png",
+      "alt": "Dependency vs Association trong OOP",
+      "caption": "Slide l05, tr. 33.",
+      "kind": "UML_DIAGRAM",
+      "isDerivative": false,
+      "sourceRef": {
+        "materialId": "it3120-mat-006",
+        "pdfPage": 33,
+        "evidenceType": "DIAGRAM"
+      },
+      "width": 1320,
+      "height": 640
+    }
+  },
+  {
+    "id": "it3120-fc-05-009",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-05",
+    "topicId": "it3120-tp-class-relationships",
+    "kind": "TERM",
+    "front": "**Qualifier (Hạn định)** được gắn ở đầu nào của liên kết và có tác dụng gì?",
+    "back": "Gắn trong **hộp chữ nhật nhỏ ở phía lớp xuất phát (nguồn)** (vd: `NgânHàng [sốTK] ── 0..1 TàiKhoản`), dùng thuộc tính khóa để **giảm bội số tìm kiếm ở đầu đích** (từ `*` xuống `0..1`/`1`).",
+    "hint": "Giống key trong bảng băm / Map.",
+    "sourceRef": {
+      "materialId": "it3120-mat-006",
+      "pdfPage": 28,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "qualifier"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-05-010",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-05",
+    "topicId": "it3120-tp-class-relationships",
+    "kind": "CONFUSABLE",
+    "front": "So sánh nhanh trọng tâm của **Phân tích (Analysis)** vs **Thiết kế (Design)**.",
+    "back": "- **Phân tích:** tìm hiểu *vấn đề*, bản lý tưởng cỡ nhỏ, ưu tiên yêu cầu **chức năng**.\n- **Thiết kế:** tìm hiểu *giải pháp*, mô hình cỡ lớn, xác định kiểu/thao tác/vòng đời, đáp ứng hiệu năng & yêu cầu **phi chức năng**.",
+    "hint": "What vs How.",
+    "sourceRef": {
+      "materialId": "it3120-mat-006",
+      "pdfPage": 42,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "analysis",
+      "design"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-06-001",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-06",
+    "topicId": "it3120-tp-bce-analysis",
+    "kind": "CONCEPT",
+    "front": "Kể tên **3 loại lớp biên (`<<boundary>>`)** trong phân tích cấu trúc UC.",
+    "back": "1. **Giao diện người sử dụng** (User Interface)\n2. **Giao diện hệ thống ngoài** (System Interface)\n3. **Giao diện thiết bị** (Device Interface).\n*(Pha phân tích chỉ tập trung thông tin trao đổi, chưa đi sâu mỹ thuật UI/giao thức.)*",
+    "hint": "Tương ứng đúng 3 loại Actor!",
+    "sourceRef": {
+      "materialId": "it3120-mat-007",
+      "pdfPage": 10,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "bce",
+      "boundary"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-06-002",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-06",
+    "topicId": "it3120-tp-bce-analysis",
+    "kind": "CONFUSABLE",
+    "front": "Trong mô hình **BCE**, Actor có được giao tiếp trực tiếp với `<<entity>>` hoặc `<<control>>` không?",
+    "back": "**KHÔNG!** Actor **chỉ** giao tiếp trực tiếp với **`<<boundary>>`**. Luồng chuẩn: `Actor ↔ Boundary ↔ Control ↔ Entity`.",
+    "hint": "Lớp biên đóng vai trò cách ly bên trong với bên ngoài.",
+    "sourceRef": {
+      "materialId": "it3120-mat-007",
+      "pdfPage": 8,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "bce"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-06-003",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-06",
+    "topicId": "it3120-tp-bce-analysis",
+    "kind": "CONCEPT",
+    "front": "Trong 3 lớp BCE, lớp nào **ổn định nhất** và có khả năng **tái sử dụng cao nhất** giữa nhiều ca sử dụng?",
+    "back": "**`<<entity>>` (Lớp thực thể)** — vì lưu trữ dữ liệu & khái niệm miền nghiệp vụ cốt lõi, ít thay đổi hơn giao diện hay luồng điều phối từng UC.",
+    "hint": "Liên quan đến dữ liệu bền vững.",
+    "sourceRef": {
+      "materialId": "it3120-mat-007",
+      "pdfPage": 12,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "bce",
+      "entity"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-06-004",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-06",
+    "topicId": "it3120-tp-interaction-diagrams",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt mũi tên **Thông điệp đồng bộ** và **không đồng bộ** trên Sequence Diagram (UML 2.0).",
+    "back": "- **Đồng bộ:** nét liền, đầu **tam giác ĐẶC (`▶`)** — bên gửi **tạm dừng chờ** trả về.\n- **Không đồng bộ:** nét liền, đầu **mũi tên MỞ (`>`)** — bên gửi **không chờ**, chạy tiếp ngay.",
+    "hint": "Đầu đặc = dừng chờ; đầu mở = bắn và chạy tiếp.",
+    "sourceRef": {
+      "materialId": "it3120-mat-007",
+      "pdfPage": 28,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "sequence",
+      "message"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-06-005",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-06",
+    "topicId": "it3120-tp-interaction-diagrams",
+    "kind": "DIAGRAM",
+    "front": "Phân biệt **Lost message** (mất hút) và **Found message** (kiếm được) trong UML 2.0.",
+    "back": "- **Lost (`──>●`):** biết nguồn, đích không xác định / ngoài sơ đồ (chấm đen ở **cuối**).\n- **Found (`●──>`):** biết đích, nguồn không xác định / ngoài sơ đồ (chấm đen ở **gốc**).",
+    "hint": "Chấm tròn đen đặt tại phía *không biết*.",
+    "sourceRef": {
+      "materialId": "it3120-mat-007",
+      "pdfPage": 30,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "sequence",
+      "lost-found"
+    ],
+    "difficulty": "STANDARD",
+    "figureRef": {
+      "id": "it3120-fig-m07-p30-01-fc",
+      "src": "/figures/it3120/it3120-fig-m07-p30-01.png",
+      "alt": "Lost message và Found message",
+      "caption": "Slide l06, tr. 30.",
+      "kind": "UML_DIAGRAM",
+      "isDerivative": false,
+      "sourceRef": {
+        "materialId": "it3120-mat-007",
+        "pdfPage": 30,
+        "evidenceType": "DIAGRAM"
+      },
+      "width": 421,
+      "height": 219
+    }
+  },
+  {
+    "id": "it3120-fc-06-006",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-06",
+    "topicId": "it3120-tp-interaction-diagrams",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt Combined Fragment **`opt`**, **`alt`**, và **`loop`** trong Sequence Diagram.",
+    "back": "- **`opt`:** giống `if` (1 ngăn, chạy nếu `[guard]` đúng).\n- **`alt`:** giống `if / else` (nhiều ngăn ngăn bởi **nét đứt ngang**, chọn 1 nhánh).\n- **`loop`:** lặp `for / while` theo điều kiện.",
+    "hint": "Optional, Alternative, Loop.",
+    "sourceRef": {
+      "materialId": "it3120-mat-007",
+      "pdfPage": 37,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "sequence",
+      "fragments"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-06-007",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-06",
+    "topicId": "it3120-tp-interaction-diagrams",
+    "kind": "CONCEPT",
+    "front": "Khi đối tượng lớp `A` gửi thông điệp `tínhTiền()` sang đối tượng lớp `B`, thao tác `tínhTiền()` phải được khai báo ở lớp nào?",
+    "back": "Ở **lớp `B` (bên nhận)** với tầm nhìn **công cộng (`public`)**! (Và giữa `A` → `B` phải có đường kết nối/truy cập.)",
+    "hint": "Đối tượng nào nhận yêu cầu thì phải cung cấp dịch vụ đó.",
+    "sourceRef": {
+      "materialId": "it3120-mat-007",
+      "pdfPage": 66,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "sequence",
+      "cross-check"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-06-008",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-06",
+    "topicId": "it3120-tp-interaction-diagrams",
+    "kind": "TERM",
+    "front": "Trên **Communication Diagram**, ký hiệu **`1.1, 2.3/ 3: gửiEmail()`** có nghĩa gì?",
+    "back": "`1.1, 2.3/` là **bước trước (predecessor)**: thông điệp `3: gửiEmail()` chỉ được gửi đi **sau khi cả hai thông điệp `1.1` và `2.3` đã chuyển giao xong**.",
+    "hint": "Dấu `/` kết thúc danh sách đồng bộ.",
+    "sourceRef": {
+      "materialId": "it3120-mat-007",
+      "pdfPage": 52,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "communication"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-06-009",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-06",
+    "topicId": "it3120-tp-state-machine",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt sự kiện **`after(...)`** và **`when(...)`** trong State Machine Diagram.",
+    "back": "- **`after(...)`**: sự kiện **thời gian** (*time event*, vd `after 2 seconds`).\n- **`when(...)`**: sự kiện **thay đổi** (*change event*, kích hoạt khi biểu thức chuyển sang đúng, vd `when độCao < 1000`).",
+    "hint": "Time vs Change.",
+    "sourceRef": {
+      "materialId": "it3120-mat-008",
+      "pdfPage": 9,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "state-machine",
+      "event"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-06-010",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-06",
+    "topicId": "it3120-tp-state-machine",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **Action (hành động)** và **Activity (hoạt động)** trong State Machine Diagram.",
+    "back": "- **Action:** coi như **tức thời**, **không** bị ngắt; gắn trên *dịch chuyển*, `entry`, `exit`, sự kiện nội.\n- **Activity:** **tốn thời gian**, **có thể bị ngắt** khi rời trạng thái; gắn với **`do`**.",
+    "hint": "Dịch chuyển tức thời nên chỉ có thể gắn cái nào?",
+    "sourceRef": {
+      "materialId": "it3120-mat-008",
+      "pdfPage": 22,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "state-machine",
+      "action-activity"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-06-011",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-06",
+    "topicId": "it3120-tp-state-machine",
+    "kind": "CONCEPT",
+    "front": "Thứ tự thực thi khi đối tượng chuyển từ trạng thái `S1` sang `S2` qua `ev / actTrans`?",
+    "back": "1. Ngắt `do` của `S1` (nếu có)\n2. **`exit`** của `S1`\n3. **`actTrans`** (hành động trên dịch chuyển)\n4. **`entry`** của `S2`\n5. Bắt đầu **`do`** của `S2`.",
+    "hint": "Rời nhà cũ → đi qua cửa → bước vào nhà mới → làm việc ở nhà mới.",
+    "sourceRef": {
+      "materialId": "it3120-mat-008",
+      "pdfPage": 21,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "state-machine",
+      "entry-exit"
+    ],
+    "difficulty": "ADVANCED"
+  },
+  {
+    "id": "it3120-fc-06-012",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-06",
+    "topicId": "it3120-tp-state-machine",
+    "kind": "CONFUSABLE",
+    "front": "Khác biệt giữa **Self-transition** và **Internal transition** trong State Machine Diagram?",
+    "back": "- **Self-transition** (mũi tên đi ra rồi vòng về chính trạng thái đó): **CÓ** chạy `exit` rồi `entry`.\n- **Internal transition** (ghi bên trong khung trạng thái): **KHÔNG** chạy `exit` và `entry`.",
+    "hint": "Có rời khỏi khung trạng thái hay không?",
+    "sourceRef": {
+      "materialId": "it3120-mat-008",
+      "pdfPage": 20,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "state-machine"
+    ],
+    "difficulty": "ADVANCED"
+  },
+  {
+    "id": "it3120-fc-07-001",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-07",
+    "topicId": "it3120-tp-arch-views-patterns",
+    "kind": "CONCEPT",
+    "front": "Kể tên **5 góc nhìn** trong mô hình kiến trúc **4+1 Views**.",
+    "back": "4 góc nhìn: **Logic** (Thiết kế), **Thực hiện** (Implementation), **Triển khai** (Deployment), **Tiến trình** (Process) — liên kết quanh góc nhìn **+1: Use Case (Kịch bản)**.",
+    "hint": "L – I – D – P + UC.",
+    "sourceRef": {
+      "materialId": "it3120-mat-009",
+      "pdfPage": 9,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "architecture",
+      "4plus1"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-07-002",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-07",
+    "topicId": "it3120-tp-arch-views-patterns",
+    "kind": "CONCEPT",
+    "front": "Ba nguyên tắc tổ chức **Biểu đồ gói (Package Diagram)** tốt là gì?",
+    "back": "1. **Cố kết mạnh** (*high cohesion*) bên trong cùng 1 gói\n2. **Tương liên lỏng** (*low coupling*) giữa các gói\n3. **Tránh phụ thuộc vòng quanh** (`A → B → C → A`).",
+    "hint": "Cohesion, coupling và DAG.",
+    "sourceRef": {
+      "materialId": "it3120-mat-009",
+      "pdfPage": 14,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "package",
+      "cohesion",
+      "coupling"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-07-003",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-07",
+    "topicId": "it3120-tp-arch-views-patterns",
+    "kind": "CONCEPT",
+    "front": "Kể tên **4 mẫu kiến trúc** trình bày trong slide Chương 7 (`l07`).",
+    "back": "1. **Phân tầng (Layered)**\n2. **MVC (Model–View–Controller)**\n3. **Microservices**\n4. **Event-bus**.",
+    "hint": "L – M – M – E.",
+    "sourceRef": {
+      "materialId": "it3120-mat-009",
+      "pdfPage": 17,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "architecture",
+      "patterns"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-07-004",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-07",
+    "topicId": "it3120-tp-component-deployment",
+    "kind": "TERM",
+    "front": "Kể tên **5 khuôn dập chuẩn UML** cho Component Diagram (`l07` tr. 31).",
+    "back": "`<<executable>>`, `<<library>>`, `<<table>>`, `<<file>>`, `<<document>>`.\n*(Chú ý: `<<application>>`, `<<database>>`, `<<web service>>` là khuôn dập không chuẩn!)*",
+    "hint": "e – l – t – f – d.",
+    "sourceRef": {
+      "materialId": "it3120-mat-009",
+      "pdfPage": 31,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "component",
+      "stereotype"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-07-005",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-07",
+    "topicId": "it3120-tp-component-deployment",
+    "kind": "CONCEPT",
+    "front": "3 loại **thành phần (Component)** trong UML là gì?",
+    "back": "1. **Triển khai** (*deployment*): DLL, exe, trang web động...\n2. **Sản phẩm làm việc** (*work product*): tệp mã nguồn, dữ liệu.\n3. **Thực hiện** (*execution*): sinh ra như kết quả xây dựng/thực thi (vd `.JAR`).",
+    "hint": "Deployment – Work product – Execution.",
+    "sourceRef": {
+      "materialId": "it3120-mat-009",
+      "pdfPage": 29,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "component"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-07-006",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-07",
+    "topicId": "it3120-tp-component-deployment",
+    "kind": "CONFUSABLE",
+    "front": "Trên **Deployment Diagram**, phân biệt 2 loại nút **`<<device>>`** và **`<<execution env>>`**.",
+    "back": "- **`<<device>>`:** nút **phần cứng** (vd: `<<processor>>`, `<<kiosk>>`, `<<printer>>`).\n- **`<<execution env>>`:** nút **môi trường phần mềm** (vd: `<<EJB Container>>`, `<<J2EEServer>>`).",
+    "hint": "Phần cứng vật lý vs môi trường chạy phần mềm.",
+    "sourceRef": {
+      "materialId": "it3120-mat-009",
+      "pdfPage": 42,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "deployment"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-07-007",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-07",
+    "topicId": "it3120-tp-component-deployment",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt chiến lược phân phối tiến trình **Inside-Out** và **Outside-In**.",
+    "back": "- **Inside-Out:** gom các yếu tố thiết kế **tương tác thường xuyên** vào 1 luồng, tách yếu tố ít tương tác.\n- **Outside-In:** gán 1 luồng độc lập cho **mỗi yêu cầu/sự kiện ngoài** rồi gom giảm dần theo tài nguyên.",
+    "hint": "Từ tương tác nội bộ đi ra vs từ sự kiện bên ngoài đi vào.",
+    "sourceRef": {
+      "materialId": "it3120-mat-009",
+      "pdfPage": 50,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "process-view"
+    ],
+    "difficulty": "ADVANCED"
+  },
+  {
+    "id": "it3120-fc-08-001",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-08",
+    "topicId": "it3120-tp-design-principles",
+    "kind": "TERM",
+    "front": "Giải nghĩa 5 chữ cái **S – O – L – I – D**.",
+    "back": "- **S:** Single Responsibility (trách nhiệm duy nhất)\n- **O:** Open/Closed (mở mở rộng, đóng sửa đổi)\n- **L:** Liskov Substitution (thay thế Liskov)\n- **I:** Interface Segregation (phân tách giao diện)\n- **D:** Dependency Inversion (đảo ngược phụ thuộc).",
+    "hint": "5 nguyên lý thiết kế HĐT kinh điển.",
+    "sourceRef": {
+      "materialId": "it3120-mat-010",
+      "pdfPage": 14,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "solid"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-08-002",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-08",
+    "topicId": "it3120-tp-design-principles",
+    "kind": "CONCEPT",
+    "front": "`HìnhVuông` kế thừa `HìnhChữNhật` và ghi đè `setWidth()` đổi cả `height` vi phạm nguyên lý SOLID nào?",
+    "back": "**LSP (Liskov Substitution Principle)** — vì cá thể lớp con không thể thay thế lớp cha mà vẫn giữ đúng hành vi mong đợi (hai cạnh thay đổi độc lập).",
+    "hint": "Liên quan đến tính thay thế cha–con.",
+    "sourceRef": {
+      "materialId": "it3120-mat-010",
+      "pdfPage": 18,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "solid",
+      "lsp"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-08-003",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-08",
+    "topicId": "it3120-tp-design-principles",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **SRP** (Single Responsibility) và **ISP** (Interface Segregation).",
+    "back": "- **SRP:** mỗi **lớp** chỉ đảm nhiệm 1 trách nhiệm / 1 lý do thay đổi.\n- **ISP:** chia **giao diện (`interface`)** lớn thành nhiều giao diện nhỏ để lớp cài đặt không bị ép cài hàm không dùng.",
+    "hint": "Tách *lớp* vs tách *giao diện*.",
+    "sourceRef": {
+      "materialId": "it3120-mat-010",
+      "pdfPage": 19,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "solid",
+      "srp",
+      "isp"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-08-004",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-08",
+    "topicId": "it3120-tp-design-principles",
+    "kind": "CONCEPT",
+    "front": "Nguyên lý **DIP (Dependency Inversion)** phát biểu điều gì và cài đặt bằng cách nào?",
+    "back": "Lớp tầng trên **không** phụ thuộc trực tiếp vào lớp chi tiết tầng dưới; cả hai nên phụ thuộc vào **sự trừu tượng** — giao tiếp thông qua **`<<interface>>`**.",
+    "hint": "Đảo ngược chiều phụ thuộc qua trừu tượng.",
+    "sourceRef": {
+      "materialId": "it3120-mat-010",
+      "pdfPage": 20,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "solid",
+      "dip"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-08-005",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-08",
+    "topicId": "it3120-tp-design-principles",
+    "kind": "TERM",
+    "front": "Ý nghĩa bộ ba **DRY**, **KISS**, **YAGNI** trong thiết kế?",
+    "back": "- **DRY** (*Don't Repeat Yourself*): tránh lặp lại.\n- **KISS** (*Keep It Simple, Stupid*): giữ thiết kế đơn giản.\n- **YAGNI** (*You Aren't Gonna Need It*): chỉ thiết kế khi thực sự cần.",
+    "hint": "Slide `l08` tr. 14.",
+    "sourceRef": {
+      "materialId": "it3120-mat-010",
+      "pdfPage": 14,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "dry",
+      "kiss",
+      "yagni"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-08-006",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-08",
+    "topicId": "it3120-tp-subsystem-patterns",
+    "kind": "CONFUSABLE",
+    "front": "**Hệ thống con (`<<subsystem>>`)** khác gì với **Gói (`Package`)** thông thường?",
+    "back": "`<<subsystem>>` là một **gói \"đóng\"** (kết hợp Gói + Lớp): che giấu toàn bộ chi tiết bên trong và **chỉ bộc lộ chức năng qua giao diện** (`<<interface>>`, thường kết hợp lớp *Proxy*).",
+    "hint": "Gói mở vs gói đóng có hành vi.",
+    "sourceRef": {
+      "materialId": "it3120-mat-010",
+      "pdfPage": 21,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "subsystem",
+      "package"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-08-007",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-08",
+    "topicId": "it3120-tp-subsystem-patterns",
+    "kind": "TERM",
+    "front": "Bộ **23 mẫu thiết kế GoF** (Erich Gamma et al., 1994) chia thành **3 nhóm** nào?",
+    "back": "1. **Creational Patterns** (Khởi tạo)\n2. **Structural Patterns** (Cấu trúc)\n3. **Behavioral Patterns** (Hành vi — vd *Command Pattern*).",
+    "hint": "C – S – B.",
+    "sourceRef": {
+      "materialId": "it3120-mat-010",
+      "pdfPage": 34,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "gof",
+      "design-patterns"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-09-001",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-09",
+    "topicId": "it3120-tp-ui-design",
+    "kind": "CONCEPT",
+    "front": "Sắp xếp **4 mức độ nguyên mẫu UI** theo độ chi tiết và chi phí tăng dần.",
+    "back": "**Sketch** (phác họa giấy) → **Wireframe** (khung xương, luồng) → **Mockup** (tĩnh, màu/font thật) → **Prototype** (có **tương tác** mô phỏng).",
+    "hint": "S → W → M → P.",
+    "sourceRef": {
+      "materialId": "it3120-mat-011",
+      "pdfPage": 6,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "ui",
+      "prototype"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-09-002",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-09",
+    "topicId": "it3120-tp-ui-design",
+    "kind": "CONFUSABLE",
+    "front": "Điểm khác biệt quan trọng nhất giữa **Mockup** và **Prototype**?",
+    "back": "**Mockup** là bản thiết kế **tĩnh** (màu sắc, font, kích thước thật); **Prototype** bổ sung **khả năng tương tác** (bấm chuyển màn hình mô phỏng ở mức bề mặt/nông).",
+    "hint": "Tĩnh vs tương tác.",
+    "sourceRef": {
+      "materialId": "it3120-mat-011",
+      "pdfPage": 8,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "mockup",
+      "prototype"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-09-003",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-09",
+    "topicId": "it3120-tp-ui-design",
+    "kind": "CONCEPT",
+    "front": "Nhắc lại **8 nguyên tắc vàng thiết kế UI** của Shneiderman.",
+    "back": "1. Nhất quán (*consistency*)\n2. Phím tắt (*shortcut*)\n3. Phản hồi giàu thông tin\n4. Luồng hội thoại có tính đóng (*closure*)\n5. Xử lý lỗi đơn giản\n6. Dễ quay ngược (*Undo*)\n7. Kiểm soát hướng người dùng\n8. Giảm tải bộ nhớ ngắn hạn.",
+    "hint": "8 nguyên tắc slide `l09` tr. 9.",
+    "sourceRef": {
+      "materialId": "it3120-mat-011",
+      "pdfPage": 9,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "ui",
+      "shneiderman"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-09-004",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-09",
+    "topicId": "it3120-tp-ui-design",
+    "kind": "CONCEPT",
+    "front": "Cần lưu ý rủi ro tâm lý nào khi trình bày **Prototype** tương tác cho khách hàng?",
+    "back": "Tránh để khách hàng **ngộ nhận** rằng Prototype (chỉ cài đặt mức nông/bề mặt) là một phiên bản hệ thống đã hoàn thiện sắp bàn giao.",
+    "hint": "Slide `l09` tr. 8.",
+    "sourceRef": {
+      "materialId": "it3120-mat-011",
+      "pdfPage": 8,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "prototype",
+      "ui"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-09-005",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-09",
+    "topicId": "it3120-tp-ui-design",
+    "kind": "CONCEPT",
+    "front": "Quy trình lặp thiết kế UI gồm **3 hoạt động chính** nào?",
+    "back": "1. **Phân tích giao diện** (người dùng, tác vụ, nội dung hiển thị)\n2. **Làm nguyên mẫu giao diện**\n3. **Đánh giá giao diện** (chọn lọc màn hình đại diện).",
+    "hint": "Phân tích → Nguyên mẫu → Đánh giá.",
+    "sourceRef": {
+      "materialId": "it3120-mat-011",
+      "pdfPage": 12,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "ui-process"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-09-006",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-09",
+    "topicId": "it3120-tp-ui-design",
+    "kind": "DIAGRAM",
+    "front": "Bản vẽ khung xương đen–trắng thể hiện cấu trúc thông tin & bố cục như hình gọi là gì?",
+    "back": "**Wireframe** (thường vẽ bằng Balsamiq, Figma bởi BA hoặc UX designer).",
+    "hint": "Đứng giữa Sketch và Mockup.",
+    "sourceRef": {
+      "materialId": "it3120-mat-011",
+      "pdfPage": 7,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "wireframe",
+      "ui"
+    ],
+    "difficulty": "FOUNDATION",
+    "figureRef": {
+      "id": "it3120-fig-m11-p07-01-fc",
+      "src": "/figures/it3120/it3120-fig-m11-p07-01.png",
+      "alt": "Ví dụ Wireframe giao diện",
+      "caption": "Slide l09, tr. 7.",
+      "kind": "ORIGINAL_CROP",
+      "isDerivative": false,
+      "sourceRef": {
+        "materialId": "it3120-mat-011",
+        "pdfPage": 7,
+        "evidenceType": "DIAGRAM"
+      },
+      "width": 1016,
+      "height": 817
+    }
+  },
+  {
+    "id": "it3120-fc-10-001",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-10",
+    "topicId": "it3120-tp-detailed-class-tiers",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **`{changeable}`**, **`{frozen}`**, và **`{readOnly}`** khi cài đặt thuộc tính lớp.",
+    "back": "- **`{changeable}`:** có cả `get` và `set`.\n- **`{frozen}`:** gán giá trị ban đầu 1 lần trong **constructor** (thường qua tham số).\n- **`{readOnly}`:** chỉ có `get`, **không có `set`**.",
+    "hint": "Khác nhau ở constructor vs getter/setter.",
+    "sourceRef": {
+      "materialId": "it3120-mat-012",
+      "pdfPage": 17,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "attribute",
+      "detailed-design"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-10-002",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-10",
+    "topicId": "it3120-tp-detailed-class-tiers",
+    "kind": "CONCEPT",
+    "front": "Kể tên **3 loại luật nghiệp vụ** theo **James Martin** (`l10` tr. 28) kèm ví dụ.",
+    "back": "1. **Luật toàn vẹn:** điều luôn đúng (vd: điểm nguyên từ 1..5).\n2. **Luật dẫn xuất:** công thức tính (vd: `thànhTiền = đơnGiá × sốLượng`).\n3. **Luật hành vi:** điều kiện động (vd: mở cửa lò vi sóng → bật đèn).",
+    "hint": "Toàn vẹn – Dẫn xuất – Hành vi.",
+    "sourceRef": {
+      "materialId": "it3120-mat-012",
+      "pdfPage": 28,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "business-rules",
+      "james-martin"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-10-003",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-10",
+    "topicId": "it3120-tp-detailed-class-tiers",
+    "kind": "CONCEPT",
+    "front": "Khi một liên kết có **thuộc tính** (không có thao tác), ta cài đặt thuộc tính đó vào đâu trong OOP?",
+    "back": "- **`1–1`:** vào 1 trong 2 lớp.\n- **`1–n`:** vào lớp ở **đầu nhiều**.\n- **`n–n`:** lập **thêm 1 lớp mới**.\n*(Nếu có cả thao tác hoặc là liên kết ≥3 ngôi → bắt buộc lập lớp liên kết!)*",
+    "hint": "Giống quy tắc đặt khóa ngoại O-R Mapping.",
+    "sourceRef": {
+      "materialId": "it3120-mat-012",
+      "pdfPage": 15,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "association-class",
+      "oop"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-10-004",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-10",
+    "topicId": "it3120-tp-or-mapping",
+    "kind": "TERM",
+    "front": "4 nhóm chính của **CSDL phi quan hệ (NoSQL)** trong slide `l10` là gì?",
+    "back": "1. **Key-value**\n2. **Column**\n3. **Document**\n4. **Graph**.",
+    "hint": "K – C – D – G.",
+    "sourceRef": {
+      "materialId": "it3120-mat-012",
+      "pdfPage": 39,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "nosql",
+      "database"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-10-005",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-10",
+    "topicId": "it3120-tp-or-mapping",
+    "kind": "CONFUSABLE",
+    "front": "Trong O-R Mapping, khi nào liên kết **một–một** nên **gộp 1 bảng** vs **tách 2 bảng**?",
+    "back": "- **`1` – `1` (thuần túy):** cách tốt nhất là **gộp thành 1 bảng** (tránh JOIN thừa).\n- **`1` – `0..1` (ánh xạ vào):** nên lập **2 bảng** (PK↔FK) để tránh nhiều giá trị `NULL`.",
+    "hint": "Slide `l10` tr. 46!",
+    "sourceRef": {
+      "materialId": "it3120-mat-012",
+      "pdfPage": 46,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "or-mapping",
+      "one-to-one"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-10-006",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-10",
+    "topicId": "it3120-tp-or-mapping",
+    "kind": "CONCEPT",
+    "front": "Quy tắc ánh xạ liên kết **`1–n`** (một–nhiều) và **`n–n`** (nhiều–nhiều) sang RDBMS?",
+    "back": "- **`1–n`:** 2 bảng; **PK của bảng đầu Một** thành **FK trong bảng đầu Nhiều**.\n- **`n–n`:** 2 bảng + **1 bảng giao (C)** chứa 2 FK trỏ tới 2 bảng (PK riêng hoặc khóa bội).",
+    "hint": "Một → sang làm khóa ngoại ở Nhiều.",
+    "sourceRef": {
+      "materialId": "it3120-mat-012",
+      "pdfPage": 47,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "or-mapping"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-10-007",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-10",
+    "topicId": "it3120-tp-or-mapping",
+    "kind": "CONFUSABLE",
+    "front": "Ánh xạ **Composition (`◆`)** khác **Aggregation (`◇`)** thế nào trong RDBMS?",
+    "back": "- **Composition:** nếu `1–1` nên gộp **1 bảng**; nếu tách 2 bảng phải cài **xóa lan truyền (`ON DELETE CASCADE`)**.\n- **Aggregation:** nên tách **2 bảng riêng** vì đối tượng bộ phận tồn tại độc lập.",
+    "hint": "Ràng buộc hủy theo toàn thể!",
+    "sourceRef": {
+      "materialId": "it3120-mat-012",
+      "pdfPage": 48,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "or-mapping",
+      "composition"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-10-008",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-10",
+    "topicId": "it3120-tp-or-mapping",
+    "kind": "CONCEPT",
+    "front": "Cách ánh xạ **liên kết đệ quy** (một lớp liên kết với chính nó, vd `NhânViên` quản lý `NhânViên`) sang bảng RDBMS?",
+    "back": "Thêm **1 cột khóa ngoại (FK)** trong chính bảng đó, lưu giá trị khóa chính (PK) của bản ghi liên kết (vd `maQuanLy → maNV`).",
+    "hint": "Self-referencing foreign key.",
+    "sourceRef": {
+      "materialId": "it3120-mat-012",
+      "pdfPage": 48,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "or-mapping",
+      "recursive"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-10-009",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-10",
+    "topicId": "it3120-tp-or-mapping",
+    "kind": "CONFUSABLE",
+    "front": "So sánh **3 chiến lược ánh xạ kế thừa** sang CSDL quan hệ (`l10` tr. 49–50).",
+    "back": "1. **Class Table (1 bảng/mỗi lớp):** $1+k$ bảng, sạch `NULL`, dễ thêm lớp con, nhưng **tốn `JOIN`** (OID chung / View).\n2. **Single Table (1 bảng duy nhất):** nhanh, không `JOIN`, nhưng **nhiều cột `NULL`**, hợp khi lớp con ít thuộc tính.\n3. **Concrete Table (1 bảng/mỗi lớp con):** $k$ bảng, lặp cột cha (hạ chuẩn), hợp khi lớp cha ít thuộc tính; sửa cha phải sửa mọi bảng con.",
+    "hint": "$1+k$ bảng vs $1$ bảng vs $k$ bảng.",
+    "sourceRef": {
+      "materialId": "it3120-mat-012",
+      "pdfPage": 49,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "or-mapping",
+      "inheritance"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-10-010",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-10",
+    "topicId": "it3120-tp-or-mapping",
+    "kind": "CONCEPT",
+    "front": "Tại sao **không** nên ánh xạ máy móc *1 lớp = 1 bảng* khi thiết kế CSDL quan hệ?",
+    "back": "Vì 3 nhược điểm (`l10` tr. 43–45):\n1. **Quá nhiều bảng** → quá nhiều phép **`JOIN`** làm chậm truy vấn.\n2. **Thiếu bảng** cho liên kết nhiều–nhiều (`n–n`).\n3. **Mất khả năng thừa kế** (RDBMS không hỗ trợ trực tiếp).",
+    "hint": "JOIN, n-n và kế thừa.",
+    "sourceRef": {
+      "materialId": "it3120-mat-012",
+      "pdfPage": 43,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "or-mapping"
+    ],
+    "difficulty": "FOUNDATION"
+  }
+]

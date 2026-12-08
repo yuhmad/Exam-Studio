@@ -1,0 +1,3483 @@
+[
+  {
+    "id": "it3120-les-01-system-sdlc-rup",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-01",
+    "topicId": "it3120-tp-system-sdlc",
+    "order": 1,
+    "title": "Tổng quan hệ thống thông tin, SDLC, RUP và UML 2.0",
+    "summary": "Nền tảng về hệ thống, hệ thống thông tin (HTTT), vòng đời phát triển SDLC, các mô hình phát triển phần mềm, tiến trình RUP (4 pha, 10 bước), tiếp cận hướng đối tượng và bức tranh tổng thể 13 biểu đồ UML 2.0.",
+    "examPriority": "CORE",
+    "objectives": [
+      "Trình bày được định nghĩa, cấu trúc, môi trường, đầu vào/ra, trạng thái và hành vi của hệ thống và HTTT.",
+      "So sánh được ưu/nhược điểm và hoàn cảnh áp dụng các mô hình SDLC (Waterfall, Prototyping, V-model, Evolutionary, Spiral, Unified, Agile).",
+      "Nắm vững 4 pha và tiến trình 10 bước dựa trên RUP cùng nguyên tắc lặp–tăng trưởng, dẫn dắt bởi ca sử dụng.",
+      "Phân biệt được 5 góc nhìn và 2 nhóm biểu đồ UML 2.0 (6 biểu đồ cấu trúc vs 7 biểu đồ hành vi) cùng các cơ chế mở rộng."
+    ],
+    "foundations": [
+      "Hệ thống (System) là một tập hợp các phần tử tương tác lẫn nhau hướng tới mục tiêu chung, tách biệt với môi trường bên ngoài qua biên hệ thống và trao đổi thông qua đầu vào (input) – đầu ra (output). Hệ thống thông tin (Information System) tích hợp con người, quy trình, dữ liệu, phần cứng và phần mềm để thu thập, lưu trữ, xử lý và cung cấp thông tin hỗ trợ vận hành và ra quyết định.",
+      "Phát triển hệ thống tuân theo vòng đời SDLC gồm các pha chính: Lập kế hoạch, Phân tích, Thiết kế, Cài đặt và Vận hành/Bảo trì. Trong học phần IT3120, tiến trình tham chiếu trọng tâm là RUP (Rational Unified Process) — một tiến trình mô hình hóa lặp và tăng trưởng (iterative & incremental) dẫn dắt bởi ca sử dụng (use-case driven), lấy kiến trúc làm trung tâm (architecture-centric), sử dụng UML làm ngôn ngữ trực quan hóa.",
+      "Khác với tiếp cận cấu trúc (Structured — phân rã hàm/chức năng, tách biệt dữ liệu và xử lý bằng DFD/ERD), tiếp cận hướng đối tượng (OOSAD) đóng gói dữ liệu và hành vi trong cùng một đối tượng/lớp, giúp mô hình bám sát miền bài toán thực tế, dễ tái sử dụng và giảm khoảng cách ngữ nghĩa khi chuyển sang ngôn ngữ lập trình OOP."
+    ],
+    "definitions": [
+      {
+        "term": "Hệ thống (System)",
+        "definition": "Tập hợp các thành phần có liên kết và tương tác với nhau trong một ranh giới xác định để thực hiện mục tiêu chung.",
+        "note": "Trạng thái là tập giá trị tại một thời điểm; hành vi là cách hệ thống phản ứng (ánh xạ đầu vào → đầu ra)."
+      },
+      {
+        "term": "RUP (Rational Unified Process)",
+        "definition": "Tiến trình phát triển phần mềm hướng đối tượng lặp và tăng trưởng, sử dụng UML để mô hình hóa. Lưu ý: RUP là một tiến trình (process), KHÔNG phải một chuẩn (standard) hay ngôn ngữ.",
+        "note": "Gồm 4 pha: Khởi đầu (Inception), Triển khai/Tinh chế (Elaboration), Xây dựng (Construction), Chuyển giao (Transition)."
+      },
+      {
+        "term": "UML (Unified Modeling Language)",
+        "definition": "Ngôn ngữ mô hình hóa đồ họa hợp nhất dùng để trực quan hóa, đặc tả, xây dựng và tài liệu hóa các thành phần của hệ thống phần mềm.",
+        "note": "Ra đời từ hợp nhất phương pháp của Rumbaugh, Booch (10/1994) và Jacobson (Three Amigos)."
+      },
+      {
+        "term": "Khuôn dập (Stereotype)",
+        "definition": "Cơ chế mở rộng UML đặt trong dấu ngoặc kép góc `<<...>>` (hoặc biểu tượng riêng) nhằm tạo loại phần tử mô hình mới từ phần tử có sẵn.",
+        "symbol": "<<stereotype>>"
+      },
+      {
+        "term": "Giá trị gán nhãn (Tagged Value) & Ràng buộc (Constraint)",
+        "definition": "Thông tin thuộc tính mở rộng hoặc điều kiện hạn chế bổ sung cho phần tử UML, đặt trong cặp ngoặc nhọn `{...}`.",
+        "symbol": "{nhãn = giá trị}"
+      }
+    ],
+    "keyPoints": [
+      "RUP KHÔNG phải là một chuẩn cố định mà là tiến trình linh hoạt gồm **4 pha** (Inception, Elaboration, Construction, Transition) và **tiến trình 10 bước** từ Nghiên cứu sơ bộ → Đặc tả UC → MHH lĩnh vực → Xác định lớp → MHH tương tác → MHH ứng xử → Nguyên mẫu UI → Thiết kế HT → Thiết kế chi tiết → Cài đặt.",
+      "Agile Manifesto nhấn mạnh: Cá nhân & tương tác hơn quy trình & công cụ; phần mềm chạy được hơn tài liệu đầy đủ; cộng tác khách hàng hơn đàm phán hợp đồng; phản hồi thay đổi hơn bám sát kế hoạch.",
+      "UML 2.0 (theo slide `l01` tr. 51) gồm **13 biểu đồ**: **6 cấu trúc** (Class, Object, Deployment, Package, Component, Composite Structure) và **7 hành vi** (Use Case, Activity, State Machine, Sequence, Communication, Timing, Interaction Overview). *(Ghi chú: UML 2.2/2.5 bổ sung thêm Profile Diagram thành 14 biểu đồ.)*",
+      "5 góc nhìn của UML: Góc nhìn ca sử dụng (trung tâm), Góc nhìn thiết kế/logic, Góc nhìn quá trình (process), Góc nhìn thực thi (implementation), Góc nhìn bố trí/triển khai (deployment).",
+      "5 cách bổ sung ý nghĩa cho biểu đồ UML: Đặc tả (`specification`), Tô điểm (`adornment`), Khuôn dập (`stereotype`), Giá trị gán nhãn (`tagged value`), Ràng buộc (`constraint`)."
+    ],
+    "formulas": [],
+    "examples": [
+      {
+        "title": "Chọn mô hình phát triển cho hệ thống đăng ký học phần mới",
+        "context": "Yêu cầu ban đầu chưa ổn định hoàn toàn (quy chế tín chỉ có thể bổ sung) nhưng cần bản thử nghiệm sớm cho sinh viên và phòng đào tạo góp ý, đồng thời kiểm soát rủi ro quá tải ngày mở cổng.",
+        "analysis": "Waterfall không phù hợp vì đóng băng yêu cầu sớm và trả sản phẩm muộn. Nên áp dụng **RUP (lặp–tăng trưởng)** hoặc **Spiral/Agile**: xây dựng nguyên mẫu UI sớm, kiểm thử kiến trúc chịu tải ở pha Elaboration rồi mở rộng dần tính năng ở Construction.",
+        "takeaway": "Yêu cầu rõ, ít đổi → Waterfall/V-model; yêu cầu mơ hồ → Prototyping/Agile; rủi ro cao → Spiral; hệ thống HĐT lớn chuẩn hóa → RUP."
+      }
+    ],
+    "workedCalculations": [],
+    "comparisonTables": [
+      {
+        "title": "So sánh các mô hình phát triển hệ thống (SDLC)",
+        "headers": [
+          "Mô hình",
+          "Đặc điểm chính",
+          "Ưu điểm",
+          "Hạn chế / Khi tránh dùng"
+        ],
+        "rows": [
+          [
+            "Waterfall (Thác nước)",
+            "Tuần tự từng pha, xong pha trước mới sang pha sau",
+            "Dễ quản lý mốc, tài liệu đầy đủ",
+            "Khó quay lui khi yêu cầu thay đổi; phát hiện lỗi muộn"
+          ],
+          [
+            "V-model (Chữ V)",
+            "Mỗi pha phát triển gắn song song 1 mức kiểm thử",
+            "Nhấn mạnh xác minh & thẩm định sớm",
+            "Vẫn cứng nhắc với thay đổi yêu cầu như Waterfall"
+          ],
+          [
+            "Prototyping (Nguyên mẫu)",
+            "Tạo bản mẫu nhanh để người dùng góp ý sớm",
+            "Làm rõ yêu cầu mơ hồ, giảm sai lệch UI",
+            "Dễ khiến khách hàng nhầm bản mẫu là sản phẩm hoàn chỉnh"
+          ],
+          [
+            "Spiral (Xoắn ốc)",
+            "Lặp theo vòng, mỗi vòng đều phân tích rủi ro",
+            "Kiểm soát rủi ro tốt cho dự án lớn, phức tạp",
+            "Tốn chi phí & đòi hỏi chuyên gia đánh giá rủi ro"
+          ],
+          [
+            "RUP (Unified)",
+            "Lặp & tăng trưởng, 4 pha, dẫn dắt bởi Use Case",
+            "Kết hợp góc nhìn quản lý & kỹ thuật, chuẩn UML",
+            "Cồng kềnh nếu áp dụng máy móc cho dự án quá nhỏ"
+          ],
+          [
+            "Agile",
+            "Vòng lặp ngắn, giao phần mềm chạy được sớm",
+            "Thích nghi thay đổi nhanh, phản hồi liên tục",
+            "Phụ thuộc mức độ tham gia sát sao của khách hàng"
+          ]
+        ]
+      },
+      {
+        "title": "Phân loại 13 biểu đồ UML 2.0 (theo slide IT3120)",
+        "headers": [
+          "Nhóm",
+          "Biểu đồ",
+          "Mục đích chính"
+        ],
+        "rows": [
+          [
+            "Cấu trúc (Tĩnh)",
+            "Class (Lớp)",
+            "Mô tả lớp, thuộc tính, thao tác và quan hệ tĩnh"
+          ],
+          [
+            "Cấu trúc (Tĩnh)",
+            "Object (Đối tượng)",
+            "Ảnh chụp các cá thể đối tượng & kết nối tại 1 thời điểm"
+          ],
+          [
+            "Cấu trúc (Tĩnh)",
+            "Package (Gói)",
+            "Gom nhóm phần tử mô hình & quản lý phụ thuộc gói"
+          ],
+          [
+            "Cấu trúc (Tĩnh)",
+            "Component (Thành phần)",
+            "Cấu trúc vật lý các module, thư viện, tệp thực thi"
+          ],
+          [
+            "Cấu trúc (Tĩnh)",
+            "Deployment (Triển khai/Bố trí)",
+            "Phân bố thành phần phần mềm lên nút phần cứng/môi trường"
+          ],
+          [
+            "Cấu trúc (Tĩnh)",
+            "Composite Structure (Cấu trúc đa hợp)",
+            "Cấu trúc bên trong của một lớp/thành phần phức tạp"
+          ],
+          [
+            "Hành vi (Động)",
+            "Use Case (Ca sử dụng)",
+            "Yêu cầu chức năng nhìn từ tác nhân bên ngoài"
+          ],
+          [
+            "Hành vi (Động)",
+            "Activity (Hoạt động)",
+            "Luồng công việc, quy trình nghiệp vụ, rẽ nhánh/song song"
+          ],
+          [
+            "Hành vi (Động)",
+            "State Machine (Máy trạng thái)",
+            "Vòng đời trạng thái của 1 đối tượng chủ động trước sự kiện"
+          ],
+          [
+            "Hành vi (Động)",
+            "Sequence (Trình tự/Tuần tự)",
+            "Tương tác giữa các đối tượng nhấn mạnh thứ tự thời gian"
+          ],
+          [
+            "Hành vi (Động)",
+            "Communication (Giao tiếp)",
+            "Tương tác nhấn mạnh cấu trúc kết nối & đánh số thông điệp"
+          ],
+          [
+            "Hành vi (Động)",
+            "Timing (Thời khắc)",
+            "Biến đổi trạng thái/giá trị theo ràng buộc thời gian thực"
+          ],
+          [
+            "Hành vi (Động)",
+            "Interaction Overview (Bao quát tương tác)",
+            "Kết hợp Activity với các mảnh tương tác"
+          ]
+        ],
+        "note": "Sequence, Communication, Timing và Interaction Overview tạo thành nhóm con Biểu đồ tương tác (Interaction Diagrams)."
+      },
+      {
+        "title": "Tiếp cận Cấu trúc vs Hướng đối tượng (OOSAD)",
+        "headers": [
+          "Tiêu chí",
+          "PTTK Cấu trúc (Structured)",
+          "PTTK Hướng đối tượng (OOSAD)"
+        ],
+        "rows": [
+          [
+            "Đơn vị trọng tâm",
+            "Chức năng/Tiến trình (hàm) tách rời dữ liệu",
+            "Đối tượng/Lớp (đóng gói dữ liệu + hành vi)"
+          ],
+          [
+            "Kỹ thuật phân rã",
+            "Phân rã chức năng top-down (DFD, ERD)",
+            "Mô hình hóa ca sử dụng, lớp, tương tác, trạng thái (UML)"
+          ],
+          [
+            "Khả năng tái sử dụng",
+            "Thấp hơn, dễ vỡ khi cấu trúc dữ liệu đổi",
+            "Cao nhờ đóng gói, kế thừa, đa hình"
+          ],
+          [
+            "Chuyển sang cài đặt",
+            "Tốt cho ngôn ngữ thủ tục (C, Pascal)",
+            "Ánh xạ tự nhiên sang OOP (Java, C#, C++, Python)"
+          ]
+        ]
+      }
+    ],
+    "diagrams": [],
+    "commonMistakes": [
+      "Nhầm **RUP** là một ngôn ngữ mô hình hóa hoặc một chuẩn bắt buộc (thực chất UML là ngôn ngữ, RUP là tiến trình).",
+      "Xếp nhầm **Use Case Diagram** vào nhóm biểu đồ cấu trúc (thực chất Use Case thuộc nhóm **hành vi / behavioral**!).",
+      "Đảo thứ tự 4 pha của RUP hoặc nhầm công đoạn (discipline/workflow) với pha (phase): trong RUP, phân tích/thiết kế/kiểm thử lặp lại qua nhiều pha với cường độ khác nhau."
+    ],
+    "mcqTraps": [
+      "Bẫy số lượng biểu đồ UML: slide `l01` nêu **UML 2.0 có 13 biểu đồ** (6 cấu trúc + 7 hành vi); câu hỏi hỏi nhóm *Interaction* chỉ gồm 4 biểu đồ (`Sequence`, `Communication`, `Timing`, `Interaction Overview`).",
+      "Bẫy ký pháp mở rộng: `<<...>>` là **stereotype** (khuôn dập), còn `{...}` là **tagged value / constraint** — KHÔNG phải ngược lại.",
+      "Bẫy câu hỏi mô hình phát triển: *\"Phân rã hệ thống thành các mô-đun và tiếp tục phân rã...\"* mô tả **tiếp cận cấu trúc** (không phải HĐT)."
+    ],
+    "selfCheckQuestionIds": [
+      "it3120-q-ck242k3-020",
+      "it3120-q-ck242k4-020"
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3120-mat-001",
+        "pdfPage": 4,
+        "evidenceType": "SLIDE",
+        "section": "Thông tin học phần"
+      },
+      {
+        "materialId": "it3120-mat-002",
+        "pdfPage": 5,
+        "evidenceType": "SLIDE",
+        "section": "Khái niệm hệ thống"
+      },
+      {
+        "materialId": "it3120-mat-002",
+        "pdfPage": 15,
+        "evidenceType": "SLIDE",
+        "section": "Các mô hình SDLC"
+      },
+      {
+        "materialId": "it3120-mat-002",
+        "pdfPage": 24,
+        "evidenceType": "SLIDE",
+        "section": "Tiến trình RUP"
+      },
+      {
+        "materialId": "it3120-mat-002",
+        "pdfPage": 30,
+        "evidenceType": "SLIDE",
+        "section": "Tiến trình 10 bước RUP"
+      },
+      {
+        "materialId": "it3120-mat-002",
+        "pdfPage": 51,
+        "evidenceType": "SLIDE",
+        "section": "Các biểu đồ UML 2.0"
+      },
+      {
+        "materialId": "it3120-mat-002",
+        "pdfPage": 53,
+        "evidenceType": "SLIDE",
+        "section": "Bổ sung ý nghĩa cho biểu đồ"
+      }
+    ],
+    "practiceTopicFilter": {
+      "chapterId": "it3120-ch-01",
+      "topicId": "it3120-tp-system-sdlc"
+    },
+    "estimatedMinutes": 25,
+    "contentVersion": "1.0.0"
+  },
+  {
+    "id": "it3120-les-02-feasibility-planning",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-02",
+    "topicId": "it3120-tp-feasibility-planning",
+    "order": 2,
+    "title": "Phân tích môi trường, khả thi (ROI/BEP/NPV) và Lập kế hoạch",
+    "summary": "Cách hình thành đề xuất xây dựng hệ thống (System Request), đánh giá 3 trụ cột khả thi (kỹ thuật, kinh tế, tổ chức), tính toán dòng tiền (ROI, BEP, PV, NPV) và quản lý tam giác đánh đổi dự án.",
+    "examPriority": "IMPORTANT",
+    "objectives": [
+      "Liệt kê được mục đích và thành phần của đề xuất dự án (System Request).",
+      "Phân biệt rõ 3 nhóm phân tích khả thi: Kỹ thuật, Kinh tế và Tổ chức.",
+      "Tính chính xác các chỉ số phân tích dòng tiền: **ROI**, **BEP**, **PV** và **NPV**.",
+      "Hiểu nguyên tắc lựa chọn dự án, phương pháp luận, nhân sự và đánh đổi Kích thước – Thời gian – Chi phí."
+    ],
+    "foundations": [
+      "Giai đoạn Lập kế hoạch (Planning) trả lời câu hỏi nền tảng: *Tại sao tổ chức nên xây dựng hệ thống này và nên tổ chức thực hiện như thế nào?* Mọi dự án khởi nguồn từ nhu cầu/cơ hội nghiệp vụ được ghi nhận trong **System Request** (đề xuất xây dựng hệ thống).",
+      "Trước khi đổ nguồn lực vào phân tích chi tiết, đội dự án phải thực hiện **Phân tích khả thi (Feasibility Analysis)** trên 3 phương diện: Kỹ thuật (có làm được không?), Kinh tế (có đáng làm về mặt tài chính không?), và Tổ chức (nếu làm xong thì tổ chức/người dùng có đón nhận và sử dụng hiệu quả không?).",
+      "Sau khi dự án được phê duyệt, quản lý dự án chọn phương pháp luận phù hợp, lập lịch trình, tổ chức nhân sự và cân bằng tam giác đánh đổi **Kích thước (Phạm vi) – Thời gian – Chi phí**."
+    ],
+    "definitions": [
+      {
+        "term": "Khả thi kỹ thuật (Technical Feasibility)",
+        "definition": "Đánh giá mức độ đội ngũ có thể thiết kế, xây dựng và vận hành hệ thống với mức độ quen thuộc bài toán, quen thuộc công nghệ, kích thước dự án và tính tương thích hệ thống hiện có."
+      },
+      {
+        "term": "Khả thi kinh tế (Economic Feasibility)",
+        "definition": "Đánh giá chi phí phát triển, chi phí vận hành, lợi ích hữu hình (lợi nhuận/tiết kiệm) và chi phí–lợi ích vô hình thông qua phân tích dòng tiền (ROI, BEP, NPV)."
+      },
+      {
+        "term": "Khả thi tổ chức (Organizational Feasibility)",
+        "definition": "Đánh giá mức độ phù hợp của dự án với chiến lược nghiệp vụ, sự ủng hộ của người chủ trì (project champion), ban quản lý, đội thực thi và người dùng cuối."
+      },
+      {
+        "term": "Điểm hòa vốn (BEP — Break-Even Point)",
+        "definition": "Số năm cần thiết để tổ chức thu hồi đủ tổng chi phí đầu tư ban đầu từ dòng tiền tích lũy của dự án."
+      }
+    ],
+    "keyPoints": [
+      "4 bước phân tích khả thi kinh tế: (1) Xác định mục lợi ích & chi phí → (2) Gán giá trị → (3) Đánh giá dòng tiền theo nhiều năm → (4) Tính các chỉ số **ROI**, **BEP**, **NPV**.",
+      "**ROI càng cao** càng tốt (tỷ suất lợi nhuận trên chi phí); **BEP càng nhỏ** càng nhanh hoàn vốn; **NPV > 0** nghĩa là dự án có giá trị hiện tại ròng dương (đáng đầu tư về mặt tài chính).",
+      "Lợi ích/chi phí **vô hình (intangible)** (uy tín thương hiệu, sự hài lòng khách hàng, tinh thần nhân viên) khó quy đổi chính xác sang tiền nhưng vẫn phải liệt kê trong báo cáo khả thi kinh tế.",
+      "Trong tam giác đánh đổi (Tradeoff): **Kích thước (Scope) – Thời gian (Time) – Chi phí (Cost)**, khi cố định chất lượng, rút ngắn thời gian thường buộc phải giảm phạm vi hoặc tăng chi phí (nhưng chú ý thêm nhân sự muộn/bán thời gian không phải lúc nào cũng giúp nhanh hơn!)."
+    ],
+    "formulas": [
+      {
+        "name": "Tỷ suất hoàn vốn (ROI — Return on Investment / Interest)",
+        "latex": "\\text{ROI} = \\frac{\\text{Tổng lợi ích} - \\text{Tổng chi phí}}{\\text{Tổng chi phí}}",
+        "variables": [
+          {
+            "symbol": "\\text{Tổng lợi ích}",
+            "meaning": "Tổng lợi ích tài chính thu được trong giai đoạn đánh giá"
+          },
+          {
+            "symbol": "\\text{Tổng chi phí}",
+            "meaning": "Tổng chi phí đầu tư ban đầu và vận hành"
+          }
+        ],
+        "note": "Thường biểu diễn theo phần trăm (%). Không tính đến giá trị thời gian của tiền nếu dùng dòng tiền chưa chiết khấu."
+      },
+      {
+        "name": "Điểm hòa vốn (BEP — Break-Even Point)",
+        "latex": "\\text{BEP} = N_{\\text{âm}} + \\frac{CF_k - CCF_k}{CF_k}",
+        "variables": [
+          {
+            "symbol": "N_{\\text{âm}}",
+            "meaning": "Số năm có dòng tiền tích lũy còn âm (tính sau năm đầu tư 0)",
+            "unit": "năm"
+          },
+          {
+            "symbol": "CF_k",
+            "meaning": "Dòng tiền ròng của năm k (năm đầu tiên tích lũy dương)"
+          },
+          {
+            "symbol": "CCF_k",
+            "meaning": "Dòng tiền tích lũy tại cuối năm k (dương)"
+          }
+        ],
+        "conditions": "CF_k > 0 \\text{ và } CCF_k \\ge 0.",
+        "note": "Tương đương: số năm âm + |dòng tiền tích lũy cuối năm âm cuối| / dòng tiền năm hòa vốn."
+      },
+      {
+        "name": "Giá trị hiện tại (PV) & Giá trị hiện tại ròng (NPV)",
+        "latex": "\\text{PV}_n = \\frac{CF_n}{(1 + r)^n}, \\qquad \\text{NPV} = \\sum \\text{PV}(\\text{Lợi ích}) - \\sum \\text{PV}(\\text{Chi phí})",
+        "variables": [
+          {
+            "symbol": "CF_n",
+            "meaning": "Dòng tiền ở năm thứ n"
+          },
+          {
+            "symbol": "r",
+            "meaning": "Tỷ lệ thu hồi / lãi suất chiết khấu (discount rate)"
+          },
+          {
+            "symbol": "n",
+            "meaning": "Số thứ tự năm (n = 0, 1, 2, ...)"
+          }
+        ],
+        "conditions": "\\text{NPV} > 0 \\Rightarrow \\text{khả thi về mặt tài chính}."
+      }
+    ],
+    "examples": [
+      {
+        "title": "Phân loại yếu tố khả thi trong dự án chuyển đổi ERP",
+        "context": "Công ty mua công nghệ Cloud ERP hoàn toàn mới với đội IT, chi phí bản quyền 2 tỷ/năm, và trưởng phòng kế toán phản đối thay đổi quy trình.",
+        "analysis": "Công nghệ mới → rủi ro **khả thi kỹ thuật**; chi phí 2 tỷ/năm → **khả thi kinh tế**; trưởng phòng phản đối → rủi ro **khả thi tổ chức**.",
+        "takeaway": "Ba khía cạnh độc lập: dự án có NPV dương vẫn có thể thất bại nếu khả thi tổ chức kém."
+      }
+    ],
+    "workedCalculations": [
+      {
+        "title": "Tính ROI, BEP và NPV cho dự án phần mềm 3 năm",
+        "problem": "Một dự án đầu tư ban đầu $100$ triệu đồng (năm $0$, không phát sinh thêm chi phí). Lợi ích ròng các năm $1, 2, 3$ lần lượt là $40$, $50$, $60$ triệu đồng. Tỷ lệ chiết khấu $r = 10\\%$/năm. Tính ROI, BEP và NPV.",
+        "steps": [
+          "Tổng lợi ích $= 40 + 50 + 60 = 150$ triệu; Tổng chi phí $= 100$ triệu.",
+          "$\\text{ROI} = \\frac{150 - 100}{100} = 0.5 = 50\\%$.",
+          "Dòng tiền tích lũy: Năm $0: -100$; Năm $1: -60$; Năm $2: -10$ ($2$ năm sau đầu tư còn âm); Năm $3: +50$.",
+          "$\\text{BEP} = 2 + \\frac{60 - 50}{60} = 2 + \\frac{10}{60} \\approx 2.17$ năm.",
+          "Chiết khấu về hiện tại ($r = 0.1$): $\\text{PV}_1 = \\frac{40}{1.1} \\approx 36.36$, $\\text{PV}_2 = \\frac{50}{1.1^2} \\approx 41.32$, $\\text{PV}_3 = \\frac{60}{1.1^3} \\approx 45.08$.",
+          "$\\text{NPV} = (36.36 + 41.32 + 45.08) - 100 \\approx 122.76 - 100 = +22.76$ triệu đồng ($> 0$)."
+        ],
+        "result": "$\\text{ROI} = 50\\%$, $\\text{BEP} \\approx 2.17$ năm, $\\text{NPV} \\approx +22.76$ triệu đồng (khả thi kinh tế).",
+        "note": "Đã kiểm chứng số học bằng Python script (`build_it3120_theory.py`)."
+      }
+    ],
+    "comparisonTables": [
+      {
+        "title": "So sánh 3 chỉ số phân tích dòng tiền",
+        "headers": [
+          "Chỉ số",
+          "Xét giá trị thời gian của tiền?",
+          "Ý nghĩa",
+          "Ngưỡng ưu tiên"
+        ],
+        "rows": [
+          [
+            "ROI",
+            "Không (nếu dùng dòng tiền thô)",
+            "Tỷ suất lợi nhuận trên tổng chi phí",
+            "Càng lớn càng tốt (> 0%)"
+          ],
+          [
+            "BEP",
+            "Không (trừ BEP chiết khấu)",
+            "Thời gian thu hồi vốn đầu tư",
+            "Càng ngắn càng tốt"
+          ],
+          [
+            "NPV",
+            "Có (dùng tỷ lệ chiết khấu r)",
+            "Giá trị thực ròng quy về hiện tại",
+            "NPV > 0; chọn dự án NPV lớn hơn"
+          ]
+        ]
+      }
+    ],
+    "diagrams": [],
+    "commonMistakes": [
+      "Quên trừ chi phí đầu tư ban đầu ở tử số công thức ROI (viết nhầm `Lợi ích / Chi phí`).",
+      "Lấy sai `CF_k` và `CCF_k` trong công thức BEP (nhầm dòng tiền từng năm với dòng tiền tích lũy).",
+      "Xếp *độ quen thuộc công nghệ* hoặc *tính tương thích* vào khả thi tổ chức (thực chất là **khả thi kỹ thuật**)."
+    ],
+    "mcqTraps": [
+      "Câu hỏi về biện pháp rút ngắn/cân bằng dự án: chú ý sự hỗ trợ của người chủ trì thuộc **khả thi tổ chức**; còn tăng nhân sự bán thời gian khi trễ tiến độ có thể làm tăng chi phí giao tiếp.",
+      "Phân biệt ROI (không tính chiết khấu theo công thức slide cơ bản) vs NPV (có hệ số chiết khấu $\\frac{1}{(1+r)^n}$)."
+    ],
+    "selfCheckQuestionIds": [
+      "it3120-q-ck251-009",
+      "it3120-q-gen-001"
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3120-mat-003",
+        "pdfPage": 6,
+        "evidenceType": "SLIDE",
+        "section": "System Request"
+      },
+      {
+        "materialId": "it3120-mat-003",
+        "pdfPage": 7,
+        "evidenceType": "SLIDE",
+        "section": "3 khía cạnh khả thi"
+      },
+      {
+        "materialId": "it3120-mat-003",
+        "pdfPage": 8,
+        "evidenceType": "SLIDE",
+        "section": "Quy trình khả thi kinh tế"
+      },
+      {
+        "materialId": "it3120-mat-003",
+        "pdfPage": 10,
+        "evidenceType": "SLIDE",
+        "section": "Công thức ROI, BEP, NPV"
+      },
+      {
+        "materialId": "it3120-mat-003",
+        "pdfPage": 15,
+        "evidenceType": "SLIDE",
+        "section": "Quản lý đánh đổi dự án"
+      }
+    ],
+    "practiceTopicFilter": {
+      "chapterId": "it3120-ch-02",
+      "topicId": "it3120-tp-feasibility-planning"
+    },
+    "estimatedMinutes": 20,
+    "contentVersion": "1.0.0"
+  },
+  {
+    "id": "it3120-les-03-requirements-engineering",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-03",
+    "topicId": "it3120-tp-req-classification",
+    "order": 3,
+    "title": "Phân loại yêu cầu (BABOK 3.0) và Kỹ nghệ yêu cầu",
+    "summary": "Hệ thống hóa 4 nhóm yêu cầu chuẩn BABOK 3.0 (Business, Stakeholder, Solution chức năng/phi chức năng, Transition), 7 đặc trưng yêu cầu tốt và 4 bước kỹ nghệ yêu cầu: thu thập, phân tích, đặc tả SRS và thẩm định.",
+    "examPriority": "CORE",
+    "objectives": [
+      "Phân loại chính xác một phát biểu yêu cầu vào đúng 4 nhóm BABOK 3.0: Nghiệp vụ, Bên liên quan, Giải pháp (Chức năng vs Phi chức năng), Dịch chuyển.",
+      "Nêu được 7 đặc trưng của yêu cầu tốt và các tính chất của tài liệu SRS (IEEE).",
+      "Chọn kỹ thuật thu thập yêu cầu phù hợp với từng bối cảnh dự án.",
+      "Áp dụng 5 tiêu chí và 3 kỹ thuật thẩm định yêu cầu (Review, Prototyping, Test case)."
+    ],
+    "foundations": [
+      "Sai sót ở pha yêu cầu là nguyên nhân đắt đỏ nhất trong phát triển hệ thống. Slide IT3120 (`l03`) phân loại yêu cầu theo khung **BABOK 3.0** gồm 4 tầng rõ ràng: *Business* (tại sao cần thay đổi?) → *Stakeholder* (các bên cần gì để đạt mục tiêu nghiệp vụ?) → *Solution* (năng lực & phẩm chất của hệ thống: Functional vs Non-functional) → *Transition* (điều kiện chuyển giao tạm thời từ hiện trạng sang trạng thái mới).",
+      "Quy trình **Kỹ nghệ yêu cầu (Requirement Engineering)** gồm 4 hoạt động cốt lõi: (1) **Thu thập** (Elicitation), (2) **Phân tích** (Analysis), (3) **Đặc tả** (Specification — SRS theo IEEE), và (4) **Thẩm định** (Validation)."
+    ],
+    "definitions": [
+      {
+        "term": "Yêu cầu nghiệp vụ (Business Requirement)",
+        "definition": "Phát biểu về mục tiêu, đích đến và kết quả lý giải *tại sao* tổ chức khởi tạo sự thay đổi (vd: giảm 10% tỷ lệ sai sót xử lý đơn hàng)."
+      },
+      {
+        "term": "Yêu cầu bên liên quan (Stakeholder Requirement)",
+        "definition": "Mô tả nhu cầu của từng nhóm bên liên quan (HR, Sales, CSKH...) cần được thỏa mãn để đạt yêu cầu nghiệp vụ."
+      },
+      {
+        "term": "Yêu cầu giải pháp (Solution Requirement)",
+        "definition": "Gồm **Yêu cầu chức năng** (Functional — hành vi, thông tin hệ thống thực hiện, vd: CRUD đơn hàng) và **Yêu cầu phi chức năng** (Non-functional — điều kiện chất lượng như bảo mật, hiệu năng/năng suất, độ sẵn sàng)."
+      },
+      {
+        "term": "Yêu cầu dịch chuyển (Transition Requirement)",
+        "definition": "Năng lực/điều kiện **tạm thời** cần có để chuyển đổi từ hệ thống cũ sang hệ thống mới, **không còn cần thiết** sau khi chuyển đổi hoàn tất (vd: 3 buổi đào tạo người dùng, di chuyển dữ liệu, chạy thử test case 2 lần bởi khách hàng)."
+      },
+      {
+        "term": "Thẩm định yêu cầu (Requirement Validation)",
+        "definition": "Hoạt động chứng minh tập yêu cầu phản ánh *đúng* những gì khách hàng thực sự mong muốn, dựa trên 5 tiêu chí: Validity, Consistency, Completeness, Realism, Verifiability."
+      }
+    ],
+    "keyPoints": [
+      "**7 đặc trưng của yêu cầu tốt** (`l03` tr. 11): Đầy đủ, Chính xác, Khả thi, Cần thiết, Có thứ tự ưu tiên, Không nhập nhằng, Có thể thẩm định.",
+      "**10 kỹ thuật thu thập tiêu biểu** (`l03` tr. 14): Brainstorming, Interview (phỏng vấn), Meeting, Workshop, Focus group, Interface analysis, Observation (quan sát thực địa), Prototype, Survey (khảo sát diện rộng), Process modeling.",
+      "**7 tính chất của tài liệu đặc tả SRS** (`l03` tr. 18): Chính xác, Không nhập nhằng, Đầy đủ, Kiểm chứng được, Ổn định, Dễ hiểu, Súc tích.",
+      "**5 tiêu chí thẩm định** (`l03` tr. 21): Hiệu lực (*Validity*), Nhất quán (*Consistency* — không xung đột), Đầy đủ (*Completeness*), Thực tế (*Realism* — khả thi ngân sách/công nghệ/thời gian), Kiểm định được (*Verifiability*).",
+      "**3 kỹ thuật thẩm định** (`l03` tr. 22): Duyệt yêu cầu (*Review*), Tạo bản thử nghiệm (*Prototyping*), Viết ca kiểm thử (*Test case*)."
+    ],
+    "formulas": [],
+    "examples": [
+      {
+        "title": "Phân biệt 4 loại yêu cầu BABOK cho hệ thống thương mại điện tử",
+        "context": "Đọc 4 câu: (1) \"Tăng doanh thu online 20% năm 2026\"; (2) \"Bộ phận kho cần xem tồn kho theo chi nhánh\"; (3) \"Cho phép khách nhập số lượng sản phẩm muốn mua\"; (4) \"Tổ chức 2 buổi tập huấn và nạp dữ liệu khách hàng từ Excel cũ trước ngày golive\".",
+        "analysis": "(1) là **Business**; (2) là **Stakeholder**; (3) là **Solution — Functional**; (4) là **Transition** (không cần sau khi đã golive xong!). Nếu thêm \"Thời gian phản hồi trang thanh toán <= 2 giây\" thì đó là **Solution — Non-functional**.",
+        "takeaway": "Hỏi *\"Yêu cầu này còn cần sau khi chuyển giao xong không?\"* → Không = Transition!"
+      }
+    ],
+    "workedCalculations": [],
+    "comparisonTables": [
+      {
+        "title": "So sánh 4 nhóm yêu cầu theo BABOK 3.0",
+        "headers": [
+          "Nhóm yêu cầu",
+          "Trọng tâm",
+          "Ví dụ thực tế (từ slide l03)",
+          "Thời điểm tồn tại"
+        ],
+        "rows": [
+          [
+            "Business",
+            "Mục tiêu cấp tổ chức / lý do thay đổi",
+            "Giảm 10% sai sót đơn hàng; áp dụng ERP trước 1/2022",
+            "Xuyên suốt dự án"
+          ],
+          [
+            "Stakeholder",
+            "Nhu cầu nhóm vai trò cụ thể",
+            "Sales kiểm tra doanh số khách theo tháng/quý/năm",
+            "Cầu nối Business ↔ Solution"
+          ],
+          [
+            "Solution — Functional",
+            "Hành vi, dịch vụ, dữ liệu hệ thống làm",
+            "CRUD đơn hàng; lấy dữ liệu chuyến bay từ Airline GDS",
+            "Khi hệ thống vận hành"
+          ],
+          [
+            "Solution — Non-functional",
+            "Ràng buộc chất lượng, hiệu năng, bảo mật",
+            "Bảo mật dữ liệu, năng suất xử lý, thời gian phản hồi",
+            "Khi hệ thống vận hành"
+          ],
+          [
+            "Transition",
+            "Chuyển đổi từ cũ → mới (tạm thời)",
+            "3 buổi đào tạo end-user; khách hàng chạy test 2 lần",
+            "Hết hiệu lực sau chuyển đổi"
+          ]
+        ]
+      },
+      {
+        "title": "Chọn kỹ thuật thu thập yêu cầu phù hợp",
+        "headers": [
+          "Kỹ thuật",
+          "Thế mạnh",
+          "Phù hợp nhất khi"
+        ],
+        "rows": [
+          [
+            "Interview (Phỏng vấn)",
+            "Đào sâu quan điểm, ngữ cảnh riêng",
+            "Làm việc với lãnh đạo, chuyên gia nghiệp vụ then chốt"
+          ],
+          [
+            "Survey (Khảo sát)",
+            "Thu thập số lượng lớn, chi phí thấp",
+            "Người dùng đông, phân tán địa lý (hàng trăm/nghìn người)"
+          ],
+          [
+            "Observation (Quan sát)",
+            "Phát hiện thao tác thực tế không được nói ra",
+            "Quy trình hiện trường/kho/bệnh viện dễ khác tài liệu"
+          ],
+          [
+            "Workshop / JAD",
+            "Giải quyết xung đột nhanh, tạo đồng thuận",
+            "Nhiều phòng ban có yêu cầu giao thoa/mâu thuẫn"
+          ],
+          [
+            "Prototype",
+            "Trực quan, gợi mở yêu cầu ẩn",
+            "Khách hàng khó diễn đạt mong muốn bằng văn bản"
+          ]
+        ]
+      }
+    ],
+    "diagrams": [],
+    "commonMistakes": [
+      "Viết yêu cầu phi chức năng mơ hồ như *\"Hệ thống phải nhanh và thân thiện\"* — vi phạm tiêu chí **không nhập nhằng** và **kiểm định được (Verifiability)**.",
+      "Nhầm **Transition requirement** (đào tạo, chuyển đổi dữ liệu cũ) với Non-functional requirement."
+    ],
+    "mcqTraps": [
+      "Các phát biểu như *\"Tiết kiệm bộ nhớ, tối ưu tính toán\"*, *\"Mã hóa mật khẩu\"*, *\"Hoạt động 99.9%\"* là **phi chức năng**; còn *\"Cho phép khách nhập số lượng sản phẩm muốn mua\"* là **chức năng**.",
+      "Thẩm định (*Validation*) kiểm tra 5 tiêu chí; cẩn thận phân biệt **Consistency** (không xung đột nhau) với **Completeness** (đủ chức năng) và **Validity** (đúng cái khách cần)."
+    ],
+    "selfCheckQuestionIds": [
+      "it3120-q-ck242k3-005",
+      "it3120-q-ck242k4-005"
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3120-mat-004",
+        "pdfPage": 6,
+        "evidenceType": "SLIDE",
+        "section": "Business requirement"
+      },
+      {
+        "materialId": "it3120-mat-004",
+        "pdfPage": 8,
+        "evidenceType": "SLIDE",
+        "section": "Solution requirement"
+      },
+      {
+        "materialId": "it3120-mat-004",
+        "pdfPage": 9,
+        "evidenceType": "SLIDE",
+        "section": "Transition requirement"
+      },
+      {
+        "materialId": "it3120-mat-004",
+        "pdfPage": 11,
+        "evidenceType": "SLIDE",
+        "section": "Đặc trưng yêu cầu tốt"
+      },
+      {
+        "materialId": "it3120-mat-004",
+        "pdfPage": 14,
+        "evidenceType": "SLIDE",
+        "section": "Kỹ thuật thu thập"
+      },
+      {
+        "materialId": "it3120-mat-004",
+        "pdfPage": 18,
+        "evidenceType": "SLIDE",
+        "section": "Tính chất SRS"
+      },
+      {
+        "materialId": "it3120-mat-004",
+        "pdfPage": 21,
+        "evidenceType": "SLIDE",
+        "section": "Tiêu chí thẩm định"
+      },
+      {
+        "materialId": "it3120-mat-004",
+        "pdfPage": 22,
+        "evidenceType": "SLIDE",
+        "section": "Kỹ thuật thẩm định"
+      }
+    ],
+    "practiceTopicFilter": {
+      "chapterId": "it3120-ch-03",
+      "topicId": "it3120-tp-req-classification"
+    },
+    "estimatedMinutes": 20,
+    "contentVersion": "1.0.0"
+  },
+  {
+    "id": "it3120-les-04-business-activity-diagram",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-04",
+    "topicId": "it3120-tp-activity-diagram",
+    "order": 4,
+    "title": "Mô hình hóa nghiệp vụ & Biểu đồ hoạt động (Activity Diagram)",
+    "summary": "Nắm vững mô hình hóa quy trình nghiệp vụ và toàn bộ ký pháp UML Activity Diagram: initial/final/flow-final, action, decision/merge, guard condition, thanh đồng bộ fork/join, swimlane/pool và object flow.",
+    "examPriority": "CORE",
+    "objectives": [
+      "Giải thích vai trò của mô hình hóa nghiệp vụ và Biểu đồ hoạt động trong phân tích chức năng.",
+      "Sử dụng chính xác ký pháp nút bắt đầu, kết thúc, hành động, dịch chuyển và điều kiện cảnh giới `[guard]`.",
+      "Phân biệt rẽ nhánh điều kiện (**Decision/Merge** — hình thoi) với xử lý song song (**Fork/Join** — thanh ngang/dọc đậm).",
+      "Đọc và vẽ đúng **Swimlane / Pool** (phân tuyến trách nhiệm) và luồng đối tượng (Object flow)."
+    ],
+    "foundations": [
+      "Trước khi xác định ranh giới phần mềm, nhà phân tích cần mô hình hóa tường minh **quy trình nghiệp vụ (business process)** của tổ chức để hiểu ai làm gì, theo trình tự nào, dữ liệu/tài liệu nào được trao đổi. **Biểu đồ hoạt động (Activity Diagram)** là công cụ trực quan chuẩn UML diễn tả luồng điều khiển (control flow) và luồng đối tượng (object flow) từ hoạt động này sang hoạt động khác.",
+      "Ngoài mô hình hóa quy trình nghiệp vụ ở mức tổng thể, Activity Diagram còn dùng để đặc tả chi tiết luồng sự kiện (luồng chính, rẽ nhánh, ngoại lệ, xử lý đồng thời) bên trong một ca sử dụng hoặc một thuật toán phức tạp."
+    ],
+    "definitions": [
+      {
+        "term": "Điều kiện cảnh giới (Guard Condition)",
+        "definition": "Biểu thức logic (Boolean) đặt trong ngoặc vuông `[điều kiện]` gắn trên cạnh dịch chuyển; nhánh chỉ được thực thi khi điều kiện đúng.",
+        "symbol": "[guard]"
+      },
+      {
+        "term": "Decision & Merge Node",
+        "definition": "Hình thoi rỗng: **Decision** có 1 luồng vào, nhiều luồng ra kèm `[guard]` loại trừ nhau (OR); **Merge** có nhiều luồng vào, 1 luồng ra (chỉ cần 1 nhánh đi tới, KHÔNG chờ đồng bộ).",
+        "symbol": "◇"
+      },
+      {
+        "term": "Fork (Chạc) & Join (Chụm)",
+        "definition": "Thanh đồng bộ đậm nét: **Fork** tách 1 luồng vào thành nhiều nhánh chạy **song song (AND)**; **Join** gom nhiều nhánh song song thành 1 luồng ra và **bắt buộc chờ tất cả** nhánh vào hoàn tất.",
+        "symbol": "▬ (sync bar)"
+      },
+      {
+        "term": "Phân tuyến (Swimlane / Activity Partition) & Pool",
+        "definition": "Các làn dọc/ngang chia biểu đồ hoạt động theo đơn vị, phòng ban hoặc vai trò chịu trách nhiệm thực hiện từng hành động."
+      }
+    ],
+    "keyPoints": [
+      "Quy tắc cân đối quan trọng (`l04` tr. 18): Khi các nhánh song song được mở ra từ một **Chạc (Fork)** thì phải được đồng bộ đóng lại tại một **Chụm (Join)** tương ứng (tránh treo luồng/deadlock).",
+      "Các điều kiện `[guard]` rời khỏi cùng một **Decision** nên **độc lập/loại trừ nhau** (disjoint) và **phủ đầy đủ** (thường có `[else]`) để luồng luôn xác định.",
+      "**Activity Final** (hình tròn đen có vòng bao `◉`) kết thúc **toàn bộ** biểu đồ hoạt động (kể cả các nhánh song song khác đang chạy); còn **Flow Final** (vòng tròn chữ X `⊗`) chỉ kết thúc riêng 1 luồng/nhánh đó.",
+      "Biểu đồ hoạt động hỗ trợ ký hiệu **tạo lập đối tượng (Object Node — hình chữ nhật)** và **xuất/nhập sự kiện (Send Signal / Accept Event)**."
+    ],
+    "formulas": [],
+    "examples": [
+      {
+        "title": "Xử lý đơn hàng song song với Fork/Join và Swimlane",
+        "context": "Gồm 3 làn: *Khách hàng*, *Bán hàng*, *Kho*. Sau khi xác nhận đơn hàng, hệ thống đồng thời: (a) gửi hóa đơn yêu cầu thanh toán và (b) xuất kho đóng gói. Chỉ khi cả hai hoàn tất mới đóng đơn.",
+        "analysis": "Dùng **Decision** kiểm tra `[còn hàng]` vs `[hết hàng]`. Khi `[còn hàng]`, dùng **Fork** tách 2 luồng song song (làn Bán hàng lập hóa đơn, làn Kho đóng gói), sau đó dùng **Join** đồng bộ trước khi thực hiện *Đóng đơn hàng* → `◉`.",
+        "takeaway": "Sai lầm hay gặp là dùng hình thoi `◇` để gom 2 nhánh từ Fork — `◇` (Merge) KHÔNG chờ nhánh còn lại hoàn tất!"
+      }
+    ],
+    "workedCalculations": [],
+    "comparisonTables": [
+      {
+        "title": "Decision/Merge vs Fork/Join trong Activity Diagram",
+        "headers": [
+          "Cặp ký hiệu",
+          "Hình dạng",
+          "Ngữ nghĩa logic",
+          "Cơ chế vào / ra"
+        ],
+        "rows": [
+          [
+            "Decision (Rẽ nhánh)",
+            "Hình thoi `◇`",
+            "Chọn **1** nhánh (XOR)",
+            "1 vào → ≥2 ra (có `[guard]`)"
+          ],
+          [
+            "Merge (Hợp nhất)",
+            "Hình thoi `◇`",
+            "Gom luồng chọn (OR)",
+            "≥2 vào → 1 ra (không chờ nhau)"
+          ],
+          [
+            "Fork (Chạc)",
+            "Thanh đậm `▬`",
+            "Tách **song song** (AND)",
+            "1 vào → ≥2 ra (chạy đồng thời)"
+          ],
+          [
+            "Join (Chụm)",
+            "Thanh đậm `▬`",
+            "Đồng bộ **tất cả** (AND)",
+            "≥2 vào → 1 ra (chờ đủ mọi nhánh)"
+          ]
+        ]
+      },
+      {
+        "title": "So sánh nhanh Activity Diagram vs State Machine Diagram",
+        "headers": [
+          "Tiêu chí",
+          "Activity Diagram",
+          "State Machine Diagram"
+        ],
+        "rows": [
+          [
+            "Trọng tâm",
+            "Luồng công việc / chuỗi hành động (có thể nhiều vai trò)",
+            "Vòng đời trạng thái của **1** đối tượng chủ động"
+          ],
+          [
+            "Tác nhân chuyển tiếp",
+            "Tự chuyển khi hành động trước **kết thúc** (completion)",
+            "Chuyển khi có **sự kiện (event)** kích thích"
+          ],
+          [
+            "Phân tuyến vai trò",
+            "Có Swimlane / Pool",
+            "Không dùng Swimlane theo phòng ban"
+          ]
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "id": "it3120-fig-m05-p14-01",
+        "src": "/figures/it3120/it3120-fig-m05-p14-01.png",
+        "alt": "Ví dụ Biểu đồ hoạt động minh họa trong slide l04 trang 14",
+        "caption": "Minh họa cấu trúc cơ bản của Biểu đồ hoạt động (slide l04, tr. 14).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-005",
+          "pdfPage": 14,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 900,
+        "height": 337
+      },
+      {
+        "id": "it3120-fig-m05-p20-01",
+        "src": "/figures/it3120/it3120-fig-m05-p20-01.png",
+        "alt": "Biểu đồ hoạt động có phân tuyến Swimlane và thanh đồng bộ (slide l04 trang 20)",
+        "caption": "Ví dụ phân tuyến Swimlane phân chia trách nhiệm các bên trong Activity Diagram (slide l04, tr. 20).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-005",
+          "pdfPage": 20,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 884,
+        "height": 831
+      }
+    ],
+    "commonMistakes": [
+      "Dùng thanh **Join** (`▬`) để gom hai nhánh xuất phát từ **Decision** (`◇`) → gây **deadlock** vĩnh viễn vì chỉ có 1 nhánh chạy!",
+      "Quên đặt điều kiện `[guard]` trong ngoặc vuông trên các nhánh ra của Decision.",
+      "Vẽ hành động nằm vắt ngang đường ranh giới của hai Swimlane không rõ ai chịu trách nhiệm."
+    ],
+    "mcqTraps": [
+      "Bẫy kinh điển đề cuối kỳ: *Nhánh rẽ từ Decision đi vào Join* → lỗi cú pháp/ngữ nghĩa nghiêm trọng (bị treo); ngược lại *nhánh từ Fork đi vào Merge* → mất đồng bộ!",
+      "Nhầm **trạng thái kết thúc toàn cục** (`◉` — dừng toàn bộ activity) với **Flow Final** (`⊗` — chỉ hủy 1 token nhánh)."
+    ],
+    "selfCheckQuestionIds": [
+      "it3120-q-to242a-017",
+      "it3120-q-ck242k3-006"
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3120-mat-005",
+        "pdfPage": 13,
+        "evidenceType": "SLIDE",
+        "section": "Định nghĩa Activity Diagram"
+      },
+      {
+        "materialId": "it3120-mat-005",
+        "pdfPage": 16,
+        "evidenceType": "SLIDE",
+        "section": "Các yếu tố chính"
+      },
+      {
+        "materialId": "it3120-mat-005",
+        "pdfPage": 17,
+        "evidenceType": "SLIDE",
+        "section": "Guard condition"
+      },
+      {
+        "materialId": "it3120-mat-005",
+        "pdfPage": 18,
+        "evidenceType": "SLIDE",
+        "section": "Fork & Join"
+      },
+      {
+        "materialId": "it3120-mat-005",
+        "pdfPage": 19,
+        "evidenceType": "SLIDE",
+        "section": "Swimlane & Pool"
+      },
+      {
+        "materialId": "it3120-mat-005",
+        "pdfPage": 21,
+        "evidenceType": "SLIDE",
+        "section": "Object flow & Event"
+      }
+    ],
+    "practiceTopicFilter": {
+      "chapterId": "it3120-ch-04",
+      "topicId": "it3120-tp-activity-diagram"
+    },
+    "estimatedMinutes": 30,
+    "contentVersion": "1.0.0"
+  },
+  {
+    "id": "it3120-les-05-use-case-modeling",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-04",
+    "topicId": "it3120-tp-use-case",
+    "order": 5,
+    "title": "Đặc tả và Biểu đồ ca sử dụng (Use Case Modeling)",
+    "summary": "Kỹ thuật mô hình hóa yêu cầu chức năng trọng tâm của IT3120: đặc tả ca sử dụng, phân loại Actor chính/phụ, ranh giới hệ thống và phân biệt tuyệt đối chiều mũi tên <<include>>, <<extend>>, Generalization.",
+    "examPriority": "CORE",
+    "objectives": [
+      "Viết và đọc chuẩn một bản đặc tả ca sử dụng (trigger, pre-condition, post-condition, main flow, alternative/exception flows).",
+      "Phân biệt **Actor chính (primary)** và **Actor phụ (secondary)**; nhận diện đúng các loại actor (người, hệ thống ngoài, thiết bị đặc thù).",
+      "Xác định đúng ngữ nghĩa và **chiều mũi tên đứt nét** của `<<include>>` và `<<extend>>` (dạng câu hay ra thi nhất!).",
+      "Phân biệt khái quát hóa (Generalization) của Actor và giữa các Use Case."
+    ],
+    "foundations": [
+      "Ca sử dụng (Use Case) mô tả tập hợp các chuỗi tương tác giữa tác nhân bên ngoài (Actor) và hệ thống nhằm mang lại một **kết quả có giá trị quan sát được** cho tác nhân chính. Biểu đồ ca sử dụng trả lời *hệ thống làm được gì cho ai* (hộp đen), không mô tả cài đặt bên trong hay thứ tự thời gian thực thi giữa các ca sử dụng.",
+      "Một ca sử dụng đầy đủ không chỉ có hình oval trên biểu đồ mà quan trọng nhất là **bản đặc tả văn bản** (Use Case Specification) ghi rõ sự kiện kích hoạt (trigger), điều kiện trước (pre-condition), điều kiện sau (post-condition), chuỗi sự kiện chính và các chuỗi rẽ nhánh/ngoại lệ."
+    ],
+    "definitions": [
+      {
+        "term": "Đối tác / Tác nhân (Actor)",
+        "definition": "Thực thể nằm **bên ngoài** hệ thống có tương tác trực tiếp với hệ thống: (1) Người dùng, (2) Hệ thống bên ngoài, hoặc (3) Thiết bị đặc thù.",
+        "symbol": "<<actor>> / hình người que",
+        "note": "Actor chính: chủ động kích hoạt UC để nhận giá trị; Actor phụ: bị động, hỗ trợ hệ thống hoàn thành UC (vd: Ngân hàng)."
+      },
+      {
+        "term": "Điều kiện trước (Pre-condition) & Sau (Post-condition)",
+        "definition": "**Pre-condition** là trạng thái hệ thống phải thỏa mãn *trước* khi UC bắt đầu (không phải bước kiểm tra nằm trong luồng chính); **Post-condition** là trạng thái đảm bảo *sau* khi UC kết thúc."
+      },
+      {
+        "term": "Bao hàm (<<include>>)",
+        "definition": "UC `A` bao hàm UC `B` (`A - - -> B`): chuỗi sự kiện của `A` **bắt buộc** chứa chuỗi sự kiện của `B` tại một điểm xác định. `A` không hoàn chỉnh nếu thiếu `B`.",
+        "symbol": "Base - - <<include>> - -> Included"
+      },
+      {
+        "term": "Mở rộng (<<extend>>)",
+        "definition": "UC `A` mở rộng UC `B` (`A - - -> B`): `A` là hành vi **tùy chọn / có điều kiện** được chèn vào `B` tại điểm mở rộng (*extension point*). `B` vẫn chạy hoàn chỉnh mà **không cần** `A`.",
+        "symbol": "Extending - - <<extend>> - -> Base"
+      },
+      {
+        "term": "Khái quát hóa Actor (Generalization)",
+        "definition": "`B ──▷ A` (`A` là tổng quát, `B` là cụ thể): `B` kế thừa và có thể tham gia mọi UC liên kết với `A`, đồng thời có thể tham gia thêm các UC riêng.",
+        "symbol": "Con ──▷ Cha (nét liền, tam giác rỗng)"
+      }
+    ],
+    "keyPoints": [
+      "Mục đích của `<<include>>` và `<<extend>>`: tách UC phức tạp thành UC đơn giản hơn và **tránh trùng lặp** (tái sử dụng hành vi chung).",
+      "Ví dụ chuẩn từ slide `l04` tr. 37: `Mua tem` **- - `<<include>>` - ->** `Thanh toán` (mũi tên đi từ UC gốc *Mua tem* sang UC được bao hàm *Thanh toán*).",
+      "Ví dụ chuẩn từ slide `l04` tr. 38: `Thêm hồ sơ khách hàng` **- - `<<extend>>` - ->** `Quản lý khách hàng` (mũi tên đi **ngược** từ UC mở rộng sang UC cơ sở!).",
+      "Khung hình chữ nhật **System Boundary** (biên hệ thống) bao quanh các hình oval Use Case; **Actor luôn nằm NGOÀI** khung biên này.",
+      "Mọi ngoại lệ xảy ra khi **tiền điều kiện không được đáp ứng** có nghĩa là ca sử dụng không thể bắt đầu theo đúng hợp đồng đặc tả.",
+      "Biểu đồ Use Case **KHÔNG** biểu diễn tuần tự từng bước (không nối mũi tên bước 1 → bước 2 giữa các UC!)."
+    ],
+    "formulas": [],
+    "examples": [
+      {
+        "title": "Đặt vé tàu trực tuyến với <<include>> và <<extend>>",
+        "context": "Khách hàng thực hiện *Đặt vé* (bắt buộc *Đăng nhập* và *Thanh toán qua cổng ngân hàng*); tùy chọn *Áp mã giảm giá* nếu có voucher; nếu lỗi thẻ có thể *Xử lý lỗi thanh toán*.",
+        "analysis": "Actor chính: *Khách hàng* (bên trái). Actor phụ: *Cổng ngân hàng* (bên phải). Mũi tên: `Đặt vé - - <<include>> - -> Thanh toán`, `Đặt vé - - <<include>> - -> Đăng nhập`, `Áp mã giảm giá - - <<extend>> - -> Đặt vé`.",
+        "takeaway": "Kiểm tra nhanh: bỏ UC X đi, UC gốc có còn nghĩa trọn vẹn không? Còn → `<<extend>>` (X trỏ về gốc). Mất nghĩa → `<<include>>` (gốc trỏ sang X)."
+      }
+    ],
+    "workedCalculations": [],
+    "comparisonTables": [
+      {
+        "title": "Phân biệt tuyệt đối <<include>> vs <<extend>> vs Generalization",
+        "headers": [
+          "Tiêu chí",
+          "`<<include>>` (Bao hàm)",
+          "`<<extend>>` (Mở rộng)",
+          "Generalization (Khái quát hóa)"
+        ],
+        "rows": [
+          [
+            "Ký hiệu đường",
+            "Mũi tên **đứt nét**, đầu mở (`- - ->`)",
+            "Mũi tên **đứt nét**, đầu mở (`- - ->`)",
+            "Mũi tên **nét liền**, tam giác rỗng (`──▷`)"
+          ],
+          [
+            "Chiều mũi tên",
+            "**Base** ──→ **Included**",
+            "**Extension** ──→ **Base**",
+            "**UC Con** ──▷ **UC Cha**"
+          ],
+          [
+            "Tính bắt buộc",
+            "**Bắt buộc** (luôn thực thi)",
+            "**Tùy chọn / Có điều kiện** (theo extension point)",
+            "Thay thế / chuyên biệt hóa hành vi cha"
+          ],
+          [
+            "Base đứng một mình?",
+            "Không hoàn chỉnh nếu thiếu Included",
+            "Hoàn chỉnh, không cần biết về Extension",
+            "UC Cha có thể trừu tượng hoặc hoàn chỉnh"
+          ],
+          [
+            "Khi nào dùng?",
+            "Tách bước chung dùng lại ở nhiều UC",
+            "Tách nhánh tùy chọn, ngoại lệ, khuyến mãi",
+            "Nhiều biến thể của cùng 1 mục tiêu (vd: Thanh toán thẻ / ví)"
+          ]
+        ]
+      },
+      {
+        "title": "Actor chính (Primary) vs Actor phụ (Secondary)",
+        "headers": [
+          "Tiêu chí",
+          "Actor chính (Primary)",
+          "Actor phụ (Secondary)"
+        ],
+        "rows": [
+          [
+            "Vai trò",
+            "Chủ động kích hoạt Use Case, hưởng giá trị chính",
+            "Bị động, cung cấp dịch vụ/dữ liệu hỗ trợ"
+          ],
+          [
+            "Vị trí quy ước",
+            "Thường đặt bên **trái** khung hệ thống",
+            "Thường đặt bên **phải** khung hệ thống"
+          ],
+          [
+            "Ví dụ (`Mua tem`)",
+            "Khách hàng",
+            "Ngân hàng / Cổng thanh toán"
+          ]
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "id": "it3120-fig-m05-p23-01",
+        "src": "/figures/it3120/it3120-fig-m05-p23-01.png",
+        "alt": "Minh họa mô hình hóa ca sử dụng từ slide l04 trang 23",
+        "caption": "Tổng quan mô hình hóa ca sử dụng (slide l04, tr. 23).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-005",
+          "pdfPage": 23,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 949,
+        "height": 650
+      }
+    ],
+    "commonMistakes": [
+      "Vẽ **ngược chiều mũi tên** `<<extend>>` (nhiều bạn vẽ từ Base → Extension là **SAI**!).",
+      "Đặt **Actor** (vd: Cơ sở dữ liệu nội bộ hoặc nhân viên) vào *bên trong* khung hệ thống, hoặc biến CSDL nội bộ của chính hệ thống thành Actor.",
+      "Biến từng nút bấm/thao tác nhỏ rời rạc (*Nhập mật khẩu*, *Bấm OK*) thành một Use Case riêng (phân rã quá vụn)."
+    ],
+    "mcqTraps": [
+      "Bẫy cực hay gặp: *\"A mở rộng B (`<<extend>>`) nghĩa là chuỗi sự kiện của ai chứa ai?\"* → Theo slide `l04` tr. 38: **chuỗi sự kiện của B (cơ sở) chứa chuỗi sự kiện của A (mở rộng)** khi điều kiện mở rộng thỏa mãn!",
+      "Mũi tên `<<include>>` và `<<extend>>` đều là **đứt nét đầu mở** (quan hệ phụ thuộc), KHÔNG phải nét liền tam giác rỗng.",
+      "Cơ sở dữ liệu **nội bộ** do hệ thống tự quản lý KHÔNG phải Actor; chỉ hệ thống/CSDL **bên ngoài** nằm ngoài ranh giới mới là Actor."
+    ],
+    "selfCheckQuestionIds": [
+      "it3120-q-ck242k4-001",
+      "it3120-q-ck242k4-007"
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3120-mat-005",
+        "pdfPage": 24,
+        "evidenceType": "SLIDE",
+        "section": "Khái niệm Use Case"
+      },
+      {
+        "materialId": "it3120-mat-005",
+        "pdfPage": 26,
+        "evidenceType": "SLIDE",
+        "section": "Đặc tả Use Case"
+      },
+      {
+        "materialId": "it3120-mat-005",
+        "pdfPage": 32,
+        "evidenceType": "SLIDE",
+        "section": "Actor chính & phụ"
+      },
+      {
+        "materialId": "it3120-mat-005",
+        "pdfPage": 35,
+        "evidenceType": "SLIDE",
+        "section": "Khái quát hóa Actor"
+      },
+      {
+        "materialId": "it3120-mat-005",
+        "pdfPage": 37,
+        "evidenceType": "SLIDE",
+        "section": "Quan hệ <<include>>"
+      },
+      {
+        "materialId": "it3120-mat-005",
+        "pdfPage": 38,
+        "evidenceType": "SLIDE",
+        "section": "Quan hệ <<extend>>"
+      }
+    ],
+    "practiceTopicFilter": {
+      "chapterId": "it3120-ch-04",
+      "topicId": "it3120-tp-use-case"
+    },
+    "estimatedMinutes": 35,
+    "contentVersion": "1.0.0"
+  },
+  {
+    "id": "it3120-les-06-oo-class-fundamentals",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-05",
+    "topicId": "it3120-tp-oo-fundamentals",
+    "order": 6,
+    "title": "Nền tảng hướng đối tượng: Đối tượng, Lớp, Thuộc tính, Thao tác & Giao diện",
+    "summary": "Ba đặc trưng của đối tượng (trạng thái, hành vi, định danh), cú pháp đầy đủ thuộc tính và thao tác trong UML, 4 mức tầm nhìn (+, -, #, ~), thuộc tính dẫn xuất (/), class-scope, lớp trừu tượng và giao diện.",
+    "examPriority": "CORE",
+    "objectives": [
+      "Phân biệt chính xác **Đối tượng (Object)** và **Lớp (Class)**, bao gồm ký hiệu tên đối tượng gạch chân `tên : Lớp`.",
+      "Đọc và viết đúng cú pháp UML của **thuộc tính** và **thao tác** (visibility, `/`, multiplicity, default, property string).",
+      "Phân biệt 4 ký hiệu tầm nhìn: `+` (public), `-` (private), `#` (protected), `~` (package).",
+      "Phân biệt **lớp trừu tượng (abstract class)** và **giao diện (interface)** cùng khái niệm kế thừa, đa kế thừa và đa hình."
+    ],
+    "foundations": [
+      "Trong mô hình hóa hướng đối tượng (`l05` & bài bổ trợ `object-oriented-modeling`), mỗi **đối tượng** là biểu diễn trừu tượng của một thực thể vật lý hay khái niệm và được đặc trưng bởi **3 yếu tố**: **Trạng thái** (giá trị thuộc tính & kết nối tại thời điểm hiện tại), **Hành vi** (tập thao tác/phản ứng khi nhận thông điệp), và **Định danh (Identity)** (duy nhất, kể cả khi hai đối tượng có toàn bộ giá trị thuộc tính giống hệt nhau!).",
+      "**Lớp (Class)** là đặc tả (khuôn mẫu) cho một tập đối tượng có cùng thuộc tính, thao tác, quan hệ và ngữ nghĩa. Trong UML, lớp vẽ bằng hình chữ nhật gồm 3 ngăn chuẩn: (1) Tên lớp, (2) Thuộc tính (attributes), (3) Thao tác (operations)."
+    ],
+    "definitions": [
+      {
+        "term": "Cú pháp thuộc tính UML",
+        "definition": "`[tầm nhìn] [/] tên [: Kiểu] [cơ số] [= giá trị đầu] [{xâu tính chất}]`. Dấu `/` đứng trước tên biểu thị **thuộc tính dẫn xuất (derived attribute)** — giá trị suy ra từ thuộc tính khác.",
+        "symbol": "- /tuổi : int = 0 {readOnly}"
+      },
+      {
+        "term": "Cú pháp thao tác UML",
+        "definition": "`[tầm nhìn] tên([chiều] thamSố : Kiểu [= mặcĐịnh], ...) [: KiểuTrảVề] [{tính chất}]`. Chiều tham số gồm `in`, `out`, `inout`.",
+        "symbol": "+ rútTiền(sốTiền : double) : boolean"
+      },
+      {
+        "term": "Phạm vi lớp (Class-scope / Static)",
+        "definition": "Thuộc tính hoặc thao tác dùng chung cho toàn bộ lớp thay vì riêng từng đối tượng; trong UML được ký hiệu bằng **gạch chân** (underline).",
+        "symbol": "+ đếmSốLượng : int (gạch chân)"
+      },
+      {
+        "term": "Lớp trừu tượng (Abstract Class)",
+        "definition": "Lớp sinh ra từ khái quát hóa, **không thể tạo đối tượng trực tiếp**; có thể chứa cả thao tác trừu tượng lẫn thao tác/thuộc tính cụ thể. Tên lớp (và thao tác trừu tượng) được **in nghiêng** (*italic*) hoặc gắn `{abstract}`."
+      },
+      {
+        "term": "Giao diện (Interface)",
+        "definition": "Lớp đặc biệt gắn khuôn dập `<<interface>>` (hoặc ký hiệu hình tròn *lollipop*), chỉ khai báo các thao tác trừu tượng mà không có cài đặt cụ thể.",
+        "symbol": "<<interface>>"
+      }
+    ],
+    "keyPoints": [
+      "**2 đối tượng giống hệt trạng thái** (cùng họ tên, ngày sinh...) vẫn là **2 đối tượng khác nhau** nhờ định danh duy nhất (identity).",
+      "**Biểu diễn đối tượng** trên Biểu đồ đối tượng: `tênĐốiTượng : TênLớp` (hoặc `: TênLớp` nếu vô danh) — **luôn gạch chân!** Ngăn thuộc tính ghi `tên = giá trị`, **không** có ngăn thao tác.",
+      "4 nguyên lý nền tảng HĐT (`object-oriented-modeling` tr. 3): Trừu tượng hóa (Abstraction), Đóng gói (Encapsulation), Khái quát hóa/Kế thừa (Generalization/Inheritance), Đa hình (Polymorphism).",
+      "**Đa kế thừa (Multiple inheritance)** cho phép một lớp con kế thừa từ nhiều lớp cha nhưng dễ phát sinh nhập nhằng (xung đột tên thuộc tính/thao tác) — Java/C# dùng 1 lớp cha + nhiều `interface` để tránh.",
+      "Trong thiết kế tốt, thuộc tính mặc định có tầm nhìn **private (`-`)** để đảm bảo tính đóng gói."
+    ],
+    "formulas": [],
+    "examples": [
+      {
+        "title": "Đọc đúng khai báo lớp TàiKhoản trong UML",
+        "context": "Ngăn thuộc tính có: `- sốTK : String {frozen}`, `- sốDư : double = 0`, `- /lãiDựKiến : double`, `# trạngThái : String`, và `- lãiSuấtChung : double` *(gạch chân)*.",
+        "analysis": "`sốTK` là private và chỉ gán 1 lần lúc khởi tạo (`{frozen}`); `sốDư` private mặc định 0; `/lãiDựKiến` là thuộc tính dẫn xuất tính từ `sốDư` và `lãiSuấtChung`; `trạngThái` protected (lớp con truy cập được); `lãiSuấtChung` gạch chân là **static (class-scope)**.",
+        "takeaway": "Gạch chân ở ngăn thuộc tính/thao tác = `static`; gạch chân ở tên `a : A` = đối tượng (instance); in nghiêng = `abstract`!"
+      }
+    ],
+    "workedCalculations": [],
+    "comparisonTables": [
+      {
+        "title": "Bảng 4 mức tầm nhìn (Visibility) trong UML",
+        "headers": [
+          "Ký hiệu",
+          "Tên tiếng Anh",
+          "Tên tiếng Việt",
+          "Phạm vi truy cập"
+        ],
+        "rows": [
+          [
+            "`+`",
+            "public",
+            "Công cộng",
+            "Mọi lớp khác đều truy cập được"
+          ],
+          [
+            "`-`",
+            "private",
+            "Riêng tư",
+            "Chỉ trong chính lớp hiện tại"
+          ],
+          [
+            "`#`",
+            "protected",
+            "Bảo vệ",
+            "Lớp hiện tại và các **lớp con kế thừa**"
+          ],
+          [
+            "`~`",
+            "package",
+            "Gói",
+            "Các phần tử trong **cùng một gói** hẹp nhất"
+          ]
+        ]
+      },
+      {
+        "title": "Phân biệt Lớp (Class) vs Đối tượng (Object) trong UML",
+        "headers": [
+          "Đặc điểm",
+          "Biểu đồ lớp (Class)",
+          "Biểu đồ đối tượng (Object)"
+        ],
+        "rows": [
+          [
+            "Nhãn tiêu đề",
+            "`TênLớp` (chữ đậm, không gạch chân)",
+            "`tênĐT : TênLớp` (**gạch chân**!)"
+          ],
+          [
+            "Thuộc tính",
+            "Khai báo kiểu & tầm nhìn",
+            "Ghi **giá trị cụ thể** (`tên = \"An\"`)"
+          ],
+          [
+            "Thao tác",
+            "Có ngăn thao tác",
+            "Không hiển thị ngăn thao tác"
+          ],
+          [
+            "Đường nối",
+            "Liên kết (*Association*, có bội số)",
+            "Kết nối (*Link*, không ghi bội số)"
+          ],
+          [
+            "Bản chất",
+            "Mô tả cấu trúc tổng quát",
+            "Ảnh chụp (*snapshot*) tại 1 thời điểm"
+          ]
+        ]
+      },
+      {
+        "title": "Phân biệt Abstract Class vs Interface",
+        "headers": [
+          "Tiêu chí",
+          "Lớp trừu tượng (Abstract Class)",
+          "Giao diện (Interface)"
+        ],
+        "rows": [
+          [
+            "Ký hiệu",
+            "Tên *in nghiêng* hoặc `{abstract}`",
+            "`<<interface>>` hoặc vòng tròn (lollipop)"
+          ],
+          [
+            "Cài đặt phương thức",
+            "Có thể chứa cả cụ thể lẫn trừu tượng",
+            "Chỉ khai báo thao tác trừu tượng (hợp đồng)"
+          ],
+          [
+            "Thuộc tính trạng thái",
+            "Có thể có thuộc tính & constructor",
+            "Không lưu trạng thái thể hiện"
+          ],
+          [
+            "Quan hệ với lớp cài đặt",
+            "Kế thừa (**nét liền** tam giác rỗng `──▷`)",
+            "Hiện thực hóa (**đứt nét** tam giác rỗng `- - ▷`)"
+          ]
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "id": "it3120-fig-m06-p09-01",
+        "src": "/figures/it3120/it3120-fig-m06-p09-01.png",
+        "alt": "Minh họa thuộc tính lớp trong UML (slide l05 trang 9)",
+        "caption": "Biểu diễn các thuộc tính của lớp trong UML (slide l05, tr. 9).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-006",
+          "pdfPage": 9,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 695,
+        "height": 408
+      },
+      {
+        "id": "it3120-fig-m06-p14-01",
+        "src": "/figures/it3120/it3120-fig-m06-p14-01.png",
+        "alt": "Minh họa thao tác lớp trong UML (slide l05 trang 14)",
+        "caption": "Biểu diễn các thao tác (operations) của lớp trong UML (slide l05, tr. 14).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-006",
+          "pdfPage": 14,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1012,
+        "height": 520
+      },
+      {
+        "id": "it3120-fig-m14-p17-01",
+        "src": "/figures/it3120/it3120-fig-m14-p17-01.png",
+        "alt": "Ký hiệu giao diện interface trong UML (slide object-oriented-modeling trang 17)",
+        "caption": "Ký hiệu `<<interface>>` và quan hệ hiện thực hóa (slide OOM, tr. 17).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-014",
+          "pdfPage": 17,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 644,
+        "height": 221
+      }
+    ],
+    "commonMistakes": [
+      "Nhầm ký hiệu `#` (`protected`) với `~` (`package`).",
+      "Nhầm **gạch chân** (static / đối tượng) với **in nghiêng** (abstract).",
+      "Ghi bội số (multiplicity `1..*`) lên đường *Link* trong Biểu đồ đối tượng."
+    ],
+    "mcqTraps": [
+      "Dấu gạch chéo `/` trước tên thuộc tính (vd: `/thànhTiền : double`) là **thuộc tính dẫn xuất (derived)** — KHÔNG phải phạm vi truy cập!",
+      "Trong OOP/UML, *tồn tại nhiều hình thái khác nhau của cùng một biểu diễn/thông điệp* là **tính đa hình (polymorphism)**."
+    ],
+    "selfCheckQuestionIds": [
+      "it3120-q-ck242k3-002",
+      "it3120-q-ck242k3-009"
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3120-mat-006",
+        "pdfPage": 6,
+        "evidenceType": "SLIDE",
+        "section": "Đối tượng và lớp"
+      },
+      {
+        "materialId": "it3120-mat-006",
+        "pdfPage": 10,
+        "evidenceType": "SLIDE",
+        "section": "Tầm nhìn thuộc tính"
+      },
+      {
+        "materialId": "it3120-mat-006",
+        "pdfPage": 13,
+        "evidenceType": "SLIDE",
+        "section": "Class-scope"
+      },
+      {
+        "materialId": "it3120-mat-006",
+        "pdfPage": 14,
+        "evidenceType": "SLIDE",
+        "section": "Thao tác"
+      },
+      {
+        "materialId": "it3120-mat-006",
+        "pdfPage": 20,
+        "evidenceType": "SLIDE",
+        "section": "Lớp trừu tượng"
+      },
+      {
+        "materialId": "it3120-mat-014",
+        "pdfPage": 7,
+        "evidenceType": "SLIDE",
+        "section": "Trạng thái, hành vi, định danh"
+      },
+      {
+        "materialId": "it3120-mat-014",
+        "pdfPage": 17,
+        "evidenceType": "SLIDE",
+        "section": "Giao diện (Interface)"
+      }
+    ],
+    "practiceTopicFilter": {
+      "chapterId": "it3120-ch-05",
+      "topicId": "it3120-tp-oo-fundamentals"
+    },
+    "estimatedMinutes": 25,
+    "contentVersion": "1.0.0"
+  },
+  {
+    "id": "it3120-les-07-class-relationships-ad",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-05",
+    "topicId": "it3120-tp-class-relationships",
+    "order": 7,
+    "title": "Quan hệ giữa các lớp (Class Diagram) & Phân tích vs Thiết kế",
+    "summary": "Toàn bộ hệ thống quan hệ trong Biểu đồ lớp UML: Generalization, Realization, Dependency, Association, Aggregation (◇), Composition (◆), Multiplicity, Navigability, Qualifier, Association Class và so sánh Phân tích vs Thiết kế trong RUP.",
+    "examPriority": "CORE",
+    "objectives": [
+      "Nhận diện chính xác cả **6 loại mũi tên/đường nối** trong Biểu đồ lớp UML và ngữ nghĩa tương ứng trong mã nguồn OOP.",
+      "Đọc đúng **bội số (multiplicity)** và **vai trò (role)** ở hai đầu liên kết không bao giờ bị đảo ngược.",
+      "Phân biệt sâu sắc **Aggregation (`◇`)** vs **Composition (`◆`)** về quyền sở hữu và vòng đời tồn tại.",
+      "Áp dụng đúng **Qualifier (hạn định)** và **Association Class (lớp liên kết)**; phân biệt vai trò pha Phân tích vs Thiết kế."
+    ],
+    "foundations": [
+      "Theo slide `l05` tr. 17, giữa các lớp có **3 nhóm mối liên quan chính**: (1) **Khái quát hóa** (*Generalization* — is-a), (2) **Phụ thuộc** (*Dependency* — uses-a tạm thời), và (3) **Liên kết** (*Association* — quan hệ cấu trúc bền vững, bao gồm hai dạng đặc biệt toàn thể–bộ phận là **Kết nhập / Aggregation** và **Hợp thành / Composition**). Cộng thêm **Hiện thực hóa** (*Realization*) giữa lớp và giao diện.",
+      "Mức độ ràng buộc (coupling) tăng dần từ yếu đến mạnh: `Dependency < Association < Aggregation < Composition < Generalization`.",
+      "Ở nửa sau chương 5 (`l05` tr. 39–46), RUP tách rõ **Phân tích** (tìm hiểu *vấn đề*, mô hình lý tưởng cỡ nhỏ, đáp ứng yêu cầu chức năng) và **Thiết kế** (tìm hiểu *giải pháp*, mô hình cỡ lớn, xác định kiểu/thao tác/vòng đời, đáp ứng yêu cầu phi chức năng như hiệu năng)."
+    ],
+    "definitions": [
+      {
+        "term": "Phụ thuộc (Dependency)",
+        "definition": "Thay đổi ở lớp `B` có thể ảnh hưởng tới `A` (`A - - -> B`). Trong OOP: `B` thường xuất hiện như tham số phương thức, biến cục bộ, hoặc giá trị trả về của `A` (KHÔNG phải thuộc tính lưu trữ lâu dài).",
+        "symbol": "A - - -> B"
+      },
+      {
+        "term": "Liên kết (Association)",
+        "definition": "Quan hệ cấu trúc bền vững giữa các lớp; đối tượng `A` giữ tham chiếu tới `B` (thường cài bằng thuộc tính). Có thể có chiều lưu hành (`──>`), vai trò (role) và cơ số (multiplicity).",
+        "symbol": "A ─── B hoặc A ──> B"
+      },
+      {
+        "term": "Kết nhập (Aggregation)",
+        "definition": "Quan hệ *toàn thể – bộ phận* **lỏng** (has-a): hình thoi **rỗng** `◇` đặt phía **toàn thể**. Bộ phận **có thể tồn tại độc lập** khi toàn thể bị hủy và có thể được chia sẻ bởi nhiều toàn thể (vd: `TrườngĐH ◇── SinhViên`).",
+        "symbol": "ToànThể ◇─── BộPhận"
+      },
+      {
+        "term": "Hợp thành (Composition)",
+        "definition": "Quan hệ *toàn thể – bộ phận* **chặt**: hình thoi **đặc** `◆` đặt phía **toàn thể**. Mỗi bộ phận thuộc về **tối đa 1 toàn thể** (`1` hoặc `0..1`); khi toàn thể bị hủy, bộ phận **bị hủy theo** (vd: `TrườngĐH ◆── Khoa`, `Ôtô ◆── ĐộngCơ`).",
+        "symbol": "ToànThể ◆─── BộPhận"
+      },
+      {
+        "term": "Hạn định (Qualifier)",
+        "definition": "Thuộc tính tìm kiếm đặt trong **hộp chữ nhật nhỏ** gắn ở đầu mút phía **lớp xuất phát**, giúp thu hẹp bội số phía đích từ nhiều (`*`) xuống `0..1` hoặc `1` (vd: `NgânHàng [sốTK] ─── 0..1 TàiKhoản`).",
+        "symbol": "A [key] ─── 0..1 B"
+      },
+      {
+        "term": "Lớp liên kết (Association Class)",
+        "definition": "Lớp gắn với đường liên kết bằng **đường đứt nét** (`- - -`) để lưu thuộc tính/thao tác thuộc về *chính bản thân mối liên kết* đó (vd: `CôngViệc {môTả, ngàyTuyển, lương}` gắn vào liên kết `CôngTy * ─── 1..* Người`)."
+      }
+    ],
+    "keyPoints": [
+      "**Cách đọc Multiplicity (Cơ số):** Với `A  m1  ───  m2  B`, hãy đọc: *\"1 cá thể `A` liên kết với `m2` cá thể `B`\"* và *\"1 cá thể `B` liên kết với `m1` cá thể `A`\"*.",
+      "Đầu có **hình thoi đặc `◆` (Composition)** chỉ được phép mang cơ số **`1`** hoặc **`0..1`** (KHÔNG bao giờ là `*` hay `1..*`, vì 1 bộ phận không thể thuộc đồng thời nhiều chủ sở hữu độc quyền!).",
+      "Đầu **Qualifier** gắn ở lớp **nguồn** (vd: gắn sát `NgânHàng`), còn cơ số bị thu hẹp (`0..1`) nằm ở lớp **đích** (`TàiKhoản`).",
+      "Phân biệt nhanh **Dependency vs Association** trong OOP (`l05` tr. 33): `Association` → biến thành viên (field/attribute); `Dependency` → tham số hàm / biến cục bộ / gọi static method."
+    ],
+    "formulas": [],
+    "examples": [
+      {
+        "title": "Đặt đúng hình thoi Aggregation và Composition",
+        "context": "Xét 2 cặp: (1) `ĐơnHàng` và `ChiTiếtĐơnHàng`; (2) `ĐộiBóng` và `CầuThủ`.",
+        "analysis": "(1) Xóa `ĐơnHàng` thì `ChiTiếtĐơnHàng` mất ý nghĩa và bị xóa theo → **Composition**: `ĐơnHàng 1 ◆─── 1..* ChiTiếtĐơnHàng`. (2) Giải tán `ĐộiBóng`, `CầuThủ` vẫn tồn tại và có thể chuyển sang đội khác → **Aggregation**: `ĐộiBóng * ◇─── 11..* CầuThủ`.",
+        "takeaway": "Luôn đặt hình thoi (rỗng hay đặc) ở phía **cái TOÀN THỂ (Whole)**!"
+      }
+    ],
+    "workedCalculations": [],
+    "comparisonTables": [
+      {
+        "title": "Bảng tổng hợp 6 loại quan hệ trong Biểu đồ lớp UML",
+        "headers": [
+          "Quan hệ",
+          "Ký hiệu đường",
+          "Đầu mũi tên / thoi",
+          "Ngữ nghĩa",
+          "Mức cài đặt OOP"
+        ],
+        "rows": [
+          [
+            "Dependency",
+            "Đứt nét `- - ->`",
+            "Đầu mở `>` (phía bị phụ thuộc)",
+            "A sử dụng tạm B",
+            "Tham số hàm, biến cục bộ"
+          ],
+          [
+            "Association",
+            "Nét liền `───` / `──>`",
+            "Không hoặc đầu mở `>`",
+            "A biết/liên kết bền với B",
+            "Thuộc tính (field) tham chiếu"
+          ],
+          [
+            "Aggregation",
+            "Nét liền `◇───`",
+            "Thoi **rỗng** phía Whole",
+            "Whole chứa Part (Part sống độc lập)",
+            "Field tham chiếu truyền từ ngoài"
+          ],
+          [
+            "Composition",
+            "Nét liền `◆───`",
+            "Thoi **đặc** phía Whole",
+            "Whole sở hữu vòng đời Part",
+            "Whole tự `new` và hủy Part"
+          ],
+          [
+            "Generalization",
+            "Nét liền `──▷`",
+            "Tam giác **rỗng** phía Cha",
+            "Con *is-a* Cha",
+            "`extends` (kế thừa lớp)"
+          ],
+          [
+            "Realization",
+            "Đứt nét `- - ▷`",
+            "Tam giác **rỗng** phía Interface",
+            "Lớp cài đặt Interface",
+            "`implements` (hiện thực hóa)"
+          ]
+        ]
+      },
+      {
+        "title": "Phân tích (Analysis) vs Thiết kế (Design) theo slide l05 tr. 42",
+        "headers": [
+          "Khía cạnh",
+          "Phân tích (Analysis)",
+          "Thiết kế (Design)"
+        ],
+        "rows": [
+          [
+            "Trọng tâm",
+            "Tìm hiểu **vấn đề** (What)",
+            "Tìm hiểu **giải pháp** (How)"
+          ],
+          [
+            "Bản chất mô hình",
+            "Bản thiết kế lý tưởng, **cỡ nhỏ**",
+            "Chi tiết công nghệ, **cỡ lớn**"
+          ],
+          [
+            "Nội dung chính",
+            "Nắm bắt hành vi và cấu trúc hệ thống",
+            "Xác định thao tác, kiểu thuộc tính, vòng đời đối tượng"
+          ],
+          [
+            "Loại yêu cầu ưu tiên",
+            "Yêu cầu **chức năng**",
+            "Đảm bảo **hiệu năng** & yêu cầu **phi chức năng**"
+          ]
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "id": "it3120-fig-m06-p33-01",
+        "src": "/figures/it3120/it3120-fig-m06-p33-01.png",
+        "alt": "So sánh quan hệ phụ thuộc Dependency và liên kết Association trong OOP (slide l05 trang 33)",
+        "caption": "Đối chiếu Dependency vs Association dưới góc nhìn lập trình hướng đối tượng (slide l05, tr. 33).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-006",
+          "pdfPage": 33,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1320,
+        "height": 640
+      },
+      {
+        "id": "it3120-fig-m06-p34-01",
+        "src": "/figures/it3120/it3120-fig-m06-p34-01.png",
+        "alt": "Minh họa quan hệ kết nhập Aggregation (slide l05 trang 34)",
+        "caption": "Ví dụ quan hệ kết nhập Aggregation — hình thoi rỗng (slide l05, tr. 34).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-006",
+          "pdfPage": 34,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1299,
+        "height": 706
+      },
+      {
+        "id": "it3120-fig-m06-p35-01",
+        "src": "/figures/it3120/it3120-fig-m06-p35-01.png",
+        "alt": "Minh họa quan hệ hợp thành Composition (slide l05 trang 35)",
+        "caption": "Ví dụ quan hệ hợp thành Composition — hình thoi đặc (slide l05, tr. 35).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-006",
+          "pdfPage": 35,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1308,
+        "height": 391
+      },
+      {
+        "id": "it3120-fig-m06-p37-01",
+        "src": "/figures/it3120/it3120-fig-m06-p37-01.png",
+        "alt": "Ví dụ tổng hợp biểu đồ lớp UML (slide l05 trang 37)",
+        "caption": "Ví dụ biểu đồ lớp đầy đủ kết hợp các quan hệ (slide l05, tr. 37).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-006",
+          "pdfPage": 37,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1600,
+        "height": 810
+      }
+    ],
+    "commonMistakes": [
+      "Đặt hình thoi `◇`/`◆` nhầm sang phía **bộ phận (Part)** thay vì phía **toàn thể (Whole)**.",
+      "Ghi bội số `*` ở đầu hình thoi đặc `◆` của Composition (vi phạm tính sở hữu duy nhất).",
+      "Đọc ngược bội số (`Trường 1 ─── * SinhViên` lại đọc thành \"1 sinh viên học nhiều trường\").",
+      "Nối Association Class bằng đường **nét liền** thay vì đường **đứt nét**."
+    ],
+    "mcqTraps": [
+      "Bẫy cực phổ biến trong đề thi `IT3120` (như đề 20242, 20251): phân biệt **4 mũi tên** bằng hình ảnh — nhớ cặp **(nét liền vs đứt nét)** × **(tam giác rỗng vs đầu mở vs thoi rỗng vs thoi đặc)**!",
+      "Phân biệt `0..*` (hoặc `*` — cho phép 0) với `1..*` (bắt buộc ít nhất 1).",
+      "Liên kết *n-ngôi (n-ary, n ≥ 3)* biểu diễn bằng **hình thoi rỗng lớn ở trung tâm** nối tới tất cả các lớp tham gia (không phải Aggregation!)."
+    ],
+    "selfCheckQuestionIds": [
+      "it3120-q-ck242k4-002",
+      "it3120-q-ck242k4-008"
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3120-mat-006",
+        "pdfPage": 17,
+        "evidenceType": "SLIDE",
+        "section": "3 nhóm quan hệ lớp"
+      },
+      {
+        "materialId": "it3120-mat-006",
+        "pdfPage": 22,
+        "evidenceType": "SLIDE",
+        "section": "Dependency"
+      },
+      {
+        "materialId": "it3120-mat-006",
+        "pdfPage": 27,
+        "evidenceType": "SLIDE",
+        "section": "Multiplicity"
+      },
+      {
+        "materialId": "it3120-mat-006",
+        "pdfPage": 28,
+        "evidenceType": "SLIDE",
+        "section": "Qualifier"
+      },
+      {
+        "materialId": "it3120-mat-006",
+        "pdfPage": 29,
+        "evidenceType": "SLIDE",
+        "section": "Association Class"
+      },
+      {
+        "materialId": "it3120-mat-006",
+        "pdfPage": 31,
+        "evidenceType": "SLIDE",
+        "section": "Aggregation"
+      },
+      {
+        "materialId": "it3120-mat-006",
+        "pdfPage": 32,
+        "evidenceType": "SLIDE",
+        "section": "Composition"
+      },
+      {
+        "materialId": "it3120-mat-006",
+        "pdfPage": 42,
+        "evidenceType": "SLIDE",
+        "section": "Phân tích vs Thiết kế"
+      }
+    ],
+    "practiceTopicFilter": {
+      "chapterId": "it3120-ch-05",
+      "topicId": "it3120-tp-class-relationships"
+    },
+    "estimatedMinutes": 35,
+    "contentVersion": "1.0.0"
+  },
+  {
+    "id": "it3120-les-08-uc-structural-bce",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-06",
+    "topicId": "it3120-tp-bce-analysis",
+    "order": 8,
+    "title": "Phân tích cấu trúc ca sử dụng: Mô hình BCE (Boundary–Control–Entity)",
+    "summary": "Nguyên tắc phân tích ca sử dụng dẫn dắt (use-case driven), 3 loại lớp phân tích Boundary (3 nhóm con), Control, Entity, quy tắc liên kết hợp lệ giữa Actor–B–C–E và tổng hợp biểu đồ lớp phân tích (VOPC).",
+    "examPriority": "CORE",
+    "objectives": [
+      "Phân biệt rõ trách nhiệm và biểu tượng stereotype của 3 lớp phân tích: `<<boundary>>`, `<<control>>`, `<<entity>>`.",
+      "Nêu được 3 loại lớp biên (`<<boundary>>`): giao diện người dùng, giao diện hệ thống ngoài và giao diện thiết bị.",
+      "Áp dụng đúng quy tắc giao tiếp hợp lệ giữa **Actor ↔ Boundary ↔ Control ↔ Entity**.",
+      "Hiểu cách tổng hợp biểu đồ lớp phân tích từ các ca sử dụng riêng lẻ (View of Participating Classes — VOPC)."
+    ],
+    "foundations": [
+      "Từ đặc tả ca sử dụng (góc nhìn hộp đen), bước **Phân tích cấu trúc** mở hộp đen để phát hiện các lớp phân tích cộng tác thực hiện ca sử dụng đó. RUP/UML dùng mô hình **BCE (Boundary – Control – Entity)** (hay ECB) để tách biệt rõ 3 mối quan tâm: giao tiếp bên ngoài, điều phối luồng nghiệp vụ và lưu trữ dữ liệu miền.",
+      "Sự phân tách này giúp hệ thống **dễ bảo trì**: thay đổi giao diện người dùng hoặc giao thức bên ngoài chỉ chạm tới `<<boundary>>`; đổi quy trình UC chỉ chạm tới `<<control>>`; còn `<<entity>>` ổn định và tái sử dụng qua nhiều ca sử dụng."
+    ],
+    "definitions": [
+      {
+        "term": "Lớp biên (<<boundary>>)",
+        "definition": "Chịu trách nhiệm giao tiếp giữa **Actor bên ngoài** và bên trong hệ thống. Quy tắc kinh nghiệm: **1 lớp biên cho mỗi cặp (Actor, Use Case)**.",
+        "symbol": "<<boundary>> (vòng tròn có chân chữ T bên trái)",
+        "note": "3 loại: (1) Giao diện người sử dụng, (2) Giao diện hệ thống ngoài, (3) Giao diện thiết bị."
+      },
+      {
+        "term": "Lớp thực thể (<<entity>>)",
+        "definition": "Chịu trách nhiệm lưu trữ và quản lý **thông tin bền vững (miền nghiệp vụ)** được sử dụng trong hệ thống; thường trích chọn từ mô hình lĩnh vực (domain model) và tái sử dụng qua nhiều UC.",
+        "symbol": "<<entity>> (vòng tròn có gạch ngang đáy)"
+      },
+      {
+        "term": "Lớp điều khiển (<<control>>)",
+        "definition": "Chịu trách nhiệm **điều phối hoạt động** và logic luồng xử lý của ca sử dụng. Quy tắc kinh nghiệm: mỗi ca sử dụng có **ít nhất 1 lớp điều khiển**.",
+        "symbol": "<<control>> (vòng tròn có mũi tên vòng trên đỉnh)"
+      }
+    ],
+    "keyPoints": [
+      "**3 loại lớp biên** (`l06` tr. 10) đều chỉ tập trung vào *thông tin trao đổi*, **KHÔNG** đi sâu chi tiết mỹ thuật UI hay cài đặt giao thức vật lý ở giai đoạn phân tích.",
+      "**Quy tắc liên kết chuẩn trong BCE (rất hay hỏi thi!):**\n  - `Actor` **CHỈ** giao tiếp trực tiếp với `<<boundary>>` (KHÔNG nối trực tiếp Actor ↔ Control hay Actor ↔ Entity!).\n  - `<<boundary>>` giao tiếp với `Actor` và `<<control>>` (tránh nối trực tiếp Boundary ↔ Entity).\n  - `<<control>>` giao tiếp với `<<boundary>>`, `<<entity>>` và `<<control>>` khác.\n  - `<<entity>>` giao tiếp với `<<control>>` và `<<entity>>` khác.",
+      "Khi tổng hợp biểu đồ lớp toàn hệ thống (`l06` tr. 19): hợp nhất các lớp thực thể trùng tên/ngữ nghĩa giữa nhiều UC, giữ thống nhất thuộc tính, thao tác và liên kết.",
+      "Lớp `<<entity>>` thường ánh xạ thành tầng nghiệp vụ & bảng CSDL bền vững; `<<control>>` ánh xạ sang tầng ứng dụng; `<<boundary>>` ánh xạ sang tầng trình bày / adapter tích hợp."
+    ],
+    "formulas": [],
+    "examples": [
+      {
+        "title": "Phân tích BCE cho ca sử dụng \"Thanh toán giỏ hàng\"",
+        "context": "Khách hàng bấm thanh toán giỏ hàng; hệ thống kiểm tra tồn kho, tính tiền và kết nối Ngân hàng xác thực giao dịch.",
+        "analysis": "- `<<boundary>>`: `MànHìnhThanhToán` (giao diện người dùng cho Khách hàng) và `GiaoDiệnNgânHàng` (giao diện hệ thống ngoài cho Ngân hàng).\n- `<<control>>`: `ĐiềuKhiểnThanhToán` (điều phối kiểm tra giỏ, gọi ngân hàng, tạo hóa đơn).\n- `<<entity>>`: `GiỏHàng`, `SảnPhẩm`, `ĐơnHàng`, `HóaĐơn`.",
+        "takeaway": "Mỗi tác nhân bên ngoài (cả Khách hàng lẫn Ngân hàng) đều có lớp `<<boundary>>` riêng ngăn cách với lõi hệ thống!"
+      }
+    ],
+    "workedCalculations": [],
+    "comparisonTables": [
+      {
+        "title": "Ma trận giao tiếp hợp lệ giữa Actor và BCE",
+        "headers": [
+          "Từ \\ Tới",
+          "Actor",
+          "`<<boundary>>`",
+          "`<<control>>`",
+          "`<<entity>>`"
+        ],
+        "rows": [
+          [
+            "**Actor**",
+            "Không",
+            "**CÓ**",
+            "Không",
+            "Không"
+          ],
+          [
+            "**`<<boundary>>`**",
+            "**CÓ**",
+            "Hạn chế",
+            "**CÓ**",
+            "Tránh / Không"
+          ],
+          [
+            "**`<<control>>`**",
+            "Không",
+            "**CÓ**",
+            "**CÓ**",
+            "**CÓ**"
+          ],
+          [
+            "**`<<entity>>`**",
+            "Không",
+            "Tránh / Không",
+            "**CÓ**",
+            "**CÓ**"
+          ]
+        ]
+      },
+      {
+        "title": "So sánh 3 loại lớp phân tích BCE",
+        "headers": [
+          "Lớp phân tích",
+          "Vai trò chính",
+          "Vòng đời điển hình",
+          "Tái sử dụng giữa các UC"
+        ],
+        "rows": [
+          [
+            "`<<boundary>>`",
+            "Giao tiếp vào/ra với Actor (người/HT ngoài/thiết bị)",
+            "Gắn với phiên/màn hình UC",
+            "Thấp – trung bình"
+          ],
+          [
+            "`<<control>>`",
+            "Điều phối trình tự, luật xử lý của UC",
+            "Tồn tại trong thời gian chạy UC",
+            "Thấp (gắn riêng từng UC)"
+          ],
+          [
+            "`<<entity>>`",
+            "Lưu trữ dữ liệu & logic miền bền vững",
+            "Lâu dài (lưu CSDL)",
+            "**Rất cao** (dùng chung nhiều UC)"
+          ]
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "id": "it3120-fig-m07-p12-01",
+        "src": "/figures/it3120/it3120-fig-m07-p12-01.png",
+        "alt": "Biểu tượng và ví dụ lớp thực thể entity (slide l06 trang 12)",
+        "caption": "Ký hiệu khuôn dập `<<entity>>` trong phân tích cấu trúc UC (slide l06, tr. 12).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-007",
+          "pdfPage": 12,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 435,
+        "height": 190
+      },
+      {
+        "id": "it3120-fig-m07-p16-01",
+        "src": "/figures/it3120/it3120-fig-m07-p16-01.png",
+        "alt": "Biểu đồ lớp phân tích cho ca sử dụng VOPC (slide l06 trang 16)",
+        "caption": "Kết quả lập biểu đồ lớp cho ca sử dụng theo mô hình BCE (slide l06, tr. 16).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-007",
+          "pdfPage": 16,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 807,
+        "height": 532
+      }
+    ],
+    "commonMistakes": [
+      "Cho `Actor` gửi thông điệp trực tiếp vào `<<entity>>` hoặc `<<control>>` (bỏ qua lớp biên `<<boundary>>`).",
+      "Quên tạo `<<boundary>>` cho **tác nhân phụ** là hệ thống ngoài (vd: Ngân hàng, Máy in, Đầu đọc thẻ).",
+      "Dồn toàn bộ dữ liệu miền vào `<<control>>` (tạo God Controller) hoặc nhét code hiển thị UI vào `<<entity>>`."
+    ],
+    "mcqTraps": [
+      "Trong pha phân tích, `<<boundary>>` loại giao diện người dùng tập trung vào **thông tin trao đổi**, **KHÔNG** tập trung vào thiết kế mỹ thuật UI (màu sắc, font chữ).",
+      "Lớp ổn định nhất và tái sử dụng cao nhất trong 3 lớp BCE là **`<<entity>>`**."
+    ],
+    "selfCheckQuestionIds": [
+      "it3120-q-ck242k3-003",
+      "it3120-q-ck242k3-004"
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3120-mat-007",
+        "pdfPage": 8,
+        "evidenceType": "SLIDE",
+        "section": "Lớp biên"
+      },
+      {
+        "materialId": "it3120-mat-007",
+        "pdfPage": 10,
+        "evidenceType": "SLIDE",
+        "section": "3 loại lớp biên"
+      },
+      {
+        "materialId": "it3120-mat-007",
+        "pdfPage": 12,
+        "evidenceType": "SLIDE",
+        "section": "Lớp thực thể"
+      },
+      {
+        "materialId": "it3120-mat-007",
+        "pdfPage": 14,
+        "evidenceType": "SLIDE",
+        "section": "Lớp điều khiển"
+      },
+      {
+        "materialId": "it3120-mat-007",
+        "pdfPage": 16,
+        "evidenceType": "SLIDE",
+        "section": "Biểu đồ lớp cho ca sử dụng"
+      },
+      {
+        "materialId": "it3120-mat-007",
+        "pdfPage": 19,
+        "evidenceType": "SLIDE",
+        "section": "Tổng hợp biểu đồ lớp"
+      }
+    ],
+    "practiceTopicFilter": {
+      "chapterId": "it3120-ch-06",
+      "topicId": "it3120-tp-bce-analysis"
+    },
+    "estimatedMinutes": 25,
+    "contentVersion": "1.0.0"
+  },
+  {
+    "id": "it3120-les-09-interaction-sequence-comm",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-06",
+    "topicId": "it3120-tp-interaction-diagrams",
+    "order": 9,
+    "title": "Phân tích tương tác: Biểu đồ trình tự (Sequence) & Giao tiếp (Communication)",
+    "summary": "Kỹ thuật mô hình hóa tương tác giữa các đối tượng trong kịch bản UC: các loại thông điệp (đồng bộ, không đồng bộ, trả về, lost, found), lifeline, focus of control, combined fragments (opt/alt/loop), đánh số Communication Diagram và đối chiếu với Biểu đồ lớp.",
+    "examPriority": "CORE",
+    "objectives": [
+      "Phân biệt 5 loại thông điệp UML 2.0: đồng bộ (synchronous), không đồng bộ (asynchronous), trả về (return), mất hút (lost), kiếm được (found).",
+      "Đọc/vẽ chính xác **Biểu đồ trình tự (Sequence Diagram)**: trục ngang (đối tượng), trục dọc (thời gian), lifeline, focus of control (activation bar) và khung kết hợp (`opt`, `alt`, `loop`, `par`, `ref`).",
+      "Đọc chính xác cú pháp đánh số lồng nhau và bước trước (`1.1, 2.3/ C3.1.2:`) trên **Biểu đồ giao tiếp (Communication Diagram)**.",
+      "Áp dụng quy tắc **đối chiếu biểu đồ tương tác ↔ biểu đồ lớp** (mọi thông điệp gửi đến `B` đòi hỏi thao tác public ở `B` và đường kết nối từ `A` tới `B`)."
+    ],
+    "foundations": [
+      "Biểu đồ trình tự (*Sequence Diagram*) và Biểu đồ giao tiếp (*Communication Diagram* — UML 1.x gọi là *Collaboration Diagram*) là **hai biểu đồ tương tác tương đương về mặt ngữ nghĩa** nhưng nhấn mạnh hai khía cạnh khác nhau: Sequence làm nổi bật **thứ tự thời gian** (từ trên xuống dưới), còn Communication làm nổi bật **cấu trúc kết nối không gian** giữa các đối tượng.",
+      "Một ca sử dụng có thể chứa nhiều kịch bản (1 luồng chính + nhiều luồng phụ/ngoại lệ); mỗi biểu đồ tương tác thường mô tả một kịch bản cụ thể hoặc gom các nhánh nhỏ bằng Combined Fragment (`opt`, `alt`, `loop`)."
+    ],
+    "definitions": [
+      {
+        "term": "Thông điệp đồng bộ (Synchronous Message)",
+        "definition": "Lời gọi thao tác lồng nhau: bên gửi chuyển điều khiển cho bên nhận rồi **tạm dừng chờ** đến khi bên nhận hoàn thành và trả điều khiển. Thông điệp trả về (mũi tên đứt nét) có thể vẽ tường minh hoặc lược bỏ.",
+        "symbol": "────▶ (nét liền, tam giác ĐẶC)"
+      },
+      {
+        "term": "Thông điệp không đồng bộ (Asynchronous Message)",
+        "definition": "Chuyển giao điều khiển phẳng (gửi tín hiệu vào hàng đợi): bên gửi **không chờ**, tiếp tục làm việc khác ngay. Nếu có trả về thì **phải vẽ tường minh**.",
+        "symbol": "────> (nét liền, đầu mũi tên MỞ)"
+      },
+      {
+        "term": "Thông điệp trả về (Reply / Return Message)",
+        "definition": "Trả kết quả và quyền điều khiển về cho bên gọi.",
+        "symbol": "- - - -> (nét đứt, đầu mở)"
+      },
+      {
+        "term": "Lost Message & Found Message (UML 2.0)",
+        "definition": "**Lost (mất hút):** biết nơi gửi, nơi nhận ngoài phạm vi (hình tròn đen ở **cuối** `──>●`). **Found (kiếm được):** biết nơi nhận, nơi gửi ngoài phạm vi (hình tròn đen ở **gốc** `●──>`)."
+      },
+      {
+        "term": "Tiêu trình điều khiển (Focus of Control / Activation Bar)",
+        "definition": "Hình chữ nhật hẹp đặt dọc trên đường đời (**lifeline** — đường đứt nét dọc) chỉ khoảng thời gian đối tượng đang nắm giữ điều khiển/thực thi."
+      },
+      {
+        "term": "Bước trước (Predecessor) & Biểu thức trình tự (Communication)",
+        "definition": "Danh sách số thứ tự kết thúc bằng `/` yêu cầu đồng bộ (vd: `1.1, 2.3/`); biểu thức trình tự chấm phân cấp kết thúc bằng `:` thể hiện lời gọi lồng nhau (vd: `1.1.2:`, lặp `* [i:=1..n]:`, điều kiện `[x<0]:`)."
+      }
+    ],
+    "keyPoints": [
+      "**Combined Fragments trọng tâm** (`l06` tr. 37):\n  - `opt` (`if`): thực thi khi `[điều kiện]` đúng (1 ngăn).\n  - `alt` (`if / else`): nhiều ngăn cách nhau bởi **đường kẻ ngang đứt nét**, chỉ chạy ngăn đầu tiên có `[guard]` đúng.\n  - `loop` (`for / while`): lặp theo `[điều kiện]` hoặc `[min..max]`.\n  - *(Mở rộng UML 2.x)*: `par` (song song), `ref` (tham chiếu biểu đồ tuần tự khác), `break` (thoát khung bao).",
+      "Đối tượng tạo mới giữa chừng (`<<create>>` — mũi tên đứt nét trỏ thẳng vào hộp đầu của đối tượng); hủy đối tượng vẽ dấu **`X`** lớn cuối lifeline.",
+      "**Quy tắc đối chiếu vàng sang Biểu đồ lớp** (`l06` tr. 66–70):\n  1. Đối tượng lớp `A` gửi thông điệp `m(args)` tới đối tượng lớp `B` ⇒ lớp **`B` (bên nhận)** phải có thao tác **public (`+`)** tương ứng `m(args)`, lớp `A` có thao tác gửi đi, và giữa `A` và `B` **phải có đường kết nối/truy cập**.\n  2. *Ngoại lệ:* thông điệp gửi đến **tác nhân người** (chỉ là hướng dẫn dùng) hoặc **thiết bị** (kích hoạt cảm biến/động cơ); riêng **hệ thống ngoài** cần lớp đại diện có thao tác tương ứng.",
+      "Chuyển từ Sequence sang Code (`l06` tr. 41): trình tự thông điệp gọi ra trong 1 activation bar của `A` chính là thân phương thức tương ứng của lớp `A`!"
+    ],
+    "formulas": [],
+    "examples": [
+      {
+        "title": "Đọc đúng biểu thức trình tự trên Communication Diagram",
+        "context": "Trên biểu đồ giao tiếp thấy: `1: dànhSẵn(d)`, `1.1: lấyDanhSáchMục()`, `1.2 * [i:=1..n]: kiểmTraTồn(mục[i])`, `1.3 [đủHàng]: giữHàng(d)`.",
+        "analysis": "Lời gọi `1` kích hoạt phương thức `dànhSẵn(d)`. *Bên trong* thân `dànhSẵn(d)`, hệ thống lần lượt gọi `1.1`, lặp `n` lần `1.2`, rồi nếu `[đủHàng]` mới gọi `1.3`. Do dùng ký pháp chấm phân cấp (`1.1`, `1.2`, `1.3`), ta biết tất cả được lồng trong `1`.",
+        "takeaway": "Ký hiệu `1.1, 2.3/ 3: inHóaĐơn()` nghĩa là `3` chỉ gửi đi **sau khi cả `1.1` và `2.3` đã hoàn tất**!"
+      }
+    ],
+    "workedCalculations": [],
+    "comparisonTables": [
+      {
+        "title": "Bảng các loại thông điệp trong Sequence Diagram (UML 2.0)",
+        "headers": [
+          "Loại thông điệp",
+          "Nét đường",
+          "Đầu mũi tên",
+          "Bên gửi có chờ?"
+        ],
+        "rows": [
+          [
+            "Đồng bộ (Synchronous)",
+            "Nét liền",
+            "Tam giác **đặc** (`▶`)",
+            "**Có** (tạm dừng chờ trả về)"
+          ],
+          [
+            "Không đồng bộ (Asynchronous)",
+            "Nét liền",
+            "Đầu mũi tên **mở** (`>`)",
+            "**Không** (chạy tiếp ngay)"
+          ],
+          [
+            "Trả về (Return / Reply)",
+            "Nét đứt",
+            "Đầu mũi tên **mở** (`>`)",
+            "Trả quyền điều khiển"
+          ],
+          [
+            "Tạo đối tượng (`<<create>>`)",
+            "Nét đứt",
+            "Đầu mở trỏ vào **hộp đối tượng**",
+            "Khởi tạo đối tượng mới"
+          ],
+          [
+            "Mất hút (Lost)",
+            "Nét liền",
+            "Trỏ vào **chấm tròn đen** (`──>●`)",
+            "Nơi nhận ngoài phạm vi"
+          ],
+          [
+            "Kiếm được (Found)",
+            "Nét liền",
+            "Xuất phát từ **chấm tròn đen** (`●──>`)",
+            "Nơi gửi ngoài phạm vi"
+          ]
+        ]
+      },
+      {
+        "title": "So sánh Sequence Diagram vs Communication Diagram",
+        "headers": [
+          "Tiêu chí",
+          "Sequence Diagram (Trình tự)",
+          "Communication Diagram (Giao tiếp)"
+        ],
+        "rows": [
+          [
+            "Điểm mạnh hiển thị",
+            "**Thứ tự thời gian** (trục dọc trên → dưới)",
+            "**Cấu trúc kết nối** giữa các đối tượng"
+          ],
+          [
+            "Lifeline & Activation",
+            "Có đường đời dọc & focus of control",
+            "Không vẽ lifeline / activation bar"
+          ],
+          [
+            "Cách đọc thứ tự",
+            "Đọc từ trên xuống dưới",
+            "Đọc **số thứ tự chấm phân cấp** (`1`, `1.1`, `1.2`...)"
+          ],
+          [
+            "Phù hợp khi",
+            "Kịch bản dài, có `opt`/`alt`/`loop` phức tạp",
+            "Cần đối chiếu nhanh quan hệ tĩnh & kết nối lớp"
+          ]
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "id": "it3120-fig-m07-p30-01",
+        "src": "/figures/it3120/it3120-fig-m07-p30-01.png",
+        "alt": "Ký hiệu thông điệp lost và found trong UML 2.0 (slide l06 trang 30)",
+        "caption": "Thông điệp mất hút (lost) và kiếm được (found) trong UML 2.0 (slide l06, tr. 30).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-007",
+          "pdfPage": 30,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 421,
+        "height": 219
+      },
+      {
+        "id": "it3120-fig-m07-p33-01",
+        "src": "/figures/it3120/it3120-fig-m07-p33-01.png",
+        "alt": "Ví dụ Biểu đồ trình tự Sequence Diagram (slide l06 trang 33)",
+        "caption": "Ví dụ biểu đồ trình tự với lifeline, focus of control và thông điệp (slide l06, tr. 33).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-007",
+          "pdfPage": 33,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1328,
+        "height": 1229
+      },
+      {
+        "id": "it3120-fig-m07-p37-01",
+        "src": "/figures/it3120/it3120-fig-m07-p37-01.png",
+        "alt": "Combined fragments opt, alt, loop trong Sequence Diagram (slide l06 trang 37)",
+        "caption": "Cú pháp điều kiện `opt`, `alt` và lặp `loop` trong Sequence Diagram (slide l06, tr. 37).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-007",
+          "pdfPage": 37,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 696,
+        "height": 578
+      },
+      {
+        "id": "it3120-fig-m07-p41-01",
+        "src": "/figures/it3120/it3120-fig-m07-p41-01.png",
+        "alt": "Ánh xạ Biểu đồ trình tự sang mã nguồn (slide l06 trang 41)",
+        "caption": "Cách ánh xạ thông điệp trên Biểu đồ trình tự sang code OOP (slide l06, tr. 41).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-007",
+          "pdfPage": 41,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1600,
+        "height": 668
+      },
+      {
+        "id": "it3120-fig-m07-p56-01",
+        "src": "/figures/it3120/it3120-fig-m07-p56-01.png",
+        "alt": "Ví dụ Biểu đồ giao tiếp Communication Diagram (slide l06 trang 56)",
+        "caption": "Ví dụ đánh số thông điệp trên Biểu đồ giao tiếp (slide l06, tr. 56).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-007",
+          "pdfPage": 56,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1403,
+        "height": 729
+      },
+      {
+        "id": "it3120-fig-m07-p66-01",
+        "src": "/figures/it3120/it3120-fig-m07-p66-01.png",
+        "alt": "Đối chiếu thông điệp sang thao tác lớp (slide l06 trang 66)",
+        "caption": "Quy tắc thêm thao tác vào lớp nhận khi đối chiếu biểu đồ tương tác và biểu đồ lớp (slide l06, tr. 66).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-007",
+          "pdfPage": 66,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1118,
+        "height": 331
+      }
+    ],
+    "commonMistakes": [
+      "Nhầm đầu mũi tên **tam giác đặc** (đồng bộ) với **đầu mũi tên mở** (không đồng bộ).",
+      "Thêm thao tác tương ứng với thông điệp vào **lớp gửi** thay vì **lớp nhận**!",
+      "Quên vẽ đường gạch ngang đứt nét ngăn cách giữa các nhánh `if` / `else` trong khung `alt`.",
+      "Ghi tên lớp mà quên dấu hai chấm hoặc gạch chân đối tượng (`: Lớp` vs `tên : Lớp`)."
+    ],
+    "mcqTraps": [
+      "Thông điệp gửi từ `A` đến `B`: thao tác công cộng thuộc về **lớp `B` (bên nhận)**!",
+      "Trong UML 2.0, **Lost** có chấm đen ở *đích* (`──>●`), **Found** có chấm đen ở *nguồn* (`●──>`).",
+      "Phân biệt mũi tên nét liền đầu tam giác **đặc** (`▶` = synchronous message trong Sequence) vs tam giác **rỗng** (`▷` = Generalization trong Class Diagram!).",
+      "Đừng quên: UML 1.3 trở về trước dùng **mũi tên nửa** cho thông điệp không đồng bộ, UML 2.0 dùng **mũi tên mở thường** (`>`)."
+    ],
+    "selfCheckQuestionIds": [
+      "it3120-q-ck242k3-010",
+      "it3120-q-ck242k3-011"
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3120-mat-007",
+        "pdfPage": 28,
+        "evidenceType": "SLIDE",
+        "section": "Thông điệp đồng bộ"
+      },
+      {
+        "materialId": "it3120-mat-007",
+        "pdfPage": 29,
+        "evidenceType": "SLIDE",
+        "section": "Thông điệp không đồng bộ"
+      },
+      {
+        "materialId": "it3120-mat-007",
+        "pdfPage": 30,
+        "evidenceType": "SLIDE",
+        "section": "Lost & Found message"
+      },
+      {
+        "materialId": "it3120-mat-007",
+        "pdfPage": 35,
+        "evidenceType": "SLIDE",
+        "section": "Focus of control"
+      },
+      {
+        "materialId": "it3120-mat-007",
+        "pdfPage": 37,
+        "evidenceType": "SLIDE",
+        "section": "opt, alt, loop"
+      },
+      {
+        "materialId": "it3120-mat-007",
+        "pdfPage": 52,
+        "evidenceType": "SLIDE",
+        "section": "Communication predecessor"
+      },
+      {
+        "materialId": "it3120-mat-007",
+        "pdfPage": 53,
+        "evidenceType": "SLIDE",
+        "section": "Biểu thức trình tự"
+      },
+      {
+        "materialId": "it3120-mat-007",
+        "pdfPage": 66,
+        "evidenceType": "SLIDE",
+        "section": "Đối chiếu thao tác lớp"
+      }
+    ],
+    "practiceTopicFilter": {
+      "chapterId": "it3120-ch-06",
+      "topicId": "it3120-tp-interaction-diagrams"
+    },
+    "estimatedMinutes": 45,
+    "contentVersion": "1.0.0"
+  },
+  {
+    "id": "it3120-les-10-state-machine-diagram",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-06",
+    "topicId": "it3120-tp-state-machine",
+    "order": 10,
+    "title": "Phân tích ứng xử: Biểu đồ máy trạng thái (State Machine Diagram)",
+    "summary": "Đối tượng chủ động vs bị động, 4 loại sự kiện (call, signal, after, when), cú pháp dịch chuyển event [guard] / action, phân biệt action (tức thời) vs activity (có thời lượng, ngắt được), entry/do/exit và 6 thời điểm hành động quanh một trạng thái.",
+    "examPriority": "CORE",
+    "objectives": [
+      "Phân biệt đối tượng **chủ động** (cần State Machine) và **bị động** (chỉ khoảng 10–20% số lớp cần vẽ, và nên có ≥ 3 trạng thái).",
+      "Phân loại chính xác **4 loại sự kiện**: Call, Signal, Time (`after`), Change (`when`).",
+      "Viết/đọc chuẩn cú pháp dịch chuyển `event(params) [guard] / action` và `^ target.event(params)`.",
+      "Phân biệt **hành động (action)** (tức thời, không ngắt) vs **hoạt động (activity)** (tốn thời gian, có thể bị ngắt) cùng `entry` / `do` / `exit` và **6 thời điểm** quanh một trạng thái."
+    ],
+    "foundations": [
+      "Nếu Biểu đồ tương tác mô tả cách *nhiều* đối tượng phối hợp trong *1* ca sử dụng, thì **Biểu đồ máy trạng thái (State Machine Diagram)** là cách nhìn **bên trong 1 đối tượng** xuyên suốt toàn bộ vòng đời (qua mọi ca sử dụng). Nó là một ô-tô-mát hữu hạn có đầu vào (sự kiện) và đầu ra (hành động/hoạt động/sự kiện gửi đi).",
+      "Không phải lớp nào cũng cần vẽ máy trạng thái: chỉ **10%–20%** số lớp (các đối tượng chủ động có hành vi phụ thuộc trạng thái hiện tại, vd: `ĐơnHàng`, `ChuyếnHàng`, `TàiKhoản`) mới cần; và theo slide `l06.1` tr. 29, **không cần vẽ nếu có ít hơn 3 trạng thái**."
+    ],
+    "definitions": [
+      {
+        "term": "Trạng thái (State)",
+        "definition": "Sự trừu tượng hóa hay tổ hợp của một tập giá trị thuộc tính và kết nối của đối tượng trong một khoảng thời gian, thỏa mãn một điều kiện hoặc đang chờ sự kiện.",
+        "symbol": "Hình chữ nhật bo góc"
+      },
+      {
+        "term": "4 loại sự kiện (Events)",
+        "definition": "2 loại qua thông điệp: **Call event** (gọi thao tác — *đồng bộ*) & **Signal event** (tín hiệu — *không đồng bộ*). 2 loại khách quan: **Time event** (`after 2 seconds`) & **Change event** (`when độCao < 1000`)."
+      },
+      {
+        "term": "Cú pháp dịch chuyển (Transition)",
+        "definition": "`sựKiệnTới(thamSố) [điềuKiện] / thaoTác(thamSố)` hoặc `sựKiệnTới(thamSố) [điềuKiện] ^ đốiTượngĐích.sựKiệnGửiĐi(thamSố)`. Dịch chuyển là **tức thời**, nên đầu ra trên dịch chuyển chỉ là **action** hoặc **event** (KHÔNG thể là activity!).",
+        "symbol": "event [guard] / action"
+      },
+      {
+        "term": "entry / exit / do (Đầu ra bên trong trạng thái)",
+        "definition": "`entry / action`: chạy khi vừa bước vào trạng thái; `exit / action`: chạy ngay trước khi rời trạng thái; `do / activity`: hoạt động kéo dài bên trong trạng thái (có thể bị ngắt khi có dịch chuyển ra ngoài)."
+      },
+      {
+        "term": "Hoạt động liên tục vs hữu hạn",
+        "definition": "**Liên tục:** lặp kéo dài, chỉ dừng khi rời trạng thái. **Hữu hạn:** tuần tự, tự dừng sau một khoảng thời gian hoặc khi xong (có thể kích hoạt dịch chuyển tự động không tên)."
+      }
+    ],
+    "keyPoints": [
+      "**6 thời điểm xuất hiện hành động/hoạt động quanh 1 trạng thái** (`l06.1` tr. 21): (1) Hành động trên dịch chuyển *tới* trạng thái; (2) `entry` khi vào; (3) `do` hoạt động định sẵn trong trạng thái; (4) Hành động gắn với **sự kiện nội (internal transition)** (không kích hoạt `exit`/`entry`!); (5) `exit` khi rời đi; (6) Hành động trên dịch chuyển *rời* trạng thái.",
+      "**Số trạng thái đầu & cuối** (`l06.1` tr. 31): Mỗi máy trạng thái có **đúng 1 trạng thái đầu (`●`)** (trừ vùng song song), nhưng **có thể có nhiều trạng thái cuối (`◉`)** với tên gọi khác nhau (vd: `Đã giao`, `Đã hủy`).",
+      "**Cảnh giới (`[guard]`)** dùng để làm cho máy trạng thái trở nên **xác định (deterministic)** khi cùng 1 sự kiện có thể dẫn tới nhiều đích.",
+      "**Self-transition** (mũi tên tự quay về chính trạng thái đó) **CÓ** kích hoạt `exit` rồi `entry`; ngược lại **Internal transition** (viết bên trong khung trạng thái `ev / act`) **KHÔNG** kích hoạt `exit` và `entry`!",
+      "**Đối chiếu động ↔ tĩnh** (`l06.1` tr. 38–41): sự kiện `call` phải tương ứng thao tác trong Class Diagram; `[guard]` và sự kiện `when` phải tham chiếu thuộc tính/liên kết tồn tại trong lớp."
+    ],
+    "formulas": [],
+    "examples": [
+      {
+        "title": "Thứ tự thực thi khi dịch chuyển từ S1 sang S2",
+        "context": "Đang ở trạng thái `S1` (có `exit / a1`), nhận sự kiện `ev [ok] / a2` dẫn sang `S2` (có `entry / a3` và `do / act4`).",
+        "analysis": "Thứ tự chuẩn UML: ngắt `do` của `S1` (nếu đang chạy) → chạy **`a1`** (`exit` của `S1`) → chạy **`a2`** (action trên dịch chuyển) → chạy **`a3`** (`entry` của `S2`) → bắt đầu **`act4`** (`do` của `S2`).",
+        "takeaway": "Ghi nhớ chuỗi: **`exit` cũ → `action` chuyển → `entry` mới → `do` mới**!"
+      }
+    ],
+    "workedCalculations": [],
+    "comparisonTables": [
+      {
+        "title": "4 loại sự kiện (Event) trong State Machine Diagram",
+        "headers": [
+          "Loại sự kiện",
+          "Nguồn gốc",
+          "Đồng bộ?",
+          "Cú pháp / Từ khóa mẫu"
+        ],
+        "rows": [
+          [
+            "Call event (Gọi)",
+            "Nhận lời gọi thao tác",
+            "Đồng bộ",
+            "`thanhToán(sốTiền)`"
+          ],
+          [
+            "Signal event (Tín hiệu)",
+            "Nhận tín hiệu bất đồng bộ",
+            "Không đồng bộ",
+            "`<<signal>> HếtPin`"
+          ],
+          [
+            "Time event (Thời gian)",
+            "Trôi qua mốc/khoảng thời gian",
+            "Khách quan",
+            "`after(2 seconds)`, `at(12:00)`"
+          ],
+          [
+            "Change event (Thay đổi)",
+            "Điều kiện chuyển từ false → true",
+            "Khách quan",
+            "`when(độCao < 1000)`"
+          ]
+        ]
+      },
+      {
+        "title": "Hành động (Action) vs Hoạt động (Activity)",
+        "headers": [
+          "Tiêu chí",
+          "Hành động (Action)",
+          "Hoạt động (Activity)"
+        ],
+        "rows": [
+          [
+            "Thời lượng",
+            "Coi như **tức thời** (atomic)",
+            "**Cần thời gian** thực thi"
+          ],
+          [
+            "Khả năng bị ngắt",
+            "**Không** bị ngắt ngang",
+            "**Có thể** tạm dừng hoặc ngắt khi rời trạng thái"
+          ],
+          [
+            "Vị trí gắn",
+            "Trên **dịch chuyển**, `entry`, `exit`, internal event",
+            "Gắn với **`do`** bên trong trạng thái"
+          ]
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "id": "it3120-fig-m08-p13-01",
+        "src": "/figures/it3120/it3120-fig-m08-p13-01.png",
+        "alt": "Minh họa dịch chuyển trạng thái trong State Machine Diagram (slide l06.1 trang 13)",
+        "caption": "Cấu trúc dịch chuyển giữa các trạng thái (slide l06.1, tr. 13).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-008",
+          "pdfPage": 13,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1083,
+        "height": 426
+      },
+      {
+        "id": "it3120-fig-m08-p14-01",
+        "src": "/figures/it3120/it3120-fig-m08-p14-01.png",
+        "alt": "Dịch chuyển có điều kiện cảnh giới guard (slide l06.1 trang 14)",
+        "caption": "Sử dụng guard condition `[điều kiện]` để đảm bảo máy trạng thái xác định (slide l06.1, tr. 14).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-008",
+          "pdfPage": 14,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 790,
+        "height": 348
+      },
+      {
+        "id": "it3120-fig-m08-p22-01",
+        "src": "/figures/it3120/it3120-fig-m08-p22-01.png",
+        "alt": "Hành động và hoạt động do trong trạng thái (slide l06.1 trang 22)",
+        "caption": "Phân biệt action tức thời và activity `do` có thời lượng (slide l06.1, tr. 22).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-008",
+          "pdfPage": 22,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 791,
+        "height": 356
+      },
+      {
+        "id": "it3120-fig-m08-p41-01",
+        "src": "/figures/it3120/it3120-fig-m08-p41-01.png",
+        "alt": "Đối chiếu Biểu đồ máy trạng thái và Biểu đồ lớp Chuyến hàng (slide l06.1 trang 41)",
+        "caption": "Đối chiếu mô hình động (State Machine) với mô hình tĩnh (Class Diagram) cho lớp Chuyến hàng (slide l06.1, tr. 41).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-008",
+          "pdfPage": 41,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1364,
+        "height": 1087
+      }
+    ],
+    "commonMistakes": [
+      "Gắn **activity** (kéo dài, có thể ngắt) lên mũi tên dịch chuyển (chỉ được gắn **action** tức thời!).",
+      "Đảo ngược thứ tự `action` trên transition với `exit` của trạng thái cũ (`exit` chạy **trước** transition action!).",
+      "Đặt **động từ hành động** làm tên trạng thái thay vì tính từ/danh từ mô tả trạng thái (vd: nên là *Đang chờ duyệt*, *Đã hủy*)."
+    ],
+    "mcqTraps": [
+      "Phân biệt **`after(...)`** (sự kiện *thời gian*) vs **`when(...)`** (sự kiện *thay đổi điều kiện*).",
+      "`entry` và `exit` chỉ kích hoạt **action**; **`do`** kích hoạt **activity**.",
+      "**Internal transition** KHÔNG chạy `exit`/`entry`, trong khi **self-transition** CÓ chạy `exit` rồi `entry`!"
+    ],
+    "selfCheckQuestionIds": [
+      "it3120-q-ck232-002",
+      "it3120-q-ck232-003"
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3120-mat-008",
+        "pdfPage": 5,
+        "evidenceType": "SLIDE",
+        "section": "Đối tượng chủ động vs bị động"
+      },
+      {
+        "materialId": "it3120-mat-008",
+        "pdfPage": 8,
+        "evidenceType": "SLIDE",
+        "section": "Call & Signal event"
+      },
+      {
+        "materialId": "it3120-mat-008",
+        "pdfPage": 9,
+        "evidenceType": "SLIDE",
+        "section": "Time & Change event"
+      },
+      {
+        "materialId": "it3120-mat-008",
+        "pdfPage": 17,
+        "evidenceType": "SLIDE",
+        "section": "Cú pháp dịch chuyển"
+      },
+      {
+        "materialId": "it3120-mat-008",
+        "pdfPage": 20,
+        "evidenceType": "SLIDE",
+        "section": "entry, exit, do"
+      },
+      {
+        "materialId": "it3120-mat-008",
+        "pdfPage": 21,
+        "evidenceType": "SLIDE",
+        "section": "6 thời điểm quanh trạng thái"
+      },
+      {
+        "materialId": "it3120-mat-008",
+        "pdfPage": 29,
+        "evidenceType": "SLIDE",
+        "section": "Quy tắc < 3 trạng thái"
+      },
+      {
+        "materialId": "it3120-mat-008",
+        "pdfPage": 38,
+        "evidenceType": "SLIDE",
+        "section": "Đối chiếu động ↔ tĩnh"
+      }
+    ],
+    "practiceTopicFilter": {
+      "chapterId": "it3120-ch-06",
+      "topicId": "it3120-tp-state-machine"
+    },
+    "estimatedMinutes": 35,
+    "contentVersion": "1.0.0"
+  },
+  {
+    "id": "it3120-les-11-architecture-views-patterns",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-07",
+    "topicId": "it3120-tp-arch-views-patterns",
+    "order": 11,
+    "title": "Kiến trúc hệ thống: 4+1 Views, Package, Mẫu kiến trúc, Component & Deployment",
+    "summary": "Kiến trúc phần mềm theo mô hình 4+1 góc nhìn, thiết kế Biểu đồ gói (cố kết mạnh, tương liên yếu, tránh phụ thuộc vòng), 4 mẫu kiến trúc (Layered, MVC, Microservices, Event-bus), Biểu đồ thành phần, Biểu đồ triển khai và góc nhìn tiến trình.",
+    "examPriority": "CORE",
+    "objectives": [
+      "Mô tả được **mô hình 4+1 góc nhìn kiến trúc** (Kruchten) và biểu đồ UML tương ứng cho mỗi góc nhìn.",
+      "Áp dụng nguyên tắc gom nhóm **Biểu đồ gói (Package)**: cố kết mạnh trong gói, phụ thuộc lỏng giữa các gói, **tránh phụ thuộc vòng**.",
+      "So sánh **4 mẫu kiến trúc** trình bày trong slide: **Layered (Phân tầng)**, **MVC**, **Microservices**, **Event-bus**.",
+      "Phân biệt 3 loại thành phần, **5 khuôn dập chuẩn** của Component Diagram, **2 mức** và **2 loại nút** của Deployment Diagram (`<<device>>`, `<<execution env>>`), cùng 2 chiến lược phân phối tiến trình (**Inside-Out** vs **Outside-In**)."
+    ],
+    "foundations": [
+      "Kiến trúc phần mềm cung cấp bức tranh tổ chức tổng thể ở mức cao, là cầu nối giữa yêu cầu (đặc biệt là yêu cầu phi chức năng: hiệu năng, mở rộng, bảo trì, bảo mật) và thiết kế chi tiết. Để mọi bên liên quan hiểu đúng, slide `l07` trình bày **Mô hình 4+1 góc nhìn**: 4 góc nhìn chính (*Logic*, *Thực hiện/Implementation*, *Triển khai/Deployment*, *Tiến trình/Process*) liên kết xoay quanh góc nhìn trung tâm (*+1: Use Case*).",
+      "Trên góc nhìn Logic, các lớp được tổ chức thành các **Gói (Package)** và định hình theo một **mẫu kiến trúc (architectural pattern)**. Trên góc nhìn Thực hiện và Triển khai, phần mềm được đóng gói thành các **Thành phần (Component)** vật lý và bố trí lên các **Nút (Node)** phần cứng/môi trường thực thi."
+    ],
+    "definitions": [
+      {
+        "term": "Gói (Package)",
+        "definition": "Kỹ thuật gom nhóm các phần tử mô hình (lớp, ca sử dụng, gói con...) thành đơn vị quản lý. Phụ thuộc gói vẽ bằng mũi tên đứt nét `- - ->` (A phụ thuộc B nếu có lớp trong A dùng lớp trong B).",
+        "symbol": "Hình thư mục (tabbed folder)"
+      },
+      {
+        "term": "Thành phần (Component)",
+        "definition": "Bộ phận **vật lý và thay thế được** của hệ thống, tuân thủ và cung cấp hiện thực hóa cho một tập giao diện. Gồm 3 loại: *triển khai* (DLL/exe), *sản phẩm làm việc* (mã nguồn/dữ liệu), và *thực hiện* (vd: `.JAR` sinh ra).",
+        "symbol": "<<component>>"
+      },
+      {
+        "term": "Nút (Node — Deployment Diagram)",
+        "definition": "Tài nguyên tính toán vật lý hoặc môi trường chạy, vẽ bằng **hình hộp 3D**. Gồm 2 loại: `<<device>>` (phần cứng: `<<processor>>`, `<<kiosk>>`, `<<printer>>`...) và `<<execution env>>` (môi trường phần mềm: `<<EJB Container>>`, `<<J2EEServer>>`)."
+      },
+      {
+        "term": "Inside-Out vs Outside-In (Góc nhìn tiến trình)",
+        "definition": "**Inside-Out:** gom các lớp tương tác thường xuyên vào cùng luồng điều khiển, tách lớp ít tương tác. **Outside-In:** gán 1 luồng độc lập cho mỗi yêu cầu/sự kiện ngoài rồi gom giảm dần theo tài nguyên."
+      }
+    ],
+    "keyPoints": [
+      "**Nguyên tắc vàng với Package Diagram** (`l07` tr. 14–15): **Cố kết mạnh** (*high cohesion*) bên trong cùng 1 gói, **tương liên yếu** (*low coupling*) giữa các gói, và **tránh phụ thuộc vòng quanh** (`A → B → C → A`)!",
+      "**5 khuôn dập chuẩn UML cho Component** (`l07` tr. 31): `<<executable>>`, `<<library>>`, `<<table>>`, `<<file>>`, `<<document>>`.",
+      "**Biểu đồ triển khai** có **2 mức diễn tả**: mức *lớp* (kiểu nút chung) và mức *cá thể* (tên nút gạch chân cụ thể). Các khuôn dập kết nối phổ biến: `HTTP`, `JDBC`, `ODBC`, `RMI`, `RPC`, `Synchronous`, `Asynchronous`, `Web services`.",
+      "Góc nhìn **Tiến trình (Process View)** mô hình hóa đa luồng/đồng thời bằng **Active classes** (lớp chủ động có 2 vạch dọc hai bên khung) và đối tượng tiến trình `<<process>>`."
+    ],
+    "formulas": [],
+    "examples": [
+      {
+        "title": "Đọc phụ thuộc vòng giữa các gói",
+        "context": "Gói `Order` phụ thuộc `Payment`, `Payment` phụ thuộc `Customer`, và `Customer` lại phụ thuộc ngược vào `Order`.",
+        "analysis": "Xuất hiện chu trình `Order → Payment → Customer → Order` (phụ thuộc vòng), khiến không thể biên dịch/kiểm thử/triển khai độc lập từng gói. Cách gỡ: tách phần dùng chung sang gói thứ tư hoặc đảo ngược phụ thuộc qua `<<interface>>` (DIP).",
+        "takeaway": "Đồ thị phụ thuộc gói tốt phải là **đồ thị có hướng không chu trình (DAG)**!"
+      }
+    ],
+    "workedCalculations": [],
+    "comparisonTables": [
+      {
+        "title": "Mô hình 4+1 góc nhìn kiến trúc (slide l07)",
+        "headers": [
+          "Góc nhìn",
+          "Biểu đồ UML tiêu biểu",
+          "Mối quan tâm chính",
+          "Đối tượng đọc chính"
+        ],
+        "rows": [
+          [
+            "**+1: Use Case** (Kịch bản)",
+            "Use Case Diagram",
+            "Gắn kết & kiểm chứng 4 góc nhìn còn lại",
+            "Mọi bên liên quan, khách hàng"
+          ],
+          [
+            "**Logic** (Thiết kế)",
+            "Class, Package, Interaction, State",
+            "Chức năng hệ thống, cấu trúc gói/lớp",
+            "Kiến trúc sư, nhà phân tích/thiết kế"
+          ],
+          [
+            "**Thực hiện** (Implementation)",
+            "Component Diagram",
+            "Quản lý mã nguồn, thư viện, tệp thực thi",
+            "Lập trình viên, quản lý cấu hình"
+          ],
+          [
+            "**Triển khai** (Deployment)",
+            "Deployment Diagram",
+            "Ánh xạ phần mềm lên phần cứng, mạng",
+            "Kỹ sư hệ thống, vận hành/DevOps"
+          ],
+          [
+            "**Tiến trình** (Process)",
+            "Active Class, Activity, Sequence",
+            "Đồng thời, luồng, hiệu năng, chịu lỗi",
+            "Kỹ sư tích hợp, hiệu năng"
+          ]
+        ]
+      },
+      {
+        "title": "So sánh 4 mẫu kiến trúc trong slide l07",
+        "headers": [
+          "Mẫu kiến trúc",
+          "Cơ chế tổ chức",
+          "Ưu điểm",
+          "Lưu ý / Đánh đổi"
+        ],
+        "rows": [
+          [
+            "**Layered** (Phân tầng)",
+            "Chia thành $n$ tầng xếp chồng; tầng trên gọi dịch vụ tầng dưới",
+            "Rõ ràng, dễ bảo trì, thay thế từng tầng",
+            "Có thể giảm hiệu năng nếu đi qua quá nhiều tầng"
+          ],
+          [
+            "**MVC** (Model–View–Controller)",
+            "Tách dữ liệu (`Model`), hiển thị (`View`), điều phối (`Controller`)",
+            "Nhiều View cùng 1 Model, dễ test UI/logic",
+            "Phức tạp hơn với ứng dụng cực nhỏ"
+          ],
+          [
+            "**Microservices**",
+            "Chia nhỏ thành các dịch vụ độc lập, giao tiếp qua mạng/API",
+            "Triển khai & mở rộng độc lập từng dịch vụ",
+            "Phức tạp vận hành phân tán, trễ mạng, nhất quán dữ liệu"
+          ],
+          [
+            "**Event-bus**",
+            "Các thành phần phát/nhận sự kiện qua kênh bus trung tâm",
+            "Giảm ghép nối trực tiếp, dễ mở rộng listener",
+            "Khó lần vết luồng, rủi ro nút cổ chai tại bus"
+          ]
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "id": "it3120-fig-m09-p12-01",
+        "src": "/figures/it3120/it3120-fig-m09-p12-01.png",
+        "alt": "Góc nhìn logic với Biểu đồ gói Package Diagram (slide l07 trang 12)",
+        "caption": "Tổ chức các lớp thành gói trong góc nhìn logic (slide l07, tr. 12).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-009",
+          "pdfPage": 12,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 693,
+        "height": 575
+      },
+      {
+        "id": "it3120-fig-m09-p17-01",
+        "src": "/figures/it3120/it3120-fig-m09-p17-01.png",
+        "alt": "Mẫu kiến trúc phân tầng Layered (slide l07 trang 17)",
+        "caption": "Sơ đồ mẫu kiến trúc phân tầng Layered (slide l07, tr. 17).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-009",
+          "pdfPage": 17,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 624,
+        "height": 477
+      },
+      {
+        "id": "it3120-fig-m09-p20-01",
+        "src": "/figures/it3120/it3120-fig-m09-p20-01.png",
+        "alt": "Mẫu kiến trúc MVC (slide l07 trang 20)",
+        "caption": "Sơ đồ mẫu kiến trúc Model–View–Controller (slide l07, tr. 20).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-009",
+          "pdfPage": 20,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 336,
+        "height": 384
+      },
+      {
+        "id": "it3120-fig-m09-p35-01",
+        "src": "/figures/it3120/it3120-fig-m09-p35-01.png",
+        "alt": "Ví dụ Biểu đồ thành phần Component Diagram (slide l07 trang 35)",
+        "caption": "Biểu đồ thành phần triển khai: tệp thực thi và thư viện (slide l07, tr. 35).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-009",
+          "pdfPage": 35,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1099,
+        "height": 944
+      },
+      {
+        "id": "it3120-fig-m09-p43-01",
+        "src": "/figures/it3120/it3120-fig-m09-p43-01.png",
+        "alt": "Ví dụ Biểu đồ triển khai Deployment Diagram (slide l07 trang 43)",
+        "caption": "Bố trí thành phần phần mềm lên các nút phần cứng/môi trường thực thi (slide l07, tr. 43).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-009",
+          "pdfPage": 43,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1099,
+        "height": 1248
+      }
+    ],
+    "commonMistakes": [
+      "Nhầm **Component Diagram** (góc nhìn Thực hiện — phần mềm đóng gói) với **Deployment Diagram** (góc nhìn Triển khai — nút phần cứng 3D & mạng).",
+      "Nhầm `<<application>>` hoặc `<<database>>` là 1 trong 5 khuôn dập *chuẩn* UML của Component (chúng là khuôn dập **không chuẩn** mở rộng trong slide tr. 31!)."
+    ],
+    "mcqTraps": [
+      "5 khuôn dập **chuẩn** UML cho Component: `<<executable>>`, `<<library>>`, `<<table>>`, `<<file>>`, `<<document>>`.",
+      "Nút `<<EJB Container>>`, `<<J2EEServer>>`, Web Server phần mềm là **`<<execution env>>`**, KHÔNG phải `<<device>>`!",
+      "Phụ thuộc gói là **KHÔNG có tính bắc cầu mặc định** trong một số trường hợp import ẩn, nhưng **phụ thuộc vòng** luôn là mùi thiết kế xấu cần tránh."
+    ],
+    "selfCheckQuestionIds": [
+      "it3120-q-ck242k3-012",
+      "it3120-q-ck242k3-013"
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3120-mat-009",
+        "pdfPage": 9,
+        "evidenceType": "SLIDE",
+        "section": "Mô hình 4+1"
+      },
+      {
+        "materialId": "it3120-mat-009",
+        "pdfPage": 14,
+        "evidenceType": "SLIDE",
+        "section": "Cố kết và phụ thuộc gói"
+      },
+      {
+        "materialId": "it3120-mat-009",
+        "pdfPage": 17,
+        "evidenceType": "SLIDE",
+        "section": "Layered, MVC, Microservices, Event-bus"
+      },
+      {
+        "materialId": "it3120-mat-009",
+        "pdfPage": 29,
+        "evidenceType": "SLIDE",
+        "section": "3 loại thành phần"
+      },
+      {
+        "materialId": "it3120-mat-009",
+        "pdfPage": 31,
+        "evidenceType": "SLIDE",
+        "section": "5 khuôn dập chuẩn Component"
+      },
+      {
+        "materialId": "it3120-mat-009",
+        "pdfPage": 42,
+        "evidenceType": "SLIDE",
+        "section": "Deployment Diagram & 2 loại nút"
+      },
+      {
+        "materialId": "it3120-mat-009",
+        "pdfPage": 45,
+        "evidenceType": "SLIDE",
+        "section": "Khuôn dập kết nối"
+      },
+      {
+        "materialId": "it3120-mat-009",
+        "pdfPage": 50,
+        "evidenceType": "SLIDE",
+        "section": "Inside-Out vs Outside-In"
+      }
+    ],
+    "practiceTopicFilter": {
+      "chapterId": "it3120-ch-07",
+      "topicId": "it3120-tp-arch-views-patterns"
+    },
+    "estimatedMinutes": 35,
+    "contentVersion": "1.0.0"
+  },
+  {
+    "id": "it3120-les-12-system-design-solid-patterns",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-08",
+    "topicId": "it3120-tp-design-principles",
+    "order": 12,
+    "title": "Thiết kế hệ thống: Nguyên lý SOLID, Hệ thống con & Mẫu thiết kế",
+    "summary": "Ánh xạ lớp phân tích sang yếu tố thiết kế, 5 nguyên lý SOLID + DRY/KISS/YAGNI, đóng gói hệ thống con (<<subsystem>> và lớp Proxy), cùng khái niệm Mẫu thiết kế (23 mẫu GoF, parameterized collaboration, Command, RMI/JDBC).",
+    "examPriority": "CORE",
+    "objectives": [
+      "Hiểu cách ánh xạ 1 lớp phân tích thành 1 lớp thiết kế, nhiều lớp thiết kế hoặc 1 hệ thống con (`<<subsystem>>`).",
+      "Giải thích và nhận diện vi phạm **5 nguyên lý SOLID** (SRP, OCP, LSP, ISP, DIP) cùng **DRY, KISS, YAGNI**.",
+      "Phân biệt **Hệ thống con (`<<subsystem>>`)** với gói thường (`Package`) và vai trò của **giao diện + lớp ủy thác (Proxy)**.",
+      "Nêu được 3 nhóm của **23 mẫu thiết kế GoF** (Creational, Structural, Behavioral) và ví dụ Command Pattern / RDBMS:JDBC trong slide."
+    ],
+    "foundations": [
+      "Trong pha Thiết kế hệ thống (`l08`), các lớp phân tích trừu tượng được biến đổi thành các yếu tố thiết kế sát công nghệ cài đặt: một lớp phân tích có thể ánh xạ **1–1**, tách thành **nhiều lớp**, hoặc gộp thành một **Hệ thống con (`<<subsystem>>`)** nếu hành vi phức tạp.",
+      "Để bản thiết kế dễ mở rộng, ít phụ thuộc chéo và dễ bảo trì, slide nhấn mạnh bộ nguyên lý **SOLID** (Robert C. Martin) kết hợp **DRY**, **KISS**, **YAGNI**, cùng việc tái sử dụng các **Mẫu thiết kế (Design Patterns)** kinh điển (Gang of Four, 1994) và mẫu đặc thù công nghệ (RMI, JDBC)."
+    ],
+    "definitions": [
+      {
+        "term": "DRY · KISS · YAGNI",
+        "definition": "**DRY** (*Don't Repeat Yourself*): tránh lặp lại trong thiết kế. **KISS** (*Keep It Simple, Stupid*): giữ thiết kế đơn giản. **YAGNI** (*You Aren't Gonna Need It*): chỉ thiết kế những gì thực sự cần, tránh dư thừa."
+      },
+      {
+        "term": "Hệ thống con (<<subsystem>>)",
+        "definition": "Một **gói \"đóng\"** — kết hợp đặc tính của gói (chứa phần tử) và lớp (có hành vi), che giấu hoàn toàn chi tiết bên trong và **chỉ bộc lộ chức năng thông qua giao diện (`<<interface>>`)**.",
+        "symbol": "<<subsystem>>"
+      },
+      {
+        "term": "Lớp ủy thác (Proxy Class)",
+        "definition": "Lớp đại diện bên trong/tại biên của hệ thống con nhận lời gọi qua giao diện và chuyển tiếp xử lý tới các lớp nội bộ (vd: giao tiếp với hệ thống ngoài qua `ICourseCatalogSystem`)."
+      },
+      {
+        "term": "Mẫu thiết kế (Design Pattern)",
+        "definition": "Giải pháp thiết kế được khái quát hóa, tái sử dụng cho các bài toán lặp lại. Trong UML có thể xem là một **khuôn mẫu cộng tác có tham số** (*parameterized collaboration*) gồm yếu tố bất biến + yếu tố tham số (`<<role>>`)."
+      }
+    ],
+    "keyPoints": [
+      "**Ví dụ kinh điển vi phạm LSP trong slide (`l08` tr. 18):** `HìnhVuông` kế thừa `HìnhChữNhật`, ghi đè `setWidth()` / `setHeight()` làm thay đổi *cả hai* kích thước → phá vỡ giả định độc lập chiều dài/rộng của lớp cha!",
+      "Trong **SRP**, khi 1 lớp `<<control>>` ở pha phân tích ôm quá nhiều trách nhiệm từ các lớp biên, ta tách thành nhiều lớp nhỏ mỗi lớp chỉ lo 1 lý do thay đổi.",
+      "**DIP** dùng `<<interface>>` để cả module tầng cao lẫn module tầng thấp đều phụ thuộc vào **sự trừu tượng**, không để tầng cao phụ thuộc trực tiếp vào lớp chi tiết tầng dưới.",
+      "**Gang of Four (Erich Gamma et al., 1994):** gồm **23 mẫu** chia thành **3 nhóm**: *Creational* (Khởi tạo), *Structural* (Cấu trúc), và *Behavioral* (Hành vi — vd **Command Pattern** trong slide tr. 36–39).",
+      "Mẫu thiết kế đặc thù công nghệ trong slide `l08` tr. 40–45: **RMI** (triệu gọi từ xa) và **RDBMS:JDBC** (`DriverManager` → `Connection` → `Statement` → `ResultSet` cho các thao tác CRUD)."
+    ],
+    "formulas": [],
+    "examples": [
+      {
+        "title": "Áp dụng OCP và DIP cho tính năng xuất báo cáo",
+        "context": "Slide `l08` tr. 17: Thay vì viết cứng phương thức `inRaMànHình()` trong lớp nghiệp vụ (mỗi lần thêm xuất PDF/CSV lại phải sửa lớp đó).",
+        "analysis": "Truyền vào một giao diện kênh xuất (`OutputChannel`) như tham số: lớp nghiệp vụ gọi `channel.write(data)`. Khi cần thêm PDF/CSV, chỉ tạo lớp mới `implements OutputChannel` mà không sửa mã cũ (**OCP** + **DIP**).",
+        "takeaway": "Mở cho mở rộng (thêm lớp mới), đóng cho sửa đổi (không đụng code đã chạy ổn định)!"
+      }
+    ],
+    "workedCalculations": [],
+    "comparisonTables": [
+      {
+        "title": "Tóm tắt 5 nguyên lý SOLID (slide l08 tr. 14–20)",
+        "headers": [
+          "Chữ cái",
+          "Tên đầy đủ",
+          "Ý nghĩa cốt lõi",
+          "Ví dụ / Dấu hiệu vi phạm"
+        ],
+        "rows": [
+          [
+            "**S**",
+            "Single Responsibility (SRP)",
+            "Mỗi lớp chỉ đảm nhiệm **1 trách nhiệm** / 1 lý do thay đổi",
+            "1 lớp Control vừa xác thực, vừa tính thuế, vừa gửi email"
+          ],
+          [
+            "**O**",
+            "Open / Closed (OCP)",
+            "**Mở** để mở rộng, **đóng** để sửa đổi",
+            "Phải sửa chuỗi `if/else` trong lớp cũ mỗi khi thêm định dạng xuất"
+          ],
+          [
+            "**L**",
+            "Liskov Substitution (LSP)",
+            "Đối tượng lớp con **thay thế được** lớp cha mà không làm sai chương trình",
+            "`HìnhVuông` kế thừa `HìnhChữNhật` đổi cả dài lẫn rộng"
+          ],
+          [
+            "**I**",
+            "Interface Segregation (ISP)",
+            "Tách giao diện lớn thành nhiều **giao diện nhỏ** chuyên biệt",
+            "1 interface 20 hàm ép lớp con cài nhiều hàm rỗng"
+          ],
+          [
+            "**D**",
+            "Dependency Inversion (DIP)",
+            "Tầng trên & dưới đều phụ thuộc vào **giao diện trừu tượng**",
+            "Lớp nghiệp vụ `new MySQLDatabase()` trực tiếp"
+          ]
+        ]
+      },
+      {
+        "title": "So sánh Package (Gói thường) vs Subsystem (Hệ thống con)",
+        "headers": [
+          "Tiêu chí",
+          "Package (Gói)",
+          "Subsystem (`<<subsystem>>`)"
+        ],
+        "rows": [
+          [
+            "Mức đóng gói",
+            "Gói \"mở\" (tổ chức không gian tên)",
+            "Gói **\"đóng\"** (che giấu hoàn toàn bên trong)"
+          ],
+          [
+            "Có hành vi riêng?",
+            "Không",
+            "**Có** (hiện thực hóa qua `<<interface>>`)"
+          ],
+          [
+            "Cách bên ngoài gọi vào",
+            "Truy cập trực tiếp lớp `public` bên trong",
+            "**Bắt buộc** gọi qua giao diện công khai (realization)"
+          ]
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "id": "it3120-fig-m10-p08-01",
+        "src": "/figures/it3120/it3120-fig-m10-p08-01.png",
+        "alt": "Ví dụ ánh xạ lớp phân tích sang lớp thiết kế (slide l08 trang 8)",
+        "caption": "Chuyển đổi từ lớp phân tích sang các yếu tố thiết kế (slide l08, tr. 8).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-010",
+          "pdfPage": 8,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1030,
+        "height": 658
+      },
+      {
+        "id": "it3120-fig-m10-p13-01",
+        "src": "/figures/it3120/it3120-fig-m10-p13-01.png",
+        "alt": "Ví dụ gom nhóm yếu tố thiết kế vào gói/hệ thống con (slide l08 trang 13)",
+        "caption": "Gom nhóm các yếu tố thiết kế liên quan mật thiết (slide l08, tr. 13).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-010",
+          "pdfPage": 13,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1027,
+        "height": 658
+      }
+    ],
+    "commonMistakes": [
+      "Nhầm **ISP** (tách *giao diện* lớn thành nhiều giao diện nhỏ) với **SRP** (tách *lớp* có nhiều trách nhiệm).",
+      "Nhầm **OCP** (dùng mở rộng/đa hình để không sửa code cũ) với **LSP** (lớp con không phá vỡ hợp đồng hành vi của lớp cha).",
+      "Cho phép lớp ngoài gọi thẳng vào lớp nội bộ bên trong một `<<subsystem>>` bỏ qua giao diện."
+    ],
+    "mcqTraps": [
+      "Câu hỏi kinh điển: `HìnhVuông` kế thừa `HìnhChữNhật` vi phạm nguyên lý nào? → **Liskov Substitution Principle (LSP)**!",
+      "GoF 1994 có **23** mẫu chia thành **3** nhóm (`Creational`, `Structural`, `Behavioral`).",
+      "`<<subsystem>>` = **Gói + Lớp** (vừa chứa phần tử mô hình vừa cung cấp hành vi qua giao diện)."
+    ],
+    "selfCheckQuestionIds": [
+      "it3120-q-ck242k4-018",
+      "it3120-q-ck251-001"
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3120-mat-010",
+        "pdfPage": 14,
+        "evidenceType": "SLIDE",
+        "section": "SOLID, DRY, KISS, YAGNI"
+      },
+      {
+        "materialId": "it3120-mat-010",
+        "pdfPage": 18,
+        "evidenceType": "SLIDE",
+        "section": "Liskov Substitution"
+      },
+      {
+        "materialId": "it3120-mat-010",
+        "pdfPage": 20,
+        "evidenceType": "SLIDE",
+        "section": "Dependency Inversion"
+      },
+      {
+        "materialId": "it3120-mat-010",
+        "pdfPage": 21,
+        "evidenceType": "SLIDE",
+        "section": "Hệ thống con <<subsystem>>"
+      },
+      {
+        "materialId": "it3120-mat-010",
+        "pdfPage": 25,
+        "evidenceType": "SLIDE",
+        "section": "Lớp ủy thác Proxy"
+      },
+      {
+        "materialId": "it3120-mat-010",
+        "pdfPage": 34,
+        "evidenceType": "SLIDE",
+        "section": "GoF 23 mẫu thiết kế"
+      },
+      {
+        "materialId": "it3120-mat-010",
+        "pdfPage": 35,
+        "evidenceType": "SLIDE",
+        "section": "Parameterized collaboration"
+      }
+    ],
+    "practiceTopicFilter": {
+      "chapterId": "it3120-ch-08",
+      "topicId": "it3120-tp-design-principles"
+    },
+    "estimatedMinutes": 30,
+    "contentVersion": "1.0.0"
+  },
+  {
+    "id": "it3120-les-13-ui-interface-design",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-09",
+    "topicId": "it3120-tp-ui-design",
+    "order": 13,
+    "title": "Thiết kế giao diện người dùng (UI): Nguyên mẫu & 8 nguyên tắc vàng",
+    "summary": "4 cấp độ nguyên mẫu UI (Sketch → Wireframe → Mockup → Prototype), 8 nguyên tắc vàng thiết kế UI của Shneiderman, quy trình lặp 3 hoạt động, 6 vấn đề lưu ý, kỹ thuật đánh giá và các nhóm mẫu thiết kế UI.",
+    "examPriority": "IMPORTANT",
+    "objectives": [
+      "Sắp xếp và phân biệt rõ 4 mức độ chi tiết của nguyên mẫu UI: **Sketch, Wireframe, Mockup, Prototype** (kèm rủi ro của Prototype).",
+      "Thuộc và áp dụng **8 nguyên tắc vàng của Shneiderman** vào tình huống đánh giá lỗi giao diện thực tế.",
+      "Nắm 3 hoạt động trong quy trình lặp thiết kế UI: Phân tích giao diện, Làm nguyên mẫu, Đánh giá giao diện.",
+      "Liệt kê được các kỹ thuật đánh giá chọn lọc và các nhóm mẫu thiết kế UI phổ biến."
+    ],
+    "foundations": [
+      "Giao diện người dùng (UI) là **toàn bộ những gì người dùng tương tác với hệ thống** (màn hình, bàn phím, chuột, cảm ứng, âm thanh, thông báo...). Trong `l09`, thiết kế UI không phải công việc vẽ 1 lần là xong mà là **quy trình lặp 3 hoạt động**: (1) *Phân tích giao diện* (người dùng, tác vụ, nội dung hiển thị), (2) *Làm nguyên mẫu* (từ phác thảo thô tới tương tác), và (3) *Đánh giá giao diện*.",
+      "Chất lượng UI ảnh hưởng trực tiếp tới năng suất, tỷ lệ nhập lỗi và khả năng chấp nhận hệ thống của người dùng cuối (liên kết chặt với khả thi tổ chức)."
+    ],
+    "definitions": [
+      {
+        "term": "Sketch (Phác họa)",
+        "definition": "Vẽ nhanh bằng tay trên giấy/bảng trong giai đoạn brainstorming để nắm bắt ý tưởng bố cục sơ khai, chi phí gần như bằng 0."
+      },
+      {
+        "term": "Wireframe (Khung xương)",
+        "definition": "Bản vẽ bố cục đen–trắng thể hiện cấu trúc thông tin và luồng thao tác (công cụ: Balsamiq, Figma; thường do BA hoặc UX designer thực hiện)."
+      },
+      {
+        "term": "Mockup",
+        "definition": "Bản chi tiết hóa **tĩnh** của wireframe có màu sắc, vị trí, kích thước, font chữ, quy tắc nhập liệu — hướng tới vẻ ngoài \"chân thật\" (do UI designer thực hiện)."
+      },
+      {
+        "term": "Prototype (Bản mẫu tương tác)",
+        "definition": "Bổ sung **khả năng tương tác** (click, chuyển màn hình mô phỏng ở mức \"nông/bề mặt\"; công cụ: AxureRP, Adobe XD). Tốn công sức nhất và cần tránh để khách hàng **ngộ nhận** là hệ thống đã hoàn thiện!"
+      }
+    ],
+    "keyPoints": [
+      "**8 nguyên tắc vàng của Shneiderman** (`l09` tr. 9):\n  1. Đề cao sự **nhất quán** (*consistency* — tên menu, icon, chuỗi thao tác).\n  2. Cho phép người dùng thường xuyên dùng **phím tắt** (*shortcut*).\n  3. Đưa ra **phản hồi giàu thông tin** (*informative feedback*).\n  4. Thiết kế luồng hội thoại có **tính đóng** (*closure* — có đầu, giữa, kết thúc rõ).\n  5. Cơ chế **phòng ngừa & xử lý lỗi đơn giản**.\n  6. Cho phép dễ dàng **quay ngược hành động** (*Undo*).\n  7. Tạo cảm giác **người dùng kiểm soát** hệ thống (*internal locus of control*).\n  8. **Giảm tải cho bộ nhớ ngắn hạn** (nhất quán thông tin, không bắt nhớ mã giữa nhiều màn hình).",
+      "**6 vấn đề cần lưu ý khi làm nguyên mẫu** (`l09` tr. 19): Thời gian trả lời, Trợ giúp/tiện nghi, Xử lý lỗi, Gắn nhãn menu & câu lệnh, Khả năng tiếp cận (*accessibility*), Quốc tế hóa (*i18n*).",
+      "**4 kỹ thuật đánh giá UI** (`l09` tr. 22): Bảng câu hỏi điều tra, Quay video sử dụng để phân tích, Chèn mã đo lường (telemetry/analytics) thao tác & lỗi, Phần mềm thu thập phản hồi trực tuyến. Vì đánh giá tốn kém → cần **chọn lọc các giao diện đại diện**.",
+      "**Các nhóm mẫu thiết kế UI** (`l09` tr. 24): Whole UI, Bố cục trang, Biểu mẫu & đầu vào, Bảng, Xử lý dữ liệu trực tiếp, Điều hướng, Tìm kiếm..."
+    ],
+    "formulas": [],
+    "examples": [
+      {
+        "title": "Bắt lỗi UI theo 8 nguyên tắc vàng của Shneiderman",
+        "context": "Form xóa dữ liệu bấm vào là xóa luôn không hỏi, không có nút Hoàn tác, không hiện thông báo \"Đã xóa\", và nút Xóa ở trang A màu đỏ nằm bên phải còn trang B màu xanh nằm bên trái.",
+        "analysis": "Vi phạm đồng thời: **#1 Nhất quán** (màu & vị trí nút), **#3 Phản hồi giàu thông tin** (không thông báo), **#5 Phòng/xử lý lỗi đơn giản** (không xác nhận hành động nguy hiểm), **#6 Dễ dàng hoàn tác** (thiếu Undo).",
+        "takeaway": "Học thuộc 8 nguyên tắc bằng từ khóa: *Nhất quán – Shortcut – Phản hồi – Đóng – Xử lý lỗi – Undo – Kiểm soát – Giảm nhớ*."
+      }
+    ],
+    "workedCalculations": [],
+    "comparisonTables": [
+      {
+        "title": "So sánh 4 mức độ chi tiết của nguyên mẫu UI (slide l09 tr. 6–8)",
+        "headers": [
+          "Cấp độ",
+          "Độ chi tiết thị giác",
+          "Tương tác?",
+          "Vai trò / Công cụ",
+          "Chi phí"
+        ],
+        "rows": [
+          [
+            "**Sketch**",
+            "Rất thấp (nét vẽ thô)",
+            "Không",
+            "Nhóm brainstorming · Giấy, bảng",
+            "Rất thấp"
+          ],
+          [
+            "**Wireframe**",
+            "Thấp–trung (khung xương, luồng)",
+            "Không",
+            "BA / UX · Balsamiq, Figma",
+            "Thấp"
+          ],
+          [
+            "**Mockup**",
+            "**Cao** (màu, font, kích thước thật)",
+            "Không (tĩnh)",
+            "UI designer · Figma, Sketch",
+            "Trung bình"
+          ],
+          [
+            "**Prototype**",
+            "Cao (bề mặt/nông)",
+            "**Có** (click mô phỏng)",
+            "UI designer · AxureRP, Adobe XD",
+            "**Cao nhất**"
+          ]
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "id": "it3120-fig-m11-p06-01",
+        "src": "/figures/it3120/it3120-fig-m11-p06-01.png",
+        "alt": "Minh họa phác họa UI Sketch (slide l09 trang 6)",
+        "caption": "Ví dụ Sketch — phác họa nhanh giao diện (slide l09, tr. 6).",
+        "kind": "ORIGINAL_CROP",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-011",
+          "pdfPage": 6,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 844,
+        "height": 692
+      },
+      {
+        "id": "it3120-fig-m11-p07-01",
+        "src": "/figures/it3120/it3120-fig-m11-p07-01.png",
+        "alt": "Minh họa khung xương UI Wireframe (slide l09 trang 7)",
+        "caption": "Ví dụ Wireframe — khung xương bố cục và cấu trúc thông tin (slide l09, tr. 7).",
+        "kind": "ORIGINAL_CROP",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-011",
+          "pdfPage": 7,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1016,
+        "height": 817
+      },
+      {
+        "id": "it3120-fig-m11-p10-01",
+        "src": "/figures/it3120/it3120-fig-m11-p10-01.png",
+        "alt": "Quy trình lặp thiết kế giao diện người dùng (slide l09 trang 10)",
+        "caption": "Quy trình lặp thiết kế giao diện người dùng (slide l09, tr. 10).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-011",
+          "pdfPage": 10,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 545,
+        "height": 643
+      }
+    ],
+    "commonMistakes": [
+      "Đánh đồng **Mockup** (bản tĩnh có màu sắc/font đầy đủ) với **Prototype** (có tương tác bấm thử).",
+      "Quên cảnh báo khách hàng rằng Prototype chỉ cài đặt ở mức *\"nông/bề mặt\"*, dẫn tới kỳ vọng sai về tiến độ."
+    ],
+    "mcqTraps": [
+      "Thứ tự độ chi tiết tăng dần: **`Sketch → Wireframe → Mockup → Prototype`**.",
+      "Đề thi hay đưa 1 tình huống (vd: *hiển thị thanh tiến trình/thông báo xác nhận sau khi gửi form* → **Phản hồi giàu thông tin** hoặc **Tính đóng của hội thoại**; *cho phép `Ctrl+S`* → **Shortcut**; *hiển thị lại mã đơn ở bước thanh toán* → **Giảm tải bộ nhớ ngắn hạn**)."
+    ],
+    "selfCheckQuestionIds": [
+      "it3120-q-ck242k3-016",
+      "it3120-q-ck242k3-017"
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3120-mat-011",
+        "pdfPage": 6,
+        "evidenceType": "SLIDE",
+        "section": "Sketch"
+      },
+      {
+        "materialId": "it3120-mat-011",
+        "pdfPage": 7,
+        "evidenceType": "SLIDE",
+        "section": "Wireframe"
+      },
+      {
+        "materialId": "it3120-mat-011",
+        "pdfPage": 8,
+        "evidenceType": "SLIDE",
+        "section": "Mockup & Prototype"
+      },
+      {
+        "materialId": "it3120-mat-011",
+        "pdfPage": 9,
+        "evidenceType": "SLIDE",
+        "section": "8 nguyên tắc vàng"
+      },
+      {
+        "materialId": "it3120-mat-011",
+        "pdfPage": 12,
+        "evidenceType": "SLIDE",
+        "section": "Quy trình lặp UI"
+      },
+      {
+        "materialId": "it3120-mat-011",
+        "pdfPage": 19,
+        "evidenceType": "SLIDE",
+        "section": "Lưu ý làm nguyên mẫu"
+      },
+      {
+        "materialId": "it3120-mat-011",
+        "pdfPage": 22,
+        "evidenceType": "SLIDE",
+        "section": "Kỹ thuật đánh giá UI"
+      },
+      {
+        "materialId": "it3120-mat-011",
+        "pdfPage": 24,
+        "evidenceType": "SLIDE",
+        "section": "Nhóm mẫu thiết kế UI"
+      }
+    ],
+    "practiceTopicFilter": {
+      "chapterId": "it3120-ch-09",
+      "topicId": "it3120-tp-ui-design"
+    },
+    "estimatedMinutes": 20,
+    "contentVersion": "1.0.0"
+  },
+  {
+    "id": "it3120-les-14-detailed-class-db-mapping",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-10",
+    "topicId": "it3120-tp-or-mapping",
+    "order": 14,
+    "title": "Thiết kế chi tiết lớp, 3 tầng & Ánh xạ lớp HĐT sang CSDL (O-R Mapping)",
+    "summary": "Vòng lặp thiết kế chi tiết (lớp, liên kết, thuộc tính, thao tác), thiết kế 3 tầng (Presentation, Application — 3 loại luật James Martin, Business), chọn lưu trữ (File/RDBMS/OODBMS/NoSQL) và toàn bộ quy tắc ánh xạ O-R Mapping (1-1, 1-n, n-n, Aggregation/Composition, đệ quy, 3 chiến lược kế thừa).",
+    "examPriority": "CORE",
+    "objectives": [
+      "Chuyển đổi đúng liên kết, lớp liên kết và tính chất thuộc tính (`{changeable}`, `{frozen}`, `{readOnly}`) sang mã OOP (Java).",
+      "Phân biệt 3 loại luật nghiệp vụ theo **James Martin** (toàn vẹn, dẫn xuất, hành vi) và vai trò 3 tầng thiết kế.",
+      "So sánh 4 giải pháp lưu trữ: Hệ thống tệp, **RDBMS**, **OODBMS**, **NoSQL** (4 nhóm: Key-value, Column, Document, Graph).",
+      "Áp dụng thành thạo quy tắc **O-R Mapping** cho liên kết `1-1`, `1-0..1`, `1-n`, `n-n`, Aggregation/Composition, đệ quy và **3 chiến lược ánh xạ kế thừa**."
+    ],
+    "foundations": [
+      "Dữ liệu trong RAM sẽ mất khi tắt máy, nên các **lớp trường cửu (persistent classes)** phải được lưu trên bộ nhớ ngoài (`l10` tr. 37). Trong thực tế, hệ thống được mô hình hóa hướng đối tượng nhưng thường lưu trữ trên **CSDL quan hệ (RDBMS)** — vốn *không* hỗ trợ trực tiếp con trỏ liên kết, thuộc tính đa trị hay kế thừa (hiện tượng *impedance mismatch*). Do đó ta cần bộ quy tắc **O-R Mapping** chuẩn.",
+      "Trước bước CSDL, **vòng lặp thiết kế chi tiết** tinh chỉnh biểu đồ lớp cho từng tầng (*Trình bày*, *Ứng dụng*, *Nghiệp vụ*): thêm lớp cấu trúc dữ liệu, lớp mô tả (*meta-class*), lớp dẫn xuất (lưu cache tính toán tránh tính lại), lớp cha gom chung; biến liên kết thành thuộc tính tham chiếu/tập hợp (`ArrayList`/`Set`); gán kiểu & getter/setter cho thuộc tính; hoàn thiện thuật toán thao tác."
+    ],
+    "definitions": [
+      {
+        "term": "{changeable} · {frozen} · {readOnly}",
+        "definition": "Tính chất UML của thuộc tính (`l10` tr. 17): **`{changeable}`** → có cả `get` và `set`; **`{frozen}`** → gán 1 lần duy nhất trong **constructor**; **`{readOnly}`** → chỉ có `get`, **không có `set`**."
+      },
+      {
+        "term": "3 loại luật nghiệp vụ (James Martin)",
+        "definition": "(1) **Luật toàn vẹn** (*integrity*): điều luôn phải đúng (vd: giá trị nguyên 1..5); (2) **Luật dẫn xuất** (*derivation*): công thức tính (vd: `thànhTiền = đơnGiá × sốLượng`); (3) **Luật hành vi** (*behavior*): điều kiện động (vd: mở cửa lò vi sóng → bật đèn)."
+      },
+      {
+        "term": "Lớp mô tả (Meta-class) & Lớp dẫn xuất",
+        "definition": "**Meta-class:** đối tượng của nó là mô tả đặc điểm dùng chung cho nhiều đối tượng khác (vd: `ĐầuSách` mô tả các `BảnSaoSách`). **Lớp dẫn xuất:** lưu kết quả đã tính sẵn để tối ưu hiệu năng."
+      },
+      {
+        "term": "4 nhóm CSDL NoSQL",
+        "definition": "**Key-value**, **Column**, **Document**, **Graph** — phù hợp dữ liệu phi quan hệ, đa khuôn dạng, kích thước rất lớn (terabytes), tốc độ ghi/cập nhật rất cao."
+      }
+    ],
+    "keyPoints": [
+      "**Cài đặt liên kết có thuộc tính (không có thao tác) sang lớp OOP** (`l10` tr. 15):\n  - `1–1`: đặt thuộc tính vào 1 trong 2 lớp.\n  - `1–n` (nhiều–một): đặt thuộc tính vào lớp ở **đầu nhiều**.\n  - `n–n`: lập thêm **1 lớp mới** chứa thuộc tính liên kết.\n  - Nếu liên kết 2 ngôi có *cả thuộc tính & thao tác*, hoặc liên kết *n-ngôi (n ≥ 3)*: **bắt buộc** lập 1 lớp liên kết riêng!",
+      "**Liên kết 1 chiều** (`A ──> B`) chỉ thêm thuộc tính tham chiếu ở phía gốc (`A`); liên kết đầu nhiều (`*`) có thứ tự `{ordered}` ánh xạ sang `ArrayList` trong Java (`l10` tr. 55–56).",
+      "**Tại sao KHÔNG ánh xạ 1 lớp = 1 bảng một cách máy móc?** (`l10` tr. 43–45): (1) Quá nhiều bảng → quá nhiều phép `JOIN` làm chậm truy vấn; (2) Thiếu bảng cho liên kết `n–n`; (3) Mất khả năng thừa kế.",
+      "**Tầng nghiệp vụ (Domain/Entity)** là tầng **ổn định nhất** và có khả năng tái sử dụng cao nhất trong kiến trúc 3 tầng.",
+      "**Catalô OID** ở tầng ứng dụng (Identity Map / cache) giúp tối ưu tải nạp đối tượng thực thể trong hệ phân tán."
+    ],
+    "formulas": [],
+    "examples": [
+      {
+        "title": "Chọn chiến lược ánh xạ kế thừa cho phả hệ KháchHàng",
+        "context": "`KháchHàng (mãKH, họTên, sđt)` có 2 lớp con: `KháchCáNhân (cccd, ngàySinh)` và `KháchTổChức (mãSốThuế, ngườiĐạiDiện)`.",
+        "analysis": "- Nếu mỗi lớp con chỉ có 1–2 thuộc tính phụ và muốn đọc nhanh không `JOIN` → **1 bảng duy nhất (Single Table)** `KhachHang` (thêm cột phân loại `loaiKH`, chấp nhận vài giá trị `NULL`).\n- Nếu có nhiều thuộc tính riêng và hay thêm loại khách mới → **Mỗi lớp 1 bảng (Class Table)** (`KhachHang`, `KhachCaNhan`, `KhachToChuc` dùng chung khóa `maKH`/OID).\n- Nếu lớp cha ít thuộc tính và truy vấn riêng từng loại → **Mỗi lớp con 1 bảng (Concrete Table)** (`KhachCaNhan`, `KhachToChuc` lặp lại `họTên, sđt`).",
+        "takeaway": "Không có chiến lược nào \"tốt nhất mọi lúc\" — luôn xét số thuộc tính riêng, tần suất `JOIN` và khả năng thêm lớp con!"
+      }
+    ],
+    "workedCalculations": [],
+    "comparisonTables": [
+      {
+        "title": "Quy tắc ánh xạ liên kết HĐT → CSDL quan hệ (slide l10 tr. 46–48)",
+        "headers": [
+          "Loại liên kết",
+          "Cách ánh xạ sang bảng RDBMS",
+          "Lưu ý quan trọng"
+        ],
+        "rows": [
+          [
+            "**`1` – `1` (bắt buộc 2 đầu)**",
+            "**Tốt nhất gộp thành 1 bảng**",
+            "Giảm phép JOIN thừa"
+          ],
+          [
+            "**`1` – `0..1` (ánh xạ vào)**",
+            "Lập **2 bảng**, đặt khóa ngoại (FK)",
+            "Tránh nhiều giá trị `NULL`"
+          ],
+          [
+            "**`1` – `n` (một–nhiều)**",
+            "2 bảng; **PK của đầu Một → FK trong bảng đầu Nhiều**",
+            "Bẫy hay nhầm ngược đầu!"
+          ],
+          [
+            "**`n` – `n` (nhiều–nhiều)**",
+            "2 bảng + **1 bảng giao (bảng kết nối C)**",
+            "C chứa 2 FK (PK riêng hoặc khóa bội từ 2 FK)"
+          ],
+          [
+            "**Hợp thành `◆` (Composition)**",
+            "`1–1`: gộp 1 bảng; nếu tách 2 bảng → bật **xóa lan truyền (`ON DELETE CASCADE`)**",
+            "Bảo toàn ràng buộc vòng đời"
+          ],
+          [
+            "**Kết nhập `◇` (Aggregation)**",
+            "Nên giữ **2 bảng riêng**",
+            "Bộ phận tồn tại độc lập"
+          ],
+          [
+            "**Đệ quy (Self-association)**",
+            "Thêm 1 cột **FK trỏ về chính PK của bảng đó**",
+            "VD: `NhanVien(maNV, maQuanLy)`"
+          ]
+        ]
+      },
+      {
+        "title": "So sánh 3 chiến lược ánh xạ kế thừa (Generalization) sang RDBMS (tr. 49–50)",
+        "headers": [
+          "Chiến lược",
+          "Số bảng",
+          "Ưu điểm",
+          "Nhược điểm",
+          "Khi phù hợp"
+        ],
+        "rows": [
+          [
+            "**1 bảng / mỗi lớp** *(Class Table / Joined)*",
+            "1 cha + $k$ con",
+            "Không dư thừa dữ liệu, ít `NULL`, **dễ thêm lớp con**",
+            "Phải **`JOIN`** khi đọc đối tượng đầy đủ (dùng OID chung hoặc SQL View)",
+            "Lớp con nhiều thuộc tính, cây kế thừa hay mở rộng"
+          ],
+          [
+            "**Chỉ 1 bảng duy nhất** *(Single Table)*",
+            "**1** (tối thiểu)",
+            "Không cần `JOIN`, truy vấn nhanh",
+            "Nhiều cột thừa / **`NULL`**, khó thêm lớp con mới",
+            "Các lớp con có **rất ít** thuộc tính riêng"
+          ],
+          [
+            "**1 bảng / mỗi lớp con** *(Concrete Table)*",
+            "$k$ con (không bảng cha)",
+            "Bớt bảng, **dễ thêm lớp con**, ít `JOIN`",
+            "Lặp thuộc tính cha (hạ chuẩn); **sửa lớp cha phải sửa mọi bảng con**",
+            "Lớp cha có **ít** thuộc tính, ít sửa đổi"
+          ]
+        ]
+      },
+      {
+        "title": "So sánh 4 phương tiện lưu trữ dữ liệu (slide l10 tr. 38–39)",
+        "headers": [
+          "Loại lưu trữ",
+          "Đặc điểm",
+          "Điểm mạnh",
+          "Hạn chế"
+        ],
+        "rows": [
+          [
+            "Hệ thống tệp (File)",
+            "Đọc/ghi tuần tự hoặc nhị phân",
+            "Đơn giản nhất",
+            "Kém với truy vấn phức tạp, ít dùng cho HT lớn"
+          ],
+          [
+            "**RDBMS** (Quan hệ)",
+            "Bảng, hàng, cột, khóa PK/FK, SQL",
+            "**Phổ biến nhất**, chuẩn hóa, giao dịch mạnh",
+            "Cần O-R Mapping cho kế thừa & liên kết"
+          ],
+          [
+            "**OODBMS** (Hướng ĐT)",
+            "Lưu trực tiếp đối tượng",
+            "Hầu như không cần bước ánh xạ bảng",
+            "Thị phần thực tế nhỏ"
+          ],
+          [
+            "**NoSQL** (Phi quan hệ)",
+            "Key-value, Column, Document, Graph",
+            "Đa khuôn dạng, dữ liệu cực lớn (TB), ghi cực nhanh",
+            "Không tối ưu cho truy vấn quan hệ phức tạp"
+          ]
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "id": "it3120-fig-m12-p05-01",
+        "src": "/figures/it3120/it3120-fig-m12-p05-01.png",
+        "alt": "Quy trình lặp thiết kế chi tiết lớp (slide l10 trang 5)",
+        "caption": "Vòng lặp thiết kế chi tiết: lớp → liên kết → thuộc tính → thao tác (slide l10, tr. 5).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-012",
+          "pdfPage": 5,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1536,
+        "height": 914
+      },
+      {
+        "id": "it3120-fig-m12-p12-01",
+        "src": "/figures/it3120/it3120-fig-m12-p12-01.png",
+        "alt": "Chuyển đổi liên kết UML thành thuộc tính tham chiếu (slide l10 trang 12)",
+        "caption": "Minh họa thiết kế liên kết sang thuộc tính trong OOP (slide l10, tr. 12).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-012",
+          "pdfPage": 12,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1536,
+        "height": 513
+      },
+      {
+        "id": "it3120-fig-m12-p42-01",
+        "src": "/figures/it3120/it3120-fig-m12-p42-01.png",
+        "alt": "Ví dụ ánh xạ lớp Đơn hàng sang bảng quan hệ (slide l10 trang 42)",
+        "caption": "Ánh xạ lớp trường cửu Đơn hàng sang bảng RDBMS (slide l10, tr. 42).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-012",
+          "pdfPage": 42,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1536,
+        "height": 640
+      },
+      {
+        "id": "it3120-fig-m12-p44-01",
+        "src": "/figures/it3120/it3120-fig-m12-p44-01.png",
+        "alt": "Xử lý liên kết nhiều-nhiều khi ánh xạ bảng (slide l10 trang 44)",
+        "caption": "Lập bảng giao cho liên kết nhiều–nhiều tránh thiếu bảng (slide l10, tr. 44).",
+        "kind": "UML_DIAGRAM",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3120-mat-012",
+          "pdfPage": 44,
+          "evidenceType": "DIAGRAM"
+        },
+        "width": 1117,
+        "height": 436
+      }
+    ],
+    "commonMistakes": [
+      "Trong liên kết `1–n`, đặt khóa ngoại (FK) nhầm sang bảng **đầu Một** thay vì bảng **đầu Nhiều**!",
+      "Quên tách bảng giao cho liên kết **`n–n`** (cố nhét danh sách ID ngăn cách bởi dấu phẩy vào 1 cột → vi phạm tính nguyên tử/1NF!).",
+      "Nhầm **Single Table** (1 bảng cho cả cha và con) với **Concrete Table** (mỗi lớp con 1 bảng, lặp thuộc tính cha)."
+    ],
+    "mcqTraps": [
+      "Liên kết **`1–1`** thuần túy nên **gộp 1 bảng**; chỉ thực sự cần tách **2 bảng** khi là **`1` đến `0..1`** (slide `l10` tr. 46 — từng xuất hiện trực tiếp trong đề thi `IT3120`!).",
+      "Composition tách 2 bảng phải cài **xóa lan truyền (cascade delete)**; Aggregation nên giữ **2 bảng riêng**.",
+      "Trong 3 luật James Martin: `thànhTiền = đơnGiá × sốLượng` là **luật dẫn xuất**; `điểm ∈ [1..5]` là **luật toàn vẹn**; *mở cửa → bật đèn* là **luật hành vi**.",
+      "Thuộc tính **`{readOnly}`** chỉ có `get` (không `set`), còn **`{frozen}`** khởi tạo giá trị cố định qua **constructor**."
+    ],
+    "selfCheckQuestionIds": [
+      "it3120-q-ck242k3-015",
+      "it3120-q-ck242k4-014"
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3120-mat-012",
+        "pdfPage": 5,
+        "evidenceType": "SLIDE",
+        "section": "Quy trình thiết kế chi tiết"
+      },
+      {
+        "materialId": "it3120-mat-012",
+        "pdfPage": 15,
+        "evidenceType": "SLIDE",
+        "section": "Liên kết có thuộc tính"
+      },
+      {
+        "materialId": "it3120-mat-012",
+        "pdfPage": 17,
+        "evidenceType": "SLIDE",
+        "section": "{changeable}, {frozen}, {readOnly}"
+      },
+      {
+        "materialId": "it3120-mat-012",
+        "pdfPage": 28,
+        "evidenceType": "SLIDE",
+        "section": "3 loại luật James Martin"
+      },
+      {
+        "materialId": "it3120-mat-012",
+        "pdfPage": 38,
+        "evidenceType": "SLIDE",
+        "section": "Chọn lưu trữ dữ liệu"
+      },
+      {
+        "materialId": "it3120-mat-012",
+        "pdfPage": 46,
+        "evidenceType": "SLIDE",
+        "section": "Ánh xạ 1-1"
+      },
+      {
+        "materialId": "it3120-mat-012",
+        "pdfPage": 47,
+        "evidenceType": "SLIDE",
+        "section": "Ánh xạ 1-n và n-n"
+      },
+      {
+        "materialId": "it3120-mat-012",
+        "pdfPage": 48,
+        "evidenceType": "SLIDE",
+        "section": "Ánh xạ Aggregation/Composition/Đệ quy"
+      },
+      {
+        "materialId": "it3120-mat-012",
+        "pdfPage": 49,
+        "evidenceType": "SLIDE",
+        "section": "Ánh xạ kế thừa (Class Table)"
+      },
+      {
+        "materialId": "it3120-mat-012",
+        "pdfPage": 50,
+        "evidenceType": "SLIDE",
+        "section": "Ánh xạ kế thừa (Single & Concrete Table)"
+      }
+    ],
+    "practiceTopicFilter": {
+      "chapterId": "it3120-ch-10",
+      "topicId": "it3120-tp-or-mapping"
+    },
+    "estimatedMinutes": 40,
+    "contentVersion": "1.0.0"
+  }
+]

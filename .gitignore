@@ -1,0 +1,58 @@
+# Dependencies & package managers
+node_modules/
+.pnp
+.pnp.*
+
+# Build outputs & caches
+dist/
+dist-ssr/
+build/
+.vite/
+.eslintcache
+*.tsbuildinfo
+
+# Cloudflare / Wrangler local state
+.wrangler/
+.dev.vars
+.dev.vars.*
+
+# Python virtual environments & caches
+.venv/
+.venv*
+__pycache__/
+*.py[cod]
+
+# Environment & secrets (never commit real credentials)
+.env
+.env.*
+!.env.example
+
+# OS & editor junk
+.DS_Store
+._*
+Thumbs.db
+
+# Test, coverage & verification artifacts
+coverage/
+playwright-report/
+test-results/
+
+# Release archives & temporary logs
+*.zip
+logs/tmp/
+
+# Raw unreviewed source material directories:
+# Preserved intact on disk (STRICTLY READ-ONLY), kept out of Git until
+# publication rights, licensing, and PII review are explicitly confirmed
+# via docs/content/PUBLICATION-MANIFEST.json.
+CNPM IT3180/
+ML&DM IT3190/
+PTTKHT IT3120/
+
+# Optional local-only symlink/staging mount for PDF preview (never commit)
+public/materials-local/
+
+# Local extraction, OCR, and intermediate build scratch workspaces (never commit)
+.work/
+.extracted/
+

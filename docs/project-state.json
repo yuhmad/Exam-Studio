@@ -1,0 +1,270 @@
+{
+  "version": "1.0.0",
+  "productName": "Exam Studio — Final Exam Edition",
+  "currentWave": "wave-7-handover",
+  "currentPhase": "Final Handover Reports & Pre-Deploy Verification (Production-Ready Awaiting Authorization)",
+  "subjects": [
+    "it3190",
+    "it3180",
+    "it3120"
+  ],
+  "completedTasks": [
+    "W0-ENV",
+    "W0-DBS",
+    "W0-SRC",
+    "OPS-SCALE",
+    "W1-SCAFFOLD",
+    "W1-CONTRACTS",
+    "W2-UTILS",
+    "W2-CORE-ENGINE",
+    "W2-UI-COMP",
+    "OCR-MAT",
+    "EXT-IT3190",
+    "EXT-IT3180",
+    "EXT-IT3120",
+    "W3-IT3190-THEORY",
+    "W3-IT3190-EXAMS",
+    "W3-IT3180-THEORY",
+    "W3-IT3180-EXAMS-A",
+    "W3-IT3180-EXAMS-B",
+    "W3-IT3180-MERGE-RUN",
+    "W3-IT3120-THEORY",
+    "W3-IT3120-EXAMS",
+    "W4-VERIFY-IT3190",
+    "W4-VERIFY-IT3180",
+    "W4-VERIFY-IT3120",
+    "W4-FIX-IT3190",
+    "W4-FIX-IT3180",
+    "W4-FIX-IT3120",
+    "W4-IT3120-SELFCHECK",
+    "W4-FINAL-LEDGER",
+    "W4-QUALITY-REPORTS",
+    "W5-APP-SHELL",
+    "W5-STUDY-PAGES",
+    "W5-PRACTICE-POLISH",
+    "W5-SHELL-POLISH",
+    "W5-EXAMS-POLISH",
+    "W5-VIEWER-BOOKMARKS",
+    "W5-CSS-TESTS",
+    "W5-CONTENT-TESTS",
+    "W5-PARITY-UPDATE",
+    "W6-RUN-E2E",
+    "W7-DEPLOY-DOCS",
+    "W7-PDF-SHOT",
+    "W7-FINAL-PARITY",
+    "W7-FINAL-DOCS"
+  ],
+  "runningTasks": [],
+  "pendingTasks": [
+    "W8-HANDOVER-ZIP",
+    "W8-GIT-CHECKPOINT",
+    "W8-DEPLOY-CF"
+  ],
+  "blockers": [
+    {
+      "id": "BLK-CF-AUTH",
+      "gate": "G6",
+      "severity": "HIGH",
+      "type": "EXTERNAL_AUTHORIZATION",
+      "summary": "CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are NOT_SET (~/.wrangler absent); live Cloudflare Workers deploy is deferred until owner provides scoped credentials and explicit authorization."
+    },
+    {
+      "id": "BLK-PUB-RIGHTS",
+      "gate": "G6",
+      "severity": "HIGH",
+      "type": "OWNER_REVIEW_REQUIRED",
+      "summary": "0 raw source files are approved open-license (132 PENDING_OWNER_REVIEW [110 CLEAN, 22 NEEDS_MANUAL_REVIEW], 8 HOLD_PRIVACY requiring PII redaction, 1 DUPLICATE_ALIAS). Raw PDFs stay excluded from Git, dist/, and handover ZIP until owner signs off docs/content/PUBLICATION-REVIEW.md."
+    },
+    {
+      "id": "BLK-CF-R2-CARD",
+      "gate": "G6",
+      "severity": "MEDIUM",
+      "type": "ACCOUNT_DECISION",
+      "summary": "Cloudflare R2 requires a payment card on file to activate even within the 10 GB-month free tier. Owner must choose Option A (Workers Static Assets + R2 for approved PDFs) or Option B (Pure Workers Static Assets fallback without R2)."
+    },
+    {
+      "id": "BLK-GH-REMOTE",
+      "gate": "G6",
+      "severity": "LOW",
+      "type": "OWNER_APPROVAL",
+      "summary": "GitHub CLI is authenticated (account StayCooI, scopes gist/read:org/repo/workflow), 0 remotes configured. Owner confirmation of repo visibility (private vs public) is required before creating remote or pushing."
+    }
+  ],
+  "knownLimitations": [
+    "Honest extraction coverage is 85.6% full (113/132 actionable) and 95.5% touched (126/132 actionable); 6 IT3180 supplementary files remain NOT_YET_EXTRACTED (mat-035, mat-043, mat-062, mat-066, mat-072, mat-075) and 13 files are PARTIALLY_EXTRACTED.",
+    "15 diagram-dependent questions in it3180-mat-071 lack extracted diagram crops and remain honestly marked UNVERIFIED (correctOptionIds: [], excluded from auto-grading).",
+    "Playwright WebKit binary cache is absent on host; E2E verified on Chromium desktop (1440x900) and mobile (390x844) via system Google Chrome 159.0.8154.59 (not claiming native Safari verification).",
+    "npm audit --omit=dev reports 1 high advisory on zod@3.25.76 (GHSA-mrhx-c7xc-m3w5, range <4.6.6); mitigated by MAX_BACKUP_PAYLOAD_BYTES = 10 MiB pre-parse UTF-8 byte cap in src/storage/backup.ts (Zod v4 upgrade deferred past v1.0.0)."
+  ],
+  "externalPrerequisites": [
+    {
+      "id": "PRE-CF-AUTH",
+      "appliesToWave": "wave-8",
+      "status": "NOT_SET",
+      "description": "CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are NOT_SET; wrangler@4.172.0 is installed project-local and passes --dry-run."
+    },
+    {
+      "id": "PRE-CF-R2-CARD",
+      "appliesToWave": "wave-8",
+      "status": "AWAITING_DECISION",
+      "description": "Cloudflare R2 requires a payment method (card) on the account to activate even within the 10 GB-month free tier. Confirm before choosing Option A (R2) vs Option B (pure Static Assets)."
+    },
+    {
+      "id": "PRE-PUB-RIGHTS",
+      "appliesToWave": "wave-8",
+      "status": "PENDING_OWNER_REVIEW",
+      "description": "Raw source PDFs default to default-deny (0 approved, 132 PENDING_OWNER_REVIEW, 8 HOLD_PRIVACY, 1 DUPLICATE_ALIAS). Explicit owner sign-off required in docs/content/PUBLICATION-REVIEW.md before public distribution."
+    },
+    {
+      "id": "PRE-GH-PUSH",
+      "appliesToWave": "wave-8",
+      "status": "AWAITING_APPROVAL",
+      "description": "gh CLI authenticated as StayCooI; explicit owner authorization required to create GitHub remote and push."
+    }
+  ],
+  "deployment": {
+    "target": "cloudflare-workers-static-assets",
+    "configFile": "wrangler.jsonc",
+    "headersFile": "public/_headers",
+    "wranglerVersion": "4.172.0",
+    "dryRunStatus": "PASS",
+    "dryRunEntriesRead": 693,
+    "distRegularFiles": 684,
+    "distDirectories": 9,
+    "distTotalBytes": 38776618,
+    "distRawDocuments": 0,
+    "largestDistAssetBytes": 4221948,
+    "productionUrl": null,
+    "liveDeployed": false,
+    "runbook": "docs/deployment/CLOUDFLARE-DEPLOY.md"
+  },
+  "verifiedMetrics": {
+    "sourceFilesTotal": 141,
+    "sourceFilesUnique": 140,
+    "sourcePagesUnique": 4000,
+    "sourceTotalBytes": 257310725,
+    "ocrPagesProcessed": 354,
+    "coverageActionableFiles": 132,
+    "coverageFullPct": 85.6,
+    "coverageTouchedPct": 95.5,
+    "coverageNotYetFiles": 6,
+    "coveragePartialFiles": 13,
+    "packShardsPresent": 27,
+    "packShardsExpected": 27,
+    "uniqueQuestions": 1185,
+    "sourceBackedQuestions": 1162,
+    "generatedPracticeQuestions": 23,
+    "verification": {
+      "VERIFIED": 939,
+      "PROVISIONAL": 157,
+      "CONFLICTING": 21,
+      "UNVERIFIED": 68
+    },
+    "examsTotal": 40,
+    "chaptersTotal": 31,
+    "topicsTotal": 66,
+    "lessonsTotal": 44,
+    "lessonSelfCheckLinksVerified": 118,
+    "flashcardsTotal": 233,
+    "cheatSheetsTotal": 7,
+    "cheatSheetEntriesTotal": 129,
+    "contextsTotal": 3,
+    "figuresReferenced": 284,
+    "figuresOnDisk": 460,
+    "katexExpressionsVerified": 4954,
+    "independentSpotChecksMatched": 433,
+    "independentSpotChecksTotal": 433,
+    "vitestFilesPassed": 6,
+    "vitestTestsPassed": 103,
+    "playwrightPassed": 34,
+    "playwrightSkipped": 6,
+    "playwrightFailed": 0,
+    "mandatoryScreenshotsVerified": 18,
+    "totalScreenshotsInEvidence": 19,
+    "parityRowsTotal": 112,
+    "parityPassE2E": 59,
+    "parityPassUnit": 19,
+    "parityImplementedUnverifiedE2E": 4,
+    "parityPartial": 11,
+    "parityNotStarted": 2,
+    "parityNotApplicable": 17,
+    "npmAuditProdHigh": 1,
+    "npmAuditProdCritical": 0
+  },
+  "evidence": {
+    "W0-ENV": "docs/audit/ENVIRONMENT-AND-CLOUDFLARE-AUDIT.md",
+    "W0-DBS": "docs/architecture/DB-STUDIO-FEATURE-PARITY.md",
+    "W0-SRC": "docs/audit/SOURCE-INVENTORY.json",
+    "W1-ARCH": "docs/architecture/ARCHITECTURE.md",
+    "W4-AUDIT": "docs/content/CONTENT-AUDIT-SUMMARY.md",
+    "W4-LEDGER": "docs/audit/COVERAGE-LEDGER-SUMMARY.md",
+    "W4-SUMMARY": "docs/content/CONTENT-SUMMARY.json",
+    "W4-PUB": "docs/content/PUBLICATION-REVIEW.md",
+    "W6-E2E": "docs/evidence/E2E-TEST-REPORT.md",
+    "W7-DEPLOY": "docs/deployment/CLOUDFLARE-DEPLOY.md",
+    "W7-EXEC": "docs/evidence/EXECUTIVE-SUMMARY.md",
+    "W7-BUILD": "docs/evidence/BUILD-AND-DEPLOY-REPORT.md"
+  },
+  "concurrencyCap": {
+    "mode": "dynamic-swarm-scaling",
+    "targetActiveWorkersMin": 8,
+    "targetActiveWorkersMax": 12,
+    "mayExceedTargetIfAllowed": true,
+    "maxActiveWorkers": 12,
+    "previousFixedCap": 3,
+    "excludedFromTarget": [
+      "coordinator",
+      "monitor"
+    ],
+    "passiveMonitor": 1,
+    "hostCpuCores": 10,
+    "hostRamGiB": 16,
+    "localHeavyToolMaxConcurrent": 2
+  },
+  "schedulingPolicy": {
+    "policyId": "ADR-007",
+    "mode": "dependency-aware",
+    "lockstepWaveBarriers": false,
+    "updatedByDirective": "2026-12-08",
+    "cloudImplementationWorkers": {
+      "targetMin": 8,
+      "targetMax": 12,
+      "burstAboveMaxAllowed": true,
+      "burstConditions": "Allowed when independent disjoint-ownership tasks exist and platform, quota, and coordination efficiency permit.",
+      "excludedRoles": [
+        "coordinator",
+        "monitor"
+      ]
+    },
+    "localHeavyToolThrottling": {
+      "hostProfile": "Apple M1 Pro (10 CPU cores, 16 GiB unified RAM, macOS 26.0.1)",
+      "targetHostRamCeilingGiB": 12,
+      "maxConcurrentHeavyJobs": 2,
+      "visionOcrMaxConcurrent": 1,
+      "highDpiPdfRenderMaxConcurrent": 2,
+      "playwrightBrowserMaxConcurrent": 2,
+      "viteProductionBuildMaxConcurrent": 2
+    },
+    "invariantsUnchanged": [
+      "strict-disjoint-file-ownership",
+      "git-checkpoint-hygiene",
+      "three-subject-scope",
+      "four-tier-answer-verification",
+      "release-gates-G0-to-G6"
+    ],
+    "stateSyncNote": "Finalized under W7-FINAL-DOCS (#124) syncing #125 (W7-PDF-SHOT: 19 PNGs incl. live PDF.js canvas + 16b prod gate) and #126 (W7-FINAL-PARITY: 59 PASS_E2E + 19 PASS_UNIT / 95 in-scope) alongside CONTENT-SUMMARY.json, CONTENT-AUDIT-SUMMARY.md, COVERAGE-LEDGER-SUMMARY.md, E2E-TEST-REPORT.md, and live read-only wrangler/DB-Studio/mtime checks."
+  },
+  "nextExecutableTask": "W8-HANDOVER-ZIP",
+  "lastCheckpointCommit": null,
+  "releaseGates": {
+    "G0": "PASS",
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "PASS",
+    "G6": "BLOCKED_AWAITING_AUTHORIZATION"
+  },
+  "finalStatus": "EXAM_STUDIO_V1_0_0_PRODUCTION_READY_AWAITING_AUTHORIZATION",
+  "updatedAt": "2026-12-08T22:16:02Z"
+}

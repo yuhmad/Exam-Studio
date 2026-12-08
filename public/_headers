@@ -1,0 +1,28 @@
+# Cloudflare Workers Static Assets — Security & Caching Headers
+# Copied automatically from public/_headers -> dist/_headers during `vite build`.
+# Reference: https://developers.cloudflare.com/workers/static-assets/headers/
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
+  # Optional strict CSP: compute SHA-256 hash of the inline zero-FOUC theme bootstrap script
+  # in index.html and replace <R2_ORIGIN> before enabling:
+  # Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-<THEME_SCRIPT_HASH>'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' <R2_ORIGIN> blob: data:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/favicon.svg
+  Cache-Control: public, max-age=86400
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/figures/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/packs/*
+  Cache-Control: public, max-age=300, must-revalidate

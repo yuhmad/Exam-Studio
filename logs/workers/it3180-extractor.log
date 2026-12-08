@@ -1,0 +1,73 @@
+[2026-12-09] Worker: it3180-extractor | Task: EXT-IT3180 (#12, updated by #17)
+Workspace: /Users/huy/Documents/Web ôn thi/Exam Web (APFS NFD detected on 24 paths inside CNPM IT3180/)
+Source dir: CNPM IT3180/ — STRICTLY READ-ONLY (before/after snapshot byte-identical, readOnlyVerified=True)
+
+## Commands Run
+1. Directory inventory & SHA-256 audit via `/opt/anaconda3/bin/python3` (`PyMuPDF 1.28.0` / `fitz`, `Pillow 10.3.0`).
+2. Cross-check against `docs/audit/SOURCE-INVENTORY.json` (83 canonical `it3180-mat-001`..`083` IDs + 3 near-dup groups).
+3. Visual answer marker probe on all 23 unique non-slide PDFs (span RGB colors, vector fill drawings, PDF annotations, PUA icon font glyphs, raster RGB layers).
+4. `/opt/anaconda3/bin/python3 scripts/extract_it3180.py` (base extraction — verified all 83 PDFs, caught 2 AMC edge cases in `it3180-mat-076`: adjacent letter double-match on p.2 and continuation bubble-sheet grid on p.15).
+5. `/opt/anaconda3/bin/python3 scripts/extract_it3180.py --extract-figures` (post-fix + inline figure extraction including `it3180-mat-072`).
+6. Verification scripts confirming exact per-page AMC box 1:1 matching (`076`: 94/94, `080`: 54/54), `064 ∪ 061` weekly quiz union (69/69 unique Quiz IDs), figure metadata cleanliness, and zero raw PII leakage.
+
+## Files Written (strictly within assigned ownership)
+- `scripts/extract_it3180.py` (single-threaded read-only extractor with layout-aware reading order, visual answer marker annotations, PII redaction, optional Swift Vision OCR hook, and figure extractor)
+- `.work/it3180/catalog.json` (82 unique SHA-256 files + 1 exact dup alias `it3180-mat-069` -> `it3180-mat-060`, all 83 files indexed)
+- `.work/it3180/texts/*.txt` (82 page-delimited text files, `2,626` unique pages, `1,477,492` chars)
+- `.work/it3180/answer-markers.json` (visual markers across 14 PDFs)
+- `.work/it3180/scanned-pages.json` (243 non-slide `<40` char pages across 12 unique PDFs; 221 excl. recompressed `073`; 4 slide pages `<40` chars)
+- `.work/it3180/figures-index.json` (metadata + context snippets for 137 extracted diagram PNGs)
+- `.work/it3180/outline.md` (complete 9-chapter syllabus + all 24 quiz/exam/key files + reliability/dedup/OCR guidance)
+- `public/figures/it3180/it3180-fig-*.png` (137 deduplicated PNGs, 8.25 MB total)
+- `logs/workers/it3180-extractor.log` (this log)
+
+## Key Extraction Findings
+- Format: ALL 83 files are `.pdf` (0 `.docx`/`.pptx`/`.xlsx`/`.zip`).
+- Dedup: 82 unique SHA-256 + 1 exact dup (`it3180-mat-069` == `it3180-mat-060`).
+- Subfolders: `Slide/` (59), `Đề thi/` (19), `Tổng hợp quiz/` (4), root (1).
+- MAJOR ANSWER-KEY DISCOVERY:
+  - `it3180-mat-080` (`đề mẫu kì 20252.pdf`, `A-32`): **54/54** solid-black AMC LaTeX option boxes (`0` mismatches) — upgraded from inventory `NONE`!
+  - `it3180-mat-076` (`ôn tập trắc nghiệm.pdf`, `IT4082E`): **94/94** solid-black AMC LaTeX option boxes (`0` mismatches).
+  - `it3180-mat-071` (`quiz 100 câu.pdf`): Part 1 (p.1–48, `100/100 Correct`) recovered **105** gray vector `[MARKED:selected_radio]` dots; Part 2 (p.49–103, `97/100`) is full-page RGB raster PNG with OCR text layer.
+  - `it3180-mat-064` (455 Qs, 63 quizzes) ∪ `it3180-mat-061` (385 Qs, 59 quizzes) = **69/69** weekly Moodle quizzes in 100% searchable text with `The correct answer is:` embedded (53 shared IDs; `064` covers Ch.1/Ch.3/Ch.4-end, `061` covers `0901–0906`!).
+  - `it3180-mat-082` (19 `red_prefix`), `083` (80 `red_prefix`, 31 `red`), `081` (99 `red_prefix`, 31 `red` — preserves both halves!), `065` (19 `red_prefix` — drops p.5–6 red marks): student `#ff0000` provisional marks.
+  - `it3180-mat-067` (45 Qs, `cuối kì 20221`): 44 blue radio picks + 13 red Ink annotations (`ungraded, results hidden` -> UNVERIFIED).
+  - `it3180-mat-072` (`quiz cô Mai Anh`, p.1–12 scored 10/50): 32 green `[MARKED:forms_check]`, 20 red `[MARKED:forms_cross]`, 27 `[MARKED:selected_radio]`.
+- PII Redaction (counts only; zero raw PII written): `4` student emails (`072`: 1, `078`: 3), `86` MS Forms URL tokens (`071`), `697` Moodle attempt IDs (`060`: 12, `061`: 159, `063`: 20, `064`: 253, `073`: 253).
+- Vision OCR: SKIPPED per coordinator directive #17 (`@source-auditor` runs sequential Apple Vision OCR into `.work/ocr/`).
+
+## Blockers
+- None.
+
+---
+[2026-12-09] Worker: it3180-extractor | Task: W3-IT3180-THEORY (#40)
+
+## Files Written (strictly within assigned ownership)
+- `public/packs/it3180/chapters.json` (published FIRST for `@ui-ux` & `@it3180-lms`, announced in #47; 9 chapters `it3180-ch-01`..`09` matching official BDP-ELearning `C1`–`C9`, 23 deterministic `it3180-tp-*` topics, 100% examWeightPercent sum)
+- `public/packs/it3180/lessons.json` (16 lessons `it3180-les-01`..`16`, 188,550 bytes, 18 embedded real diagram figures, `selfCheckQuestionIds: []`)
+- `public/packs/it3180/cheatsheets.json` (3 printable exam cheat sheets, 16 groups, 39 entries, 46,498 bytes)
+- `public/packs/it3180/flashcards.json` (81 flashcards = 9 per chapter × 9 chapters, 63,891 bytes: `CONCEPT` 23, `CONFUSABLE` 25, `TERM` 16, `DIAGRAM` 10, `FORMULA` 7)
+- `scripts/build_it3180_theory.py` (generator with embedded Python assertions verifying CPM 10-task forward/backward pass, effort `7.5*C/P`, PERT 3-point, Risk Exposure, McCabe Cyclomatic `V(G)`, `giamgia()`, `kq(qt, ck)`, BVA `4n+1`/`6n+1`, and Math-Physics EP boundaries)
+
+## Verification Evidence (all exit 0)
+- `python3 scripts/build_it3180_theory.py`: exit 0, all numeric & ID cross-reference assertions passed.
+- Live Zod validation (`node --experimental-strip-types`, `ChapterSchema`, `LessonSchema`, `CheatSheetSchema`, `FlashcardSchema` + `validateSubjectPackIntegrity()`): **PASS** (`0` integrity issues, `0` duplicate IDs).
+- `sourceRefs` bounds check vs `public/packs/it3180/materials.json`: **357 / 357** refs verified (`materialId` exists, `1 <= pdfPage <= pageCount`).
+- `figureRefs` on-disk check under `public/`: **32 / 32** PNG paths exist (`18` in lessons + `4` in cheatsheets + `10` in flashcards).
+- Strict KaTeX compilation (`katex.renderToString(..., { throwOnError: true })`, single-quoted heredoc): **331 / 331** expressions valid (`55` bare formula/var + `6` display `$$` + `270` inline `$`, `0` errors, `0` unmatched `$`).
+- Hygiene: `0` ASCII control chars (`\x00-\x08, \x0b, \x0c, \x0e-\x1f`), `0` raw PII emails, `0` staged/committed files, `CNPM IT3180/` untouched.
+
+## Blockers
+- None.
+
+---
+[2026-12-09] Worker: it3180-extractor | Task: W4-IT3180-SELFCHECK (#101)
+
+## Changes (strictly owned paths only)
+- `scripts/build_it3180_theory.py`: added canonical `LESSON_SELF_CHECK_IDS` (48 unique `VERIFIED` IDs from `.work/it3180/merge-report.json`, 3 per lesson × 16 lessons), strict cross-check assertions vs `public/packs/it3180/questions.json` (existence, `VERIFIED` status, exact `chapterId` & `topicId`, zero duplicates across lessons), and `--lessons-only` CLI flag so regeneration preserves all 48 links without touching unrelated shards.
+- `public/packs/it3180/lessons.json`: regenerated via `--lessons-only` (`189,862` bytes, `16` lessons, `48` unique `VERIFIED` `selfCheckQuestionIds`, incl. `single_choice`, `multiple_choice` `it3180-q-f71-019`, `true_false` `it3180-q-lms-268`, and figure question `it3180-q-m63-019`).
+- Untouched: `questions.json`, `exams.json`, `manifest.json`, `chapters.json`, `cheatsheets.json`, `flashcards.json`, `materials.json`.
+
+## Verification Evidence
+- `/opt/anaconda3/bin/python3 scripts/build_it3180_theory.py --lessons-only` → exit `0` (`lessons=16 (189,862B, diagrams=18, selfCheckIds=48 VERIFIED)`).
+- `node scripts/validate-content.mjs --subject it3180` → exit `0` (`PASS — 0 error(s), 0 warning(s), 0 broken source link(s), 0 exam contamination(s)`; `723` Q / `683` VER / `11` PROV / `6` CONF / `23` UNVER / `0` Gen / `13/4/0` exams / `16` lessons / `81` cards / `3` sheets / `83` mats).

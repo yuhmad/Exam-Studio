@@ -1,0 +1,73 @@
+# Worker Log — `it3180-lms` (`Task W3-IT3180-EXAMS-B`)
+- **Timestamp:** `2026-12-09T04:35:00+07:00` (`2026-12-08T21:35:00Z`)
+- **Workspace:** `/Users/huy/Documents/Web ôn thi/Exam Web` (APFS NFD handled safely via NFC normalization for IDs/matching and original OS paths for disk reads)
+- **Strict File Ownership Verified (4 files written only, 0 `git add`/`commit`, 3 source folders strictly read-only):**
+  1. `scripts/build_it3180_lms_b.py`
+  2. `.work/it3180/batch-lms-quizzes.json` (`2,648,507` chars / `~2.9 MB`)
+  3. `.work/it3180/batch-lms-exam-defs.json` (`15,120` chars / `~15 KB`, `10` `OriginalExam` objects of `sourceType: "ORIGINAL_QUIZ"`)
+  4. `logs/workers/it3180-lms.log`
+  - Did **NOT** touch `batch-official-exams.json`, `public/packs/it3180/*.json`, `public/figures/it3180/*`, or `CNPM IT3180/`.
+
+---
+
+## 1. Exact Extraction & Deduplication Counts
+
+### Raw Source Questions Parsed (`grandRawTotal = 975`)
+- `it3180-mat-064` (`BL-IT3180`, 275p, 63 quizzes in text): **455** raw Qs
+- `it3180-mat-061` (`BL-IT4082`, 254p, 59 quizzes in text): **390** raw Qs (`385` `[Question N]` + `5` unbracketed `Question N`)
+- Weekly LMS union raw total (`064 + 061`): **845** raw Qs covering **69/69 unique weekly quizzes** (`10` only in `064`: `0102–0104`, `Kết thúc C1`, `0301–0304`, `Kết thúc C3`, `Kết thúc C4`; `6` only in `061`: `0901–0906`; `53` shared in both)
+- `it3180-mat-071` Section A (`20231 - Ôn tập tổng hợp`, MS Forms p.1–48, `100/100 Correct 1/1 Points`): **100** raw MCQ Qs (`Q1–Q100`, 0 missing!) + **5 skipped open-ended essays** (`Q101–Q105`, p.45–48)
+- `it3180-mat-060` (`BL-IT4082` Kiểm tra giữa kỳ 20242, 12p, `30/30` key): **30** raw Qs (supplementary pool — **no standalone midterm exam mode created**)
+- **Skipped duplicate files:**
+  - `it3180-mat-073` (iLovePDF re-compressed near-dup of `it3180-mat-064`)
+  - `it3180-mat-069` (exact SHA-256 duplicate of `it3180-mat-060`)
+  - `it3180-mat-071` p.49–103 (rasterized second attempt outside Section A scope)
+
+### Deduplicated Canonical Questions (`totalCanonicalQuestions = 502`)
+*(Dedup key = `(norm_stem, sorted_norm_option_texts_or_figureIds, sorted_stem_figureIds)` — prevents false merging of generic stems like "Hãy lựa chọn phát biểu đúng cho biểu đồ sau đây" across different diagrams!)*
+- **Weekly LMS union (`it3180-q-lms-001`..`386`):** **386** unique canonical questions
+  - Present in BOTH `mat-064` & `mat-061` (preserving BOTH `sourceRefs`!): **283**
+  - Only in `mat-064`: **66**
+  - Only in `mat-061`: **37**
+  - Merged `2` buggy duplicate-image upload instances of `Quiz 0608` Q4 (`mat-064` p.126 / `mat-061` p.109) into clean canonical `it3180-q-lms-190` (`Quiz Kết thúc chương 6` Q11, `mat-064` p.136 / `mat-061` p.119)
+- **MS Forms 20231 (`it3180-q-f71-*`):** **100** in `it3180-exam-20231-forms100.questionOrder` (**97** new unique + **3** exact overlaps merged into canonical `it3180-q-lms-*` with preserved `sourceRefs` & `originalExamRefs`)
+- **Midterm supplementary (`it3180-q-m60-*`):** **30** total raw (**19** new unique tagged `ORIGINAL_OTHER_SOURCE` + `midterm-supplementary`, **11** exact overlaps merged into existing canonical questions adding `mat-060` `sourceRef` + `midterm-supplementary` tag)
+
+### Breakdown by Type, SourceType, Verification & Chapter
+- **Question types (all 502):**
+  - `single_choice`: **436** (`LMS: 325`)
+  - `multiple_choice`: **39** (`LMS: 34`, `f71: 5`, incl. 4 Moodle `Select one:` with multiple 100%-credit keys normalized to `multiple_choice`; DP/backtracking exact matcher safe for commas inside option text!)
+  - `true_false`: **27** (`LMS: 27`, incl. both Moodle native `True/False` `'True'.`/`'False'.` and 2-option `Đúng/Sai`)
+- **Source types:** `ORIGINAL_QUIZ`: **483** | `ORIGINAL_OTHER_SOURCE`: **19** (`midterm-supplementary`)
+- **Verification statuses:**
+  - `VERIFIED`: **486** (`485` `EMBEDDED_LMS_KEY` + `1` `LECTURER_SLIDE_PROOF` for `Quiz 0803` Q4 / `Kết thúc C8` Q8/Q12 *Check-list tái cấu trúc mã nguồn* verified against official slide `C8.3` `it3180-mat-042` p.10 + Moodle `[Incorrect]` elimination on all 3 other options!)
+  - `PROVISIONAL`: **0**
+  - `CONFLICTING`: **1** (`it3180-q-lms-188` — *"Trong sơ đồ use-case của UML, một usecase A bao gồm (includes) một usecase B có nghĩa là:"*: Moodle LMS `mat-064/061/060` embedded key `"B không thể được thực hiện mà không có A"` **contradicts** official 20252 AMC sample final `it3180-mat-080` Q8 `C: 3 và 6`, `it3180-mat-076` Q51, and official slide `C6.5` `it3180-mat-027` p.24 `"Hành vi của B luôn phải được chèn vào hành vi của A"`; recorded with `competingAnswers.length = 2` and `correctOptionIds = []`!)
+  - `UNVERIFIED`: **15** (`it3180-mat-071` Section A visual questions missing figures: `Q6, Q9` uncropped in `public/figures/it3180/` + `Q12, Q23, Q36, Q37, Q52, Q54, Q59, Q68, Q79, Q81, Q85, Q90, Q100` unloaded/0 images in source PDF; `Q59` 2×2 grid right-column vector dot `[318.7, 452.3]` noted transparently in `verificationNotes`, `correctOptionIds = []` so zero auto-grading on missing diagrams!)
+- **Chapters (`it3180-ch-01`..`09` matched to live `public/packs/it3180/chapters.json` & `lessons.json`):**
+  - `ch-01`: 24 | `ch-02`: 42 | `ch-03`: 53 | `ch-04`: 31 | `ch-05`: 54 | `ch-06`: 91 | `ch-07`: 87 | `ch-08`: 36 | `ch-09`: 84 (sum = **502**)
+- **Figures attached:** **38** questions using **41** unique existing PNGs under `public/figures/it3180/` (matched via PyMuPDF vertical y-interval ownership + image SHA-256; all 4 image-option Moodle questions `p115`, `p125`, `p136`, `p174` matched via SHA-256 of the 5th answer image under `The correct answer is:`). Visual-ref Moodle questions without figure: **0**.
+- **Skipped non-MCQ:** **5** (`it3180-mat-071` Q101–Q105 open-ended essays on p.45–48; `0` Moodle drag-drop/matching/fill-in-blank).
+- **`OriginalExam` defs (`.work/it3180/batch-lms-exam-defs.json`, all `sourceType: "ORIGINAL_QUIZ"`):** **10**
+  - `it3180-exam-20231-forms100` (100 Qs, `PARTIAL`, `PARTIAL_KEY`: 85 `VERIFIED` + 15 `UNVERIFIED`)
+  - `it3180-exam-20242-lms-ch01`..`ch09` (`20, 20, 20, 19, 20, 21, 20, 20, 20` Qs; C4 had 1 Moodle random-draw duplicate pair -> 19 unique; C6 includes 1 extra `mat-061` variant -> 21 unique, `MIXED` due to `it3180-q-lms-188`).
+
+---
+
+## 2. Special Edge Cases Resolved
+1. **Inline `Hide sidebars` prefix** (`mat-064` p.265 `Quiz Pr09` Q3): stripped before matching `a.`.
+2. **Floating Cambria Math baseline symbols** (`∧` / `∨` in `Kết thúc C6` Q16, `mat-064` p.140 / `mat-061` p.123): re-attached cleanly and formatted with KaTeX (`$X$`, `$Y$`, `$X \lor Y$`, `$X \land Y$`).
+3. **Quiz 0608 Q4 duplicate-image author bug (`p126-01` solid arrow without `«include»` uploaded twice):** visually verified `it3180-fig-m64-p126-01.png` vs `it3180-fig-m64-p136-01.png`; canonicalized using the clean 4-diagram `Kết thúc C6` Q11 (`it3180-fig-m64-p136-01` dashed `«include»`) and logged bug in `dedupStats.parseIssues` + `verificationNotes`.
+4. **Source PDF dropped HTML symbol (`mat-064` p.114 Q2 `"mà không có"`, p.123 Q1 `"của. ... thực hiện."`):** kept verbatim without fabrication, flagged in `verificationNotes` and `dedupStats.parseIssues`.
+5. **Anti-shuffle (`REG-016`) & Anti-spoiler (`REG-015`):** set `disableOptionShuffle: true` on all `true_false`, image-option, option-grid, and positional-option (*"Tất cả các đáp án"*, *"Không có lựa chọn nào đúng"*, etc.) questions; 0 hardcoded letter references; 3 ascending non-spoiling hints (`level: 1->2->3`) on every question.
+6. **MS Forms `mat-071` p.1–48 alignment:** parsed directly from PyMuPDF vector control coordinates (14.2pt white unselected vs 15.0pt `#bdbdbd` gray selected, vertically centered on wrapped option blocks, `gap <= 10pt`) — recovered all **100/100** cleanly without interleaving wrapped lines.
+
+---
+
+## 3. Verification Commands & Fresh Evidence
+1. `/opt/anaconda3/bin/python3 scripts/build_it3180_lms_b.py` → **exit 0** (`BUILD SUCCESS`, `PII leaks: 0 | REG-016 refs: 0`).
+2. `node --experimental-strip-types -e '...'` (live Zod `QuestionSchema`, `OriginalExamSchema`, `SharedContextSchema` + `materials.json` page bounds + `chapters.json` topic membership + `lessons.json` `relatedLessonIds` + `public/figures/` disk check + duplicate option check + `katex.renderToString(..., { throwOnError: true })`) → **exit 0**:
+   - `FINAL_ZOD_OK: questions=502 exams=10 contexts=0 conflicts=1 qErrs=0 eErrs=0 refErrs=0 lesErrs=0 figErrs=0 dupOptErrs=0 katexExprs=134 katexErrs=0`
+3. `rg -n` PII & URL scan (emails, `attempt=`, `lms.hust.edu.vn`, `forms.office.com`, 8-digit MSSV `20[12]\d{5}`) on both emitted JSON files → **`RG_PII_CLEAN`** (0 hits).
+4. `git status --short "CNPM IT3180" "ML&DM IT3190" "PTTKHT IT3120"` → **empty** (source directories untouched).
+5. Spot-check & anomaly scan (empty options, leaked `[MARKED:]`/`The correct answer`/`Attempt review`/`Hide sidebars`, duplicate option texts, hint-1 anti-spoiler) → **0 anomalies**.

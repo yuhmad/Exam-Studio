@@ -1,0 +1,227 @@
+[2026-12-08T20:22:33Z] START Task W0-ENV (worker: env-architect)
+Workspace: /Users/huy/Documents/Web ôn thi/Exam Web (APFS NFD detected on 'ôn')
+
+1. Environment & Toolchain Audit (read-only)
+   - OS/HW: macOS 26.0.1 (Build 25A362), arm64, Apple M1 Pro (10c/10c), 16 GiB RAM (17,179,869,184 B), 387 GiB free / 926 GiB total.
+   - Runtimes/CLI: node v24.22.3, npm 11.19.1, git 2.50.1, brew 7.0.20, swift 6.2, clang 17.0.0, textutil, zip 3.0, shasum 6.02, rg, jq, gh 2.105.0, agy-fast CLI present.
+   - Missing on PATH: pnpm, yarn, wrangler, cf, cloudflared, pdftotext, pdfinfo, tesseract, gs, qpdf, pandoc, soffice.
+   - Conda/Python:
+     * /opt/miniconda3/bin/python3 (3.14.7, active base): no PDF libs.
+     * /opt/anaconda3/bin/python3 (3.12.4): PyMuPDF 1.28.0 (fitz / MuPDF 1.29.0), Pillow 10.3.0, openpyxl, lxml, bs4 INSTALLED.
+     * /opt/anaconda3/envs/course/bin/python3 (3.8.20): PIL, bs4.
+     * /usr/bin/python3 (3.9.6): stdlib only.
+   - Swift native checks: PDFKit OK; Vision VNRecognizeTextRequest (.accurate) OK with Vietnamese locale code 'vi-VT' (30 supported locales).
+   - Browsers (/Applications): Google Chrome, Firefox, Safari.
+   - Playwright cache (~/Library/Caches/ms-playwright): chromium-1255, chromium_headless_shell-1255, firefox-1532/1578, webkit-2311/2388/2395, ffmpeg-1011/1013.
+   - Raw source dirs (read-only count/stat, untouched): 141 non-.DS_Store files (~245M total: CNPM IT3180 83/150M, ML&DM IT3190 20/55M, PTTKHT IT3120 38/40M); largest file 19,509,025 B (18.61 MiB, < 25 MiB).
+
+2. GitHub & Cloudflare Readiness (secrets redacted / presence only)
+   - gh auth status: logged in to github.com as StayCooI (keyring, active=true, https, scopes: gist, read:org, repo, workflow, token: [REDACTED]). No remote created, no push.
+   - Cloudflare env vars: CLOUDFLARE_API_TOKEN=NOT_SET, CLOUDFLARE_ACCOUNT_ID=NOT_SET, CLOUDFLARE_EMAIL=NOT_SET, CLOUDFLARE_API_KEY=NOT_SET, CF_API_TOKEN=NOT_SET, CF_ACCOUNT_ID=NOT_SET, R2_ACCESS_KEY_ID=NOT_SET, R2_SECRET_ACCESS_KEY=NOT_SET.
+   - Wrangler config dirs (ls only, unread): ~/.wrangler, ~/Library/Preferences/.wrangler, ~/.config/.wrangler -> all NOT_FOUND.
+   - Local Cloudflare plugin skills read: wrangler/SKILL.md, frameworks-on-cloudflare/SKILL.md, workers-best-practices/SKILL.md, cf-cli/SKILL.md (lines 1-60).
+   - Web check (2026-12-08, developers.cloudflare.com): Workers Static Assets 25 MiB/file, 20k files (Free) / 100k (Paid), unbilled static asset requests, dynamic 100k req/day (Free), SPA not_found_handling="single-page-application"; R2 free tier 10 GB-month, 1M Class A, 10M Class B, zero egress, payment card REQUIRED to enable R2. Marked for live re-check before Wave 8.
+
+3. Owned Files Written (10 files)
+   - .gitignore
+   - AGENTS.md
+   - PROJECT_CONTRACT.md
+   - docs/MASTER-PLAN.md
+   - docs/PROGRESS.md
+   - docs/DECISIONS.md
+   - docs/RISK-REGISTER.md
+   - docs/project-state.json
+   - docs/audit/ENVIRONMENT-AND-CLOUDFLARE-AUDIT.md
+   - logs/workers/env-architect.log
+
+4. Verification
+   - git init -b main executed AFTER creating .gitignore (branch=main, staged_files=0, 0 commits).
+   - git check-ignore -v & git status --short --ignored=matching confirmed CNPM IT3180/, ML&DM IT3190/, PTTKHT IT3120/, .env, .env.local, *.zip, logs/tmp/, public/materials-local/, .wrangler/, node_modules/, dist/ ignored; all 10 owned files + .env.example not ignored.
+   - python3 -m json.tool docs/project-state.json -> VALID JSON (exit 0).
+   - Secret & personal email regex scan across owned files -> CLEAN.
+   - Source material dirs & DB Studio dirs: ZERO writes/modifications.
+
+[2026-12-08T20:32:00Z] DONE Task W0-ENV
+
+---
+[2026-12-08T20:43:06Z] START Task W1-SCAFFOLD (worker: env-architect)
+
+1. Installed Dependencies (PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund)
+   - Runtime: react@19.3.1, react-dom@19.3.1, react-router-dom@7.18.7, dexie@4.4.7, katex@0.19.1 (>=0.18.2, fixes GHSA-238p-pmpm-9mq7), pdfjs-dist@6.5.438 (upgraded from 5.7.284 after npm audit flagged GHSA-hq66-cqwq-w95j), zod@3.25.76 (^3.24 Zod v3 API for W1-CONTRACTS stability), lucide-react@1.89.0, @fontsource/{be-vietnam-pro,lora,jetbrains-mono}@5.3.1.
+   - Dev: vite@6.4.6, @vitejs/plugin-react@4.7.0, vitest@3.2.7, @vitest/ui@3.2.7, typescript@5.9.3, eslint@9.39.5, @eslint/js@9.39.5, typescript-eslint@8.75.0, eslint-plugin-react-hooks@5.2.0, eslint-plugin-react-refresh@0.4.26, globals@16.0.0, jsdom@26.1.0, fake-indexeddb@6.2.9, @testing-library/react@16.3.3, @testing-library/jest-dom@6.9.1 (pinned from deprecated 6.10.0), @types/{react@19.3.3,react-dom@19.3.0,katex@0.16.8,node@22.15.0}, @playwright/test@1.65.2, wrangler@4.172.0.
+   - Warnings noted:
+     * npm audit --omit=dev: 0 pdfjs-dist vulns after upgrading to 6.5.438; 1 remaining advisory GHSA-mrhx-c7xc-m3w5 on zod <4.6.6 (memory exhaustion on oversized constrained collections) — kept zod@3.25.76 per W1-CONTRACTS Zod v3 API requirement; mitigate via backup JSON size cap (<=10 MiB) prior to parse.
+     * npm 11.19 allowScripts notice for esbuild@0.25.12, esbuild@0.28.2, fsevents@2.3.3, workerd@1.20261207.1 (platform prebuilt binaries already functional: esbuild@0.25.12 & wrangler@4.172.0 verified).
+     * eslint@9.39.5 EOL deprecation warning (functional with react-hooks@5 / typescript-eslint@8).
+     * ~/Library/Caches/ms-playwright was absent at 20:50Z (present earlier at 20:22Z); playwright.config.ts auto-reuses cached ms-playwright chromium-* if present, else falls back to /Applications/Google Chrome.app (159.0.8154.59) with zero browser download.
+
+2. Owned Files Written (14 files)
+   - package.json, package-lock.json
+   - tsconfig.json, tsconfig.node.json
+   - vite.config.ts
+   - vitest.config.ts
+   - playwright.config.ts
+   - eslint.config.js
+   - wrangler.jsonc
+   - index.html
+   - .env.example
+   - public/favicon.svg
+   - scripts/check-css-tokens.mjs
+   - scripts/vite-local-materials.ts
+   - docs/architecture/ARCHITECTURE.md
+   - logs/workers/env-architect.log (updated)
+
+3. Verification Results
+   - pdfjs-dist worker verified: node_modules/pdfjs-dist/build/pdf.worker.min.mjs (1,271,915 B).
+   - npx --no-install wrangler --version -> 4.172.0.
+   - npx --no-install playwright --version -> 1.65.2; config loads cleanly.
+   - npx --no-install tsc -p tsconfig.node.json --noEmit -> exit 0.
+   - npm run typecheck (tsc --noEmit) -> exit 0.
+   - npx --no-install eslint eslint.config.js vite.config.ts vitest.config.ts playwright.config.ts scripts/vite-local-materials.ts scripts/check-css-tokens.mjs -> exit 0 (0 errors, 0 warnings).
+   - npm run check:tokens -> PASS: 57 refs (35 unique) across 3 CSS + 9 TS(X) files; Defined: 108 tokens.css + 0 scoped; Undefined: 0.
+   - In-memory HTTP smoke test of scripts/vite-local-materials.ts -> ALL 11 CHECKS PASSED (HEAD 200, Range 206 %PDF-, unsatisfiable Range 416, ?download=1 attachment, APFS NFD Vietnamese PDF via ID & NFC by-path, traversal %2e%2e -> 404, outside root -> 404, POST -> 405, missing ID -> 404, non-matching passthrough).
+   - wrangler.jsonc JSONC parse OK (name: exam-studio, compatibility_date: 2026-12-08, SPA fallback).
+   - No git add/commit executed; no raw material dirs or DB Studio touched; zero secrets leaked.
+
+[2026-12-08T20:52:00Z] DONE Task W1-SCAFFOLD
+
+---
+[2026-12-08T20:53:05Z] START Task W2-CORE-ENGINE (worker: env-architect)
+
+1. Owned Files Written (11 files: 10 created + log updated)
+   - src/core/engine/grading.ts: single_choice, multiple_choice (exact set match + partial diagnostic {matched, missed, extra}, zero fake partial official points), true_false; 4-tier verification contract (UNVERIFIED/CONFLICTING NEVER auto-graded or penalized; countsTowardOfficialScore=true ONLY for VERIFIED); separated scorecard + isSimulatedScale: true 10-point scale; REG-012 answerContractVersion staleness detectors.
+   - src/core/engine/mockExam.ts: buildMockExamFromOriginal (preserves order or deterministic seededShuffle, strips GENERATED_PRACTICE, transparent banner counts), buildCustomMockExam (strictly VERIFIED by default, optional includeProvisional, NEVER CONFLICTING/UNVERIFIED, supports chapterQuotas blueprint), createExamAttemptRecord (wall-clock deadlineAt), getExamCountdownState (reload-safe remainingSeconds, 5m/1m flags, shouldAutoSubmit), evaluateExamAttempt (ExamScoreSnapshot + chapterBreakdown + staleContractQuestionIds), compareExamAttempts (deltas).
+   - src/core/engine/roadmap.ts: generateStudyRoadmap (STANDARD / INTENSIVE, uses ONLY explicit daysRemaining or targetExamDate — NEVER fabricates exam dates or completion %, real PDF page links via materialRefs, checkpoint configs, strict completion from Dexie lessonProgress & questionProgress).
+   - src/core/engine/flashcards.ts: rateFlashcard (accepts AGAIN/HARD/GOOD/EASY & lowercase Dexie FlashcardRating, SM-2 ease clamped 1.3..3.5, NEW/LEARNING/REVIEW/MASTERED), buildFlashcardQueue (overdue weak > overdue regular > NEW > optional scheduled), summarizeFlashcardsByChapter.
+   - src/core/engine/filters.ts: multi-facet Practice Bank filtering (subjectId, chapterIds, topicIds, questionTypes, sourceTypes, examId, semester via OriginalExam, difficulties, verificationStatuses, progressFilter, hasFigureOnly, hasFormulaOnly, tags, Vietnamese diacritic-insensitive searchQuery via matchesVietnameseSearch) + cross-filtered computePracticeFacetCounts.
+   - src/core/engine/analytics.ts: computeSubjectAnalytics & computeCrossSubjectAnalytics (strictly real stats, neutral START_FRESH when untouched, evidence-based weak-topic/mistake/due-card/unread-priority recommendations, lastActiveSession resume metadata across all 3 subjects).
+   - src/core/engine/packLoader.ts: lazy /packs/<subjectId>/<shard>.json loader with Zod v3 validation, per-subject cache (abort-safe), createStaleAsyncGuard (REG-003), loadSubjectManifest, loadAllSubjectManifests, loadFullSubjectPack, resolveMaterialAccess (uses canonical material.materialId, LOCAL_ONLY -> IndexedDB, dev -> /local-materials/:materialId, prod -> R2 ONLY for APPROVED_PUBLIC|APPROVED_OPEN_LICENSE with configured VITE_MATERIALS_BASE_URL, fail-closed RESTRICTED otherwise).
+   - src/core/engine/index.ts: barrel export.
+   - tests/unit/engine.test.ts: 18 Vitest tests covering all 7 engine modules + SMOKE_PACK_IT3190.
+   - tests/unit/storage.test.ts: 7 Vitest tests using fake-indexeddb/auto (cross-subject reset isolation, optimistic revision locking + atomic mistake sync + double-submit rejection, single-subject scoped replace backup isolation, local-only customPdfs excluded from JSON backup + delete cleanup + missingCustomPdfs report, merge vs replace + REG-013 contract version preference, malformed/wrong-format/future-version/invalid-field rejection, >85% lowQuotaWarning).
+   - logs/workers/env-architect.log (updated).
+
+2. Gap Discovered (outside strict file ownership — NOT edited)
+   - src/storage/backup.ts (inspectBackupFile, owned by W1-CONTRACTS before #18 GHSA-mrhx-c7xc-m3w5 notice) does not yet enforce a >10 MiB byte-size guard prior to JSON.parse(). Reported to @coordinator for quick hardening patch alongside SettingsPage UI guard.
+
+3. Verification Evidence
+   - npx --no-install tsc --noEmit -> exit 0 (TSC_FULL_PROJECT_OK, 0 errors).
+   - ./node_modules/.bin/eslint --max-warnings=0 src/core/engine tests/unit/engine.test.ts tests/unit/storage.test.ts -> exit 0 (0 errors, 0 warnings).
+   - npx vitest run tests/unit/engine.test.ts tests/unit/storage.test.ts -> PASS (2 files, 25/25 tests passed: 18 engine + 7 storage, 1.32s).
+   - No git add/commit executed; staged=0; zero secrets; raw source dirs untouched.
+
+[2026-12-08T21:05:45Z] DONE Task W2-CORE-ENGINE
+
+---
+[2026-12-08T21:07:28Z] START Task W3-IT3120-THEORY + Backup Security Patch (worker: env-architect)
+
+1. Security Patch (GHSA-mrhx-c7xc-m3w5 mitigation):
+   - src/storage/backup.ts: exported MAX_BACKUP_PAYLOAD_BYTES = 10 * 1024 * 1024 (10 MiB), added 'PAYLOAD_TOO_LARGE' to BackupErrorCode, added parseBackupJson(rawJson) checking UTF-8 byte length (fast-fail on raw.length > 10 MiB before TextEncoder allocation) BEFORE JSON.parse(), wired into inspectBackupFile().
+   - tests/unit/storage.test.ts: added regression test asserting both ASCII (10 MiB + 1 B) and multi-byte UTF-8 (>10 MiB encoded, <10M UTF-16 code units) payloads fail with PAYLOAD_TOO_LARGE without calling JSON.parse (vi.spyOn(JSON, 'parse').not.toHaveBeenCalled()).
+   - Verified: npx vitest run tests/unit/storage.test.ts -> 8/8 PASS (153ms); eslint --max-warnings=0 src/storage/backup.ts tests/unit/storage.test.ts -> exit 0.
+
+2. IT3120 Theory Pack (strictly grounded in actual slide texts l00..l10, l06.1, object-oriented-modeling; ignored stale PPTX metadata titles):
+   - public/packs/it3120/chapters.json: 10 canonical chapters (it3120-ch-01..it3120-ch-10, weights sum = 100%), 19 topics (it3120-tp-*), linked to 14 lessons. Written FIRST and shared with @it3120-extractor (#70).
+   - public/packs/it3120/lessons.json: 14 rich Vietnamese OOAD/UML lessons (154,174 chars, 36 curated verified slide UML figures, full objectives/foundations/definitions/keyPoints/formulas[ROI,BEP,PV,NPV verified numerically]/examples/workedCalculations/comparisonTables/commonMistakes/mcqTraps/sourceRefs).
+   - public/packs/it3120/cheatsheets.json: 2 printable high-density cheat sheets (27 entries across 8 groups: UML 2.0 notations/arrows + formulas/BABOK/4+1/SOLID/UI/O-R Mapping).
+   - public/packs/it3120/flashcards.json: 80 flashcards (ch-01:7, ch-02:6, ch-03:6, ch-04:9, ch-05:10, ch-06:12, ch-07:7, ch-08:7, ch-09:6, ch-10:10; CONFUSABLE:32, CONCEPT:27, TERM:14, DIAGRAM:4, FORMULA:3).
+   - scripts/build_it3120_theory.py: deterministic generator with numeric ROI/BEP/NPV asserts and figure/page checks.
+
+3. Verification Evidence:
+   - py_compile + python3 scripts/build_it3120_theory.py -> exit 0.
+   - 331 sourceRefs verified within 1..pageCount against public/packs/it3120/materials.json; 41 unique figureRefs verified existing on disk under public/figures/it3120/.
+   - Hygiene checks: 0 control chars, 0 raw HTML tags, 0 zero-width chars, 0 raw emails/MSSV.
+   - Live Zod v3 parse (ChapterSchema[], LessonSchema[], CheatSheetSchema[], FlashcardSchema[]) -> PASS.
+   - Live KaTeX strict render (throwOnError: true) -> 54/54 expressions PASS.
+   - Live validateSubjectPackIntegrity() on all 4 shards + materials.json -> 0 issues.
+   - node scripts/validate-content.mjs --subject it3120 --allow-partial -> 0 errors on our 4 shards (only missing sibling-owned manifest/questions/exams/contexts.json).
+   - No git add/commit executed; staged=0; raw source dirs untouched.
+
+[2026-12-08T21:25:10Z] DONE Task W3-IT3120-THEORY
+
+---
+
+## Task `W4-IT3120-SELFCHECK` (Board `#90`, completed 2026-12-09 04:42 +07)
+
+### Strict File Ownership Written (3 files)
+- `scripts/build_it3120_theory.py`
+- `public/packs/it3120/lessons.json` (`177,120` B, sha256 `c7846feae0d4d63455f74bc2221c74275f8b97444cffe91ecc031048799fbf6a`)
+- `logs/workers/env-architect.log`
+
+Untouched sibling shards verified by mtime + SHA-256:
+- `public/packs/it3120/cheatsheets.json` (`1796765088`, `27,100` B, `d29f0c9c8132509eb7c5457112301e16b20b520ec5238ed971cd999d53a14322`)
+- `public/packs/it3120/flashcards.json` (`1796765088`, `62,645` B, `ef1db39421990a23349ddf969ba688d82464e9510874e05d1c5139c089dd465d`)
+
+### Changes Summary
+- Wired **28 unique `VERIFIED` `selfCheckQuestionIds`** (2 per lesson across all 14 lessons `it3120-les-01..14`) directly inside `scripts/build_it3120_theory.py` and regenerated only `public/packs/it3120/lessons.json` via new `--lessons-only` CLI flag.
+- Fixed stale module docstring count (`70` → `80` active-recall flashcards).
+- Added read-only cross-checks in `main()` (when `questions.json` exists): `len == 2` per lesson, global uniqueness, existence, `verificationStatus == "VERIFIED"`, and exact `chapterId == lesson.chapterId`.
+- **13/14 lessons** match `docs/content/VERIFICATION-REPORT-IT3120.md` §4 verbatim; **1 lesson swapped (`les-02`)** to stay chapter-accurate after `@it3120-extractor` `#98` (`W4-FIX-IT3120`) reclassified `it3120-q-ck242k3-007` → `ch-01` and `it3120-q-ck242k4-006` → `ch-04`:
+  - `it3120-les-02-feasibility-planning` (`ch-02`): `["it3120-q-ck251-009", "it3120-q-gen-001"]` (`ORIGINAL_FINAL_EXAM` UCP + `GENERATED_PRACTICE` Feasibility 3 dimensions, both `ch-02` / `it3120-tp-feasibility-planning` / `VERIFIED` and verified in `#88`).
+- Confirmed 0 banned IDs (`it3120-q-ck222a-013`, `it3120-q-ck222b-011`) and 0 misclassified IDs (`it3120-q-ck242k3-008`, `it3120-q-to242a-019`).
+- Breakdown: `26 ORIGINAL_FINAL_EXAM` + `1 ORIGINAL_QUIZ` (`to242a-017`) + `1 GENERATED_PRACTICE` (`gen-001`).
+
+### Mapping (14 lessons × 2 = 28 unique `VERIFIED` IDs)
+- `it3120-les-01-system-sdlc-rup` (`ch-01`): `["it3120-q-ck242k3-020", "it3120-q-ck242k4-020"]`
+- `it3120-les-02-feasibility-planning` (`ch-02`): `["it3120-q-ck251-009", "it3120-q-gen-001"]` *(updated per `#98`)*
+- `it3120-les-03-requirements-engineering` (`ch-03`): `["it3120-q-ck242k3-005", "it3120-q-ck242k4-005"]`
+- `it3120-les-04-business-activity-diagram` (`ch-04`): `["it3120-q-to242a-017", "it3120-q-ck242k3-006"]`
+- `it3120-les-05-use-case-modeling` (`ch-04`): `["it3120-q-ck242k4-001", "it3120-q-ck242k4-007"]`
+- `it3120-les-06-oo-class-fundamentals` (`ch-05`): `["it3120-q-ck242k3-002", "it3120-q-ck242k3-009"]`
+- `it3120-les-07-class-relationships-ad` (`ch-05`): `["it3120-q-ck242k4-002", "it3120-q-ck242k4-008"]`
+- `it3120-les-08-uc-structural-bce` (`ch-06`): `["it3120-q-ck242k3-003", "it3120-q-ck242k3-004"]`
+- `it3120-les-09-interaction-sequence-comm` (`ch-06`): `["it3120-q-ck242k3-010", "it3120-q-ck242k3-011"]`
+- `it3120-les-10-state-machine-diagram` (`ch-06`): `["it3120-q-ck232-002", "it3120-q-ck232-003"]`
+- `it3120-les-11-architecture-views-patterns` (`ch-07`): `["it3120-q-ck242k3-012", "it3120-q-ck242k3-013"]`
+- `it3120-les-12-system-design-solid-patterns` (`ch-08`): `["it3120-q-ck242k4-018", "it3120-q-ck251-001"]`
+- `it3120-les-13-ui-interface-design` (`ch-09`): `["it3120-q-ck242k3-016", "it3120-q-ck242k3-017"]`
+- `it3120-les-14-detailed-class-db-mapping` (`ch-10`): `["it3120-q-ck242k3-015", "it3120-q-ck242k4-014"]`
+
+### Verification Results (fresh, exit 0)
+- `/opt/anaconda3/bin/python3 -m py_compile scripts/build_it3120_theory.py` → exit `0`
+- `/opt/anaconda3/bin/python3 scripts/build_it3120_theory.py --lessons-only` → `OK (--lessons-only): wrote 14 lessons (36 figures, 28 unique VERIFIED selfCheckQuestionIds).`
+- `node scripts/validate-content.mjs --subject it3120` → `PASS — 0 error(s), 0 warning(s), 0 broken source link(s), 0 exam contamination(s)` (`Q=322`, `L=14`, `E=18`, `VER=131`)
+- `node scripts/audit_content_quality.mjs --subject it3120` → `ERROR=0 | WARN=0 | INFO=3 | KaTeX=70 (err=0)`
+- `EXAM_ALLOW_PARTIAL=1 npx vitest run tests/unit/content-integrity.test.ts` → `15 passed | 7 skipped (22)` (`IT3120` 7/7 PASS including live Zod `SubjectPackSchema.safeParse` + `validateSubjectPackIntegrity()`)
+- Git hygiene: `staged=0`, `raw_dirs_dirty=0`, no commits.
+
+### Blockers
+- None.
+
+---
+
+## Task `W7-FINAL-DOCS` (Board `#124`, completed 2026-12-09 05:21 +07 / `2026-12-08T22:16:02Z`)
+
+### Strict File Ownership Written (6 files)
+- `docs/project-state.json` (`9,912` B)
+- `docs/PROGRESS.md` (`11,151` B)
+- `docs/RISK-REGISTER.md` (`9,010` B)
+- `docs/evidence/EXECUTIVE-SUMMARY.md` (`11,524` B)
+- `docs/evidence/BUILD-AND-DEPLOY-REPORT.md` (`10,936` B)
+- `logs/workers/env-architect.log`
+
+*(Strictly read-only on `src/`, `public/`, `dist/`, `README.md`, DB Studio repos, and 3 raw material dirs; `0` staged, `0` commits.)*
+
+### Status Protocol Recorded (§22)
+- Release Gates: `G0: PASS`, `G1: PASS`, `G2: PASS`, `G3: PASS`, `G4: PASS`, `G5: PASS`, **`G6: BLOCKED_AWAITING_AUTHORIZATION`**
+- `finalStatus`: **`EXAM_STUDIO_V1_0_0_PRODUCTION_READY_AWAITING_AUTHORIZATION`**
+- `deployment.productionUrl`: `null` (`liveDeployed: false`)
+- Synced post-`#125` (`W7-PDF-SHOT`: `19` PNGs total = `18` mandatory `4.02 MiB` + `16b-pdf-viewer-prod-gate.png`, `4.12 MiB`) and post-`#126` (`W7-FINAL-PARITY`: `59 PASS_E2E + 19 PASS_UNIT = 78/95` automated, `4` unverified E2E, `11` partial, `2` not started, `17` N/A) → `runningTasks: []`, `nextExecutableTask: "W8-HANDOVER-ZIP"`.
+
+### Live Read-Only Verification Results (exit `0` unless noted)
+- `npx wrangler deploy --dry-run` (`wrangler@4.172.0`): **PASS** — `Read 693 files from the assets directory .../dist` (`684` regular files + `9` dirs, `38,776,618` B = `36.98 MiB`, largest file `dist/packs/it3180/questions.json` `4,221,948` B = `4.03 MiB`, `0` raw PDF/Office docs), `Total Upload: 0.31 KiB / gzip: 0.22 KiB`, `No bindings found.`
+- DB Studio reference repos (matches Wave 0 baseline `#6`):
+  - `Database-exam-sql-lab`: `HEAD = 2d96c0e608ce6717ce74625c54851e766253d033` (`2d96c0e`), `status --short = 19 lines` (**UNCHANGED**)
+  - `Database-exam-main`: `HEAD = 2a723e264a9fc76184afbf26f89af119f6e8b5e8` (`2a723e2`), `status --short = 2 lines` (**UNCHANGED**)
+- 3 Raw source dirs newest mtime (`<= 2026-12-09T02:41:04+07:00`, **UNCHANGED**):
+  - `CNPM IT3180/`: `83` files (`150.05 MiB`), newest `2026-12-09T02:41:04+07:00`
+  - `ML&DM IT3190/`: `20` files (`55.13 MiB`), newest `2026-12-08T19:04:00+07:00`
+  - `PTTKHT IT3120/`: `38` files (`40.21 MiB`), newest `2026-12-08T19:52:00+07:00`
+- Cloudflare env presence (no values printed): `CLOUDFLARE_API_TOKEN=NOT_SET`, `CLOUDFLARE_ACCOUNT_ID=NOT_SET`, `CF_API_TOKEN=NOT_SET`, `CF_ACCOUNT_ID=NOT_SET`, `R2_ACCESS_KEY_ID=NOT_SET`, `R2_SECRET_ACCESS_KEY=NOT_SET`, `~/.wrangler=ABSENT`.
+- `gh auth status` (token redacted): `github.com` account `StayCooI`, `https`, scopes `gist, read:org, repo, workflow`, `0` remotes.
+- `npm audit --omit=dev --json` (exit `1`): `critical: 0, high: 1, moderate: 0, low: 0, info: 0` — `zod@3.25.76` (`GHSA-mrhx-c7xc-m3w5`, `<4.6.6`), mitigated by `MAX_BACKUP_PAYLOAD_BYTES = 10 MiB` (`src/storage/backup.ts:26`).
+- `/opt/anaconda3/bin/python3 -m json.tool docs/project-state.json` → `JSON_TOOL=OK`.
+- PII/secret & relative link scan on all 5 written files → `pii_secret_hits=0 broken_links=0`.
+- `node scripts/pack_handover.mjs --dry-run` → **PASS** (`55` files staged, `5.64 MiB` uncompressed, `OS junk skipped: 0`, `Missing req docs: 0`, `Policy violations: 0`, `18/18` mandatory screenshots present).
+- Git hygiene: `staged=0`, `raw_dirs_dirty=0`, unborn `HEAD` (`0` commits).
+- Note for Wave 8: re-run `node scripts/sync_readme_stats.mjs` so `README.md` picks up the finalized `docs/project-state.json` gates/status before `W8-HANDOVER-ZIP`.

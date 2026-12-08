@@ -1,0 +1,356 @@
+/* ==========================================================================
+   Exam Studio v1.0.0 — Design System Tokens (Ivory Light & Ivory Dark)
+   Adapted from DB Studio v1.0.0 editorial palette with distinct Exam Studio
+   Oxford Slate identity + WCAG AAA per-subject accents (IT3190/IT3180/IT3120).
+   Single source of truth — verified by `scripts/check-css-tokens.mjs`.
+   ========================================================================== */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Core Surfaces & Ink (Ivory Paper) */
+  --bg-canvas: #F5F4EF;
+  --bg-surface: #FFFEFB;
+  --bg-subtle: #EFECE3;
+  --bg-elevated: #FFFEFB;
+  --bg-code: #F1EFE7;
+
+  --text-primary: #242824;        /* 13.58:1 on #F5F4EF */
+  --text-secondary: #525851;      /* 7.05:1 on #FFFEFB */
+  --text-muted: #666B65;          /* 5.40:1 on #FFFEFB — fixes DB Studio 3.64:1 */
+
+  --border-default: #E2E3DA;
+  --border-subtle: #ECECE4;
+  --border-strong: #C9CBC0;
+
+  /* Global Brand Accent — Academic Oxford Slate (Hub / Settings / Guide) */
+  --accent: #264653;              /* #FFFEFB on #264653 = 9.99:1 */
+  --accent-hover: #1D3640;
+  --accent-fg: #FFFEFB;
+  --accent-text: #1E3A46;         /* 10.29:1 on #E6EFF2 */
+  --accent-tint: #E6EFF2;
+  --accent-border: #B2CBD4;
+
+  /* Named Subject Accent Tokens (usable on Multi-Subject Hub cards simultaneously) */
+  --subject-it3190-accent: #2E4A7D;
+  --subject-it3190-text: #263F6B;
+  --subject-it3190-tint: #E8EEF7;
+  --subject-it3190-border: #B4C4E0;
+
+  --subject-it3180-accent: #1F5E5B;
+  --subject-it3180-text: #184C4A;
+  --subject-it3180-tint: #E5F1F0;
+  --subject-it3180-border: #ABD0CE;
+
+  --subject-it3120-accent: #643B69;
+  --subject-it3120-text: #542F59;
+  --subject-it3120-tint: #F2EAF3;
+  --subject-it3120-border: #CFBAD2;
+
+  /* Semantic Status (high contrast >= 4.5:1 — never overwritten by subject accents) */
+  --success-fg: #185830;
+  --success-bg: #DCEFE2;
+  --success-border: #4D9668;
+
+  --error-fg: #8E1F19;
+  --error-bg: #FCE2DF;
+  --error-border: #D46A62;
+
+  --warning-fg: #7B4C08;
+  --warning-bg: #FBF0D4;
+  --warning-border: #D9A043;
+
+  --missed-fg: #92400E;
+  --missed-bg: #FEF0D9;
+  --missed-border: #D97706;
+
+  --flagged-fg: #8A4A05;
+  --flagged-bg: #FEF2D6;
+  --flagged-border: #D99226;
+
+  --blank-fg: #4B5563;
+  --blank-bg: #EEF0F3;
+  --blank-border: #B5BCC4;
+
+  --infra-fg: #334E68;
+  --infra-bg: #E8EEF4;
+  --infra-border: #627D98;
+
+  --info-fg: #344D7D;
+  --info-bg: #E6ECF8;
+  --info-border: #99AEDB;
+
+  /* 4-Tier Answer Verification Status Tokens */
+  --verify-verified-fg: #185830;
+  --verify-verified-bg: #DCEFE2;
+  --verify-verified-border: #4D9668;
+
+  --verify-provisional-fg: #7B4C08;
+  --verify-provisional-bg: #FBF0D4;
+  --verify-provisional-border: #D9A043;
+
+  --verify-conflicting-fg: #6B216E;   /* 8.61:1 on #F6E8F7 */
+  --verify-conflicting-bg: #F6E8F7;
+  --verify-conflicting-border: #B97ABC;
+
+  --verify-unverified-fg: #4B5563;
+  --verify-unverified-bg: #EEF0F3;
+  --verify-unverified-border: #B5BCC4;
+
+  /* Focus, Elevation & Diagram Paper Matte */
+  --focus-ring: #264653;
+  --backdrop: rgba(36, 40, 36, 0.30);
+  --shadow-sm: 0 1px 2px rgba(36, 40, 36, 0.05);
+  --shadow-overlay: 0 8px 24px rgba(36, 40, 36, 0.10);
+  --visual-paper-bg: #FAF8F3;
+  --visual-paper-border: #D5D2C6;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Core Surfaces & Ink (Warm Charcoal Ivory Dark) */
+  --bg-canvas: #151716;
+  --bg-surface: #1C1F1D;
+  --bg-subtle: #232724;
+  --bg-elevated: #202421;
+  --bg-code: #181B19;
+
+  --text-primary: #EDF0EB;        /* 15.66:1 on #151716 */
+  --text-secondary: #B0B9B2;      /* 8.26:1 on #1C1F1D */
+  --text-muted: #869189;          /* 5.09:1 on #1C1F1D */
+
+  --border-default: #2D332F;
+  --border-subtle: #252A27;
+  --border-strong: #3E4741;
+
+  /* Global Brand Accent — Oxford Slate (Dark) */
+  --accent: #285363;              /* #FFFEFB on #285363 = 8.30:1 */
+  --accent-hover: #33687C;
+  --accent-fg: #FFFEFB;
+  --accent-text: #89BFD2;         /* 8.27:1 on #1C1F1D */
+  --accent-tint: #1C2D33;         /* high contrast tint */
+  --accent-border: #3B6D80;
+
+  /* Named Subject Accent Tokens (Dark) */
+  --subject-it3190-accent: #304F87;
+  --subject-it3190-text: #95B4EB;
+  --subject-it3190-tint: #1D283B;
+  --subject-it3190-border: #4366A1;
+
+  --subject-it3180-accent: #22615E;
+  --subject-it3180-text: #7EC7C2;
+  --subject-it3180-tint: #1A2F2E;
+  --subject-it3180-border: #387B77;
+
+  --subject-it3120-accent: #663D6B;
+  --subject-it3120-text: #CFA0D5;
+  --subject-it3120-tint: #2E2030;
+  --subject-it3120-border: #7D5382;
+
+  /* Semantic Status (Ivory Dark >= 4.5:1) */
+  --success-fg: #6EE7A0;
+  --success-bg: rgba(34, 197, 94, 0.22);
+  --success-border: rgba(74, 222, 128, 0.65);
+
+  --error-fg: #FDA4AF;
+  --error-bg: rgba(239, 68, 68, 0.22);
+  --error-border: rgba(248, 113, 113, 0.65);
+
+  --warning-fg: #FCD34D;
+  --warning-bg: rgba(245, 158, 11, 0.20);
+  --warning-border: rgba(251, 191, 36, 0.60);
+
+  --missed-fg: #FDBA74;
+  --missed-bg: rgba(249, 115, 22, 0.22);
+  --missed-border: rgba(251, 146, 60, 0.65);
+
+  --flagged-fg: #FCD34D;
+  --flagged-bg: rgba(245, 158, 11, 0.22);
+  --flagged-border: rgba(251, 191, 36, 0.62);
+
+  --blank-fg: #CBD5E1;
+  --blank-bg: rgba(148, 163, 184, 0.16);
+  --blank-border: rgba(148, 163, 184, 0.45);
+
+  --infra-fg: #A3B8CC;
+  --infra-bg: rgba(100, 130, 160, 0.20);
+  --infra-border: rgba(148, 175, 204, 0.55);
+
+  --info-fg: #9EB1EA;
+  --info-bg: rgba(158, 177, 234, 0.16);
+  --info-border: rgba(158, 177, 234, 0.45);
+
+  /* 4-Tier Answer Verification Status Tokens (Dark) */
+  --verify-verified-fg: #6EE7A0;
+  --verify-verified-bg: rgba(34, 197, 94, 0.22);
+  --verify-verified-border: rgba(74, 222, 128, 0.65);
+
+  --verify-provisional-fg: #FCD34D;
+  --verify-provisional-bg: rgba(245, 158, 11, 0.20);
+  --verify-provisional-border: rgba(251, 191, 36, 0.60);
+
+  --verify-conflicting-fg: #E2A6E5;   /* 8.57:1 on #1C1F1D */
+  --verify-conflicting-bg: rgba(192, 112, 196, 0.20);
+  --verify-conflicting-border: rgba(226, 166, 229, 0.58);
+
+  --verify-unverified-fg: #CBD5E1;
+  --verify-unverified-bg: rgba(148, 163, 184, 0.16);
+  --verify-unverified-border: rgba(148, 163, 184, 0.45);
+
+  /* Focus, Elevation & Fixed Light Matte for Scanned/UML Figures */
+  --focus-ring: #89BFD2;
+  --backdrop: rgba(8, 10, 9, 0.68);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.46);
+  --visual-paper-bg: #FAF8F3;
+  --visual-paper-border: #D5D2C6;
+}
+
+/* ==========================================================================
+   Per-Subject Subtle Accent Overrides (WCAG AAA >= 7.0:1 verified)
+   Keep core Ivory surfaces identical; only accent chrome shifts per subject.
+   ========================================================================== */
+
+/* IT3190 — Machine Learning & Data Mining: Analytical Indigo */
+[data-subject='it3190'] {
+  --accent: #2E4A7D;
+  --accent-hover: #243B64;
+  --accent-fg: #FFFEFB;
+  --accent-text: #263F6B;
+  --accent-tint: #E8EEF7;
+  --accent-border: #B4C4E0;
+  --focus-ring: #2E4A7D;
+}
+
+[data-theme='dark'][data-subject='it3190'],
+[data-theme='dark'] [data-subject='it3190'] {
+  --accent: #304F87;
+  --accent-hover: #3B61A4;
+  --accent-fg: #FFFEFB;
+  --accent-text: #95B4EB;
+  --accent-tint: #1D283B;
+  --accent-border: #4366A1;
+  --focus-ring: #95B4EB;
+}
+
+/* IT3180 — Software Engineering (CNPM): Editorial Deep Teal */
+[data-subject='it3180'] {
+  --accent: #1F5E5B;
+  --accent-hover: #174947;
+  --accent-fg: #FFFEFB;
+  --accent-text: #184C4A;
+  --accent-tint: #E5F1F0;
+  --accent-border: #ABD0CE;
+  --focus-ring: #1F5E5B;
+}
+
+[data-theme='dark'][data-subject='it3180'],
+[data-theme='dark'] [data-subject='it3180'] {
+  --accent: #22615E;
+  --accent-hover: #2B7874;
+  --accent-fg: #FFFEFB;
+  --accent-text: #7EC7C2;
+  --accent-tint: #1A2F2E;
+  --accent-border: #387B77;
+  --focus-ring: #7EC7C2;
+}
+
+/* IT3120 — Systems Analysis & Design (PTTKHT): Muted Plum-Slate */
+[data-subject='it3120'] {
+  --accent: #643B69;
+  --accent-hover: #4F2E53;
+  --accent-fg: #FFFEFB;
+  --accent-text: #542F59;
+  --accent-tint: #F2EAF3;
+  --accent-border: #CFBAD2;
+  --focus-ring: #643B69;
+}
+
+[data-theme='dark'][data-subject='it3120'],
+[data-theme='dark'] [data-subject='it3120'] {
+  --accent: #663D6B;
+  --accent-hover: #7C4B82;
+  --accent-fg: #FFFEFB;
+  --accent-text: #CFA0D5;
+  --accent-tint: #2E2030;
+  --accent-border: #7D5382;
+  --focus-ring: #CFA0D5;
+}
+
+/* ==========================================================================
+   Typography, Scale, Spacing, Radii, Layout & Z-Index Tokens
+   ========================================================================== */
+
+:root {
+  /* Fonts (self-hosted via @fontsource) */
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Root scale & Type Ramp */
+  --root-font-size: 16px;
+  --text-xs: 0.75rem;       /* 12px */
+  --text-sm: 0.84375rem;    /* 13.5px */
+  --text-base: 0.96875rem;  /* 15.5px */
+  --text-lg: 1.125rem;      /* 18px */
+  --text-xl: 1.375rem;      /* 22px */
+  --text-2xl: 1.75rem;      /* 28px */
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 9999px;
+
+  /* Shell Dimensions */
+  --header-height: 56px;
+  --sidebar-width: 232px;
+  --sidebar-collapsed-width: 56px;
+  --mobile-nav-height: 56px;
+  --rail-width: 64px;
+  --content-max-width: 1120px;
+  --review-max-width: 1680px;
+  --touch-target-min: 40px;
+
+  /* Transitions */
+  --transition-fast: 110ms ease;
+  --transition-normal: 160ms ease;
+
+  /* Z-Index Layers */
+  --z-sticky: 20;
+  --z-topbar: 30;
+  --z-mobile-nav: 50;
+  --z-drawer: 70;
+  --z-modal: 100;
+  --z-lightbox: 120;
+}
+
+/* User font-size preferences */
+[data-font-size='sm'] {
+  --root-font-size: 14.5px;
+}
+
+[data-font-size='md'] {
+  --root-font-size: 16px;
+}
+
+[data-font-size='lg'] {
+  --root-font-size: 17.5px;
+}
+
+@media (max-width: 1180px) {
+  :root {
+    --sidebar-width: 204px;
+  }
+}

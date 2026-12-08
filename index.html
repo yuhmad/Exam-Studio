@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Exam Studio v1.0.0 — Ứng dụng ôn thi cuối kỳ trắc nghiệm cho IT3190 (Học máy & Khai phá dữ liệu), IT3180 (Công nghệ phần mềm), IT3120 (Phân tích & Thiết kế hệ thống)."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Exam Studio — Ôn thi cuối kỳ trắc nghiệm</title>
+    <script>
+      (function () {
+        try {
+          var key = 'exam-studio-theme';
+          var raw = window.localStorage.getItem(key);
+          var pref = raw === 'light' || raw === 'dark' || raw === 'system' ? raw : 'system';
+          var resolved =
+            pref === 'system'
+              ? window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+              : pref;
+          var root = document.documentElement;
+          root.setAttribute('data-theme', resolved);
+          root.style.colorScheme = resolved;
+        } catch (_err) {
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.style.colorScheme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

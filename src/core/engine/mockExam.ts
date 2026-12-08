@@ -1,0 +1,780 @@
+import type {
+  Chapter,
+  Difficulty,
+  ExamAccessMode,
+  ExamAttemptRecord,
+  ExamChapterBreakdown,
+  ExamQuestionScoreSnapshot,
+  ExamScoreSnapshot,
+  OriginalExam,
+  Question,
+  QuestionSourceType,
+  SubjectId,
+} from '../types';
+import {
+  computeRemainingSeconds,
+  createRuntimeId,
+  formatDurationSeconds,
+  hashStringToSeed,
+  seededShuffle,
+} from '../utils';
+import {
+  computeScorecard,
+  detectAnswerContractStaleness,
+  type ScorecardSummary,
+} from './grading';
+
+export interface MockExamBannerCounts {
+  total: number;
+  verified: number;
+  provisional: number;
+  conflicting: number;
+  unverified: number;
+  ungradedReviewOnly: number;
+}
+
+export interface BuiltMockExam {
+  mode: 'original_exam' | 'blueprint' | 'custom';
+  subjectId: SubjectId;
+  examId: string | null;
+  title: string;
+  durationMinutes: number;
+  durationIsEstimated: boolean;
+  includeProvisional: boolean;
+  questionOrder: string[];
+  optionOrderByQuestion: Record<string, string[]>;
+  verifiedIds: string[];
+  provisionalIds: string[];
+  ungradedReviewOnlyIds: string[];
+  missingQuestionIds: string[];
+  requestedCount: number;
+  actualCount: number;
+  shortfallCount: number;
+  bannerCounts: MockExamBannerCounts;
+  bannerNoticeVi: string | null;
+  seed: number | null;
+}
+
+export interface OriginalMockExamOptions {
+  shuffleQuestions?: boolean;
+  shuffleOptions?: boolean;
+  seed?: number;
+  durationMinutesOverride?: number;
+  defaultDurationMinutes?: number;
+}
+
+export interface CustomMockExamConfig {
+  subjectId: SubjectId;
+  chapterIds?: readonly string[];
+  topicIds?: readonly string[];
+  count: number;
+  durationMinutes: number;
+  /** Defaults to `false`: strictly selects `VERIFIED` questions only. */
+  includeProvisional?: boolean;
+  difficulty?: Difficulty | readonly Difficulty[];
+  sourceTypes?: readonly QuestionSourceType[];
+  /** Optional per-chapter target quotas (for blueprint exams). */
+  chapterQuotas?: Readonly<Record<string, number>>;
+  shuffleOptions?: boolean;
+  seed?: number;
+  title?: string;
+}
+
+export interface ExamCountdownState {
+  endsAtMs: number;
+  remainingSeconds: number;
+  formatted: string;
+  isWarning5m: boolean;
+  isUrgent1m: boolean;
+  shouldAutoSubmit: boolean;
+}
+
+export interface EvaluatedChapterRow extends ExamChapterBreakdown {
+  chapterId: string;
+  chapterTitle: string;
+  chapterOrder: number;
+  verifiedPercent: number | null;
+  provisionalPercent: number | null;
+  wrongQuestionIds: string[];
+}
+
+export interface EvaluatedExamReport {
+  attemptId: string;
+  subjectId: SubjectId;
+  title: string;
+  mode: ExamAttemptRecord['mode'];
+  examId: string | null;
+  elapsedSeconds: number;
+  scorecard: ScorecardSummary;
+  snapshot: ExamScoreSnapshot;
+  chapterBreakdown: EvaluatedChapterRow[];
+  /** Wrong question IDs from VERIFIED items only (eligible for Mistake Notebook). */
+  wrongQuestionIds: string[];
+  /** Mismatched PROVISIONAL question IDs (indicative only). */
+  provisionalMismatchIds: string[];
+  ungradedExcluded: {
+    conflictingIds: string[];
+    unverifiedIds: string[];
+    totalExcluded: number;
+    noteVi: string | null;
+  };
+  staleContractQuestionIds: string[];
+}
+
+export interface ChapterDeltaRow {
+  chapterId: string;
+  currentPercent: number | null;
+  previousPercent: number | null;
+  deltaPercent: number | null;
+}
+
+export interface ExamAttemptComparison {
+  currentOfficialPercent: number | null;
+  previousOfficialPercent: number | null;
+  deltaOfficialPercent: number | null;
+  deltaVerifiedCorrect: number;
+  deltaVerifiedTotal: number;
+  deltaElapsedSeconds: number;
+  improvedChapters: ChapterDeltaRow[];
+  regressedChapters: ChapterDeltaRow[];
+  unchangedChapters: ChapterDeltaRow[];
+}
+
+function roundOne(value: number): number {
+  const rounded = Math.round(value * 10) / 10;
+  return rounded === 0 ? 0 : rounded;
+}
+
+function buildOptionOrderMap(
+  orderedQuestions: readonly Question[],
+  shuffleOptions: boolean,
+  baseSeed: number | null,
+): Record<string, string[]> {
+  const map: Record<string, string[]> = {};
+  for (const q of orderedQuestions) {
+    const rawIds = q.options.map((opt) => opt.id);
+    if (!shuffleOptions || q.disableOptionShuffle || q.questionType === 'true_false') {
+      map[q.id] = rawIds;
+    } else {
+      const qSeed =
+        (baseSeed ?? 0x5f3759df) ^ hashStringToSeed(`${q.subjectId}:${q.id}`);
+      map[q.id] = seededShuffle(rawIds, qSeed >>> 0);
+    }
+  }
+  return map;
+}
+
+function summarizeBanner(questions: readonly Question[]): {
+  verifiedIds: string[];
+  provisionalIds: string[];
+  ungradedReviewOnlyIds: string[];
+  bannerCounts: MockExamBannerCounts;
+  bannerNoticeVi: string | null;
+} {
+  const verifiedIds: string[] = [];
+  const provisionalIds: string[] = [];
+  const conflictingIds: string[] = [];
+  const unverifiedIds: string[] = [];
+
+  for (const q of questions) {
+    switch (q.verificationStatus) {
+      case 'VERIFIED':
+        verifiedIds.push(q.id);
+        break;
+      case 'PROVISIONAL':
+        provisionalIds.push(q.id);
+        break;
+      case 'CONFLICTING':
+        conflictingIds.push(q.id);
+        break;
+      case 'UNVERIFIED':
+        unverifiedIds.push(q.id);
+        break;
+    }
+  }
+
+  const ungradedReviewOnlyIds = [...conflictingIds, ...unverifiedIds];
+  const bannerCounts: MockExamBannerCounts = {
+    total: questions.length,
+    verified: verifiedIds.length,
+    provisional: provisionalIds.length,
+    conflicting: conflictingIds.length,
+    unverified: unverifiedIds.length,
+    ungradedReviewOnly: ungradedReviewOnlyIds.length,
+  };
+
+  const parts: string[] = [];
+  if (provisionalIds.length > 0) {
+    parts.push(`${provisionalIds.length} câu tạm tính (tách khỏi điểm xác minh)`);
+  }
+  if (conflictingIds.length > 0) {
+    parts.push(`${conflictingIds.length} câu mâu thuẫn nguồn (chỉ tự đối chiếu)`);
+  }
+  if (unverifiedIds.length > 0) {
+    parts.push(`${unverifiedIds.length} câu chưa xác minh (chỉ tự đối chiếu)`);
+  }
+
+  const bannerNoticeVi =
+    parts.length > 0
+      ? `Đề gồm ${verifiedIds.length}/${questions.length} câu đã xác minh được chấm điểm chính thức; còn lại ${parts.join(', ')}.`
+      : null;
+
+  return {
+    verifiedIds,
+    provisionalIds,
+    ungradedReviewOnlyIds,
+    bannerCounts,
+    bannerNoticeVi,
+  };
+}
+
+/**
+ * Builds a timed mock exam directly from an `OriginalExam`.
+ * - Preserves original question order unless `shuffleQuestions: true`.
+ * - Never includes `GENERATED_PRACTICE` items even if mistakenly referenced.
+ * - Flags non-`VERIFIED` items transparently so users know which questions are review-only.
+ */
+export function buildMockExamFromOriginal(
+  exam: OriginalExam,
+  questions: readonly Question[],
+  options: OriginalMockExamOptions = {},
+): BuiltMockExam {
+  const byId = new Map<string, Question>();
+  for (const q of questions) {
+    if (q.subjectId === exam.subjectId && q.sourceType !== 'GENERATED_PRACTICE') {
+      byId.set(q.id, q);
+    }
+  }
+
+  const resolved: Question[] = [];
+  const missingQuestionIds: string[] = [];
+  for (const qid of exam.questionOrder) {
+    const q = byId.get(qid);
+    if (q) {
+      resolved.push(q);
+    } else {
+      missingQuestionIds.push(qid);
+    }
+  }
+
+  const seed = options.seed ?? null;
+  const effectiveSeed = seed ?? hashStringToSeed(`${exam.subjectId}:${exam.id}`);
+  const ordered = options.shuffleQuestions
+    ? seededShuffle(resolved, effectiveSeed)
+    : resolved;
+
+  const durationMinutes = Math.max(
+    1,
+    Math.min(
+      300,
+      Math.round(
+        options.durationMinutesOverride ??
+          exam.durationMinutes ??
+          options.defaultDurationMinutes ??
+          Math.max(15, Math.min(90, Math.ceil(ordered.length * 1.5))),
+      ),
+    ),
+  );
+  const durationIsEstimated =
+    options.durationMinutesOverride === undefined &&
+    (exam.durationMinutes === undefined || Boolean(exam.durationIsEstimated));
+
+  const {
+    verifiedIds,
+    provisionalIds,
+    ungradedReviewOnlyIds,
+    bannerCounts,
+    bannerNoticeVi,
+  } = summarizeBanner(ordered);
+
+  return {
+    mode: 'original_exam',
+    subjectId: exam.subjectId,
+    examId: exam.id,
+    title: exam.title,
+    durationMinutes,
+    durationIsEstimated,
+    includeProvisional: provisionalIds.length > 0,
+    questionOrder: ordered.map((q) => q.id),
+    optionOrderByQuestion: buildOptionOrderMap(
+      ordered,
+      Boolean(options.shuffleOptions),
+      effectiveSeed,
+    ),
+    verifiedIds,
+    provisionalIds,
+    ungradedReviewOnlyIds,
+    missingQuestionIds,
+    requestedCount: exam.questionOrder.length,
+    actualCount: ordered.length,
+    shortfallCount: missingQuestionIds.length,
+    bannerCounts,
+    bannerNoticeVi,
+    seed: options.shuffleQuestions || options.shuffleOptions ? effectiveSeed : seed,
+  };
+}
+
+/**
+ * Builds a custom or blueprint mock exam strictly from `VERIFIED` questions by default.
+ * When `includeProvisional: true`, `PROVISIONAL` items may also enter the pool,
+ * but `CONFLICTING` and `UNVERIFIED` items are NEVER injected into auto-graded pools.
+ */
+export function buildCustomMockExam(
+  questions: readonly Question[],
+  config: CustomMockExamConfig,
+): BuiltMockExam {
+  const includeProvisional = Boolean(config.includeProvisional);
+  const chapterFilter =
+    config.chapterIds && config.chapterIds.length > 0
+      ? new Set(config.chapterIds)
+      : null;
+  const topicFilter =
+    config.topicIds && config.topicIds.length > 0 ? new Set(config.topicIds) : null;
+  const difficultyList =
+    config.difficulty === undefined
+      ? null
+      : Array.isArray(config.difficulty)
+        ? config.difficulty
+        : [config.difficulty];
+  const difficultyFilter =
+    difficultyList && difficultyList.length > 0 ? new Set(difficultyList) : null;
+  const sourceTypeFilter =
+    config.sourceTypes && config.sourceTypes.length > 0
+      ? new Set(config.sourceTypes)
+      : null;
+
+  const eligible = questions.filter((q) => {
+    if (q.subjectId !== config.subjectId) return false;
+    // STRICT RULE: never silently inject CONFLICTING or UNVERIFIED into custom mock pool.
+    if (q.verificationStatus === 'CONFLICTING' || q.verificationStatus === 'UNVERIFIED') {
+      return false;
+    }
+    if (q.verificationStatus === 'PROVISIONAL' && !includeProvisional) {
+      return false;
+    }
+    if (chapterFilter && !chapterFilter.has(q.chapterId)) return false;
+    if (topicFilter && !topicFilter.has(q.topicId)) return false;
+    if (difficultyFilter && !difficultyFilter.has(q.difficulty)) return false;
+    if (sourceTypeFilter && !sourceTypeFilter.has(q.sourceType)) return false;
+    return true;
+  });
+
+  const requestedCount = Math.max(0, Math.floor(config.count));
+  const seed = config.seed ?? null;
+  const effectiveSeed =
+    seed ??
+    hashStringToSeed(
+      `${config.subjectId}:${requestedCount}:${config.durationMinutes}:${includeProvisional}`,
+    );
+
+  // When a deterministic seed is provided, shuffle with seededShuffle; otherwise still
+  // order deterministically using effectiveSeed so results are reproducible.
+  const hasQuotas =
+    config.chapterQuotas !== undefined &&
+    Object.keys(config.chapterQuotas).length > 0;
+
+  let selected: Question[];
+  if (hasQuotas && config.chapterQuotas) {
+    const shuffledPool = seededShuffle(eligible, effectiveSeed);
+    const chosenIds = new Set<string>();
+    selected = [];
+
+    // Prefer VERIFIED ahead of PROVISIONAL when satisfying chapter quotas.
+    const sortedByTrust = shuffledPool.slice().sort((a, b) => {
+      if (a.verificationStatus === b.verificationStatus) return 0;
+      return a.verificationStatus === 'VERIFIED' ? -1 : 1;
+    });
+
+    for (const [chapterId, rawQuota] of Object.entries(config.chapterQuotas)) {
+      const quota = Math.max(0, Math.floor(rawQuota));
+      if (quota === 0) continue;
+      let taken = 0;
+      for (const q of sortedByTrust) {
+        if (taken >= quota || selected.length >= requestedCount) break;
+        if (q.chapterId === chapterId && !chosenIds.has(q.id)) {
+          chosenIds.add(q.id);
+          selected.push(q);
+          taken += 1;
+        }
+      }
+    }
+
+    // Backfill remaining slots from unused eligible items.
+    for (const q of sortedByTrust) {
+      if (selected.length >= requestedCount) break;
+      if (!chosenIds.has(q.id)) {
+        chosenIds.add(q.id);
+        selected.push(q);
+      }
+    }
+    selected = seededShuffle(selected, (effectiveSeed ^ 0x9e3779b9) >>> 0);
+  } else {
+    const verifiedPool = seededShuffle(
+      eligible.filter((q) => q.verificationStatus === 'VERIFIED'),
+      effectiveSeed,
+    );
+    const provisionalPool = includeProvisional
+      ? seededShuffle(
+          eligible.filter((q) => q.verificationStatus === 'PROVISIONAL'),
+          (effectiveSeed ^ 0x85ebca6b) >>> 0,
+        )
+      : [];
+    const combined =
+      seed !== null && includeProvisional
+        ? seededShuffle([...verifiedPool, ...provisionalPool], effectiveSeed)
+        : [...verifiedPool, ...provisionalPool];
+    selected = combined.slice(0, requestedCount);
+  }
+
+  const durationMinutes = Math.max(
+    1,
+    Math.min(300, Math.round(config.durationMinutes)),
+  );
+  const {
+    verifiedIds,
+    provisionalIds,
+    ungradedReviewOnlyIds,
+    bannerCounts,
+    bannerNoticeVi,
+  } = summarizeBanner(selected);
+
+  const shortfallCount = Math.max(0, requestedCount - selected.length);
+  const mode: BuiltMockExam['mode'] = hasQuotas ? 'blueprint' : 'custom';
+
+  const defaultTitle =
+    mode === 'blueprint'
+      ? `Đề thi thử theo ma trận (${selected.length} câu)`
+      : `Đề thi thử tự chọn (${selected.length} câu)`;
+
+  return {
+    mode,
+    subjectId: config.subjectId,
+    examId: null,
+    title: config.title?.trim() || defaultTitle,
+    durationMinutes,
+    durationIsEstimated: false,
+    includeProvisional,
+    questionOrder: selected.map((q) => q.id),
+    optionOrderByQuestion: buildOptionOrderMap(
+      selected,
+      Boolean(config.shuffleOptions),
+      effectiveSeed,
+    ),
+    verifiedIds,
+    provisionalIds,
+    ungradedReviewOnlyIds,
+    missingQuestionIds: [],
+    requestedCount,
+    actualCount: selected.length,
+    shortfallCount,
+    bannerCounts,
+    bannerNoticeVi,
+    seed: effectiveSeed,
+  };
+}
+
+/**
+ * Instantiates a Dexie-ready `ExamAttemptRecord` with wall-clock `deadlineAt`
+ * (`endsAtMs`) so reloading the browser always recovers accurate remaining time.
+ */
+export function createExamAttemptRecord(
+  built: BuiltMockExam,
+  options: {
+    attemptId?: string;
+    accessMode?: ExamAccessMode;
+    nowMs?: number;
+  } = {},
+): ExamAttemptRecord {
+  const nowMs = options.nowMs ?? Date.now();
+  const endsAtMs = nowMs + built.durationMinutes * 60_000;
+  return {
+    attemptId: options.attemptId ?? createRuntimeId(`att-${built.subjectId}`),
+    subjectId: built.subjectId,
+    revision: 1,
+    mistakesSynced: false,
+    mode: built.mode,
+    examId: built.examId,
+    title: built.title,
+    accessMode: options.accessMode ?? 'strict_exam',
+    status: 'in_progress',
+    includeProvisional: built.includeProvisional,
+    durationMinutes: built.durationMinutes,
+    startedAt: nowMs,
+    deadlineAt: endsAtMs,
+    questionOrder: built.questionOrder.slice(),
+    activeQuestionId: built.questionOrder[0] ?? null,
+    flaggedQuestionIds: [],
+    answers: {},
+    updatedAt: nowMs,
+  };
+}
+
+/**
+ * Computes reload-safe wall-clock countdown state from an attempt's `endsAtMs` (`deadlineAt`).
+ */
+export function getExamCountdownState(
+  endsAtMs: number,
+  nowMs: number = Date.now(),
+): ExamCountdownState {
+  const remainingSeconds = computeRemainingSeconds(endsAtMs, nowMs);
+  return {
+    endsAtMs,
+    remainingSeconds,
+    formatted: formatDurationSeconds(remainingSeconds),
+    isWarning5m: remainingSeconds > 0 && remainingSeconds <= 300,
+    isUrgent1m: remainingSeconds > 0 && remainingSeconds <= 60,
+    shouldAutoSubmit: remainingSeconds <= 0,
+  };
+}
+
+/**
+ * Evaluates a mock exam attempt against current subject questions and chapters,
+ * producing both an extended UI report and a schema-valid `ExamScoreSnapshot`.
+ */
+export function evaluateExamAttempt(
+  attempt: ExamAttemptRecord,
+  questions: readonly Question[],
+  chapters: readonly Chapter[],
+  submittedAtMs?: number,
+): EvaluatedExamReport {
+  const questionById = new Map<string, Question>();
+  for (const q of questions) {
+    if (q.subjectId === attempt.subjectId) {
+      questionById.set(q.id, q);
+    }
+  }
+
+  const orderedQuestions: Question[] = [];
+  for (const qid of attempt.questionOrder) {
+    const q = questionById.get(qid);
+    if (q) orderedQuestions.push(q);
+  }
+
+  const scorecard = computeScorecard(orderedQuestions, attempt.answers);
+  const endTimestamp = submittedAtMs ?? attempt.submittedAt ?? Date.now();
+  const maxDurationSeconds = attempt.durationMinutes * 60;
+  const rawElapsed = Math.max(0, Math.floor((endTimestamp - attempt.startedAt) / 1000));
+  const elapsedSeconds = Math.min(rawElapsed, maxDurationSeconds);
+
+  const chapterMeta = new Map<string, Chapter>();
+  for (const ch of chapters) {
+    if (ch.subjectId === attempt.subjectId) {
+      chapterMeta.set(ch.id, ch);
+    }
+  }
+
+  const byChapter: Record<string, ExamChapterBreakdown> = {};
+  const wrongByChapter = new Map<string, string[]>();
+  const perQuestion: Record<string, ExamQuestionScoreSnapshot> = {};
+  const wrongQuestionIds: string[] = [];
+  const provisionalMismatchIds: string[] = [];
+  const conflictingIds: string[] = [];
+  const unverifiedIds: string[] = [];
+  const staleContractQuestionIds: string[] = [];
+
+  const previousPerQuestion = attempt.snapshot?.perQuestion;
+
+  for (let i = 0; i < orderedQuestions.length; i += 1) {
+    const q = orderedQuestions[i];
+    const res = scorecard.results[i];
+    if (!q || !res) continue;
+
+    if (previousPerQuestion && previousPerQuestion[q.id]) {
+      const staleness = detectAnswerContractStaleness(q, previousPerQuestion[q.id]);
+      if (staleness.isStale) {
+        staleContractQuestionIds.push(q.id);
+      }
+    }
+
+    perQuestion[q.id] = {
+      questionId: q.id,
+      selectedOptionIds: res.selectedOptionIds,
+      verificationStatus: q.verificationStatus,
+      verdict: res.verdict,
+      countedInOfficialScore: res.countsTowardOfficialScore,
+      countedInProvisionalScore: res.countsTowardProvisionalScore,
+      answerContractVersion: q.answerContractVersion,
+    };
+
+    const bucket = (byChapter[q.chapterId] ??= {
+      total: 0,
+      verifiedTotal: 0,
+      verifiedCorrect: 0,
+      provisionalTotal: 0,
+      provisionalMatch: 0,
+      ungradedTotal: 0,
+      blank: 0,
+    });
+    bucket.total += 1;
+    if (!res.isAnswered) {
+      bucket.blank += 1;
+    }
+
+    if (q.verificationStatus === 'VERIFIED') {
+      bucket.verifiedTotal += 1;
+      if (res.outcome === 'CORRECT') {
+        bucket.verifiedCorrect += 1;
+      } else if (res.outcome === 'INCORRECT') {
+        wrongQuestionIds.push(q.id);
+        const list = wrongByChapter.get(q.chapterId) ?? [];
+        list.push(q.id);
+        wrongByChapter.set(q.chapterId, list);
+      }
+    } else if (q.verificationStatus === 'PROVISIONAL') {
+      bucket.provisionalTotal += 1;
+      if (res.outcome === 'PROVISIONAL_MATCH') {
+        bucket.provisionalMatch += 1;
+      } else if (res.outcome === 'PROVISIONAL_MISMATCH') {
+        provisionalMismatchIds.push(q.id);
+      }
+    } else if (q.verificationStatus === 'CONFLICTING') {
+      bucket.ungradedTotal += 1;
+      conflictingIds.push(q.id);
+    } else {
+      bucket.ungradedTotal += 1;
+      unverifiedIds.push(q.id);
+    }
+  }
+
+  const chapterBreakdown: EvaluatedChapterRow[] = Object.entries(byChapter)
+    .map(([chapterId, stats]) => {
+      const meta = chapterMeta.get(chapterId);
+      return {
+        ...stats,
+        chapterId,
+        chapterTitle: meta?.title ?? chapterId,
+        chapterOrder: meta?.order ?? Number.MAX_SAFE_INTEGER,
+        verifiedPercent:
+          stats.verifiedTotal > 0
+            ? roundOne((stats.verifiedCorrect / stats.verifiedTotal) * 100)
+            : null,
+        provisionalPercent:
+          stats.provisionalTotal > 0
+            ? roundOne((stats.provisionalMatch / stats.provisionalTotal) * 100)
+            : null,
+        wrongQuestionIds: wrongByChapter.get(chapterId) ?? [],
+      };
+    })
+    .sort((a, b) => a.chapterOrder - b.chapterOrder || a.chapterId.localeCompare(b.chapterId));
+
+  const snapshot: ExamScoreSnapshot = {
+    totalQuestions: scorecard.totalQuestions,
+    answeredCount: scorecard.answeredCount,
+    blankCount: scorecard.unansweredCount,
+    verifiedTotal: scorecard.verifiedTotal,
+    verifiedCorrect: scorecard.verifiedCorrect,
+    verifiedIncorrect: scorecard.verifiedWrong,
+    verifiedBlank: scorecard.verifiedUnanswered,
+    officialAccuracyPercent: scorecard.verifiedPercent,
+    provisionalTotal: scorecard.provisionalTotal,
+    provisionalMatch: scorecard.provisionalMatched,
+    provisionalMismatch: scorecard.provisionalMismatched,
+    provisionalBlank: scorecard.provisionalUnanswered,
+    provisionalAccuracyPercent: scorecard.provisionalPercent,
+    conflictingCount: scorecard.conflictingCount,
+    unverifiedCount: scorecard.unverifiedCount,
+    elapsedSeconds,
+    byChapter,
+    perQuestion,
+  };
+
+  const totalExcluded = conflictingIds.length + unverifiedIds.length;
+  const noteVi =
+    totalExcluded > 0
+      ? `Đã loại trừ ${totalExcluded} câu (${conflictingIds.length} mâu thuẫn nguồn, ${unverifiedIds.length} chưa xác minh) khỏi điểm chính thức để tránh chấm sai.`
+      : null;
+
+  return {
+    attemptId: attempt.attemptId,
+    subjectId: attempt.subjectId,
+    title: attempt.title,
+    mode: attempt.mode,
+    examId: attempt.examId,
+    elapsedSeconds,
+    scorecard,
+    snapshot,
+    chapterBreakdown,
+    wrongQuestionIds,
+    provisionalMismatchIds,
+    ungradedExcluded: {
+      conflictingIds,
+      unverifiedIds,
+      totalExcluded,
+      noteVi,
+    },
+    staleContractQuestionIds,
+  };
+}
+
+function extractSnapshot(
+  input: EvaluatedExamReport | ExamScoreSnapshot,
+): ExamScoreSnapshot {
+  return 'snapshot' in input ? input.snapshot : input;
+}
+
+/**
+ * Compares two evaluated mock exam attempts (current vs previous) for history
+ * delta displays across overall official score, time spent, and chapter accuracy.
+ */
+export function compareExamAttempts(
+  currentInput: EvaluatedExamReport | ExamScoreSnapshot,
+  previousInput: EvaluatedExamReport | ExamScoreSnapshot,
+): ExamAttemptComparison {
+  const current = extractSnapshot(currentInput);
+  const previous = extractSnapshot(previousInput);
+
+  const deltaOfficialPercent =
+    current.officialAccuracyPercent !== null &&
+    previous.officialAccuracyPercent !== null
+      ? roundOne(current.officialAccuracyPercent - previous.officialAccuracyPercent)
+      : null;
+
+  const allChapterIds = Array.from(
+    new Set([...Object.keys(current.byChapter), ...Object.keys(previous.byChapter)]),
+  ).sort();
+
+  const improvedChapters: ChapterDeltaRow[] = [];
+  const regressedChapters: ChapterDeltaRow[] = [];
+  const unchangedChapters: ChapterDeltaRow[] = [];
+
+  for (const chapterId of allChapterIds) {
+    const curStats = current.byChapter[chapterId];
+    const prevStats = previous.byChapter[chapterId];
+    const curPct =
+      curStats && curStats.verifiedTotal > 0
+        ? roundOne((curStats.verifiedCorrect / curStats.verifiedTotal) * 100)
+        : null;
+    const prevPct =
+      prevStats && prevStats.verifiedTotal > 0
+        ? roundOne((prevStats.verifiedCorrect / prevStats.verifiedTotal) * 100)
+        : null;
+    const delta = curPct !== null && prevPct !== null ? roundOne(curPct - prevPct) : null;
+
+    const row: ChapterDeltaRow = {
+      chapterId,
+      currentPercent: curPct,
+      previousPercent: prevPct,
+      deltaPercent: delta,
+    };
+
+    if (delta === null || delta === 0) {
+      unchangedChapters.push(row);
+    } else if (delta > 0) {
+      improvedChapters.push(row);
+    } else {
+      regressedChapters.push(row);
+    }
+  }
+
+  return {
+    currentOfficialPercent: current.officialAccuracyPercent,
+    previousOfficialPercent: previous.officialAccuracyPercent,
+    deltaOfficialPercent,
+    deltaVerifiedCorrect: current.verifiedCorrect - previous.verifiedCorrect,
+    deltaVerifiedTotal: current.verifiedTotal - previous.verifiedTotal,
+    deltaElapsedSeconds: current.elapsedSeconds - previous.elapsedSeconds,
+    improvedChapters,
+    regressedChapters,
+    unchangedChapters,
+  };
+}

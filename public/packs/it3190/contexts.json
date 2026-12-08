@@ -1,0 +1,214 @@
+[
+  {
+    "id": "it3190-ctx-knn-8rows",
+    "subjectId": "it3190",
+    "title": "Tập học 2D (8 mẫu) cho bài toán k-NN với khoảng cách Euclid",
+    "body": "Xét tập huấn luyện gồm $8$ điểm dữ liệu trong không gian $\\mathbb{R}^2$, trong đó $x_1, x_2$ là hai thuộc tính đầu vào kiểu số thực và $c_1, c_2$ là hai nhãn lớp. Bảng dữ liệu này xuất hiện lặp lại trong các đề CK 20211 (Q18, $k=7$), CK 20212 (Q17 với $k=3$; Q20 với $k=7$) và IT3191E CK 20222 (Q24, $k=7$).",
+    "tableData": {
+      "title": "Tập huấn luyện k-NN (8 mẫu, 2 chiều)",
+      "headers": [
+        "x1",
+        "x2",
+        "Class"
+      ],
+      "rows": [
+        [
+          -1,
+          1,
+          "c2"
+        ],
+        [
+          0,
+          1,
+          "c1"
+        ],
+        [
+          0,
+          2,
+          "c2"
+        ],
+        [
+          1,
+          -1,
+          "c2"
+        ],
+        [
+          1,
+          0,
+          "c1"
+        ],
+        [
+          1,
+          2,
+          "c1"
+        ],
+        [
+          2,
+          2,
+          "c2"
+        ],
+        [
+          2,
+          3,
+          "c1"
+        ]
+      ]
+    },
+    "figureRefs": [
+      {
+        "id": "it3190-fig-ck222-p08-01",
+        "src": "/figures/it3190/it3190-fig-ck222-p08-01.png",
+        "alt": "Bảng 8 điểm dữ liệu huấn luyện k-NN với hai thuộc tính x1, x2 và hai nhãn lớp c1, c2",
+        "caption": "Bảng tập học k-NN 8 mẫu (trích bản ảnh sạch không dấu chọn sinh viên từ đề IT3191E 20222, trùng dữ liệu với CK 20211 Q18 và CK 20212 Q17/Q20).",
+        "kind": "TABLE_IMAGE",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3190-mat-018",
+          "pdfPage": 8,
+          "originalQuestionNumber": "Q24 (#b9aede)",
+          "evidenceType": "EXAM_PAPER"
+        },
+        "hasOriginalAnswerMarkings": false,
+        "width": 274,
+        "height": 420
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3190-mat-015",
+        "pdfPage": 3,
+        "originalQuestionNumber": "Câu 18",
+        "evidenceType": "EXAM_PAPER"
+      },
+      {
+        "materialId": "it3190-mat-016",
+        "pdfPage": 6,
+        "originalQuestionNumber": "Câu 17",
+        "evidenceType": "EXAM_PAPER"
+      },
+      {
+        "materialId": "it3190-mat-018",
+        "pdfPage": 8,
+        "originalQuestionNumber": "Q24 (#b9aede)",
+        "evidenceType": "EXAM_PAPER"
+      }
+    ]
+  },
+  {
+    "id": "it3190-ctx-tx6-apriori",
+    "subjectId": "it3190",
+    "title": "Cơ sở dữ liệu 6 giao dịch (T1–T6) — IT3191E 20222",
+    "body": "Cơ sở dữ liệu giỏ hàng gồm $6$ giao dịch $\\mathcal{T} = \\{T_1, T_2, T_3, T_4, T_5, T_6\\}$ trên tập mục $I = \\{A, B, C, D, E\\}$, trích từ trang 14 đề IT3191E học kỳ 20222.",
+    "tableData": {
+      "title": "Tập 6 giao dịch (T1–T6)",
+      "headers": [
+        "Transaction ID",
+        "Bought items"
+      ],
+      "rows": [
+        [
+          "T1",
+          "{A, B, E}"
+        ],
+        [
+          "T2",
+          "{A, B}"
+        ],
+        [
+          "T3",
+          "{A, B, D}"
+        ],
+        [
+          "T4",
+          "{A, C}"
+        ],
+        [
+          "T5",
+          "{C, D}"
+        ],
+        [
+          "T6",
+          "{A, D, E}"
+        ]
+      ]
+    },
+    "figureRefs": [
+      {
+        "id": "it3190-fig-ck222-p14-01",
+        "src": "/figures/it3190/it3190-fig-ck222-p14-01.png",
+        "alt": "Bảng 6 giao dịch T1 đến T6 cho bài toán khai phá luật kết hợp trong đề IT3191E 20222",
+        "caption": "Bảng 6 giao dịch gốc trích từ trang 14 đề IT3191E 20222 (T1:{A,B,E}, T2:{A,B}, T3:{A,B,D}, T4:{A,C}, T5:{C,D}, T6:{A,D,E}).",
+        "kind": "TABLE_IMAGE",
+        "isDerivative": false,
+        "sourceRef": {
+          "materialId": "it3190-mat-018",
+          "pdfPage": 14,
+          "originalQuestionNumber": "Q45 (#352277)",
+          "evidenceType": "EXAM_PAPER"
+        },
+        "hasOriginalAnswerMarkings": false,
+        "width": 227,
+        "height": 147
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3190-mat-018",
+        "pdfPage": 14,
+        "originalQuestionNumber": "Q45 (#352277)",
+        "evidenceType": "EXAM_PAPER"
+      }
+    ]
+  },
+  {
+    "id": "it3190-ctx-ols-4pts",
+    "subjectId": "it3190",
+    "title": "Tập dữ liệu hồi quy 4 điểm D = {(3,4), (4,3), (1,2), (5,1)}",
+    "body": "Tập huấn luyện 1 chiều $D = \\{(3, 4), (4, 3), (1, 2), (5, 1)\\}$ với hàm dự đoán tuyến tính bậc 1 $f(x) = w_0 + w_1 x$ (ký hiệu $f(x) = mx + n$ trong đề gốc GK 20261). Theo quy ước slide `L3` (tr. 15), hàm mục tiêu Ridge cộng phạt $\\lambda (w_0^2 + w_1^2)$ trên toàn bộ vector tham số $\\mathbf{w} = (w_0, w_1)^T$.",
+    "tableData": {
+      "title": "Tập dữ liệu hồi quy 1 chiều (4 điểm)",
+      "headers": [
+        "Mẫu i",
+        "x_i",
+        "y_i"
+      ],
+      "rows": [
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          4,
+          3
+        ],
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          4,
+          5,
+          1
+        ]
+      ]
+    },
+    "figureRefs": [],
+    "sourceRefs": [
+      {
+        "materialId": "it3190-mat-020",
+        "pdfPage": 9,
+        "originalQuestionNumber": "Câu 24",
+        "evidenceType": "EXAM_PAPER"
+      },
+      {
+        "materialId": "it3190-mat-020",
+        "pdfPage": 13,
+        "originalQuestionNumber": "Câu 34",
+        "evidenceType": "EXAM_PAPER"
+      }
+    ]
+  }
+]
