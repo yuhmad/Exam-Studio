@@ -231,3 +231,42 @@
 - Python regex PII & secret scan (secrets, non-example emails, single 8-digit `20xxxxxx` MSSV, VN mobile phones) across all 5 files → **`total hits = 0` (`VERIFIED_CLEAN`)**.
 - **Note:** `README.md` gate line reflects current `docs/project-state.json` (`wave-1-2-dynamic`, `G0: PASS`); re-run `node scripts/sync_readme_stats.mjs` whenever `docs/project-state.json` advances waves/gates.
 - **Blockers:** None.
+
+---
+
+# Task W8-HANDOVER-ZIP (`#128` — Checkpoint Owner)
+
+- **Timestamp (UTC):** `2026-12-08T22:24:17Z`
+- **Board Assignment:** `#128` (`W8-HANDOVER-ZIP`, designated Checkpoint Owner)
+- **Strict Boundaries Honored:** NO `git push`, NO GitHub remote created, NO `v1.0.0` tag created, NO live Cloudflare deploy, raw material dirs & DB Studio untouched.
+
+## 1. README Sync & Final Verification Gates (ALL EXIT 0)
+- `node scripts/sync_readme_stats.mjs` + `--check` → **EXIT 0** (`G0–G5: PASS`, `G6: BLOCKED_AWAITING_AUTHORIZATION`, `EXAM_STUDIO_V1_0_0_PRODUCTION_READY_AWAITING_AUTHORIZATION`).
+- `npm run typecheck` (`tsc --noEmit`) → **EXIT 0**.
+- `npm run lint` (`eslint .`) → **EXIT 0** (`0` errors, `0` warnings).
+- `node scripts/check-css-tokens.mjs --strict-fallbacks` → **EXIT 0** (`3805 refs`, `130 unique`, `Undefined: 0`).
+- `npm run test` (`vitest run`) → **EXIT 0** (**`6/6`** files, **`103/103`** tests passed in `3.37s`).
+- `node scripts/validate-content.mjs` (strict, all 3 subjects) → **EXIT 0** (`1,185` unique Qs: `939 VER / 157 PROV / 21 CONF / 68 UNVER`, `40` exams, `44` lessons, `233` cards, `7` sheets, `141` mats, `0` errors, `0` warnings, `0` broken source links, `0` exam contaminations).
+
+## 2. Pre-Commit Safety Audit & Local Checkpoint Commit 1
+- `git add --dry-run -A`: **`686`** files (`42.50 MiB` uncompressed; largest `4.03 MiB` `public/packs/it3180/questions.json`).
+- Forbidden paths (`CNPM IT3180/`, `ML&DM IT3190/`, `PTTKHT IT3120/`, `.work/`, `.extracted/`, `node_modules/`, `dist/`, `.wrangler/`, `.env*` excl. `.env.example`, `*.pdf`, `*.docx`, `*.zip`, `.DS_Store`, `__pycache__`): **`0` hits**.
+- Secret token scan across candidate text files: **`0` hits**.
+- **Commit 1 (`main`):** `2727d91be07d82ce0dfdea6160d3cfb1691f5afd` (`feat: deliver Exam Studio v1.0.0 Final Exam Edition (G0-G5 PASS)`, `686` tracked files).
+
+## 3. Final Review Handover ZIP (`node scripts/pack_handover.mjs` — strict `18/18` screenshots)
+- **Absolute Path (APFS NFD):** `/Users/huy/Documents/Web ôn thi/Exam Web/Exam-Studio-v1.0.0-Final-Review.zip`
+- **Size:** **`4,500,001` bytes (`4.29 MiB`, `< 10 MiB`)**
+- **Archived Entries:** **`56`** files (55 curated docs/reports/manifests/19 screenshots + `docs/evidence/HANDOVER-MANIFEST.json`)
+- **Mandatory Screenshots:** **`18/18`** present & non-empty (+ `16b-pdf-viewer-prod-gate.png`)
+- **Full SHA-256:** `6710cfb1d001eb4c2acb5fed161ee5d5257ca0cb778efdecd617273d853fd97e`
+- **Manifest:** `docs/evidence/HANDOVER-MANIFEST.json` (`json.tool` valid)
+- **Checksum file:** `docs/evidence/HANDOVER-ZIP.sha256` (`shasum -a 256 -c` → `OK`)
+- **`unzip -t`:** **EXIT 0** (`No errors detected in compressed data`)
+- **Gitignore:** `.gitignore:41:*.zip` (`Exam-Studio-v1.0.0-Final-Review.zip` excluded from Git)
+- **Forbidden entries inside ZIP:** **`0` matches** (no PDFs, DOCX, `node_modules/`, `.env*`, `.work/`, `dist/`, `.git/`, raw dirs)
+
+## 4. Metadata Commit 2
+- Staged & committed ONLY: `docs/project-state.json`, `docs/evidence/HANDOVER-MANIFEST.json`, `docs/evidence/HANDOVER-ZIP.sha256`, `logs/workers/materials-ops.log`.
+- **Final Status:** `EXAM_STUDIO_V1_0_0_PRODUCTION_READY_AWAITING_AUTHORIZATION`.
+- **Blockers:** None for packaging; live deploy (`W8-DEPLOY-CF` / `G6`) awaits explicit owner authorization, Cloudflare credentials, R2 card decision, and publication review sign-off.

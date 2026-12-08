@@ -1,0 +1,324 @@
+{
+  "schemaVersion": "1.0.0",
+  "product": "Exam Studio v1.0.0 — Final Exam Edition",
+  "generatedAt": "2026-12-08T22:24:16.957Z",
+  "archiveFilename": "Exam-Studio-v1.0.0-Final-Review.zip",
+  "maxFileBytesPolicy": 5242880,
+  "git": {
+    "head": "2727d91be07d82ce0dfdea6160d3cfb1691f5afd",
+    "branch": "main",
+    "dirty": false
+  },
+  "screenshots": {
+    "directory": "docs/evidence/screenshots",
+    "requiredCount": 18,
+    "presentCount": 18,
+    "missingCount": 0,
+    "emptyCount": 0,
+    "present": [
+      "01-hub-desktop-light.png",
+      "02-hub-desktop-dark.png",
+      "03-subject-it3190-overview.png",
+      "04-subject-it3180-overview.png",
+      "05-subject-it3120-overview.png",
+      "06-roadmap-coverage.png",
+      "07-theory-katex-lesson.png",
+      "08-figure-diagram-zoom.png",
+      "09-cheat-sheet-print.png",
+      "10-flashcards-active.png",
+      "11-practice-verified-hint.png",
+      "12-practice-conflicting-honest.png",
+      "13-mock-exam-active.png",
+      "14-mock-exam-report.png",
+      "15-original-exam-viewer.png",
+      "16-pdf-document-viewer.png",
+      "17-local-custom-pdf-indexeddb.png",
+      "18-mistakes-backup-mobile.png"
+    ],
+    "missing": []
+  },
+  "counts": {
+    "totalFiles": 55,
+    "totalUncompressedBytes": 5910510,
+    "missingRequiredDocs": 0,
+    "policyViolations": 0
+  },
+  "missingRequiredDocs": [],
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sizeBytes": 9261,
+      "sha256": "b0cb1c892f115d90bf6950c19dfca9bf7ec2b1369376c4c4347e30a15b3b07b6"
+    },
+    {
+      "path": "docs/architecture/ARCHITECTURE.md",
+      "sizeBytes": 16280,
+      "sha256": "3319901068b86b9af53c851342d78931de5b071018b4a8bb99355ab6a62fb3fd"
+    },
+    {
+      "path": "docs/architecture/DB-STUDIO-FEATURE-PARITY.md",
+      "sizeBytes": 111312,
+      "sha256": "da6c438a7cde1364041e56b4b88da85283d76cf1b3f5b5dd0cb691a0dd54b273"
+    },
+    {
+      "path": "docs/architecture/DB-STUDIO-REGRESSIONS.md",
+      "sizeBytes": 23790,
+      "sha256": "0e9977edc2f1cbd1bc64377200ce6cab82cd7e089e1a4033ad91e8ca13b90403"
+    },
+    {
+      "path": "docs/architecture/DESIGN-SYSTEM-TOKENS.md",
+      "sizeBytes": 21449,
+      "sha256": "8090c2c97e77ed395d7ce79b92048820d3bd6006a9841c9588a466c067c38378"
+    },
+    {
+      "path": "docs/audit/COVERAGE-LEDGER-SUMMARY.md",
+      "sizeBytes": 18881,
+      "sha256": "242231e3cb9ec89cdcc11cc93a31e5b377d964da32f14e5573175ca5bd4009e4"
+    },
+    {
+      "path": "docs/audit/ENVIRONMENT-AND-CLOUDFLARE-AUDIT.md",
+      "sizeBytes": 16782,
+      "sha256": "cbffe0f641624d77614e40dddaf3f8011a3a5fcb86b4eaf784327c00e06dc362"
+    },
+    {
+      "path": "docs/audit/SOURCE-COVERAGE-LEDGER.json",
+      "sizeBytes": 224898,
+      "sha256": "9d793bbc4c4f21397ce94542f17e4ae55795ae2a3e9e892c404ca339fede3b1c"
+    },
+    {
+      "path": "docs/audit/SOURCE-INVENTORY.json",
+      "sizeBytes": 410295,
+      "sha256": "eb77b1d5b0e3339bddcfaf5a6ddd22ebd1200dc7bd2942d92520cdb55baf8fd9"
+    },
+    {
+      "path": "docs/audit/SOURCE-INVENTORY.md",
+      "sizeBytes": 24121,
+      "sha256": "dd12fbb45da00bfcf8be1807b8ff10fd7d696cccd4458ebfedcec42cd6aec89e"
+    },
+    {
+      "path": "docs/content/CONTENT-AUDIT-SUMMARY.md",
+      "sizeBytes": 9036,
+      "sha256": "0fdbf967409a479db9b3c5448472121199179f5cdaf3f4ec9c6c53d3a05697f8"
+    },
+    {
+      "path": "docs/content/CONTENT-SUMMARY.json",
+      "sizeBytes": 202601,
+      "sha256": "d369b1d256f7c9d488b5d9f9a30775e2064cbd9fa20293c2c5d5ce8e5f3be69c"
+    },
+    {
+      "path": "docs/content/PUBLICATION-MANIFEST.json",
+      "sizeBytes": 189382,
+      "sha256": "f3a4e8a9e539b4d86841b293ed1e4c870bc8405d4a1b8802afc2b905f9a30770"
+    },
+    {
+      "path": "docs/content/PUBLICATION-REVIEW.md",
+      "sizeBytes": 35466,
+      "sha256": "d55251dac45ab795f549846040c456ea02d3f798b12dbed7b6a32872637dc40f"
+    },
+    {
+      "path": "docs/content/QUALITY-REPORT-IT3120.md",
+      "sizeBytes": 29064,
+      "sha256": "47968ad712604f25a451b22eaca380c9afc1ae040d5e572236850d9fe85eb3a0"
+    },
+    {
+      "path": "docs/content/QUALITY-REPORT-IT3180.md",
+      "sizeBytes": 23028,
+      "sha256": "3e9889af439460a1b106a39915b86ff84648e0d095c85af48ef39e70109a9438"
+    },
+    {
+      "path": "docs/content/QUALITY-REPORT-IT3190.md",
+      "sizeBytes": 15768,
+      "sha256": "e570e2b9f18dc6894eafa7439d71249f44a02ddfbe1efcb527a862e20dc38408"
+    },
+    {
+      "path": "docs/content/VERIFICATION-REPORT-IT3120.md",
+      "sizeBytes": 10893,
+      "sha256": "cbd92af4a5e5db49c4ed448d1783cda698cfdd4e8c7144d6ea711a08d097c218"
+    },
+    {
+      "path": "docs/content/VERIFICATION-REPORT-IT3180.md",
+      "sizeBytes": 14330,
+      "sha256": "f83aeea66b8431302688aa6f76369f0eb5001599c1973dbf699715ab2fe17c8c"
+    },
+    {
+      "path": "docs/content/VERIFICATION-REPORT-IT3190.md",
+      "sizeBytes": 14627,
+      "sha256": "27513320b072b20b7306ef9405b59b3a7419e19784c125d0999e4c26bba80948"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sizeBytes": 12703,
+      "sha256": "a6cb0c5cadf21ea89743ea7f234a9053877f3b8332b03bcb55aebe76d59fed4c"
+    },
+    {
+      "path": "docs/deployment/CLOUDFLARE-DEPLOY.md",
+      "sizeBytes": 18037,
+      "sha256": "29a3819f85e581698790c6ce114aca1f70ac9e7daf9f8ea601511df70c8d6e94"
+    },
+    {
+      "path": "docs/deployment/PUBLICATION-CHECKLIST.md",
+      "sizeBytes": 11206,
+      "sha256": "32ac9ba3017642cfdeba9c2a1db038e70b01b45dbd0b53d641d52ec9b19c444c"
+    },
+    {
+      "path": "docs/evidence/BUILD-AND-DEPLOY-REPORT.md",
+      "sizeBytes": 10936,
+      "sha256": "147cd5f80ee8165a4bae2b6184980b9b6ae158285eb8b19e6f3686a9d5a52741"
+    },
+    {
+      "path": "docs/evidence/E2E-TEST-REPORT.md",
+      "sizeBytes": 16758,
+      "sha256": "0364387f2d66bbb69fa10d5a03ae0fdd17b789a016a382a88ea571ad8cb097a1"
+    },
+    {
+      "path": "docs/evidence/EXECUTIVE-SUMMARY.md",
+      "sizeBytes": 11524,
+      "sha256": "1c5cdf4a2e069d086cbc6e79a95129cb835a897286b6daf6b64bd62762febfe7"
+    },
+    {
+      "path": "docs/evidence/screenshots/01-hub-desktop-light.png",
+      "sizeBytes": 187399,
+      "sha256": "9c9575456de129b53b94c5d0bc298a0b77e2bf8b42caf7190402d647f79a7e8e"
+    },
+    {
+      "path": "docs/evidence/screenshots/02-hub-desktop-dark.png",
+      "sizeBytes": 182826,
+      "sha256": "16f5f298727d05d518d8734e127e9678bcb714f4cf08500b86a53e723d92e568"
+    },
+    {
+      "path": "docs/evidence/screenshots/03-subject-it3190-overview.png",
+      "sizeBytes": 196243,
+      "sha256": "8ae9c938b1664ce27741931943a1c3f03a31fba93ae076f083f7800a67b0fc42"
+    },
+    {
+      "path": "docs/evidence/screenshots/04-subject-it3180-overview.png",
+      "sizeBytes": 196996,
+      "sha256": "0061da5bebb45b93eb53d55d67a61a9b1bb310d9207f8016e034a54d98cf57e2"
+    },
+    {
+      "path": "docs/evidence/screenshots/05-subject-it3120-overview.png",
+      "sizeBytes": 192018,
+      "sha256": "a0e7288b2b2d43251f10fc52d20532f0dd7caf9e32a69eb6f3dc46684076fb28"
+    },
+    {
+      "path": "docs/evidence/screenshots/06-roadmap-coverage.png",
+      "sizeBytes": 174655,
+      "sha256": "61727d28922cb328d0ff629879800451fc8eeeca527000bec41e013f7fb10a62"
+    },
+    {
+      "path": "docs/evidence/screenshots/07-theory-katex-lesson.png",
+      "sizeBytes": 278833,
+      "sha256": "7080fe927dadba3c507e69d98ced0e99492ab1c2ca4ddaaf8b0185c35c7088a5"
+    },
+    {
+      "path": "docs/evidence/screenshots/08-figure-diagram-zoom.png",
+      "sizeBytes": 44249,
+      "sha256": "5f3d3eabbb657cc820989c807fbc765980a806536009c390dce52e232823118d"
+    },
+    {
+      "path": "docs/evidence/screenshots/09-cheat-sheet-print.png",
+      "sizeBytes": 177388,
+      "sha256": "3532f2066affbbb0be47e75ea83b5ac400306778af32b9220a37e6f620d04b8a"
+    },
+    {
+      "path": "docs/evidence/screenshots/10-flashcards-active.png",
+      "sizeBytes": 159838,
+      "sha256": "6888189548d5c07c300f0789cc3fe9fc4f1fbcb4a37b6f2ac8e6969606e49334"
+    },
+    {
+      "path": "docs/evidence/screenshots/11-practice-verified-hint.png",
+      "sizeBytes": 410452,
+      "sha256": "c24332e9ac7b762f4620c3a70a9824cddfd80db235b9c5e6ee68f3b4fd8326ef"
+    },
+    {
+      "path": "docs/evidence/screenshots/12-practice-conflicting-honest.png",
+      "sizeBytes": 692115,
+      "sha256": "23c128ffd912d771dc6d5d482fd785bb84e51319cf1d16564b7d0a4075b2302f"
+    },
+    {
+      "path": "docs/evidence/screenshots/13-mock-exam-active.png",
+      "sizeBytes": 163426,
+      "sha256": "c3b240adf79f759e291466877f01934d7b2ed7299790fc165a6be690ee6b4843"
+    },
+    {
+      "path": "docs/evidence/screenshots/14-mock-exam-report.png",
+      "sizeBytes": 279707,
+      "sha256": "715745b0af60c666bed0e9890ddfcd702591907af438626deaff41c68cfb8bfc"
+    },
+    {
+      "path": "docs/evidence/screenshots/15-original-exam-viewer.png",
+      "sizeBytes": 207782,
+      "sha256": "8b16f9f11746e46e5cf5017690097274f421600e9cde3f1abc45cb09d62fc68d"
+    },
+    {
+      "path": "docs/evidence/screenshots/16-pdf-document-viewer.png",
+      "sizeBytes": 315737,
+      "sha256": "68fef331d8fd57421af3e6e6f9a638e9a34e762d92dd925d10f1a826226d8477"
+    },
+    {
+      "path": "docs/evidence/screenshots/16b-pdf-viewer-prod-gate.png",
+      "sizeBytes": 110103,
+      "sha256": "dddd11e0e6acc0d331eefeaa34ff165fbf85042782bb94970c1ed57f90de72aa"
+    },
+    {
+      "path": "docs/evidence/screenshots/17-local-custom-pdf-indexeddb.png",
+      "sizeBytes": 188691,
+      "sha256": "113969f5b30c3454d1fba32bca16400e2578fb6ba3c06dd3820485dcb549397e"
+    },
+    {
+      "path": "docs/evidence/screenshots/18-mistakes-backup-mobile.png",
+      "sizeBytes": 165615,
+      "sha256": "0de4c16b86c0ab471f0adc7f50822ce726e03fa079d113fd8c53ef5f1a5b6af2"
+    },
+    {
+      "path": "docs/MASTER-PLAN.md",
+      "sizeBytes": 12914,
+      "sha256": "0c93c67bddd33de1599095ef4710b66d5edc50809280c4fe1b8fe30caa04242f"
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "sizeBytes": 11151,
+      "sha256": "eb6c49732c47368dd05d448e0a82c0edd99ec157b7b07038a4499346b995234e"
+    },
+    {
+      "path": "docs/project-state.json",
+      "sizeBytes": 9912,
+      "sha256": "92e2b2a6880259941308e20694c8159060ea86e46ac6f47c7887f4513dfa2824"
+    },
+    {
+      "path": "docs/RISK-REGISTER.md",
+      "sizeBytes": 9010,
+      "sha256": "f273fbd2fddd0a969f1c62b50378a54ed3408cd0d549f52c49a74557378cd8af"
+    },
+    {
+      "path": "PROJECT_CONTRACT.md",
+      "sizeBytes": 15659,
+      "sha256": "688db2af16f3c915a1dbf69eaae4ccab37fb928a76846410047e283c1ca977a6"
+    },
+    {
+      "path": "public/packs/it3120/manifest.json",
+      "sizeBytes": 1900,
+      "sha256": "51a2f08dd3fedb5ba7bd3474658e3045fda8569c88157fff36532a9ab87bb78e"
+    },
+    {
+      "path": "public/packs/it3180/manifest.json",
+      "sizeBytes": 1665,
+      "sha256": "729d65493c15f18c2b45f5fba8108c0f67665d8e83798d4e12ae024c655ad9b0"
+    },
+    {
+      "path": "public/packs/it3190/manifest.json",
+      "sizeBytes": 1993,
+      "sha256": "96404f05b3ccfd464201456c3634ac6b52a678eb100d695bc05567cb15e46df6"
+    },
+    {
+      "path": "README.md",
+      "sizeBytes": 18212,
+      "sha256": "f204d00b1dc86ed1177d92aebae98fee82d2ebd5a36a4d0bc9e9408511d2d9c8"
+    },
+    {
+      "path": "wrangler.jsonc",
+      "sizeBytes": 1593,
+      "sha256": "4df68a81bc203054d03cc2828ff61fc21fa10f95a9f45fa493decd3c8dfd5c60"
+    }
+  ]
+}

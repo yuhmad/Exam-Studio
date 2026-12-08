@@ -52,12 +52,12 @@
     "W7-DEPLOY-DOCS",
     "W7-PDF-SHOT",
     "W7-FINAL-PARITY",
-    "W7-FINAL-DOCS"
+    "W7-FINAL-DOCS",
+    "W8-GIT-CHECKPOINT",
+    "W8-HANDOVER-ZIP"
   ],
   "runningTasks": [],
   "pendingTasks": [
-    "W8-HANDOVER-ZIP",
-    "W8-GIT-CHECKPOINT",
     "W8-DEPLOY-CF"
   ],
   "blockers": [
@@ -203,7 +203,9 @@
     "W6-E2E": "docs/evidence/E2E-TEST-REPORT.md",
     "W7-DEPLOY": "docs/deployment/CLOUDFLARE-DEPLOY.md",
     "W7-EXEC": "docs/evidence/EXECUTIVE-SUMMARY.md",
-    "W7-BUILD": "docs/evidence/BUILD-AND-DEPLOY-REPORT.md"
+    "W7-BUILD": "docs/evidence/BUILD-AND-DEPLOY-REPORT.md",
+    "W8-HANDOVER": "docs/evidence/HANDOVER-MANIFEST.json",
+    "W8-HANDOVER-SHA": "docs/evidence/HANDOVER-ZIP.sha256"
   },
   "concurrencyCap": {
     "mode": "dynamic-swarm-scaling",
@@ -254,8 +256,17 @@
     ],
     "stateSyncNote": "Finalized under W7-FINAL-DOCS (#124) syncing #125 (W7-PDF-SHOT: 19 PNGs incl. live PDF.js canvas + 16b prod gate) and #126 (W7-FINAL-PARITY: 59 PASS_E2E + 19 PASS_UNIT / 95 in-scope) alongside CONTENT-SUMMARY.json, CONTENT-AUDIT-SUMMARY.md, COVERAGE-LEDGER-SUMMARY.md, E2E-TEST-REPORT.md, and live read-only wrangler/DB-Studio/mtime checks."
   },
-  "nextExecutableTask": "W8-HANDOVER-ZIP",
-  "lastCheckpointCommit": null,
+  "nextExecutableTask": "OWNER_AUTHORIZATION_FOR_W8_DEPLOY",
+  "lastCheckpointCommit": "2727d91be07d82ce0dfdea6160d3cfb1691f5afd",
+  "handoverZip": {
+    "path": "/Users/huy/Documents/Web ôn thi/Exam Web/Exam-Studio-v1.0.0-Final-Review.zip",
+    "filename": "Exam-Studio-v1.0.0-Final-Review.zip",
+    "sizeBytes": 4500001,
+    "sha256": "6710cfb1d001eb4c2acb5fed161ee5d5257ca0cb778efdecd617273d853fd97e",
+    "filesArchived": 56,
+    "mandatoryScreenshotsVerified": 18,
+    "gitignored": true
+  },
   "releaseGates": {
     "G0": "PASS",
     "G1": "PASS",
@@ -266,5 +277,5 @@
     "G6": "BLOCKED_AWAITING_AUTHORIZATION"
   },
   "finalStatus": "EXAM_STUDIO_V1_0_0_PRODUCTION_READY_AWAITING_AUTHORIZATION",
-  "updatedAt": "2026-12-08T22:16:02Z"
+  "updatedAt": "2026-12-08T22:24:17Z"
 }
