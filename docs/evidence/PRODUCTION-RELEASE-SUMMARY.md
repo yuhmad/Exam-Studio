@@ -3,8 +3,8 @@
 - **Final Status Protocol:** **`EXAM_STUDIO_V1_1_PRODUCTION_DEPLOYED_AND_VERIFIED`**
 - **Ngày phát hành (UTC / +07):** `2026-12-09T13:08:41.930Z` (`2026-12-09 20:08:41 +07`)
 - **Live Production URL:** **https://exam-studio.exam-studio.workers.dev**
-- **Source Repository (Public GitHub):** **https://github.com/StayCooI/Exam-Studio** *(nhánh `main`, `release/v1.1.0-integration`, annotated tag `v1.1.0`; **0 PDF/DOCX gốc được lưu trên GitHub**)*
-- **Owner Authorization Timestamp:** `2026-12-09T20:00:00+07:00` *(phê duyệt tường minh Option B+, nhóm tài liệu `G1–G6` [`139` PDF sạch/sanitized/redacted/DOCX→PDF], `G7` `it3120-mat-019` giữ `LOCAL_ONLY`, `G8` `it3180-mat-069` alias → `it3180-mat-060`, `D1` giữ nguyên toàn bộ nội dung phái sinh, và `A4` merge `main` + tag `v1.1.0` + tạo/push repo công khai `StayCooI/Exam-Studio`)*
+- **Source Repository (Public GitHub):** **https://github.com/yuhmad/Exam-Studio** *(tài khoản `yuhmad`, nhãn keyring `gh` cũ `StayCooI`; nhánh `main`, `release/v1.1.0-integration`, annotated tag `v1.1.0`; **0 PDF/DOCX gốc được lưu trên GitHub**)*
+- **Owner Authorization Timestamp:** `2026-12-09T20:00:00+07:00` *(phê duyệt tường minh Option B+, nhóm tài liệu `G1–G6` [`139` PDF sạch/sanitized/redacted/DOCX→PDF], `G7` `it3120-mat-019` giữ `LOCAL_ONLY`, `G8` `it3180-mat-069` alias → `it3180-mat-060`, `D1` giữ nguyên toàn bộ nội dung phái sinh, và `A4` merge `main` + tag `v1.1.0` + tạo/push repo công khai `yuhmad/Exam-Studio` — xác nhận đổi tên từ nhãn keyring `gh` cũ `StayCooI`)*
 
 > **Ghi chú vệ sinh công khai:** Tài liệu này chỉ sử dụng định danh tài khoản Cloudflare đã che mờ (`S***@icloud.com's Account`, đuôi `...026e`), không chứa email cá nhân nguyên bản, không chứa Account ID 32 ký tự, không chứa OAuth/API token hay bất kỳ PII thô nào.
 
@@ -54,7 +54,7 @@
 - **`1` `DUPLICATE_ALIAS`:** `it3180-mat-069` → ánh xạ sang bản canonical `it3180-mat-060`.
 - **`1` `LOCAL_ONLY`:** `it3120-mat-019` (chứa bài viết tay sinh viên trang `3–14`, `0` pack ref còn trỏ trực tiếp) — đề thi sạch trang `1–2` được phục vụ qua `it3120-mat-038` (**Jaccard `1.000`**; [MATERIAL-SOURCE-MAPPING.md](./MATERIAL-SOURCE-MAPPING.md)).
 
-> **Tuyên bố pháp lý trung thực:** Trong `141` tài liệu gốc có **`0 / 141` tài liệu mang giấy phép mở toàn văn (open-license)** (bao gồm `3` tệp có nguồn gốc StuDocu đã được sanitize/true-redact watermark/footer). Toàn bộ `139` PDF phục vụ trên Cloudflare Workers Static Assets được phát hành theo **ủy quyền tường minh của Chủ dự án lúc `2026-12-09T20:00:00+07:00`** ([OWNER-AUTHORIZATION-REQUIRED.md](../deployment/OWNER-AUTHORIZATION-REQUIRED.md), [PUBLICATION-FINAL-REPORT.md](./PUBLICATION-FINAL-REPORT.md)). **Tuyệt đối `0` tệp PDF/DOCX thô hay `.sanitized-materials/` được lưu trên GitHub public repository `StayCooI/Exam-Studio`.** Quy trình gỡ bỏ khẩn cấp từng tài liệu có sẵn tại [ROLLBACK-RUNBOOK.md](../deployment/ROLLBACK-RUNBOOK.md).
+> **Tuyên bố pháp lý trung thực:** Trong `141` tài liệu gốc có **`0 / 141` tài liệu mang giấy phép mở toàn văn (open-license)** (bao gồm `3` tệp có nguồn gốc StuDocu đã được sanitize/true-redact watermark/footer). Toàn bộ `139` PDF phục vụ trên Cloudflare Workers Static Assets được phát hành theo **ủy quyền tường minh của Chủ dự án lúc `2026-12-09T20:00:00+07:00`** ([OWNER-AUTHORIZATION-REQUIRED.md](../deployment/OWNER-AUTHORIZATION-REQUIRED.md), [PUBLICATION-FINAL-REPORT.md](./PUBLICATION-FINAL-REPORT.md)). **Tuyệt đối `0` tệp PDF/DOCX thô hay `.sanitized-materials/` được lưu trên GitHub public repository `yuhmad/Exam-Studio`.** Quy trình gỡ bỏ khẩn cấp từng tài liệu có sẵn tại [ROLLBACK-RUNBOOK.md](../deployment/ROLLBACK-RUNBOOK.md).
 
 ---
 
