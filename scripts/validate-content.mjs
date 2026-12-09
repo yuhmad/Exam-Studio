@@ -101,6 +101,12 @@ const VALID_PUBLICATION_STATUSES = new Set([
   'DUPLICATE_ALIAS',
   'LOCAL_ONLY',
 ]);
+const VALID_PII_STATUSES = new Set([
+  'CLEAN',
+  'REDACTED_VERIFIED',
+  'NEEDS_MANUAL_REVIEW',
+  'REDACTION_REQUIRED',
+]);
 const VALID_FLASHCARD_KINDS = new Set([
   'FORMULA',
   'CONCEPT',
@@ -856,6 +862,9 @@ function main() {
               if (!VALID_PUBLICATION_STATUSES.has(mat.publicationStatus)) {
                 addError(subjectId, 'INVALID_ENUM', `${loc}.publicationStatus`, `Invalid publicationStatus "${String(mat.publicationStatus)}".`);
               }
+              if (!VALID_PII_STATUSES.has(mat.piiStatus)) {
+                addError(subjectId, 'INVALID_ENUM', `${loc}.piiStatus`, `Invalid piiStatus "${String(mat.piiStatus)}".`);
+              }
             });
             parsedMats.forEach((mat, idx) => {
               if (isPlainObject(mat) && mat.duplicateOf && !matMap.has(mat.duplicateOf)) {
@@ -1036,6 +1045,14 @@ function main() {
           'INVALID_ENUM',
           `${loc}.publicationStatus`,
           `Invalid publicationStatus "${String(mat.publicationStatus)}".`,
+        );
+      }
+      if (!VALID_PII_STATUSES.has(mat.piiStatus)) {
+        addError(
+          subjectId,
+          'INVALID_ENUM',
+          `${loc}.piiStatus`,
+          `Invalid piiStatus "${String(mat.piiStatus)}".`,
         );
       }
       if (mat.pageCount !== null && mat.pageCount !== undefined && !isNonNegInt(mat.pageCount)) {

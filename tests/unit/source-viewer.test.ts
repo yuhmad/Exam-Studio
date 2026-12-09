@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { resolveMaterialAccess } from '@/core/engine/packLoader';
 import { acquireBodyScrollLock } from '@/core/utils/scrollLock';
 import {
   SOURCE_VIEWER_SPLIT_STORAGE_KEY,
@@ -413,5 +414,178 @@ describe('sourceViewer engine (Wave F1)', () => {
     }
 
     expect(totalChecked).toBe(1607);
+  });
+
+  it('resolves Wave P3C production edge cases (DUPLICATE_ALIAS, DOCX->PDF derivative, LOCAL_ONLY PII)', () => {
+    const prodEnv = { isDev: false, materialsBaseUrl: '/' } as const;
+
+    // 1. DUPLICATE_ALIAS (it3180-mat-069 -> it3180-mat-060) resolves via canonical allowlist in prod
+    const mat060 = makeMaterial({
+      materialId: 'it3180-mat-060',
+      subjectId: 'it3180',
+      publicationStatus: 'APPROVED_PUBLIC',
+      piiStatus: 'REDACTED_VERIFIED',
+      r2ObjectKey: 'materials/it3180/it3180-mat-060-82021218.pdf',
+    });
+    const mat069 = makeMaterial({
+      materialId: 'it3180-mat-069',
+      subjectId: 'it3180',
+      publicationStatus: 'DUPLICATE_ALIAS',
+      duplicateOf: 'it3180-mat-060',
+      piiStatus: 'NEEDS_MANUAL_REVIEW',
+      r2ObjectKey: null,
+    });
+    const heldCanonical = makeMaterial({
+      materialId: 'it3180-mat-held',
+      subjectId: 'it3180',
+      publicationStatus: 'HOLD_PRIVACY',
+      piiStatus: 'REDACTION_REQUIRED',
+      r2ObjectKey: 'materials/it3180/held.pdf',
+    });
+    const aliasToHeld = makeMaterial({
+      materialId: 'it3180-mat-held-alias',
+      subjectId: 'it3180',
+      publicationStatus: 'DUPLICATE_ALIAS',
+      duplicateOf: 'it3180-mat-held',
+      r2ObjectKey: null,
+    });
+    const crossSubjectAlias = makeMaterial({
+      materialId: 'it3120-mat-cross-alias',
+      subjectId: 'it3120',
+      publicationStatus: 'DUPLICATE_ALIAS',
+      duplicateOf: 'it3180-mat-060',
+      r2ObjectKey: null,
+    });
+    const cycleA = makeMaterial({
+      materialId: 'it3180-mat-cycle-a',
+      subjectId: 'it3180',
+      publicationStatus: 'DUPLICATE_ALIAS',
+      duplicateOf: 'it3180-mat-cycle-b',
+      r2ObjectKey: null,
+    });
+    const cycleB = makeMaterial({
+      materialId: 'it3180-mat-cycle-b',
+      subjectId: 'it3180',
+      publicationStatus: 'DUPLICATE_ALIAS',
+      duplicateOf: 'it3180-mat-cycle-a',
+      r2ObjectKey: null,
+    });
+    const catalog = new Map(
+      [mat060, mat069, heldCanonical, aliasToHeld, crossSubjectAlias, cycleA, cycleB].map((m) => [
+        m.materialId,
+        m,
+      ]),
+    );
+
+    expect(resolveMaterialAccess(mat069, { ...prodEnv, materialsById: catalog })).toMatchObject({
+      viewable: true,
+      mode: 'PUBLIC_R2',
+      materialId: 'it3180-mat-060',
+      url: '/materials/it3180/it3180-mat-060-82021218.pdf',
+    });
+    expect(
+      resolveGuardedMaterialAccess({ material: mat069, locked: false, materialsById: catalog, envOverride: prodEnv }),
+    ).toMatchObject({
+      allowed: true,
+      access: {
+        viewable: true,
+        mode: 'PUBLIC_R2',
+        materialId: 'it3180-mat-060',
+        url: '/materials/it3180/it3180-mat-060-82021218.pdf',
+      },
+    });
+    // Without lookup catalog, direct alias check keeps reporting RESTRICTED + canonicalMaterialId
+    expect(resolveMaterialAccess(mat069, prodEnv)).toMatchObject({
+      viewable: false,
+      mode: 'RESTRICTED',
+      reason: 'DUPLICATE_ALIAS',
+      canonicalMaterialId: 'it3180-mat-060',
+      url: null,
+    });
+    // Zero bypass: held canonical, cross-subject alias, and alias cycle all fail closed
+    expect(resolveMaterialAccess(aliasToHeld, { ...prodEnv, materialsById: catalog })).toMatchObject({
+      viewable: false,
+      mode: 'RESTRICTED',
+      reason: 'HOLD_PRIVACY',
+      url: null,
+    });
+    expect(resolveMaterialAccess(crossSubjectAlias, { ...prodEnv, materialsById: catalog })).toMatchObject({
+      viewable: false,
+      mode: 'RESTRICTED',
+      reason: 'DUPLICATE_ALIAS',
+      url: null,
+    });
+    expect(resolveMaterialAccess(cycleA, { ...prodEnv, materialsById: catalog })).toMatchObject({
+      viewable: false,
+      mode: 'RESTRICTED',
+      reason: 'DUPLICATE_ALIAS',
+      url: null,
+    });
+
+    // 2. Offline DOCX->PDF derivative (it3120-mat-013): viewable as PDF in prod, blocked as NON_PDF in local dev
+    const mat013 = makeMaterial({
+      materialId: 'it3120-mat-013',
+      subjectId: 'it3120',
+      extension: 'docx',
+      mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      textLayerStatus: 'NON_PDF',
+      publicationStatus: 'APPROVED_PUBLIC',
+      piiStatus: 'REDACTED_VERIFIED',
+      r2ObjectKey: 'materials/it3120/it3120-mat-013-0821a29a.pdf',
+      contentClassification: 'SYLLABUS_OR_ADMIN',
+      pageCount: 1,
+    });
+    const mat013ProdAccess = resolveMaterialAccess(mat013, prodEnv);
+    const mat013DevAccess = resolveMaterialAccess(mat013, { isDev: true });
+    expect(isPdfMaterial(mat013)).toBe(false);
+    expect(isPdfMaterial(mat013, mat013DevAccess)).toBe(false);
+    expect(isPdfMaterial(mat013, mat013ProdAccess)).toBe(true);
+    expect(
+      resolveGuardedMaterialAccess({ material: mat013, locked: false, envOverride: prodEnv }),
+    ).toMatchObject({
+      allowed: true,
+      access: {
+        viewable: true,
+        mode: 'PUBLIC_R2',
+        url: '/materials/it3120/it3120-mat-013-0821a29a.pdf',
+      },
+    });
+    expect(
+      resolveGuardedMaterialAccess({ material: mat013, locked: false, envOverride: { isDev: true } }),
+    ).toEqual({ allowed: false, reason: 'NON_PDF', access: null });
+    expect(
+      resolveQuestionSources(
+        makeQuestion({
+          subjectId: 'it3120',
+          sourceType: 'ORIGINAL_OTHER_SOURCE',
+          sourceRefs: [{ materialId: 'it3120-mat-013', pdfPage: 1, evidenceType: 'SUMMARY' }],
+        }),
+        { 'it3120-mat-013': mat013 },
+        { envOverride: prodEnv },
+      ).targets,
+    ).toHaveLength(1);
+
+    // 3. LOCAL_ONLY privacy-excluded material (it3120-mat-019) stays strictly RESTRICTED with null URL
+    const mat019 = makeMaterial({
+      materialId: 'it3120-mat-019',
+      subjectId: 'it3120',
+      publicationStatus: 'LOCAL_ONLY',
+      piiStatus: 'REDACTION_REQUIRED',
+      r2ObjectKey: null,
+    });
+    expect(resolveMaterialAccess(mat019, prodEnv)).toMatchObject({
+      viewable: false,
+      mode: 'RESTRICTED',
+      reason: 'LOCAL_ONLY',
+      url: null,
+      downloadUrl: null,
+    });
+    expect(resolveMaterialAccess(mat019, { isDev: true })).toMatchObject({
+      viewable: false,
+      mode: 'RESTRICTED',
+      reason: 'LOCAL_ONLY',
+      url: null,
+      downloadUrl: null,
+    });
   });
 });

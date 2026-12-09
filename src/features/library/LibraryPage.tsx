@@ -424,9 +424,10 @@ export function LibraryPage({
 
   // Precompute publication-gate access state for every material without relaxing restrictions
   const accessByMaterialId = useMemo(() => {
+    const byId = new Map(materials.map((m) => [m.materialId, m]));
     const map = new Map<string, ReturnType<typeof resolveMaterialAccess>>();
     for (const m of materials) {
-      map.set(m.materialId, resolveMaterialAccess(m));
+      map.set(m.materialId, resolveMaterialAccess(m, { materialsById: byId }));
     }
     return map;
   }, [materials]);

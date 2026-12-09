@@ -56,3 +56,6 @@ public/materials-local/
 .work/
 .extracted/
 
+# Local-only sanitized, redacted, and offline-converted PDF derivatives (never commit)
+.sanitized-materials/
+

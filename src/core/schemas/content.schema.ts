@@ -133,6 +133,7 @@ export const MaterialHasAnswersSchema = z.enum([
 
 export const PiiStatusSchema = z.enum([
   'CLEAN',
+  'REDACTED_VERIFIED',
   'NEEDS_MANUAL_REVIEW',
   'REDACTION_REQUIRED',
 ]);

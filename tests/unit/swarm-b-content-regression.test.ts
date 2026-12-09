@@ -231,18 +231,94 @@ describe('Swarm B content completion regressions (v1.1)', () => {
     expect(hits).toEqual([]);
   });
 
-  it('(h) keeps PUBLICATION-MANIFEST.json free of APPROVED_PUBLIC and APPROVED_OPEN_LICENSE', () => {
+  it('(h) enforces post-authorization fail-closed invariants in PUBLICATION-MANIFEST.json', () => {
     const manifest = readJson<{
-      materials: Array<{ materialId: string; publicationStatus: string }>;
+      ownerAuthorization?: { decidedAt?: string; decision?: string };
+      materials: Array<{
+        materialId: string;
+        publicationStatus: string;
+        piiStatus: string;
+        sha256: string;
+        sanitizedSha256?: string | null;
+        r2ObjectKey: string | null;
+        duplicateOf?: string | null;
+        ownerAuthorization?: { decision?: string } | null;
+        visualVerification?: { status?: string } | null;
+      }>;
     }>(PUB_MANIFEST_PATH);
+
+    const SAFE_OBJECT_KEY_RE =
+      /^materials\/it31(90|80|20)\/it31(90|80|20)-mat-\d{3}-[0-9a-f]{8}\.pdf$/;
+
+    expect(manifest.ownerAuthorization?.decidedAt).toBe('2026-12-09T20:00:00+07:00');
     expect(manifest.materials.length).toBe(141);
-    const forbidden = manifest.materials
+
+    const approved = manifest.materials.filter((m) => m.publicationStatus === 'APPROVED_PUBLIC');
+    expect(approved.length).toBe(139);
+
+    const invalidApproved: string[] = [];
+    for (const m of approved) {
+      if (m.piiStatus !== 'CLEAN' && m.piiStatus !== 'REDACTED_VERIFIED') {
+        invalidApproved.push(`${m.materialId}:piiStatus=${m.piiStatus}`);
+      }
+      if (typeof m.r2ObjectKey !== 'string' || !SAFE_OBJECT_KEY_RE.test(m.r2ObjectKey)) {
+        invalidApproved.push(`${m.materialId}:r2ObjectKey=${String(m.r2ObjectKey)}`);
+      }
+      if (m.ownerAuthorization?.decision !== 'APPROVED_PUBLIC') {
+        invalidApproved.push(`${m.materialId}:ownerAuth=${String(m.ownerAuthorization?.decision)}`);
+      }
+    }
+    expect(invalidApproved).toEqual([]);
+
+    const redacted = approved.filter((m) => m.piiStatus === 'REDACTED_VERIFIED');
+    expect(redacted.length).toBe(25);
+    const invalidRedacted = redacted
       .filter(
         (m) =>
-          m.publicationStatus === 'APPROVED_PUBLIC' ||
-          m.publicationStatus === 'APPROVED_OPEN_LICENSE',
+          !m.sanitizedSha256 ||
+          m.sanitizedSha256 === m.sha256 ||
+          m.visualVerification?.status !== 'VISUAL_PASS',
       )
-      .map((m) => `${m.materialId}:${m.publicationStatus}`);
-    expect(forbidden).toEqual([]);
+      .map((m) => m.materialId);
+    expect(invalidRedacted).toEqual([]);
+
+    const localOnly = manifest.materials.filter((m) => m.publicationStatus === 'LOCAL_ONLY');
+    expect(localOnly.map((m) => ({
+      materialId: m.materialId,
+      piiStatus: m.piiStatus,
+      r2ObjectKey: m.r2ObjectKey,
+    }))).toEqual([
+      {
+        materialId: 'it3120-mat-019',
+        piiStatus: 'REDACTION_REQUIRED',
+        r2ObjectKey: null,
+      },
+    ]);
+
+    const duplicateAliases = manifest.materials.filter(
+      (m) => m.publicationStatus === 'DUPLICATE_ALIAS',
+    );
+    expect(duplicateAliases.map((m) => ({
+      materialId: m.materialId,
+      duplicateOf: m.duplicateOf,
+      r2ObjectKey: m.r2ObjectKey,
+    }))).toEqual([
+      {
+        materialId: 'it3180-mat-069',
+        duplicateOf: 'it3180-mat-060',
+        r2ObjectKey: null,
+      },
+    ]);
+
+    const disallowed = manifest.materials
+      .filter(
+        (m) =>
+          m.publicationStatus === 'PENDING_OWNER_REVIEW' ||
+          m.publicationStatus === 'APPROVED_OPEN_LICENSE' ||
+          m.publicationStatus === 'HOLD_PRIVACY' ||
+          (m.publicationStatus === 'APPROVED_PUBLIC' && m.piiStatus === 'HOLD_PRIVACY'),
+      )
+      .map((m) => `${m.materialId}:${m.publicationStatus}:${m.piiStatus}`);
+    expect(disallowed).toEqual([]);
   });
 });

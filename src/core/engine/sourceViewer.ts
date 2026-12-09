@@ -61,6 +61,8 @@ export interface ResolveQuestionSourcesOptions {
   readonly fallbackRef?: SourceReference | null;
   /** Compact learner-facing question marker shown in the open viewer subtitle (e.g. "Câu 12"). */
   readonly questionLabel?: string;
+  /** Optional access environment override (mainly for tests / SSR checks). */
+  readonly envOverride?: MaterialAccessEnv;
 }
 
 export type GuardedMaterialAccess =
@@ -147,16 +149,38 @@ export function resolveCanonicalMaterial(
   return current;
 }
 
-/**
- * Returns true strictly when a material is a renderable PDF (guards against `.docx` / `NON_PDF`).
- */
-export function isPdfMaterial(
+function isPdfAccessUrl(url: string | null | undefined): boolean {
+  if (!url) return false;
+  const pathOnly = url.split(/[?#]/, 1)[0] ?? '';
+  return pathOnly.toLowerCase().endsWith('.pdf');
+}
+
+function isRawPdfMaterial(
   material: Pick<MaterialRecord, 'extension' | 'textLayerStatus' | 'mimeType'>,
 ): boolean {
   if (material.textLayerStatus === 'NON_PDF') return false;
   const ext = (material.extension ?? '').trim().replace(/^\./, '').toLowerCase();
   if (ext) return ext === 'pdf';
   return (material.mimeType ?? '').toLowerCase() === 'application/pdf';
+}
+
+/**
+ * Returns true when a material is a renderable PDF — either natively PDF, or an approved
+ * production `PUBLIC_R2` PDF derivative (e.g. offline DOCX→PDF). Raw `.docx` served in
+ * `LOCAL_DEV` stays `false` so non-PDF bytes are never passed to PDF.js.
+ */
+export function isPdfMaterial(
+  material: Pick<MaterialRecord, 'extension' | 'textLayerStatus' | 'mimeType'>,
+  resolvedAccess?: MaterialAccessResult | null,
+): boolean {
+  if (
+    resolvedAccess?.viewable &&
+    resolvedAccess.mode === 'PUBLIC_R2' &&
+    isPdfAccessUrl(resolvedAccess.url)
+  ) {
+    return true;
+  }
+  return isRawPdfMaterial(material);
 }
 
 /**
@@ -291,12 +315,15 @@ function toResolvedTarget(
   subjectId: SubjectId,
   materialsById: MaterialLookup | undefined,
   sourceRole: ResolvedSourceTarget['sourceRole'],
+  envOverride?: MaterialAccessEnv,
 ): ResolvedSourceTarget | null {
   const material = resolveCanonicalMaterial(materialsById, ref.materialId);
   if (!material) return null;
   if (material.subjectId !== subjectId) return null;
 
-  const isPdf = isPdfMaterial(material);
+  const isPdf = isRawPdfMaterial(material)
+    ? true
+    : isPdfMaterial(material, resolveMaterialAccess(material, envOverride));
   const { pdfPage, hasExplicitPage } = normalizePageNumber(ref.pdfPage, material.pageCount);
   const isAnswerKey = isAnswerKeySource(ref, material);
   const isExamSource =
@@ -424,6 +451,7 @@ export function resolveQuestionSources(
       question.subjectId,
       materialsById,
       candidate.role,
+      options.envOverride,
     );
     if (!resolved) continue;
     if (!resolved.isPdf) {
@@ -509,18 +537,25 @@ export function findMatchingTargetIndex(
 export function resolveGuardedMaterialAccess(params: {
   material: MaterialRecord;
   locked: boolean;
+  materialsById?: MaterialLookup;
   envOverride?: MaterialAccessEnv;
 }): GuardedMaterialAccess {
   if (params.locked) {
     return { allowed: false, reason: 'EXAM_LOCKED', access: null };
   }
-  if (!isPdfMaterial(params.material)) {
+  const candidate = params.materialsById
+    ? (resolveCanonicalMaterial(params.materialsById, params.material.materialId) ?? params.material)
+    : params.material;
+  const effective =
+    candidate.subjectId === params.material.subjectId ? candidate : params.material;
+  const access = resolveMaterialAccess(effective, params.envOverride);
+  if (!isPdfMaterial(effective, access)) {
     return { allowed: false, reason: 'NON_PDF', access: null };
   }
   return {
     allowed: true,
     reason: null,
-    access: resolveMaterialAccess(params.material, params.envOverride),
+    access,
   };
 }
 

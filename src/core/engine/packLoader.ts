@@ -158,10 +158,23 @@ export type MaterialAccessResult =
       noteVi: string;
     };
 
+export type MaterialAccessInput = Pick<
+  MaterialRecord,
+  'materialId' | 'publicationStatus' | 'r2ObjectKey' | 'duplicateOf' | 'publicationNote'
+> & {
+  id?: string;
+  subjectId?: SubjectId;
+  piiStatus?: MaterialRecord['piiStatus'] | null;
+};
+
 export interface MaterialAccessEnv {
   isDev?: boolean;
   enableLocalMaterials?: string | boolean;
   materialsBaseUrl?: string;
+  /** Optional subject-scoped catalog lookup enabling `DUPLICATE_ALIAS` canonical resolution in production. */
+  materialsById?:
+    | Readonly<Record<string, MaterialAccessInput>>
+    | ReadonlyMap<string, MaterialAccessInput>;
 }
 
 const SHARD_SCHEMAS: {
@@ -519,7 +532,9 @@ export async function loadFullSubjectPack(
   };
 }
 
-function readDefaultEnv(): Required<MaterialAccessEnv> {
+function readDefaultEnv(): Required<
+  Pick<MaterialAccessEnv, 'isDev' | 'enableLocalMaterials' | 'materialsBaseUrl'>
+> {
   const metaEnv = (import.meta as unknown as { env?: Record<string, unknown> }).env ?? {};
   return {
     isDev: Boolean(metaEnv.DEV),
@@ -584,15 +599,28 @@ const RESTRICTED_NOTES: Record<PublicationStatus, string> = {
 const ALLOWED_PUBLIC_PII_STATUSES = new Set<string>(['CLEAN', 'REDACTED_VERIFIED']);
 
 export function resolveMaterialAccess(
-  material: Pick<
-    MaterialRecord,
-    'materialId' | 'publicationStatus' | 'r2ObjectKey' | 'duplicateOf' | 'publicationNote'
-  > & { id?: string; piiStatus?: MaterialRecord['piiStatus'] | 'REDACTED_VERIFIED' | null },
+  material: MaterialAccessInput,
   envOverride?: MaterialAccessEnv,
 ): MaterialAccessResult {
   const materialId = material.materialId || material.id || '';
 
   if (material.publicationStatus === 'LOCAL_ONLY') {
+    if (
+      material.piiStatus !== undefined &&
+      material.piiStatus !== null &&
+      !ALLOWED_PUBLIC_PII_STATUSES.has(material.piiStatus)
+    ) {
+      return {
+        viewable: false,
+        mode: 'RESTRICTED',
+        materialId,
+        url: null,
+        downloadUrl: null,
+        reason: 'LOCAL_ONLY',
+        noteVi:
+          'Tài liệu này chỉ lưu cục bộ và không phát hành trực tuyến để bảo vệ thông tin cá nhân.',
+      };
+    }
     return {
       viewable: true,
       mode: 'LOCAL_CUSTOM_PDF',
@@ -636,6 +664,31 @@ export function resolveMaterialAccess(
   }
 
   if (material.publicationStatus === 'DUPLICATE_ALIAS') {
+    const lookup = envOverride?.materialsById;
+    if (lookup && material.duplicateOf) {
+      const readEntry = (id: string): MaterialAccessInput | undefined =>
+        lookup instanceof Map
+          ? lookup.get(id)
+          : (lookup as Readonly<Record<string, MaterialAccessInput>>)[id];
+      const visited = new Set<string>([materialId]);
+      let current: MaterialAccessInput = material;
+      while (
+        current.publicationStatus === 'DUPLICATE_ALIAS' &&
+        current.duplicateOf &&
+        !visited.has(current.duplicateOf)
+      ) {
+        visited.add(current.duplicateOf);
+        const next = readEntry(current.duplicateOf);
+        if (!next) break;
+        if (material.subjectId && next.subjectId && next.subjectId !== material.subjectId) {
+          break;
+        }
+        current = next;
+      }
+      if (current.publicationStatus !== 'DUPLICATE_ALIAS') {
+        return resolveMaterialAccess(current, envOverride);
+      }
+    }
     return {
       viewable: false,
       mode: 'RESTRICTED',
