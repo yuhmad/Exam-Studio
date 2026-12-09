@@ -1,7 +1,7 @@
 # Content Quality & Coverage Report — IT3120 (it3120)
 
 - **Subject:** Phân tích & Thiết kế Hệ thống / *Systems Analysis & Design*
-- **Generated At (UTC):** `2026-12-09T11:37:45.034Z`
+- **Generated At (UTC):** `2026-12-09T13:21:43.758Z`
 - **Pack Status:** `PRESENT` (version `1.1.0`, updated `2026-12-09T10:09:01Z`)
 - **Raw PII Policy:** Zero raw student IDs, emails, phone numbers, or tokens emitted in this report.
 
@@ -49,8 +49,8 @@
 
 | Publication Status | Files | Share |
 | --- | ---: | ---: |
-| `PENDING_OWNER_REVIEW` | 35 | 92.1% |
-| `HOLD_PRIVACY` | 3 | 7.9% |
+| `APPROVED_PUBLIC` | 37 | 97.4% |
+| `LOCAL_ONLY` | 1 | 2.6% |
 
 ---
 

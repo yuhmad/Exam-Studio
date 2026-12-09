@@ -1,7 +1,7 @@
 # Content Quality & Coverage Report — IT3180 (it3180)
 
 - **Subject:** Nhập môn Công nghệ phần mềm / *Software Engineering*
-- **Generated At (UTC):** `2026-12-09T11:37:45.034Z`
+- **Generated At (UTC):** `2026-12-09T13:21:43.758Z`
 - **Pack Status:** `PRESENT` (version `1.1.0`, updated `2026-12-09T10:09:01Z`)
 - **Raw PII Policy:** Zero raw student IDs, emails, phone numbers, or tokens emitted in this report.
 
@@ -48,8 +48,7 @@
 
 | Publication Status | Files | Share |
 | --- | ---: | ---: |
-| `PENDING_OWNER_REVIEW` | 79 | 95.2% |
-| `HOLD_PRIVACY` | 3 | 3.6% |
+| `APPROVED_PUBLIC` | 82 | 98.8% |
 | `DUPLICATE_ALIAS` | 1 | 1.2% |
 
 ---

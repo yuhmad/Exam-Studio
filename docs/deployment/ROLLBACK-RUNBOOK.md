@@ -12,7 +12,8 @@ Toàn bộ mốc quan trọng đã được đóng băng bằng nhánh và annot
 
 | Mốc khôi phục | Branch ref | Annotated Tag | Commit SHA | Nội dung |
 | --- | --- | --- | --- | --- |
-| **Tích hợp v1.1 (sau F0)** | `release/v1.1.0-integration` | *(active branch)* | `05edfb4` | Hợp nhất sạch Swarm A UX + Swarm B content (`0` conflicts) |
+| **Pre-Publication (v1.1.0)** | `checkpoint/v1.1.0-pre-publication` | `checkpoint-v1.1.0-pre-publication` | `c765a27` | Bản v1.1.0 đầy đủ trước mở khóa public (`0` PDF công khai, release evidence & E2E tests) |
+| **Tích hợp v1.1 (sau F0)** | `release/v1.1.0-integration` | *(ancestor merge)* | `05edfb4` | Hợp nhất sạch Swarm A UX + Swarm B content (`0` conflicts) |
 | **Swarm A — UX Redesign** | `checkpoint/v1.1-swarm-a-ux` | `checkpoint-v1.1-swarm-a-ux` | `4f47293` | Giao diện v1.1 Learning-first + dữ liệu v1.0.0 (`main` hiện trỏ tại đây) |
 | **Swarm B — Content Completion** | `checkpoint/v1.1-swarm-b-content` | `checkpoint-v1.1-swarm-b-content` | `697030d` | Ngân hàng 1,607 câu / 500 hình + giao diện v1.0.0 (`feature/content-completion`) |
 | **v1.0.0 Baseline** | `checkpoint/v1.0.0-pre-ux-redesign` | `checkpoint-v1.0.0-pre-ux-redesign` | `498a842` | Bản v1.0.0 gốc trước UX Redesign và Swarm B |
@@ -22,7 +23,9 @@ Toàn bộ mốc quan trọng đã được đóng băng bằng nhánh và annot
 ### 1.1 Tạo nhánh khôi phục an toàn (không phá lịch sử)
 
 ```bash
-# Ví dụ quay về Swarm A (4f47293) hoặc v1.0.0 baseline (498a842)
+# Ví dụ quay về mốc pre-publication (c765a27, 0 PDF công khai), Swarm A (4f47293) hoặc v1.0.0 (498a842)
+git checkout -b rollback/to-pre-publication checkpoint-v1.1.0-pre-publication
+# Hoặc:
 git checkout -b rollback/to-swarm-a checkpoint-v1.1-swarm-a-ux
 # Hoặc:
 git checkout -b rollback/to-v1.0.0 checkpoint-v1.0.0-pre-ux-redesign
@@ -44,24 +47,28 @@ Sau khi khôi phục Git, chạy lại `npm run typecheck && npm run validate:co
 
 ## 2. Cloudflare Workers Rollback
 
+- **Live Worker:** `exam-studio` (`S***@icloud.com's Account`, ID `...026e`)
+- **Production URL:** `https://exam-studio.exam-studio.workers.dev`
+- **Live Version ID (initial Option B+ release, `2026-12-09T13:08:41.930Z`):** **`c923e68e-602f-45d4-8341-7c26d7cfd5a5`** (`100%` traffic, `868` served public static assets incl. `139` PDFs; vì đây là version đầu tiên trên account, để hạ về bản `0` PDF công khai hãy deploy lại từ nhánh `checkpoint/v1.1.0-pre-publication` @ `c765a27` bên dưới).
+
 Cloudflare Workers lưu lịch sử deployments/versions, cho phép hoàn tác trong vài giây:
 
 ```bash
 # 1. Xem danh sách các phiên bản đã deploy gần nhất
-npx --no-install wrangler deployments list
-npx --no-install wrangler versions list
+npx --no-install wrangler deployments list --name exam-studio
+npx --no-install wrangler versions list --name exam-studio
 
-# 2. Rollback tức thì về phiên bản liền trước
-npx --no-install wrangler rollback --message "Rollback Exam Studio due to post-deploy issue"
+# 2. Rollback tức thì về phiên bản liền trước (sau khi có >= 2 versions)
+npx --no-install wrangler rollback --name exam-studio --message "Rollback Exam Studio due to post-deploy issue"
 
-# 3. Hoặc rollback đích danh theo version-id / deploy lại từ nhánh checkpoint
-npx --no-install wrangler rollback <version-id> --message "Rollback to verified version"
+# 3. Hoặc rollback đích danh theo version-id (vd. bản v1.1.0 Option B+ đầu tiên):
+npx --no-install wrangler rollback c923e68e-602f-45d4-8341-7c26d7cfd5a5 --name exam-studio --message "Rollback to verified version"
 ```
 
-### Deploy lại từ nhánh checkpoint (nếu cần tạo version mới sạch hoàn toàn)
+### Deploy lại từ nhánh checkpoint `c765a27` (hạ khẩn cấp về bản 0 PDF gốc)
 
 ```bash
-git checkout rollback/to-swarm-a
+git checkout -b rollback/to-pre-publication checkpoint-v1.1.0-pre-publication
 npm ci
 VITE_APP_ENV=production VITE_ENABLE_LOCAL_MATERIALS=false npm run build
 node scripts/check-dist-hygiene.mjs

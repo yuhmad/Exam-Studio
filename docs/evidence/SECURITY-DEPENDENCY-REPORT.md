@@ -27,6 +27,7 @@
    ```ts
    [K in PackShardName]: z.ZodType<PackShardTypeMap[K], unknown>;
    ```
+   > **Intermediate finding — resolved:** Fixed in commit `887922a` (Wave F5 completion) and verified `npm run typecheck` exit `0` at `c765a27` (`checkpoint-v1.1.0-pre-publication`). For the final Wave P6.2 dependency security audit (including full CVSS/CWE/chain analysis of dev-only `vitest@3.2.7` advisories), see [`SECURITY-FINAL-REPORT.md`](./SECURITY-FINAL-REPORT.md).
 
 ### After (`package.json`: `"zod": "^4.6.7"`, resolved `zod@4.6.7`)
 - Command: `npm audit --omit=dev --json` → **exit `0`**

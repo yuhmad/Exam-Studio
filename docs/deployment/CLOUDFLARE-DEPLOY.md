@@ -2,6 +2,8 @@
 
 Tài liệu vận hành triển khai **Exam Studio v1.1.0 (Final Exam Edition)** lên **Cloudflare Workers Static Assets** kèm fallback Worker tối giản (`worker/index.ts`) và (tùy chọn) phân phối PDF gốc đã phê duyệt theo **Option B+** (Static Assets) hoặc **Option A** (Cloudflare R2).
 
+> **Trạng thái triển khai live (`2026-12-09T13:08:41.930Z`):** Worker **`exam-studio`** đang chạy ở chế độ **Option B+ (Free Tier)** tại **`https://exam-studio.exam-studio.workers.dev`** (Version ID `c923e68e-602f-45d4-8341-7c26d7cfd5a5`, tài khoản `S***@icloud.com's Account` `...026e`, `139` PDF đã phê duyệt / `868` public static assets, tổng `277.16 MiB` trong `dist/`). Xem đầy đủ bằng chứng tại [CLOUDFLARE-DEPLOYMENT-REPORT.md](../evidence/CLOUDFLARE-DEPLOYMENT-REPORT.md).
+
 > **Quy ước kiến trúc (`ADR-001`):** Sử dụng **Cloudflare Workers Static Assets** qua `wrangler.jsonc` (`wrangler` cài project-local). **Không** dùng Cloudflare Pages preset mới và **không** trộn lẫn `cf` CLI (beta) với `wrangler`. Không đặt `account_id`, API token, hay private URL trong `wrangler.jsonc` hoặc biến `VITE_*`.
 
 > **Cổng bắt buộc trước khi deploy:** Xem [OWNER-AUTHORIZATION-REQUIRED.md](OWNER-AUTHORIZATION-REQUIRED.md) và [PUBLICATION-CHECKLIST.md](PUBLICATION-CHECKLIST.md). Quy trình rollback & takedown khẩn cấp nằm tại [ROLLBACK-RUNBOOK.md](ROLLBACK-RUNBOOK.md).
@@ -122,25 +124,31 @@ npx --no-install wrangler deploy
 
 ### 5.2 Option B+ — Workers Static Assets + Approved PDFs `< 25 MiB` (không cần thẻ)
 
-> Chỉ thực hiện sau khi chủ dự án đã ký [OWNER-AUTHORIZATION-REQUIRED.md](OWNER-AUTHORIZATION-REQUIRED.md) và cập nhật `docs/content/PUBLICATION-MANIFEST.json` + `public/packs/<subjectId>/materials.json` (`publicationStatus` = `APPROVED_PUBLIC` hoặc `APPROVED_OPEN_LICENSE` **và** `piiStatus` = `CLEAN` hoặc `REDACTED_VERIFIED`). Không bao giờ copy PDF vào `public/`.
+> **Bắt buộc cho Option B+:** Luôn truyền `VITE_MATERIALS_BASE_URL="/"` khi chạy `npm run build` (cùng `VITE_APP_ENV=production VITE_ENABLE_LOCAL_MATERIALS=false`) để `src/core/engine/packLoader.ts` sinh URL same-origin `/materials/<subject>/<materialId>-<sha8>.pdf` (không double slash). Nếu quên `VITE_MATERIALS_BASE_URL="/"`, app sẽ fail-closed sang `MATERIALS_HOST_NOT_CONFIGURED`. Chỉ thực hiện sau khi chủ dự án đã ký [OWNER-AUTHORIZATION-REQUIRED.md](OWNER-AUTHORIZATION-REQUIRED.md) và cập nhật `docs/content/PUBLICATION-MANIFEST.json` + `public/packs/<subjectId>/materials.json` (`publicationStatus` = `APPROVED_PUBLIC` hoặc `APPROVED_OPEN_LICENSE` **và** `piiStatus` = `CLEAN` hoặc `REDACTED_VERIFIED`). Không bao giờ copy PDF vào `public/`.
 
 ```bash
 # 1. Xem trước kế hoạch staging (DRY-RUN mặc định, không copy tệp)
-node scripts/stage-static-materials.mjs --out-dir dist
+node scripts/stage-static-materials.mjs --remediation-index .sanitized-materials/remediation-index.json --dry-run
 
-# 2. Build production trỏ same-origin (`/materials/...`)
+# 2. Build production BẮT BUỘC truyền VITE_MATERIALS_BASE_URL="/" (same-origin `/materials/...`)
 VITE_APP_ENV=production \
 VITE_ENABLE_LOCAL_MATERIALS=false \
 VITE_MATERIALS_BASE_URL="/" \
 npm run build
 
-# 3. Stage duy nhất các PDF hợp lệ (SHA-256 verified, <= 25 MiB) vào dist/materials/
-node scripts/stage-static-materials.mjs --out-dir dist --clean --execute --confirm-rights
+# 3. Stage duy nhất các PDF hợp lệ (SHA-256 verified, %PDF-, <= 25 MiB) vào dist/materials/
+#    và xuất docs/evidence/PUBLIC-ASSET-MANIFEST.json
+node scripts/stage-static-materials.mjs \
+  --out-dir dist \
+  --remediation-index .sanitized-materials/remediation-index.json \
+  --clean \
+  --execute \
+  --confirm-rights
 
-# 4. Kiểm tra vệ sinh dist/ (đối chiếu từng PDF trong dist/materials/ khớp manifest & SHA-256)
+# 4. Kiểm tra vệ sinh dist/ (đối chiếu từng PDF khớp PUBLIC-ASSET-MANIFEST.json & PUBLICATION-MANIFEST.json)
 node scripts/check-dist-hygiene.mjs --allow-approved-materials
 
-# 5. Dry-run & Deploy live (CHỈ sau khi chủ dự án phê duyệt)
+# 5. Dry-run & Deploy live
 npm run cf:deploy:dry-run
 npx --no-install wrangler deploy
 ```

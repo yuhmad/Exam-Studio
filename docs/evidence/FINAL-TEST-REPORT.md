@@ -1,11 +1,16 @@
 # Final Integrated Release Qualification & Test Report — Exam Studio v1.1.0
 
+> **Wave P7 & P9 Addendum (`2026-12-09`, `EXAM_STUDIO_V1_1_PRODUCTION_DEPLOYED_AND_VERIFIED`):**
+> - **Wave P7 (pre-deploy gate sau chuẩn hóa 139 PDF):** `typecheck` exit `0`, `lint` exit `0` (`0` err / `4` warn), `validate:content` `0/0`, `audit_content_quality` `ERROR=0`, **Vitest `10/10` files / `140/140 PASS`**, `npm audit --omit=dev` **`0` prod vulns** (`zod@4.6.7`), `check-dist-hygiene` `870/20,000` files / `277.16 MiB` / `0` err / `0` warn, `cf:deploy:dry-run` exit `0`.
+> - **Wave P9 (live production smoke trên `https://exam-studio.exam-studio.workers.dev`, version `c923e68e-602f-45d4-8341-7c26d7cfd5a5`):** **PASS 100%** — `0` console/page/network/unexpected HTTP `>=400` errors, PDF lớn nhất `17.79 MiB` (`4,562 ms`), redacted `mat-072 p.31` `0/4` footer tokens & `email=False`, alias `mat-069 → 060` OK, `mat-019` `LOCAL_ONLY` `0` fetch → `mat-038` OK, math `#sec-formulas` `0` err/leak (`5/5` PO tokens), UML `5/5` verbatim, `5/5` navigate + `26/26` negative `HEAD` probes `404 text/plain`, `24/24` responsive `0px` overflow. Xem [PRODUCTION-SMOKE-TEST-REPORT.md](./PRODUCTION-SMOKE-TEST-REPORT.md) và [FINAL-RELEASE-GATES.md](./FINAL-RELEASE-GATES.md).
+> - *(Các số liệu Wave F4 gốc bên dưới được giữ nguyên làm hồ sơ lịch sử `G-F4`.)*
+
 - **Date:** `2026-12-09` (UTC `11:30–11:46Z` / `+07` `18:30–18:46`)
 - **Engineer:** `qa-release` (Waves F3.4 & F4)
 - **Branch / Base Merge Commit:** `release/v1.1.0-integration` (`05edfb4` + Waves F1, F2, F3, F5/F6 integrated)
 - **Overall Technical Qualification (`G-F4`):** **PASS (Chromium)** with **0 release-blocking app defects**, `11/11` CLI gates exit `0`, `139/139` Vitest tests, `55/55` executed Chromium E2E tests (`19` intentional project-filter skips), `88`-page live DOM math scan (`2,811` KaTeX spans, **`0`** errors / **`0`** raw LaTeX leaks), and **`29/29`** PIL-verified screenshots.
 - **Honest External / Environment Disclosures:**
-  - **WebKit / Safari:** Playwright `WebKit 27.2` (`webkit-2388`) installed cleanly but crashed with `Segmentation fault: 11` (`SIGSEGV`) at headless context launch on `macOS 26.0.1 arm64`; native `Safari.app 26.0.1` has `AllowRemoteAutomation` unset (**`NOT_VERIFIED`** — see `docs/evidence/BROWSER-COMPATIBILITY-REPORT.md`).
+  - **WebKit / Safari:** Playwright `WebKit 27.2` (`webkit-2388`) installed cleanly but crashed with `Segmentation fault: 11` (`SIGSEGV`) at headless context launch on `macOS 26.0.1 arm64`; native `Safari.app 26.0.1` has `AllowRemoteAutomation` unset (**`NOT_VERIFIED`** — see `docs/evidence/BROWSER-COMPATIBILITY-REPORT.md`). *(Wave P6.3 update: bounded 2-attempt re-check on `headless: true` + `JSC_useJIT=0` and `headless: false` reproduced the same `SIGSEGV` before navigation; 7-step live Safari manual checklist added in `BROWSER-COMPATIBILITY-REPORT.md` §5.)*
   - **Publication & Deploy Gates (`G-F6` / `G-F7`):** Remain **`BLOCKED_AWAITING_AUTHORIZATION`** (`0/141` approved source files; no live deploy or remote push performed — see `docs/evidence/BUILD-AND-DEPLOY-REPORT.md`).
 - **Workspace Safety:** Zero modifications to `src/`, `public/`, or strictly read-only source folders (`CNPM IT3180/`, `ML&DM IT3190/`, `PTTKHT IT3120/`). User Vite server (PID `70476`, port `5173`) left completely untouched; temporary QA servers (`4175`, `4176`, `4177`) verified closed cleanly via `lsof`.
 

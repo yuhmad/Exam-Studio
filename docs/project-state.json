@@ -1,9 +1,12 @@
 {
-  "version": "1.1.0-integration",
+  "version": "1.1.0",
   "productName": "Exam Studio — Final Exam Edition",
-  "branch": "release/v1.1.0-integration",
-  "currentWave": "wave-f4-release-closeout",
-  "currentPhase": "Waves F0-F5 Complete & PASS (P2 #1/#2/#3 Re-Verified) — Production-Ready Awaiting Owner Authorization for G-F6 & G-F7 (No Live Deploy, No Official v1.1.0 Tag)",
+  "branch": "main",
+  "releaseTag": "v1.1.0",
+  "githubRepoUrl": "https://github.com/StayCooI/Exam-Studio",
+  "ownerAuthorizationTimestamp": "2026-12-09T20:00:00+07:00",
+  "currentWave": "wave-p9-production-released",
+  "currentPhase": "Exam Studio v1.1.0 Deployed & Verified on Cloudflare Workers Static Assets (Option B+, $0 Free Tier, 139 Approved Public PDFs, 8/8 Gates PASS)",
   "subjects": [
     "it3190",
     "it3180",
@@ -70,79 +73,73 @@
     "F1-P2-TOOLBAR-COPY-FIXES",
     "F4-P2-TARGETED-REVERIFY",
     "F4-FINAL-EXECUTIVE-SUMMARY",
-    "F4-FINAL-GIT-COMMITS"
+    "F4-FINAL-GIT-COMMITS",
+    "P0-RELEASE-PREFLIGHT",
+    "P1-OWNERSHIP-GROUPING",
+    "P2-PDF-SANITIZATION-REDACTION-DOCX",
+    "P2-VISUAL-VERIFICATION-62-PAGES",
+    "P2-FLAGGED-FIGURES-VISUAL-29",
+    "P3-MANIFEST-AND-PACK-SYNC",
+    "P4-OPTION-B-PLUS-STAGING",
+    "P5-OWNER-AUTHORIZATION-RECORDED",
+    "P6-SECURITY-AND-WEBKIT-RECHECK",
+    "P7-PRE-DEPLOY-QUALITY-GATES",
+    "P8-CLOUDFLARE-PRODUCTION-DEPLOY",
+    "P9-LIVE-PRODUCTION-SMOKE-TESTS",
+    "P9-RELEASE-MERGE-TAG-GITHUB-PUSH"
   ],
   "runningTasks": [],
   "pendingTasks": [
-    "G-F6-OWNER-PUBLICATION-SIGNOFF",
-    "G-F7-DEPLOY-CF-AND-GH-PUSH",
-    "G-F7-OFFICIAL-V110-TAG"
+    "OPTIONAL-MANUAL-SAFARI-LIVE-CHECKLIST",
+    "V111-UPGRADE-DEV-ONLY-VITEST"
   ],
-  "blockers": [
-    {
-      "id": "BLK-CF-AUTH",
-      "gate": "G-F7",
-      "severity": "HIGH",
-      "type": "EXTERNAL_AUTHORIZATION",
-      "summary": "Cloudflare authentication is NOT_AUTHENTICATED (CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are NOT_SET; account_id intentionally unset in wrangler.jsonc). Live Cloudflare Workers deploy is deferred until owner provides scoped credentials and explicit authorization."
-    },
-    {
-      "id": "BLK-PUB-RIGHTS",
-      "gate": "G-F6",
-      "severity": "HIGH",
-      "type": "OWNER_REVIEW_REQUIRED",
-      "summary": "0/141 raw source files are approved open-license (132 PENDING_OWNER_REVIEW [110 CLEAN, 22 NEEDS_MANUAL_REVIEW], 8 HOLD_PRIVACY [7 redact-or-LOCAL_ONLY + 1 DO NOT PUBLISH: it3120-mat-019], 1 DUPLICATE_ALIAS). Raw files stay excluded from Git, dist/, and review ZIP until owner signs off docs/deployment/OWNER-AUTHORIZATION-REQUIRED.md."
-    },
-    {
-      "id": "BLK-CF-R2-CARD",
-      "gate": "G-F7",
-      "severity": "MEDIUM",
-      "type": "ACCOUNT_DECISION",
-      "summary": "Cloudflare R2 requires a payment card on file to activate even within the 10 GB-month free tier. Owner must choose Option B (pure Static Assets, 0 hosted PDFs), Option B+ (approved SHA-keyed PDFs <= 25 MiB in dist/materials/), or Option A (Workers Static Assets + R2)."
-    },
-    {
-      "id": "BLK-GH-REMOTE",
-      "gate": "G-F7",
-      "severity": "LOW",
-      "type": "OWNER_APPROVAL",
-      "summary": "GitHub CLI is authenticated (account StayCooI), 0 remotes configured. Explicit owner approval of repository visibility (private vs public) is required before creating StayCooI/Exam-Studio or pushing."
-    }
-  ],
+  "blockers": [],
   "knownLimitations": [
     "Authoritative Swarm B source coverage (docs/swarm-b/SOURCE-COVERAGE-LEDGER-FINAL.json) is 93.9% full (124/132 actionable) and 100.0% touched (132/132 actionable) with 0 NOT_YET_EXTRACTED; 8 files remain PARTIALLY_EXTRACTED (5 IT3190 incl. it3190-mat-019 missing Q40 in raw PDF, 1 IT3180, 2 IT3120). Legacy docs/audit/SOURCE-COVERAGE-LEDGER.json retains the v1.0.0 snapshot (85.6% / 95.5% / 6 NOT_YET) pending disposition-safe reconciliation.",
     "100 of 1,607 questions (6.22%) remain honestly non-VERIFIED (67 PROVISIONAL, 14 CONFLICTING with [], 19 UNVERIFIED with []). Auto Mock excludes all non-VERIFIED questions; Original Exams exclude them from the official scored denominator.",
     "16 exact legacy duplicate pairs (6 IT3180, 10 IT3120; 16/16 VERIFIED, keyParity true) remain preserved under immutable v1.0.0 IDs (1,185/1,185 kept) and are collapsed only during Auto Mock selection (canonical VERIFIED pools: 135 IT3190, 937 IT3180, 419 IT3120; total 1,491).",
-    "Playwright WebKit 27.2 (webkit-2388) hits ENV_CRASH / SIGSEGV (Segmentation fault: 11 in pw_run.sh) on macOS 26.0.1 arm64 before opening any URL, and native Safari.app 26.0.1 is NOT_RUN (AllowRemoteAutomation disabled). Only Google Chrome 159.0.8154.59 passed automated E2E (55/55); NOT claiming Safari/WebKit PASS. See docs/evidence/BROWSER-COMPATIBILITY-REPORT.md for 5-min manual checklist.",
-    "Runtime production dependencies have 0 vulnerabilities after upgrading to zod@^4.6.7 (GHSA-mrhx-c7xc-m3w5 resolved). Dev-only vitest@3.2.7 / @vitest/ui@3.2.7 remain unchanged with 4 dev-only advisories (2 critical, 2 moderate; requires semver-major vitest@5.1.2, deferred per ADR-011)."
+    "Playwright WebKit 27.2 (webkit-2388) hits ENV_CRASH / SIGSEGV in both headless (JSC_useJIT=0) and headed runs on macOS 26.0.1 arm64 before opening any URL, and native Safari.app 26.0.1 / iOS Safari are NOT_RUN (AllowRemoteAutomation disabled). NOT claiming Safari/WebKit PASS; 7-step manual live checklist provided in docs/evidence/BROWSER-COMPATIBILITY-REPORT.md §5.",
+    "Runtime production dependencies have 0 vulnerabilities after upgrading to zod@^4.6.7 (GHSA-mrhx-c7xc-m3w5 resolved). 4 dev-only GHSAs remain in vitest@3.2.7 / tinypool@1.1.1 / @vitest/mocker@3.2.7 (ZERO_REFS_IN_DIST, no 3.x patch; tracked for v1.1.1 per ADR-011).",
+    "0/141 raw materials carry whole-document open licenses (incl. 3 StuDocu-origin sanitized/redacted files); 139 PDFs are served on Cloudflare Workers Static Assets under explicit Product Owner authorization (2026-12-09T20:00:00+07:00), with 0 raw PDFs/DOCX stored on GitHub.",
+    "Harmless duplicate x-content-type-options: nosniff response header on /materials/*; minor catalog displayTitle nickname on it3180-mat-072 (PDF binary/URL/canvas 0 PII, kept per D1 unchanged, editable via docs/deployment/MAINTENANCE-GUIDE.md); native Workers Static Assets serves 200 OK without Accept-Ranges (largest 17.79 MiB PDF loaded in 4,562 ms single GET on desktop Chrome)."
   ],
   "externalPrerequisites": [
     {
       "id": "PRE-CF-AUTH",
-      "appliesToWave": "wave-f7",
-      "status": "NOT_SET",
-      "description": "CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are NOT_SET; wrangler@4.172.0 is installed project-local and configured with worker/index.ts."
+      "appliesToWave": "wave-p8",
+      "status": "SATISFIED",
+      "description": "Authenticated via wrangler to S***@icloud.com's Account (...026e) and deployed exam-studio version c923e68e-602f-45d4-8341-7c26d7cfd5a5."
     },
     {
       "id": "PRE-CF-R2-CARD",
-      "appliesToWave": "wave-f7",
-      "status": "AWAITING_DECISION",
-      "description": "Cloudflare R2 requires a payment method (card) on the account to activate even within the 10 GB-month free tier. Confirm Option B vs Option B+ vs Option A."
+      "appliesToWave": "wave-p8",
+      "status": "NOT_REQUIRED_OPTION_B_PLUS",
+      "description": "Owner selected Option B+ (Cloudflare Workers Static Assets with 139 staged PDFs <= 25 MiB, $0 Free Tier, 0 paid bindings)."
     },
     {
       "id": "PRE-PUB-RIGHTS",
-      "appliesToWave": "wave-f6",
-      "status": "PENDING_OWNER_REVIEW",
-      "description": "Raw source files stay default-deny (0 approved, 132 PENDING_OWNER_REVIEW, 8 HOLD_PRIVACY, 1 DUPLICATE_ALIAS; PUBLICATION-MANIFEST.json sha256 f3a4e8a9e539b4d86841b293ed1e4c870bc8405d4a1b8802afc2b905f9a30770)."
+      "appliesToWave": "wave-p5",
+      "status": "AUTHORIZED_BY_OWNER",
+      "description": "Explicit owner authorization recorded 2026-12-09T20:00:00+07:00: 139 APPROVED_PUBLIC (114 raw_clean + 17 sanitized + 7 true-redacted + 1 DOCX->PDF), 1 DUPLICATE_ALIAS (mat-069 -> mat-060), 1 LOCAL_ONLY (mat-019; clean exam via mat-038), 0 raw PDFs/DOCX in GitHub."
     },
     {
       "id": "PRE-GH-PUSH",
-      "appliesToWave": "wave-f7",
-      "status": "AWAITING_APPROVAL",
-      "description": "Explicit owner authorization required to create GitHub remote and push."
+      "appliesToWave": "wave-p9",
+      "status": "AUTHORIZED_BY_OWNER",
+      "description": "Owner approved A4 (2026-12-09T20:00:00+07:00): merge release/v1.1.0-integration -> main, tag v1.1.0, create public GitHub repo StayCooI/Exam-Studio, and push."
     }
   ],
   "deployment": {
-    "target": "cloudflare-workers-static-assets-with-worker-404-guard",
+    "target": "cloudflare-workers-static-assets-option-b-plus",
+    "architecture": "Option B+ — Cloudflare Workers Static Assets with Original Materials",
+    "workerName": "exam-studio",
+    "accountMasked": "S***@icloud.com's Account (...026e)",
+    "deploymentVersionId": "c923e68e-602f-45d4-8341-7c26d7cfd5a5",
+    "deployedAtUtc": "2026-12-09T13:08:41.930Z",
+    "trafficPercent": 100,
+    "costUsd": 0,
+    "freeTierEligible": true,
+    "paidBindingsCount": 0,
     "configFile": "wrangler.jsonc",
     "workerEntry": "worker/index.ts",
     "notFoundHandling": "none",
@@ -150,20 +147,24 @@
     "assetsIgnoreFile": "public/.assetsignore",
     "wranglerVersion": "4.172.0",
     "dryRunStatus": "PASS",
-    "dryRunEntriesRead": 740,
-    "dryRunWorkerUploadSummary": "3.10 KiB / gzip: 1.29 KiB",
-    "distRegularFiles": 731,
-    "distDirectories": 9,
-    "distTotalBytes": 44650551,
-    "distTotalMiB": 42.58,
+    "servedAssetsCount": 868,
+    "distFilesCount": 870,
+    "distFilesQuota": 20000,
+    "distTotalMiB": 277.16,
+    "distMaxFileMiB": 17.79,
     "distHygieneWarnings": 0,
-    "distRawDocuments": 0,
-    "officialV110TagCreated": false,
-    "productionUrl": null,
-    "liveDeployed": false,
+    "approvedPublicPdfs": 139,
+    "localOnlyPdfs": 1,
+    "duplicateAliasPdfs": 1,
+    "approvedPdfsStagedMiB": 234.57,
+    "rawPdfsInGitHub": 0,
+    "officialV110TagCreated": true,
+    "productionUrl": "https://exam-studio.exam-studio.workers.dev",
+    "liveDeployed": true,
     "runbook": "docs/deployment/CLOUDFLARE-DEPLOY.md",
     "ownerAuthorizationDoc": "docs/deployment/OWNER-AUTHORIZATION-REQUIRED.md",
-    "rollbackRunbook": "docs/deployment/ROLLBACK-RUNBOOK.md"
+    "rollbackRunbook": "docs/deployment/ROLLBACK-RUNBOOK.md",
+    "maintenanceGuide": "docs/deployment/MAINTENANCE-GUIDE.md"
   },
   "verifiedMetrics": {
     "sourceFilesTotal": 141,
@@ -227,16 +228,28 @@
     "figuresReferenced": 326,
     "figuresOnDisk": 500,
     "katexExpressionsVerified": 5533,
-    "publicationManifestSha256": "f3a4e8a9e539b4d86841b293ed1e4c870bc8405d4a1b8802afc2b905f9a30770",
-    "publicationApproved": 0,
-    "publicationPending": 132,
-    "publicationHoldPrivacy": 8,
+    "publicationManifestSha256": "247c442cf6211e9eb18e87f1fb18f792dab1bcacb606b5cd05c9751c295be895",
+    "approvedPublicPdfs": 139,
+    "approvedPublicRawClean": 114,
+    "approvedPublicSanitizedDerivative": 17,
+    "approvedPublicRedactedDerivative": 7,
+    "approvedPublicDocxPdfDerivative": 1,
+    "localOnlyPdfs": 1,
+    "duplicateAliasPdfs": 1,
+    "publicationApproved": 139,
+    "publicationPending": 0,
+    "publicationHoldPrivacy": 0,
+    "publicationLocalOnly": 1,
     "publicationDuplicateAlias": 1,
+    "redactedPagesVisualPass": 62,
+    "flaggedFiguresVisualClean": 29,
     "npmAuditProdVulns": 0,
     "npmAuditProdHigh": 0,
     "npmAuditProdCritical": 0,
+    "npmAuditDevOnlyAdvisories": 4,
     "zodVersion": "4.6.7",
     "waveF4QaStatus": "PASS_CHROMIUM_ONLY",
+    "waveP9LiveSmokeStatus": "PASS",
     "cliGatesPassed": 11,
     "cliGatesTotal": 11,
     "eslintErrors": 0,
@@ -244,7 +257,8 @@
     "cssTokenRefs": 4414,
     "cssTokenUndefined": 0,
     "vitestFilesPassed": 10,
-    "vitestTestsPassed": 139,
+    "vitestTestsPassed": 140,
+    "vitestWaveF4TestsPassed": 139,
     "chromeVersion": "159.0.8154.59",
     "playwrightChromePassed": 55,
     "playwrightChromeFailed": 0,
@@ -263,7 +277,12 @@
     "practiceInteractiveTotal": 23,
     "practiceBadgesCount": 0,
     "splitViewToolbarClippedCount": 0,
-    "screenshotsV11Verified": 29
+    "screenshotsV11Verified": 29,
+    "screenshotsV11ProdVerified": 17,
+    "liveLargestPdfLoadMs": 4562,
+    "liveNavigateMissingAssets404": "5/5",
+    "liveNegativeHeadProbes404": "26/26",
+    "liveResponsiveZeroOverflow": "24/24"
   },
   "evidence": {
     "W0-ENV": "docs/audit/ENVIRONMENT-AND-CLOUDFLARE-AUDIT.md",
@@ -292,13 +311,26 @@
     "F4-BROWSER": "docs/evidence/BROWSER-COMPATIBILITY-REPORT.md",
     "F4-BUILD": "docs/evidence/BUILD-AND-DEPLOY-REPORT.md",
     "F4-UX-METRICS": "docs/evidence/UX-REGRESSION-METRICS.json",
-    "F4-SCREENSHOTS": "docs/evidence/screenshots-v11/"
+    "F4-SCREENSHOTS": "docs/evidence/screenshots-v11/",
+    "P2-REDACTION": "docs/evidence/MATERIALS-REDACTION-REPORT.md",
+    "P2-MAPPING": "docs/evidence/MATERIAL-SOURCE-MAPPING.md",
+    "P2-FIGURES": "docs/evidence/FLAGGED-FIGURES-VISUAL-AUDIT.md",
+    "P3-PUBLICATION": "docs/evidence/PUBLICATION-FINAL-REPORT.md",
+    "P4-ASSET-MANIFEST": "docs/evidence/PUBLIC-ASSET-MANIFEST.json",
+    "P6-SECURITY": "docs/evidence/SECURITY-FINAL-REPORT.md",
+    "P8-DEPLOY": "docs/evidence/CLOUDFLARE-DEPLOYMENT-REPORT.md",
+    "P9-SMOKE": "docs/evidence/PRODUCTION-SMOKE-TEST-REPORT.md",
+    "P9-SUMMARY": "docs/evidence/PRODUCTION-RELEASE-SUMMARY.md",
+    "P9-GATES": "docs/evidence/FINAL-RELEASE-GATES.md",
+    "P9-MAINTENANCE": "docs/deployment/MAINTENANCE-GUIDE.md",
+    "P9-SCREENSHOTS": "docs/evidence/screenshots-v11-prod/"
   },
   "gitCheckpoints": {
     "v1.0.0": "498a8423e2ec6121e1603823ba8fa905500a3286",
     "swarmAUx": "4f47293f3feff3d086d8200554879948541c95c8",
     "swarmBContent": "697030d5db9c1d051376d60bccfa9d637619866a",
-    "f0IntegrationMerge": "05edfb46a977449fb22b3c692ffab804098ab7a9"
+    "f0IntegrationMerge": "05edfb46a977449fb22b3c692ffab804098ab7a9",
+    "prePublication": "c765a2748a4b1a285efe08b5fd3f54e982695541"
   },
   "concurrencyCap": {
     "mode": "dynamic-swarm-scaling",
@@ -339,10 +371,10 @@
       "playwrightBrowserMaxConcurrent": 2,
       "viteProductionBuildMaxConcurrent": 2
     },
-    "stateSyncNote": "Finalized on release/v1.1.0-integration after Wave F4 QA (#33) and targeted P2 #1/#2/#3 re-verify (#37) passed. G-F0..G-F5 PASS (Chrome 159.0.8154.59; WebKit 27.2 ENV_CRASH/SIGSEGV; native Safari 26.0.1 NOT_RUN); G-F6 & G-F7 BLOCKED_AWAITING_AUTHORIZATION; productionUrl=null; no official v1.1.0 tag yet."
+    "stateSyncNote": "Finalized on 2026-12-09 after Wave P8 Cloudflare Workers Option B+ deploy (version c923e68e-602f-45d4-8341-7c26d7cfd5a5) and Wave P9 live production smoke tests PASSED 100% (https://exam-studio.exam-studio.workers.dev). All 8/8 gates PASS; G6 PASS; 139 APPROVED_PUBLIC PDFs deployed ($0 Free Tier, 0 raw PDFs/DOCX in GitHub). Safari/iOS Safari remains NOT_RUN (WebKit 27.2 SIGSEGV); 4 dev-only vitest advisories deferred to v1.1.1."
   },
-  "nextExecutableTask": "OWNER_AUTHORIZATION_FOR_G_F6_AND_G_F7",
-  "lastCheckpointCommit": "05edfb46a977449fb22b3c692ffab804098ab7a9",
+  "nextExecutableTask": "OPTIONAL_MANUAL_SAFARI_CHECK_AND_V111_MAINTENANCE",
+  "lastCheckpointCommit": "c765a2748a4b1a285efe08b5fd3f54e982695541",
   "v10BaselineHandoverZip": {
     "filename": "Exam-Studio-v1.0.0-Final-Review.zip",
     "sizeBytes": 4500001,
@@ -358,16 +390,16 @@
     "G3": "PASS",
     "G4": "PASS",
     "G5": "PASS",
-    "G6": "BLOCKED_AWAITING_AUTHORIZATION",
+    "G6": "PASS",
     "G-F0": "PASS",
     "G-F1": "PASS",
     "G-F2": "PASS",
     "G-F3": "PASS",
     "G-F4": "PASS",
     "G-F5": "PASS",
-    "G-F6": "BLOCKED_AWAITING_AUTHORIZATION",
-    "G-F7": "BLOCKED_AWAITING_AUTHORIZATION"
+    "G-F6": "PASS",
+    "G-F7": "PASS"
   },
-  "finalStatus": "EXAM_STUDIO_V1_1_PRODUCTION_READY_AWAITING_AUTHORIZATION",
-  "updatedAt": "2026-12-09T11:56:00Z"
+  "finalStatus": "EXAM_STUDIO_V1_1_PRODUCTION_DEPLOYED_AND_VERIFIED",
+  "updatedAt": "2026-12-09T13:22:00Z"
 }

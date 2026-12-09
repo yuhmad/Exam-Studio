@@ -1,7 +1,7 @@
 # Content Quality & Coverage Report — IT3190 (it3190)
 
 - **Subject:** Nhập môn Học máy & Khai phá dữ liệu / *Machine Learning & Data Mining*
-- **Generated At (UTC):** `2026-12-09T11:37:45.034Z`
+- **Generated At (UTC):** `2026-12-09T13:21:43.758Z`
 - **Pack Status:** `PRESENT` (version `1.1.0`, updated `2026-12-09T10:09:01Z`)
 - **Raw PII Policy:** Zero raw student IDs, emails, phone numbers, or tokens emitted in this report.
 
@@ -45,8 +45,7 @@
 
 | Publication Status | Files | Share |
 | --- | ---: | ---: |
-| `PENDING_OWNER_REVIEW` | 18 | 90.0% |
-| `HOLD_PRIVACY` | 2 | 10.0% |
+| `APPROVED_PUBLIC` | 20 | 100.0% |
 
 ---
 

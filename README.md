@@ -2,7 +2,8 @@
 
 **Exam Studio** là ứng dụng web ôn thi **cuối kỳ** đa môn dạng **static-first SPA** (React + TypeScript + Vite + Dexie IndexedDB + KaTeX + PDF.js), thiết kế theo phong cách học thuật **Ivory Light / Ivory Dark** gọn gàng, tốc độ cao và minh bạch tuyệt đối nguồn tài liệu cũng như độ tin cậy của đáp án.
 
-> **Website URL:** *Chưa triển khai production — đang chờ xác nhận quyền công bố và Cloudflare credentials* *(đồng bộ tự động trong mục [Số liệu thực tế](#số-liệu-thực-tế) bên dưới)*.
+> **Live Production URL:** **https://exam-studio.exam-studio.workers.dev** *(Cloudflare Workers Static Assets — Option B+, `$0` Free Tier, version `c923e68e-602f-45d4-8341-7c26d7cfd5a5`)*  
+> **GitHub Repository:** **https://github.com/StayCooI/Exam-Studio** *(0 tệp PDF/DOCX gốc trong repo)*
 
 ---
 
@@ -30,11 +31,11 @@
 > Khối bên dưới được cập nhật tự động bởi `node scripts/sync_readme_stats.mjs` từ `docs/content/CONTENT-SUMMARY.json` và `docs/project-state.json`. Tuyệt đối không ghi số liệu ước đoán thủ công.
 
 <!-- STATS:START -->
-- **Website URL:** *Chưa triển khai production — đang chờ xác nhận quyền công bố và Cloudflare credentials*
-- **Trạng thái dự án:** `wave-f4-release-closeout` — Waves F0-F5 Complete & PASS (P2 #1/#2/#3 Re-Verified) — Production-Ready Awaiting Owner Authorization for G-F6 & G-F7 (No Live Deploy, No Official v1.1.0 Tag)
-- **Release Gates:** `G0: PASS` · `G1: PASS` · `G2: PASS` · `G3: PASS` · `G4: PASS` · `G5: PASS` · `G6: BLOCKED_AWAITING_AUTHORIZATION` · `G-F0: PASS` · `G-F1: PASS` · `G-F2: PASS` · `G-F3: PASS` · `G-F4: PASS` · `G-F5: PASS` · `G-F6: BLOCKED_AWAITING_AUTHORIZATION` · `G-F7: BLOCKED_AWAITING_AUTHORIZATION`
-- **Final Status:** `EXAM_STUDIO_V1_1_PRODUCTION_READY_AWAITING_AUTHORIZATION`
-- **Nguồn số liệu:** `docs/content/CONTENT-SUMMARY.json` (cập nhật UTC: `2026-12-09T11:37:45.034Z`)
+- **Website URL:** [https://exam-studio.exam-studio.workers.dev](https://exam-studio.exam-studio.workers.dev)
+- **Trạng thái dự án:** `wave-p9-production-released` — Exam Studio v1.1.0 Deployed & Verified on Cloudflare Workers Static Assets (Option B+, $0 Free Tier, 139 Approved Public PDFs, 8/8 Gates PASS)
+- **Release Gates:** `G0: PASS` · `G1: PASS` · `G2: PASS` · `G3: PASS` · `G4: PASS` · `G5: PASS` · `G6: PASS` · `G-F0: PASS` · `G-F1: PASS` · `G-F2: PASS` · `G-F3: PASS` · `G-F4: PASS` · `G-F5: PASS` · `G-F6: PASS` · `G-F7: PASS`
+- **Final Status:** `EXAM_STUDIO_V1_1_PRODUCTION_DEPLOYED_AND_VERIFIED`
+- **Nguồn số liệu:** `docs/content/CONTENT-SUMMARY.json` (cập nhật UTC: `2026-12-09T13:21:43.758Z`)
 
 | Môn học | Câu unique | Từ nguồn | Tự biên soạn | `VERIFIED` | `PROVISIONAL` | `CONFLICTING` | `UNVERIFIED` | Đề gốc | Bài học | Flashcards | Cheat sheet entries | Tài liệu (unique) | Link nguồn lỗi |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -45,9 +46,10 @@
 
 - **Khử trùng lặp đa kỳ:** 1,336 lượt câu trong đề gốc · 178 câu xuất hiện ở ≥ 2 đề (222 lượt trùng đã gộp về 1 ID bất biến).
 - **Chống nhiễm đề gốc:** `0` câu `GENERATED_PRACTICE` trong `OriginalExam` · **Hình thiếu trên disk:** `0`.
-- **Quyền công bố tài liệu gốc:** `APPROVED`: 0 · `PENDING_OWNER_REVIEW`: 132 · `HOLD_PRIVACY/REDACTION`: 8.
+- **Quyền công bố tài liệu gốc:** `APPROVED`: 139 · `PENDING_OWNER_REVIEW`: 0 · `HOLD_PRIVACY/REDACTION`: 0.
 <!-- STATS:END -->
 
+> **Tài liệu PDF gốc (`141` mục / `140` tệp unique, ủy quyền chủ dự án `2026-12-09T20:00:00+07:00`):** **`139` `APPROVED_PUBLIC`** (`234.57 MiB`, max `17.79 MiB`: `114` `raw_clean` + `17` sanitized + `7` true-redacted + `1` offline DOCX→PDF `it3120-mat-013`, `62/62` `VISUAL_PASS`, `0` PII sót lại) · **`1` `DUPLICATE_ALIAS`** (`it3180-mat-069 → it3180-mat-060`) · **`1` `LOCAL_ONLY`** (`it3120-mat-019`, bài viết tay sinh viên trang 3–14; đề thi sạch trang 1–2 phục vụ qua `it3120-mat-038`). **`0` tệp PDF/DOCX gốc được lưu trên GitHub.**
 > **Độ phủ nguồn tác nghiệp (Swarm B v1.1, `docs/swarm-b/SOURCE-COVERAGE-LEDGER-FINAL.json`):** `93.9%` hoàn tất (`124/132` tệp actionable: `113 EXTRACTED` + `11 ESSAY_OR_RUBRIC_REFERENCE`), **`100.0%` đã xử lý/chạm tới** (`132/132`), **`0` `NOT_YET_EXTRACTED`**, `8` `PARTIALLY_EXTRACTED` (giảm từ `85.6%` / `95.5%` / `6 NOT_YET` ở v1.0.0; tệp `docs/audit/SOURCE-COVERAGE-LEDGER.json` giữ snapshot v1.0.0 để bảo toàn `materialDispositions`).
 > **Quỹ câu Auto Mock chuẩn hóa (`VERIFIED`-only, sau gộp 16 cặp trùng chính xác v1.0.0):** `IT3190: 135` · `IT3180: 937` *(-6)* · `IT3120: 419` *(-10)* · **Tổng `1,491`** (toàn bộ `1,607` ID / `1,507` `VERIFIED` vẫn giữ nguyên trong Luyện tập, Đề gốc, Tổng quan và Thống kê). **Hình ảnh trên disk:** `500` PNG (`26.70 MiB`, `0` thiếu tham chiếu). **Phân bố loại câu:** `1,445` chọn một · `125` chọn nhiều · `37` đúng/sai.
 
@@ -147,7 +149,7 @@ Trong môi trường `vite dev` và `vite preview`, middleware read-only **`/loc
 ## 8. Kiến trúc Static-First & Cách bổ sung Subject Pack mới
 
 ### Tổng quan kiến trúc
-- **Hosting:** **Cloudflare Workers Static Assets** kèm entry Worker nhẹ `worker/index.ts` (`wrangler.jsonc`, `not_found_handling: "none"`, `ADR-013`) — asset tĩnh khớp file đi thẳng với **0 Worker invocation**, còn mọi đường dẫn thiếu dưới `/materials/*`, `/packs/*`, `/figures/*`, `/assets/*`, `/local-materials/*` đều trả **`404 text/plain`** (`nosniff`, `no-store`) thay vì fallback HTML; chỉ route SPA hợp lệ mới nhận `/index.html`. Kết hợp `public/_headers` và `public/.assetsignore`. Xem runbook tại [docs/deployment/CLOUDFLARE-DEPLOY.md](docs/deployment/CLOUDFLARE-DEPLOY.md) và [docs/deployment/ROLLBACK-RUNBOOK.md](docs/deployment/ROLLBACK-RUNBOOK.md).
+- **Hosting:** **Cloudflare Workers Static Assets — Option B+** (`https://exam-studio.exam-studio.workers.dev`, `$0` Free Tier, `868` served assets / `870/20,000` `dist/` files, `277.16 MiB`, max `17.79 MiB <= 25 MiB`, `0` paid bindings) kèm entry Worker nhẹ `worker/index.ts` (`wrangler.jsonc`, `not_found_handling: "none"`, `ADR-013`) — asset tĩnh khớp file đi thẳng với **0 Worker invocation**, còn mọi đường dẫn thiếu dưới `/materials/*`, `/packs/*`, `/figures/*`, `/assets/*`, `/local-materials/*` đều trả **`404 text/plain`** (`nosniff`, `no-store`) thay vì fallback HTML; chỉ route SPA hợp lệ mới nhận `/index.html`. Kết hợp `public/_headers` và `public/.assetsignore`. Xem [docs/evidence/PRODUCTION-RELEASE-SUMMARY.md](docs/evidence/PRODUCTION-RELEASE-SUMMARY.md), [docs/deployment/CLOUDFLARE-DEPLOY.md](docs/deployment/CLOUDFLARE-DEPLOY.md), [docs/deployment/MAINTENANCE-GUIDE.md](docs/deployment/MAINTENANCE-GUIDE.md) và [docs/deployment/ROLLBACK-RUNBOOK.md](docs/deployment/ROLLBACK-RUNBOOK.md).
 - **Tách dữ liệu dạng shard tải lười (`public/packs/<subjectId>/`):** mỗi môn học độc lập gồm 9 tệp JSON tĩnh (`manifest.json`, `chapters.json`, `lessons.json`, `questions.json`, `exams.json`, `cheatsheets.json`, `flashcards.json`, `materials.json`, `contexts.json`) và thư mục ảnh tối ưu `public/figures/<subjectId>/`.
 - **Kho PDF tách rời:** tệp PDF gốc đã duyệt được lưu trên **Cloudflare R2** (key content-addressed `materials/<subjectId>/<sha256-12>-<slug>.<ext>`), gắn qua `VITE_MATERIALS_BASE_URL` khi build.
 
@@ -162,9 +164,9 @@ Trong môi trường `vite dev` và `vite preview`, middleware read-only **`/loc
 
 ## 9. Nguồn học liệu, Bản quyền, Miễn trừ & Báo lỗi
 
-- **Quyền phân phối mặc định từ chối (Default-Deny):** 3 thư mục tài liệu thô (`ML&DM IT3190/`, `CNPM IT3180/`, `PTTKHT IT3120/` — 141 tệp, ~245 MiB) được giữ nguyên vẹn cục bộ (**READ-ONLY**) và chặn tuyệt đối khỏi Git, khỏi `dist/` và khỏi R2 cho tới khi chủ dự án rà soát & ký duyệt rõ ràng từng nhóm tệp. Xem:
-  - [docs/content/PUBLICATION-REVIEW.md](docs/content/PUBLICATION-REVIEW.md) & [docs/content/PUBLICATION-PRIVACY-AUDIT-V11.md](docs/content/PUBLICATION-PRIVACY-AUDIT-V11.md) — báo cáo kiểm tra bản quyền & PII chi tiết (0 raw PII).
-  - [docs/deployment/PUBLICATION-CHECKLIST.md](docs/deployment/PUBLICATION-CHECKLIST.md) & [docs/deployment/OWNER-AUTHORIZATION-REQUIRED.md](docs/deployment/OWNER-AUTHORIZATION-REQUIRED.md) — checklist và bản tổng hợp ký duyệt cho 141 tệp (`110` CLEAN, `22` `NEEDS_MANUAL_REVIEW`, `8` `HOLD_PRIVACY`, `1` `DUPLICATE_ALIAS`, `0` `APPROVED_*`).
+- **Quyền phân phối & bảo vệ PII (`0` raw PDF/DOCX trên GitHub):** 3 thư mục tài liệu thô (`ML&DM IT3190/`, `CNPM IT3180/`, `PTTKHT IT3120/` — `141` tệp / `140` unique) được giữ nguyên cục bộ (**READ-ONLY**) và chặn tuyệt đối khỏi Git qua `.gitignore` (cùng `.sanitized-materials/`). Có `0/141` tài liệu mang giấy phép mở toàn văn; `139` PDF (gồm `114` `raw_clean`, `17` sanitized, `7` true-redacted và `1` offline DOCX→PDF `it3120-mat-013`; `62/62` `VISUAL_PASS`) được stage lên Cloudflare Workers Static Assets theo ủy quyền tường minh của Chủ dự án (`2026-12-09T20:00:00+07:00`). `it3180-mat-069` ánh xạ alias sang `it3180-mat-060`; `it3120-mat-019` (bài viết tay sinh viên trang 3–14) giữ `LOCAL_ONLY` (đề sạch trang 1–2 phục vụ qua `it3120-mat-038`). Xem:
+  - [docs/evidence/PUBLICATION-FINAL-REPORT.md](docs/evidence/PUBLICATION-FINAL-REPORT.md) & [docs/evidence/MATERIALS-REDACTION-REPORT.md](docs/evidence/MATERIALS-REDACTION-REPORT.md) — báo cáo công bố, true redaction & kiểm chứng trực quan `62/62` trang (0 raw PII).
+  - [docs/content/PUBLICATION-PRIVACY-AUDIT-V11.md](docs/content/PUBLICATION-PRIVACY-AUDIT-V11.md) & [docs/deployment/OWNER-AUTHORIZATION-REQUIRED.md](docs/deployment/OWNER-AUTHORIZATION-REQUIRED.md) — hồ sơ kiểm toán PII & phê duyệt chủ dự án cho `141` mục (`139` `APPROVED_PUBLIC`, `1` `DUPLICATE_ALIAS`, `1` `LOCAL_ONLY`).
 - **Miễn trừ học thuật (Academic Disclaimer):** Exam Studio là công cụ hỗ trợ ôn tập cuối kỳ mang tính tham khảo. Đáp án `PROVISIONAL` chưa có key chính thức; `CONFLICTING` và `UNVERIFIED` không chấm tự động. Sinh viên luôn nên đối chiếu với slide bài giảng chính thức và hướng dẫn của giảng viên phụ trách học phần.
 - **Báo lỗi câu hỏi / Yêu cầu gỡ bỏ (Takedown):**
   - Trong ứng dụng: dùng nút **Báo lỗi câu hỏi** ngay trên màn hình Luyện tập / Xem đề gốc để ghi nhận `questionId`, mô tả sai sót và xuất JSON đính kèm khi gửi phản hồi.

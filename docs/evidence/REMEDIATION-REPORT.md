@@ -63,3 +63,8 @@
 **Cross-worker follow-ups flagged to coordinator (not edited to honor strict file ownership):**
 1. `src/core/engine/packLoader.ts:168` (owned by `cloudflare-pub` in `#17`): change `z.ZodType<PackShardTypeMap[K], z.ZodTypeDef, unknown>` → `z.ZodType<PackShardTypeMap[K], unknown>` for Zod v4 compatibility.
 2. `tests/unit/components.test.tsx:115` (pre-existing test asserting v1.0 `StatusBadge` copy `'Tạm thời'` / `'Nguồn mâu thuẫn'` / `'Chưa xác minh'`): update to match Wave F2's approved Vietnamese labels (`'Đáp án tham khảo'`, `'Đáp án còn mâu thuẫn'`, `'Chưa đủ dữ kiện'`).
+
+> **Intermediate findings — both resolved before `checkpoint-v1.1.0-pre-publication` (`c765a27`):**
+> - Item 1 (`src/core/engine/packLoader.ts:168` `ZodTypeDef`) was fixed in commit `887922a`; subsequent integrated `npm run typecheck` passed with **`0` TS errors**.
+> - Item 2 (`tests/unit/components.test.tsx:115` badge label assertions) was fixed in commit `3975dfe`; subsequent full `npm run test` passed with **`10/10` files, `139/139` tests**.
+> - For the final Wave P6.2 dependency security audit (prod `0` vulns + detailed dev-only `vitest@3.2.7` risk assessment), see [`SECURITY-FINAL-REPORT.md`](./SECURITY-FINAL-REPORT.md).
