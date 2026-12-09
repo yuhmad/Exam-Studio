@@ -2,7 +2,7 @@
 
 **Exam Studio** là ứng dụng web ôn thi **cuối kỳ** đa môn dạng **static-first SPA** (React + TypeScript + Vite + Dexie IndexedDB + KaTeX + PDF.js), thiết kế theo phong cách học thuật **Ivory Light / Ivory Dark** gọn gàng, tốc độ cao và minh bạch tuyệt đối nguồn tài liệu cũng như độ tin cậy của đáp án.
 
-> **Live Production URL:** **https://exam-studio.exam-studio.workers.dev** *(Cloudflare Workers Static Assets — Option B+, `$0` Free Tier, version `c923e68e-602f-45d4-8341-7c26d7cfd5a5`)*  
+> **Live Production URL:** **(Bí mật)** *(Cloudflare Workers Static Assets — Option B+, `$0` Free Tier, version `c923e68e-602f-45d4-8341-7c26d7cfd5a5`)*  
 > **GitHub Repository:** **https://github.com/yuhmad/Exam-Studio** *(tài khoản GitHub `yuhmad`, nhãn keyring `gh` cũ `StayCooI`; 0 tệp PDF/DOCX gốc trong repo)*
 
 ---
@@ -31,7 +31,7 @@
 > Khối bên dưới được cập nhật tự động bởi `node scripts/sync_readme_stats.mjs` từ `docs/content/CONTENT-SUMMARY.json` và `docs/project-state.json`. Tuyệt đối không ghi số liệu ước đoán thủ công.
 
 <!-- STATS:START -->
-- **Website URL:** [https://exam-studio.exam-studio.workers.dev](https://exam-studio.exam-studio.workers.dev)
+- **Website URL:** [Bí mật](Bí mật)
 - **Trạng thái dự án:** `wave-p9-production-released` — Exam Studio v1.1.0 Deployed & Verified on Cloudflare Workers Static Assets (Option B+, $0 Free Tier, 139 Approved Public PDFs, 8/8 Gates PASS)
 - **Release Gates:** `G0: PASS` · `G1: PASS` · `G2: PASS` · `G3: PASS` · `G4: PASS` · `G5: PASS` · `G6: PASS` · `G-F0: PASS` · `G-F1: PASS` · `G-F2: PASS` · `G-F3: PASS` · `G-F4: PASS` · `G-F5: PASS` · `G-F6: PASS` · `G-F7: PASS`
 - **Final Status:** `EXAM_STUDIO_V1_1_PRODUCTION_DEPLOYED_AND_VERIFIED`
@@ -149,7 +149,7 @@ Trong môi trường `vite dev` và `vite preview`, middleware read-only **`/loc
 ## 8. Kiến trúc Static-First & Cách bổ sung Subject Pack mới
 
 ### Tổng quan kiến trúc
-- **Hosting:** **Cloudflare Workers Static Assets — Option B+** (`https://exam-studio.exam-studio.workers.dev`, `$0` Free Tier, `868` served assets / `870/20,000` `dist/` files, `277.16 MiB`, max `17.79 MiB <= 25 MiB`, `0` paid bindings) kèm entry Worker nhẹ `worker/index.ts` (`wrangler.jsonc`, `not_found_handling: "none"`, `ADR-013`) — asset tĩnh khớp file đi thẳng với **0 Worker invocation**, còn mọi đường dẫn thiếu dưới `/materials/*`, `/packs/*`, `/figures/*`, `/assets/*`, `/local-materials/*` đều trả **`404 text/plain`** (`nosniff`, `no-store`) thay vì fallback HTML; chỉ route SPA hợp lệ mới nhận `/index.html`. Kết hợp `public/_headers` và `public/.assetsignore`. Xem [docs/evidence/PRODUCTION-RELEASE-SUMMARY.md](docs/evidence/PRODUCTION-RELEASE-SUMMARY.md), [docs/deployment/CLOUDFLARE-DEPLOY.md](docs/deployment/CLOUDFLARE-DEPLOY.md), [docs/deployment/MAINTENANCE-GUIDE.md](docs/deployment/MAINTENANCE-GUIDE.md) và [docs/deployment/ROLLBACK-RUNBOOK.md](docs/deployment/ROLLBACK-RUNBOOK.md).
+- **Hosting:** **Cloudflare Workers Static Assets — Option B+** (`Bí mật`, `$0` Free Tier, `868` served assets / `870/20,000` `dist/` files, `277.16 MiB`, max `17.79 MiB <= 25 MiB`, `0` paid bindings) kèm entry Worker nhẹ `worker/index.ts` (`wrangler.jsonc`, `not_found_handling: "none"`, `ADR-013`) — asset tĩnh khớp file đi thẳng với **0 Worker invocation**, còn mọi đường dẫn thiếu dưới `/materials/*`, `/packs/*`, `/figures/*`, `/assets/*`, `/local-materials/*` đều trả **`404 text/plain`** (`nosniff`, `no-store`) thay vì fallback HTML; chỉ route SPA hợp lệ mới nhận `/index.html`. Kết hợp `public/_headers` và `public/.assetsignore`. Xem [docs/evidence/PRODUCTION-RELEASE-SUMMARY.md](docs/evidence/PRODUCTION-RELEASE-SUMMARY.md), [docs/deployment/CLOUDFLARE-DEPLOY.md](docs/deployment/CLOUDFLARE-DEPLOY.md), [docs/deployment/MAINTENANCE-GUIDE.md](docs/deployment/MAINTENANCE-GUIDE.md) và [docs/deployment/ROLLBACK-RUNBOOK.md](docs/deployment/ROLLBACK-RUNBOOK.md).
 - **Tách dữ liệu dạng shard tải lười (`public/packs/<subjectId>/`):** mỗi môn học độc lập gồm 9 tệp JSON tĩnh (`manifest.json`, `chapters.json`, `lessons.json`, `questions.json`, `exams.json`, `cheatsheets.json`, `flashcards.json`, `materials.json`, `contexts.json`) và thư mục ảnh tối ưu `public/figures/<subjectId>/`.
 - **Kho PDF tách rời:** tệp PDF gốc đã duyệt được lưu trên **Cloudflare R2** (key content-addressed `materials/<subjectId>/<sha256-12>-<slug>.<ext>`), gắn qua `VITE_MATERIALS_BASE_URL` khi build.
 
