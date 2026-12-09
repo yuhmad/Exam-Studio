@@ -8,7 +8,13 @@ import {
   SYNC_CUSTOM_HEADER,
   SYNC_CUSTOM_HEADER_VALUE,
 } from '../../shared/sync-contract';
-import { validateSafeReturnTo } from '../../worker/auth';
+import { exportJWK, generateKeyPair, SignJWT } from 'jose';
+import {
+  createGoogleOidcAdapter,
+  inspectGoogleAuthConfig,
+  resetGoogleOidcCachesForTests,
+  validateSafeReturnTo,
+} from '../../worker/auth';
 import { sha256Hex } from '../../worker/http';
 import { createWorkerHandler } from '../../worker/index';
 import type { Env } from '../../worker/types';
@@ -953,5 +959,162 @@ describe('Worker Auth, Session & Routing Integration', () => {
     for (const secret of sensitiveValues) {
       expect(joined).not.toContain(secret);
     }
+  });
+
+  it('exchanges code via real createGoogleOidcAdapter() using validateAuthResponse() and JWKS refresh', async () => {
+    resetGoogleOidcCachesForTests();
+    const initialPair = await generateKeyPair('RS256');
+    const rotatedPair = await generateKeyPair('RS256');
+    const initialJwk = { ...(await exportJWK(initialPair.publicKey)), kid: 'kid-old', alg: 'RS256', use: 'sig' };
+    const rotatedJwk = { ...(await exportJWK(rotatedPair.publicKey)), kid: 'kid-new', alg: 'RS256', use: 'sig' };
+
+    const clientId = env.GOOGLE_CLIENT_ID!;
+    const redirectUri = `${TEST_ORIGIN}${API_ROUTES.AUTH_GOOGLE_CALLBACK}`;
+    const nonce = 'nonce-real-adapter-0123456789';
+    const state = 'state-real-adapter-0123456789';
+    const codeVerifier = 'verifier-real-adapter-012345678901234567890123456789';
+
+    let jwksFetchCount = 0;
+    let fakeNowMs = Date.now();
+    let capturedTokenForm: URLSearchParams | null = null;
+    const nowSpy = vi.spyOn(Date, 'now').mockImplementation(() => fakeNowMs);
+    const realIdToken = await new SignJWT({
+      sub: 'google-sub-real-adapter-001',
+      email: 'adapter.student@example.com',
+      email_verified: true,
+      name: 'Adapter Student',
+      picture: 'https://lh3.googleusercontent.com/a/example-avatar',
+      nonce,
+    })
+      .setProtectedHeader({ alg: 'RS256', kid: 'kid-new', typ: 'JWT' })
+      .setIssuer('https://accounts.google.com')
+      .setAudience(clientId)
+      .setIssuedAt()
+      .setExpirationTime('1h')
+      .sign(rotatedPair.privateKey);
+
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+      const target = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+      if (target === 'https://accounts.google.com/.well-known/openid-configuration') {
+        return new Response(
+          JSON.stringify({
+            issuer: 'https://accounts.google.com',
+            authorization_endpoint: 'https://accounts.google.com/o/oauth2/v2/auth',
+            token_endpoint: 'https://oauth2.googleapis.com/token',
+            jwks_uri: 'https://www.googleapis.com/oauth2/v3/certs',
+            response_types_supported: ['code'],
+            id_token_signing_alg_values_supported: ['RS256'],
+            code_challenge_methods_supported: ['S256'],
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      if (target === 'https://oauth2.googleapis.com/token') {
+        const rawBody =
+          init?.body !== undefined
+            ? await new Response(init.body as BodyInit).text()
+            : input instanceof Request
+              ? await input.clone().text()
+              : '';
+        capturedTokenForm = new URLSearchParams(rawBody);
+        return new Response(
+          JSON.stringify({
+            access_token: 'ya29.synthetic-discarded',
+            token_type: 'Bearer',
+            expires_in: 3600,
+            scope: 'openid email profile',
+            id_token: realIdToken,
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      if (target === 'https://www.googleapis.com/oauth2/v3/certs') {
+        jwksFetchCount += 1;
+        const body = JSON.stringify({
+          keys: jwksFetchCount === 1 ? [initialJwk] : [initialJwk, rotatedJwk],
+        });
+        if (jwksFetchCount === 1) {
+          // Simulate cached JWKS aging past the 30s refresh cooldown before key rotation triggers retry.
+          fakeNowMs += 31_000;
+        }
+        return new Response(body, { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      throw new Error(`Unexpected outbound fetch in test: ${target}`);
+    });
+
+    try {
+      const adapter = createGoogleOidcAdapter();
+      const rawCallbackSearchParams = new URLSearchParams({
+        code: '4/0synthetic-google-code',
+        state,
+        scope: 'email profile openid',
+        authuser: '0',
+      });
+      const identity = await adapter.exchangeAndVerifyCode({
+        code: '4/0synthetic-google-code',
+        codeVerifier,
+        expectedNonce: nonce,
+        redirectUri,
+        clientId,
+        clientSecret: env.GOOGLE_CLIENT_SECRET!,
+        state,
+        rawCallbackSearchParams,
+      });
+      expect(identity).toEqual({
+        sub: 'google-sub-real-adapter-001',
+        email: 'adapter.student@example.com',
+        emailVerified: true,
+        displayName: 'Adapter Student',
+        avatarUrl: 'https://lh3.googleusercontent.com/a/example-avatar',
+      });
+      expect(capturedTokenForm).not.toBeNull();
+      expect(capturedTokenForm!.get('grant_type')).toBe('authorization_code');
+      expect(capturedTokenForm!.get('code')).toBe('4/0synthetic-google-code');
+      expect(capturedTokenForm!.get('code_verifier')).toBe(codeVerifier);
+      expect(capturedTokenForm!.get('redirect_uri')).toBe(redirectUri);
+      expect(jwksFetchCount).toBe(2);
+    } finally {
+      nowSpy.mockRestore();
+      fetchSpy.mockRestore();
+      resetGoogleOidcCachesForTests();
+    }
+  });
+
+  it('classifies secret shapes without false-positives on random substrings containing todo', () => {
+    const validWithSubstring = inspectGoogleAuthConfig(
+      createTestEnv(harness.db, {
+        GOOGLE_CLIENT_ID: '1234567890-abctodo999.apps.googleusercontent.com',
+        GOOGLE_CLIENT_SECRET: 'synthetic-random-todo-value-9876543210',
+      }),
+    );
+    expect(validWithSubstring).toEqual({
+      configured: true,
+      clientIdShape: 'ok',
+      clientCredentialShape: 'ok',
+    });
+
+    const withWhitespace = inspectGoogleAuthConfig(
+      createTestEnv(harness.db, {
+        GOOGLE_CLIENT_ID: '1234567890-abc 999.apps.googleusercontent.com',
+        GOOGLE_CLIENT_SECRET: 'synthetic-valid-secret-9876543210',
+      }),
+    );
+    expect(withWhitespace).toEqual({
+      configured: false,
+      clientIdShape: 'whitespace',
+      clientCredentialShape: 'ok',
+    });
+
+    const withControlChar = inspectGoogleAuthConfig(
+      createTestEnv(harness.db, {
+        GOOGLE_CLIENT_ID: '1234567890-abc999.apps.googleusercontent.com',
+        GOOGLE_CLIENT_SECRET: 'synthetic-valid\x1bsecret',
+      }),
+    );
+    expect(withControlChar).toEqual({
+      configured: false,
+      clientIdShape: 'ok',
+      clientCredentialShape: 'control_char',
+    });
   });
 });

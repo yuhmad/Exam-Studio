@@ -23,7 +23,11 @@ import {
   type SyncPushResponse,
   type SyncServerRecord,
 } from '../shared/sync-contract';
-import { authenticateRequest, getSessionConfig, isAuthConfigured } from './auth';
+import {
+  authenticateRequest,
+  getSessionConfig,
+  inspectGoogleAuthConfig,
+} from './auth';
 import {
   apiErrorResponse,
   buildApiHeaders,
@@ -720,7 +724,19 @@ export async function handleHealth(
 ): Promise<Response> {
   const serverTimeMs = getNowMs(deps);
   const appEnv = parseAppEnv(env);
-  const authConfigured = isAuthConfigured(env);
+  const authDiag = inspectGoogleAuthConfig(env);
+  const authConfigured = authDiag.configured;
+  if (
+    appEnv === 'preview' &&
+    !authConfigured &&
+    (authDiag.clientIdShape !== 'missing' || authDiag.clientCredentialShape !== 'missing')
+  ) {
+    // Non-sensitive enum classification only (never emits secret values, substrings, or lengths).
+    logWorkerEvent('warn', 'preview_oauth_config_shape_rejected', {
+      clientIdShape: authDiag.clientIdShape,
+      oauthSecondShape: authDiag.clientCredentialShape,
+    });
+  }
   let dbConnected = false;
 
   if (env.DB) {

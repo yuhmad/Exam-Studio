@@ -47,6 +47,8 @@ export interface OidcExchangeInput {
   readonly clientId: string;
   readonly clientSecret: string;
   readonly state: string;
+  /** Original callback query string so RFC 9207 `iss` and `oauth4webapi` validation see exact params. */
+  readonly rawCallbackSearchParams?: URLSearchParams;
 }
 
 export interface OidcProviderAdapter {

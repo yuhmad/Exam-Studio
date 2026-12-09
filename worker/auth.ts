@@ -1,6 +1,7 @@
 import {
-  createRemoteJWKSet,
+  createLocalJWKSet,
   jwtVerify,
+  type JSONWebKeySet,
   type JWTVerifyGetKey,
   type KeyObject,
 } from 'jose';
@@ -57,7 +58,17 @@ const ENCODED_FORBIDDEN_RE = /%(?:00|0a|0d|5c)/i;
 const URI_SCHEME_PREFIX_RE = /^[a-z][a-z0-9+.-]*:/i;
 const DANGEROUS_SCHEME_RE = /(?:^|[\s/?#])(?:javascript|data|vbscript):/i;
 const PLACEHOLDER_VALUE_RE =
-  /(?:^<.*>$|^your[-_]|(?:^|[-_.])(?:placeholder|changeme|replace[-_]?me|todo)(?:$|[-_.]))/i;
+  /^(?:<[^>]+>|your[-_].*|placeholder|changeme|replace[-_]?me|todo)$/i;
+
+export type SecretShapeStatus =
+  | 'ok'
+  | 'missing'
+  | 'non_string'
+  | 'empty'
+  | 'whitespace'
+  | 'control_char'
+  | 'template'
+  | 'placeholder';
 
 function hasControlChars(value: string): boolean {
   for (let i = 0; i < value.length; i += 1) {
@@ -101,8 +112,17 @@ const GOOGLE_FALLBACK_AS: oauth.AuthorizationServer = {
 
 const DUMMY_ORIGIN = 'https://exam-studio.invalid';
 
+const JWKS_CACHE_TTL_MS = 600_000; // 10 minutes
+const JWKS_REFRESH_COOLDOWN_MS = 30_000; // 30 seconds
+const ID_TOKEN_CLOCK_TOLERANCE_SECONDS = 30;
+const SAFE_ERROR_CODE_RE = /^[A-Za-z0-9_.-]{1,64}$/;
+
 let cachedGoogleAs: { server: oauth.AuthorizationServer; expiresAtMs: number } | null = null;
-let cachedGoogleJwks: ReturnType<typeof createRemoteJWKSet> | null = null;
+let cachedGoogleJwks: {
+  jwks: JSONWebKeySet;
+  fetchedAtMs: number;
+  expiresAtMs: number;
+} | null = null;
 
 type OidcFailureReason =
   | 'invalid_nonce'
@@ -158,16 +178,48 @@ interface LogoutSessionRow {
   expires_at_ms: number;
 }
 
-function isUsableSecretValue(raw: string | undefined, templateLiteral: string): boolean {
-  const value = raw?.trim() ?? '';
-  if (value.length === 0 || /\s/.test(value) || hasControlChars(value)) {
-    return false;
+function classifySecretShape(raw: unknown, templateLiteral: string): SecretShapeStatus {
+  if (raw === undefined || raw === null) {
+    return 'missing';
+  }
+  if (typeof raw !== 'string') {
+    return 'non_string';
+  }
+  const value = raw.trim();
+  if (value.length === 0) {
+    return 'empty';
+  }
+  if (/\s/.test(value)) {
+    return 'whitespace';
+  }
+  if (hasControlChars(value)) {
+    return 'control_char';
   }
   const lower = value.toLowerCase();
-  if (lower === templateLiteral || PLACEHOLDER_VALUE_RE.test(lower)) {
-    return false;
+  if (lower === templateLiteral) {
+    return 'template';
   }
-  return true;
+  if (PLACEHOLDER_VALUE_RE.test(lower)) {
+    return 'placeholder';
+  }
+  return 'ok';
+}
+
+export function inspectGoogleAuthConfig(env: Env): {
+  readonly configured: boolean;
+  readonly clientIdShape: SecretShapeStatus;
+  readonly clientCredentialShape: SecretShapeStatus;
+} {
+  const clientIdShape = classifySecretShape(env.GOOGLE_CLIENT_ID, TEMPLATE_GOOGLE_CLIENT_ID);
+  const clientCredentialShape = classifySecretShape(
+    env.GOOGLE_CLIENT_SECRET,
+    TEMPLATE_GOOGLE_CLIENT_SECRET,
+  );
+  return {
+    configured: clientIdShape === 'ok' && clientCredentialShape === 'ok',
+    clientIdShape,
+    clientCredentialShape,
+  };
 }
 
 function getGoogleCredentials(env: Env): { clientId: string; clientSecret: string } | null {
@@ -181,10 +233,7 @@ function getGoogleCredentials(env: Env): { clientId: string; clientSecret: strin
 }
 
 export function isAuthConfigured(env: Env): boolean {
-  return (
-    isUsableSecretValue(env.GOOGLE_CLIENT_ID, TEMPLATE_GOOGLE_CLIENT_ID) &&
-    isUsableSecretValue(env.GOOGLE_CLIENT_SECRET, TEMPLATE_GOOGLE_CLIENT_SECRET)
-  );
+  return inspectGoogleAuthConfig(env).configured;
 }
 
 function isApiPath(pathname: string): boolean {
@@ -338,6 +387,7 @@ export async function verifyGoogleIdTokenWithKeySet(
     audience: opts.clientId,
     algorithms: ['RS256'],
     requiredClaims: ['exp', 'iat', 'sub', 'nonce'],
+    clockTolerance: ID_TOKEN_CLOCK_TOLERANCE_SECONDS,
     currentDate: opts.currentDate,
   });
 
@@ -373,14 +423,119 @@ export async function verifyGoogleIdTokenWithKeySet(
   };
 }
 
-function getGoogleJwks(): ReturnType<typeof createRemoteJWKSet> {
-  if (!cachedGoogleJwks) {
-    cachedGoogleJwks = createRemoteJWKSet(GOOGLE_JWKS_URL, {
-      cooldownDuration: 30_000,
-      cacheMaxAge: 600_000,
-    });
+async function fetchGoogleJwks(jwksUri: string, forceRefresh: boolean): Promise<JSONWebKeySet> {
+  const now = Date.now();
+  if (
+    !forceRefresh &&
+    cachedGoogleJwks &&
+    cachedGoogleJwks.expiresAtMs > now
+  ) {
+    return cachedGoogleJwks.jwks;
   }
-  return cachedGoogleJwks;
+  if (
+    forceRefresh &&
+    cachedGoogleJwks &&
+    now - cachedGoogleJwks.fetchedAtMs < JWKS_REFRESH_COOLDOWN_MS
+  ) {
+    return cachedGoogleJwks.jwks;
+  }
+
+  // Fetch per-request (never caching an in-flight Promise across Cloudflare Worker request contexts).
+  const targetUrl = isHttpsEndpoint(jwksUri) ? jwksUri : GOOGLE_JWKS_URL.toString();
+  const response = await fetch(targetUrl, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+  });
+  if (!response.ok) {
+    if (cachedGoogleJwks) {
+      return cachedGoogleJwks.jwks;
+    }
+    throw new OidcVerificationError('invalid_claims', 'Failed to retrieve Google JWKS');
+  }
+
+  const parsed = (await response.json()) as unknown;
+  if (
+    !parsed ||
+    typeof parsed !== 'object' ||
+    !Array.isArray((parsed as { keys?: unknown }).keys)
+  ) {
+    throw new OidcVerificationError('invalid_claims', 'Malformed Google JWKS document');
+  }
+
+  const jwks = parsed as JSONWebKeySet;
+  cachedGoogleJwks = {
+    jwks,
+    fetchedAtMs: now,
+    expiresAtMs: now + JWKS_CACHE_TTL_MS,
+  };
+  return jwks;
+}
+
+function createWorkersSafeGoogleJwksResolver(jwksUri: string): JWTVerifyGetKey {
+  return async (protectedHeader, token) => {
+    const jwks = await fetchGoogleJwks(jwksUri, false);
+    try {
+      return await createLocalJWKSet(jwks)(protectedHeader, token);
+    } catch (err) {
+      const code = (err as { code?: unknown } | null)?.code;
+      if (code === 'ERR_JWKS_NO_MATCHING_KEY' || code === 'ERR_JWKS_MULTIPLE_MATCHING_KEYS') {
+        const refreshed = await fetchGoogleJwks(jwksUri, true);
+        return createLocalJWKSet(refreshed)(protectedHeader, token);
+      }
+      throw err;
+    }
+  };
+}
+
+function sanitizeDiagnosticCode(raw: unknown): string | undefined {
+  if (typeof raw !== 'string') {
+    return undefined;
+  }
+  const trimmed = raw.trim();
+  return SAFE_ERROR_CODE_RE.test(trimmed) ? trimmed : undefined;
+}
+
+function classifyOidcExchangeFailure(err: unknown): {
+  readonly reason: string;
+  readonly oauthErrorCode?: string;
+  readonly httpStatus?: number;
+} {
+  if (err instanceof OidcVerificationError) {
+    return { reason: err.reason };
+  }
+  if (err instanceof oauth.ResponseBodyError) {
+    return {
+      reason: 'oauth_response_error',
+      oauthErrorCode: sanitizeDiagnosticCode(err.error),
+      httpStatus: typeof err.status === 'number' ? err.status : undefined,
+    };
+  }
+  if (err instanceof oauth.AuthorizationResponseError) {
+    return {
+      reason: 'oauth_auth_response_error',
+      oauthErrorCode: sanitizeDiagnosticCode(err.error),
+    };
+  }
+  if (err instanceof oauth.OperationProcessingError) {
+    return {
+      reason: 'oauth_processing_error',
+      oauthErrorCode: sanitizeDiagnosticCode(err.code),
+    };
+  }
+  const errCode = sanitizeDiagnosticCode((err as { code?: unknown } | null)?.code);
+  if (errCode?.startsWith('ERR_JW')) {
+    return { reason: 'jwt_verify_error', oauthErrorCode: errCode };
+  }
+  if (errCode) {
+    return { reason: 'oidc_client_error', oauthErrorCode: errCode };
+  }
+  return { reason: 'exchange_error' };
+}
+
+/** Test-only reset hook for module-level discovery and JWKS caches. */
+export function resetGoogleOidcCachesForTests(): void {
+  cachedGoogleAs = null;
+  cachedGoogleJwks = null;
 }
 
 function isHttpsEndpoint(raw: string | undefined): raw is string {
@@ -441,16 +596,26 @@ export function createGoogleOidcAdapter(): OidcProviderAdapter {
       const as = await getGoogleAuthorizationServer();
       const client: oauth.Client = { client_id: input.clientId };
       const clientAuth = oauth.ClientSecretPost(input.clientSecret);
-      const callbackParams = new URLSearchParams({
-        code: input.code,
-        state: input.state,
-      });
+      const rawCallbackParams =
+        input.rawCallbackSearchParams !== undefined
+          ? new URLSearchParams(input.rawCallbackSearchParams)
+          : new URLSearchParams({
+              code: input.code,
+              state: input.state,
+            });
+      // `oauth4webapi` v3 requires branded URLSearchParams returned by `validateAuthResponse()`.
+      const validatedParams = oauth.validateAuthResponse(
+        as,
+        client,
+        rawCallbackParams,
+        input.state,
+      );
 
       const tokenResponse = await oauth.authorizationCodeGrantRequest(
         as,
         client,
         clientAuth,
-        callbackParams,
+        validatedParams,
         input.redirectUri,
         input.codeVerifier,
       );
@@ -466,7 +631,8 @@ export function createGoogleOidcAdapter(): OidcProviderAdapter {
         throw new OidcVerificationError('missing_id_token', 'Missing id_token from token endpoint');
       }
 
-      return verifyGoogleIdTokenWithKeySet(idToken, getGoogleJwks(), {
+      const jwksUri = isHttpsEndpoint(as.jwks_uri) ? as.jwks_uri : GOOGLE_JWKS_URL.toString();
+      return verifyGoogleIdTokenWithKeySet(idToken, createWorkersSafeGoogleJwksResolver(jwksUri), {
         clientId: input.clientId,
         expectedNonce: input.expectedNonce,
       });
@@ -1121,6 +1287,7 @@ export async function handleGoogleCallback(
         clientId: credentials.clientId,
         clientSecret: credentials.clientSecret,
         state,
+        rawCallbackSearchParams: url.searchParams,
       });
     } catch (err) {
       if (err instanceof OidcVerificationError && err.reason === 'email_unverified') {
@@ -1129,9 +1296,12 @@ export async function handleGoogleCallback(
         });
         return redirectAuthError('email_unverified', safeReturnTo);
       }
+      const failure = classifyOidcExchangeFailure(err);
       logWorkerEvent('warn', 'oauth_callback_exchange_failed', {
         authError: 'provider_error',
-        reason: err instanceof OidcVerificationError ? err.reason : 'exchange_error',
+        reason: failure.reason,
+        ...(failure.oauthErrorCode ? { errorCode: failure.oauthErrorCode } : {}),
+        ...(failure.httpStatus !== undefined ? { statusCode: failure.httpStatus } : {}),
       });
       return redirectAuthError('provider_error', safeReturnTo);
     }
