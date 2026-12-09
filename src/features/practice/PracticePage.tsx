@@ -58,6 +58,12 @@ import { EmptyState } from '@/components/EmptyState';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import { MathText } from '@/components/MathText';
 import { SourceLinkChip } from '@/components/SourceLinkChip';
+import { SourceTriggerButton } from '@/components/SourceTriggerButton';
+import {
+  SourceViewerSplitLayout,
+  useSourceViewer,
+} from '@/components/SourceViewerSplitLayout';
+import { resolveQuestionSources } from '@/core/engine/sourceViewer';
 import {
   computePracticeFacetCounts,
   createPracticeFilterContext,
@@ -135,7 +141,7 @@ const DEFAULT_FILTERS: PracticeFilterState = {
   examId: '',
   semester: '',
   difficulty: '',
-  verificationStatus: '',
+  verificationStatus: 'VERIFIED',
   progressFilter: 'ALL',
   hasFigureOnly: false,
   hasFormulaOnly: false,
@@ -231,8 +237,8 @@ const VERDICT_SHORT_LABEL: Record<QuestionCheckVerdict, string> = {
   incorrect: 'Chưa đúng',
   provisional_match: 'Khớp tham khảo',
   provisional_mismatch: 'Khác tham khảo',
-  ungraded_conflicting: 'Nguồn mâu thuẫn (không chấm)',
-  ungraded_unverified: 'Chưa xác minh (không chấm)',
+  ungraded_conflicting: `${VERIFICATION_LABELS.CONFLICTING} (không chấm)`,
+  ungraded_unverified: `${VERIFICATION_LABELS.UNVERIFIED} (không chấm)`,
   invalid_input: 'Dữ liệu cũ không hợp lệ',
 };
 
@@ -307,6 +313,7 @@ function parseUrlParams(
   params: URLSearchParams,
   questionIdSet: ReadonlySet<string>,
   subjectId: SubjectId,
+  questionsById?: ReadonlyMap<string, Question>,
 ): {
   hasExplicitParams: boolean;
   filters: PracticeFilterState;
@@ -356,6 +363,22 @@ function parseUrlParams(
     sourceType = 'GENERATED_PRACTICE';
   }
 
+  let verificationStatus: VerificationStatus | '' = 'VERIFIED';
+  if (rawStatus === 'ALL') {
+    verificationStatus = '';
+  } else if (VALID_VERIFICATION_STATUSES.has(rawStatus)) {
+    verificationStatus = rawStatus as VerificationStatus;
+  } else {
+    const targetQuestion = targetQuestionId ? questionsById?.get(targetQuestionId) : undefined;
+    if (
+      (targetQuestion && targetQuestion.verificationStatus !== 'VERIFIED') ||
+      progressFilter === 'BOOKMARKED' ||
+      progressFilter === 'IN_MISTAKES'
+    ) {
+      verificationStatus = '';
+    }
+  }
+
   const filters: PracticeFilterState = {
     chapterId: rawChapter,
     topicId: rawTopic,
@@ -364,9 +387,7 @@ function parseUrlParams(
     examId: rawExam,
     semester: rawSemester,
     difficulty: VALID_DIFFICULTIES.has(rawDiff) ? (rawDiff as Difficulty) : '',
-    verificationStatus: VALID_VERIFICATION_STATUSES.has(rawStatus)
-      ? (rawStatus as VerificationStatus)
-      : '',
+    verificationStatus,
     progressFilter,
     hasFigureOnly: rawFigure === '1' || rawFigure === 'true',
     hasFormulaOnly: rawFormula === '1' || rawFormula === 'true',
@@ -428,9 +449,12 @@ function restoreFiltersFromRecord(
     examId: str('examId'),
     semester: str('semester'),
     difficulty: VALID_DIFFICULTIES.has(diff) ? (diff as Difficulty) : '',
-    verificationStatus: VALID_VERIFICATION_STATUSES.has(vStatus)
-      ? (vStatus as VerificationStatus)
-      : '',
+    verificationStatus:
+      vStatus === 'ALL'
+        ? ''
+        : VALID_VERIFICATION_STATUSES.has(vStatus)
+          ? (vStatus as VerificationStatus)
+          : 'VERIFIED',
     progressFilter: validProgress.has(pFilter)
       ? (pFilter as PracticeProgressFilter)
       : 'ALL',
@@ -451,7 +475,11 @@ function serializeToSearchParams(
   if (filters.examId) next.set('exam', filters.examId);
   if (filters.semester) next.set('semester', filters.semester);
   if (filters.sourceType) next.set('source', filters.sourceType);
-  if (filters.verificationStatus) next.set('status', filters.verificationStatus);
+  if (filters.verificationStatus === '') {
+    next.set('status', 'ALL');
+  } else if (filters.verificationStatus !== 'VERIFIED') {
+    next.set('status', filters.verificationStatus);
+  }
   if (filters.difficulty) next.set('difficulty', filters.difficulty);
   if (filters.questionType) next.set('type', filters.questionType);
   if (filters.hasFigureOnly) next.set('figure', '1');
@@ -488,7 +516,7 @@ function countActiveFilters(filters: PracticeFilterState): number {
   if (filters.examId) count += 1;
   if (filters.semester) count += 1;
   if (filters.difficulty) count += 1;
-  if (filters.verificationStatus) count += 1;
+  if (filters.verificationStatus !== 'VERIFIED') count += 1;
   if (filters.progressFilter !== 'ALL') count += 1;
   if (filters.hasFigureOnly) count += 1;
   if (filters.hasFormulaOnly) count += 1;
@@ -1117,7 +1145,16 @@ function FilterDrawer({
                   }))
                 }
               >
-                <option value="">Tất cả mức xác minh</option>
+                <option value="">
+                  Tất cả mức xác minh — gồm câu chưa xác minh (
+                  {facetCounts
+                    ? facetCounts.byVerificationStatus.VERIFIED +
+                      facetCounts.byVerificationStatus.PROVISIONAL +
+                      facetCounts.byVerificationStatus.CONFLICTING +
+                      facetCounts.byVerificationStatus.UNVERIFIED
+                    : 0}
+                  )
+                </option>
                 {VERIFICATION_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
                     {opt.label} ({facetCounts?.byVerificationStatus[opt.value] ?? 0})
@@ -1350,6 +1387,7 @@ interface QuestionInfoModalProps {
   lessonsById: ReadonlyMap<string, Lesson>;
   returnTo: string;
   returnLabel: string;
+  onOpenSource?: (ref: SourceReference) => void;
   onClose: () => void;
 }
 
@@ -1364,6 +1402,7 @@ function QuestionInfoModal({
   lessonsById,
   returnTo,
   returnLabel,
+  onOpenSource,
   onClose,
 }: QuestionInfoModalProps) {
   const titleId = useId();
@@ -1549,6 +1588,14 @@ function QuestionInfoModal({
                         returnTo={returnTo}
                         returnLabel={returnLabel}
                         to={href}
+                        onClick={
+                          onOpenSource
+                            ? (e) => {
+                                e.preventDefault();
+                                onOpenSource(ref);
+                              }
+                            : undefined
+                        }
                         size="sm"
                       />
                     );
@@ -1839,7 +1886,12 @@ export function PracticePage() {
       }
 
       const urlParams = new URLSearchParams(searchParamsSnapshotRef.current);
-      const parsed = parseUrlParams(urlParams, packLookups.questionIdSet, subjectId);
+      const parsed = parseUrlParams(
+        urlParams,
+        packLookups.questionIdSet,
+        subjectId,
+        packLookups.questionsById,
+      );
 
       let initialFilters = DEFAULT_FILTERS;
       let initialActiveId: string | null = null;
@@ -1981,11 +2033,12 @@ export function PracticePage() {
       new URLSearchParams(currentSearchStr),
       packLookups.questionIdSet,
       subjectId,
+      packLookups.questionsById,
     );
     setFilters(parsed.filters);
     setRoadmapDay(parsed.roadmapDay);
     setActiveQuestionId(parsed.targetQuestionId);
-  }, [isHydrated, subjectId, currentSearchStr, packLookups.questionIdSet]);
+  }, [isHydrated, subjectId, currentSearchStr, packLookups.questionIdSet, packLookups.questionsById]);
 
   // Persist active practice session in Dexie (debounced slightly)
   useEffect(() => {
@@ -2013,7 +2066,10 @@ export function PracticePage() {
         subjectId,
         activeQuestionId,
         questionIds: filteredQuestions.map((q) => q.id),
-        filters: { ...filters },
+        filters: {
+          ...filters,
+          verificationStatus: filters.verificationStatus || 'ALL',
+        },
         scopeLabel: scopeParts.length > 0 ? scopeParts.join(' · ').slice(0, 200) : null,
         startedAt: sessionStartedAt,
         updatedAt: Date.now(),
@@ -2752,6 +2808,31 @@ export function PracticePage() {
     toggleFocusMode,
   ]);
 
+  const activeQuestionSources = useMemo(
+    () =>
+      resolveQuestionSources(activeQuestion, packLookups.materialsById, {
+        includeAnswerProvenance: Boolean(activeGrade || activeShowSolution),
+        questionLabel:
+          activeQuestion && activeIndex >= 0
+            ? `Câu ${activeIndex + 1} / ${filteredQuestions.length}`
+            : undefined,
+      }),
+    [
+      activeQuestion,
+      packLookups.materialsById,
+      activeGrade,
+      activeShowSolution,
+      activeIndex,
+      filteredQuestions.length,
+    ],
+  );
+
+  const sourceViewer = useSourceViewer({
+    subjectId: subjectId ?? 'it3190',
+    activeSources: activeQuestionSources,
+    materialsById: packLookups.materialsById,
+  });
+
   // ---- Invalid Subject Route ----
   if (!subjectId) {
     return (
@@ -2878,11 +2959,13 @@ export function PracticePage() {
       onRemove: () => setFilters((prev) => ({ ...prev, progressFilter: 'ALL' })),
     });
   }
-  if (filters.verificationStatus) {
+  if (filters.verificationStatus !== 'VERIFIED') {
     activeFilterChips.push({
       key: 'verificationStatus',
-      label: VERIFICATION_LABELS[filters.verificationStatus],
-      onRemove: () => setFilters((prev) => ({ ...prev, verificationStatus: '' })),
+      label: filters.verificationStatus
+        ? VERIFICATION_LABELS[filters.verificationStatus]
+        : 'Tất cả mức xác minh',
+      onRemove: () => setFilters((prev) => ({ ...prev, verificationStatus: 'VERIFIED' })),
     });
   }
   if (filters.examId) {
@@ -3099,7 +3182,7 @@ export function PracticePage() {
 
   return (
     <div
-      className={`es-pr-page ${focusMode ? 'es-pr-page--focus' : ''}`}
+      className={`es-pr-page ${focusMode ? 'es-pr-page--focus' : ''} ${sourceViewer.isOpen ? 'es-pr-page--split-open' : ''}`.trim()}
       data-subject-scope={subjectId}
     >
       <h1 className="sr-only">Luyện trắc nghiệm · {subjectMeta.courseCode}</h1>
@@ -3406,6 +3489,11 @@ export function PracticePage() {
 
       {/* Main Full-Width Stable Stage (`width: 100%` never shrinks on 0 matches — REG-004/005) */}
       <div className="es-pr-stage">
+        <SourceViewerSplitLayout
+          subjectId={subjectId}
+          controller={sourceViewer}
+          showPreCheckAnswerNotice={!hasReveal}
+        >
         <div className={columnClassName}>
           {totalBankCount === 0 ? (
             <EmptyState
@@ -3457,6 +3545,7 @@ export function PracticePage() {
                 examsById={packLookups.examsById}
                 returnTo={currentReturnTo}
                 returnLabel={currentReturnLabel}
+                onOpenSource={(ref) => sourceViewer.openForQuestion(activeQuestionSources, ref)}
                 isBookmarked={activeIsBookmarked}
                 staleContractNote={
                   activeStaleness
@@ -3472,23 +3561,31 @@ export function PracticePage() {
                   }));
                 }}
                 headerActions={
-                  <button
-                    type="button"
-                    className={`es-pr-bookmark-btn ${activeIsBookmarked ? 'is-bookmarked' : ''}`}
-                    aria-pressed={activeIsBookmarked}
-                    aria-label={activeIsBookmarked ? 'Bỏ đánh dấu câu hỏi' : 'Đánh dấu ôn lại'}
-                    onClick={() => void handleToggleBookmark()}
-                    title="Đánh dấu ôn lại (phím B)"
-                  >
-                    {activeIsBookmarked ? (
-                      <BookmarkCheck size={14} aria-hidden="true" />
-                    ) : (
-                      <Bookmark size={14} aria-hidden="true" />
-                    )}
-                    <span className="es-pr-bookmark-label">
-                      {activeIsBookmarked ? 'Đã lưu' : 'Đánh dấu'}
-                    </span>
-                  </button>
+                  <>
+                    <SourceTriggerButton
+                      label={activeQuestionSources.triggerLabel}
+                      active={sourceViewer.isQuestionOpen(activeQuestion.id)}
+                      title={activeQuestionSources.targets[0]?.optionLabel}
+                      onClick={() => sourceViewer.toggleForQuestion(activeQuestionSources)}
+                    />
+                    <button
+                      type="button"
+                      className={`es-pr-bookmark-btn ${activeIsBookmarked ? 'is-bookmarked' : ''}`}
+                      aria-pressed={activeIsBookmarked}
+                      aria-label={activeIsBookmarked ? 'Bỏ đánh dấu câu hỏi' : 'Đánh dấu ôn lại'}
+                      onClick={() => void handleToggleBookmark()}
+                      title="Đánh dấu ôn lại (phím B)"
+                    >
+                      {activeIsBookmarked ? (
+                        <BookmarkCheck size={14} aria-hidden="true" />
+                      ) : (
+                        <Bookmark size={14} aria-hidden="true" />
+                      )}
+                      <span className="es-pr-bookmark-label">
+                        {activeIsBookmarked ? 'Đã lưu' : 'Đánh dấu'}
+                      </span>
+                    </button>
+                  </>
                 }
                 actionSlot={practiceActionRow}
                 aboveFeedbackSlot={practiceAboveFeedback}
@@ -3569,6 +3666,7 @@ export function PracticePage() {
             </>
           )}
         </div>
+        </SourceViewerSplitLayout>
       </div>
 
       {/* Slide-Over Filter Drawer */}
@@ -3607,6 +3705,10 @@ export function PracticePage() {
         lessonsById={packLookups.lessonsById}
         returnTo={currentReturnTo}
         returnLabel={currentReturnLabel}
+        onOpenSource={(ref) => {
+          setInfoModalOpen(false);
+          sourceViewer.openForQuestion(activeQuestionSources, ref);
+        }}
         onClose={() => setInfoModalOpen(false)}
       />
 

@@ -1422,6 +1422,16 @@
   flex-shrink: 0;
 }
 
+/* Stack navigator rail beneath active question whenever desktop inline source split is open */
+.es-sv-shell--split .ex-workspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.es-sv-shell--split .ex-workspace__rail {
+  position: static;
+  max-height: none;
+}
+
 .ex-rail-toggle-mobile {
   display: none;
 }

@@ -33,9 +33,12 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import type { PublicationStatus } from '@/core/types';
+import type { NormalizedBBox, PublicationStatus } from '@/core/types';
+import { isValidNormalizedBBox } from '@/core/engine/sourceViewer';
+import { acquireBodyScrollLock } from '@/core/utils/scrollLock';
 import { LoadingSkeleton } from './LoadingSkeleton';
 import { PublicationBadge } from './StatusBadge';
+import './sourceViewer.css';
 
 type PdfLoadingTask = ReturnType<typeof pdfjsLib.getDocument>;
 type PdfDocument = Awaited<PdfLoadingTask['promise']>;
@@ -207,32 +210,6 @@ function mapOutlineItems(items: PdfOutlineRaw, prefix = 'ol'): OutlineNode[] {
   });
 }
 
-function acquireBodyScrollLock(): () => void {
-  if (typeof document === 'undefined') return () => undefined;
-  const body = document.body;
-  const count = Number.parseInt(body.dataset.esScrollLocks ?? '0', 10) || 0;
-  if (count === 0) {
-    body.dataset.esPrevOverflow = body.style.overflow;
-    body.style.overflow = 'hidden';
-  }
-  body.dataset.esScrollLocks = String(count + 1);
-
-  let released = false;
-  return () => {
-    if (released) return;
-    released = true;
-    const current = Number.parseInt(body.dataset.esScrollLocks ?? '1', 10) || 1;
-    const next = Math.max(0, current - 1);
-    if (next === 0) {
-      body.style.overflow = body.dataset.esPrevOverflow ?? '';
-      delete body.dataset.esScrollLocks;
-      delete body.dataset.esPrevOverflow;
-    } else {
-      body.dataset.esScrollLocks = String(next);
-    }
-  };
-}
-
 /**
  * Safely replaces text inside rendered PDF.js TextLayer spans with `<mark>` highlights
  * (zero `innerHTML`, preserves original text in `dataset.esOrigText` so highlights update cleanly).
@@ -325,19 +302,31 @@ export interface PdfViewerProps {
   titleAs?: 'h1' | 'h2';
   subtitle?: string;
   initialPage?: number;
+  /** Increment to force jumping back to `initialPage` even when its numeric value is unchanged. */
+  pageJumpNonce?: number;
   onPageChange?: (page: number, total: number) => void;
+  /** Optional trustworthy normalized `[0..1]` question bounding box (never faked for page-level refs). */
+  highlightBox?: NormalizedBBox | null;
+  /** 1-based page on which `highlightBox` applies; renders only while viewing this page. */
+  highlightPage?: number;
   downloadUrl?: string;
   openNewTabUrl?: string;
   returnLabel?: string;
   /** Accessible label & tooltip for the contextual return button when visible label is shortened. */
   returnAriaLabel?: string;
   onReturn?: () => void;
+  /** Optional compact close button rendered at the trailing edge of the toolbar (for inline split pane). */
+  onClose?: () => void;
+  /** Compact chrome layout for narrow desktop split panes. */
+  compact?: boolean;
   /** Optional extra controls rendered in the compact toolbar right before fullscreen toggle. */
   toolbarExtra?: ReactNode;
   filename?: string;
   /** Displayed instead of attempting PDF fetch when publication rights restrict viewing. */
   unavailableReason?: string;
   unavailableTitle?: string;
+  /** Optional action block rendered inside the restricted/unavailable notice (e.g. local-only IndexedDB picker). */
+  unavailableAction?: ReactNode;
   publicationStatus?: PublicationStatus;
   allowDownload?: boolean;
   className?: string;
@@ -349,16 +338,22 @@ export function PdfViewer({
   titleAs = 'h2',
   subtitle,
   initialPage = 1,
+  pageJumpNonce = 0,
   onPageChange,
+  highlightBox = null,
+  highlightPage,
   downloadUrl,
   openNewTabUrl,
   returnLabel = 'Quay lại',
   returnAriaLabel,
   onReturn,
+  onClose,
+  compact = false,
   toolbarExtra,
   filename,
   unavailableReason,
   unavailableTitle = 'Tài liệu chưa mở trực tuyến',
+  unavailableAction,
   publicationStatus,
   allowDownload = true,
   className,
@@ -524,13 +519,14 @@ export function PdfViewer({
     };
   }, [isFallbackFullscreen]);
 
-  // Sync external initialPage updates (e.g. clicking a SourceLinkChip targeting another page in same doc)
+  // Sync external initialPage / explicit pageJumpNonce updates without reloading the same PDF document
   useEffect(() => {
     if (docStatus !== 'ready' || numPages <= 0) return;
     const next = clampPage(initialPage, numPages);
     setCurrentPage(next);
     setPageInput(String(next));
-  }, [initialPage, docStatus, numPages]);
+    onPageChangeRef.current?.(next, numPages);
+  }, [initialPage, pageJumpNonce, docStatus, numPages]);
 
   // Load PDF document with strict stale-async & destroy cleanup (REG-003 + REG-019)
   useEffect(() => {
@@ -1046,16 +1042,22 @@ export function PdfViewer({
   );
 
   const handleRootKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    const consumeKey = () => {
+      e.preventDefault();
+      e.stopPropagation();
+      e.nativeEvent.stopPropagation();
+    };
+
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
       if (docStatus === 'ready') {
-        e.preventDefault();
+        consumeKey();
         openSearchBar();
       }
       return;
     }
 
     if (e.key === 'Escape' && searchOpen) {
-      e.preventDefault();
+      consumeKey();
       closeSearchBar();
       return;
     }
@@ -1064,19 +1066,19 @@ export function PdfViewer({
 
     if (docStatus !== 'ready') return;
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-      e.preventDefault();
+      consumeKey();
       goToPage(currentPage - 1);
     } else if (e.key === 'ArrowRight' || e.key === 'PageDown') {
-      e.preventDefault();
+      consumeKey();
       goToPage(currentPage + 1);
     } else if (e.key === '+' || e.key === '=') {
-      e.preventDefault();
+      consumeKey();
       handleZoomIn();
     } else if (e.key === '-') {
-      e.preventDefault();
+      consumeKey();
       handleZoomOut();
     } else if (e.key === '0') {
-      e.preventDefault();
+      consumeKey();
       handleFitWidth();
     }
   };
@@ -1109,6 +1111,7 @@ export function PdfViewer({
       aria-label={`Trình xem PDF: ${title}`}
       className={[
         'es-pdf',
+        compact ? 'es-pdf--compact' : '',
         dimmed ? 'es-pdf--dimmed' : '',
         isFallbackFullscreen ? 'es-pdf--fullscreen-fallback' : '',
         isNativeFullscreen ? 'es-pdf--fullscreen-native' : '',
@@ -1329,6 +1332,18 @@ export function PdfViewer({
               )}
             </button>
           )}
+
+          {onClose && (
+            <button
+              type="button"
+              className="es-btn es-btn--ghost es-btn--sm es-btn--icon"
+              onClick={onClose}
+              aria-label="Đóng khung tài liệu gốc"
+              title="Đóng (Esc)"
+            >
+              <X size={16} strokeWidth={2} aria-hidden="true" />
+            </button>
+          )}
         </div>
       </header>
 
@@ -1446,6 +1461,7 @@ export function PdfViewer({
                 {unavailableReason ??
                   'Tài liệu này hiện chưa được mở trực tuyến. Bạn vẫn có thể ôn qua bài học và câu hỏi đã số hóa, hoặc tự thêm tệp PDF cá nhân ngay trên trình duyệt.'}
               </p>
+              {unavailableAction}
             </div>
           )}
 
@@ -1494,6 +1510,21 @@ export function PdfViewer({
           >
             <canvas ref={canvasRef} className="es-pdf__canvas" />
             <div ref={textLayerRef} className="es-pdf-text-layer" />
+            {docStatus === 'ready' &&
+              isValidNormalizedBBox(highlightBox) &&
+              (highlightPage === undefined || highlightPage === currentPage) && (
+                <div
+                  className="es-pdf__bbox-highlight"
+                  data-pdf-bbox-highlight=""
+                  aria-hidden="true"
+                  style={{
+                    left: `${highlightBox.x * 100}%`,
+                    top: `${highlightBox.y * 100}%`,
+                    width: `${highlightBox.w * 100}%`,
+                    height: `${highlightBox.h * 100}%`,
+                  }}
+                />
+              )}
             {pageRendering && docStatus === 'ready' && (
               <div className="es-pdf__rendering-pill" role="status" aria-live="polite">
                 Đang hiển thị trang {currentPage}…
