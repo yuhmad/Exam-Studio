@@ -35,7 +35,21 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <noscript>
+        <main style="max-width:720px;margin:2rem auto;padding:0 1rem;font-family:system-ui,sans-serif;line-height:1.6">
+          <h1>Exam Studio — Ôn thi cuối kỳ trắc nghiệm</h1>
+          <p>
+            Không gian ôn thi cuối kỳ độc lập, miễn phí cho IT3190, IT3180 và IT3120. Vui lòng bật
+            JavaScript để sử dụng đầy đủ ứng dụng.
+          </p>
+          <nav aria-label="Thông tin pháp lý">
+            <a href="/privacy">Chính sách quyền riêng tư</a> ·
+            <a href="/terms">Điều khoản sử dụng</a>
+          </nav>
+        </main>
+      </noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

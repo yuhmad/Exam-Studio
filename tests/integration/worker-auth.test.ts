@@ -956,6 +956,31 @@ describe('Worker Auth, Session & Routing Integration', () => {
     expect(spaRes.headers.get('Content-Type')).toContain('text/html');
     expect(await spaRes.text()).toContain('id="root"');
     expect(spaRes.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
+
+    const prodEnv = createTestEnv(harness.db, { APP_ENV: 'production' });
+    for (const legalPath of ['/privacy', '/terms']) {
+      for (const headers of [
+        { Accept: 'text/html,*/*', 'Sec-Fetch-Mode': 'navigate' },
+        { Accept: 'text/html' },
+        { Accept: '*/*', 'Sec-Fetch-Mode': 'cors' },
+        { Accept: '*/*' },
+        {} as Record<string, string>,
+      ]) {
+        const res = await handler.fetch(
+          new Request(`${TEST_ORIGIN}${legalPath}`, { method: 'GET', headers }),
+          prodEnv,
+        );
+        expect(res.status, `${legalPath} with ${JSON.stringify(headers)}`).toBe(200);
+        expect(res.headers.get('Content-Type')).toContain('text/html');
+        expect(res.headers.get('X-Robots-Tag')).toBeNull();
+        expect(res.headers.get('Cache-Control')).toBe('public, max-age=0, must-revalidate');
+      }
+      const headRes = await handler.fetch(
+        new Request(`${TEST_ORIGIN}${legalPath}`, { method: 'HEAD', headers: { Accept: 'text/html' } }),
+        prodEnv,
+      );
+      expect(headRes.status).toBe(200);
+    }
   });
 
   it('never leaks session tokens, emails, sub, code, or state in console.warn / console.error logs', async () => {

@@ -25,6 +25,12 @@ const SettingsPage = lazy(() =>
 const GuidePage = lazy(() =>
   import('@/pages/GuidePage').then((m) => ({ default: m.GuidePage })),
 );
+const PrivacyPage = lazy(() =>
+  import('@/pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })),
+);
+const TermsPage = lazy(() =>
+  import('@/pages/TermsPage').then((m) => ({ default: m.TermsPage })),
+);
 const NotFoundPage = lazy(() =>
   import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
 );
@@ -176,6 +182,26 @@ function AppRoutes() {
             <ErrorBoundary resetKeys={[location.pathname]}>
               <Suspense fallback={<RouteLoadingFallback />}>
                 <GuidePage />
+              </Suspense>
+            </ErrorBoundary>
+          }
+        />
+        <Route
+          path="privacy"
+          element={
+            <ErrorBoundary resetKeys={[location.pathname]}>
+              <Suspense fallback={<RouteLoadingFallback />}>
+                <PrivacyPage />
+              </Suspense>
+            </ErrorBoundary>
+          }
+        />
+        <Route
+          path="terms"
+          element={
+            <ErrorBoundary resetKeys={[location.pathname]}>
+              <Suspense fallback={<RouteLoadingFallback />}>
+                <TermsPage />
               </Suspense>
             </ErrorBoundary>
           }

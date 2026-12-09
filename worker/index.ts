@@ -76,6 +76,8 @@ const NON_SPA_EXACT = new Set([
   '/.assetsignore',
 ]);
 
+const PUBLIC_LEGAL_SPA_EXACT = new Set(['/privacy', '/terms', '/privacy/', '/terms/']);
+
 const NON_SPA_EXTENSION_RE =
   /\.(?:pdf|json|png|jpe?g|webp|gif|svg|ico|css|m?js|map|wasm|woff2?|ttf|eot|docx?|pptx?|xlsx?|zip|rar|txt|xml|csv|env|log)$/i;
 
@@ -210,13 +212,16 @@ export function createWorkerHandler(deps?: WorkerDeps): {
         return plainTextResponse(404, method === 'HEAD' ? '' : 'Not Found', isPreview);
       }
 
-      // Non-navigation fetches for unknown paths (except explicit HTML requests) get 404.
+      // Non-navigation fetches for unknown paths (except explicit HTML requests or public legal pages) get 404.
+      const normalizedPath = url.pathname.replace(/\/{2,}/g, '/').toLowerCase();
+      const isPublicLegalPage = PUBLIC_LEGAL_SPA_EXACT.has(normalizedPath);
       const fetchMode = (request.headers.get('Sec-Fetch-Mode') ?? '').toLowerCase();
       const accept = (request.headers.get('Accept') ?? '').toLowerCase();
-      if (fetchMode && fetchMode !== 'navigate' && !accept.includes('text/html')) {
+      if (!isPublicLegalPage && fetchMode && fetchMode !== 'navigate' && !accept.includes('text/html')) {
         return plainTextResponse(404, method === 'HEAD' ? '' : 'Not Found', isPreview);
       }
       if (
+        !isPublicLegalPage &&
         !fetchMode &&
         accept.length > 0 &&
         accept.includes('application/json') &&

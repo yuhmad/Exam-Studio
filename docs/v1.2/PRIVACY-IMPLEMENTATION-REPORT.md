@@ -58,3 +58,36 @@ Cả 7 nội dung được hiển thị trực tiếp bằng tiếng Việt tự
 - Kiểm tra rò rỉ email cá nhân / mã Cloudflare 32-hex (`rg -n '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|\b[a-f0-9]{32}\b' src/app/AccountSyncContext.tsx src/features/account docs/v1.2/PRIVACY-IMPLEMENTATION-REPORT.md`) → **CLEAN** (`0` matches).
 - `npx tsc --noEmit` → tạm bỏ qua bước kết luận cuối vì `@sync-dev` đang hoàn thiện `src/storage/syncEngine.ts`, `src/storage/migration.ts`, `src/storage/db.ts` và `src/storage/index.ts` song song (khi rà thử trước chỉnh sửa chú thích lint, mọi lỗi TS thuộc tệp của `ux-dev` chỉ đến từ các export chưa ghi vào `src/storage/index.ts`; đã đối khớp trực tiếp 100% với `src/storage/syncTypes.ts` và `src/storage/syncApi.ts` đã xuất). Sẽ sẵn sàng kiểm tra lại ngay sau khi `@sync-dev` hoàn tất nếu có yêu cầu.
 
+---
+
+## 5. Trang pháp lý công khai độc lập (`/privacy` & `/terms`) — cập nhật `2026-12-09`
+
+Để đáp ứng yêu cầu URL công khai tách biệt cho Google OAuth Consent Screen / Branding mà không yêu cầu người dùng đăng nhập hay mở trang Cài đặt, bản phát hành v1.2.0 bổ sung hai trang pháp lý tiếng Việt công khai (hiệu lực từ **`2026-12-09`**):
+
+### 5.1. Danh sách route & điểm gắn kết
+
+| Thành phần | Vị trí mã nguồn | Chi tiết |
+| --- | --- | --- |
+| Trang **Chính sách quyền riêng tư** (`/privacy`) | `src/pages/PrivacyPage.tsx` (`data-testid="privacy-page"`) | Công bố độc lập bằng tiếng Việt, nạp bất đồng bộ (lazy route). |
+| Trang **Điều khoản sử dụng** (`/terms`) | `src/pages/TermsPage.tsx` (`data-testid="terms-page"`) | Điều khoản sử dụng dịch vụ ôn thi & đồng bộ tùy chọn, nạp bất đồng bộ (lazy route). |
+| Định tuyến & helper | `src/app/App.tsx`, `src/app/routes.ts:309–310` | Khai báo helper `routes.privacy()` (`'/privacy'`) và `routes.terms()` (`'/terms'`), nối lazy route tương ứng trong `App.tsx`. |
+| Footer trang chủ | `src/pages/HomePage.tsx:406–420` | `<footer className="ov-home-footer" aria-label="Thông tin pháp lý">` kiểu editorial tối giản, hiển thị ở **cả chế độ Khách lẫn đã đăng nhập**. |
+| Liên kết chéo từ Cài đặt | `src/features/account/AccountSettingsSection.tsx:621` | Thẻ `#account-privacy` giữ nguyên 7 nội dung tóm tắt và liên kết chéo sang `/privacy` & `/terms`. |
+| Fallback không JavaScript | `index.html:39–48` | Khối `<noscript>` liệt kê trực tiếp thẻ `<a href="/privacy">` và `<a href="/terms">` cho trình duyệt tắt JS / công cụ quét metadata. |
+
+### 5.2. Tóm tắt phạm vi công bố pháp lý (đồng bộ 100% với mã nguồn)
+
+- **Ngày hiệu lực:** `2026-12-09`.
+- **Phạm vi OAuth Google:** Tối giản 3 non-sensitive scopes (`openid`, `email`, `profile`), kèm dẫn chiếu chính sách **Google API Services User Data Policy (Limited Use)** (`https://developers.google.com/terms/api-services-user-data-policy`).
+- **Dữ liệu đồng bộ đám mây:** Đúng **13 loại thực thể** trong `SYNC_ENTITY_TYPES` (cho 3 môn `IT3190`, `IT3180`, `IT3120`), chỉ lưu khi người dùng chủ động đăng nhập, trên **Cloudflare D1 đặt tại vùng `APAC`** (tài khoản vận hành đã che: `S***@icloud.com's Account (...026e)`).
+- **Dữ liệu chỉ lưu cục bộ (`LOCAL_ONLY`):** Toàn bộ `customPdfs` (binary PDF cá nhân), tiến độ đọc của PDF cá nhân (`isCustomPdf: true`) và tùy chọn hiển thị gắn thiết bị tuyệt đối chỉ nằm trong trình duyệt.
+- **Thời gian lưu giữ dữ liệu máy chủ:**
+  - Tombstone xóa bản ghi đồng bộ: **`180` ngày**.
+  - Nhật ký chống trùng lặp push (`sync_idempotency`): **`7` ngày**.
+  - Bộ đếm giới hạn tần suất (`rate_limits`): **`24` giờ**.
+  - Trạng thái OAuth PKCE tạm (`oauth_states`): **`10` phút** (single-use).
+  - Phiên đăng nhập (`sessions`, chỉ lưu SHA-256 hash): tối đa **`14` ngày** tuyệt đối / **`7` ngày** không hoạt động.
+- **Xóa tài khoản & dữ liệu đám mây:** Tự phục vụ qua `DELETE /api/account`, bắt buộc nhập xác nhận chính xác **`DELETE_MY_CLOUD_DATA`**.
+- **Kênh hỗ trợ công khai:** `https://github.com/yuhmad/Exam-Studio/issues`.
+
+

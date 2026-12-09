@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
   ArchiveRestore,
@@ -24,6 +25,7 @@ import {
   getUserInitial,
   useAccountSync,
 } from '@/app/AccountSyncContext';
+import { routes } from '@/app/routes';
 import type { SyncStatusCode } from '@/storage';
 import './account.css';
 
@@ -629,7 +631,15 @@ export function AccountSettingsSection() {
             </h2>
             <p className="es-acct-card__desc">
               Exam Studio ưu tiên lưu cục bộ, minh bạch phạm vi dữ liệu và không theo dõi hành vi
-              học tập của bạn cho mục đích quảng cáo.
+              học tập của bạn cho mục đích quảng cáo. Xem bản đầy đủ tại{' '}
+              <Link to={routes.privacy()} className="es-inline-link">
+                Chính sách quyền riêng tư
+              </Link>{' '}
+              và{' '}
+              <Link to={routes.terms()} className="es-inline-link">
+                Điều khoản sử dụng
+              </Link>
+              .
             </p>
           </div>
         </header>

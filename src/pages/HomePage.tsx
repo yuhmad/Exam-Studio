@@ -402,6 +402,28 @@ export function HomePage() {
           })}
         </section>
       </div>
+
+      <footer className="ov-home-footer" aria-label="Thông tin pháp lý">
+        <div className="ov-home-footer__inner">
+          <HomeGuardedLink
+            to={routes.privacy()}
+            className="ov-home-footer__link"
+            onNavigate={handleNavigate}
+          >
+            Chính sách quyền riêng tư
+          </HomeGuardedLink>
+          <span className="ov-home-footer__sep" aria-hidden="true">
+            ·
+          </span>
+          <HomeGuardedLink
+            to={routes.terms()}
+            className="ov-home-footer__link"
+            onNavigate={handleNavigate}
+          >
+            Điều khoản sử dụng
+          </HomeGuardedLink>
+        </div>
+      </footer>
     </div>
   );
 }
