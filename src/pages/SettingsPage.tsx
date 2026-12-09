@@ -22,6 +22,7 @@ import { useApp } from '@/app/AppContext';
 import { SUBJECT_IDS, routes } from '@/app/routes';
 import { ConfirmModal } from '@/components/ConfirmModal';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { AccountSettingsSection } from '@/features/account';
 import {
   SUBJECT_REGISTRY,
   type FontSizePreference,
@@ -778,6 +779,9 @@ export function SettingsPage() {
           Tùy chỉnh giao diện, lịch thi và quản lý dữ liệu ôn tập trên thiết bị này.
         </p>
       </header>
+
+      {/* 0. Account, Cloud Sync & Privacy */}
+      <AccountSettingsSection />
 
       {/* 1. Appearance */}
       <section className="es-doc-section" aria-labelledby="set-appearance-title">

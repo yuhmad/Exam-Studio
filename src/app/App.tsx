@@ -10,6 +10,7 @@ import {
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import { ToastProvider } from '@/components/Toast';
+import { AccountSyncProvider, useAccountSync } from './AccountSyncContext';
 import { AppProvider } from './AppContext';
 import { Layout } from './Layout';
 import { parseSubjectId } from './routes';
@@ -23,6 +24,12 @@ const SettingsPage = lazy(() =>
 );
 const GuidePage = lazy(() =>
   import('@/pages/GuidePage').then((m) => ({ default: m.GuidePage })),
+);
+const PrivacyPage = lazy(() =>
+  import('@/pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })),
+);
+const TermsPage = lazy(() =>
+  import('@/pages/TermsPage').then((m) => ({ default: m.TermsPage })),
 );
 const NotFoundPage = lazy(() =>
   import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
@@ -144,9 +151,10 @@ function SubjectRouteGuard() {
 
 function AppRoutes() {
   const location = useLocation();
+  const { storageNamespace } = useAccountSync();
 
   return (
-    <Routes>
+    <Routes key={storageNamespace}>
       <Route element={<Layout />}>
         <Route
           index
@@ -174,6 +182,26 @@ function AppRoutes() {
             <ErrorBoundary resetKeys={[location.pathname]}>
               <Suspense fallback={<RouteLoadingFallback />}>
                 <GuidePage />
+              </Suspense>
+            </ErrorBoundary>
+          }
+        />
+        <Route
+          path="privacy"
+          element={
+            <ErrorBoundary resetKeys={[location.pathname]}>
+              <Suspense fallback={<RouteLoadingFallback />}>
+                <PrivacyPage />
+              </Suspense>
+            </ErrorBoundary>
+          }
+        />
+        <Route
+          path="terms"
+          element={
+            <ErrorBoundary resetKeys={[location.pathname]}>
+              <Suspense fallback={<RouteLoadingFallback />}>
+                <TermsPage />
               </Suspense>
             </ErrorBoundary>
           }
@@ -222,7 +250,9 @@ export function App() {
       <BrowserRouter>
         <ToastProvider>
           <AppProvider>
-            <AppRoutes />
+            <AccountSyncProvider>
+              <AppRoutes />
+            </AccountSyncProvider>
           </AppProvider>
         </ToastProvider>
       </BrowserRouter>

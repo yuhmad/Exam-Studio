@@ -306,6 +306,8 @@ export const routes = {
   home: (): string => '/',
   settings: (): string => '/settings',
   guide: (): string => '/guide',
+  privacy: (): string => '/privacy',
+  terms: (): string => '/terms',
 
   subject: (subjectId: SubjectId): string => `/subject/${subjectId}`,
 

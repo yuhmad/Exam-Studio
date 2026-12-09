@@ -12,6 +12,7 @@ import { useApp } from '@/app/AppContext';
 import { ExamStudioMonogram } from '@/app/Layout';
 import { SUBJECT_IDS, routes } from '@/app/routes';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { AccountMenu } from '@/features/account';
 import {
   SUBJECT_REGISTRY,
   type ExamAttemptRecord,
@@ -270,6 +271,12 @@ export function HomePage() {
               includeSystem={false}
               size="sm"
             />
+            <AccountMenu
+              variant="icon"
+              align="right"
+              placement="bottom"
+              onNavigate={handleNavigate}
+            />
           </nav>
         </div>
       </header>
@@ -395,6 +402,28 @@ export function HomePage() {
           })}
         </section>
       </div>
+
+      <footer className="ov-home-footer" aria-label="Thông tin pháp lý">
+        <div className="ov-home-footer__inner">
+          <HomeGuardedLink
+            to={routes.privacy()}
+            className="ov-home-footer__link"
+            onNavigate={handleNavigate}
+          >
+            Chính sách quyền riêng tư
+          </HomeGuardedLink>
+          <span className="ov-home-footer__sep" aria-hidden="true">
+            ·
+          </span>
+          <HomeGuardedLink
+            to={routes.terms()}
+            className="ov-home-footer__link"
+            onNavigate={handleNavigate}
+          >
+            Điều khoản sử dụng
+          </HomeGuardedLink>
+        </div>
+      </footer>
     </div>
   );
 }

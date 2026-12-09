@@ -48,6 +48,26 @@ export default tseslint.config(
     },
   },
   {
+    files: ['worker/**/*.ts', 'shared/**/*.ts'],
+    languageOptions: {
+      ecmaVersion: 2023,
+      globals: {
+        ...globals.worker,
+      },
+    },
+    rules: {
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' },
+      ],
+      '@typescript-eslint/consistent-type-imports': [
+        'warn',
+        { prefer: 'type-imports', fixStyle: 'inline-type-imports' },
+      ],
+      'no-console': ['warn', { allow: ['warn', 'error'] }],
+    },
+  },
+  {
     files: [
       '*.config.{ts,js,mjs}',
       'scripts/**/*.{ts,js,mjs}',

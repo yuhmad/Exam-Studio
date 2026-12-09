@@ -1,7 +1,8 @@
 {
-  // Cloudflare Workers Static Assets configuration for Exam Studio v1.1.0
-  // Uses Workers Static Assets + minimal non-asset fallback Worker (`worker/index.ts`).
+  // Cloudflare Workers Static Assets + D1 Cloud Sync configuration for Exam Studio v1.2.0
+  // Uses Workers Static Assets + Worker router (`worker/index.ts`, `not_found_handling: "none"`).
   // Matched static files in `./dist` bypass the Worker completely (0 invocations, free/unmetered).
+  // `/api/*` routes directly to the authenticated Google OIDC + Cloudflare D1 sync backend.
   // Unmatched `/materials/*`, `/packs/*`, `/figures/*`, `/assets/*`, `/local-materials/*` paths
   // return strict non-HTML 404 (even on direct `Sec-Fetch-Mode: navigate` browser visits).
   // Do NOT use Cloudflare Pages presets for new projects or mix `cf` CLI with `wrangler`.
@@ -14,6 +15,20 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "exam-studio-sync-db",
+      "database_id": "586430f9-fa3a-49a6-b1cc-8c5d0916e0b5",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APP_ENV": "production",
+    "SESSION_TTL_DAYS": "14",
+    "SESSION_IDLE_DAYS": "7",
+    "TOMBSTONE_RETENTION_DAYS": "180"
   },
   "observability": {
     "enabled": true,

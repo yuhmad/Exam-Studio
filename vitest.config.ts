@@ -10,6 +10,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),
+      '@shared': path.resolve(__dirname, 'shared'),
     },
   },
   test: {
@@ -19,6 +20,7 @@ export default defineConfig({
     include: [
       'src/**/*.{test,spec}.{ts,tsx}',
       'tests/unit/**/*.{test,spec}.{ts,tsx}',
+      'tests/integration/**/*.{test,spec}.{ts,tsx}',
     ],
     exclude: [
       'node_modules/**',
@@ -31,11 +33,7 @@ export default defineConfig({
     ],
     // Bound worker count to stay friendly to 16 GiB RAM machines (Apple M1 Pro)
     pool: 'forks',
-    poolOptions: {
-      forks: {
-        maxForks: 2,
-      },
-    },
+    maxWorkers: 2,
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html', 'json-summary'],
