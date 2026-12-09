@@ -1,0 +1,70 @@
+# Worker Log: se-m75-1 (Swarm B — it3180-mat-075 Slice 1/3)
+GeneratedAt: 2026-12-09T10:15:00Z
+Worktree: /Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm (branch: feature/content-completion)
+Main repo: READ-ONLY untouched
+
+## Scope & Files Written
+- `.work/swarm-b/patches/se-m75-1/source-extraction.json` (492,663 bytes, UTF-8 NFC)
+  - `newQuestions`: 66 (`#2–#67` -> `it3180-q-m75v11-001..066`, PDF pages 2–30)
+  - `newQuestionEvidence`: 66 entries matching every new question
+  - `materialDispositions`: 1 canonical entry for `it3180-mat-075` (88p, 198 raw items = 197 MCQs extracted across `se-m75-1/2/3` + `#1` E-Learning essay p.1–2 excluded; `disposition: "FULLY_PROCESSED"`, `recommendedLedgerStatus: "EXTRACTED"`, `hasAnswers: "NONE"`, PII `CLEAN` / 0 hits, `publicationStatus: "PENDING_OWNER_REVIEW"`)
+  - `examUpdates`: 1 canonical `CREATE` entry for `it3180-exam-20252-review197` (`SAMPLE_EXAM`, `COMPLETE`, `expectedQuestionCount: 197`, `actualQuestionCount: 197`, `answerKeyStatus: "NO_KEY"`, `durationMinutes: 200`, `durationIsEstimated: true`, full `questionOrder: it3180-q-m75v11-001..197`)
+  - `existingQuestionRefAdditions`: []
+  - `newFigures`: []
+- `logs/workers/se-m75-1.log` (this file)
+- Scratch build/check scripts stored outside repo in agent scratch directory.
+
+## Counts & Verification Split
+- Total new questions: 66 (`single_choice`, 5 options `opt-a..opt-e`, `sourceType: "ORIGINAL_OTHER_SOURCE"`, `sourceRefs[0].evidenceType: "EXAM_PAPER"`, `originalExamRefs[0]: {"examId": "it3180-exam-20252-review197", "questionNumber": "1".."66"}`, `contentVersion: "1.1.0"`, `answerContractVersion: 1`)
+- Status: 61 `VERIFIED` / 5 `PROVISIONAL` / 0 `CONFLICTING` / 0 `UNVERIFIED`
+- Answer basis: 51 `LECTURER_SLIDE_PROOF`, 10 `TEXTBOOK_OR_MATH_PROOF` (incl. 2 `scriptVerified: true`: `it3180-q-m75v11-052` [#53], `it3180-q-m75v11-057` [#58]), 5 `INDEPENDENT_SOLVE`
+- Chapters: `ch-02: 8`, `ch-03: 4`, `ch-04: 6`, `ch-05: 7`, `ch-06: 13`, `ch-07: 16`, `ch-08: 8`, `ch-09: 4`
+- 5 `PROVISIONAL` items (honest, no official key on blank MS Forms):
+  1. `it3180-q-m75v11-010` (`#11`, p.5–6, `opt-a`): Incremental redesign checkout in iter 3 w/ reprioritization vs halting iter 3 (management prioritization nuance; ref `mat-009` p.13, `mat-010` p.7).
+  2. `it3180-q-m75v11-043` (`#44`, p.20, `opt-a`): `Scope Creep` (standard PMBOK/SE term, absent from `mat-001..059`) vs related underlying `Requirement Dilemma` (`mat-023` p.7, p.10).
+  3. `it3180-q-m75v11-045` (`#46`, p.21, `opt-e`): AI/GitHub Copilot code traceability policy (follows `mat-019` p.12 / `mat-020` p.7 SCM principles; AI tooling not verbatim in slides).
+  4. `it3180-q-m75v11-055` (`#56`, p.25, `opt-e`): Destructive `Xóa` button adjacent/same style as `Lưu` (Nielsen #5 error prevention; related to `mat-036` p.9, not verbatim in slides).
+  5. `it3180-q-m75v11-060` (`#61`, p.27, `opt-a`): Requirements elicitation for new v2.0 feature excluded per SDLC maintenance scope in `mat-007` p.14 (`opt-b..e` match verbatim), kept `PROVISIONAL` due to broader perfective maintenance note in `mat-051` p.9.
+- `disableOptionShuffle: true`: `it3180-q-m75v11-066` (`#67`, `opt-b`: "Tất cả").
+
+## Raw PDF Visual Checks & Key OCR Recoveries
+- Visually inspected raw PDF `it3180-mat-075` pages: `[1, 4, 5, 10, 13, 14, 15, 16, 21, 23, 24, 26, 27, 30]` (0 answer ticks, 0 selected radio buttons, 0 PII).
+- Recovered 3 single-word wrapped option tails dropped by Apple Vision OCR:
+  - `#27` (`m75v11-026`) p.13 `opt-d`: `phạm vi dự` -> `phạm vi dự án`
+  - `#29` (`m75v11-028`) p.13 `opt-a`: `sprint tiếp` -> `sprint tiếp theo`
+  - `#61` (`m75v11-060`) p.27 `opt-b`: `phản hồi UX từ người` -> `phản hồi UX từ người dùng`
+- Fixed structural/code/symbol OCR issues verified against raw PDF:
+  - `#7` (`m75v11-006`) p.4: formatted fenced `java` snippet, `da hình` -> `đa hình`
+  - `#20` (`m75v11-019`) p.10: stripped radio glyph `O ` from `Avoid`, `Accept`
+  - `#22` (`m75v11-021`) p.10: restored vertical `|` connectors in fenced `text` diagram
+  - `#33` (`m75v11-032`) p.15: stripped radio glyph `O ` from `Modularity`
+  - `#34` (`m75v11-033`) p.16: `MYSOL` -> `MySQL`
+  - `#36` (`m75v11-035`) p.16: `Undergraduatestuden`/`GraduateStuden` -> `UndergraduateStudent`/`GraduateStudent` + tree diagram
+  - `#46` (`m75v11-045`) p.21: `Al` -> `AI` (stem, `opt-b`, `opt-d`)
+  - `#52` (`m75v11-051`) p.23: `Main0`/`InventoryModule0` -> `Main()`/`InventoryModule()` + tree diagram
+  - `#53` (`m75v11-052`) p.23–24: `calculate(int x, int y) (` -> `calculate(int x, int y) {` + fenced `c` block
+  - `#58` (`m75v11-057`) p.26: `ký tụn` -> `ký tự`, `thay thể` -> `thay thế`
+  - `#60` (`m75v11-059`) p.27: stripped radio glyph `O ` from `FTP Repository`
+  - `#67` (`m75v11-066`) p.30: `Chi source code` -> `Chỉ source code`, `Chỉ 1,2 và 3` -> `Chỉ 1, 2 và 3`
+  - Plus minor Vietnamese diacritic typo fixes documented in `newQuestionEvidence[<id>].ocrFixesApplied`.
+
+## Verification Commands & Output
+1. Python build + math witness checks (`build_slice1.py`): exit 0
+   - `#53` (`m75v11-052`): exhaustive Python trace confirms 3 mutually exclusive assignment statements (`S4: x+y`, `S5: x-y`, `S6: -x`), min statement coverage = `3`, witness `{(2,3)->5, (2,-1)->3, (-2,3)->2}` covers 7/7 statements.
+   - `#58` (`m75v11-057`): `len("ABC1234!") == 8` (valid), `isalnum() == False` (contains `'!'`).
+2. `check_patch.py .work/swarm-b/patches/se-m75-1/source-extraction.json --strict --json`:
+   - `ERROR=131, WARN=0, INFO=0, katexTested=19`
+   - All 131 errors are strictly expected cross-slice `BROKEN_QUESTION_REF` on `examUpdates[0].questionOrder[66..196]` (`it3180-q-m75v11-067..197`, authored by `se-m75-2` and `se-m75-3`). `non_cross=0`.
+3. `check_patch.py <scratch/slice1_standalone_check.json> --strict` (`questionOrder` sliced to `001..066`):
+   - `PASS — ERROR=0 WARN=0 INFO=0 | katexTested=19`
+4. `npx --no-install tsx` Zod validation (`QuestionSchema` + `OriginalExamSchema`):
+   - `ZOD PASS: 66 questions + 1 OriginalExam (order=197)`
+5. Secondary hygiene/faithfulness checks:
+   - UTF-8 NFC exact match: `True`
+   - Min stem similarity vs `mat075-parsed.json`: `0.949` (`it3180-q-m75v11-035`)
+   - Min option similarity vs `mat075-parsed.json`: `0.833` (`it3180-q-m75v11-019.opt-c`, stripped `'O '`)
+   - Min `SLIDE` `primarySource.quote` normalized token recall across 61 `VERIFIED` slides: `0.895`
+   - `letter_hits=0`, `id_leak=0`, `h1_leaks(>=20 chars)=0`, max duplicate summary/reasoning/takeaway = `1/1/1`, min char lengths = `139/293/96`, PII = `0`.
+
+## Blockers
+- None. Awaiting independent review from `@reviewer-se-m75`.

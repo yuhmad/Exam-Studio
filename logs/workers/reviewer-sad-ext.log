@@ -1,0 +1,37 @@
+# Worker Log — reviewer-sad-ext (Wave B6 Independent Review: IT3120 mat-029)
+- Timestamp: 2026-12-09T10:07:30Z
+- Scope: `it3120-q-m29v11-001..113` (113 new MCQs from `it3120-mat-029`) in `.work/swarm-b/patches/sad-extractor/source-extraction.json` (initial ref #55 sha `d9ed68bff403`; Round 2 ref #70 sha `abd416b80d18`, canonical `m29v11` slice+evidence sha `3f021824d942` untouched).
+- Non-`mat-029` scope (28 `m20v11-*`, 38 `materialDispositions`, 4 `examUpdates`, 49 `existingQuestionRefAdditions`) intentionally NOT duplicated (owned by `reviewer-sad`).
+
+## Exclusive Files Written
+- `.work/swarm-b/reviews/review-sad-extractor-m29.json` (94,491 bytes, `overallStatus: "APPROVED"`, 113/113 per-item verdicts)
+- `logs/workers/reviewer-sad-ext.log` (this file)
+
+## Commands & Checks Executed
+1. `/opt/anaconda3/bin/python3 .work/swarm-b/scripts/check_patch.py --strict .work/swarm-b/patches/sad-extractor/source-extraction.json`
+   - PASS (`ERROR=0 WARN=0 INFO=0`, `katexTested=0`, `newQuestions=141` [`116V/21P/4C/0U`]) — verified on both `d9ed68bff403` and `abd416b80d18`.
+2. Direct PyMuPDF (`fitz`) inspection of raw read-only `it3120-mat-029` PDF (16 pages, 163 `#ffff00` highlight rects, 0 other color fills, 11 embedded images):
+   - Confirmed 160 total Qs = 46 baseline `gk242-*` + 1 exact intra-material dup (`D2-Q2` p.5 merged as 2nd `sourceRef` on `it3120-q-m29v11-001` `D1-Q2` p.1) + 113 new (`candidate-audit.json` matches `113 NEW_EXTRACTED / 46 ALREADY_LINKED / 1 INTRA_MATERIAL_DUPLICATE`).
+   - Confirmed typo header `Q25D:` on p.6 (`m29v11-047`), cross-page stem `D3-Q21` p.10–11 (`m29v11-072`, red text `#ee0000`, unhighlighted), duplicate 8th option label `'E. Tất cả đều sai'` → `'H. Tất cả đều sai'` on `D4-Q29` p.15 (`m29v11-107`), and single intentional stem typo normalization `'mới quan hệ'` → `'mối quan hệ'` on `D4-Q13` p.15 (`m29v11-095`). All other 112 stems and all option strings match raw PDF verbatim.
+   - Exact rect-clip (`page.get_text("text", clip=yr)`) `#ffff00` yellow highlight cross-check across all 16 pages: 113/113 match `yellowHighlightLabel` (110 highlighted: 107 match key, 3 `CONFLICTING` [`m29v11-010` HL=B, `086` HL=F, `112` HL=F]; 3 unhighlighted: `m29v11-072` `CONFLICTING`, `081` `PROVISIONAL` `opt-d`, `106` `VERIFIED` `opt-d`). Note on `m29v11-068` (`D3-Q17` p.10): 3-line yellow clip captures full `opt-a` (`A. Lớp Cash không thể truyền / thông điệp trực tiếp đến Person / được`) with adjacent line descender `g` grazing the 3rd rect edge.
+   - Embedded image check (11/11 accounted for): 4 exam header logos (p.1,5,9,14), 4 non-`m29v11` diagram Qs (`D2-Q38` p.8, `D3-Q15` p.10, `D3-Q33` p.12, `D4-Q34` p.16), 3 `m29v11` diagram Qs (`068` p.10, `072` p.11, `086` p.14). 0 missing `figureRefs`.
+3. Direct visual 1:1 inspection (`read_file`) + Pillow dimension verification of all 3 diagram PNGs:
+   - `public/figures/it3120/it3120-fig-m29-p10-02.png` (`m29v11-068` `D3-Q17`): clean RGB, 0 answer markings, 0 PII, disk `724x342` (non-blocking ref `738x349`). `Cash` only subclasses `Product` with no path to `Person` → `opt-a` `VERIFIED`.
+   - `public/figures/it3120/it3120-fig-m29-p11-01.png` (`m29v11-072` `D3-Q21`): clean, 0 answer markings, 0 PII, disk `680x368` == ref `680x368`. Simplified UML metamodel vs `NamedElement::name [0..1]` → `CONFLICTING`.
+   - `public/figures/it3120/it3120-fig-m29-p14-01.png` (`m29v11-086` `D4-Q1`): clean, 0 answer markings, 0 PII, disk `438x266` (non-blocking ref `441x273`). `Seat` only has `Size, Number, Position` while B/C/D/E are true on diagram vs raw HL=F `'Tất cả đều sai'` → `CONFLICTING`.
+4. Full 113/113 content & slide-grounding audit against cached read-only HUST IT3120 slide texts (`.work/it3120/texts/`):
+   - 95/95 `VERIFIED` (100.0%) independently solved and confirmed against cited slide pages (0 null/OOB `pdfPage`, 0 low keyword-overlap `<0.25`, full slide text re-read for 22 key pages incl. `mat-006:p19/23`, `mat-007:p25`, `mat-009:p7/14/15`, `mat-010:p5/16/23`, `mat-012:p22/36/45`, `mat-005:p5/7/8/24/27/29/30/40/41`).
+   - 14/14 `PROVISIONAL` (`003, 012, 018, 025, 027, 036, 056, 074, 075, 081, 085, 096, 098, 113`) reviewed — accurate best guesses, appropriately conservative.
+   - 4/4 `CONFLICTING` (`010, 072, 086, 112`) reviewed — `correctOptionIds: []`, `basis: "CONFLICTING_SOURCES"`, `competingAnswers.length == 2`, genuinely conflicting.
+5. Invariant & hygiene checks across `m29v11-001..113`:
+   - `originalExamRefs: []` (113/113), `sourceType: "ORIGINAL_OTHER_SOURCE"` (113/113), `questionType: "single_choice"` (113/113).
+   - `disableOptionShuffle: true` on 24/24 required items (`m29v11-007` + all 23 multi-option `>4` Qs incl. `D3-Q37`, `D4-Q1/4/7/8/13/15/17/18/25/29/32/35/38/39/40`); 0 missed letter/position refs.
+   - 0 student-facing hardcoded option letters across `explanation.*`, `optionExplanations.*`, and `hints.*`.
+   - 113/113 unique `correctReasoning` (314–850 chars); 100% `optionExplanations` coverage (min 50 chars); hint levels `[1,2,3]`; 0 true Hint-1 leaks (minor non-blocking note on `m29v11-111` Vietnamese translation cue `'chữ ký'`).
+   - Valid baseline taxonomy (`chapterId`, `topicId`, `relatedLessonIds`); sequential `opt-a..opt-h` / `A..H`; 0 baseline/cross-slice/intra duplicates (high stem-Jaccard pairs manually verified distinct).
+   - Pure UTF-8 NFC; 0 zero-width/control chars; 0 PII/MSSV/email/phone/URL hits in both slice and output review JSON.
+   - Verified `integrate_swarm_b.extract_review_verdicts()` parses 113/113 `APPROVED` verdicts covering 95/95 new `VERIFIED` IDs.
+
+## Result
+- **APPROVED (113/113): 95V / 14P / 4C / 0U** — 0 bounces, 0 downgrades, 0 blockers, 0 helpers spawned.
+- Non-blocking notes recorded in `review-sad-extractor-m29.json` (`figureRefs` raw-vs-trimmed px offsets on `068` & `086`, backtick stereotypes on `068` confirmed supported by `<MathText>`, raw diagram diamond placement on `068`, optional `TEXTBOOK_OR_MATH_PROOF` basis nuance on `048` & `111`, mildly strong Hint-1 cue on `111`).

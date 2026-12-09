@@ -425,8 +425,8 @@
       },
       {
         "materialId": "it3180-mat-001",
-        "pdfPage": 5,
-        "section": "Pr01: Tài liệu trong quy trình phần mềm",
+        "pdfPage": 13,
+        "section": "Pr01: Hướng dẫn tài liệu cần thiết (SRS, SDD, tr. 13–15)",
         "evidenceType": "SLIDE"
       }
     ],
@@ -435,7 +435,7 @@
       "topicId": "it3180-tp-software-lifecycle"
     },
     "estimatedMinutes": 25,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3180-les-03-process-models",
@@ -587,7 +587,7 @@
         "id": "it3180-fig-m64-p56-01",
         "src": "/figures/it3180/it3180-fig-m64-p56-01.png",
         "alt": "Sơ đồ mô hình chế thử bỏ đi (Throwaway Prototyping) trong quiz LMS IT3180",
-        "caption": "Hình minh họa quy trình chế thử (đối chiếu đường nhánh xây dựng bản mẫu vs phát triển hệ thống chính thức — `it3180-mat-064`, tr. 56).",
+        "caption": "Hình minh họa quy trình chế thử (đối chiếu đường nhánh xây dựng bản mẫu với phát triển hệ thống chính thức — Quiz LMS).",
         "kind": "ILLUSTRATION",
         "isDerivative": false,
         "hasOriginalAnswerMarkings": false,
@@ -604,7 +604,7 @@
         "id": "it3180-fig-m63-p14-01",
         "src": "/figures/it3180/it3180-fig-m63-p14-01.png",
         "alt": "Sơ đồ mô hình chế thử tiến hóa (Evolutionary Prototyping)",
-        "caption": "Hình minh họa vòng lặp tinh chỉnh bản mẫu trong bài kiểm tra LMS (`it3180-mat-063`, tr. 14).",
+        "caption": "Hình minh họa vòng lặp tinh chỉnh bản mẫu trong bài kiểm tra trắc nghiệm.",
         "kind": "ILLUSTRATION",
         "isDerivative": false,
         "hasOriginalAnswerMarkings": false,
@@ -676,7 +676,7 @@
       "topicId": "it3180-tp-process-models"
     },
     "estimatedMinutes": 35,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3180-les-04-agile-principles",
@@ -815,7 +815,7 @@
     ],
     "selfCheckQuestionIds": [
       "it3180-q-m67-008",
-      "it3180-q-m67-017",
+      "it3180-q-m76-014",
       "it3180-q-m82-004"
     ],
     "sourceRefs": [
@@ -849,7 +849,7 @@
       "topicId": "it3180-tp-agile-principles"
     },
     "estimatedMinutes": 25,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3180-les-05-scrum-process",
@@ -1132,7 +1132,7 @@
             "unit": "man-day"
           }
         ],
-        "conditions": "Hệ số minh họa trực tiếp từ bảng ước lượng trong slide C4.3 tr. 20 (`it3180-mat-017`)."
+        "conditions": "Hệ số minh họa trực tiếp từ bảng ước lượng trong slide `C4.3` tr. 20."
       },
       {
         "name": "Lượt xuôi – Lượt ngược & Độ dự trữ CPM (đánh số ngày từ 1)",
@@ -1178,7 +1178,7 @@
         "title": "Bẫy rút ngắn tác vụ trên mạng PERT/CPM",
         "context": "Dự án có 2 nhánh song song: nhánh 1 dài 20 ngày, nhánh 2 dài 18 ngày. Nếu rút ngắn 5 ngày ở một tác vụ thuộc nhánh 1 thì tổng thời gian dự án giảm bao nhiêu ngày?",
         "analysis": "Nhánh 1 giảm từ $20 \\to 15$ ngày, nhưng nhánh 2 vẫn dài $18$ ngày và trở thành **đường găng mới**! Do đó tổng thời gian chỉ giảm từ $20 \\to 18$, tức **giảm 2 ngày** (chứ không phải 5 ngày!).",
-        "takeaway": "Dạng câu hỏi rất hay gặp trong `quiz cô Mai Anh` (p.13) và đề `20252` (`m80-p05-01`). Luôn tính lại MỌI đường đi sau khi rút ngắn!"
+        "takeaway": "Dạng câu hỏi rất hay gặp trong quiz ôn tập và đề mẫu `20252`. Luôn tính lại MỌI đường đi sau khi rút ngắn!"
       }
     ],
     "workedCalculations": [
@@ -1192,7 +1192,7 @@
           "Lượt ngược ($LF = \\min(LS_{\\text{sau}}) - 1,\\; LS = LF - d + 1$): `I:[37,40] (Slack=0)`, `J:[36,40] (Slack=1)`, `H:[32,36] (Slack=0)`, `G:[27,35] (Slack=1)`, `F:[20,26] (Slack=1)`, `E:[22,31] (Slack=3)`, `D:[20,31] (Slack=0)`, `C:[14,19] (Slack=1)`, `B:[13,19] (Slack=0)`, `A:[1,12] (Slack=0)`."
         ],
         "result": "Thời gian hoàn thành tối thiểu **$40$ ngày**; Đường găng: **$A \\to B \\to D \\to H \\to I$** (các tác vụ có $\\text{Slack} = 0$).",
-        "note": "Lưu ý: trên hình vẽ slide C4.3 tr. 23 ô H ghi `6` trong khi bảng ghi `5`. Nếu dùng $H=6$ thì tổng thời gian là $12+7+12+6+4 = 41$ ngày, đường găng vẫn là $A \\to B \\to D \\to H \\to I$. Đã kiểm chứng bằng Python."
+        "note": "Lưu ý: trên slide `C4.3` tr. 23–24, **Bảng 4.1** và kết quả tính lượt xuôi `[32, 36]` sử dụng `H = 5` ngày (ô hình minh họa `Hình 4.1` in nhầm nhãn `6`)."
       },
       {
         "title": "Tính nhanh ngày công chức năng (Slide C4.3 tr. 20) & PERT 3 điểm",
@@ -1247,7 +1247,7 @@
         "id": "it3180-fig-m80-p05-01",
         "src": "/figures/it3180/it3180-fig-m80-p05-01.png",
         "alt": "Mạng công việc PERT/CPM trong đề mẫu IT3180 kỳ 20252",
-        "caption": "Ví dụ sơ đồ mạng công việc tính đường găng từ đề mẫu `20252` (`it3180-mat-080`, tr. 5).",
+        "caption": "Ví dụ sơ đồ mạng công việc tính đường găng từ đề mẫu `20252`.",
         "kind": "CHART",
         "isDerivative": false,
         "hasOriginalAnswerMarkings": false,
@@ -1264,7 +1264,7 @@
         "id": "it3180-fig-m76-p03-01",
         "src": "/figures/it3180/it3180-fig-m76-p03-01.png",
         "alt": "Sơ đồ WBS / mạng công việc trong đề ôn tập IT4082E",
-        "caption": "Minh họa cấu trúc/mạng lập kế hoạch dự án (`it3180-mat-076`, tr. 3).",
+        "caption": "Minh họa cấu trúc và mạng lập kế hoạch dự án.",
         "kind": "CHART",
         "isDerivative": false,
         "hasOriginalAnswerMarkings": false,
@@ -1284,7 +1284,7 @@
       "Nhầm mức **Work Package** nằm ở đỉnh WBS (sai — nó nằm ở **mức thấp nhất / Lowest level**!)."
     ],
     "mcqTraps": [
-      "Đề hỏi *'Work Package nằm ở mức nào của WBS?'* → **Mức thấp nhất (*Lowest*)** (`it3180-mat-076` tr. 3).",
+      "Đề hỏi *'Work Package nằm ở mức nào của WBS?'* → **Mức thấp nhất (*Lowest*)**.",
       "Đề hỏi *'Theo dõi sai lệch tiến độ và kiểm soát thay đổi thuộc nhóm quy trình nào?'* → **Giám sát & Kiểm soát (*Monitoring & Controlling*)** (đề mẫu `20252` tr. 2!).",
       "Nếu đề tăng độ dài 1 tác vụ ngoài đường găng thêm $\\Delta t \\le \\text{Slack}$ → tổng thời gian dự án **KHÔNG đổi**."
     ],
@@ -1330,7 +1330,7 @@
       "topicId": "it3180-tp-project-planning"
     },
     "estimatedMinutes": 40,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3180-les-07-risk-management",
@@ -1533,7 +1533,7 @@
       },
       {
         "term": "Branching & Merging",
-        "definition": "**Branching** (phân nhánh): tách luồng phát triển độc lập từ một phiên bản (vd. từ `1.2` tách `1.3` và `2.0` — `it3180-fig-m64-p99-01`). **Merging** (hợp nhất): gộp thay đổi từ nhánh này sang nhánh khác (có thể phát sinh *merge conflict* nếu cùng sửa một dòng)."
+        "definition": "**Branching** (phân nhánh): tách luồng phát triển độc lập từ một phiên bản (vd. từ `1.2` tách `1.3` và `2.0`). **Merging** (hợp nhất): gộp thay đổi từ nhánh này sang nhánh khác (có thể phát sinh *merge conflict* nếu cùng sửa một dòng)."
       },
       {
         "term": "HEAD (trong Git)",
@@ -1656,6 +1656,11 @@
             "`git branch` / `git merge`",
             "Tạo/liệt kê nhánh / hợp nhất nhánh khác vào nhánh hiện tại",
             "Conflict xảy ra khi 2 nhánh sửa cùng vùng dòng"
+          ],
+          [
+            "`git checkout <branch>` / `git switch <branch>`",
+            "Chuyển sang nhánh `<branch>` (thêm `-b` hoặc `-c` để tạo mới và chuyển ngay)",
+            "Câu tự kiểm tra hay hỏi `git checkout <tên-nhánh>` để chuyển nhánh làm việc"
           ]
         ]
       }
@@ -1665,7 +1670,7 @@
         "id": "it3180-fig-m64-p97-01",
         "src": "/figures/it3180/it3180-fig-m64-p97-01.png",
         "alt": "Minh họa kiến trúc hệ thống quản lý phiên bản trong quiz C5",
-        "caption": "Sơ đồ phân biệt kiến trúc hệ thống quản lý phiên bản (`it3180-mat-064`, tr. 97).",
+        "caption": "Sơ đồ phân biệt kiến trúc hệ thống quản lý phiên bản (Quiz LMS).",
         "kind": "ILLUSTRATION",
         "isDerivative": false,
         "hasOriginalAnswerMarkings": false,
@@ -1682,7 +1687,7 @@
         "id": "it3180-fig-m64-p99-01",
         "src": "/figures/it3180/it3180-fig-m64-p99-01.png",
         "alt": "Cây phiên bản phân nhánh từ 1.2 thành 1.3 và 2.0",
-        "caption": "Minh họa thao tác phân nhánh (*branching*) và tiến hóa phiên bản (`it3180-mat-064`, tr. 99).",
+        "caption": "Minh họa thao tác phân nhánh (*branching*) và tiến hóa phiên bản (Quiz LMS).",
         "kind": "ILLUSTRATION",
         "isDerivative": false,
         "hasOriginalAnswerMarkings": false,
@@ -1759,7 +1764,7 @@
       "chapterId": "it3180-ch-05"
     },
     "estimatedMinutes": 40,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3180-les-09-requirements-engineering",
@@ -1816,7 +1821,7 @@
     "formulas": [],
     "examples": [
       {
-        "title": "Phân loại nhanh FR vs NFR trong đề cuối kỳ 20221 (`it3180-mat-067`)",
+        "title": "Phân loại nhanh FR vs NFR trong đề cuối kỳ 20221",
         "context": "Cho 4 phương án: (a) Khả năng bảo trì được; (b) Tính khả chuyển của hệ thống; (c) Tính đúng đắn của hệ thống; (d) Không lựa chọn nào đúng. Đâu là yêu cầu **chức năng**?",
         "analysis": "Cả bảo trì (*maintainability*), khả chuyển (*portability*) và đúng đắn (*correctness*) đều là **thuộc tính chất lượng (yêu cầu phi chức năng — NFR)**! Không có phương án nào mô tả dịch vụ/chức năng cụ thể.",
         "takeaway": "Đáp án đúng là **Không lựa chọn nào đúng** — bẫy kinh điển của `IT3180`!"
@@ -1897,7 +1902,7 @@
       "Nhầm **Requirements Verification** (đúng chuẩn tài liệu SRS?) với **Requirements Validation** (đúng ý khách hàng thực sự cần?)."
     ],
     "mcqTraps": [
-      "Câu hỏi `quiz 100 câu` (`071` p.2): *'Phát biểu nào KHÔNG đúng về kỹ nghệ yêu cầu?'* → Cẩn thận 2 phát biểu sai thường gặp: *'Yêu cầu luôn thống nhất'* và *'Yêu cầu luôn được biết chính xác từ đầu'*!",
+      "Câu hỏi `quiz 100 câu`: *'Phát biểu nào KHÔNG đúng về kỹ nghệ yêu cầu?'* → Cẩn thận 2 phát biểu sai thường gặp: *'Yêu cầu luôn thống nhất'* và *'Yêu cầu luôn được biết chính xác từ đầu'*!",
       "Phân biệt câu hỏi **bước đầu tiên** của phân tích/RE (khảo sát/nghiên cứu khả thi & thu thập yêu cầu) với bước cuối (thẩm định & quản lý thay đổi).",
       "Trong câu nhiều lựa chọn về NFR: chú ý kiểm tra **yêu cầu tuân thủ pháp luật** (NFR bên ngoài) và **chuẩn ngôn ngữ lập trình công ty** (NFR tổ chức) — cả hai ĐỀU là NFR!"
     ],
@@ -1921,8 +1926,8 @@
       },
       {
         "materialId": "it3180-mat-023",
-        "pdfPage": 18,
-        "section": "C6.1: Phân loại yêu cầu (FR vs NFR)",
+        "pdfPage": 19,
+        "section": "C6.1: Phân loại yêu cầu theo đặc tả — FR vs NFR (tr. 19–22)",
         "evidenceType": "SLIDE"
       },
       {
@@ -1949,7 +1954,7 @@
       "topicId": "it3180-tp-requirements-basics"
     },
     "estimatedMinutes": 30,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3180-les-10-use-case-modeling",
@@ -1958,7 +1963,7 @@
     "topicId": "it3180-tp-use-case-modeling",
     "order": 10,
     "title": "Mô hình hóa & Biểu đồ Use Case chuẩn UML2 (Trọng tâm thi!)",
-    "summary": "Chuyên đề có mật độ câu hỏi CAO NHẤT trong mọi đề thi cuối kỳ IT3180 (`20252`, `20221`, `20231`, `quiz cô Mai Anh`, `LMS C6`): quy tắc UML2 chính xác về Actor, Use Case, System Boundary, chiều mũi tên & ngữ nghĩa `<<include>>`, `<<extend>>`, Generalization (kế thừa Actor và kế thừa Use Case), và cách suy luận 'Actor nào giao tiếp với Use Case nào?' (C6.3, C6.5, C6.7–6.8, Pr06).",
+    "summary": "Chuyên đề có mật độ câu hỏi CAO NHẤT trong mọi đề thi cuối kỳ IT3180 (`20252`, `20221`, `20231`, `LMS C6`): quy tắc UML2 chính xác về Actor, Use Case, System Boundary, chiều mũi tên & ngữ nghĩa `<<include>>`, `<<extend>>`, Generalization (kế thừa Actor và kế thừa Use Case), và cách suy luận 'Actor nào giao tiếp với Use Case nào?' (C6.3, C6.5, C6.7–6.8, Pr06).",
     "examPriority": "CORE",
     "objectives": [
       "Phân biệt đúng 4 thành phần: Actor (chính/phụ, người/hệ thống ngoài/thiết bị), Use Case (động từ + danh từ), System Boundary (hình chữ nhật) và các đường quan hệ.",
@@ -2003,7 +2008,7 @@
     "formulas": [],
     "examples": [
       {
-        "title": "Giải chuẩn câu UML2 dạng `Đề mẫu 20252` (`Câu 2`, `it3180-fig-m80-p01-01`)",
+        "title": "Giải chuẩn câu UML2 dạng Đề mẫu `20252` (Câu 2)",
         "context": "Cho `Z --<<extend>>--> X`, `C` giao tiếp với `Z`, `B` giao tiếp với `Y`, `C —▷ B` (C kế thừa B), `Y —▷ X` (Y kế thừa X), `A` giao tiếp với `X`.",
         "analysis": "• Kiểm tra `B — Y` và `C —▷ B`: `C` kế thừa từ `B` nên `C` giao tiếp được với `Y` (**ĐÚNG** — `B` hoặc `C` giao tiếp với `Y` độc lập).\n• Kiểm tra `A — X` và `Y —▷ X`: `Y` là con của `X` nên `A` giao tiếp được với `Y` (**ĐÚNG**).\n• Kiểm tra `Z --<<extend>>--> X`: khi chạy `X`, `Z` có thể gọi hoặc không; `C` chỉ nối `Z` nên **KHÔNG** kết luận 'C giao tiếp trực tiếp với X' khi X không mở rộng sang Z.",
         "takeaway": "Với mọi câu hỏi tổ hợp `1, 2, 3...`, tách từng mệnh đề và đối chiếu đúng 4 Quy tắc vàng UML2!"
@@ -2063,7 +2068,7 @@
         "id": "it3180-fig-m68-p01-01",
         "src": "/figures/it3180/it3180-fig-m68-p01-01.png",
         "alt": "Sơ đồ quan hệ <<include>> chuẩn UML2",
-        "caption": "Ví dụ quan hệ `<<include>>` chuẩn UML2 (`it3180-mat-068`, tr. 1).",
+        "caption": "Ví dụ quan hệ `<<include>>` chuẩn UML2 (Đề giữa kỳ 20231).",
         "kind": "UML_DIAGRAM",
         "isDerivative": false,
         "hasOriginalAnswerMarkings": false,
@@ -2080,7 +2085,7 @@
         "id": "it3180-fig-m68-p02-01",
         "src": "/figures/it3180/it3180-fig-m68-p02-01.png",
         "alt": "Sơ đồ quan hệ <<extend>> chuẩn UML2",
-        "caption": "Ví dụ quan hệ `<<extend>>` chuẩn UML2 (`it3180-mat-068`, tr. 2).",
+        "caption": "Ví dụ quan hệ `<<extend>>` chuẩn UML2 (Đề giữa kỳ 20231).",
         "kind": "UML_DIAGRAM",
         "isDerivative": false,
         "hasOriginalAnswerMarkings": false,
@@ -2097,7 +2102,7 @@
         "id": "it3180-fig-m80-p01-01",
         "src": "/figures/it3180/it3180-fig-m80-p01-01.png",
         "alt": "Sơ đồ Use Case tổng hợp trong đề mẫu 20252 câu 2",
-        "caption": "Bài toán kết hợp `<<extend>>`, kế thừa Actor và kế thừa Use Case (`it3180-mat-080`, tr. 1).",
+        "caption": "Bài toán kết hợp `<<extend>>`, kế thừa Actor và kế thừa Use Case (Đề mẫu 20252).",
         "kind": "UML_DIAGRAM",
         "isDerivative": false,
         "hasOriginalAnswerMarkings": false,
@@ -2114,7 +2119,7 @@
         "id": "it3180-fig-m64-p141-01",
         "src": "/figures/it3180/it3180-fig-m64-p141-01.png",
         "alt": "Bài tập xác định Use Case của Actor T trong quiz LMS C6",
-        "caption": "Ví dụ bài tập suy luận tập Use Case mà Actor thực hiện được (`it3180-mat-064`, tr. 141).",
+        "caption": "Ví dụ bài tập suy luận tập Use Case mà Actor thực hiện được (Quiz LMS).",
         "kind": "UML_DIAGRAM",
         "isDerivative": false,
         "hasOriginalAnswerMarkings": false,
@@ -2135,9 +2140,9 @@
       "Vẽ Association nối trực tiếp giữa hai Actor với nhau (sai — giữa Actor chỉ dùng **Generalization**!) hoặc đặt Actor **bên trong** hình chữ nhật System Boundary (sai — Actor luôn ở **ngoài**!)."
     ],
     "mcqTraps": [
-      "**SIÊU BẪY UML2:** Đề cho `B --<<extend>>--> A` rồi viết *'B là ca sử dụng phụ kế thừa hành vi của A'* → **SAI!** `<<extend>>` **KHÔNG** phải kế thừa (`Generalization`), mà là chèn hành vi tùy chọn tại *extension point* (`it3180-mat-076` tr. 7).",
-      "**Bẫy `{xor}` giữa hai Actor nối cùng một Use Case:** nghĩa là mỗi lần thực hiện UC chỉ do **hoặc** Actor A **hoặc** Actor B tham gia, **không đồng thời cả hai** (`it3180-mat-064` tr. 116, 140)!",
-      "**Bẫy `secretary` / quyền hạn (quiz C6 & cô Mai Anh):** 'Thư ký được tạo cuộc hẹn nhưng không được xóa; giám đốc làm được cả hai' → **Giám đốc kế thừa từ Thư ký** (`Director —▷ Secretary`), KHÔNG phải ngược lại!"
+      "**SIÊU BẪY UML2:** Đề cho `B --<<extend>>--> A` rồi viết *'B là ca sử dụng phụ kế thừa hành vi của A'* → **SAI!** `<<extend>>` **KHÔNG** phải kế thừa (`Generalization`), mà là chèn hành vi tùy chọn tại *extension point*.",
+      "**Bẫy `{xor}` giữa hai Actor nối cùng một Use Case:** nghĩa là mỗi lần thực hiện UC chỉ do **hoặc** Actor A **hoặc** Actor B tham gia, **không đồng thời cả hai**!",
+      "**Bẫy `secretary` / quyền hạn (quiz C6 & bài tập ôn tập):** 'Thư ký được tạo cuộc hẹn nhưng không được xóa; giám đốc làm được cả hai' → **Giám đốc kế thừa từ Thư ký** (`Director —▷ Secretary`), KHÔNG phải ngược lại!"
     ],
     "selfCheckQuestionIds": [
       "it3180-q-m82-008",
@@ -2193,7 +2198,7 @@
       "topicId": "it3180-tp-use-case-modeling"
     },
     "estimatedMinutes": 40,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3180-les-11-req-modeling-tools",
@@ -2212,7 +2217,7 @@
     ],
     "foundations": [
       "Một hệ thống phức tạp cần được mô hình hóa từ nhiều góc nhìn bổ trợ (C6.3–C6.6): **Chức năng/luồng dữ liệu** (Use Case, DFD), **Dữ liệu tĩnh** (ERD, Class Diagram), và **Hành vi/luồng điều khiển** (Activity Diagram, FSM/State Machine, Sequence Diagram).",
-      "Trong slide `C6.4` (`it3180-mat-026`), ba công cụ cổ điển được giảng là **DFD** (tr. 7–10), **FSM** (tr. 12–18) và **ERD** (tr. 20–23); slide `C6.6` (`it3180-mat-028`) giảng chuyên sâu **Activity Diagram**."
+      "Trong slide `C6.4`, ba công cụ cổ điển được giảng là **DFD** (tr. 7–10), **FSM** (tr. 12–18) và **ERD** (tr. 20–23); slide `C6.6` giảng chuyên sâu **Activity Diagram**."
     ],
     "definitions": [
       {
@@ -2242,7 +2247,7 @@
     ],
     "keyPoints": [
       "**3 LUẬT CẤM KINH ĐIỂN CỦA DFD** (rất hay hỏi trong đề cuối kỳ `20221` & thi thử `20221`!): mọi **Data Flow** đều PHẢI nối với **ít nhất một Process**! Do đó **CẤM**: (1) `External Entity → External Entity`, (2) `Data Store → Data Store`, (3) `External Entity ↔ Data Store` trực tiếp không qua `Process`!",
-      "Trong DFD, **tương tác/dữ liệu giữa người dùng và hệ thống** được biểu thị bằng **mũi tên (*Data Flow*)** (`it3180-mat-074` tr. 16); **Kho dữ liệu (*Data Store*)** là nơi **lưu trữ dữ liệu tạm thời hoặc lâu dài** để các tiến trình đọc/ghi (KHÔNG tự xử lý hay biến đổi dữ liệu!).",
+      "Trong DFD, **tương tác/dữ liệu giữa người dùng và hệ thống** được biểu thị bằng **mũi tên (*Data Flow*)**; **Kho dữ liệu (*Data Store*)** là nơi **lưu trữ dữ liệu tạm thời hoặc lâu dài** để các tiến trình đọc/ghi (KHÔNG tự xử lý hay biến đổi dữ liệu!).",
       "DFD **KHÔNG** biểu diễn **luồng điều khiển** (vòng lặp `for/while`, điều kiện `if/else`, thứ tự thời gian chặt) — ưu điểm của nó là biểu diễn trực quan **luồng dữ liệu** (`20191 Đề 1`).",
       "Trong **Activity Diagram** (ví dụ *Xử lý đơn hàng*, slide C6.6 tr. 18): *'gửi xác nhận đơn hàng **đồng thời** tạo hóa đơn'* → dùng **Fork** (1 vào, nhiều ra) rồi **Join** (nhiều vào, 1 ra) để đồng bộ!",
       "Phân biệt **Activity Final** (vòng tròn tâm đặc — kết thúc **toàn bộ** biểu đồ hoạt động) với **Flow Final** (vòng tròn dấu `X` — chỉ kết thúc **1 luồng/nhánh** hiện tại, các luồng song song khác vẫn chạy!).",
@@ -2338,7 +2343,7 @@
       "Nghĩ Data Store trong DFD có thể tự gửi dữ liệu thẳng cho người dùng bên ngoài mà không qua Process."
     ],
     "mcqTraps": [
-      "Trong đề `20221` (`it3180-mat-067` tr. 1): hỏi phát biểu đúng về **Kho dữ liệu (Data Store)** trong DFD → chỉ lưu trữ dữ liệu, dữ liệu vào/ra phải đi qua **tiến trình (Process)**.",
+      "Trong đề `20221`: hỏi phát biểu đúng về **Kho dữ liệu (Data Store)** trong DFD → chỉ lưu trữ dữ liệu, dữ liệu vào/ra phải đi qua **tiến trình (Process)**.",
       "Trong **DFD mức ngữ cảnh (Level 0 / Context Diagram)**: có **duy nhất 1 Process** đại diện cho toàn bộ hệ thống và **KHÔNG vẽ Data Store nội bộ**!"
     ],
     "selfCheckQuestionIds": [
@@ -2395,7 +2400,7 @@
       "topicId": "it3180-tp-activity-dfd-modeling"
     },
     "estimatedMinutes": 25,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3180-les-12-design-architecture",
@@ -2441,7 +2446,7 @@
       },
       {
         "term": "Design Pattern: Composite",
-        "definition": "Mẫu cấu trúc tổ chức đối tượng theo **cấu trúc cây** (tập tin & thư mục; bức tranh gồm nhiều hình/nhóm hình — `m64-p174`, `m80-p06-01`!), cho phép xử lý đối tượng đơn (*Leaf*) và nhóm đối tượng (*Composite*) một cách **thống nhất** qua một giao diện chung."
+        "definition": "Mẫu cấu trúc tổ chức đối tượng theo **cấu trúc cây** (tập tin & thư mục; bức tranh gồm nhiều hình/nhóm hình), cho phép xử lý đối tượng đơn (*Leaf*) và nhóm đối tượng (*Composite*) một cách **thống nhất** qua một giao diện chung."
       }
     ],
     "keyPoints": [
@@ -2474,7 +2479,7 @@
     ],
     "examples": [
       {
-        "title": "Đọc đúng chiều Composition `A ◆— B` (`it3180-mat-060` tr. 3 & `quiz cô Mai Anh` tr. 15)",
+        "title": "Đọc đúng chiều Composition `A ◆— B` (Đề giữa kỳ 20242 & quiz ôn tập)",
         "context": "Biểu đồ lớp vẽ `A` gắn đầu **hình thoi đặc (`◆`)** nối tới `B` (`1` ở phía `A`, `0..*` ở phía `B`).",
         "analysis": "Đầu thoi đặc nằm ở `A` $\\Rightarrow$ **`A` là toàn thể (Whole), `B` là thành phần (Part)** thuộc `A`. Khi một thể hiện của `A` bị xóa, các thể hiện `B` liên kết với `A` **cũng bị xóa theo**; một `B` chỉ thuộc về tối đa 1 `A` tại một thời điểm.",
         "takeaway": "Luôn đọc câu: *'[Phía KHÔNG có thoi] là một phần của [Phía CÓ thoi]'*!"
@@ -2582,7 +2587,7 @@
         "id": "it3180-fig-m63-p06-01",
         "src": "/figures/it3180/it3180-fig-m63-p06-01.png",
         "alt": "Minh họa kiểu kiến trúc hệ thống trong bài kiểm tra cuối kỳ LMS",
-        "caption": "Ví dụ sơ đồ nhận diện phong cách kiến trúc (`it3180-mat-063`, tr. 6).",
+        "caption": "Ví dụ sơ đồ nhận diện phong cách kiến trúc phần mềm.",
         "kind": "ILLUSTRATION",
         "isDerivative": false,
         "hasOriginalAnswerMarkings": false,
@@ -2599,7 +2604,7 @@
         "id": "it3180-fig-m78-p02-01",
         "src": "/figures/it3180/it3180-fig-m78-p02-01.png",
         "alt": "Sơ đồ Component Diagram đáp án chính thức cuối kỳ 20242",
-        "caption": "Minh họa Component & giao diện API (`BankService`, `InterbankTransfer`) từ đáp án `20242` (`it3180-mat-078`, tr. 2).",
+        "caption": "Minh họa Component & giao diện API (`BankService`, `InterbankTransfer`) từ đáp án cuối kỳ `20242`.",
         "kind": "UML_DIAGRAM",
         "isDerivative": false,
         "hasOriginalAnswerMarkings": false,
@@ -2616,7 +2621,7 @@
         "id": "it3180-fig-m60-p03-01",
         "src": "/figures/it3180/it3180-fig-m60-p03-01.png",
         "alt": "Minh họa quan hệ Aggregation/Composition giữa lớp A và B",
-        "caption": "Ví dụ đọc đầu hình thoi trong biểu đồ lớp (`it3180-mat-060`, tr. 3).",
+        "caption": "Ví dụ đọc đầu hình thoi trong biểu đồ lớp UML (Đề giữa kỳ 20242).",
         "kind": "UML_DIAGRAM",
         "isDerivative": false,
         "hasOriginalAnswerMarkings": false,
@@ -2684,7 +2689,7 @@
       },
       {
         "materialId": "it3180-mat-034",
-        "pdfPage": 18,
+        "pdfPage": 19,
         "section": "C7.3: Thiết kế chi tiết phần mềm",
         "evidenceType": "SLIDE"
       },
@@ -2693,6 +2698,18 @@
         "pdfPage": 5,
         "section": "Pr07: Thực hành thiết kế kiến trúc & chi tiết",
         "evidenceType": "SLIDE"
+      },
+      {
+        "materialId": "it3180-mat-035",
+        "pdfPage": 5,
+        "evidenceType": "SLIDE",
+        "section": "C7.4-Ex: Bài tập thiết kế kiến trúc (MVC, Deployment, tr. 5–9)"
+      },
+      {
+        "materialId": "it3180-mat-035",
+        "pdfPage": 11,
+        "evidenceType": "SLIDE",
+        "section": "C7.4-Ex: Bài tập thiết kế chi tiết (Lớp, Dữ liệu, Flowchart, tr. 11–17)"
       }
     ],
     "practiceTopicFilter": {
@@ -2700,7 +2717,7 @@
       "topicId": "it3180-tp-architecture-design"
     },
     "estimatedMinutes": 45,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3180-les-13-ui-design",
@@ -2745,7 +2762,7 @@
     ],
     "keyPoints": [
       "**Câu hỏi kinh điển (`quiz 100 câu` p.2):** Đâu **KHÔNG phải** quy tắc vàng khi thiết kế UI? → *'Cung cấp khả năng tương tác đa dạng cho người dùng'* (3 quy tắc đúng là: **nhất quán**, **đặt người dùng làm trung tâm/kiểm soát**, **giảm tải bộ nhớ**!).",
-      "**Luồng duyệt mắt trên màn hình (C7.8 tr. 6 & `m64-p168-01`):** Với ngôn ngữ đọc trái→phải, trên→dưới (mẫu chữ **F** / chữ **Z**): vùng **góc trên bên trái** là nơi **dễ nhìn thấy nhất** (đặt logo, tiêu đề, thông tin chính); vùng **góc dưới bên phải** (hoặc góc khuất rìa dưới) dễ bị bỏ qua nhất.",
+      "**Luồng duyệt mắt trên màn hình (C7.8 tr. 6):** Với ngôn ngữ đọc trái→phải, trên→dưới (mẫu chữ **F** / chữ **Z**): vùng **góc trên bên trái** là nơi **dễ nhìn thấy nhất** (đặt logo, tiêu đề, thông tin chính); vùng **góc dưới bên phải** (hoặc góc khuất rìa dưới) dễ bị bỏ qua nhất.",
       "**Nguyên tắc diễn đạt văn bản (C7.7 tr. 14):** rõ ràng, ngắn gọn, dùng ngôn ngữ quen thuộc với người dùng (tránh mã lỗi kỹ thuật khó hiểu như `ERR_0x8004`), nội dung phi văn bản phải có mô tả thay thế (*alt text*).",
       "**Thông báo lỗi tốt** phải: (1) Nói rõ **chuyện gì sai** bằng ngôn ngữ lịch sự (không đổ lỗi cho người dùng!), (2) Nêu rõ **cách khắc phục** cụ thể.",
       "**Low-fidelity prototype** (vẽ tay trên giấy — *paper prototype*, wireframe): rẻ, tạo rất nhanh, dễ chỉnh sửa ý tưởng bố cục ở đầu dự án; **High-fidelity prototype** (Figma/HTML tương tác): giống sản phẩm thật, dùng để test chi tiết tương tác & duyệt thẩm mỹ."
@@ -2753,7 +2770,7 @@
     "formulas": [],
     "examples": [
       {
-        "title": "Đánh giá mẫu thử giao diện 3 màn hình (`it3180-fig-m64-p175-01`)",
+        "title": "Đánh giá mẫu thử giao diện 3 màn hình",
         "context": "3 màn hình trong cùng một ứng dụng nhưng màn 1 đặt nút `Lưu` bên trái màu xanh, màn 2 đặt bên phải màu xám, màn 3 đổi nhãn thành `Ghi nhận`.",
         "analysis": "Vi phạm nghiêm trọng nguyên tắc **tính nhất quán (*consistency*)** về vị trí, màu sắc và thuật ngữ — buộc người dùng phải đọc lại và suy nghĩ ở mỗi màn hình, dễ bấm nhầm.",
         "takeaway": "Nhất quán về *vị trí*, *màu sắc/trạng thái*, và *từ vựng* giúp giảm tải nhận thức."
@@ -2802,7 +2819,7 @@
         "id": "it3180-fig-m64-p168-01",
         "src": "/figures/it3180/it3180-fig-m64-p168-01.png",
         "alt": "Sơ đồ các vùng nhìn trên bố cục màn hình UI",
-        "caption": "Minh họa câu hỏi vùng dễ tìm thấy thông tin nhất / dễ bỏ qua nhất trên màn hình (`it3180-mat-064`, tr. 168).",
+        "caption": "Minh họa vùng dễ tìm thấy thông tin nhất và vùng dễ bỏ qua nhất trên màn hình (Quiz LMS).",
         "kind": "ILLUSTRATION",
         "isDerivative": false,
         "hasOriginalAnswerMarkings": false,
@@ -2819,7 +2836,7 @@
         "id": "it3180-fig-m64-p175-01",
         "src": "/figures/it3180/it3180-fig-m64-p175-01.png",
         "alt": "Minh họa 3 màn hình mockup mắc lỗi thiết kế giao diện",
-        "caption": "Ví dụ phát hiện lỗi thiết kế UI trên 3 màn hình (`it3180-mat-064`, tr. 175).",
+        "caption": "Ví dụ phát hiện lỗi thiết kế giao diện trên 3 màn hình mẫu (Quiz LMS).",
         "kind": "ILLUSTRATION",
         "isDerivative": false,
         "hasOriginalAnswerMarkings": false,
@@ -2840,7 +2857,7 @@
     ],
     "mcqTraps": [
       "Trong đề mẫu `20252` tr. 1: *'hình ảnh tĩnh thể hiện bố cục, nhãn, nút bấm để các bên duyệt phương án'* → **Mẫu thử giao diện / Mockup**.",
-      "Trong `it3180-mat-064` tr. 162–163: nhận diện nguyên lý **Gestalt (Proximity / Similarity / Common Region)** trên ảnh giao diện thật (`dantri.com.vn`, form đăng ký Google)."
+      "Trong bài tập nhận diện UI: nhận diện nguyên lý **Gestalt (Proximity / Similarity / Common Region)** trên ảnh giao diện thật (`dantri.com.vn`, form đăng ký Google)."
     ],
     "selfCheckQuestionIds": [
       "it3180-q-f71-003",
@@ -2908,7 +2925,7 @@
       "topicId": "it3180-tp-ui-design"
     },
     "estimatedMinutes": 35,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3180-les-14-construction-refactoring",
@@ -3011,6 +3028,16 @@
             "Magic Number",
             "Hằng số trần (`0.08`, `86400`) không rõ ý nghĩa",
             "*Replace Magic Number with Symbolic Constant*"
+          ],
+          [
+            "Kiểm tra `null` lặp lại nhiều nơi",
+            "Khối `if (obj != null)` rải rác khắp các hàm gọi",
+            "*Introduce Null Object* (`C8.4-Ex` tr. 13)"
+          ],
+          [
+            "Chuỗi `if/switch` theo kiểu đối tượng",
+            "Rẽ nhánh điều kiện dài chọn hành vi theo loại thực thể",
+            "*Replace Conditional with Polymorphism* (`C8.4-Ex` tr. 14)"
           ]
         ]
       },
@@ -3114,13 +3141,25 @@
         "pdfPage": 5,
         "section": "Pr10: Quy ước mã nguồn & coding style",
         "evidenceType": "SLIDE"
+      },
+      {
+        "materialId": "it3180-mat-043",
+        "pdfPage": 5,
+        "evidenceType": "SLIDE",
+        "section": "C8.4-Ex: Bài tập phong cách lập trình & Checkstyle (tr. 5–11)"
+      },
+      {
+        "materialId": "it3180-mat-043",
+        "pdfPage": 13,
+        "evidenceType": "SLIDE",
+        "section": "C8.4-Ex: Ví dụ Refactoring Null Object & Đa hình (tr. 13–15)"
       }
     ],
     "practiceTopicFilter": {
       "chapterId": "it3180-ch-08"
     },
     "estimatedMinutes": 35,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3180-les-15-testing-whitebox-sqa",
@@ -3227,7 +3266,8 @@
             "symbol": "B_{\\text{exec}}, B_{\\text{total}}",
             "meaning": "Số nhánh quyết định (`True`/`False`) đã đi qua / tổng số nhánh"
           }
-        ]
+        ],
+        "conditions": "Yêu cầu $S_{\\text{total}} > 0$ và $B_{\\text{total}} > 0$ (chỉ tính các câu lệnh/nhánh có thể đạt tới)."
       }
     ],
     "examples": [
@@ -3247,7 +3287,7 @@
           "**Bao phủ lệnh (C0) & Bao phủ nhánh (C1):** chỉ cần **2 test case** đối lập nhau để đi qua cả 4 nhánh (`kq=10`, `kq=7`, `kq+=5`, `kq+=3`): `TC1 = <T, T> → 15` và `TC2 = <F, F> → 10` (đã phủ 100% đỉnh và 100% cạnh!).",
           "**Bao phủ đường dẫn (Path):** cần $2^2 = \\mathbf{4}$ test case: `<T, T> → 15`, `<T, F> → 13`, `<F, T> → 12`, `<F, F> → 10`."
         ],
-        "result": "Phủ lệnh: **2 TC** | Phủ nhánh: **2 TC** | Phủ đường dẫn: **4 TC** (khớp slide C9.3 tr. 17–20 & C9.4 tr. 15; đã kiểm chứng Python)."
+        "result": "Phủ lệnh: **2 TC** | Phủ nhánh: **2 TC** | Phủ đường dẫn: **4 TC** (khớp slide C9.3 tr. 17–20 & C9.4 tr. 15)."
       },
       {
         "title": "Ví dụ 2 — Hàm `kq(qt, ck)` & `foo(a, b)` (Slide C9.4 tr. 18–22 & C9.2 tr. 12–14)",
@@ -3338,7 +3378,7 @@
         "id": "it3180-fig-m61-p192-01",
         "src": "/figures/it3180/it3180-fig-m61-p192-01.png",
         "alt": "Đồ thị luồng điều khiển (CFG) xác định nút điều kiện kiểm tra",
-        "caption": "Sơ đồ CFG trong quiz `BL-IT4082` Chương 9 (`it3180-mat-061`, tr. 192).",
+        "caption": "Sơ đồ đồ thị luồng điều khiển (CFG) minh họa bài tập Chương 9.",
         "kind": "CHART",
         "isDerivative": false,
         "hasOriginalAnswerMarkings": false,
@@ -3355,7 +3395,7 @@
         "id": "it3180-fig-m61-p193-01",
         "src": "/figures/it3180/it3180-fig-m61-p193-01.png",
         "alt": "Đồ thị luồng điều khiển của hàm xét đạt môn kq(qt, ck)",
-        "caption": "CFG cho nhánh `(qt * 0.3 + ck * 0.7) < 4` khớp slide C9.4 tr. 18 (`it3180-mat-061`, tr. 193).",
+        "caption": "CFG cho nhánh `(qt * 0.3 + ck * 0.7) < 4` khớp slide `C9.4` tr. 18.",
         "kind": "CHART",
         "isDerivative": false,
         "hasOriginalAnswerMarkings": false,
@@ -3377,7 +3417,7 @@
     "mcqTraps": [
       "**Siêu bẫy `20191 Đề 1`:** Kiểm thử từng mô-đun/hàm riêng lẻ là **Kiểm thử đơn vị (*Unit Testing*)**, KHÔNG phải *Integration Testing*.",
       "**Bẫy Big-Bang Integration:** ghép toàn bộ mô-đun một lúc → khó cô lập vị trí lỗi (tránh chọn 'dễ định vị lỗi'!).",
-      "**Bẫy multi-select CFG (`061` tr. 192):** Khi đề hỏi *'Các node nào là điểm điều kiện?'*, chỉ chọn **nút có $\\ge 2$ cạnh đi ra** (bỏ qua nút nhập, nút gán, nút return!)."
+      "**Bẫy multi-select CFG:** Khi đề hỏi *'Các node nào là điểm điều kiện?'*, chỉ chọn **nút có $\\ge 2$ cạnh đi ra** (bỏ qua nút nhập, nút gán, nút return!)."
     ],
     "selfCheckQuestionIds": [
       "it3180-q-m63-010",
@@ -3457,7 +3497,7 @@
       "topicId": "it3180-tp-whitebox-testing"
     },
     "estimatedMinutes": 50,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3180-les-16-blackbox-maintenance",
@@ -3552,7 +3592,7 @@
     ],
     "workedCalculations": [
       {
-        "title": "Bài toán 2 biến — Xét đạt kỳ thi Toán & Vật lý (Slide C9.6 tr. 13–14 & `m61-p201-01`)",
+        "title": "Bài toán 2 biến — Xét đạt kỳ thi Toán & Vật lý (Slide C9.6 tr. 13–14)",
         "problem": "Đầu vào: điểm Toán ($M$) và Vật lý ($P$) trong $[0, 100]$. Sinh viên **Đạt** nếu: (1) $M \\ge 70$ **và** $P \\ge 70$, **và** (2) $(M + P)/2 \\ge 80$. Phân chia miền tương đương hợp lệ và chọn test case đại diện (cùng BVA cho $n=2$).",
         "steps": [
           "Các đường ranh giới trong $[0, 100]^2$: $M = 70$, $P = 70$, $M = 100$, $P = 100$ và đường chéo $M + P = 160$.",
@@ -3562,7 +3602,7 @@
           "**Miền ngoài hợp lệ (Invalid):** $M < 0$, $M > 100$, $P < 0$, $P > 100$ (mỗi lần chỉ cho **1 biến** ra ngoài miền!).",
           "Số test case **BVA độc lập** cho 2 biến ($n=2$): chuẩn $4(2)+1 = 9$ TC; mạnh (*Robust*) $6(2)+1 = 13$ TC."
         ],
-        "result": "Khớp trọn vẹn đồ thị miền Toán–Lý trên slide C9.6 tr. 14 & hình `it3180-fig-m61-p201-01`; BVA $n=2$: **$9$ (chuẩn) / $13$ (robust)**.",
+        "result": "Khớp trọn vẹn đồ thị miền Toán–Lý trên slide C9.6 tr. 14; BVA $n=2$: **$9$ (chuẩn) / $13$ (robust)**.",
         "note": "Đừng bỏ sót ca `(65, 98)` — bẫy cực hay kiểm tra xem code có quên điều kiện sàn `>= 70` không!"
       }
     ],
@@ -3643,7 +3683,7 @@
         "id": "it3180-fig-m61-p201-01",
         "src": "/figures/it3180/it3180-fig-m61-p201-01.png",
         "alt": "Biểu đồ phân miền tương đương bài toán điểm Toán và Vật lý",
-        "caption": "Sơ đồ 2 chiều phân lớp tương đương điểm Toán & Vật lý từ quiz Chương 9 (`it3180-mat-061`, tr. 201).",
+        "caption": "Sơ đồ 2 chiều phân lớp tương đương điểm Toán & Vật lý (bài tập Chương 9).",
         "kind": "CHART",
         "isDerivative": false,
         "hasOriginalAnswerMarkings": false,
@@ -3734,6 +3774,6 @@
       "topicId": "it3180-tp-blackbox-testing"
     },
     "estimatedMinutes": 45,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   }
 ]

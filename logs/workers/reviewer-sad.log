@@ -1,0 +1,54 @@
+[2026-12-09T09:31Z] Started as reviewer-sad (Wave B6 Independent Content Reviewer for IT3120).
+[2026-12-09T09:35Z] Created read-only search helper: .work/swarm-b/reviews/slide_search.py (fixed --mat precedence over --scope).
+[2026-12-09T09:36Z-09:42Z] Completed baseline audit of all 131 existing VERIFIED IT3120 questions:
+  - Programmatic scan across 131 Qs: 0 bad keys, 0 broken figures, 0 missing optionExplanations, 0 strict hardcoded letters, 0 hints!=3, 0 PII, 0 GENERATED_PRACTICE in exams.json, 15/15 image-option Qs distinct figureIds + aligned vertical PDF coords/xrefs.
+  - Raw key cross-check: mat-024 20/20 (p.6), mat-025 16/16 (p.5 + errata), mat-026 60/60 (Moodle feedback + xref), mat-027 11/11 (vector-keys.json), mat-036 20/20 (Moodle feedback + green check/xref), GENERATED_PRACTICE 5/5 (mat-003 p.7/10, mat-010 p.17).
+  - Visually inspected 15 figure-bearing questions' crops/raw pages (incl. mat-026 p.41 full render).
+  - CRITICAL FINDING: it3120-q-ck242k5-008 (ch-05, mat-026 p.41 Q8) is marked VERIFIED with figureRefs=[], AND raw PDF mat-026 p.41 itself omits the X/Y/Z UML composition diagram (verified via PyMuPDF + render + text/OCR scan of all IT3120 exams). Recommended downgrade to UNVERIFIED unless source image recovered.
+  - NON-KEY FINDINGS: 36 off-topic keyword-template correctReasoning blurbs; 7 minor chapterId misassignments; ck242k5-016 option array order [opt-a, opt-c, opt-b, opt-d]; to242a-015 stem typo 'đùng'; gen-002 raw slide label note ('Return on Interest').
+  - Saved: .work/swarm-b/reviews/review-baseline-sad.json (39 independent sample reviews; 38 APPROVED, 1 DOWNGRADE_STATUS).
+  - Cleaned temp files (_tmp_v131_digest.txt, _tmp_m26_p41.png).
+[2026-12-09T09:46Z-09:50Z] Reviewed sad-verifier-a chunk-1.json (62/96 Qs: ch-01,03,07,08,09,10):
+  - check_patch.py --strict: PASS (ERROR=0, WARN=0, INFO=0). 0 outside-queue, 0 missing, 0 duplicate IDs.
+  - Visually verified ALL 8 diagram PNGs (m22-p03-02/03/04, m22-p07-01/02/03, m23-p09-01, m32-p03-02) + 4 raw PDF pages (mat-023 p.7/16/18 square checkboxes; mat-020 p.25 Q22 photo OCR cleanup).
+  - Verified all 5 wrong-key student fixes (ck221l-022/023, ck221c-012/013/014), all 3 single->multiple checkbox fixes (ck222a-012, ck222b-014, ck222b-006), all 20 gk242-* against raw mat-029 #ffff00 highlights (20/20 match) + verbatim multi-option splits, all 5 baseline CONFLICTING items (4 cleanly resolved, ck221c-015 honestly kept C->C), tt232-002 honestly kept U->U, gk242-025 honestly kept P->P.
+  - Verified key HUST slides (mat-001 p.5, mat-002 p.42/49/51, mat-007 p.18/50, mat-009 p.14/15/18/19/41-44, mat-011 p.4/9, mat-012 p.43/46, mat-014 p.10/14/16/17). Pedagogy: 0 short CR/OE, 0 OE sign contradictions, 0 dup CR[:80], 0 hardcoded option letters (only '(F)' in FURPS).
+  - Result: 62/62 APPROVED. Wrote .work/swarm-b/reviews/review-sad-verifier-a.json (overallStatus: PARTIAL_CHUNK1_APPROVED pending chunk-2 + merged 96-Q check).
+[2026-12-09T09:51Z-09:57Z] Reviewed sad-verifier-b chunk-1-ch05.json (54 Qs, it3120-ch-05):
+  - check_patch.py --strict: PASS (ERROR=0, WARN=0, INFO=0, katexTested=7). 0 missing, 0 extra, 0 duplicates, 0 loose letters, 0 pedagogy/sign contradictions.
+  - Visually inspected ALL 39/39 unique UML PNGs at 1:1 native pixel scale (5 1:1 stitched strips + full-res m23-p04-01, m29-p08-01, m29-p16-01 + left-arrow zoom of m29-p16-01). MD5-verified mat-037 p.3 Q9 xrefs (a=25==m36-p06-03, b=26==m36-p06-04, c=27==m36-p06-02).
+  - Cross-checked all 16 gk242-* vs mat-029 #ffff00 highlights; confirmed both yellow-highlight reversals (gk242-022 -> opt-f, gk242-044 -> opt-b), CONFLICTING resolution ck221c-006 -> opt-d, and all other 10 UML key reversals are mathematically right!
+  - Result: 53/54 APPROVED, 1 REJECTED_FIX_REQUIRED:
+    * it3120-q-gk242-044: key ['opt-b'] & VERIFIED status are RIGHT, but zoomed m29-p16-01.png shows swapped UML role labels under Instructor: Question (0..*) -> (1, author) Instructor (rightmost arrow) and Course (0..*) -> (1, tutor) Instructor (middle arrow) — student-facing summary, correctReasoning, calculationSteps, optionExplanations['opt-b'/'opt-c'], hints[2], and evidence.independentSolveSummary swapped tutor <-> author.
+  - Wrote .work/swarm-b/reviews/review-sad-verifier-b.json (overallStatus: PARTIAL_CHUNK1_CHANGES_REQUIRED). Cleaned all _tmp_* sheets/crops.
+[2026-12-09T09:58Z-10:02Z] Reviewed sad-verifier-a chunk-2.json (34 Qs, it3120-ch-04) + full merged question-updates.json (96/96 Qs):
+  - check_patch.py --check-queue .work/swarm-b/queues/non-verified-it3120-a.json --strict: PASS (ERROR=0, WARN=0, INFO=0).
+  - Merge integrity: 96 unique IDs = 62 chunk-1 (0 silent diffs vs approved chunk-1.json) + 34 chunk-2; 0 chapterId mutations; 0 dup cr[:80] across all 96 Qs; 0 loose letters / positional shuffle / OE sign contradictions.
+  - Visually verified ALL 16/16 unique chunk-2 UML PNGs at 1:1 native pixel scale (0 answer marks, 0 PII, 0 clipping): m22-p05-s01, m22-p01-01, m23-p02-01 (A --<<extend>>--> B), m23-p05-02 (List<SinhVien>), m23-p05-01 (A <-- U passive actor), m32-p01-s01 (fork/join), m32-p01-01 (A <--<<Extend>>-- B), m34-p01-01 (Do A --<<include>>--> Do B), m35-p02-01..04 (oval), m35-p03-01..04 (<<include>>).
+  - Cross-checked 7/7 ch-04 gk242-* vs mat-029 #ffff00 highlights (7/7 match), and raw slides mat-005 p.28/34/37/38, mat-007 p.47, mat-012 p.55, mat-035 p.15.
+  - Confirmed all 3 wrong student-key reversals (ck222a-005 -> opt-b Collaboration, ck221l-008 -> opt-c ngăn 3, tt242-002 -> opt-c oval), 7 U->V, 1 ID shift (gk242-008).
+  - Minor non-blocking note: to242b-001 evidence.citations[1] wrote mat-036:p11 instead of p.9 (Q11 is on p.9; student-facing prose/sourceRefs clean).
+  - Result: 96/96 APPROVED! Updated .work/swarm-b/reviews/review-sad-verifier-a.json (overallStatus: APPROVED). Handing off to @integrator.
+
+[2026-12-09T10:08:15Z] sad-extractor (non-mat-029 scope per #58)
+- Round 1: CHANGES_REQUIRED -> bounced #66 (`it3120-q-m20v11-018` missing verbatim Java Class1/Class2 snippet from mat-020:p28 in `stem`).
+- Round 2 (#70): `check_patch.py .work/swarm-b/patches/sad-extractor/source-extraction.json --strict` PASS (0/0/0), sha12=`abd416b80d18`.
+- Verified `m20v11-018` embeds exact verbatim fenced java snippet in `stem` (`codeBlock` retained) + visually verified re-rendered `v11-ext-m20-p27-01.png` (1307x683, zero residual checkmark halo left of `C.`).
+- Verdict: APPROVED in `.work/swarm-b/reviews/review-sad-extractor.json` (38/38 materialDispositions, 4/4 examUpdates, 49/49 existingQuestionRefAdditions, 8/8 PNGs, 28/28 m20v11 [21V/7P]; m29v11-001..113 left to `reviewer-sad-ext`).
+
+[2026-12-09T10:08:15Z] sad-verifier-a-polish (`baseline-explanations-polish.json`, #59/#72)
+- Round 1 (sha12=`4b7d1fb4d81d`): CHANGES_REQUIRED -> bounced #69 (`it3120-q-ck242k4-018` wrote `- x: double, - y: double` instead of `- x: int, - y: int` per `it3120-fig-m26-p29-01.png`; all 13/13 diagram Qs / 31 PNGs inspected at 1:1).
+- Round 2 (sha12=`24939232d927`): `check_patch.py .../baseline-explanations-polish.json --strict` PASS (0/0/0, katexTested=1). Diff vs R1 strictly `['it3120-q-ck242k4-018']` (35/35 others SHA-256 identical); `x: int, y: int` verified.
+- Verdict: APPROVED in `.work/swarm-b/reviews/review-sad-verifier-a-polish.json` (36/36, 0 key/status changes).
+
+[2026-12-09T10:08:15Z] sad-verifier-b (Partition B final merged `question-updates.json`, #65)
+- `check_patch.py .../question-updates.json --check-queue .work/swarm-b/queues/non-verified-it3120-b.json --strict` PASS (0/0/0, entries=96, katexTested=9), sha12=`ab125a8e55b0`.
+- Verified `merged == chunk-1 (54) + chunk-2 (41) + it3120-q-ck242k5-008 (1)`.
+- Round 2 `chunk-1-ch05`: 53/54 unchanged from #43; `it3120-q-gk242-044` role labels (`Class->instructor`, `Course->tutor`, `Question->author`, `Test->author`) fixed across all fields.
+- `chunk-2-ch06`: 41/41 independently verified (39V/1P/1C/0U); all 19/19 unique UML PNGs inspected at 1:1 native pixel resolution + 3x zoom on `it3120-fig-m29-p12-01.png` (`Co_op - - -> Company` open stick arrowhead); slide pages verified incl. `mat-007:p50` verbatim; official keys verified (`mat-024:p6` Q1/Q10, `mat-036:p13` Q15); raw `mat-037` p.3 Q8 & p.4 Q12 square checkboxes (`lccccl`) verified; `it3120-q-ck221l-020` `answerProvenance.competingAnswers` len=2 verified; 0 PII, 0 NFC issues, 0 chapterId mutations, 0 answerContractVersion fields, 0 missing figures, 96/96 unique correctReasoning.
+- Baseline downgrade: `it3120-q-ck242k5-008` VERIFIED->UNVERIFIED (`[]`, not in `lessons.json` `selfCheckQuestionIds`, clear blocker/condition).
+- Verdict: APPROVED in `.work/swarm-b/reviews/review-sad-verifier-b.json` (96/96: 90V/4P/1C/1U; queue 95: 90V/4P/1C/0U).
+
+[2026-12-09T10:08:15Z] CLEANUP & FINAL AUDIT
+- Deleted temporary scratch files: ['_tmp_b_ch06.txt', '_tmp_b_figs_1.png', '_tmp_b_figs_2.png', '_tmp_b_figs_3.png', '_tmp_b_figs_4.png', '_tmp_m29_p12_zoom.png'].
+- All 5 reviewer-sad JSON deliverables present and valid (`review-baseline-sad.json`, `review-sad-verifier-a.json`, `review-sad-verifier-a-polish.json`, `review-sad-verifier-b.json`, `review-sad-extractor.json`).

@@ -1,0 +1,1734 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-09T10:09:01Z",
+  "isDraft": false,
+  "materialsCovered": 80,
+  "byMaterialId": {
+    "it3120-mat-001": [
+      {
+        "materialId": "it3120-mat-001",
+        "relativePath": "PTTKHT IT3120/Slide/l00-Course Overview.pdf",
+        "contentClassification": "SYLLABUS_OR_ADMIN",
+        "pageCount": 10,
+        "baselineLedgerStatus": "ADMIN_OR_SYLLABUS",
+        "disposition": "NOT_APPLICABLE_FINAL",
+        "recommendedLedgerStatus": "ADMIN_OR_SYLLABUS",
+        "totalCandidatesAudited": 0,
+        "mcqCoveredAfterPatch": 0,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "REDACTION_REQUIRED",
+        "notes": "Đề cương tổng quan môn học (10p, HOLD_PRIVACY do thông tin giảng viên); đã tham chiếu trong 1 bài học, không có câu hỏi thi.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-002": [
+      {
+        "materialId": "it3120-mat-002",
+        "relativePath": "PTTKHT IT3120/Slide/l01-Introduction.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 55,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 0,
+        "mcqCoveredAfterPatch": 0,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Slide bài giảng gốc (55p); đã lập chỉ mục vào bài học/cheatsheet/flashcard (1 lesson, 3 cheatsheet, 7 flashcard, 0 câu trích từ ví dụ slide).",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-003": [
+      {
+        "materialId": "it3120-mat-003",
+        "relativePath": "PTTKHT IT3120/Slide/l02-Planning.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 16,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 0,
+        "mcqCoveredAfterPatch": 4,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Slide bài giảng gốc (16p); đã lập chỉ mục vào bài học/cheatsheet/flashcard (1 lesson, 3 cheatsheet, 6 flashcard, 4 câu trích từ ví dụ slide).",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-004": [
+      {
+        "materialId": "it3120-mat-004",
+        "relativePath": "PTTKHT IT3120/Slide/l03-Requirement.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 23,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 0,
+        "mcqCoveredAfterPatch": 0,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Slide bài giảng gốc (23p); đã lập chỉ mục vào bài học/cheatsheet/flashcard (1 lesson, 1 cheatsheet, 6 flashcard, 0 câu trích từ ví dụ slide).",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-005": [
+      {
+        "materialId": "it3120-mat-005",
+        "relativePath": "PTTKHT IT3120/Slide/l04-FunctionalAnalysis.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 43,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 0,
+        "mcqCoveredAfterPatch": 0,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Slide bài giảng gốc (43p); đã lập chỉ mục vào bài học/cheatsheet/flashcard (2 lesson, 3 cheatsheet, 9 flashcard, 0 câu trích từ ví dụ slide).",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-006": [
+      {
+        "materialId": "it3120-mat-006",
+        "relativePath": "PTTKHT IT3120/Slide/l05-AD Overview.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 47,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 0,
+        "mcqCoveredAfterPatch": 0,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Slide bài giảng gốc (47p); đã lập chỉ mục vào bài học/cheatsheet/flashcard (2 lesson, 4 cheatsheet, 8 flashcard, 0 câu trích từ ví dụ slide).",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-007": [
+      {
+        "materialId": "it3120-mat-007",
+        "relativePath": "PTTKHT IT3120/Slide/l06-UC Analysis.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 71,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 0,
+        "mcqCoveredAfterPatch": 0,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Slide bài giảng gốc (71p); đã lập chỉ mục vào bài học/cheatsheet/flashcard (2 lesson, 3 cheatsheet, 8 flashcard, 0 câu trích từ ví dụ slide).",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-008": [
+      {
+        "materialId": "it3120-mat-008",
+        "relativePath": "PTTKHT IT3120/Slide/l06.1_behavioral_analysis.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 42,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 0,
+        "mcqCoveredAfterPatch": 0,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Slide bài giảng gốc (42p); đã lập chỉ mục vào bài học/cheatsheet/flashcard (1 lesson, 2 cheatsheet, 4 flashcard, 0 câu trích từ ví dụ slide).",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-009": [
+      {
+        "materialId": "it3120-mat-009",
+        "relativePath": "PTTKHT IT3120/Slide/l07-Architecture.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 53,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 0,
+        "mcqCoveredAfterPatch": 0,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Slide bài giảng gốc (53p); đã lập chỉ mục vào bài học/cheatsheet/flashcard (1 lesson, 1 cheatsheet, 7 flashcard, 0 câu trích từ ví dụ slide).",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-010": [
+      {
+        "materialId": "it3120-mat-010",
+        "relativePath": "PTTKHT IT3120/Slide/l08-Design.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 46,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 0,
+        "mcqCoveredAfterPatch": 1,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Slide bài giảng gốc (46p); đã lập chỉ mục vào bài học/cheatsheet/flashcard (1 lesson, 2 cheatsheet, 7 flashcard, 1 câu trích từ ví dụ slide).",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-011": [
+      {
+        "materialId": "it3120-mat-011",
+        "relativePath": "PTTKHT IT3120/Slide/l09_interface_design.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 25,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 0,
+        "mcqCoveredAfterPatch": 0,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Slide bài giảng gốc (25p); đã lập chỉ mục vào bài học/cheatsheet/flashcard (1 lesson, 2 cheatsheet, 6 flashcard, 0 câu trích từ ví dụ slide).",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-012": [
+      {
+        "materialId": "it3120-mat-012",
+        "relativePath": "PTTKHT IT3120/Slide/l10_design_the_classes_and_database.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 58,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 0,
+        "mcqCoveredAfterPatch": 0,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Slide bài giảng gốc (58p); đã lập chỉ mục vào bài học/cheatsheet/flashcard (1 lesson, 3 cheatsheet, 10 flashcard, 0 câu trích từ ví dụ slide).",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-013": [
+      {
+        "materialId": "it3120-mat-013",
+        "relativePath": "PTTKHT IT3120/Slide/NoiDungBaoCaoBTL.docx",
+        "contentClassification": "SYLLABUS_OR_ADMIN",
+        "pageCount": null,
+        "baselineLedgerStatus": "ADMIN_OR_SYLLABUS",
+        "disposition": "NOT_APPLICABLE_FINAL",
+        "recommendedLedgerStatus": "ADMIN_OR_SYLLABUS",
+        "totalCandidatesAudited": 0,
+        "mcqCoveredAfterPatch": 0,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Mẫu nội dung báo cáo bài tập lớn (.docx); tài liệu hành chính, không có câu hỏi thi cuối kỳ.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-014": [
+      {
+        "materialId": "it3120-mat-014",
+        "relativePath": "PTTKHT IT3120/Slide/object-oriented-modeling.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 25,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 0,
+        "mcqCoveredAfterPatch": 0,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Slide bài giảng gốc (25p); đã lập chỉ mục vào bài học/cheatsheet/flashcard (1 lesson, 0 cheatsheet, 2 flashcard, 0 câu trích từ ví dụ slide).",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-015": [
+      {
+        "materialId": "it3120-mat-015",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/oosad-pp2-1 (1).pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "pageCount": 4,
+        "baselineLedgerStatus": "PARTIALLY_EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 26,
+        "mcqCoveredAfterPatch": 24,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Đề cuối kỳ 20221 — Đề Lẻ (4p, bản riêng của it3120-mat-022 tr. 1–4, khác encoding & có 14 PDF annotations). 24/24 MCQ đã được bổ sung sourceRef vào it3120-q-ck221l-001..024 (0 MCQ mới); 2 câu Phần II (tr. 3–4) là tự luận.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-016": [
+      {
+        "materialId": "it3120-mat-016",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/oosad-pp2-1.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "pageCount": 4,
+        "baselineLedgerStatus": "NEAR_DUPLICATE_SKIPPED",
+        "disposition": "DUPLICATE",
+        "recommendedLedgerStatus": "NEAR_DUPLICATE_SKIPPED",
+        "totalCandidatesAudited": 26,
+        "mcqCoveredAfterPatch": 24,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Bản trùng văn bản & hình ảnh 100% với it3120-mat-015 và it3120-mat-022 tr. 1–4 (Đề Lẻ CK 20221, 19 PDF annotations). Đã đối soát 24/24 MCQ đều nằm trong ck221l-001..024 + 2 tự luận.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-017": [
+      {
+        "materialId": "it3120-mat-017",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/oosad-pp2-2.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "pageCount": 4,
+        "baselineLedgerStatus": "PARTIALLY_EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 26,
+        "mcqCoveredAfterPatch": 24,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Đề cuối kỳ 20221 — Đề Chẵn (4p, bản riêng của it3120-mat-022 tr. 5–8, có 19 PDF annotations). 24/24 MCQ đã được bổ sung sourceRef vào 9 câu chung ck221l-* + 15 câu ck221c-001..015 (0 MCQ mới); 2 câu Phần II (tr. 3–4) là tự luận.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-018": [
+      {
+        "materialId": "it3120-mat-018",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - cuối kì 20181.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "pageCount": 5,
+        "baselineLedgerStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+        "disposition": "ESSAY_OR_RUBRIC_ONLY",
+        "recommendedLedgerStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+        "totalCandidatesAudited": 4,
+        "mcqCoveredAfterPatch": 0,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Đề thi cuối kỳ 20181 (5p): 2 đề tự luận × 2 câu (8đ + 2đ = 4 câu tự luận). Xác nhận 0 câu MCQ.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-019": [
+      {
+        "materialId": "it3120-mat-019",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - cuối kì 20202.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "pageCount": 14,
+        "baselineLedgerStatus": "NEAR_DUPLICATE_SKIPPED",
+        "disposition": "DUPLICATE",
+        "recommendedLedgerStatus": "NEAR_DUPLICATE_SKIPPED",
+        "totalCandidatesAudited": 5,
+        "mcqCoveredAfterPatch": 0,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "REDACTION_REQUIRED",
+        "notes": "Đề cuối kỳ 20202 kèm bài làm viết tay sinh viên (14p, HOLD_PRIVACY — chứa PII sinh viên). Trùng đề tự luận với it3120-mat-038 (tr. 1–2) + ảnh đề tự luận chẵn/lẻ & bài làm tay (tr. 3–14). Xác nhận 0 câu MCQ.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-020": [
+      {
+        "materialId": "it3120-mat-020",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - cuối kì 20211.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "pageCount": 46,
+        "baselineLedgerStatus": "PARTIALLY_EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 40,
+        "mcqCoveredAfterPatch": 40,
+        "newQuestionsExtracted": 28,
+        "piiStatus": "NEEDS_MANUAL_REVIEW",
+        "notes": "Đề thi cuối kỳ 20211 online Moodle (46p ảnh chụp = đúng 40 MCQ + 6 trang cuộn/chụp lặp: Q8 tr.8–9, Q9 tr.10–11, Q20 tr.22&24, Q24 tr.27–29, Q38 tr.43–44). Đã khôi phục 28 MCQ mới (it3120-q-m20v11-001..028, 8 hình UML v11-ext-m20-*), giữ 5 câu cũ (ck211-001..005, thêm ref tr.24 cho ck211-002), và liên kết 7 câu trùng (Q3, Q10, Q21, Q25, Q31 tr.36 mờ→ck222a-009, Q32, Q33).",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-021": [
+      {
+        "materialId": "it3120-mat-021",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - cuối kì 20212.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "pageCount": 2,
+        "baselineLedgerStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+        "disposition": "ESSAY_OR_RUBRIC_ONLY",
+        "recommendedLedgerStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+        "totalCandidatesAudited": 2,
+        "mcqCoveredAfterPatch": 0,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Đề thi cuối kỳ 20212 (2p): 2 câu tự luận (Câu 1: 2đ, Câu 2: 8đ). Xác nhận 0 câu MCQ.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-022": [
+      {
+        "materialId": "it3120-mat-022",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - cuối kì 20221.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "pageCount": 8,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 52,
+        "mcqCoveredAfterPatch": 48,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Đề thi cuối kỳ 20221 gộp Lẻ (tr.1–4) + Chẵn (tr.5–8): 48/48 lượt MCQ (39 câu duy nhất: 24 ck221l + 15 ck221c) đã trích đầy đủ; 4 câu tự luận (2×2) tách riêng.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-023": [
+      {
+        "materialId": "it3120-mat-023",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - cuối kì 20222.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "pageCount": 21,
+        "baselineLedgerStatus": "PARTIALLY_EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 51,
+        "mcqCoveredAfterPatch": 48,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "NEEDS_MANUAL_REVIEW",
+        "notes": "Đề thi cuối kỳ 20222 Kíp 3 (21p = 2 đề đảo câu trên cùng ngân hàng 24 MCQ: Kíp 3A tr.1–9 + Kíp 3B tr.12–20 = 48 lượt MCQ, và 3 trang scan tự luận đã OCR tr.10, 11, 21). Đã khôi phục 2 lượt Câu 24 bị bỏ sót (A-#753b87 tr.9 → ck222b-015; B-#3bd63a tr.20 → ck222a-001), nâng cả 2 đề lên 24/24 COMPLETE. Ghi nhận 8 cặp trùng nội bộ v1.0 (32 ID cho 24 câu gốc) để integrator xem xét mà không phá ID ổn định.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-024": [
+      {
+        "materialId": "it3120-mat-024",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - cuối kì 20232.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "pageCount": 9,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 23,
+        "mcqCoveredAfterPatch": 20,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Đề thi cuối kỳ 20232 (9p): 20/20 MCQ đã trích đủ (kèm đáp án chính thức); Câu 21–23 (tr.3–9) là tự luận + sơ đồ lời giải.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-025": [
+      {
+        "materialId": "it3120-mat-025",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - cuối kì 20241.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "pageCount": 8,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 16,
+        "mcqCoveredAfterPatch": 16,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Đề thi cuối kỳ 20241 (8p): 16/16 MCQ đã trích đủ (kèm đáp án chính thức); Phần II Câu 1–3 (tr.3–8) là tự luận + 5 sơ đồ mẫu.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-026": [
+      {
+        "materialId": "it3120-mat-026",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - cuối kì 20242.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "pageCount": 53,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 69,
+        "mcqCoveredAfterPatch": 60,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "NEEDS_MANUAL_REVIEW",
+        "notes": "Đề thi cuối kỳ 20242 gồm 3 kíp (53p, đúng 69 header Question N): 60/60 MCQ (3×20) đã trích đủ; 9 câu tự luận (3×3, Q21–23 kèm barem) tách riêng.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-027": [
+      {
+        "materialId": "it3120-mat-027",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - cuối kì 20251.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "pageCount": 11,
+        "baselineLedgerStatus": "PARTIALLY_EXTRACTED",
+        "disposition": "PARTIAL_WITH_SOURCE_LIMITATION",
+        "recommendedLedgerStatus": "PARTIALLY_EXTRACTED",
+        "totalCandidatesAudited": 16,
+        "mcqCoveredAfterPatch": 11,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "NEEDS_MANUAL_REVIEW",
+        "notes": "Đề thi cuối kỳ 20251 (11p, 16 câu Moodle kèm key Mark 0.25/0.25): 11/11 MCQ trắc nghiệm chuẩn đã trích đủ (ck251-001..011; đã xác minh tọa độ y tr.5 đúng Question 6 là MCQ, Question 7 là kéo-thả). 5/16 câu còn lại là dạng tương tác kéo-thả/điền nhãn sơ đồ (Q3 tr.3, Q4 tr.4, Q7 tr.5, Q8 tr.6, Q12 tr.9), nằm ngoài schema single_choice/multiple_choice/true_false.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-028": [
+      {
+        "materialId": "it3120-mat-028",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - cuối kì 20252.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "pageCount": 7,
+        "baselineLedgerStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+        "disposition": "ESSAY_OR_RUBRIC_ONLY",
+        "recommendedLedgerStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+        "totalCandidatesAudited": 8,
+        "mcqCoveredAfterPatch": 0,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Đề thi cuối kỳ 20252 kèm barem chính thức (7p): 4 câu tự luận × a/b = 8 ý tự luận. Xác nhận 0 câu MCQ.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-029": [
+      {
+        "materialId": "it3120-mat-029",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - giữa kì 20242.pdf",
+        "contentClassification": "MIDTERM_EXAM",
+        "pageCount": 16,
+        "baselineLedgerStatus": "PARTIALLY_EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 160,
+        "mcqCoveredAfterPatch": 160,
+        "newQuestionsExtracted": 113,
+        "piiStatus": "CLEAN",
+        "notes": "Tập 4 đề giữa kỳ 20242 (16p, 4×40 = 160 lượt MCQ / 159 câu duy nhất — phát hiện thêm D2-Q25 ghi lỗi 'Q25D:' trên tr.6 và 163 vector highlight vàng #ffff00 phủ 157/160 câu). 46/160 câu đã liên kết v1.0 (gk242-001..046), 1 câu trùng tuyệt đối nội bộ (D2-Q2 tr.5 → gắn sourceRef thứ 2 vào D1-Q2), và đã trích mới toàn bộ 113/113 MCQ thuộc phạm vi kiến thức cuối kỳ (it3120-q-m29v11-001..113, sourceType=ORIGINAL_OTHER_SOURCE, KHÔNG tạo chế độ thi giữa kỳ). Tái sử dụng 3 hình UML có sẵn trên đĩa (m29-p10-02, m29-p11-01, m29-p14-01).",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-030": [
+      {
+        "materialId": "it3120-mat-030",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - thi thử kì 20202.pdf",
+        "contentClassification": "SAMPLE_EXAM",
+        "pageCount": 2,
+        "baselineLedgerStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+        "disposition": "ESSAY_OR_RUBRIC_ONLY",
+        "recommendedLedgerStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+        "totalCandidatesAudited": 4,
+        "mcqCoveredAfterPatch": 0,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Đề thi thử kỳ 20202 (2p): 4 câu tự luận. Xác nhận 0 câu MCQ.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-031": [
+      {
+        "materialId": "it3120-mat-031",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - thi thử kì 20212.pdf",
+        "contentClassification": "SAMPLE_EXAM",
+        "pageCount": 4,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "PARTIAL_WITH_SOURCE_LIMITATION",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 3,
+        "mcqCoveredAfterPatch": 3,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Đề mẫu thi thử kỳ 20212 (4p): tệp gốc chỉ in 3/20 câu MCQ minh họa (Câu 1–3; Câu 4–20 không có trong PDF) + 5 câu tự luận mẫu + phiếu trả lời trống. Đã trích 3/3 (100%) MCQ hiện hữu.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-032": [
+      {
+        "materialId": "it3120-mat-032",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - thi thử kì 20221.pdf",
+        "contentClassification": "SAMPLE_EXAM",
+        "pageCount": 4,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 26,
+        "mcqCoveredAfterPatch": 24,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Đề thi thử kỳ 20221 (4p): 24/24 MCQ đã trích đủ; Phần II Bài 1–2 (tr.3–4) là tự luận.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-033": [
+      {
+        "materialId": "it3120-mat-033",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - thi thử kì 20232.pdf",
+        "contentClassification": "SAMPLE_EXAM",
+        "pageCount": 3,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 5,
+        "mcqCoveredAfterPatch": 5,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Đề thi thử kỳ 20232 (3p): 5/5 MCQ đã trích đủ (tr.1–2); phần tự luận chứng từ nghiệp vụ (tr.2–3) tách riêng.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-034": [
+      {
+        "materialId": "it3120-mat-034",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - thi thử kì 20241.pdf",
+        "contentClassification": "SAMPLE_EXAM",
+        "pageCount": 3,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 18,
+        "mcqCoveredAfterPatch": 16,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Đề thi thử kỳ 20241 (3p): 16/16 MCQ đã trích đủ; Phần II Câu 1–2 (tr.2–3) là tự luận.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-035": [
+      {
+        "materialId": "it3120-mat-035",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - thi thử kì 20242.pdf",
+        "contentClassification": "SAMPLE_EXAM",
+        "pageCount": 26,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "PARTIAL_WITH_SOURCE_LIMITATION",
+        "recommendedLedgerStatus": "PARTIALLY_EXTRACTED",
+        "totalCandidatesAudited": 20,
+        "mcqCoveredAfterPatch": 17,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "REDACTION_REQUIRED",
+        "notes": "Đề thi thử kỳ 20242 (26p, HOLD_PRIVACY): 17/17 MCQ chuẩn đã trích đủ. 3/20 câu phi MCQ (Q4 tr.4 Dropdown 4đ, Q5 tr.5 Dropdown 4đ, Q10 tr.12–13 Numerical Input OCL 1đ) không thuộc schema MCQ chuẩn; tr.7 trắng; tr.24–26 là 3 tự luận.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-036": [
+      {
+        "materialId": "it3120-mat-036",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - tổng ôn 1.pdf",
+        "contentClassification": "LMS_QUIZ",
+        "pageCount": 23,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 23,
+        "mcqCoveredAfterPatch": 20,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "NEEDS_MANUAL_REVIEW",
+        "notes": "Bài tổng ôn 1 kỳ 20242 (23p): 20/20 MCQ đã trích đủ (kèm key LMS); 3 câu tự luận (tr.18–23) tách riêng.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-037": [
+      {
+        "materialId": "it3120-mat-037",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Phân tích thiết kế hệ thống - tổng ôn 2.pdf",
+        "contentClassification": "SAMPLE_EXAM",
+        "pageCount": 8,
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalCandidatesAudited": 18,
+        "mcqCoveredAfterPatch": 16,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "NEEDS_MANUAL_REVIEW",
+        "notes": "Bài tổng ôn 2 kỳ 20242 (8p): 16/16 MCQ đã liên kết đủ (5 chính + 11 trùng lặp gắn sourceRef); Q17–18 (tr.7–8) là tự luận.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3120-mat-038": [
+      {
+        "materialId": "it3120-mat-038",
+        "relativePath": "PTTKHT IT3120/Đề cuối kỳ/Thi-it3120-2k0hk2-2-1.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "pageCount": 2,
+        "baselineLedgerStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+        "disposition": "ESSAY_OR_RUBRIC_ONLY",
+        "recommendedLedgerStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+        "totalCandidatesAudited": 5,
+        "mcqCoveredAfterPatch": 0,
+        "newQuestionsExtracted": 0,
+        "piiStatus": "CLEAN",
+        "notes": "Đề thi cuối kỳ 20202 bản gốc sạch (Thi-it3120-2k0hk2-2-1.pdf, 2p): 5 câu tự luận (Câu 1–5). Xác nhận 0 câu MCQ.",
+        "worker": "sad-extractor"
+      }
+    ],
+    "it3180-mat-035": [
+      {
+        "materialId": "it3180-mat-035",
+        "scopeRole": "PRIMARY_EXERCISE_NOT_YET",
+        "pageCount": 20,
+        "disposition": "ESSAY_OR_RUBRIC_ONLY",
+        "recommendedLedgerStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+        "expectedCandidatesBefore": null,
+        "trueQuestionInstances": 0,
+        "linkedUniqueQuestionsBefore": 0,
+        "linkedUniqueQuestionsAfter": 0,
+        "newQuestionsExtracted": 0,
+        "piiFindings": "CLEAN (0 email, 0 phone, 0 8-digit MSSV, 0 LMS URLs).",
+        "notes": "IT3180_0704_C7.4-Ex_final.pdf — Purely worked design exercise slide deck (0 MCQs). Covers MVC + UML Package Diagram (p.5–7), Deployment Diagram for 1 Web + 2 DB primary/backup failover servers (p.8–9), Class Diagram + detailed spec table for FormListUsers (p.11–12), conceptual ERD User–Role N:M (1..* / 0..*) + logical relational tables (p.13–15), and algorithm Flowchart for UserController.submitNewUser() (p.16–17). Citation note passed to theory-editor for it3180-les-12-design-architecture (if cited in lesson, ledger status becomes EXTRACTED matching mat-001/002/059).",
+        "worker": "se-extractor-a"
+      }
+    ],
+    "it3180-mat-043": [
+      {
+        "materialId": "it3180-mat-043",
+        "scopeRole": "PRIMARY_EXERCISE_NOT_YET",
+        "pageCount": 18,
+        "disposition": "ESSAY_OR_RUBRIC_ONLY",
+        "recommendedLedgerStatus": "ESSAY_OR_RUBRIC_REFERENCE",
+        "expectedCandidatesBefore": null,
+        "trueQuestionInstances": 0,
+        "linkedUniqueQuestionsBefore": 0,
+        "linkedUniqueQuestionsAfter": 0,
+        "newQuestionsExtracted": 0,
+        "piiFindings": "CLEAN (0 email, 0 phone, 0 8-digit MSSV, 0 LMS URLs; note p.6 embedded reference image shows published ACM author credit of William C. Wake, 2000; p.8 uses dummy placeholder 'Ng.Van A').",
+        "notes": "IT3180_0804_C8.4-Ex_final.pdf — Purely worked software construction exercise slide deck (0 MCQs; p.6 and p.8 image-heavy slides visually inspected and confirmed code-convention graphics). Covers Sun & William Wake Java Coding Conventions + Javadoc (p.5–6), source header template (p.7–8), IDE auto-doc /// XML comments (p.9), NetBeans C++ / IntelliJ IDEA style configs (p.10), Checkstyle static analysis tool (p.11), Introduce Null Object refactoring (p.13), Replace Conditional with Polymorphism refactoring (p.14), and refactoring workflow + NetBeans Inspect and Transform (p.15). Citation note passed to theory-editor for it3180-les-14-construction-refactoring.",
+        "worker": "se-extractor-a"
+      }
+    ],
+    "it3180-mat-060": [
+      {
+        "materialId": "it3180-mat-060",
+        "scopeRole": "GAP_CHECK_EXTRACTED",
+        "pageCount": 12,
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedCandidatesBefore": 30,
+        "trueQuestionInstances": 30,
+        "linkedUniqueQuestionsBefore": 29,
+        "linkedUniqueQuestionsAfter": 29,
+        "newQuestionsExtracted": 0,
+        "notes": "30/30 sourceRefs linked across 29 unique pack Qs (it3180-q-lms-071 appears twice inside mat-060). 0 missed.",
+        "worker": "se-extractor-a"
+      }
+    ],
+    "it3180-mat-061": [
+      {
+        "materialId": "it3180-mat-061",
+        "scopeRole": "PRIMARY_PARTIAL_AUDIT",
+        "pageCount": 254,
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedCandidatesBefore": 445,
+        "trueQuestionInstances": 450,
+        "linkedUniqueQuestionsBefore": 320,
+        "linkedUniqueQuestionsAfter": 359,
+        "sourceRefsBefore": 390,
+        "sourceRefsAfter": 450,
+        "newQuestionsExtracted": 0,
+        "auditFile": ".work/swarm-b/patches/se-extractor-a/mat061-candidate-audit.json",
+        "piiFindings": "0 email, 0 phone, 0 8-digit MSSV; 159 pages contain LMS review URLs with attempt IDs/timestamps (none copied).",
+        "notes": "All 445 parsed candidates accounted for (315 ALREADY_LINKED, 91 EXACT_DUP_IN_MAT061 [70 non-OCR + 21 OCR], 39 EXACT_DUP_IN_MAT064_OR_PACK, 0 NEW_VALID_MCQ, 0 conflicts), plus 5 full-text Quiz 0701 Qs (p.126–127) not split by raw parser yet already in pack (=320 -> 359 unique Qs, 390 -> 450 sourceRefs). All 11 pages without questions (5 non-OCR: 54,105,171,224,242; 6 OCR: 23,26,29,32,42,62) are footer-only.",
+        "worker": "se-extractor-a"
+      }
+    ],
+    "it3180-mat-062": [
+      {
+        "materialId": "it3180-mat-062",
+        "relativePath": "CNPM IT3180/Tổng hợp quiz/Quiz.pdf",
+        "pageCount": 35,
+        "publicationStatus": "PENDING_OWNER_REVIEW",
+        "disposition": "PARTIAL_WITH_SOURCE_LIMITATION",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalRawItems": 58,
+        "inScopeMcqCount": 56,
+        "newQuestionsEmitted": 54,
+        "newVerifiedCount": 52,
+        "newProvisionalCount": 2,
+        "duplicateExistingCount": 2,
+        "excludedNonMcqCount": 2,
+        "missingInSourceNotes": "Tập hợp ảnh chụp MS Forms xuất từ Word gồm 58 ảnh độc nhất (số thứ tự Câu 3..60); Câu 1–2 không có trong file nguồn. Hai câu trả lời ngắn (#31 tr. 16 'go for lunch/withdraw cash' và #34 tr. 17 'usecase quá nhỏ') không thuộc phạm vi MCQ. Toàn bộ 56/56 MCQ hiện diện trong file đã được xử lý (54 mới + 2 gắn ref trùng lặp vào it3180-q-m80-028 và it3180-q-f71-064). Giữ nhãn PARTIAL_WITH_SOURCE_LIMITATION do khuyết #1–#2 trong file gốc; đề xuất ledger EXTRACTED (100% MCQ hiện diện đã xử lý, phủ đủ 35/35 trang).",
+        "piiAudit": {
+          "status": "CLEAN",
+          "locations": []
+        },
+        "answerKeyObservation": "EMBEDDED_IN_QUIZ — Toàn bộ 58 ảnh đều có dấu tick xanh chấm tự động MS Forms (32 huy hiệu '✓ Correct' không bị crop; 26 ảnh còn lại crop sát tiêu đề nhưng vẫn thấy rõ tick xanh bên cạnh phương án đúng, đã kiểm tra trực quan 58/58 ảnh; lưu ý Câu 24 tr. 13 SV chọn sai nhưng tick xanh vẫn chỉ rõ đáp án đúng).",
+        "worker": "se-extractor-b"
+      }
+    ],
+    "it3180-mat-063": [
+      {
+        "materialId": "it3180-mat-063",
+        "scopeRole": "GAP_CHECK_EXTRACTED",
+        "pageCount": 20,
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedCandidatesBefore": 50,
+        "trueQuestionInstances": 50,
+        "linkedUniqueQuestionsBefore": 42,
+        "linkedUniqueQuestionsAfter": 42,
+        "newQuestionsExtracted": 0,
+        "notes": "50/50 sourceRefs linked across 42 unique pack Qs (6 repeated Qs account for +8 refs: m63-001 x2, m63-002 x2, m63-010 x4, m63-014 x2, m63-028 x2, m63-029 x2; ledger counted 44 because m67-035 and m74-021 also cite mat-063 in answerProvenance). 0 missed.",
+        "worker": "se-extractor-a"
+      }
+    ],
+    "it3180-mat-064": [
+      {
+        "materialId": "it3180-mat-064",
+        "scopeRole": "GAP_CHECK_EXTRACTED",
+        "pageCount": 275,
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedCandidatesBefore": 485,
+        "trueQuestionInstances": 485,
+        "linkedUniqueQuestionsBefore": 348,
+        "linkedUniqueQuestionsAfter": 348,
+        "newQuestionsExtracted": 0,
+        "notes": "455/454 non-OCR refs linked across 348 unique pack Qs (0 non-OCR candidates on unlinked pages). Re-checked all 30 clean OCR Ch.9 questions (Quiz 0901–0906, p.202–223): 30/30 already exist in baseline pack (sourced from full-text mat-061 Ch.9, incl. CFG Quiz 0904 = it3180-q-lms-292..296). 0 missed unique MCQs (optional low-priority sourceRef backfill for the 30 OCR Ch.9 pages noted only, out of mat-061 scope).",
+        "worker": "se-extractor-a"
+      }
+    ],
+    "it3180-mat-065": [
+      {
+        "materialId": "it3180-mat-065",
+        "scopeRole": "GAP_CHECK_NEAR_DUPLICATE",
+        "pageCount": 7,
+        "disposition": "DUPLICATE",
+        "recommendedLedgerStatus": "NEAR_DUPLICATE_SKIPPED",
+        "expectedCandidatesBefore": 40,
+        "trueQuestionInstances": 40,
+        "linkedUniqueQuestionsBefore": 0,
+        "linkedUniqueQuestionsAfter": 0,
+        "newQuestionsExtracted": 0,
+        "notes": "Parity verified: 0/40 MCQ stems outside it3180-mat-082 (p.1–4 exact 1.000 match) + it3180-mat-083 (p.5–7 similarity 0.9934–0.9966; only exam-date header 13/01/2020 vs 22/01/2020, page-footer placement, and typo 'reqquirements' vs 'requirements' differ). Zero missed questions.",
+        "worker": "se-extractor-a"
+      }
+    ],
+    "it3180-mat-066": [
+      {
+        "materialId": "it3180-mat-066",
+        "relativePath": "CNPM IT3180/Đề thi/Công nghệ phần mềm - cuối kì 20211.pdf",
+        "pageCount": 25,
+        "publicationStatus": "HOLD_PRIVACY",
+        "disposition": "PARTIAL_WITH_SOURCE_LIMITATION",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "totalRawItems": 24,
+        "inScopeMcqCount": 20,
+        "newQuestionsEmitted": 0,
+        "crossMaterialCanonicalNewRefs": 3,
+        "duplicateExistingCount": 17,
+        "excludedNonMcqCount": 4,
+        "missingInSourceNotes": "Tài liệu HOLD_PRIVACY (giữ nguyên trạng thái, không công bố PDF gốc, không cắt bất kỳ hình ảnh nào từ file này). Phần 1 (tr. 1–23) gồm 20 ảnh chụp MCQ Moodle chưa nộp (NONE answer key): 17/20 trùng câu đã có trong pack nền (gắn addSourceRefs + addOriginalExamRefs cho it3180-exam-20211-final), 3/20 (Câu 3, 7, 8) hợp nhất khử trùng lặp chéo vào bản chuẩn không PII của it3180-mat-072 Part B (it3180-q-m72v11-014, -019, -018). Lưu ý lỗi biên tập gốc ở Câu 7 tr. 8 (dán nhầm stem chữ 'composition' kèm biểu đồ B--|>A, B*—*C). Phần 2 (tr. 24–25, text layer đầy đủ 3.388 ký tự) là 4 câu tự luận viết (6,0/10 điểm, PlaceOrder, không barem) — loại theo phạm vi sản phẩm.",
+        "piiAudit": {
+          "status": "REDACTION_REQUIRED_HOLD_PRIVACY",
+          "locations": [
+            {
+              "materialId": "it3180-mat-066",
+              "page": 1,
+              "kind": "student_name_and_mssv"
+            },
+            {
+              "materialId": "it3180-mat-066",
+              "page": 9,
+              "kind": "student_name_and_mssv"
+            },
+            {
+              "materialId": "it3180-mat-066",
+              "page": 12,
+              "kind": "student_name_and_mssv"
+            }
+          ]
+        },
+        "answerKeyObservation": "NONE — 20 ảnh chụp Moodle ở trạng thái 'Not yet answered'; 4 câu tự luận tr. 24–25 không có đáp án/barem.",
+        "worker": "se-extractor-b"
+      }
+    ],
+    "it3180-mat-067": [
+      {
+        "materialId": "it3180-mat-067",
+        "scopeRole": "GAP_CHECK_EXTRACTED",
+        "pageCount": 19,
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedCandidatesBefore": 45,
+        "trueQuestionInstances": 45,
+        "linkedUniqueQuestionsBefore": 44,
+        "linkedUniqueQuestionsAfter": 44,
+        "newQuestionsExtracted": 0,
+        "notes": "45/45 sourceRefs linked across 44 unique pack Qs (it3180-q-m67-011 appears twice inside mat-067). 0 missed.",
+        "worker": "se-extractor-a"
+      }
+    ],
+    "it3180-mat-068": [
+      {
+        "materialId": "it3180-mat-068",
+        "scopeRole": "PRIMARY_MIDTERM_PARTIAL",
+        "pageCount": 7,
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedCandidatesBefore": 11,
+        "trueQuestionInstances": 10,
+        "linkedUniqueQuestionsBefore": 0,
+        "linkedUniqueQuestionsAfter": 9,
+        "newQuestionsExtracted": 8,
+        "piiFindings": "CLEAN (0 email, 0 phone, 0 8-digit MSSV, 0 LMS URLs; blank 'Họ tên / MSSV' header on p.1).",
+        "notes": "Midterm exam 20231 (no standalone midterm exam created per Final Exam Edition scope; all MCQs tagged ORIGINAL_OTHER_SOURCE + midterm-supplementary). Raw parser's 11 candidates = 9 English UML2 Use Case MCQs (Q-1..Q-9, p.1–5) + 2 verbatim copies of open-ended essay Q-10 (p.6 == p.7 exact text, 1,736 chars each; excluded per scope). Q-2 (<<include>>) linked via existingQuestionRefAdditions to existing VERIFIED EN it3180-q-m76-051. 8 distinct MCQs extracted: it3180-q-m68v11-001, 003, 004, 005, 006 (PROVISIONAL), 007, 008, 009 (7 VERIFIED + 1 PROVISIONAL), with 11 clean lossless UML2 PNG figures extracted from embedded PDF streams (zero red-circle answer markings).",
+        "worker": "se-extractor-a"
+      }
+    ],
+    "it3180-mat-069": [
+      {
+        "materialId": "it3180-mat-069",
+        "scopeRole": "GAP_CHECK_DUPLICATE_ALIAS",
+        "pageCount": 12,
+        "disposition": "DUPLICATE",
+        "recommendedLedgerStatus": "DUPLICATE_ALIAS",
+        "expectedCandidatesBefore": null,
+        "trueQuestionInstances": 30,
+        "linkedUniqueQuestionsBefore": 0,
+        "linkedUniqueQuestionsAfter": 0,
+        "newQuestionsExtracted": 0,
+        "notes": "Parity verified: exact SHA-256 byte-for-byte duplicate of it3180-mat-060. Zero missed questions.",
+        "worker": "se-extractor-a"
+      }
+    ],
+    "it3180-mat-071": [
+      {
+        "materialId": "it3180-mat-071",
+        "scopeRole": "GAP_CHECK_EXTRACTED",
+        "pageCount": 103,
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedCandidatesBefore": 100,
+        "trueQuestionInstances": 100,
+        "linkedUniqueQuestionsBefore": 100,
+        "linkedUniqueQuestionsAfter": 100,
+        "newQuestionsExtracted": 0,
+        "notes": "100/100 MCQ sourceRefs linked in it3180-exam-20231-forms100 (Q101–Q105 p.45–48 are open-ended essays excluded by scope; 15 diagram-dependent UNVERIFIED Qs belong to se-verifier, not modified here). 0 missed MCQs.",
+        "worker": "se-extractor-a"
+      }
+    ],
+    "it3180-mat-072": [
+      {
+        "materialId": "it3180-mat-072",
+        "relativePath": "CNPM IT3180/Đề thi/Công nghệ phần mềm - quiz cô Mai Anh.pdf",
+        "pageCount": 61,
+        "publicationStatus": "HOLD_PRIVACY",
+        "disposition": "PARTIAL_WITH_SOURCE_LIMITATION",
+        "recommendedLedgerStatus": "PARTIALLY_EXTRACTED",
+        "totalRawItems": 81,
+        "inScopeMcqCount": 80,
+        "newQuestionsEmitted": 21,
+        "newVerifiedCount": 15,
+        "newProvisionalCount": 6,
+        "duplicateExistingCount": 29,
+        "partCSlideDirectRefsAdded": 3,
+        "partCSlideUnextractedCount": 27,
+        "excludedNonMcqCount": 1,
+        "missingInSourceNotes": "Tài liệu HOLD_PRIVACY (giữ nguyên trạng thái, không công bố PDF gốc) gộp 3 phần: (1) Part A (tr. 1–13, quiz Quilgo/Forms đã chấm 10/50đ): xử lý 30/30 MCQ có tick xanh tự động \\uf116 (21 trùng baseline + 9 câu mới it3180-q-m72v11-001..009; loại Câu 31 tự luận CPM/PERT 20đ tr. 13). (2) Part B (tr. 14–30, Google Form UML Class/Design chưa chấm tự động, có nét bút chữa bài viết tay): xử lý 20/20 MCQ (8 trùng baseline — gồm hình gốc sạch cho it3180-q-m67-006 tr. 19 và it3180-q-m67-034 tr. 21 + 12 câu mới it3180-q-m72v11-010..021, trong đó 3 câu gộp chung với mat-066 Câu 3, 7, 8). (3) Part C (tr. 31–61, slide Beamer tiếng Anh 'Exercises: Use Case Diagram Quiz' ngày 18/10/2021, đã OCR tuần tự 30 trang vào .work/swarm-b/ocr/it3180-mat-072.json): gồm 30 ảnh chụp ma trận Đúng/Sai 8–10 dòng từ TU Wien UML@Classroom (5 slide S01–S04 & S30 có nét bút đỏ vẽ đè trực tiếp lên sơ đồ/đáp án; 25 slide S05–S29 không có đáp án; nhiều câu đã xuất hiện bản dịch tiếng Việt trong ngân hàng). Đã kiểm kê đủ 30/30 slide trong dedup-audit.json và gắn 3 ref trực tiếp (S02→m67-036, S04→lms-190, S09→lms-170); 27 slide ma trận ảnh còn lại chưa chuyển thành MCQ do thiếu key chính thức / dính nét bút đỏ nên ghi nhận trung thực PARTIALLY_EXTRACTED.",
+        "piiAudit": {
+          "status": "REDACTION_REQUIRED_HOLD_PRIVACY",
+          "locations": [
+            {
+              "materialId": "it3180-mat-072",
+              "page": 1,
+              "kind": "student_email_hust_sis"
+            },
+            {
+              "materialId": "it3180-mat-072",
+              "page": 30,
+              "kind": "quilgo_submission_id_field"
+            },
+            {
+              "materialId": "it3180-mat-072",
+              "page": 31,
+              "kind": "lecturer_email_hust"
+            },
+            {
+              "materialId": "it3180-mat-072",
+              "page": "metadata",
+              "kind": "pdf_metadata_email"
+            }
+          ]
+        },
+        "answerKeyObservation": "MIXED — Part A (30 MCQ) có tick xanh chấm tự động \\uf116; Q31 CPM không key; Part B (20 MCQ) không key tự động (chỉ có tick xanh/gạch tay của người học trên bản in); Part C (30 slide) có 5 slide bút đỏ viết tay (S01–S04, S30) và 25 slide trắng.",
+        "worker": "se-extractor-b"
+      }
+    ],
+    "it3180-mat-073": [
+      {
+        "materialId": "it3180-mat-073",
+        "scopeRole": "GAP_CHECK_NEAR_DUPLICATE",
+        "pageCount": 275,
+        "disposition": "DUPLICATE",
+        "recommendedLedgerStatus": "NEAR_DUPLICATE_SKIPPED",
+        "expectedCandidatesBefore": null,
+        "trueQuestionInstances": 485,
+        "linkedUniqueQuestionsBefore": 0,
+        "linkedUniqueQuestionsAfter": 0,
+        "newQuestionsExtracted": 0,
+        "notes": "Parity verified against canonical it3180-mat-064: identical 275 pages, 0 differing normalized text pages, identical 22 low-text/OCR page indices. iLovePDF-recompressed copy; zero missed questions.",
+        "worker": "se-extractor-a"
+      }
+    ],
+    "it3180-mat-074": [
+      {
+        "materialId": "it3180-mat-074",
+        "scopeRole": "PRIMARY_SAMPLE_EXAM_PARTIAL",
+        "pageCount": 22,
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedCandidatesBefore": 25,
+        "trueQuestionInstances": 26,
+        "linkedUniqueQuestionsBefore": 24,
+        "linkedUniqueQuestionsAfter": 26,
+        "newQuestionsExtracted": 0,
+        "piiFindings": "0 email, 0 phone, 0 8-digit MSSV; 7 full-text pages (p.16–22) plus OCR page footers contain MOOC courseware URLs with fbclid query parameter (none copied).",
+        "notes": "3 timed MOOC daotao.ai attempts (20 Qs/attempt = 60 instances) merge to exactly 26 unique MCQs. Beyond the 24 already linked, 2 OCR diagram questions were verified visually to be pixel-identical to existing VERIFIED pack Qs: Pipe-and-Filter (p.3 / #4e31c0 p.11) -> it3180-q-m63-016, and Use Case generalization (#f28ddf p.4 / #496bf2 p.10) -> it3180-q-lms-184. Linked via existingQuestionRefAdditions + examUpdates raising it3180-exam-20221-mock to 26/26 COMPLETE. (Read-only note for se-verifier: Attempt 1 pages p.1,2,4,5,6,7 contain hand-drawn PDF annotations, incl. a red circle on p.4 for #b14ed4 / it3180-q-m74-010.)",
+        "worker": "se-extractor-a"
+      }
+    ],
+    "it3180-mat-075": [
+      {
+        "materialId": "it3180-mat-075",
+        "originalFilename": "Công nghệ phần mềm - ôn tập cuối kì 20252.pdf",
+        "contentClassification": "SAMPLE_EXAM",
+        "pageCount": 88,
+        "rawPdfPagesVerified": 88,
+        "textLayerStatus": "SCANNED_IMAGE_ONLY",
+        "hasAnswers": "NONE",
+        "baselineLedgerStatus": "NOT_YET_EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedQuestions": 197,
+        "baselineLinkedQuestions": 0,
+        "newQuestionsExtracted": 197,
+        "newSourceRefAdditions": 0,
+        "linkedLessonCount": 0,
+        "linkedExamCount": 1,
+        "totalRawItems": 198,
+        "excludedItemCount": 1,
+        "excludedItems": [
+          {
+            "originalQuestionNumber": "Câu #1",
+            "pdfPageStart": 1,
+            "pdfPageEnd": 2,
+            "classification": "WRITTEN_ESSAY_EXCLUDED",
+            "reason": "Bài tự luận thiết kế độc lập ('Enter your answer': xây dựng Hệ thống học trực tuyến E-Learning gồm 3 module với 3 ý a/b/c vẽ Use Case Diagram, đặc tả Use Case và vẽ Class Diagram); loại trừ theo phạm vi cứng chỉ trích xuất trắc nghiệm ôn thi cuối kỳ."
+          }
+        ],
+        "extractionSlices": [
+          {
+            "worker": "se-m75-1",
+            "sourceRange": "#2–#67",
+            "questionIds": "it3180-q-m75v11-001..it3180-q-m75v11-066",
+            "count": 66,
+            "pdfPages": "2–30"
+          },
+          {
+            "worker": "se-m75-2",
+            "sourceRange": "#68–#133",
+            "questionIds": "it3180-q-m75v11-067..it3180-q-m75v11-132",
+            "count": 66,
+            "pdfPages": "30–58"
+          },
+          {
+            "worker": "se-m75-3",
+            "sourceRange": "#134–#198",
+            "questionIds": "it3180-q-m75v11-133..it3180-q-m75v11-197",
+            "count": 65,
+            "pdfPages": "58–88"
+          }
+        ],
+        "dedupSummary": {
+          "exactDuplicatesVsBaseline723": 0,
+          "nearDuplicatesGe042JaccardVsBaseline723": 0,
+          "sharedScenarioDistinctQuestions": [
+            "#53 (statement coverage) vs #149 (branch coverage) on calculate(int x, int y)",
+            "#92 (missing EP case in TC1–TC4) vs #97 (total equivalence classes count) on course registration"
+          ]
+        },
+        "piiAudit": {
+          "baselinePiiStatus": "NEEDS_MANUAL_REVIEW",
+          "recommendedPiiStatus": "CLEAN",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": [],
+          "note": "Quét toàn văn OCR 88/88 trang (email, MSSV 8 chữ số, SĐT VN, họ tên, watermark Studocu, URL/token LMS): 0 phát hiện PII. Giữ nguyên PENDING_OWNER_REVIEW do chưa có xác nhận bản quyền công khai."
+        },
+        "proof": "Full 88-page Apple Vision OCR (avgConfidence=0.9931, cached by se-extractor-b) + targeted visual PDF verification confirmed 198 total MS Forms items across blank unsubmitted screenshots (0 green checkmarks, 0 selected radio buttons; hasAnswers=NONE). Item #1 (p.1–2) is a standalone E-Learning design essay excluded per strict MCQ final-exam scope. All 197 in-scope 5-option MCQs (#2–#198) are extracted with deterministic IDs it3180-q-m75v11-001..197 across se-m75-1 (66), se-m75-2 (66), and se-m75-3 (65), grouped into OriginalExam it3180-exam-20252-review197 (SAMPLE_EXAM, COMPLETE, answerKeyStatus=NO_KEY). Zero exact/near duplicates vs 723 baseline IT3180 questions; zero PII hits.",
+        "worker": "se-m75-1"
+      }
+    ],
+    "it3180-mat-076": [
+      {
+        "materialId": "it3180-mat-076",
+        "scopeRole": "GAP_CHECK_EXTRACTED",
+        "pageCount": 16,
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedCandidatesBefore": 94,
+        "trueQuestionInstances": 94,
+        "linkedUniqueQuestionsBefore": 94,
+        "linkedUniqueQuestionsAfter": 94,
+        "newQuestionsExtracted": 0,
+        "notes": "94/94 sourceRefs linked across 94 unique pack Qs. 0 missed.",
+        "worker": "se-extractor-a"
+      }
+    ],
+    "it3180-mat-080": [
+      {
+        "materialId": "it3180-mat-080",
+        "scopeRole": "GAP_CHECK_EXTRACTED",
+        "pageCount": 10,
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedCandidatesBefore": 54,
+        "trueQuestionInstances": 54,
+        "linkedUniqueQuestionsBefore": 54,
+        "linkedUniqueQuestionsAfter": 54,
+        "newQuestionsExtracted": 0,
+        "notes": "54/54 sourceRefs linked across 54 unique pack Qs (ledger reported 55 because it3180-q-lms-188 references mat-080 inside answerProvenance/competingAnswers). 0 missed.",
+        "worker": "se-extractor-a"
+      }
+    ],
+    "it3180-mat-081": [
+      {
+        "materialId": "it3180-mat-081",
+        "scopeRole": "GAP_CHECK_NEAR_DUPLICATE",
+        "pageCount": 7,
+        "disposition": "DUPLICATE",
+        "recommendedLedgerStatus": "NEAR_DUPLICATE_SKIPPED",
+        "expectedCandidatesBefore": 40,
+        "trueQuestionInstances": 40,
+        "linkedUniqueQuestionsBefore": 0,
+        "linkedUniqueQuestionsAfter": 0,
+        "newQuestionsExtracted": 0,
+        "notes": "Parity verified: normalized text ratio = 1.00000 on all 7/7 pages vs concatenation of it3180-mat-082 (p.1–4) + it3180-mat-083 (p.5–7). Zero missed questions.",
+        "worker": "se-extractor-a"
+      }
+    ],
+    "it3180-mat-082": [
+      {
+        "materialId": "it3180-mat-082",
+        "scopeRole": "GAP_CHECK_EXTRACTED",
+        "pageCount": 4,
+        "disposition": "PARTIAL_WITH_SOURCE_LIMITATION",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedCandidatesBefore": 20,
+        "trueQuestionInstances": 20,
+        "linkedUniqueQuestionsBefore": 20,
+        "linkedUniqueQuestionsAfter": 20,
+        "newQuestionsExtracted": 0,
+        "notes": "20/20 Part-1 MCQs linked (4/10 pts). Part 2 (p.3–4, 6/10 pts, incl. equivalence partitioning black-box essay) is open-ended essay excluded by Final Exam Edition scope. 0 missed MCQs.",
+        "worker": "se-extractor-a"
+      }
+    ],
+    "it3180-mat-083": [
+      {
+        "materialId": "it3180-mat-083",
+        "scopeRole": "GAP_CHECK_EXTRACTED",
+        "pageCount": 3,
+        "disposition": "PARTIAL_WITH_SOURCE_LIMITATION",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedCandidatesBefore": 20,
+        "trueQuestionInstances": 20,
+        "linkedUniqueQuestionsBefore": 20,
+        "linkedUniqueQuestionsAfter": 20,
+        "newQuestionsExtracted": 0,
+        "notes": "20/20 Part-1 MCQs linked (same MCQ pool as mat-082 reordered). Part 2 (p.3, 6/10 pts, incl. Activity Diagram & Basis path testing essay) excluded by scope. 0 missed MCQs.",
+        "worker": "se-extractor-a"
+      }
+    ],
+    "it3190-mat-001": [
+      {
+        "materialId": "it3190-mat-001",
+        "originalFilename": "L0-intro.pdf",
+        "contentClassification": "SYLLABUS_OR_ADMIN",
+        "pageCount": 12,
+        "rawPdfPagesVerified": 12,
+        "textLayerStatus": "FULL_TEXT",
+        "baselineLedgerStatus": "ADMIN_OR_SYLLABUS",
+        "disposition": "NOT_APPLICABLE_FINAL",
+        "recommendedLedgerStatus": "ADMIN_OR_SYLLABUS",
+        "expectedQuestions": 0,
+        "baselineLinkedQuestions": 1,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 0,
+        "linkedLessonCount": 1,
+        "linkedExamCount": 0,
+        "piiAudit": {
+          "baselinePiiStatus": "CLEAN",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": []
+        },
+        "proof": "Raw PDF verified (12/12 pages, FULL_TEXT). Keyword scan across cached slide text for quiz/MCQ/exercise/homework/review banks returned 0 hits; regex scan for multi-choice A./B./C. option layouts returned 0 pages; deck ends with standard references/summary and closing slide. Low-text (<30 chars) pages [1, 11] are cover/section/diagram/library-logo slides only. Administrative/course-overview template (linked in 1 lesson, 1 question citation).",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-002": [
+      {
+        "materialId": "it3190-mat-002",
+        "originalFilename": "L1-introduction.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 38,
+        "rawPdfPagesVerified": 38,
+        "textLayerStatus": "FULL_TEXT",
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedQuestions": 0,
+        "baselineLinkedQuestions": 16,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 0,
+        "linkedLessonCount": 1,
+        "linkedExamCount": 0,
+        "piiAudit": {
+          "baselinePiiStatus": "CLEAN",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": []
+        },
+        "proof": "Raw PDF verified (38/38 pages, FULL_TEXT). Keyword scan across cached slide text for quiz/MCQ/exercise/homework/review banks returned 0 hits; regex scan for multi-choice A./B./C. option layouts returned 0 pages; deck ends with standard references/summary and closing slide. Low-text (<30 chars) pages [1] are cover/section/diagram/library-logo slides only. Theory indexed across 1 lesson(s), 4 cheat-sheet entry(s), 5 flashcard(s), and 16 question citation(s).",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-003": [
+      {
+        "materialId": "it3190-mat-003",
+        "originalFilename": "L1.2-data-mining.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 29,
+        "rawPdfPagesVerified": 29,
+        "textLayerStatus": "FULL_TEXT",
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedQuestions": 0,
+        "baselineLinkedQuestions": 4,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 0,
+        "linkedLessonCount": 1,
+        "linkedExamCount": 0,
+        "piiAudit": {
+          "baselinePiiStatus": "CLEAN",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": []
+        },
+        "proof": "Raw PDF verified (29/29 pages, FULL_TEXT). Keyword scan across cached slide text for quiz/MCQ/exercise/homework/review banks returned 0 hits; regex scan for multi-choice A./B./C. option layouts returned 0 pages; deck ends with standard references/summary and closing slide. Low-text (<30 chars) pages [1, 4, 24] are cover/section/diagram/library-logo slides only. Theory indexed across 1 lesson(s), 1 cheat-sheet entry(s), 1 flashcard(s), and 4 question citation(s).",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-004": [
+      {
+        "materialId": "it3190-mat-004",
+        "originalFilename": "L10-neural-network.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 71,
+        "rawPdfPagesVerified": 71,
+        "textLayerStatus": "FULL_TEXT",
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedQuestions": 0,
+        "baselineLinkedQuestions": 9,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 0,
+        "linkedLessonCount": 1,
+        "linkedExamCount": 0,
+        "piiAudit": {
+          "baselinePiiStatus": "CLEAN",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": []
+        },
+        "proof": "Raw PDF verified (71/71 pages, FULL_TEXT). Keyword scan across cached slide text for quiz/MCQ/exercise/homework/review banks returned 0 hits; regex scan for multi-choice A./B./C. option layouts returned 0 pages; deck ends with standard references/summary and closing slide. Low-text (<30 chars) pages [1, 69] are cover/section/diagram/library-logo slides only. Theory indexed across 1 lesson(s), 5 cheat-sheet entry(s), 6 flashcard(s), and 9 question citation(s).",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-005": [
+      {
+        "materialId": "it3190-mat-005",
+        "originalFilename": "L11-SVM.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 52,
+        "rawPdfPagesVerified": 52,
+        "textLayerStatus": "FULL_TEXT",
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedQuestions": 0,
+        "baselineLinkedQuestions": 10,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 0,
+        "linkedLessonCount": 1,
+        "linkedExamCount": 0,
+        "piiAudit": {
+          "baselinePiiStatus": "CLEAN",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": []
+        },
+        "proof": "Raw PDF verified (52/52 pages, FULL_TEXT). Keyword scan across cached slide text for quiz/MCQ/exercise/homework/review banks returned 0 hits; regex scan for multi-choice A./B./C. option layouts returned 0 pages; deck ends with standard references/summary and closing slide. Low-text (<30 chars) pages [1] are cover/section/diagram/library-logo slides only. Theory indexed across 1 lesson(s), 5 cheat-sheet entry(s), 6 flashcard(s), and 10 question citation(s).",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-006": [
+      {
+        "materialId": "it3190-mat-006",
+        "originalFilename": "L12-assoc-rules.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 28,
+        "rawPdfPagesVerified": 28,
+        "textLayerStatus": "FULL_TEXT",
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedQuestions": 0,
+        "baselineLinkedQuestions": 10,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 0,
+        "linkedLessonCount": 1,
+        "linkedExamCount": 0,
+        "piiAudit": {
+          "baselinePiiStatus": "CLEAN",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": []
+        },
+        "proof": "Raw PDF verified (28/28 pages, FULL_TEXT). Keyword scan across cached slide text for quiz/MCQ/exercise/homework/review banks returned 0 hits; regex scan for multi-choice A./B./C. option layouts returned 0 pages; deck ends with standard references/summary and closing slide. Low-text (<30 chars) pages [1] are cover/section/diagram/library-logo slides only. Theory indexed across 1 lesson(s), 5 cheat-sheet entry(s), 6 flashcard(s), and 10 question citation(s).",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-007": [
+      {
+        "materialId": "it3190-mat-007",
+        "originalFilename": "L2-preprocess.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 20,
+        "rawPdfPagesVerified": 20,
+        "textLayerStatus": "FULL_TEXT",
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedQuestions": 0,
+        "baselineLinkedQuestions": 10,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 0,
+        "linkedLessonCount": 1,
+        "linkedExamCount": 0,
+        "piiAudit": {
+          "baselinePiiStatus": "CLEAN",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": []
+        },
+        "proof": "Raw PDF verified (20/20 pages, FULL_TEXT). Keyword scan across cached slide text for quiz/MCQ/exercise/homework/review banks returned 0 hits; regex scan for multi-choice A./B./C. option layouts returned 0 pages; deck ends with standard references/summary and closing slide. Low-text (<30 chars) pages [1] are cover/section/diagram/library-logo slides only. Theory indexed across 1 lesson(s), 5 cheat-sheet entry(s), 6 flashcard(s), and 10 question citation(s).",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-008": [
+      {
+        "materialId": "it3190-mat-008",
+        "originalFilename": "L3-linear-regression.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 24,
+        "rawPdfPagesVerified": 24,
+        "textLayerStatus": "FULL_TEXT",
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedQuestions": 0,
+        "baselineLinkedQuestions": 15,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 0,
+        "linkedLessonCount": 1,
+        "linkedExamCount": 0,
+        "piiAudit": {
+          "baselinePiiStatus": "CLEAN",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": []
+        },
+        "proof": "Raw PDF verified (24/24 pages, FULL_TEXT). Keyword scan across cached slide text for quiz/MCQ/exercise/homework/review banks returned 0 hits; regex scan for multi-choice A./B./C. option layouts returned 0 pages; deck ends with standard references/summary and closing slide. Low-text (<30 chars) pages [1] are cover/section/diagram/library-logo slides only. Theory indexed across 1 lesson(s), 6 cheat-sheet entry(s), 6 flashcard(s), and 15 question citation(s).",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-009": [
+      {
+        "materialId": "it3190-mat-009",
+        "originalFilename": "L4-5-clustering.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 32,
+        "rawPdfPagesVerified": 32,
+        "textLayerStatus": "FULL_TEXT",
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedQuestions": 0,
+        "baselineLinkedQuestions": 13,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 0,
+        "linkedLessonCount": 1,
+        "linkedExamCount": 0,
+        "piiAudit": {
+          "baselinePiiStatus": "CLEAN",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": []
+        },
+        "proof": "Raw PDF verified (32/32 pages, FULL_TEXT). Keyword scan across cached slide text for quiz/MCQ/exercise/homework/review banks returned 0 hits; regex scan for multi-choice A./B./C. option layouts returned 0 pages; deck ends with standard references/summary and closing slide. Low-text (<30 chars) pages [1] are cover/section/diagram/library-logo slides only. Theory indexed across 1 lesson(s), 5 cheat-sheet entry(s), 6 flashcard(s), and 13 question citation(s).",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-010": [
+      {
+        "materialId": "it3190-mat-010",
+        "originalFilename": "L6-model-assessment.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 30,
+        "rawPdfPagesVerified": 30,
+        "textLayerStatus": "FULL_TEXT",
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedQuestions": 0,
+        "baselineLinkedQuestions": 13,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 0,
+        "linkedLessonCount": 1,
+        "linkedExamCount": 0,
+        "piiAudit": {
+          "baselinePiiStatus": "CLEAN",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": []
+        },
+        "proof": "Raw PDF verified (30/30 pages, FULL_TEXT). Keyword scan across cached slide text for quiz/MCQ/exercise/homework/review banks returned 0 hits; regex scan for multi-choice A./B./C. option layouts returned 0 pages; deck ends with standard references/summary and closing slide. Low-text (<30 chars) pages [1] are cover/section/diagram/library-logo slides only. Theory indexed across 1 lesson(s), 7 cheat-sheet entry(s), 6 flashcard(s), and 13 question citation(s).",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-011": [
+      {
+        "materialId": "it3190-mat-011",
+        "originalFilename": "L7-KNN.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 23,
+        "rawPdfPagesVerified": 23,
+        "textLayerStatus": "FULL_TEXT",
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedQuestions": 0,
+        "baselineLinkedQuestions": 17,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 0,
+        "linkedLessonCount": 1,
+        "linkedExamCount": 0,
+        "piiAudit": {
+          "baselinePiiStatus": "CLEAN",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": []
+        },
+        "proof": "Raw PDF verified (23/23 pages, FULL_TEXT). Keyword scan across cached slide text for quiz/MCQ/exercise/homework/review banks returned 0 hits; regex scan for multi-choice A./B./C. option layouts returned 0 pages; deck ends with standard references/summary and closing slide. Low-text (<30 chars) pages [1] are cover/section/diagram/library-logo slides only. Theory indexed across 1 lesson(s), 5 cheat-sheet entry(s), 6 flashcard(s), and 17 question citation(s).",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-012": [
+      {
+        "materialId": "it3190-mat-012",
+        "originalFilename": "L8-random-forests.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 43,
+        "rawPdfPagesVerified": 43,
+        "textLayerStatus": "FULL_TEXT",
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedQuestions": 0,
+        "baselineLinkedQuestions": 14,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 0,
+        "linkedLessonCount": 2,
+        "linkedExamCount": 0,
+        "piiAudit": {
+          "baselinePiiStatus": "CLEAN",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": []
+        },
+        "proof": "Raw PDF verified (43/43 pages, FULL_TEXT). Keyword scan across cached slide text for quiz/MCQ/exercise/homework/review banks returned 0 hits; regex scan for multi-choice A./B./C. option layouts returned 0 pages; deck ends with standard references/summary and closing slide. Low-text (<30 chars) pages [1] are cover/section/diagram/library-logo slides only. Theory indexed across 2 lesson(s), 6 cheat-sheet entry(s), 6 flashcard(s), and 14 question citation(s).",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-013": [
+      {
+        "materialId": "it3190-mat-013",
+        "originalFilename": "L9-prob-model.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 47,
+        "rawPdfPagesVerified": 47,
+        "textLayerStatus": "FULL_TEXT",
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedQuestions": 0,
+        "baselineLinkedQuestions": 10,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 0,
+        "linkedLessonCount": 1,
+        "linkedExamCount": 0,
+        "piiAudit": {
+          "baselinePiiStatus": "CLEAN",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": []
+        },
+        "proof": "Raw PDF verified (47/47 pages, FULL_TEXT). Keyword scan across cached slide text for quiz/MCQ/exercise/homework/review banks returned 0 hits; regex scan for multi-choice A./B./C. option layouts returned 0 pages; deck ends with standard references/summary and closing slide. Low-text (<30 chars) pages [1, 7, 8, 24, 34] are cover/section/diagram/library-logo slides only. Theory indexed across 1 lesson(s), 5 cheat-sheet entry(s), 6 flashcard(s), and 10 question citation(s).",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-014": [
+      {
+        "materialId": "it3190-mat-014",
+        "originalFilename": "L9.1-pro-models-em.pdf",
+        "contentClassification": "SLIDE",
+        "pageCount": 21,
+        "rawPdfPagesVerified": 21,
+        "textLayerStatus": "FULL_TEXT",
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedQuestions": 0,
+        "baselineLinkedQuestions": 5,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 0,
+        "linkedLessonCount": 1,
+        "linkedExamCount": 0,
+        "piiAudit": {
+          "baselinePiiStatus": "CLEAN",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": []
+        },
+        "proof": "Raw PDF verified (21/21 pages, FULL_TEXT). Keyword scan across cached slide text for quiz/MCQ/exercise/homework/review banks returned 0 hits; regex scan for multi-choice A./B./C. option layouts returned 0 pages; deck ends with standard references/summary and closing slide. Low-text (<30 chars) pages [1, 4] are cover/section/diagram/library-logo slides only. Theory indexed across 1 lesson(s), 4 cheat-sheet entry(s), 6 flashcard(s), and 5 question citation(s).",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-015": [
+      {
+        "materialId": "it3190-mat-015",
+        "originalFilename": "Học máy - cuối kì 20211.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "linkedExamId": "it3190-exam-20211-final",
+        "examCompletenessBefore": "PARTIAL",
+        "examCompletenessAfter": "PARTIAL",
+        "pageCount": 7,
+        "rawPdfPagesVerified": 7,
+        "textLayerStatus": "SCANNED_IMAGE_ONLY",
+        "baselineLedgerStatus": "PARTIALLY_EXTRACTED",
+        "disposition": "PARTIAL_WITH_SOURCE_LIMITATION",
+        "recommendedLedgerStatus": "PARTIALLY_EXTRACTED",
+        "expectedQuestions": 45,
+        "recoverableQuestionsInRawPdf": 44,
+        "baselineLinkedQuestions": 44,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 0,
+        "missingQuestionIdsOrNumbers": [
+          "Q1 (absent from raw PDF)"
+        ],
+        "piiAudit": {
+          "baselinePiiStatus": "NEEDS_MANUAL_REVIEW",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": [
+            {
+              "pdfPage": null,
+              "kind": "pdf_metadata_author",
+              "note": "Non-empty PDF /Author field (16 chars) in raw file metadata; never copied into pack."
+            }
+          ]
+        },
+        "proof": "Raw PDF has 7 pages (MediaBox=CropBox=612x792pt, 0 OCGs, 0 embedded files) containing exactly 44 referenced question screenshot images (p.1: 6 [Q2–Q7], p.2: 6 [Q8–Q13], p.3: 5 [Q14–Q18], p.4: 7 [Q19–Q25], p.5: 7 [Q26–Q32], p.6: 6 [Q33–Q38], p.7: 7 [Q39–Q45]). Visual check of p.1 confirms the first image begins directly at y=72.0pt with 'Question 2' (K-means A=(0;2), B=(0;1), C=(1;0)). All 72 non-page image xrefs (xref 706–925, max 13,140 bytes) are paired sparse color+SMask ink-annotation appearance bitmaps for the 158 PDF annotations (152 Ink, 5 Square, 1 FreeText on p.7 near y=279pt: a 39-char student note on 'prediction'). No out-of-crop images or text exist. Q1 is genuinely absent from the raw PDF; all 44/44 present questions (Q2–Q45) are extracted and mapped 1-to-1 in it3190-exam-20211-final. Existing table figures (p.3, p.6) are already cropped in public/figures/it3190/.",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-016": [
+      {
+        "materialId": "it3190-mat-016",
+        "originalFilename": "Học máy - cuối kì 20212.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "linkedExamId": "it3190-exam-20212-final",
+        "examCompletenessBefore": "PARTIAL",
+        "examCompletenessAfter": "PARTIAL",
+        "pageCount": 13,
+        "rawPdfPagesVerified": 13,
+        "textLayerStatus": "PARTIAL_TEXT",
+        "baselineLedgerStatus": "PARTIALLY_EXTRACTED",
+        "disposition": "PARTIAL_WITH_SOURCE_LIMITATION",
+        "recommendedLedgerStatus": "PARTIALLY_EXTRACTED",
+        "expectedQuestions": 40,
+        "recoverableQuestionsInRawPdf": 39,
+        "baselineLinkedQuestions": 39,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 0,
+        "missingQuestionIdsOrNumbers": [
+          "Q30 (absent from raw PDF between Q29 and Q31 on p.10)"
+        ],
+        "piiAudit": {
+          "baselinePiiStatus": "NEEDS_MANUAL_REVIEW",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": [
+            {
+              "pdfPage": "1-13",
+              "kind": "studocu_download_footer",
+              "note": "Generic download footer & numeric document download marker on all 13 pages (no student name/email/MSSV in text layer)."
+            },
+            {
+              "pdfPage": 10,
+              "kind": "annotation_author_handle",
+              "note": "PDF Stamp annotation (#Placed Image, xref 421) contains a 5-char author title string in annotation metadata; omitted from pack."
+            }
+          ]
+        },
+        "proof": "Raw PDF has 13 pages (MediaBox=CropBox=612x792pt, 1 OCG 'Fill & Sign', 6 annotations, 0 embedded files) containing 47 referenced page images + 1 Stamp-annotation image (xref 421). All 47 page images are accounted for: 39 contiguous Moodle question screenshots (Q1–Q29, Q31–Q40) plus 8 student-pasted study-note/slide crops visually confirmed as non-questions (p.1: 1168x790 ML vs Data Mining slide; p.4: 1153x305 RSS formula slide; p.7: 232x200 annotated copy of 8-row k-NN table; p.8: 619x324 Uncertainty slide; p.9: 544x356 Bayes' theorem slide + 1129x374 MAP Gaussian Naive Bayes slide; p.12: 553x261 + 609x207 Random Forest 3-components slide). Unreferenced image xref 421 (835x638 PNG) inside the p.10 Stamp annotation (rect 294.3..478.3, 268.4..408.9) was extracted and visually verified as a Vietnamese student explanation note on soft-margin SVM parameter C placed over whitespace beside Q28. Visual check of p.10 confirms Q27, Q28, Q29 jump directly to Q31; p.13 ends at Q40 ('Final: 23/40'). Q30 is genuinely absent from the raw PDF. All 39/39 present questions are extracted and linked 1-to-1 in it3190-exam-20212-final.",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-017": [
+      {
+        "materialId": "it3190-mat-017",
+        "originalFilename": "Học máy - cuối kì 20221.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "linkedExamId": "it3190-exam-20221-final",
+        "examCompletenessBefore": "PARTIAL",
+        "examCompletenessAfter": "PARTIAL",
+        "pageCount": 40,
+        "rawPdfPagesVerified": 40,
+        "textLayerStatus": "SCANNED_IMAGE_ONLY",
+        "baselineLedgerStatus": "PARTIALLY_EXTRACTED",
+        "disposition": "PARTIAL_WITH_SOURCE_LIMITATION",
+        "recommendedLedgerStatus": "PARTIALLY_EXTRACTED",
+        "expectedQuestions": 45,
+        "recoverableQuestionsInRawPdf": 29,
+        "baselineLinkedQuestions": 29,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 3,
+        "missingQuestionIdsOrNumbers": [
+          "16 of 45 exam questions absent (compilation only has 40 monitor photos = 33 byte-unique = 29 unique questions across 3 attempts)"
+        ],
+        "piiAudit": {
+          "baselinePiiStatus": "NEEDS_MANUAL_REVIEW",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": [],
+          "notes": "All 17 full-frame header strips (p.1–9, 17, 19–21, 25, 35, 38, 40) and 12 targeted monitor photos (incl. p.16 UniKey IME toolbar) visually checked: 0 student names, emails, MSSVs, or LMS URL bars detected. PDF metadata contains only format/producer/modDate."
+        },
+        "proof": "All 40 pages (MediaBox=CropBox=842x595pt, 1 embedded image per page, 40 referenced / 40 total images, 0 orphans, 0 embedded files, 0 unreadable pages) mapped 1-to-1 in mat017PageMap. Structural & Q# conflict evidence shows the compilation pools phone photos from 3 distinct Moodle attempts (refining v1.0 note's '2 attempts'): Cluster A (1920x1080, 9p: p.1–9, 'Not yet answered', Time left ~0:51–0:54), Cluster B (1152x864, 8p: p.17, 19–21, 25, 35, 38, 40, 'Not yet answered'), and Cluster C (426–840x177–425, 23p: p.10–16, 18, 22–24, 26–34, 36–37, 39, 'Answer saved', Time left 0:05:51–0:10:32). Exactly 7 duplicate pages share byte-identical image MD5s: p.13=p.12, p.15=p.14, p.24=p.23, p.27=p.26, p.30=p.29, p.34=p.33, p.37=p.36 (40 - 7 = 33 byte-unique images). Another 4 byte-unique pages are cross-attempt repeats of questions already present: p.19 (Q13) -> p.12 (Q23, it3190-q-ck211-005), p.29 (Q27) -> p.2 (Q35, it3190-q-ck211-004), p.32 (Q21) -> p.21 (Q3, it3190-q-ck211-039), and p.35 (Q18) -> p.6 (Q24, it3190-q-ck221-006) (33 - 4 = 29 unique questions). All 10 low-OCR-confidence pages (<0.85: p.14–16, 18, 22, 26–27, 29–30, 32) plus p.11 (tight 426x177 crop) and p.19 were visually inspected and confirmed completely legible (low OCR confidence was monitor moiré). 0 unextracted questions remain; 3 previously unreferenced cross-attempt pages (p.19, p.29, p.32) are added via existingQuestionRefAdditions to match p.35's existing convention and lift coveredPdfPageCount from 30/40 to 33/40 (100% of byte-unique images).",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-018": [
+      {
+        "materialId": "it3190-mat-018",
+        "originalFilename": "Học máy - cuối kì 20222.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "linkedExamId": "it3190-exam-20222-final",
+        "examCompletenessBefore": "PARTIAL",
+        "examCompletenessAfter": "PARTIAL",
+        "pageCount": 14,
+        "rawPdfPagesVerified": 14,
+        "textLayerStatus": "SCANNED_IMAGE_ONLY",
+        "baselineLedgerStatus": "PARTIALLY_EXTRACTED",
+        "disposition": "PARTIAL_WITH_SOURCE_LIMITATION",
+        "recommendedLedgerStatus": "PARTIALLY_EXTRACTED",
+        "expectedQuestions": 45,
+        "recoverableQuestionsInRawPdf": 44,
+        "truncatedQuestionsInRawPdf": 1,
+        "baselineLinkedQuestions": 45,
+        "baselineTotalQuestionRefsIncludingAux": 47,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 0,
+        "missingQuestionIdsOrNumbers": [
+          "Q45 (#352277, p.14/14 — truncated mid-table; prompt & options absent from PDF stream)"
+        ],
+        "piiAudit": {
+          "baselinePiiStatus": "NEEDS_MANUAL_REVIEW",
+          "publicationStatus": "PENDING_OWNER_REVIEW",
+          "findings": [
+            {
+              "pdfPage": "1-14",
+              "kind": "lms_courseware_url_footer",
+              "note": "Browser print footer displays the soict.daotao.ai IT3191E 20222 courseware URL path (rendered as vector glyphs, no raw URL/hash copied into pack)."
+            },
+            {
+              "pdfPage": null,
+              "kind": "pdf_metadata_author",
+              "note": "Non-empty PDF /Author field (4 chars) in raw metadata; omitted from pack."
+            }
+          ]
+        },
+        "proof": "Raw PDF has 14 pages (MediaBox=CropBox=BleedBox=TrimBox=ArtBox=612x792pt, 0 OCGs, 0 annotations, 0 embedded files, 0 text objects — Chrome print-to-PDF with vector-outlined glyphs). All 42 referenced images (0 orphans) accounted for: 40 copies/variants of the Open edX 'Submit' button (409x197/198px) plus exactly 2 content JPEGs: p.8 xref 107 (274x420, k-NN 8-row table -> it3190-fig-ck222-p08-01.png) and p.14 xref 195 (227x147, Apriori 6-transaction table T1..T6 -> it3190-fig-ck222-p14-01.png). Forensic check of p.14/14 (548,465-byte content stream, 442 drawings): rendered view clips the table box visually right after T1:{A,B,E}, while raw embedded JPEG xref 195 preserves all 6 rows (T1:{A,B,E}, T2:{A,B}, T3:{A,B,D}, T4:{A,C}, T5:{C,D}, T6:{A,D,E} — already transcribed accurately in it3190-ctx-tx6-apriori). Histogram of all glyph translation matrix ty values (scale -0.75, offset 792) on p.14 shows ONLY ty in [0,150) (timed-exam header, '1.0 point possible', 'Consider a set of 6 transactions...') and ty in [1000,1050) (bottom browser print footer '... 14/14') — ZERO hidden/clipped glyph paths exist below y=208.4pt for Q45's question prompt or options. Cross-check of L12-assoc-rules.pdf and mat-015..020 found 0 occurrences of this 6-transaction table. All other 44/45 questions (Q1–Q44, incl. Q38's occluded 'point possible' line on p.12 previously recovered from vectors) are fully extracted with no truncation markers. (Ledger reports 47 linked Qs because 2 extra items — it3190-q-ck212-017 and generated practice it3190-q-gen-015 — also cite mat-018.) Q45 (it3190-q-ck222-045) remains UNVERIFIED and unrecoverable; @ml-verifier queue is unaffected.",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-019": [
+      {
+        "materialId": "it3190-mat-019",
+        "originalFilename": "Học máy - cuối kì 20242.pdf",
+        "contentClassification": "ORIGINAL_FINAL_EXAM",
+        "linkedExamId": "it3190-exam-20242-final",
+        "examCompletenessBefore": "PARTIAL",
+        "examCompletenessAfter": "PARTIAL",
+        "pageCount": 13,
+        "rawPdfPagesVerified": 13,
+        "textLayerStatus": "FULL_TEXT",
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "PARTIAL_WITH_SOURCE_LIMITATION",
+        "recommendedLedgerStatus": "PARTIALLY_EXTRACTED",
+        "expectedQuestions": 40,
+        "recoverableQuestionsInRawPdf": 39,
+        "baselineLinkedQuestions": 39,
+        "newQuestionsExtracted": 0,
+        "newSourceRefAdditions": 0,
+        "missingQuestionIdsOrNumbers": [
+          "Q40 (40-slot index bar on p.1, but PDF terminates mid-Submit-button of Q39 #f03cfa on p.13/13)"
+        ],
+        "piiAudit": {
+          "baselinePiiStatus": "REDACTION_REQUIRED",
+          "publicationStatus": "HOLD_PRIVACY",
+          "findings": [
+            {
+              "pdfPage": 1,
+              "kind": "mssv_8digit",
+              "note": "8-digit student ID present in Open edX header on p.1 (redacted; HOLD_PRIVACY kept)."
+            },
+            {
+              "pdfPage": 1,
+              "kind": "email",
+              "note": "Student email address present in Open edX header on p.1 (redacted; HOLD_PRIVACY kept)."
+            },
+            {
+              "pdfPage": "1-13",
+              "kind": "studocu_download_footer",
+              "note": "Generic download footer & numeric document download marker on all 13 pages."
+            }
+          ]
+        },
+        "proof": "Raw PDF has 13 pages (MediaBox=CropBox=841.9x1191.1pt, FULL_TEXT, 1 OCG 'Fill & Sign', 0 annotations, 0 embedded files, 1 referenced image / 0 orphans: p.10 xref 2076 619x510 -> it3190-fig-ck242-p10-01.png). Page 1 navigation bar displays 40 numbered slots (1–40), but full text-layer audit across p.1–13 finds exactly 39 'point(s) possible (ungraded, results hidden)' problem blocks (per page: 2, 3, 3, 4, 3, 4, 2, 3, 4, 2, 3, 4, 2 = 39; Q4 #4d49c0 is 3 points possible, the other 38 are 1 point possible = 41 pts total) and 38 'Answer submitted.' banners. (Note: 2 question headers wrap across page breaks — #0bc6d1 p.3->p.4 and #da4088 p.8->p.9; 5 headers on p.10–12 have shorter printed IDs #4d167, #dd93, #f73, #0e, #6 in the raw PDF text.) INFINITE_RECT clip check on all 13 pages returned 0 extra hidden characters outside CropBox (the 2 out-of-bounds drawing rects of height ~14,118pt are Chrome print-to-PDF outer page wrapper borders). Visual and text-block coordinate check of p.13 confirms the PDF terminates immediately after Q39 (#f03cfa, K-means A=(0;2), B=(0;1), C=(1;0)), clipping the bottom half of its 'Submit' button at y=896.2..909.5pt, followed only by empty whitespace and the bottom download footer at y=1173.7pt. Q40 is genuinely absent from the raw PDF. Note on visual markings: student radio choices and red 'Fill & Sign' checkmarks appear (ungraded, results hidden — not an official lecturer key). Note on baseline ledger: ledger marked EXTRACTED solely because expectedCandidateQuestions=39 (39/39 >= 0.80); true source disposition is PARTIAL_WITH_SOURCE_LIMITATION (39/40), so it3190-exam-20242-final remains PARTIAL. Keep HOLD_PRIVACY.",
+        "worker": "ml-extractor"
+      }
+    ],
+    "it3190-mat-020": [
+      {
+        "materialId": "it3190-mat-020",
+        "originalFilename": "Học máy - giữa kì 20261.pdf",
+        "contentClassification": "MIDTERM_EXAM",
+        "linkedExamId": null,
+        "examCompletenessBefore": null,
+        "examCompletenessAfter": null,
+        "pageCount": 16,
+        "rawPdfPagesVerified": 16,
+        "textLayerStatus": "FULL_TEXT",
+        "baselineLedgerStatus": "EXTRACTED",
+        "disposition": "FULLY_PROCESSED",
+        "recommendedLedgerStatus": "EXTRACTED",
+        "expectedQuestions": 40,
+        "recoverableQuestionsInRawPdf": 40,
+        "baselineLinkedQuestions": 39,
+        "newQuestionsExtracted": 1,
+        "newSourceRefAdditions": 0,
+        "newQuestionIds": [
+          "it3190-q-gk261-011"
+        ],
+        "piiAudit": {
+          "baselinePiiStatus": "REDACTION_REQUIRED",
+          "publicationStatus": "HOLD_PRIVACY",
+          "findings": [
+            {
+              "pdfPage": 1,
+              "kind": "student_greeting_first_name",
+              "note": "Microsoft Forms personalized greeting line on p.1 includes submitter first name (omitted from pack; HOLD_PRIVACY kept)."
+            }
+          ]
+        },
+        "proof": "Raw PDF has 16 pages (note brief stated 15p; p.1–15 hold all 40 Microsoft Forms questions 'Câu 1'–'Câu 40', while p.16 is only the 110-char Microsoft Forms legal/privacy footer). Only 2 page-referenced images exist: p.11 xref 110 (569x140 confusion matrix -> already cropped as it3190-fig-gk261-p11-01.png) and p.15 xref 144 (490x180, visually verified as the decorative Microsoft 365 logo). (The 35 additional image xrefs are full-page scanned/background JPEG wrappers internal to the Forms export.) No standalone midterm exam mode is modeled (strict scope AGENTS.md §1). Baseline already linked 39/40 final-exam-scope questions (20 mapped to canonical final-exam Qs, 15 standalone ORIGINAL_OTHER_SOURCE, 4 fill-in-the-blank ADAPTED_SOURCE: Q1, Q9, Q24, Q34) across chapters it3190-ch-01, 03, 04, 05, 06, 07, 08 (0 Apriori/transaction hits — no counterpart to truncated mat-018 Q45). Audit located the 1 unextracted question: Câu 11 (p.4), the 5th open-ended fill-in-the-blank numeric item (supervised discretization of 10 real-valued (att, label) pairs, chapter it3190-ch-02 — in final-exam scope). Adapted cleanly as it3190-q-gk261-011 (sourceType='ADAPTED_SOURCE', originalExamRefs=[], verificationStatus='PROVISIONAL' pending official lecturer key/stopping-criterion confirmation), matching the existing gk261-{001,009,024,034} pattern and bringing mat-020 to 40/40 coverage upon merge. Keep HOLD_PRIVACY.",
+        "worker": "ml-extractor"
+      }
+    ]
+  }
+}

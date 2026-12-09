@@ -1,0 +1,32 @@
+[01/30] PASS it3190-q-ck211-002 (verify_ck211_002): m1=(0,2), m2=(0.5,0.5), SSE_init_AB=1.0 vs SSE_opt=0.5
+[02/30] PASS it3190-q-ck211-018 (verify_ck211_018): k=7 Euclid: c2=4, c1=3 (excluded [2.0, 3.0] d^2=5)
+[03/30] PASS it3190-q-ck212-017 (verify_ck212_017): k=3 Euclid: c1=3, c2=0 (all at d=1)
+[04/30] PASS it3190-q-ck211-033 (verify_ck211_033): infreq2={i1,i4}(4<6); pruned3 includes {i1,i2,i4}, kept {i1,i2,i3} & {i2,i3,i4}
+[05/30] PASS it3190-q-ck242-028 (verify_ck242_028): H(S)=0.9710, IG(Income)=0.6100 > IG(Age)=0.1710 (GR: 0.6100 > 0.1123)
+[06/30] PASS it3190-q-ck221-022 (verify_ck221_022): Accuracy = (6954+2588)/10000 = 0.9542
+[07/30] PASS it3190-q-ck222-041 (verify_ck222_041): C1=(3,3), C2=(4,4), C3=(6,6)
+[08/30] PASS it3190-q-ck242-015 (verify_ck242_015): d_2((1,7),(4,3)) = sqrt(9+16) = 5.0
+[09/30] PASS it3190-q-gk261-002 (verify_gk261_002): w0=-0.970906 in [-1,-0.5], w1=0.750607 in [0.7,0.8], RSS=4.329039
+[10/30] PASS it3190-q-gk261-001 (verify_gk261_001): mu=1.758, std_mle=0.074404 (->0.074; unbiased=0.078429)
+[11/30] PASS it3190-q-gk261-009 (verify_gk261_009): k=3 Manhattan: +1=2, -1=1 (top-4 scaled L1 = [6, 6, 8, 10])
+[12/30] PASS it3190-q-gk261-024 (verify_gk261_024): J_pen_intercept=7.109867 (->7.110, w=(1.9419,0.1120)); slope_only=4.754098
+[13/30] PASS it3190-q-gk261-034 (verify_gk261_034): w0=107/35, w1=-6/35, RSS=166/35=4.742857 (->4.743)
+[14/30] PASS it3190-q-gen-001 (verify_gen_001): minmax(25; 10, 60) = 15/50 = 0.3
+[15/30] PASS it3190-q-gen-004 (verify_gen_004): 1 - e^-1 = 63.2121% (N=1e6: 63.2121%)
+[16/30] PASS it3190-q-gen-005 (verify_gen_005): P=4/5=0.80, R=4/7≈0.571, F1=2/3≈0.667
+[17/30] PASS it3190-q-gen-007 (verify_gen_007): P(c=1|x) = 0.12 / 0.20 = 0.60
+[18/30] PASS it3190-q-gen-009 (verify_gen_009): gamma(z_i1) = 1/(1+e^-2) = 0.880797
+[19/30] PASS it3190-q-gen-010 (verify_gen_010): N1=1.0, mu1_new=0.4, pi1_new=1/3
+[20/30] PASS it3190-q-gen-012 (verify_gen_012): sigma(0)=0.5, sigma'(0)=0.25 (central FD=0.2500000000)
+[21/30] PASS it3190-q-gen-013 (verify_gen_013): K((1,2),(3,1)) = 36.0 == phi(x).phi(z) = 36.000000
+[22/30] PASS it3190-q-gen-014 (verify_gen_014): margin = 2/||[3,4]||_2 = 2/5 = 0.4
+[23/30] PASS it3190-q-gen-015 (verify_gen_015): sup(A->B)=3/6=0.50, conf(A->B)=3/5=0.60
+[24/30] PASS it3190-q-ck211-010 (verify_ck211_010_svm_sv_properties): hard-margin SV(m=2->2, m=3->3 alpha=[0.25,0.25,0.5]); C-dep SV(4>2); soft-margin SV=[(4, 4), (10, 10), (20, 20)]
+[25/30] PASS it3190-q-ck211-030 (verify_ck211_030_apriori_c2_combinatorics): k=2 prune_rate=0%; |F1|=1e4=>|C2|=49,995,000 (~200 MB); |F1|=1e5=>|C2|=4,999,950,000 (~20.0 GB)
+[26/30] PASS it3190-q-ck211-037 (verify_ck211_037_svm_decreasing_c_dual_effects): C=50->0.2: margin 1.131->3.828 (wider, opt-b); outlier alpha 1.562->0.200, deflection 45.0°->7.8° (opt-c)
+[27/30] PASS it3190-q-ck212-038 (verify_ck212_038_rss_zero_properties): 2-pt noisy fit y=1+9x has RSS_train=0 (cannot underfit) yet squared error at x=5 is 1225
+[28/30] PASS it3190-q-ck222-045 (verify_ck222_045_tx6_support_counts): tx6 c1={'A': 5, 'B': 3, 'C': 2, 'D': 3, 'E': 2}, nonzero_c2=8/10 verified
+[29/30] PASS it3190-q-gk261-006 (verify_gk261_006_lasso_zero_coef_counterexamples): y=x^2 on {-2,-1,0,1,2}: w1_OLS = w1_LASSO = 0 for all lambda>=0 despite exact dependence
+[30/30] PASS it3190-q-gk261-011 (verify_gk261_011_supervised_discretization): 10 pts -> 4 midpoints [1.665, 1.73, 1.745, 1.785] -> 5 pure intervals (PROVISIONAL opt-c); IGs={1.665: 0.108, 1.73: 0.1245, 1.745: 0.029, 1.785: 0.3958}; MDLP thresh=0.5704
+
+SUMMARY: 30/30 PASS, 0 FAIL (all 27 scriptVerified covered)

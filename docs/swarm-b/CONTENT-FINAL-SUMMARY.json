@@ -1,0 +1,590 @@
+{
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-09T10:09:17Z",
+  "branch": "feature/content-completion",
+  "baselineCommit": "498a842",
+  "overall": {
+    "questions": 1607,
+    "sourceQuestions": 1584,
+    "generatedQuestions": 23,
+    "questionsByVerification": {
+      "VERIFIED": 1507,
+      "PROVISIONAL": 67,
+      "CONFLICTING": 14,
+      "UNVERIFIED": 19
+    },
+    "nonVerified": 100,
+    "verifiedPercent": 93.8,
+    "exams": 42,
+    "examsByCompleteness": {
+      "COMPLETE": 29,
+      "PARTIAL": 11,
+      "EXCERPT": 2
+    },
+    "lessons": 44,
+    "selfChecks": 118,
+    "flashcards": 245,
+    "cheatsheets": 7,
+    "cheatSheetEntries": 131,
+    "contexts": 3
+  },
+  "bySubject": {
+    "it3190": {
+      "packVersion": "1.1.0",
+      "questions": 141,
+      "sourceQuestions": 123,
+      "generatedQuestions": 18,
+      "questionsByVerification": {
+        "VERIFIED": 135,
+        "PROVISIONAL": 3,
+        "CONFLICTING": 2,
+        "UNVERIFIED": 1
+      },
+      "nonVerified": 6,
+      "verifiedPercent": 95.7,
+      "questionsBySourceType": {
+        "ORIGINAL_FINAL_EXAM": 103,
+        "ORIGINAL_QUIZ": 0,
+        "ORIGINAL_OTHER_SOURCE": 15,
+        "ADAPTED_SOURCE": 5,
+        "GENERATED_PRACTICE": 18
+      },
+      "exams": 5,
+      "examsByCompleteness": {
+        "COMPLETE": 0,
+        "PARTIAL": 5,
+        "EXCERPT": 0
+      },
+      "lessons": 14,
+      "selfChecks": 42,
+      "nonVerifiedSelfChecks": [],
+      "flashcards": 77,
+      "cheatsheets": 2,
+      "cheatSheetEntries": 63,
+      "contexts": 3
+    },
+    "it3180": {
+      "packVersion": "1.1.0",
+      "questions": 1003,
+      "sourceQuestions": 1003,
+      "generatedQuestions": 0,
+      "questionsByVerification": {
+        "VERIFIED": 943,
+        "PROVISIONAL": 38,
+        "CONFLICTING": 6,
+        "UNVERIFIED": 16
+      },
+      "nonVerified": 60,
+      "verifiedPercent": 94.0,
+      "questionsBySourceType": {
+        "ORIGINAL_FINAL_EXAM": 67,
+        "ORIGINAL_QUIZ": 560,
+        "ORIGINAL_OTHER_SOURCE": 376,
+        "ADAPTED_SOURCE": 0,
+        "GENERATED_PRACTICE": 0
+      },
+      "exams": 19,
+      "examsByCompleteness": {
+        "COMPLETE": 15,
+        "PARTIAL": 4,
+        "EXCERPT": 0
+      },
+      "lessons": 16,
+      "selfChecks": 48,
+      "nonVerifiedSelfChecks": [],
+      "flashcards": 84,
+      "cheatsheets": 3,
+      "cheatSheetEntries": 39,
+      "contexts": 0
+    },
+    "it3120": {
+      "packVersion": "1.1.0",
+      "questions": 463,
+      "sourceQuestions": 458,
+      "generatedQuestions": 5,
+      "questionsByVerification": {
+        "VERIFIED": 429,
+        "PROVISIONAL": 26,
+        "CONFLICTING": 6,
+        "UNVERIFIED": 2
+      },
+      "nonVerified": 34,
+      "verifiedPercent": 92.7,
+      "questionsBySourceType": {
+        "ORIGINAL_FINAL_EXAM": 211,
+        "ORIGINAL_QUIZ": 88,
+        "ORIGINAL_OTHER_SOURCE": 159,
+        "ADAPTED_SOURCE": 0,
+        "GENERATED_PRACTICE": 5
+      },
+      "exams": 18,
+      "examsByCompleteness": {
+        "COMPLETE": 14,
+        "PARTIAL": 2,
+        "EXCERPT": 2
+      },
+      "lessons": 14,
+      "selfChecks": 28,
+      "nonVerifiedSelfChecks": [],
+      "flashcards": 84,
+      "cheatsheets": 2,
+      "cheatSheetEntries": 29,
+      "contexts": 0
+    }
+  },
+  "deltaVsBaseline": {
+    "questions": 422,
+    "VERIFIED": 568,
+    "PROVISIONAL": -90,
+    "CONFLICTING": -7,
+    "UNVERIFIED": -49,
+    "nonVerified": -146,
+    "exams": 2,
+    "lessons": 0,
+    "flashcards": 12,
+    "cheatSheetEntries": 2
+  },
+  "baselineTransitions": {
+    "CONFLICTING->CONFLICTING": 7,
+    "CONFLICTING->VERIFIED": 14,
+    "PROVISIONAL->PROVISIONAL": 5,
+    "PROVISIONAL->VERIFIED": 152,
+    "UNVERIFIED->CONFLICTING": 1,
+    "UNVERIFIED->PROVISIONAL": 4,
+    "UNVERIFIED->UNVERIFIED": 18,
+    "UNVERIFIED->VERIFIED": 45,
+    "VERIFIED->CONFLICTING": 2,
+    "VERIFIED->UNVERIFIED": 1,
+    "VERIFIED->VERIFIED": 936
+  },
+  "promotionsToVerifiedFromBaseline": 211,
+  "downgradesFromVerifiedBaseline": 3,
+  "newQuestionsTotal": 422,
+  "newQuestionsByVerification": {
+    "CONFLICTING": 4,
+    "PROVISIONAL": 58,
+    "VERIFIED": 360
+  },
+  "newQuestionsBySubject": {
+    "it3190": 1,
+    "it3180": 280,
+    "it3120": 141
+  },
+  "answerChangedTotal": 105,
+  "answerContractVersionBumps": 220,
+  "baselineQuestionsModified": 409,
+  "baselineQuestionIdsPreserved": 1185,
+  "duplicateAliasPairs": 25,
+  "auditWarnDuplicatePairs": 16,
+  "sourceCoverageBaseline": {
+    "totalFiles": 141,
+    "actionableUniqueFiles": 132,
+    "statusCounts": {
+      "EXTRACTED": 104,
+      "PARTIALLY_EXTRACTED": 13,
+      "ESSAY_OR_RUBRIC_REFERENCE": 9,
+      "NEAR_DUPLICATE_SKIPPED": 5,
+      "DUPLICATE_ALIAS": 1,
+      "ADMIN_OR_SYLLABUS": 3,
+      "UNREADABLE_SCANNED": 0,
+      "NOT_YET_EXTRACTED": 6
+    },
+    "unprocessedOrPartialCount": 19,
+    "fullCoveragePercent": 85.6,
+    "touchedCoveragePercent": 95.5,
+    "isComplete": false,
+    "totalQuestionLinks": 1856,
+    "totalLessonLinks": 104,
+    "totalExamLinks": 40,
+    "totalCheatSheetLinks": 133,
+    "totalFlashcardLinks": 233,
+    "totalOcrPagesDoneInWorkDir": 354
+  },
+  "sourceCoverageFinal": {
+    "totalFiles": 141,
+    "actionableUniqueFiles": 132,
+    "statusCounts": {
+      "EXTRACTED": 113,
+      "PARTIALLY_EXTRACTED": 8,
+      "ESSAY_OR_RUBRIC_REFERENCE": 11,
+      "NEAR_DUPLICATE_SKIPPED": 5,
+      "DUPLICATE_ALIAS": 1,
+      "ADMIN_OR_SYLLABUS": 3,
+      "UNREADABLE_SCANNED": 0,
+      "NOT_YET_EXTRACTED": 0
+    },
+    "notYetExtractedCount": 0,
+    "partiallyExtractedCount": 8,
+    "fullCoveragePercent": 93.9,
+    "touchedCoveragePercent": 100.0,
+    "totalQuestionLinks": 3069,
+    "totalLessonLinks": 106,
+    "totalExamLinks": 42,
+    "totalCheatSheetLinks": 135,
+    "totalFlashcardLinks": 245,
+    "totalOcrPagesDoneInWorkDir": 384
+  },
+  "publicationManifestStatusCounts": {
+    "DUPLICATE_ALIAS": 1,
+    "HOLD_PRIVACY": 8,
+    "PENDING_OWNER_REVIEW": 132
+  },
+  "newV11Figures": {
+    "it3190": [
+      "/figures/it3190/v11-mv-ck211-033-table.png"
+    ],
+    "it3180": [
+      "/figures/it3180/v11-sea-m68-p02-q03.png",
+      "/figures/it3180/v11-sea-m68-p02-q04.png",
+      "/figures/it3180/v11-sea-m68-p03-q05.png",
+      "/figures/it3180/v11-sea-m68-p03-q06-opt1.png",
+      "/figures/it3180/v11-sea-m68-p03-q06-opt2.png",
+      "/figures/it3180/v11-sea-m68-p03-q06-opt3.png",
+      "/figures/it3180/v11-sea-m68-p03-q06-opt4.png",
+      "/figures/it3180/v11-sea-m68-p04-q06-opt5.png",
+      "/figures/it3180/v11-sea-m68-p04-q07.png",
+      "/figures/it3180/v11-sea-m68-p04-q08.png",
+      "/figures/it3180/v11-sea-m68-p05-q09.png",
+      "/figures/it3180/v11-seb-m62-p01-uc-profile.png",
+      "/figures/it3180/v11-seb-m62-p06-uc-abyz.png",
+      "/figures/it3180/v11-seb-m62-p09-uc-delivery.png",
+      "/figures/it3180/v11-seb-m62-p10-orderprocessor.png",
+      "/figures/it3180/v11-seb-m62-p16-uc-actort.png",
+      "/figures/it3180/v11-seb-m62-p18-uc-include.png",
+      "/figures/it3180/v11-seb-m62-p23-uc-exam.png",
+      "/figures/it3180/v11-seb-m72-p11-uc-b.png",
+      "/figures/it3180/v11-seb-m72-p12-uc-c.png",
+      "/figures/it3180/v11-seb-m72-p17-cls-restaurant.png",
+      "/figures/it3180/v11-seb-m72-p20-cls-team.png",
+      "/figures/it3180/v11-seb-m72-p23-cls-abcd.png",
+      "/figures/it3180/v11-seb-m72-p25-cls-comp.png",
+      "/figures/it3180/v11-seb-m72-p26-cls-talk.png",
+      "/figures/it3180/v11-seb-m72-p27-cls-abc.png",
+      "/figures/it3180/v11-seb-m72-p28-cls-abcde.png",
+      "/figures/it3180/v11-seb-m72-p29-cls-date.png",
+      "/figures/it3180/v11-sv-f71-006-p04.png",
+      "/figures/it3180/v11-sv-f71-009-p06.png",
+      "/figures/it3180/v11-sv-f71-037-m64-p153.png"
+    ],
+    "it3120": [
+      "/figures/it3120/v11-ext-m20-p02-01.png",
+      "/figures/it3120/v11-ext-m20-p08-01.png",
+      "/figures/it3120/v11-ext-m20-p14-01.png",
+      "/figures/it3120/v11-ext-m20-p15-01.png",
+      "/figures/it3120/v11-ext-m20-p27-01.png",
+      "/figures/it3120/v11-ext-m20-p42-01.png",
+      "/figures/it3120/v11-ext-m20-p43-01.png",
+      "/figures/it3120/v11-ext-m20-p46-01.png"
+    ]
+  },
+  "theorySummary": {
+    "lessonsAudited": 44,
+    "lessonsModified": 29,
+    "cheatsheetsAudited": 7,
+    "cheatsheetEntriesAudited": 129,
+    "cheatsheetEntriesAddedOrFixed": 15,
+    "flashcardsAudited": 233,
+    "flashcardsFixed": 25,
+    "flashcardsAdded": 12,
+    "flashcardsRemoved": 0,
+    "selfChecksAudited": 118,
+    "selfChecksChanged": 2,
+    "slideCitationsSpotChecked": 682,
+    "slideCitationFixes": 23
+  },
+  "batchStatuses": [
+    {
+      "worker": "ml-verifier",
+      "state": "INTEGRATED",
+      "review": "review-ml-verifier.json",
+      "stats": {
+        "updated": 34,
+        "kept": 1,
+        "answerChanged": 2,
+        "contractVersionBumps": 10,
+        "transitions": {
+          "CONFLICTING->VERIFIED": 2,
+          "PROVISIONAL->PROVISIONAL": 2,
+          "PROVISIONAL->VERIFIED": 8,
+          "CONFLICTING->CONFLICTING": 2,
+          "UNVERIFIED->UNVERIFIED": 1,
+          "VERIFIED->VERIFIED": 20
+        }
+      }
+    },
+    {
+      "worker": "se-verifier",
+      "state": "INTEGRATED",
+      "review": "review-se-verifier.json",
+      "stats": {
+        "updated": 53,
+        "kept": 0,
+        "answerChanged": 11,
+        "contractVersionBumps": 23,
+        "transitions": {
+          "CONFLICTING->CONFLICTING": 3,
+          "CONFLICTING->VERIFIED": 3,
+          "PROVISIONAL->VERIFIED": 11,
+          "UNVERIFIED->UNVERIFIED": 16,
+          "UNVERIFIED->PROVISIONAL": 2,
+          "UNVERIFIED->CONFLICTING": 1,
+          "UNVERIFIED->VERIFIED": 4,
+          "VERIFIED->CONFLICTING": 2,
+          "VERIFIED->VERIFIED": 11
+        }
+      }
+    },
+    {
+      "worker": "sad-verifier-a",
+      "state": "INTEGRATED",
+      "review": "review-sad-verifier-a.json",
+      "stats": {
+        "updated": 96,
+        "kept": 0,
+        "answerChanged": 37,
+        "contractVersionBumps": 93,
+        "transitions": {
+          "PROVISIONAL->VERIFIED": 73,
+          "UNVERIFIED->VERIFIED": 16,
+          "CONFLICTING->VERIFIED": 4,
+          "CONFLICTING->CONFLICTING": 1,
+          "UNVERIFIED->UNVERIFIED": 1,
+          "PROVISIONAL->PROVISIONAL": 1
+        }
+      }
+    },
+    {
+      "worker": "sad-verifier-b",
+      "state": "INTEGRATED",
+      "review": "review-sad-verifier-b.json",
+      "stats": {
+        "updated": 96,
+        "kept": 0,
+        "answerChanged": 55,
+        "contractVersionBumps": 94,
+        "transitions": {
+          "PROVISIONAL->VERIFIED": 60,
+          "UNVERIFIED->VERIFIED": 25,
+          "CONFLICTING->VERIFIED": 5,
+          "UNVERIFIED->PROVISIONAL": 2,
+          "PROVISIONAL->PROVISIONAL": 2,
+          "CONFLICTING->CONFLICTING": 1,
+          "VERIFIED->UNVERIFIED": 1
+        }
+      }
+    },
+    {
+      "worker": "sad-verifier-a-polish",
+      "state": "INTEGRATED",
+      "review": "review-sad-verifier-a-polish.json",
+      "stats": {
+        "updated": 36,
+        "kept": 0,
+        "answerChanged": 0,
+        "contractVersionBumps": 0,
+        "transitions": {
+          "VERIFIED->VERIFIED": 36
+        }
+      }
+    },
+    {
+      "worker": "se-verifier-polish",
+      "state": "INTEGRATED",
+      "review": "review-se-verifier-polish.json",
+      "stats": {
+        "updated": 4,
+        "kept": 0,
+        "answerChanged": 0,
+        "contractVersionBumps": 0,
+        "transitions": {
+          "VERIFIED->VERIFIED": 4
+        }
+      }
+    },
+    {
+      "worker": "ml-extractor",
+      "state": "INTEGRATED",
+      "review": "review-ml-extractor.json",
+      "stats": {
+        "newContexts": 0,
+        "refAdditionTargets": 3,
+        "sourceRefsAdded": 3,
+        "examRefsAdded": 0,
+        "figureRefsAdded": 0,
+        "newQuestionsAdded": 1,
+        "newQuestionsDeduped": 0,
+        "newByVerification": {
+          "PROVISIONAL": 1
+        },
+        "examsUpdated": 0,
+        "examsCreated": 0,
+        "examsDeferredCrossSlice": 0,
+        "backlinksAutoAdded": 0,
+        "materialDispositions": 20
+      }
+    },
+    {
+      "worker": "se-extractor-a",
+      "state": "INTEGRATED",
+      "review": "review-se-extractor-a.json",
+      "stats": {
+        "newContexts": 0,
+        "refAdditionTargets": 60,
+        "sourceRefsAdded": 65,
+        "examRefsAdded": 2,
+        "figureRefsAdded": 0,
+        "newQuestionsAdded": 8,
+        "newQuestionsDeduped": 0,
+        "newByVerification": {
+          "VERIFIED": 7,
+          "PROVISIONAL": 1
+        },
+        "examsUpdated": 1,
+        "examsCreated": 0,
+        "examsDeferredCrossSlice": 0,
+        "backlinksAutoAdded": 0,
+        "materialDispositions": 18
+      }
+    },
+    {
+      "worker": "se-extractor-b",
+      "state": "INTEGRATED",
+      "review": "review-se-extractor-b.json",
+      "stats": {
+        "newContexts": 0,
+        "refAdditionTargets": 42,
+        "sourceRefsAdded": 51,
+        "examRefsAdded": 17,
+        "figureRefsAdded": 0,
+        "newQuestionsAdded": 75,
+        "newQuestionsDeduped": 0,
+        "newByVerification": {
+          "VERIFIED": 67,
+          "PROVISIONAL": 8
+        },
+        "examsUpdated": 0,
+        "examsCreated": 1,
+        "examsDeferredCrossSlice": 0,
+        "backlinksAutoAdded": 0,
+        "materialDispositions": 3
+      }
+    },
+    {
+      "worker": "se-m75-1",
+      "state": "INTEGRATED",
+      "review": "review-se-m75-1.json",
+      "stats": {
+        "newContexts": 0,
+        "refAdditionTargets": 0,
+        "sourceRefsAdded": 0,
+        "examRefsAdded": 0,
+        "figureRefsAdded": 0,
+        "newQuestionsAdded": 66,
+        "newQuestionsDeduped": 0,
+        "newByVerification": {
+          "VERIFIED": 61,
+          "PROVISIONAL": 5
+        },
+        "examsUpdated": 0,
+        "examsCreated": 1,
+        "examsDeferredCrossSlice": 0,
+        "backlinksAutoAdded": 0,
+        "materialDispositions": 1
+      }
+    },
+    {
+      "worker": "se-m75-2",
+      "state": "INTEGRATED",
+      "review": "review-se-m75-2.json",
+      "stats": {
+        "newContexts": 0,
+        "refAdditionTargets": 0,
+        "sourceRefsAdded": 0,
+        "examRefsAdded": 0,
+        "figureRefsAdded": 0,
+        "newQuestionsAdded": 66,
+        "newQuestionsDeduped": 0,
+        "newByVerification": {
+          "VERIFIED": 54,
+          "PROVISIONAL": 12
+        },
+        "examsUpdated": 0,
+        "examsCreated": 0,
+        "examsDeferredCrossSlice": 0,
+        "backlinksAutoAdded": 0,
+        "materialDispositions": 0
+      }
+    },
+    {
+      "worker": "se-m75-3",
+      "state": "INTEGRATED",
+      "review": "review-se-m75-3.json",
+      "stats": {
+        "newContexts": 0,
+        "refAdditionTargets": 0,
+        "sourceRefsAdded": 0,
+        "examRefsAdded": 0,
+        "figureRefsAdded": 0,
+        "newQuestionsAdded": 65,
+        "newQuestionsDeduped": 0,
+        "newByVerification": {
+          "PROVISIONAL": 10,
+          "VERIFIED": 55
+        },
+        "examsUpdated": 0,
+        "examsCreated": 0,
+        "examsDeferredCrossSlice": 0,
+        "backlinksAutoAdded": 0,
+        "materialDispositions": 0
+      }
+    },
+    {
+      "worker": "sad-extractor",
+      "state": "INTEGRATED",
+      "review": "review-sad-extractor.json",
+      "stats": {
+        "newContexts": 0,
+        "refAdditionTargets": 48,
+        "sourceRefsAdded": 57,
+        "examRefsAdded": 9,
+        "figureRefsAdded": 0,
+        "newQuestionsAdded": 141,
+        "newQuestionsDeduped": 0,
+        "newByVerification": {
+          "VERIFIED": 116,
+          "PROVISIONAL": 21,
+          "CONFLICTING": 4
+        },
+        "examsUpdated": 4,
+        "examsCreated": 0,
+        "examsDeferredCrossSlice": 0,
+        "backlinksAutoAdded": 0,
+        "materialDispositions": 38
+      }
+    },
+    {
+      "worker": "theory-editor",
+      "state": "INTEGRATED",
+      "review": "review-theory-editor.json",
+      "stats": {
+        "it3190": {
+          "lessonsModified": 8,
+          "cheatsheetEntriesUpdated": 8,
+          "flashcardsUpdated": 4,
+          "flashcardsAdded": 5
+        },
+        "it3180": {
+          "lessonsModified": 13,
+          "cheatsheetEntriesUpdated": 5,
+          "flashcardsUpdated": 21,
+          "flashcardsAdded": 3
+        },
+        "it3120": {
+          "lessonsModified": 8,
+          "cheatsheetEntriesAdded": 2,
+          "flashcardsAdded": 4
+        }
+      }
+    }
+  ]
+}

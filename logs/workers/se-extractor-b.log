@@ -1,0 +1,76 @@
+[se-extractor-b] Exam Studio v1.1 — Swarm B (Wave B1 IT3180 Part B)
+Date: 2026-12-09
+Worktree: /Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm (branch feature/content-completion, baseline 498a842)
+Main repo: read-only (never written)
+
+1. Scope & Coordinator Directives
+- Assigned: it3180-mat-062 (35p), it3180-mat-066 (25p, HOLD_PRIVACY), it3180-mat-072 (61p, HOLD_PRIVACY), it3180-mat-075 (88p).
+- Board #17: Shared baseline recovery tips with @se-verifier (m67-006 -> mat-072 p19 / mat-066 p1-2; m67-034 -> mat-072 p21; m67-036 -> mat-072 p33; lms-188 -> mat-072 p4 Q12; m74-002 -> mat-072 p2 Q04).
+- Board #18/#19/#24: Per coordinator decision #19, parsed it3180-mat-075 (198 sequential items: 1 essay excluded + 197 blank 5-option in-scope MCQs, 0 PII, 0/723 baseline overlap) to .work/swarm-b/queues/mat075-parsed.json and handed off to parallel mat-075 workers. Patch source-extraction.json covers mat-062, mat-066, and mat-072 cleanly without conflicting mat-075 disposition.
+
+2. Commands Run
+- PyMuPDF PDF structure/text-layer/image/color inspection on mat-062, mat-066, mat-072, mat-075 (read-only against main repo NFD path).
+- Single sequential Apple Vision OCR (scripts/ocr_pages.swift, vi-VT + en-US, dpi=200, holdPrivacy=true) on it3180-mat-072 p32-61 -> .work/swarm-b/ocr/it3180-mat-072.json (30/61p, 9664 chars, avgConf=0.888, lowConf=6, math=10, diag=28, piiRedacted=0, 7.8117s).
+- Visual contact-sheet inspection (scratch/) verifying 58/58 mat-062 MS Forms screenshots + green checkmarks, mat-072 Part A diagram Qs (p9, p11, p12), mat-072 Part B diagrams & handwritten ink notes (p14-29), PII-cropped mat-066 Q02/Q08, and all 17 final cropped PNG figures.
+- Sequential parser & validator for .work/swarm-b/queues/mat075-parsed.json (197/197 exact 5-option MCQs, 0 PII, 266,890 bytes).
+- Patch generator (scratch/build_seb_patch.py) -> .work/swarm-b/patches/se-extractor-b/{source-extraction.json,dedup-audit.json,extraction-report.md}.
+- Strict validator: /opt/anaconda3/bin/python3 .work/swarm-b/scripts/check_patch.py .work/swarm-b/patches/se-extractor-b/source-extraction.json --strict
+  -> First run: FAIL (ERROR=1 DUPLICATE_OPTION_TEXT on it3180-q-m72v11-008 opt-f vs opt-g after norm_text stripped parentheses; WARN=0, INFO=0).
+  -> Fixed opt-f/opt-g/opt-i with symmetric parenthetical Vietnamese clarifications; re-ran build + check_patch.py --strict.
+  -> Final run: [PASS] ERROR=0 WARN=0 INFO=0 | materialDispositions=3 (PARTIAL_WITH_SOURCE_LIMITATION: 3) | newQuestions=75 (VERIFIED: 67, PROVISIONAL: 8) | refAdditions=42 | examUpdates=1 | katexTested=52.
+- Custom Python assertion & regex PII scan across all 5 emitted files (mssv, email, vn_phone, lms_token): PASS, 0 hits, 17/17 figures disk=declared=referenced, cross-overlap newQuestions(75) vs mat075(197) [J>=0.45] = [].
+
+3. Files Created
+- .work/swarm-b/patches/se-extractor-b/source-extraction.json (615,818 bytes)
+- .work/swarm-b/patches/se-extractor-b/dedup-audit.json (60,155 bytes)
+- .work/swarm-b/patches/se-extractor-b/extraction-report.md (10,494 bytes)
+- .work/swarm-b/ocr/it3180-mat-072.json (30p Vision OCR, p32-61)
+- .work/swarm-b/queues/mat075-parsed.json (266,890 bytes; per coordinator #19)
+- public/figures/it3180/v11-seb-m62-p01-uc-profile.png
+- public/figures/it3180/v11-seb-m62-p06-uc-abyz.png
+- public/figures/it3180/v11-seb-m62-p09-uc-delivery.png
+- public/figures/it3180/v11-seb-m62-p10-orderprocessor.png
+- public/figures/it3180/v11-seb-m62-p16-uc-actort.png
+- public/figures/it3180/v11-seb-m62-p18-uc-include.png
+- public/figures/it3180/v11-seb-m62-p23-uc-exam.png
+- public/figures/it3180/v11-seb-m72-p11-uc-b.png
+- public/figures/it3180/v11-seb-m72-p12-uc-c.png
+- public/figures/it3180/v11-seb-m72-p17-cls-restaurant.png
+- public/figures/it3180/v11-seb-m72-p20-cls-team.png
+- public/figures/it3180/v11-seb-m72-p23-cls-abcd.png
+- public/figures/it3180/v11-seb-m72-p25-cls-comp.png
+- public/figures/it3180/v11-seb-m72-p26-cls-talk.png
+- public/figures/it3180/v11-seb-m72-p27-cls-abc.png
+- public/figures/it3180/v11-seb-m72-p28-cls-abcde.png
+- public/figures/it3180/v11-seb-m72-p29-cls-date.png
+- logs/workers/se-extractor-b.log
+
+4. Per-Material Summary
+- it3180-mat-062 (35p, PENDING_OWNER_REVIEW): PARTIAL_WITH_SOURCE_LIMITATION / recommendedLedgerStatus=EXTRACTED — 58 screenshots (#3..#60; #1-2 absent in source): 54 new (52V/2P: it3180-q-m62v11-001..054), 2 dup refs (#8->m80-028, #11->f71-064), 2 short-answer excluded (#31, #34).
+- it3180-mat-066 (25p, HOLD_PRIVACY): PARTIAL_WITH_SOURCE_LIMITATION / recommendedLedgerStatus=EXTRACTED — 20 Moodle MCQs (p1-23, ungraded): 17 dup refs + 3 cross-deduped to mat-072 Part B (Q3->m72v11-014, Q7->m72v11-019 [source stem glitch pasted 'composition'], Q8->m72v11-018) + 4 written essays (p24-25, 6.0pt) excluded. Added examUpdates: it3180-exam-20211-final (PARTIAL, 20/20 MCQ). 0 images cropped from mat-066.
+- it3180-mat-072 (61p, HOLD_PRIVACY): PARTIAL_WITH_SOURCE_LIMITATION / recommendedLedgerStatus=PARTIALLY_EXTRACTED — Part A (p1-13, 30 graded MCQs + Q31 CPM 20pt essay): 21 dup refs + 9 new (8V/1P: it3180-q-m72v11-001..009); Part B (p14-30, 20 ungraded UML class checkbox MCQs): 8 dup refs + 12 new (7V/5P: it3180-q-m72v11-010..021, incl. 3 shared w/ mat-066); Part C (p31-61, 30 TU Wien Use Case quiz slides): all 30 audited in dedup-audit.json, 3 direct existing refs added (S02->m67-036, S04->lms-190, S09->lms-170), 5 inked red-pen slides & 25 unkeyed English T/F matrix slides not emitted.
+- it3180-mat-075 (88p, PENDING_OWNER_REVIEW): 197 in-scope MCQs queued in .work/swarm-b/queues/mat075-parsed.json (#1 essay excluded); disposition/extraction handed off per #19.
+
+5. PII Location Index (zero raw values)
+- {materialId: "it3180-mat-066", page: 1, kind: "student_name_and_mssv"}
+- {materialId: "it3180-mat-066", page: 9, kind: "student_name_and_mssv"}
+- {materialId: "it3180-mat-066", page: 12, kind: "student_name_and_mssv"}
+- {materialId: "it3180-mat-072", page: 1, kind: "student_email_hust_sis"}
+- {materialId: "it3180-mat-072", page: 30, kind: "quilgo_submission_id_field"}
+- {materialId: "it3180-mat-072", page: 31, kind: "lecturer_email_hust"}
+- {materialId: "it3180-mat-072", page: "metadata", kind: "pdf_metadata_email"}
+
+6. Blockers / Notes
+- None. Did not modify public/packs/, PUBLICATION-MANIFEST.json, UI, schemas, or run git add/commit. Ready for @reviewer-ml-se review (and later cross-dedup vs se-extractor-a by integrator in Wave B5).
+
+7. Revision 2 — Fixes for @reviewer-ml-se #60
+- Re-cropped public/figures/it3180/v11-seb-m62-p10-orderprocessor.png from raw mat-062 p.10 xref=43 (1086x968) to (1005x560), verified visually: full +getPaymentStatus(id: string), -handleResponse(response: Response), and intact bottom purple borders of both IPaymentProcessor and PaymentGateway. Updated width/height in newFigures and all 21 referencing question figureRefs.
+- Fixed it3180-q-m62v11-001 options, optionExplanations, correctReasoning, commonPitfalls, hints to match v11-seb-m62-p01-uc-profile.png accurately ((A) generalization change pwd --|> edit profile with student->edit profile only; (C) student linked to both edit profile & change pwd with extend arrow up; (D) student linked to change pwd only with extend arrow still pointing up).
+- Fixed it3180-q-m62v11-013 opt-c & optionExplanations['opt-c'] to reflect downward dashed «extend» arrows from 'Giao hàng' to both child use cases; also expanded top headroom on v11-seb-m62-p09-uc-delivery.png (1026x276) and updated width/height.
+- Fixed it3180-q-m72v11-010 opt-c ('Restaurant (1..*) ───◆ (1) Kitchen'), optionExplanations['opt-c'] (semantic whole/part inversion; multiplicity 1 on whole end Kitchen is syntactically valid in UML 2.5), commonPitfalls, and hints.
+- Fixed it3180-q-m72v11-021: stripped all evaluative spoilers from opt-a..opt-d to neutral UML strings only, and corrected opt-b & optionExplanations['opt-b'] to plain undirected 'Date (*) ─── (2) Person' (no → arrowhead, no ×).
+- Non-blocking polish: updated it3180-q-m72v11-013 opt-d arrow to 'Team ◁─── Team'; trimmed part of bottom grey band of v11-seb-m62-p16-uc-actort.png (419x363, dims updated); restored disableOptionShuffle=true strictly on the 4 genuinely positional items (m62v11-008, m72v11-001, m72v11-003, m72v11-005). Noted .work/swarm-b/ocr/it3180-mat-072.json stays untracked (Beamer slide footers carry lecturer name, 0 student PII).
+- Re-verified:
+  - Pillow dim match across 17/17 newFigures and all figureRefs (incl. 21 OrderProcessor Qs at 1005x560): PASS.
+  - Regex PII scan (source-extraction.json, dedup-audit.json, extraction-report.md): CLEAN (0 hits).
+  - /opt/anaconda3/bin/python3 .work/swarm-b/scripts/check_patch.py .work/swarm-b/patches/se-extractor-b/source-extraction.json --strict -> [PASS] ERROR=0 WARN=0 INFO=0 | newQuestions=75 (67V/8P) | refAdditions=42 | examUpdates=1 | katexTested=52.

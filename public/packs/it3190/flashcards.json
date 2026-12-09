@@ -427,7 +427,7 @@
     "id": "it3190-fc-04-005",
     "subjectId": "it3190",
     "chapterId": "it3190-ch-04",
-    "topicId": "it3190-tp-online-kmeans",
+    "topicId": "it3190-tp-kmeans",
     "kind": "CONCEPT",
     "front": "Liệt kê **4 nhược điểm kinh điển** của K-means (`L4-5`, tr. 18–24)?",
     "back": "1) Phải biết trước $k$; 2) **Nhạy cảm với ngoại lai** (*outliers*); 3) **Phụ thuộc khởi tạo tâm** ban đầu; 4) Với Euclid, **chỉ hợp cụm hình cầu** (kém với cụm phi lồi/mật độ lệch).",
@@ -1248,9 +1248,9 @@
     "chapterId": "it3190-ch-11",
     "topicId": "it3190-tp-hard-soft-svm",
     "kind": "CONFUSABLE",
-    "front": "SVM có **trực tiếp** xuất ra xác suất hậu nghiệm $P(y=1\\mid\\mathbf{x})$ không? Ràng buộc $\\alpha_i$ trong **đối ngẫu Soft-margin** là gì?",
-    "back": "**Không (False)!** SVM chỉ tìm siêu phẳng phân tách (dấu $\\mathbf{w}\\cdot\\mathbf{x}+b$). Ràng buộc đối ngẫu Soft-margin là **$0 \\le \\alpha_i \\le C$** và $\\sum y_i\\alpha_i = 0$ (khác Hard-margin chỉ $\\alpha_i \\ge 0$).",
-    "hint": "Hàm lỗi SVM là **lồi** → nghiệm tối ưu toàn cục duy nhất.",
+    "front": "Thuật toán **SVM chuẩn** có **trực tiếp** xuất ra xác suất hậu nghiệm $P(y=1 \\mid \\mathbf{x})$ không?",
+    "back": "**Không (False)!** SVM chuẩn chỉ tìm siêu phẳng phân tách lề cực đại và dự đoán nhãn theo dấu của $\\langle \\mathbf{w}^*, \\mathbf{x} \\rangle + b^*$. *(Ràng buộc đối ngẫu $0 \\le \\alpha_i \\le C$ được tách sang thẻ riêng.)*",
+    "hint": "Phân biệt SVM (mô hình ranh giới) với Naïve Bayes (mô hình xác suất).",
     "sourceRef": {
       "materialId": "it3190-mat-005",
       "pdfPage": 32,
@@ -1292,8 +1292,9 @@
     "hint": "$\\operatorname{conf}$ chia cho vế **trái** $\\sigma(X)$!",
     "sourceRef": {
       "materialId": "it3190-mat-006",
-      "pdfPage": 14,
-      "evidenceType": "SLIDE"
+      "pdfPage": 10,
+      "evidenceType": "SLIDE",
+      "section": "L12: Các phép đo Support và Confidence"
     },
     "tags": [
       "support",
@@ -1309,11 +1310,12 @@
     "kind": "CONFUSABLE",
     "front": "Giữa **Support** và **Confidence**, độ đo nào **đối xứng** giữa $X\\to Y$ và $Y\\to X$?",
     "back": "**Support đối xứng**: $\\operatorname{sup}(X\\to Y) = \\operatorname{sup}(Y\\to X)$ (cùng là $\\frac{\\sigma(X\\cup Y)}{|T|}$). **Confidence KHÔNG đối xứng** (trừ khi $\\sigma(X) = \\sigma(Y)$)!",
-    "hint": "Ví dụ `L12` p17: $\\operatorname{conf}(BC\\to E)=100\\%$ nhưng $\\operatorname{conf}(BE\\to C)=66.7\\%$.",
+    "hint": "Ví dụ `L12` tr. 23: $\\operatorname{conf}(\\{2,3\\}\\to\\{4\\}) = 100\\%$ nhưng $\\operatorname{conf}(\\{3,4\\}\\to\\{2\\}) = 67\\%$.",
     "sourceRef": {
       "materialId": "it3190-mat-006",
-      "pdfPage": 17,
-      "evidenceType": "SLIDE"
+      "pdfPage": 10,
+      "evidenceType": "SLIDE",
+      "section": "L12: Support & Confidence (xem ví dụ tr. 23)"
     },
     "tags": [
       "confidence"
@@ -1394,6 +1396,113 @@
     },
     "tags": [
       "cars"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-03-007",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-03",
+    "topicId": "it3190-tp-ridge-lasso",
+    "kind": "CONFUSABLE",
+    "front": "Khi hồi quy **LASSO ($L_1$)** cho trọng số $w_j = 0$, có thể kết luận $x_j$ **độc lập thống kê** với đầu ra $y$ không?",
+    "back": "**Không!** $w_j = 0$ chỉ nghĩa là $x_j$ không đóng góp ($w_j x_j = 0$) vào hàm dự đoán hiện tại — có thể do $x_j$ **dư thừa / đa cộng tuyến** với thuộc tính khác đã được chọn hoặc có quan hệ phi tuyến với $y$.",
+    "hint": "Xét trường hợp hai thuộc tính $x_1$ và $x_2$ giống hệt nhau và cùng tương quan mạnh với $y$.",
+    "sourceRef": {
+      "materialId": "it3190-mat-008",
+      "pdfPage": 21,
+      "evidenceType": "SLIDE",
+      "section": "L3: LASSO (L1)"
+    },
+    "tags": [
+      "lasso",
+      "feature-selection"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-05-007",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-05",
+    "topicId": "it3190-tp-classification-metrics",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **Micro-averaging** và **Macro-averaging** khi tính Precision/Recall đa lớp (`L6`, tr. 25)?",
+    "back": "- **Micro-averaging:** cộng gộp $\\sum TP_i, \\sum FP_i, \\sum FN_i$ toàn cục rồi mới chia (lớp đông mẫu chi phối mạnh hơn).\n- **Macro-averaging:** tính $P(c_i), R(c_i)$ riêng từng lớp rồi lấy **trung bình cộng** $\\frac{1}{C}\\sum_{i=1}^C$ (mọi lớp có trọng số ngang nhau).",
+    "hint": "Micro = cộng tử/mẫu trước khi chia; Macro = chia từng lớp rồi lấy trung bình.",
+    "sourceRef": {
+      "materialId": "it3190-mat-010",
+      "pdfPage": 25,
+      "evidenceType": "SLIDE",
+      "section": "L6: Precision and Recall (2)"
+    },
+    "tags": [
+      "precision",
+      "recall",
+      "multiclass"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-10-007",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-10",
+    "topicId": "it3190-tp-mlp-backprop",
+    "kind": "CONCEPT",
+    "front": "Một **mạng nơ-ron nhiều tầng** (dùng hàm kích hoạt phi tuyến) là hàm phi tuyến theo đại lượng nào?",
+    "back": "Phi tuyến theo **CẢ tín hiệu đầu vào $\\mathbf{x}$ LẪN bộ trọng số $\\mathbf{w}$**.",
+    "hint": "So sánh với hồi quy đa thức (phi tuyến theo $x$ nhưng tuyến tính theo $\\mathbf{w}$).",
+    "sourceRef": {
+      "materialId": "it3190-mat-004",
+      "pdfPage": 29,
+      "evidenceType": "SLIDE",
+      "section": "L10: ANN nhiều tầng"
+    },
+    "tags": [
+      "mlp",
+      "nonlinearity"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3190-fc-11-007",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-11",
+    "topicId": "it3190-tp-hard-soft-svm",
+    "kind": "FORMULA",
+    "front": "Ràng buộc $\\alpha_i$ trong bài toán đối ngẫu **Soft-margin SVM** và mối liên hệ giữa $C$ với $\\lambda$ trong dạng **Hinge loss**?",
+    "back": "- **Đối ngẫu Soft-margin:** $0 \\le \\alpha_i \\le C$ và $\\sum_{i=1}^r y_i \\alpha_i = 0$ (Hard-margin chỉ có $\\alpha_i \\ge 0$).\n- **Hinge loss (`L11`, tr. 27):** $\\frac{1}{r}\\sum_{i=1}^{r} \\max(0, 1-y_i(\\mathbf{w}\\cdot\\mathbf{x}_i+b)) + \\lambda\\|\\mathbf{w}\\|_2^2$ với **$\\lambda = \\frac{1}{2rC}$** (với $\\|\\mathbf{w}\\|_2^2 + C\\sum\\xi_i$ thì $\\lambda = \\frac{1}{rC}$; khi bỏ **cả $\\frac{1}{r}$ lẫn $\\frac{1}{2}$** mới ứng với $\\lambda = \\frac{1}{C}$).",
+    "hint": "$C$ và $\\lambda$ luôn tỉ lệ nghịch nhau.",
+    "sourceRef": {
+      "materialId": "it3190-mat-005",
+      "pdfPage": 32,
+      "evidenceType": "SLIDE",
+      "section": "L11: Biểu thức đối ngẫu Soft-margin"
+    },
+    "tags": [
+      "svm",
+      "dual",
+      "hinge-loss"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3190-fc-12-007",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-12",
+    "topicId": "it3190-tp-apriori-cars",
+    "kind": "CONCEPT",
+    "front": "Số vòng lặp (số lần quét CSDL) của **Apriori** trong pha tìm tập mục thường xuyên phụ thuộc vào yếu tố nào?",
+    "back": "Phụ thuộc vào **kích thước tập phổ biến lớn nhất $k_{\\max}$** (tối đa **$k_{\\max} + 1$** lần quét — hoặc **$k_{\\max}$** lần nếu tập ứng viên $C_{k_{\\max}+1}$ đã rỗng ngay sau bước nối/cắt tỉa), **không** cố định trước.",
+    "hint": "Mỗi vòng $k$ cần một lần quét $T$ để đếm support của $C_k$.",
+    "sourceRef": {
+      "materialId": "it3190-mat-006",
+      "pdfPage": 19,
+      "evidenceType": "SLIDE",
+      "section": "L12: Mã giả frequent-itemsets"
+    },
+    "tags": [
+      "apriori",
+      "complexity"
     ],
     "difficulty": "STANDARD"
   }

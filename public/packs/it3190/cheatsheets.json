@@ -269,8 +269,9 @@
             "body": "OLS vẫn dùng được cho đa thức $w_0 + w_1 x + w_2 x^2$ vì **tuyến tính theo $\\mathbf{w}$**. RSS trên train nhỏ **không** bảo đảm dự đoán tốt trên test!",
             "sourceRef": {
               "materialId": "it3190-mat-008",
-              "pdfPage": 14,
-              "evidenceType": "SLIDE"
+              "pdfPage": 10,
+              "evidenceType": "SLIDE",
+              "section": "L3: Lỗi thực nghiệm & tổng quát hóa (tr. 10–11, 14)"
             },
             "tags": [
               "ols",
@@ -339,8 +340,9 @@
             "body": "Với $k=2$, khởi tạo tại $A, B$, khoảng cách Euclid: vòng 1 $C_1=\\{A\\}, C_2=\\{B,C\\}$; vòng 2 $d(B, (0.5;0.5)) = \\sqrt{0.5} \\approx 0.707 < 1$ → hội tụ tại **$A$ và trung điểm $BC = (0.5; 0.5)$**.",
             "sourceRef": {
               "materialId": "it3190-mat-009",
-              "pdfPage": 12,
-              "evidenceType": "SLIDE"
+              "pdfPage": 11,
+              "evidenceType": "SLIDE",
+              "section": "L4-5: Thuật toán K-means(D, k)"
             },
             "tags": [
               "kmeans",
@@ -750,7 +752,7 @@
             "id": "it3190-cs-m-41",
             "kind": "DEFINITION",
             "title": "Điều kiện hội tụ Perceptron",
-            "body": "Quy tắc $w_j \\leftarrow w_j + \\eta(d-o)x_j$. Hội tụ **nếu và chỉ nếu** dữ liệu **phân tách tuyến tính** và tốc độ học **$\\eta$ đủ nhỏ**. Không giải được **XOR**!",
+            "body": "Quy tắc $w_j \\leftarrow w_j + \\eta(d-o)x_j$. Hội tụ **nếu** dữ liệu **phân tách tuyến tính** và tốc độ học **$\\eta$ đủ nhỏ** *(về toán học, tính phân tách tuyến tính là cần và đủ với $\\eta > 0$ cố định)*. Không giải được **XOR**!",
             "sourceRef": {
               "materialId": "it3190-mat-004",
               "pdfPage": 24,
@@ -807,7 +809,7 @@
             "id": "it3190-cs-m-44",
             "kind": "FORMULA",
             "title": "Mức lề & Soft-margin SVM",
-            "body": "Bài toán lồi → **nghiệm tối ưu toàn cục duy nhất**! Tương đương Hinge loss $\\max(0, 1 - y_i(\\mathbf{w}\\cdot\\mathbf{x}_i+b))$.",
+            "body": "Bài toán lồi → **nghiệm tối ưu toàn cục duy nhất**! Tương đương Hinge loss $\\frac{1}{r}\\sum_{i=1}^{r} \\max(0, 1 - y_i(\\mathbf{w}\\cdot\\mathbf{x}_i+b)) + \\lambda\\|\\mathbf{w}\\|_2^2$ với **$\\lambda = \\frac{1}{2rC}$** (dạng bỏ $\\frac{1}{2}$ là $\\|\\mathbf{w}\\|_2^2 + C\\sum\\xi_i$ cho $\\lambda = \\frac{1}{rC}$; khi bỏ **cả $\\frac{1}{r}$ lẫn $\\frac{1}{2}$** mới cho $\\lambda = \\frac{1}{C}$).",
             "latex": "\\text{Margin}=\\frac{2}{\\|\\mathbf{w}\\|_2},\\qquad \\min_{\\mathbf{w},b,\\boldsymbol{\\xi}}\\frac{1}{2}\\|\\mathbf{w}\\|_2^2 + C\\sum_{i=1}^r\\xi_i",
             "sourceRef": {
               "materialId": "it3190-mat-005",
@@ -840,7 +842,7 @@
             "id": "it3190-cs-m-46",
             "kind": "TIP",
             "title": "Tác động của siêu tham số C",
-            "body": "**$C$ lớn ($\\to\\infty$):** phạt nặng, tiến về Hard-margin, **lề hẹp**, dễ **overfitting**. **Giảm $C$:** chấp nhận vi phạm nhiều hơn, **lề rộng**, giảm overfitting (quá nhỏ → underfitting).",
+            "body": "Vì $\\lambda \\propto 1/C$: **$C$ lớn ($\\to\\infty$)** phạt nặng, tiến về Hard-margin, **lề hẹp**, dễ **overfitting**. **Giảm $C$** chấp nhận vi phạm nhiều hơn, **lề rộng**, **giảm overfitting & ít nhạy cảm ngoại lai** (quá nhỏ → underfitting).",
             "sourceRef": {
               "materialId": "it3190-mat-005",
               "pdfPage": 26,
@@ -884,8 +886,9 @@
             "latex": "\\operatorname{sup}(X\\to Y)=\\frac{\\sigma(X\\cup Y)}{|T|},\\qquad \\operatorname{conf}(X\\to Y)=\\frac{\\sigma(X\\cup Y)}{\\sigma(X)}",
             "sourceRef": {
               "materialId": "it3190-mat-006",
-              "pdfPage": 14,
-              "evidenceType": "SLIDE"
+              "pdfPage": 10,
+              "evidenceType": "SLIDE",
+              "section": "L12: Các phép đo Support và Confidence"
             },
             "tags": [
               "support",
@@ -944,7 +947,7 @@
         ]
       }
     ],
-    "updatedAt": "2026-12-08"
+    "updatedAt": "2026-12-09T10:09:01Z"
   },
   {
     "id": "it3190-cs-formulas-quick",
@@ -1027,8 +1030,9 @@
             "latex": "\\text{Acc}=\\frac{TP+TN}{N},\\; P=\\frac{TP}{TP+FP},\\; R=\\frac{TP}{TP+FN},\\; F_1=\\frac{2TP}{2TP+FP+FN}",
             "sourceRef": {
               "materialId": "it3190-mat-010",
-              "pdfPage": 26,
-              "evidenceType": "SLIDE"
+              "pdfPage": 23,
+              "evidenceType": "SLIDE",
+              "section": "L6: Ma trận nhầm lẫn & P/R/F1 (tr. 23–26)"
             },
             "highYield": true
           },
@@ -1125,14 +1129,15 @@
             "latex": "\\operatorname{sup}(X\\to Y)=\\frac{\\sigma(X\\cup Y)}{|T|},\\quad \\operatorname{conf}(X\\to Y)=\\frac{\\sigma(X\\cup Y)}{\\sigma(X)},\\quad |C_2|=\\frac{m(m-1)}{2}",
             "sourceRef": {
               "materialId": "it3190-mat-006",
-              "pdfPage": 14,
-              "evidenceType": "SLIDE"
+              "pdfPage": 10,
+              "evidenceType": "SLIDE",
+              "section": "L12: Support, Confidence (tr. 10) & Apriori (tr. 14–16)"
             },
             "highYield": true
           }
         ]
       }
     ],
-    "updatedAt": "2026-12-08"
+    "updatedAt": "2026-12-09T10:09:01Z"
   }
 ]

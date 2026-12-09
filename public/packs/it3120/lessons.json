@@ -320,13 +320,20 @@
       {
         "term": "Điểm hòa vốn (BEP — Break-Even Point)",
         "definition": "Số năm cần thiết để tổ chức thu hồi đủ tổng chi phí đầu tư ban đầu từ dòng tiền tích lũy của dự án."
+      },
+      {
+        "term": "Ước lượng Use Case Points (UCP)",
+        "symbol": "UCP",
+        "definition": "Phương pháp ước lượng quy mô và nỗ lực phần mềm dựa trên biểu đồ ca sử dụng: $\\text{UCP} = (\\text{UAW} + \\text{UUCW}) \\times \\text{TCF} \\times \\text{EF}$, và công sức $\\text{Effort} = \\text{UCP} \\times \\text{PH/UCP}$ (với UAW: trọng số tác nhân, UUCW: trọng số ca sử dụng, TCF: hệ số phức tạp kỹ thuật, EF: hệ số môi trường nhóm).",
+        "note": "Thường gặp trong câu hỏi ước lượng thời gian dự án ở đề cuối kỳ."
       }
     ],
     "keyPoints": [
       "4 bước phân tích khả thi kinh tế: (1) Xác định mục lợi ích & chi phí → (2) Gán giá trị → (3) Đánh giá dòng tiền theo nhiều năm → (4) Tính các chỉ số **ROI**, **BEP**, **NPV**.",
       "**ROI càng cao** càng tốt (tỷ suất lợi nhuận trên chi phí); **BEP càng nhỏ** càng nhanh hoàn vốn; **NPV > 0** nghĩa là dự án có giá trị hiện tại ròng dương (đáng đầu tư về mặt tài chính).",
       "Lợi ích/chi phí **vô hình (intangible)** (uy tín thương hiệu, sự hài lòng khách hàng, tinh thần nhân viên) khó quy đổi chính xác sang tiền nhưng vẫn phải liệt kê trong báo cáo khả thi kinh tế.",
-      "Trong tam giác đánh đổi (Tradeoff): **Kích thước (Scope) – Thời gian (Time) – Chi phí (Cost)**, khi cố định chất lượng, rút ngắn thời gian thường buộc phải giảm phạm vi hoặc tăng chi phí (nhưng chú ý thêm nhân sự muộn/bán thời gian không phải lúc nào cũng giúp nhanh hơn!)."
+      "Trong tam giác đánh đổi (Tradeoff): **Kích thước (Scope) – Thời gian (Time) – Chi phí (Cost)**, khi cố định chất lượng, rút ngắn thời gian thường buộc phải giảm phạm vi hoặc tăng chi phí (nhưng chú ý thêm nhân sự muộn/bán thời gian không phải lúc nào cũng giúp nhanh hơn!).",
+      "**Tác động của hệ số môi trường trong UCP:** $\\text{EF} = 1.4 - 0.03 \\sum w_i r_i$. Các yếu tố bất lợi như **nhân sự bán thời gian** (*part-time workers*, trọng số $w_7 = -1$) hoặc yêu cầu khó/kém ổn định làm **tăng $\\text{EF}$** (và có thể đẩy định mức giờ công $\\text{PH/UCP}$ tăng từ $20$ lên $28$), qua đó **làm tăng thời gian và nỗ lực phát triển**; ngược lại kinh nghiệm tương tự cao, động lực tốt và yêu cầu ổn định giúp giảm nỗ lực."
     ],
     "formulas": [
       {
@@ -342,7 +349,8 @@
             "meaning": "Tổng chi phí đầu tư ban đầu và vận hành"
           }
         ],
-        "note": "Thường biểu diễn theo phần trăm (%). Không tính đến giá trị thời gian của tiền nếu dùng dòng tiền chưa chiết khấu."
+        "note": "Thường biểu diễn theo phần trăm (%). Không tính đến giá trị thời gian của tiền nếu dùng dòng tiền chưa chiết khấu.",
+        "conditions": "$\\text{Tổng chi phí} > 0$."
       },
       {
         "name": "Điểm hòa vốn (BEP — Break-Even Point)",
@@ -362,7 +370,7 @@
             "meaning": "Dòng tiền tích lũy tại cuối năm k (dương)"
           }
         ],
-        "conditions": "CF_k > 0 \\text{ và } CCF_k \\ge 0.",
+        "conditions": "$CF_k > 0$ và $CCF_k \\ge 0$.",
         "note": "Tương đương: số năm âm + |dòng tiền tích lũy cuối năm âm cuối| / dòng tiền năm hòa vốn."
       },
       {
@@ -382,7 +390,7 @@
             "meaning": "Số thứ tự năm (n = 0, 1, 2, ...)"
           }
         ],
-        "conditions": "\\text{NPV} > 0 \\Rightarrow \\text{khả thi về mặt tài chính}."
+        "conditions": "$\\text{NPV} > 0 \\Rightarrow$ dự án khả thi về mặt tài chính."
       }
     ],
     "examples": [
@@ -491,7 +499,7 @@
       "topicId": "it3120-tp-feasibility-planning"
     },
     "estimatedMinutes": 20,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3120-les-03-requirements-engineering",
@@ -959,7 +967,8 @@
       "Ví dụ chuẩn từ slide `l04` tr. 38: `Thêm hồ sơ khách hàng` **- - `<<extend>>` - ->** `Quản lý khách hàng` (mũi tên đi **ngược** từ UC mở rộng sang UC cơ sở!).",
       "Khung hình chữ nhật **System Boundary** (biên hệ thống) bao quanh các hình oval Use Case; **Actor luôn nằm NGOÀI** khung biên này.",
       "Mọi ngoại lệ xảy ra khi **tiền điều kiện không được đáp ứng** có nghĩa là ca sử dụng không thể bắt đầu theo đúng hợp đồng đặc tả.",
-      "Biểu đồ Use Case **KHÔNG** biểu diễn tuần tự từng bước (không nối mũi tên bước 1 → bước 2 giữa các UC!)."
+      "Biểu đồ Use Case **KHÔNG** biểu diễn tuần tự từng bước (không nối mũi tên bước 1 → bước 2 giữa các UC!).",
+      "**Quy tắc đặt tên ca sử dụng (Use Case):** Đặt tên ngắn gọn dạng **cụm động từ chủ động + bổ ngữ/danh từ**, đứng từ **góc độ tác nhân/người dùng** và phản ánh một mục tiêu mang lại giá trị nghiệp vụ cụ thể (vd. *Chọn sản phẩm*, *Thanh toán đơn hàng*, *Đăng ký học phần*); tránh đặt chỉ bằng danh từ chung chung hoặc mô tả chi tiết thao tác giao diện."
     ],
     "formulas": [],
     "examples": [
@@ -1113,7 +1122,7 @@
       "topicId": "it3120-tp-use-case"
     },
     "estimatedMinutes": 35,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3120-les-06-oo-class-fundamentals",
@@ -1165,7 +1174,8 @@
       "**Biểu diễn đối tượng** trên Biểu đồ đối tượng: `tênĐốiTượng : TênLớp` (hoặc `: TênLớp` nếu vô danh) — **luôn gạch chân!** Ngăn thuộc tính ghi `tên = giá trị`, **không** có ngăn thao tác.",
       "4 nguyên lý nền tảng HĐT (`object-oriented-modeling` tr. 3): Trừu tượng hóa (Abstraction), Đóng gói (Encapsulation), Khái quát hóa/Kế thừa (Generalization/Inheritance), Đa hình (Polymorphism).",
       "**Đa kế thừa (Multiple inheritance)** cho phép một lớp con kế thừa từ nhiều lớp cha nhưng dễ phát sinh nhập nhằng (xung đột tên thuộc tính/thao tác) — Java/C# dùng 1 lớp cha + nhiều `interface` để tránh.",
-      "Trong thiết kế tốt, thuộc tính mặc định có tầm nhìn **private (`-`)** để đảm bảo tính đóng gói."
+      "Trong thiết kế tốt, thuộc tính mặc định có tầm nhìn **private (`-`)** để đảm bảo tính đóng gói.",
+      "**Giản lược sơ đồ lớp khi mô hình hóa lĩnh vực (phân tích cấu trúc):** Ở giai đoạn phân tích miền nghiệp vụ, thành phần được ưu tiên giữ lại cao nhất là **tên lớp, tên thuộc tính có giá trị nghiệp vụ và các liên kết cốt lõi**; có thể **tạm lược bỏ** mã định danh kỹ thuật (`id`), kiểu dữ liệu chi tiết, tầm nhìn truy cập (`+`, `-`, `#`), cũng như các phương thức tạo/hủy và getter/setter (sẽ bổ sung ở pha thiết kế chi tiết)."
     ],
     "formulas": [],
     "examples": [
@@ -1388,7 +1398,7 @@
       "topicId": "it3120-tp-oo-fundamentals"
     },
     "estimatedMinutes": 25,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3120-les-07-class-relationships-ad",
@@ -1618,7 +1628,7 @@
     ],
     "selfCheckQuestionIds": [
       "it3120-q-ck242k4-002",
-      "it3120-q-ck242k4-008"
+      "it3120-q-ck232-013"
     ],
     "sourceRefs": [
       {
@@ -1675,7 +1685,7 @@
       "topicId": "it3120-tp-class-relationships"
     },
     "estimatedMinutes": 35,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3120-les-08-uc-structural-bce",
@@ -1937,13 +1947,20 @@
       {
         "term": "Bước trước (Predecessor) & Biểu thức trình tự (Communication)",
         "definition": "Danh sách số thứ tự kết thúc bằng `/` yêu cầu đồng bộ (vd: `1.1, 2.3/`); biểu thức trình tự chấm phân cấp kết thúc bằng `:` thể hiện lời gọi lồng nhau (vd: `1.1.2:`, lặp `* [i:=1..n]:`, điều kiện `[x<0]:`)."
+      },
+      {
+        "term": "Sơ đồ tuần tự mức hệ thống (SSD — System Sequence Diagram)",
+        "symbol": ":Hệ Thống",
+        "definition": "Biến thể sơ đồ tuần tự dùng ở giai đoạn phân tích chức năng để ghi nhận các hoạt động / sự kiện hệ thống được thực hiện với sự trợ giúp của hệ thống trong một kịch bản ca sử dụng. Toàn bộ hệ thống đang phát triển được coi như **một hộp đen** và biểu diễn bằng **một đối tượng duy nhất** (vd. `:Hệ Thống` hoặc `:System`).",
+        "note": "Cầu nối giữa đặc tả ca sử dụng văn bản và biểu đồ tuần tự mức thiết kế chi tiết."
       }
     ],
     "keyPoints": [
       "**Combined Fragments trọng tâm** (`l06` tr. 37):\n  - `opt` (`if`): thực thi khi `[điều kiện]` đúng (1 ngăn).\n  - `alt` (`if / else`): nhiều ngăn cách nhau bởi **đường kẻ ngang đứt nét**, chỉ chạy ngăn đầu tiên có `[guard]` đúng.\n  - `loop` (`for / while`): lặp theo `[điều kiện]` hoặc `[min..max]`.\n  - *(Mở rộng UML 2.x)*: `par` (song song), `ref` (tham chiếu biểu đồ tuần tự khác), `break` (thoát khung bao).",
       "Đối tượng tạo mới giữa chừng (`<<create>>` — mũi tên đứt nét trỏ thẳng vào hộp đầu của đối tượng); hủy đối tượng vẽ dấu **`X`** lớn cuối lifeline.",
       "**Quy tắc đối chiếu vàng sang Biểu đồ lớp** (`l06` tr. 66–70):\n  1. Đối tượng lớp `A` gửi thông điệp `m(args)` tới đối tượng lớp `B` ⇒ lớp **`B` (bên nhận)** phải có thao tác **public (`+`)** tương ứng `m(args)`, lớp `A` có thao tác gửi đi, và giữa `A` và `B` **phải có đường kết nối/truy cập**.\n  2. *Ngoại lệ:* thông điệp gửi đến **tác nhân người** (chỉ là hướng dẫn dùng) hoặc **thiết bị** (kích hoạt cảm biến/động cơ); riêng **hệ thống ngoài** cần lớp đại diện có thao tác tương ứng.",
-      "Chuyển từ Sequence sang Code (`l06` tr. 41): trình tự thông điệp gọi ra trong 1 activation bar của `A` chính là thân phương thức tương ứng của lớp `A`!"
+      "Chuyển từ Sequence sang Code (`l06` tr. 41): trình tự thông điệp gọi ra trong 1 activation bar của `A` chính là thân phương thức tương ứng của lớp `A`!",
+      "**Các thành phần hợp lệ trên SSD (rất hay thi cuối kỳ!):** Chỉ gồm **Tác nhân (Actor)**, đối tượng hộp đen **`:Hệ Thống`** và **hệ thống bên ngoài hợp tác** (vd. hệ thống thanh toán ngân hàng) — **KHÔNG** vẽ các lớp nội bộ như màn hình giao diện đồ họa, lớp miền nghiệp vụ (vd. `Đơn Hàng`) hay bảng cơ sở dữ liệu."
     ],
     "formulas": [],
     "examples": [
@@ -2197,7 +2214,7 @@
       "topicId": "it3120-tp-interaction-diagrams"
     },
     "estimatedMinutes": 45,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3120-les-10-state-machine-diagram",
@@ -2247,7 +2264,8 @@
       "**Số trạng thái đầu & cuối** (`l06.1` tr. 31): Mỗi máy trạng thái có **đúng 1 trạng thái đầu (`●`)** (trừ vùng song song), nhưng **có thể có nhiều trạng thái cuối (`◉`)** với tên gọi khác nhau (vd: `Đã giao`, `Đã hủy`).",
       "**Cảnh giới (`[guard]`)** dùng để làm cho máy trạng thái trở nên **xác định (deterministic)** khi cùng 1 sự kiện có thể dẫn tới nhiều đích.",
       "**Self-transition** (mũi tên tự quay về chính trạng thái đó) **CÓ** kích hoạt `exit` rồi `entry`; ngược lại **Internal transition** (viết bên trong khung trạng thái `ev / act`) **KHÔNG** kích hoạt `exit` và `entry`!",
-      "**Đối chiếu động ↔ tĩnh** (`l06.1` tr. 38–41): sự kiện `call` phải tương ứng thao tác trong Class Diagram; `[guard]` và sự kiện `when` phải tham chiếu thuộc tính/liên kết tồn tại trong lớp."
+      "**Đối chiếu động ↔ tĩnh** (`l06.1` tr. 38–41): sự kiện `call` phải tương ứng thao tác trong Class Diagram; `[guard]` và sự kiện `when` phải tham chiếu thuộc tính/liên kết tồn tại trong lớp.",
+      "**Phân loại sự kiện theo nguồn phát sinh nghiệp vụ (hay gặp trong đề thi):** (1) **Sự kiện ngoại (*External event*)** do tác nhân bên ngoài kích hoạt (vd. khách hàng yêu cầu thanh toán, trả hàng, bảo hành); (2) **Sự kiện nội (*Internal / State event*)** phát sinh khi trạng thái/điều kiện bên trong hệ thống thay đổi vượt ngưỡng (vd. *mặt hàng bán chạy đã hết*, tồn kho dưới mức tối thiểu); (3) **Sự kiện thời gian (*Temporal event*)** phát sinh khi chạm mốc hoặc hết khoảng thời gian định trước (vd. *đến ngày sinh nhật khách hàng*, chốt sổ cuối tháng)."
     ],
     "formulas": [],
     "examples": [
@@ -2452,7 +2470,7 @@
       "topicId": "it3120-tp-state-machine"
     },
     "estimatedMinutes": 35,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3120-les-11-architecture-views-patterns",
@@ -2583,6 +2601,12 @@
             "Các thành phần phát/nhận sự kiện qua kênh bus trung tâm",
             "Giảm ghép nối trực tiếp, dễ mở rộng listener",
             "Khó lần vết luồng, rủi ro nút cổ chai tại bus"
+          ],
+          [
+            "**Client–Server & Web**",
+            "**Máy khách** hiển thị **giao diện đồ họa (UI)** và **tiếp nhận dữ liệu nhập**; **máy chủ** xử lý nghiệp vụ và đọc/ghi CSDL. Với **hệ thống Web**, người dùng truy cập qua **trình duyệt**",
+            "Cập nhật hệ thống tập trung phía máy chủ (Web không cần cài phần mềm riêng trên máy khách); phân tách rõ giao diện và dữ liệu",
+            "Phụ thuộc kết nối mạng; máy chủ có thể trở thành điểm nghẽn tải khi lượng truy cập lớn"
           ]
         ]
       }
@@ -2732,7 +2756,7 @@
       "topicId": "it3120-tp-arch-views-patterns"
     },
     "estimatedMinutes": 35,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3120-les-12-system-design-solid-patterns",
@@ -3200,6 +3224,12 @@
       {
         "term": "4 nhóm CSDL NoSQL",
         "definition": "**Key-value**, **Column**, **Document**, **Graph** — phù hợp dữ liệu phi quan hệ, đa khuôn dạng, kích thước rất lớn (terabytes), tốc độ ghi/cập nhật rất cao."
+      },
+      {
+        "term": "Tầng truy cập & quản lý dữ liệu (DAM — Data Access & Management)",
+        "symbol": "DAM",
+        "definition": "Tầng trung gian đóng gói toàn bộ thao tác đọc/ghi giữa các lớp lĩnh vực ứng dụng (tầng nghiệp vụ / Problem Domain) và cơ sở dữ liệu bền vững.",
+        "note": "Khớp khối 'Thiết kế việc lưu trữ dữ liệu' trong mô hình 4 tầng của slide `l10` tr. 21."
       }
     ],
     "keyPoints": [
@@ -3207,7 +3237,8 @@
       "**Liên kết 1 chiều** (`A ──> B`) chỉ thêm thuộc tính tham chiếu ở phía gốc (`A`); liên kết đầu nhiều (`*`) có thứ tự `{ordered}` ánh xạ sang `ArrayList` trong Java (`l10` tr. 55–56).",
       "**Tại sao KHÔNG ánh xạ 1 lớp = 1 bảng một cách máy móc?** (`l10` tr. 43–45): (1) Quá nhiều bảng → quá nhiều phép `JOIN` làm chậm truy vấn; (2) Thiếu bảng cho liên kết `n–n`; (3) Mất khả năng thừa kế.",
       "**Tầng nghiệp vụ (Domain/Entity)** là tầng **ổn định nhất** và có khả năng tái sử dụng cao nhất trong kiến trúc 3 tầng.",
-      "**Catalô OID** ở tầng ứng dụng (Identity Map / cache) giúp tối ưu tải nạp đối tượng thực thể trong hệ phân tán."
+      "**Catalô OID** ở tầng ứng dụng (Identity Map / cache) giúp tối ưu tải nạp đối tượng thực thể trong hệ phân tán.",
+      "**Lợi ích cốt lõi của tầng DAM (hay thi cuối kỳ!):** (1) **Nới lỏng phụ thuộc** (*low coupling*) giữa tầng lĩnh vực ứng dụng và hệ quản trị CSDL; (2) Cho phép **thay đổi cơ sở dữ liệu / cơ chế lưu trữ mà không phải sửa đổi các lớp lĩnh vực**. *Lưu ý bẫy:* thêm tầng DAM **không** nhằm rút ngắn thời gian xử lý truy vấn nội tại của DBMS."
     ],
     "formulas": [],
     "examples": [
@@ -3471,6 +3502,12 @@
         "pdfPage": 50,
         "evidenceType": "SLIDE",
         "section": "Ánh xạ kế thừa (Single & Concrete Table)"
+      },
+      {
+        "materialId": "it3120-mat-012",
+        "pdfPage": 21,
+        "evidenceType": "SLIDE",
+        "section": "Thiết kế chi tiết 4 tầng (Trình bày, Ứng dụng, Nghiệp vụ, Lưu trữ)"
       }
     ],
     "practiceTopicFilter": {
@@ -3478,6 +3515,6 @@
       "topicId": "it3120-tp-or-mapping"
     },
     "estimatedMinutes": 40,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   }
 ]

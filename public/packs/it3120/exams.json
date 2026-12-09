@@ -184,9 +184,9 @@
     "pdfPageStart": 1,
     "pdfPageEnd": 23,
     "missingQuestionNotes": [
-      "3 câu (Câu 4 tr. 4, Câu 5 tr. 5, Câu 10 tr. 12–13) không có nút chọn radio chuẩn trong đồ họa PDF (dạng checkbox/kéo-thả đặc thù), tách khỏi bản trích MCQ tự động.",
+      "3 câu tương tác phi MCQ không thuộc schema single_choice/multiple_choice/true_false nên giữ nguyên ngoại lệ: Câu 4 tr. 4 (Open edX Dropdown 4 điểm — ghép mô tả 4 thuộc tính lớp), Câu 5 tr. 5 (Open edX Dropdown 4 điểm — gọi tên 4 liên kết lớp), và Câu 10 tr. 12–13 (Numerical Input 1 điểm — biểu thức OCL self.departingFlights->select(duration < 6)).",
       "Trang 7 của PDF gốc là trang trắng (0 ảnh, 0 văn bản).",
-      "3 câu tự luận (tr. 23–26) tách khỏi chế độ chấm trắc nghiệm tự động."
+      "3 câu tự luận (tr. 24–26) tách khỏi chế độ chấm trắc nghiệm tự động."
     ],
     "sourceType": "SAMPLE_EXAM",
     "subjectId": "it3120",
@@ -448,7 +448,7 @@
     "semester": "20222",
     "academicYear": "2022-2023",
     "examCode": "KIP3-A",
-    "completeness": "PARTIAL",
+    "completeness": "COMPLETE",
     "expectedQuestionCount": 24,
     "answerKeyStatus": "MIXED",
     "durationMinutes": 35,
@@ -458,12 +458,11 @@
     "pdfPageStart": 1,
     "pdfPageEnd": 11,
     "missingQuestionNotes": [
-      "2 trang ảnh scan tự luận (tr. 10–11: Bài tự luận 1 & 2 quy trình khám chữa bệnh, đã OCR lưu tại .work/it3120/texts/) tách khỏi chế độ chấm trắc nghiệm.",
-      "1/24 mục trắc nghiệm trên PDF gốc không có đủ nút radio/checkbox chuẩn (dạng nhập/ngắt trang), xem trực tiếp trong PDF nguồn."
+      "2 trang ảnh scan tự luận (tr. 10–11: Bài tự luận 1 & 2 quy trình khám chữa bệnh, đã OCR lưu tại .work/it3120/texts/) được tách khỏi chế độ chấm trắc nghiệm tự động theo phạm vi v1.0/v1.1."
     ],
     "sourceType": "ORIGINAL_FINAL_EXAM",
     "subjectId": "it3120",
-    "actualQuestionCount": 23,
+    "actualQuestionCount": 24,
     "questionOrder": [
       "it3120-q-ck222b-001",
       "it3120-q-ck222a-001",
@@ -487,7 +486,8 @@
       "it3120-q-ck222a-013",
       "it3120-q-ck222b-008",
       "it3120-q-ck222a-014",
-      "it3120-q-ck222a-015"
+      "it3120-q-ck222a-015",
+      "it3120-q-ck222b-015"
     ]
   },
   {
@@ -496,7 +496,7 @@
     "semester": "20222",
     "academicYear": "2022-2023",
     "examCode": "KIP3-B",
-    "completeness": "PARTIAL",
+    "completeness": "COMPLETE",
     "expectedQuestionCount": 24,
     "answerKeyStatus": "MIXED",
     "durationMinutes": 35,
@@ -506,12 +506,11 @@
     "pdfPageStart": 12,
     "pdfPageEnd": 21,
     "missingQuestionNotes": [
-      "1 trang ảnh scan tự luận (tr. 21: Mô hình hóa nghiệp vụ với biểu đồ hoạt động, đã OCR) tách khỏi chế độ chấm trắc nghiệm.",
-      "1/24 mục trắc nghiệm trên PDF gốc không có đủ nút radio/checkbox chuẩn (dạng nhập/ngắt trang), xem trực tiếp trong PDF nguồn."
+      "1 trang ảnh scan tự luận (tr. 21: Mô hình hóa nghiệp vụ với biểu đồ hoạt động, đã OCR) được tách khỏi chế độ chấm trắc nghiệm tự động theo phạm vi v1.0/v1.1."
     ],
     "sourceType": "ORIGINAL_FINAL_EXAM",
     "subjectId": "it3120",
-    "actualQuestionCount": 23,
+    "actualQuestionCount": 24,
     "questionOrder": [
       "it3120-q-ck222b-001",
       "it3120-q-ck222a-003",
@@ -535,7 +534,8 @@
       "it3120-q-ck222b-015",
       "it3120-q-ck222b-016",
       "it3120-q-ck222b-017",
-      "it3120-q-ck222b-018"
+      "it3120-q-ck222b-018",
+      "it3120-q-ck222a-001"
     ]
   },
   {
@@ -713,27 +713,64 @@
     "title": "Đề thi cuối kỳ IT3120 — Kỳ 20211 (OCR ảnh chụp Moodle — Một phần)",
     "semester": "20211",
     "academicYear": "2021-2022",
-    "completeness": "PARTIAL",
-    "expectedQuestionCount": 46,
-    "answerKeyStatus": "NO_KEY",
+    "completeness": "COMPLETE",
+    "expectedQuestionCount": 40,
+    "answerKeyStatus": "MIXED",
     "durationMinutes": 30,
     "durationIsEstimated": true,
-    "gradingNote": "Tệp gốc gồm 46 trang ảnh chụp màn hình Moodle (không có text layer, không có bảng điểm). Chỉ đưa vào các câu thuần chữ OCR rõ nét (>= 85% confidence, đủ 4 phương án A–D), giữ trạng thái UNVERIFIED trừ khi trùng đề có key chính thức.",
+    "gradingNote": "Đề thi cuối kỳ online Moodle 40 câu (46 trang ảnh chụp; 6 trang là khung cuộn/chụp lặp). Các dấu chọn trên ảnh là bài làm/ghi chú chưa chấm điểm chính thức của sinh viên; đáp án được đối chiếu độc lập với slide gốc IT3120 và chỉ chấm điểm tự động các câu đã xác minh (tách riêng câu PROVISIONAL/UNVERIFIED/CONFLICTING).",
     "sourceMaterialId": "it3120-mat-020",
     "pdfPageStart": 1,
     "pdfPageEnd": 46,
     "missingQuestionNotes": [
-      "Đã bỏ qua 41/46 trang ảnh scan chứa hình UML nhúng trong ảnh chụp hoặc OCR không đủ 4 phương án rõ nét (các trang: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 26, 27, 28, 29, 30, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46). Xem trực tiếp trong Thư viện PDF gốc."
+      "Đã đối soát đủ 40/40 câu trắc nghiệm của đề gốc (6 trang còn lại là ảnh chụp cuộn cùng câu hỏi: Câu 8 tr. 8–9, Câu 9 tr. 10–11, Câu 20 tr. 22 & 24, Câu 24 tr. 27–29, Câu 38 tr. 43–44).",
+      "Trang 36 (Câu 31) bị chụp mờ khiến OCR v1.0 trả 0 ký tự; qua kiểm tra trực quan xác nhận trùng với it3120-q-ck222a-009 (bản rõ nét từ it3120-mat-023 tr. 6).",
+      "Lưu ý 2 câu có dấu tích viết tay khác đáp án chuẩn (Câu 3 trên tr. 3; và Câu 24 đã xóa nét bút cạnh sơ đồ C để tránh lộ/nhiễu)."
     ],
     "sourceType": "ORIGINAL_FINAL_EXAM",
     "subjectId": "it3120",
-    "actualQuestionCount": 5,
+    "actualQuestionCount": 40,
     "questionOrder": [
+      "it3120-q-m20v11-001",
+      "it3120-q-m20v11-002",
+      "it3120-q-ck222a-007",
+      "it3120-q-m20v11-003",
+      "it3120-q-m20v11-004",
+      "it3120-q-m20v11-005",
+      "it3120-q-m20v11-006",
+      "it3120-q-m20v11-007",
       "it3120-q-ck211-001",
+      "it3120-q-ck222a-010",
+      "it3120-q-m20v11-008",
+      "it3120-q-m20v11-009",
+      "it3120-q-m20v11-010",
+      "it3120-q-m20v11-011",
+      "it3120-q-m20v11-012",
+      "it3120-q-m20v11-013",
+      "it3120-q-m20v11-014",
+      "it3120-q-m20v11-015",
+      "it3120-q-m20v11-016",
       "it3120-q-ck211-002",
+      "it3120-q-tt212-001",
       "it3120-q-ck211-003",
+      "it3120-q-m20v11-017",
+      "it3120-q-m20v11-018",
+      "it3120-q-ck222a-002",
       "it3120-q-ck211-004",
-      "it3120-q-ck211-005"
+      "it3120-q-ck211-005",
+      "it3120-q-m20v11-019",
+      "it3120-q-m20v11-020",
+      "it3120-q-m20v11-021",
+      "it3120-q-ck222a-009",
+      "it3120-q-ck222a-005",
+      "it3120-q-tt212-003",
+      "it3120-q-m20v11-022",
+      "it3120-q-m20v11-023",
+      "it3120-q-m20v11-024",
+      "it3120-q-m20v11-025",
+      "it3120-q-m20v11-026",
+      "it3120-q-m20v11-027",
+      "it3120-q-m20v11-028"
     ]
   }
 ]
