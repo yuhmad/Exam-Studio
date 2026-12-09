@@ -38,27 +38,43 @@ export async function checkRateLimit(
   const safeWindowMs = Math.max(1_000, Math.trunc(windowMs));
   const safeNowMs = Math.max(0, Math.trunc(nowMs));
 
-  const row = await db
+  // Hot path: omit `window_start_ms` from SET so SQLite avoids rewriting `idx_rate_limits_window`
+  // when incrementing within the active window (cuts D1 rows_written from 2 to 1 per hit).
+  let row = await db
     .prepare(
-      `INSERT INTO rate_limits (bucket_key, window_start_ms, count)
-       VALUES (?, ?, 1)
-       ON CONFLICT(bucket_key) DO UPDATE SET
-         count = CASE
-           WHEN rate_limits.window_start_ms + ? <= excluded.window_start_ms
-             THEN 1
-           WHEN rate_limits.count <= ?
-             THEN rate_limits.count + 1
-           ELSE rate_limits.count
-         END,
-         window_start_ms = CASE
-           WHEN rate_limits.window_start_ms + ? <= excluded.window_start_ms
-             THEN excluded.window_start_ms
-           ELSE rate_limits.window_start_ms
-         END
+      `UPDATE rate_limits
+       SET count = count + 1
+       WHERE bucket_key = ?
+         AND window_start_ms + ? > ?
+         AND count <= ?
        RETURNING window_start_ms, count`,
     )
-    .bind(bucketKey, safeNowMs, safeWindowMs, safeLimit, safeWindowMs)
+    .bind(bucketKey, safeWindowMs, safeNowMs, safeLimit)
     .first<RateLimitRow>();
+
+  if (!row) {
+    row = await db
+      .prepare(
+        `INSERT INTO rate_limits (bucket_key, window_start_ms, count)
+         VALUES (?, ?, 1)
+         ON CONFLICT(bucket_key) DO UPDATE SET
+           count = CASE
+             WHEN rate_limits.window_start_ms + ? <= excluded.window_start_ms
+               THEN 1
+             WHEN rate_limits.count <= ?
+               THEN rate_limits.count + 1
+             ELSE rate_limits.count
+           END,
+           window_start_ms = CASE
+             WHEN rate_limits.window_start_ms + ? <= excluded.window_start_ms
+               THEN excluded.window_start_ms
+             ELSE rate_limits.window_start_ms
+           END
+         RETURNING window_start_ms, count`,
+      )
+      .bind(bucketKey, safeNowMs, safeWindowMs, safeLimit, safeWindowMs)
+      .first<RateLimitRow>();
+  }
 
   if (!row) {
     throw new Error('Rate limit upsert returned no row');

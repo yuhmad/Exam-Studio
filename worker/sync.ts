@@ -49,7 +49,9 @@ import type { AuthenticatedSession, Env, WorkerDeps } from './types';
 export const D1_KEY_LOOKUP_CHUNK_SIZE = 20 as const;
 
 const MAX_PUSH_OCC_ATTEMPTS = 3;
-const MS_PER_DAY = 24 * 60 * 60 * 1000;
+const MS_PER_HOUR = 60 * 60 * 1000;
+const MS_PER_DAY = 24 * MS_PER_HOUR;
+const DEVICE_LAST_SEEN_TOUCH_INTERVAL_MS = MS_PER_HOUR;
 const MAINTENANCE_INTERVAL_MS = MS_PER_DAY;
 const IDEMPOTENCY_RETENTION_MS = 7 * MS_PER_DAY;
 const MAX_ZOD_DETAILS = 15;
@@ -319,23 +321,24 @@ export async function ensureUserSyncState(
   userId: string,
   nowMs: number,
 ): Promise<UserSyncStateRow> {
-  await db
-    .prepare(
-      `INSERT OR IGNORE INTO user_sync_state (
-        user_id, current_rev, min_valid_rev, active_record_count, approx_bytes, last_compacted_at_ms, updated_at_ms
-      ) VALUES (?, 0, 0, 0, 0, NULL, ?)`,
-    )
-    .bind(userId, nowMs)
-    .run();
-
-  const row = await db
-    .prepare(
-      `SELECT user_id, current_rev, min_valid_rev, active_record_count, approx_bytes, last_compacted_at_ms, updated_at_ms
+  const selectSql = `SELECT user_id, current_rev, min_valid_rev, active_record_count, approx_bytes, last_compacted_at_ms, updated_at_ms
        FROM user_sync_state
-       WHERE user_id = ?`,
-    )
-    .bind(userId)
-    .first<UserSyncStateRow>();
+       WHERE user_id = ?`;
+
+  let row = await db.prepare(selectSql).bind(userId).first<UserSyncStateRow>();
+
+  if (!row) {
+    await db
+      .prepare(
+        `INSERT OR IGNORE INTO user_sync_state (
+          user_id, current_rev, min_valid_rev, active_record_count, approx_bytes, last_compacted_at_ms, updated_at_ms
+        ) VALUES (?, 0, 0, 0, 0, NULL, ?)`,
+      )
+      .bind(userId, nowMs)
+      .run();
+
+    row = await db.prepare(selectSql).bind(userId).first<UserSyncStateRow>();
+  }
 
   if (!row) {
     throw new Error('Failed to load user_sync_state row');
@@ -485,22 +488,18 @@ async function fetchExistingSyncRecords(
   const result = new Map<string, SyncRecordRow>();
   if (entities.length === 0) return result;
 
-  const chunks = chunkArray(entities, D1_KEY_LOOKUP_CHUNK_SIZE);
-  for (const chunk of chunks) {
-    const predicates = chunk.map(() => '(entity_type = ? AND entity_key = ?)').join(' OR ');
-    const binds: unknown[] = [userId];
-    for (const item of chunk) {
-      binds.push(item.entityType, item.entityKey);
-    }
-    const queryResult = await db
-      .prepare(
-        `SELECT ${SYNC_RECORD_SELECT_COLUMNS}
-         FROM sync_records
-         WHERE user_id = ? AND (${predicates})`,
-      )
-      .bind(...binds)
-      .all<SyncRecordRow>();
+  // Batched primary-key point lookups (3 bound params per statement, 1 D1 subrequest per batch)
+  // force SQLite onto the `(user_id, entity_type, entity_key)` PK index instead of scanning
+  // all rows for `user_id` via `idx_sync_records_pull` as happened with `(... OR ...)`.
+  const pointSql = `SELECT ${SYNC_RECORD_SELECT_COLUMNS}
+       FROM sync_records
+       WHERE user_id = ? AND entity_type = ? AND entity_key = ?`;
+  const statements = entities.map((item) =>
+    db.prepare(pointSql).bind(userId, item.entityType, item.entityKey),
+  );
+  const batchResults = await db.batch<SyncRecordRow>(statements);
 
+  for (const queryResult of batchResults) {
     for (const row of queryResult.results ?? []) {
       result.set(makeEntityCompositeKey(row.entity_type, row.entity_key), {
         ...row,
@@ -626,14 +625,16 @@ function buildDeviceUpsertStatement(
   deviceId: string,
   nowMs: number,
 ): D1PreparedStatement {
+  // Touch existing device rows at most once per hour to avoid burning D1 row writes on burst pushes.
   return db
     .prepare(
       `INSERT INTO user_devices (user_id, device_id, label, first_seen_at_ms, last_seen_at_ms)
        VALUES (?, ?, NULL, ?, ?)
        ON CONFLICT (user_id, device_id) DO UPDATE SET
-         last_seen_at_ms = excluded.last_seen_at_ms`,
+         last_seen_at_ms = excluded.last_seen_at_ms
+       WHERE excluded.last_seen_at_ms - user_devices.last_seen_at_ms >= ?`,
     )
-    .bind(userId, deviceId, nowMs, nowMs);
+    .bind(userId, deviceId, nowMs, nowMs, DEVICE_LAST_SEEN_TOUCH_INTERVAL_MS);
 }
 
 function buildGuardedRecordWriteStatement(
@@ -864,15 +865,17 @@ export async function handleSyncBootstrap(
     const snapshotRev =
       query.snapshotRev !== undefined ? Math.min(query.snapshotRev, state.current_rev) : state.current_rev;
 
-    const whereClauses = ['user_id = ?', 'server_rev <= ?'];
+    // Unary `+` on `server_rev` disqualifies `idx_sync_records_pull` so SQLite scans the
+    // `(user_id, entity_type, entity_key)` primary key directly in keyset order (O(N), no temp B-tree).
+    const whereClauses = ['user_id = ?', '+server_rev <= ?'];
     const binds: unknown[] = [userId, snapshotRev];
 
     if (!query.includeTombstones) {
       whereClauses.push('deleted = 0');
     }
     if (decodedCursor) {
-      whereClauses.push('(entity_type > ? OR (entity_type = ? AND entity_key > ?))');
-      binds.push(decodedCursor.t, decodedCursor.t, decodedCursor.k);
+      whereClauses.push('(entity_type, entity_key) > (?, ?)');
+      binds.push(decodedCursor.t, decodedCursor.k);
     }
     binds.push(query.limit + 1);
 

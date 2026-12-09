@@ -167,6 +167,13 @@ async function waitUntilSyncIdle(page: Page): Promise<void> {
   await expect(trigger).not.toHaveAttribute('aria-label', /Đang đồng bộ/, { timeout: 15_000 });
 }
 
+async function waitUntilSignedIn(page: Page, displayName: string): Promise<void> {
+  const trigger = visibleAccountTrigger(page);
+  await expect(trigger).toHaveAttribute('aria-label', new RegExp(displayName), {
+    timeout: 15_000,
+  });
+}
+
 test.describe.serial('Exam Studio v1.2.0 Cloud Sync E2E & Screenshot Qualification', () => {
   let server: SyncTestServer;
   let contextA: BrowserContext;
@@ -336,7 +343,7 @@ test.describe.serial('Exam Studio v1.2.0 Cloud Sync E2E & Screenshot Qualificati
     await pageB.goto(buildSignInUrl(server.baseUrl, MINH_AN, '/subject/it3190/bookmarks'), {
       waitUntil: 'domcontentloaded',
     });
-    await expect(visibleAccountTrigger(pageB)).toBeVisible({ timeout: 15_000 });
+    await waitUntilSignedIn(pageB, MINH_AN.name);
 
     const panelB = await openAccountMenu(pageB);
     await expect(panelB).toContainText(MINH_AN.email);
@@ -401,6 +408,7 @@ test.describe.serial('Exam Studio v1.2.0 Cloud Sync E2E & Screenshot Qualificati
     await pageA.goto(buildSignInUrl(server.baseUrl, BAO_CHAU, '/subject/it3190/bookmarks'), {
       waitUntil: 'domcontentloaded',
     });
+    await waitUntilSignedIn(pageA, BAO_CHAU.name);
     const chauPanel = await openAccountMenu(pageA);
     await expect(chauPanel).toContainText(BAO_CHAU.name);
     await expect(chauPanel).toContainText(BAO_CHAU.email);
@@ -421,6 +429,7 @@ test.describe.serial('Exam Studio v1.2.0 Cloud Sync E2E & Screenshot Qualificati
     await pageA.goto(buildSignInUrl(server.baseUrl, MINH_AN, '/subject/it3190/bookmarks'), {
       waitUntil: 'domcontentloaded',
     });
+    await waitUntilSignedIn(pageA, MINH_AN.name);
     const anPanelAgain = await openAccountMenu(pageA);
     await expect(anPanelAgain.getByTestId('account-sync-status')).toContainText('Đã đồng bộ', {
       timeout: 15_000,
@@ -445,6 +454,7 @@ test.describe.serial('Exam Studio v1.2.0 Cloud Sync E2E & Screenshot Qualificati
       await mobilePage.goto(buildSignInUrl(server.baseUrl, MINH_AN, '/'), {
         waitUntil: 'domcontentloaded',
       });
+      await waitUntilSignedIn(mobilePage, MINH_AN.name);
       const panel = await openAccountMenu(mobilePage);
       await expect(panel).toContainText(MINH_AN.email);
       await expect(panel.getByTestId('account-sync-status')).toContainText('Đã đồng bộ', {
@@ -576,6 +586,7 @@ test.describe.serial('Exam Studio v1.2.0 Cloud Sync E2E & Screenshot Qualificati
       await pageB.goto(buildSignInUrl(server.baseUrl, BAO_CHAU, '/'), {
         waitUntil: 'domcontentloaded',
       });
+      await waitUntilSignedIn(pageB, BAO_CHAU.name);
       const chauPanel = await openAccountMenu(pageB);
       await expect(chauPanel.getByTestId('account-sync-status')).toContainText('Đã đồng bộ', {
         timeout: 15_000,

@@ -131,3 +131,24 @@ npx playwright test tests/e2e/critical-flows.spec.ts tests/e2e/regressions.spec.
 npx eslint tests/e2e/v11-ux-redesign.spec.ts
 npx playwright test tests/e2e/v11-ux-redesign.spec.ts --workers=1 --reporter=list
 ```
+
+
+---
+
+## 8. Wave R7 Final Pre-Production Qualification Run (`2026-12-09`)
+
+Executed on `feature/cloud-sync` after Wave R2/R3 client & backend optimizations (`outboxMiddleware.ts`, `syncApi.ts`, `syncEngine.ts`, `worker/sync.ts`, `worker/http.ts`) and Wave R5 allowlist test addition (Cloudflare account `S***@icloud.com's Account (...026e)` — **dry-run only**, no live deploy).
+
+| # | Gate / Command | Result | Exact Observed Metrics |
+| ---: | --- | :---: | --- |
+| 1 | `npm run typecheck` | **PASS** | `tsc --noEmit && tsc -p tsconfig.worker.json --noEmit` → EXIT 0 (`0` errors). |
+| 2 | `npm run lint` | **PASS** | `eslint .` → EXIT 0 (`0` errors, `4` pre-existing `react-refresh/only-export-components` warnings in `src/components/MathText.tsx` & `src/components/SourceViewerSplitLayout.tsx`). |
+| 3 | `node scripts/check-css-tokens.mjs --strict-fallbacks` | **PASS** | `4797` refs (`136` unique) across `14` CSS + `93` TS(X) files; defined `114` `tokens.css` + `25` scoped; **`0` undefined**. |
+| 4 | `npm run validate:content` | **PASS** | `1607` unique Q (`1507` VER, `67` PROV, `14` CONF, `19` UNVER, `23` generated), `44` lessons, `245` flashcards, `7` cheat sheets, `141` materials; `0` errors, `0` warnings, `0` broken sources, `0` exam contaminations. |
+| 5 | `node scripts/audit_content_quality.mjs` | **PASS** | `ERROR=0`, `WARN=16` (pre-existing `UNMERGED_DUPLICATE_QUESTION`), `INFO=3` (`UNUSED_FIGURES`), `KaTeX=5539` (`err=0`), `Figures=500` (`26.7 MiB`). |
+| 6 | `npm run test -- --silent --reporter=dot` | **PASS** | **`15 / 15` test files passed, `207 / 207` tests passed** (`6.44s`), including Wave R5 `PREVIEW_ALLOWED_EMAILS` production allowlist test (`worker-auth.test.ts` `26/26`) and Wave R3 `quota-protection.test.ts` (`6/6`). |
+| 7 | `npm audit --omit=dev` & `npm audit` | **PASS** | **`0` vulnerabilities** (both prod and dev) across `469` packages (`21` prod, `437` dev, `124` optional, `8` peer). |
+| 8 | Production `vite build` (`VITE_APP_ENV=production`, `VITE_ENABLE_LOCAL_MATERIALS=false`, `VITE_MATERIALS_BASE_URL="/"`) | **PASS** | Built cleanly in `3.44s` (`index-DXAqx-SU.js`: `382.38 kB` / gzip `108.32 kB`; `pdfjs-Be6aZI0i.js`: `449.71 kB` / gzip `135.11 kB`). |
+| 9 | Stage `139` `APPROVED_PUBLIC` PDFs + manifest & hygiene checks | **PASS** | `PUBLIC-ASSET-MANIFEST.json` differed solely in `generatedAt` (`2026-12-09T13:07:09.505Z` → `2026-12-09T15:43:22.491Z`) and was restored cleanly; `docs/content/PUBLICATION-MANIFEST.json` SHA-256 matched `247c442cf6211e9eb18e87f1fb18f792dab1bcacb606b5cd05c9751c295be895`; `dist/_headers` byte-identical to `public/_headers` with **0** `X-Robots-Tag`; `check-dist-hygiene` PASS (`868/20000` files, `277.37 MiB` total, max `17.79 MiB` at `materials/it3180/it3180-mat-064-47422620.pdf`, `approvedPdfs=139`); frontend bundle secret-leak scan `0` hits. |
+| 10 | `npx wrangler deploy --dry-run` (production `wrangler.jsonc`) | **PASS** | Read `881` files from `dist`; Worker `exam-studio`, upload `980.72 KiB` / gzip **`167.51 KiB`** (`<= 3 MiB`); bindings confirmed: `env.DB` (`exam-studio-sync-db`), `env.ASSETS`, `env.APP_ENV="production"`, `SESSION_TTL_DAYS="14"`, `SESSION_IDLE_DAYS="7"`, `TOMBSTONE_RETENTION_DAYS="180"`. |
+| 11 | `npx playwright test tests/e2e/cloud-sync.spec.ts --project=desktop-chromium --workers=1 --reporter=list` | **PASS** | **`8 / 8` passed (`10.8s`)** against rebuilt production `dist/` + 139 staged PDFs (`eslint --max-warnings=0 tests/e2e/cloud-sync.spec.ts` EXIT 0; `13/13` screenshots in `docs/v1.2/screenshots/` refreshed). Note: initial attempt hit a test-only timing flake in test `09` where `openAccountMenu()` clicked prior to `/api/auth/session` finishing hydration (intentional `<Routes key={storageNamespace}>` remount closed the guest popover while sidebar already showed `"Tài khoản Bao Chau — Đã đồng bộ"`); fixed inside `tests/e2e/cloud-sync.spec.ts` by adding `waitUntilSignedIn(page, displayName)`. |

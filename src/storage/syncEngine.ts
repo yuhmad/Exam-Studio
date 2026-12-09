@@ -51,6 +51,9 @@ const DEFAULT_VISIBILITY_PULL_MIN_GAP_MS = 30_000;
 const DEFAULT_MAX_CONFLICT_ROUNDS = 3;
 const BASE_RETRY_DELAY_MS = 2_000;
 const MAX_RETRY_DELAY_MS = 300_000; // 5 minutes
+const QUOTA_EXCEEDED_MIN_DELAY_MS = 60_000; // 1 minute floor for D1 / Workers daily quota exhaustion
+const QUOTA_EXCEEDED_MAX_DELAY_MS = 900_000; // 15 minutes cap for quota exhaustion backoff
+const MAX_RETRY_AFTER_MS = 3_600_000; // 1 hour safety ceiling on Retry-After header
 const KEEPALIVE_MAX_BYTES = 60 * 1024;
 const TOMBSTONE_PRUNE_INTERVAL_MS = 24 * 60 * 60 * 1000;
 const TOMBSTONE_RETENTION_MS = TOMBSTONE_RETENTION_DAYS * 24 * 60 * 60 * 1000;
@@ -114,12 +117,22 @@ function isBrowserOnline(): boolean {
   return navigator.onLine;
 }
 
-function computeBackoffWithJitter(failures: number, retryAfterSeconds: number | null): number {
-  const exp = Math.min(MAX_RETRY_DELAY_MS, BASE_RETRY_DELAY_MS * 2 ** Math.max(0, failures - 1));
-  // Equal-to-full jitter between 50% and 100% of exponential cap to avoid thundering herds
+function computeBackoffWithJitter(
+  failures: number,
+  retryAfterSeconds: number | null,
+  isQuotaExceeded: boolean = false,
+): number {
+  const base = isQuotaExceeded ? QUOTA_EXCEEDED_MIN_DELAY_MS : BASE_RETRY_DELAY_MS;
+  const cap = isQuotaExceeded ? QUOTA_EXCEEDED_MAX_DELAY_MS : MAX_RETRY_DELAY_MS;
+  const exp = Math.min(cap, base * 2 ** Math.max(0, failures - 1));
+  // Equal jitter between 50% and 100% of exponential delay to avoid synchronized retry bursts
   const jittered = Math.round(exp * (0.5 + Math.random() * 0.5));
-  const retryAfterMs = retryAfterSeconds && retryAfterSeconds > 0 ? retryAfterSeconds * 1000 : 0;
-  return Math.min(MAX_RETRY_DELAY_MS, Math.max(jittered, retryAfterMs));
+  const retryAfterMs =
+    retryAfterSeconds && retryAfterSeconds > 0
+      ? Math.min(MAX_RETRY_AFTER_MS, retryAfterSeconds * 1000)
+      : 0;
+  const floor = isQuotaExceeded ? QUOTA_EXCEEDED_MIN_DELAY_MS : 0;
+  return Math.max(floor, jittered, retryAfterMs);
 }
 
 function getEntityTable(
@@ -249,6 +262,8 @@ export class CloudSyncEngine {
   private inFlightSync: Promise<{ ok: boolean; status: SyncStatusCode }> | null = null;
   private rerunRequested = false;
   private consecutiveFailures = 0;
+  private backoffUntilMs: number | null = null;
+  private backoffStatus: 'quota_limited' | 'error' | null = null;
   private sessionExpiredNotified = false;
   private hiddenAtMs: number | null = null;
   private broadcastChannel: BroadcastChannel | null = null;
@@ -372,8 +387,28 @@ export class CloudSyncEngine {
     }
   }
 
+  private isInBackoffWindow(nowMs: number = Date.now()): boolean {
+    return this.backoffUntilMs !== null && nowMs < this.backoffUntilMs;
+  }
+
+  private ensureBackoffRetryArmed(nowMs: number = Date.now()): void {
+    if (this.backoffUntilMs === null || this.stopped) return;
+    const remaining = Math.max(0, this.backoffUntilMs - nowMs);
+    if (this.retryTimer === null) {
+      this.retryTimer = setTimeout(() => {
+        this.retryTimer = null;
+        if (!this.stopped) {
+          void this.syncNow({ reason: 'retry' });
+        }
+      }, remaining);
+    }
+  }
+
   notifyLocalMutation(priority: number = SYNC_PRIORITY.DEFAULT): void {
     if (this.stopped) return;
+    if (this.isInBackoffWindow()) {
+      this.ensureBackoffRetryArmed();
+    }
     void this.refreshCountsOnly().then((pendingCount) => {
       if (this.stopped) return;
       if (this.snapshot.status === 'reauth_required') {
@@ -386,6 +421,15 @@ export class CloudSyncEngine {
           pendingCount,
           userMessage: USER_MESSAGES.offline,
         });
+        return;
+      }
+      // Never override an active quota/error backoff window with a 5s debounce burst
+      if (this.isInBackoffWindow()) {
+        this.ensureBackoffRetryArmed();
+        if (this.debounceTimer !== null) {
+          clearTimeout(this.debounceTimer);
+          this.debounceTimer = null;
+        }
         return;
       }
       if (this.snapshot.status !== 'syncing' && pendingCount > 0) {
@@ -401,6 +445,13 @@ export class CloudSyncEngine {
 
   async syncNow(options?: { reason?: string }): Promise<{ ok: boolean; status: SyncStatusCode }> {
     if (this.stopped) {
+      return { ok: false, status: this.snapshot.status };
+    }
+    const reason = options?.reason;
+    const allowDuringBackoff =
+      reason === 'manual' || reason === 'pre_logout' || reason === 'login';
+    if (!allowDuringBackoff && this.isInBackoffWindow()) {
+      this.ensureBackoffRetryArmed();
       return { ok: false, status: this.snapshot.status };
     }
     if (this.inFlightSync) {
@@ -601,6 +652,16 @@ export class CloudSyncEngine {
 
   private readonly handleOnline = (): void => {
     if (this.stopped) return;
+    if (this.isInBackoffWindow() && this.backoffStatus) {
+      this.ensureBackoffRetryArmed();
+      this.updateSnapshot({
+        isOnline: true,
+        status: this.backoffStatus,
+        nextRetryAt: this.backoffUntilMs,
+        userMessage: USER_MESSAGES[this.backoffStatus],
+      });
+      return;
+    }
     this.updateSnapshot({ isOnline: true, userMessage: null });
     void this.syncNow({ reason: 'online' });
   };
@@ -620,7 +681,13 @@ export class CloudSyncEngine {
     if (this.stopped || typeof document === 'undefined') return;
     if (document.visibilityState === 'hidden') {
       this.hiddenAtMs = Date.now();
-      if (this.snapshot.pendingCount > 0 && isBrowserOnline() && !this.inFlightSync) {
+      if (
+        this.snapshot.pendingCount > 0 &&
+        isBrowserOnline() &&
+        !this.inFlightSync &&
+        !this.isInBackoffWindow() &&
+        this.snapshot.status !== 'reauth_required'
+      ) {
         void this.flushKeepaliveBestEffort();
       }
       return;
@@ -628,7 +695,12 @@ export class CloudSyncEngine {
     if (document.visibilityState === 'visible') {
       const hiddenAt = this.hiddenAtMs;
       this.hiddenAtMs = null;
-      if (hiddenAt !== null && Date.now() - hiddenAt >= this.visibilityPullMinGapMs) {
+      if (
+        hiddenAt !== null &&
+        Date.now() - hiddenAt >= this.visibilityPullMinGapMs &&
+        !this.isInBackoffWindow() &&
+        this.snapshot.status !== 'reauth_required'
+      ) {
         void this.syncNow({ reason: 'visibility' });
       }
     }
@@ -667,7 +739,7 @@ export class CloudSyncEngine {
   }
 
   private scheduleDebounce(delayMs: number): void {
-    if (this.stopped) return;
+    if (this.stopped || this.isInBackoffWindow()) return;
     if (this.debounceTimer !== null) {
       clearTimeout(this.debounceTimer);
     }
@@ -901,6 +973,8 @@ export class CloudSyncEngine {
       });
 
       this.consecutiveFailures = 0;
+      this.backoffUntilMs = null;
+      this.backoffStatus = null;
       this.sessionExpiredNotified = false;
       await this.refreshStateFromDb(false);
 
@@ -931,13 +1005,18 @@ export class CloudSyncEngine {
 
       return { ok: true, status: finalStatus };
     } catch (err) {
-      if (this.stopped || (err instanceof SyncApiError && err.code === 'ABORTED')) {
+      if (this.stopped) {
+        return { ok: false, status: this.snapshot.status };
+      }
+      if (err instanceof SyncApiError && err.code === 'ABORTED') {
         await this.refreshStateFromDb(true);
         return { ok: false, status: this.snapshot.status };
       }
 
       if (err instanceof SyncApiError && (err.status === 401 || err.code === 'UNAUTHORIZED')) {
         this.clearTimers();
+        this.backoffUntilMs = null;
+        this.backoffStatus = null;
         this.updateSnapshot({
           status: 'reauth_required',
           nextRetryAt: null,
@@ -975,8 +1054,15 @@ export class CloudSyncEngine {
           err.code === 'RATE_LIMITED' ||
           err.code === 'QUOTA_EXCEEDED')
       ) {
-        const delayMs = computeBackoffWithJitter(this.consecutiveFailures, err.retryAfterSeconds);
+        const isQuotaExceeded = err.code === 'QUOTA_EXCEEDED' || err.status === 503;
+        const delayMs = computeBackoffWithJitter(
+          this.consecutiveFailures,
+          err.retryAfterSeconds,
+          isQuotaExceeded,
+        );
         const nextRetryAt = this.scheduleRetry(delayMs);
+        this.backoffUntilMs = nextRetryAt;
+        this.backoffStatus = 'quota_limited';
         this.updateSnapshot({
           status: 'quota_limited',
           nextRetryAt,
@@ -986,8 +1072,10 @@ export class CloudSyncEngine {
       }
 
       const retryAfter = err instanceof SyncApiError ? err.retryAfterSeconds : null;
-      const delayMs = computeBackoffWithJitter(this.consecutiveFailures, retryAfter);
+      const delayMs = computeBackoffWithJitter(this.consecutiveFailures, retryAfter, false);
       const nextRetryAt = this.scheduleRetry(delayMs);
+      this.backoffUntilMs = nextRetryAt;
+      this.backoffStatus = 'error';
       this.updateSnapshot({
         status: 'error',
         nextRetryAt,

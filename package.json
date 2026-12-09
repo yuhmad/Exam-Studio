@@ -25,6 +25,7 @@
     "validate:content": "node scripts/validate-content.mjs",
     "db:migrate:local": "wrangler d1 migrations apply exam-studio-sync-preview-db --local --config wrangler.preview.jsonc",
     "db:migrate:preview": "wrangler d1 migrations apply exam-studio-sync-preview-db --remote --config wrangler.preview.jsonc",
+    "db:migrate:prod": "wrangler d1 migrations apply exam-studio-sync-db --remote",
     "cf:dev": "wrangler dev --config wrangler.preview.jsonc",
     "cf:deploy:dry-run": "wrangler deploy --dry-run",
     "cf:deploy:preview:dry-run": "wrangler deploy --config wrangler.preview.jsonc --dry-run",

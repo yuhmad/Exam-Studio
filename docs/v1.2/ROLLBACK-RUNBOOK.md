@@ -2,10 +2,12 @@
 
 - **Ngày ban hành:** 2026-12-09
 - **Tài khoản Cloudflare (đã che):** `S***@icloud.com's Account (...026e)`
-- **Production Worker:** `exam-studio` (`https://exam-studio.exam-studio.workers.dev`)
+- **Production Worker:** `exam-studio` (`https://exam-studio.exam-studio.workers.dev`, `wrangler.jsonc`)
+  - Production D1: **`exam-studio-sync-db`** (`APAC`, binding `DB`, UUID `586430f9-fa3a-49a6-b1cc-8c5d0916e0b5`)
   - Verified v1.1.0 fallback version ID: **`c923e68e-602f-45d4-8341-7c26d7cfd5a5`** (commit `d162be605ee2da094d39ca589c7f7278fdc03287`, `868` static assets gồm `139` PDF)
-- **Preview Worker:** `exam-studio-sync-preview` (`https://exam-studio-sync-preview.exam-studio.workers.dev`, config `wrangler.preview.jsonc`)
-- **Tài liệu liên quan:** Xem thêm `docs/deployment/ROLLBACK-RUNBOOK.md` cho danh sách Git preservation checkpoint v1.0/v1.1 (`c765a27`, `05edfb4`, `4f47293`, `697030d`, `498a842`) và quy trình **gỡ bỏ khẩn cấp từng tài liệu PDF (single-material takedown) + Cloudflare Cache Purge**.
+- **Preview Worker:** `exam-studio-sync-preview` (`https://exam-studio-sync-preview.exam-studio.workers.dev`, config `wrangler.preview.jsonc`, Version ID **`697862ff-7e64-4ecb-a231-7c26d7cfd5a5`**, commit `d741da4`)
+  - Preview D1: **`exam-studio-sync-preview-db`** (`APAC`, binding `DB`, UUID `9f838e39-e361-4998-be92-dbe06b1febbe`)
+- **Tài liệu liên quan:** Xem thêm `docs/deployment/ROLLBACK-RUNBOOK.md` cho danh sách Git preservation checkpoint v1.0/v1.1 (`c765a27`, `05edfb4`, `4f47293`, `697030d`, `498a842`) và quy trình **gỡ bỏ khẩn cấp từng tài liệu PDF (single-material takedown) + Cloudflare Cache Purge**; `docs/v1.2/QUOTA-MONITORING-GUIDE.md` và `docs/v1.2/MAINTENANCE-GUIDE.md` cho giám sát hạn mức & vận hành Day-2.
 
 > **QUY TẮC VÀNG — KHÔNG BAO GIỜ XÓA DỮ LIỆU NGƯỜI DÙNG KHI ROLLBACK:**
 > - **TUYỆT ĐỐI KHÔNG** rollback bằng lệnh `wrangler d1 delete`, `DROP TABLE`, `TRUNCATE`, hay `DELETE FROM users` / `DELETE FROM sync_records` / `DELETE FROM user_sync_state`!
@@ -104,7 +106,7 @@ Khi nghi ngờ lộ session cookie, lỗi xác thực OIDC, hoặc sự cố b�
 ### 4.1. Thu hồi **toàn bộ** phiên đang hoạt động + trạng thái OIDC đang chờ
 
 ```bash
-# Thay <DB_NAME> bằng `exam-studio-prod-db` (production) hoặc `exam-studio-sync-preview-db` (preview)
+# Thay <DB_NAME> bằng `exam-studio-sync-db` (production) hoặc `exam-studio-sync-preview-db` (preview)
 # Thay <WRANGLER_CFG> bằng `wrangler.jsonc` hoặc `wrangler.preview.jsonc`
 
 # Thu hồi toàn bộ cookie sessions (mọi thiết bị lập tức nhận 401 ở request kế tiếp)
@@ -141,21 +143,21 @@ npx --no-install wrangler d1 execute <DB_NAME> --remote --config <WRANGLER_CFG> 
 
 - Schema `migrations/0001_init.sql` (và mọi migration `000N_*.sql` tương lai) tuân thủ nguyên tắc **expand-and-contract / additive-only**:
   - Chỉ bổ sung bảng mới, index mới, hoặc cột nullable / có `DEFAULT`.
-  - Worker cũ (v1.1.0) hoàn toàn **không đọc** binding `DB`, nên việc giữ nguyên `exam-studio-prod-db` khi rollback về v1.1.0 không gây bất kỳ xung đột nào.
+  - Worker cũ (v1.1.0) hoàn toàn **không đọc** binding `DB`, nên việc giữ nguyên `exam-studio-sync-db` khi rollback về v1.1.0 không gây bất kỳ xung đột nào.
   - Worker v1.2.x cũ hơn vẫn bỏ qua cột mới thêm từ `000N` miễn không dùng `SELECT *` phụ thuộc vị trí cột.
 - **Trước mọi can thiệp DB thủ công**, xuất snapshot cục bộ ra thư mục **ngoài repository Git** (tuyệt đối **không** commit file `.sql` export vì chứa email và dữ liệu học tập của người dùng!):
 
 ```bash
 # Lưu ngoài repo Git và xóa an toàn sau khi đóng sự cố
-npx --no-install wrangler d1 export exam-studio-prod-db --remote --config wrangler.jsonc \
-  --output /tmp/exam-studio-prod-backup-$(date +%Y%m%d-%H%M%S).sql
-chmod 600 /tmp/exam-studio-prod-backup-*.sql
+npx --no-install wrangler d1 export exam-studio-sync-db --remote --config wrangler.jsonc \
+  --output /tmp/exam-studio-sync-db-backup-$(date +%Y%m%d-%H%M%S).sql
+chmod 600 /tmp/exam-studio-sync-db-backup-*.sql
 ```
 
 - **Kiểm tra sức khỏe nhanh D1 (chỉ đọc, không in PII):**
 
 ```bash
-npx --no-install wrangler d1 execute exam-studio-prod-db --remote --config wrangler.jsonc \
+npx --no-install wrangler d1 execute exam-studio-sync-db --remote --config wrangler.jsonc \
   --command "SELECT (SELECT COUNT(*) FROM users) AS users_cnt, (SELECT COUNT(*) FROM sync_records WHERE deleted=0) AS active_records, (SELECT COUNT(*) FROM sync_records WHERE deleted=1) AS tombstones, (SELECT COUNT(*) FROM sessions) AS sessions_cnt;"
 ```
 

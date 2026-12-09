@@ -1,15 +1,17 @@
 # Production Release Plan — Exam Studio v1.2.0 (Cloud Sync Edition)
 
 - **Ngày lập kế hoạch:** 2026-12-09
-- **Nhánh nguồn:** `feature/cloud-sync`
+- **Nhánh nguồn:** `feature/cloud-sync` (mốc xác minh preview: commit `d741da4`)
 - **Nhánh đích:** `main` (tag phát hành dự kiến: `v1.2.0`)
-- **Tài khoản Cloudflare (đã che):** `S***@icloud.com's Account (...026e)` — **100% Free Tier ($0/tháng)**, không bật billing/thẻ.
-- **Production Worker:** `exam-studio` (`https://exam-studio.exam-studio.workers.dev`)
+- **Tài khoản Cloudflare (đã che):** `S***@icloud.com's Account (...026e)` — **100% Free Tier ($0/tháng)** (`2/10` D1 databases), không bật billing/thẻ.
+- **Production Worker:** `exam-studio` (`https://exam-studio.exam-studio.workers.dev`, `wrangler.jsonc`)
+- **Production D1 Database (đã khởi tạo `2026-12-09`, trống & cô lập hoàn toàn khỏi Preview):**
+  - Tên DB: **`exam-studio-sync-db`** · binding `DB` · region `APAC` · UUID `586430f9-fa3a-49a6-b1cc-8c5d0916e0b5` *(0 bản ghi, không sao chép dữ liệu preview)*
 - **Baseline Production đang chạy (`v1.1.0`):**
   - Git commit: `d162be605ee2da094d39ca589c7f7278fdc03287` (tag `v1.1.0`)
   - Deployment / Version ID: **`c923e68e-602f-45d4-8341-7c26d7cfd5a5`** (`100%` traffic, `868` served static assets gồm **đúng `139` PDF** đã duyệt công khai theo Option B+)
 - **Môi trường Preview cô lập (giữ nguyên tách biệt, KHÔNG dùng chung DB với production):**
-  - Preview Worker (`wrangler.preview.jsonc`): `exam-studio-sync-preview` (`https://exam-studio-sync-preview.exam-studio.workers.dev`)
+  - Preview Worker (`wrangler.preview.jsonc`): `exam-studio-sync-preview` (`https://exam-studio-sync-preview.exam-studio.workers.dev`, Version ID **`697862ff-7e64-4ecb-a231-7c26d7cfd5a5`**)
   - Preview D1 database: `exam-studio-sync-preview-db` (region `APAC`, binding `DB`, UUID `9f838e39-e361-4998-be92-dbe06b1febbe`)
 
 > **CẢNH BÁO CỨNG — KHÔNG DEPLOY THIẾU 139 PDF HOẶC LỘ PII GỐC:**
@@ -33,7 +35,7 @@ Chỉ bắt đầu quy trình phát hành production khi **tất cả** điều 
 - [ ] **Gate `G-S8` (Phê duyệt tường minh từ Product Owner):** Chủ dự án xác nhận rõ bằng văn bản cho phép:
   1. Merge `feature/cloud-sync` → `main` và gắn tag `v1.2.0`.
   2. Push nhánh/tag lên remote (nếu dự án đồng bộ public repo).
-  3. Tạo Cloudflare D1 production độc lập (`exam-studio-prod-db`, region `APAC`) và chạy `migrations/0001_init.sql --remote`.
+  3. Áp dụng `migrations/0001_init.sql --remote` lên Cloudflare D1 production độc lập **`exam-studio-sync-db`** (region `APAC`, UUID `586430f9-fa3a-49a6-b1cc-8c5d0916e0b5` — đã khởi tạo sẵn, hoàn toàn trống).
   4. Triển khai Worker production `exam-studio` thay thế version `c923e68e-602f-45d4-8341-7c26d7cfd5a5`.
 - [ ] Ghi nhận không có tệp bí mật, raw email, hay raw 32-char Cloudflare Account ID trong diff merge (`git diff main...feature/cloud-sync`).
 
@@ -65,26 +67,26 @@ npm ci
 
 ---
 
-## 3. Bước 2 — Tạo Cloudflare D1 Production độc lập & Cập nhật `wrangler.jsonc`
+## 3. Bước 2 — Xác minh Cloudflare D1 Production `exam-studio-sync-db` & Chạy Migration
 
-**Quy tắc cô lập cứng:** Tuyệt đối **không** gắn `exam-studio-sync-preview-db` (UUID `9f838e39-e361-4998-be92-dbe06b1febbe`) vào `wrangler.jsonc` của production.
+**Quy tắc cô lập cứng:** Tuyệt đối **không** gắn `exam-studio-sync-preview-db` (UUID `9f838e39-e361-4998-be92-dbe06b1febbe`) vào `wrangler.jsonc` của production. Database production **`exam-studio-sync-db`** (`APAC`, UUID `586430f9-fa3a-49a6-b1cc-8c5d0916e0b5`, tổng `2/10` DB trên Free Tier, trống hoàn toàn) đã được khởi tạo ngày `2026-12-09` và khai báo sẵn trong `wrangler.jsonc`:
 
 ```bash
 # 1. Xác nhận đang đăng nhập đúng tài khoản S***@icloud.com's Account (...026e)
 npx --no-install wrangler whoami
 
-# 2. Tạo D1 production mới trong region APAC (tổng 2/10 DB trên Free Tier)
-npx --no-install wrangler d1 create exam-studio-prod-db --location apac
+# 2. Xác minh metadata read-only của D1 production đã tồn tại (KHÔNG chạy d1 create trùng)
+npx --no-install wrangler d1 info exam-studio-sync-db
 ```
 
-Ghi lại `database_id` (UUID không bí mật) vừa được Cloudflare cấp và bổ sung block `d1_databases` + `vars` vào `wrangler.jsonc` (tuyệt đối **không** thêm `account_id`, secret hay `PREVIEW_ALLOWED_EMAILS`):
+Đối chiếu block `d1_databases` + `vars` trong `wrangler.jsonc` (tuyệt đối **không** thêm `account_id`, secret hay `PREVIEW_ALLOWED_EMAILS`):
 
 ```jsonc
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "exam-studio-prod-db",
-      "database_id": "<PROD_D1_UUID_FROM_WRANGLER>",
+      "database_name": "exam-studio-sync-db",
+      "database_id": "586430f9-fa3a-49a6-b1cc-8c5d0916e0b5",
       "migrations_dir": "migrations"
     }
   ],
@@ -96,20 +98,20 @@ Ghi lại `database_id` (UUID không bí mật) vừa được Cloudflare cấp 
   }
 ```
 
-*(Tùy chọn soft-launch kín trên production: chỉ thêm `PREVIEW_ALLOWED_EMAILS` nếu đổi sang kiểm soát tạm thời — lưu ý trong `worker/auth.ts`, `isEmailAllowedInPreview()` **chỉ** áp dụng khi `APP_ENV === 'preview'`, nên trên `APP_ENV=production`, giới hạn người dùng thử nghiệm được kiểm soát bằng chế độ `Testing` + `Test users` trên Google OAuth consent screen.)*
+*(Tùy chọn soft-launch kín trên production: lưu ý trong `worker/auth.ts`, `isEmailAllowedInPreview()` **chỉ** áp dụng khi `APP_ENV === 'preview'`, nên trên `APP_ENV=production`, giới hạn người dùng thử nghiệm được kiểm soát bằng chế độ `Testing` + `Test users` trên Google OAuth consent screen.)*
 
 ### Áp dụng D1 migration (chỉ sau khi được phê duyệt `G-S8`)
 
 ```bash
 # 1. Kiểm tra danh sách migration chờ áp dụng trên production DB
-npx --no-install wrangler d1 migrations list exam-studio-prod-db --remote --config wrangler.jsonc
+npx --no-install wrangler d1 migrations list exam-studio-sync-db --remote --config wrangler.jsonc
 
-# 2. Chạy migrations/0001_init.sql lên production DB
-npx --no-install wrangler d1 migrations apply exam-studio-prod-db --remote --config wrangler.jsonc
+# 2. Chạy migrations/0001_init.sql lên production DB (tương đương script package.json)
+npm run db:migrate:prod
 
 # 3. Xác nhận đủ 8 bảng đã được tạo (users, oauth_states, sessions, user_devices,
 #    user_sync_state, sync_records, sync_idempotency, rate_limits)
-npx --no-install wrangler d1 execute exam-studio-prod-db --remote --config wrangler.jsonc \
+npx --no-install wrangler d1 execute exam-studio-sync-db --remote --config wrangler.jsonc \
   --command "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' ORDER BY name;"
 ```
 
@@ -273,8 +275,8 @@ rm -f /tmp/es-pdf-head.bin
 
 - [ ] **Chế độ Khách (Incognito):** Mở `$PROD`, làm thử 1 câu hỏi `IT3190`, kiểm tra DevTools Console = `0` errors, Network = `0` failed asset `404`s. Xác nhận mở được ít nhất 1 đề gốc PDF trực tuyến (xác nhận 139 PDF hoạt động).
 - [ ] **Đăng nhập Google & Sync thật:** Đăng nhập bằng tài khoản Google trên trình duyệt chính → verify cookie `__Host-es_session` có đủ cờ `HttpOnly`, `Secure`, `SameSite=Lax`, `Path=/` (không lộ token trong `localStorage`/`sessionStorage`). Chấm 1 câu, đợi đồng bộ, kiểm tra trên thiết bị thứ 2 (hoặc profile thứ 2) nhận đúng dữ liệu, sau đó thử đăng xuất.
-- [ ] **Cô lập Preview:** Kiểm tra `https://exam-studio-sync-preview.exam-studio.workers.dev/api/health` vẫn hoạt động độc lập với `appEnv: "preview"` và dữ liệu tài khoản test trên preview **không** xuất hiện trên production (`exam-studio-prod-db` bắt đầu sạch từ `0` users).
-- [ ] **Theo dõi 24 giờ đầu trên Cloudflare Dashboard (`S***@icloud.com's Account (...026e)`):**
+- [ ] **Cô lập Preview:** Kiểm tra `https://exam-studio-sync-preview.exam-studio.workers.dev/api/health` (Version `697862ff-7e64-4ecb-a231-7c26d7cfd5a5`) vẫn hoạt động độc lập với `appEnv: "preview"` và dữ liệu tài khoản test trên preview **không** xuất hiện trên production (`exam-studio-sync-db` bắt đầu sạch từ `0` users). *(Nếu chính Chủ dự án muốn chuyển tiến độ thử nghiệm từ Preview sang Production, làm theo quy trình xuất/nhập thủ công tại `docs/v1.2/MAINTENANCE-GUIDE.md` §4.)*
+- [ ] **Theo dõi 24 giờ đầu trên Cloudflare Dashboard (`S***@icloud.com's Account (...026e)`) — xem chi tiết ngưỡng tại `docs/v1.2/QUOTA-MONITORING-GUIDE.md` & `docs/v1.2/FREE-TIER-CAPACITY-REPORT.md`:**
   - Workers requests `<< 100,000/ngày`, error rate (5xx) `= 0%`, CPU time p99 `< 10 ms`.
-  - D1 `exam-studio-prod-db`: rows written `<< 100,000/ngày`, rows read `<< 5,000,000/ngày`, storage `<< 500 MB`.
+  - D1 `exam-studio-sync-db` (`586430f9-fa3a-49a6-b1cc-8c5d0916e0b5`): rows written `<< 100,000/ngày`, rows read `<< 5,000,000/ngày`, storage `<< 500 MB`.
 - [ ] **Nếu bất kỳ hạng mục `G-S9` nào thất bại:** Chuyển ngay sang `docs/v1.2/ROLLBACK-RUNBOOK.md`.

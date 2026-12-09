@@ -12,6 +12,7 @@ import { exportJWK, generateKeyPair, SignJWT } from 'jose';
 import {
   createGoogleOidcAdapter,
   inspectGoogleAuthConfig,
+  isEmailAllowedInPreview,
   resetGoogleOidcCachesForTests,
   validateSafeReturnTo,
 } from '../../worker/auth';
@@ -519,6 +520,68 @@ describe('Worker Auth, Session & Routing Integration', () => {
     );
     expect(sessionRes.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
     expect((await sessionRes.json()).authenticated).toBe(true);
+  });
+
+  it('does not block student Google sign-in with PREVIEW_ALLOWED_EMAILS when APP_ENV is production or unset (Wave R5)', async () => {
+    const previewEnv = createTestEnv(harness.db, {
+      APP_ENV: 'preview',
+      PREVIEW_ALLOWED_EMAILS: 'only-alice@example.com',
+    });
+    const prodEnv = createTestEnv(harness.db, {
+      APP_ENV: 'production',
+      PREVIEW_ALLOWED_EMAILS: 'only-alice@example.com',
+    });
+    const unsetEnv = createTestEnv(harness.db, {
+      APP_ENV: undefined,
+      PREVIEW_ALLOWED_EMAILS: 'only-alice@example.com',
+    });
+
+    expect(isEmailAllowedInPreview(SYNTHETIC_BOB.email, previewEnv)).toBe(false);
+    expect(isEmailAllowedInPreview(SYNTHETIC_BOB.email, prodEnv)).toBe(true);
+    expect(isEmailAllowedInPreview(SYNTHETIC_BOB.email, unsetEnv)).toBe(true);
+
+    // Preview still blocks unlisted synthetic account.
+    const deniedInPreview = await performGoogleSignIn({
+      handler,
+      env: previewEnv,
+      oidc,
+      profile: SYNTHETIC_BOB,
+      clientIp: nextIp(),
+    });
+    expect(deniedInPreview.callbackResponse.status).toBe(302);
+    expect(deniedInPreview.callbackLocation).toBe('/?auth_error=preview_not_allowed');
+    expect(deniedInPreview.sessionToken).toBeNull();
+
+    // Production ignores PREVIEW_ALLOWED_EMAILS even when accidentally populated.
+    const allowedInProd = await performGoogleSignIn({
+      handler,
+      env: prodEnv,
+      oidc,
+      profile: SYNTHETIC_BOB,
+      clientIp: nextIp(),
+    });
+    expect(allowedInProd.callbackResponse.status).toBe(302);
+    expect(allowedInProd.callbackLocation).toBe('/?auth=signed_in');
+    expect(allowedInProd.callbackResponse.headers.get('X-Robots-Tag')).toBeNull();
+    expect(allowedInProd.sessionToken).not.toBeNull();
+
+    const startLocation = new URL(allowedInProd.startResponse.headers.get('Location') ?? '');
+    expect(startLocation.searchParams.get('scope')).toBe('openid email profile');
+
+    const sessionRes = await handler.fetch(
+      new Request(`${TEST_ORIGIN}${API_ROUTES.AUTH_SESSION}`, {
+        headers: { Cookie: allowedInProd.sessionCookieHeader! },
+      }),
+      prodEnv,
+    );
+    expect(sessionRes.status).toBe(200);
+    expect(sessionRes.headers.get('X-Robots-Tag')).toBeNull();
+    const body = AuthSessionResponseSchema.parse(await sessionRes.json());
+    expect(body.authenticated).toBe(true);
+    if (body.authenticated) {
+      expect(body.appEnv).toBe('production');
+      expect(body.user.email).toBe(SYNTHETIC_BOB.email);
+    }
   });
 
   it('manages sliding idle refresh (>24h), token rotation (>50% idle), idle TTL (7d), and absolute TTL (14d)', async () => {

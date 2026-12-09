@@ -67,7 +67,13 @@ function parseRetryAfterHeader(headerValue: string | null): number | null {
   return null;
 }
 
-function fallbackErrorCodeForStatus(status: number): ApiErrorCode {
+const CLOUDFLARE_QUOTA_BODY_RE =
+  /error\s*1027|\b1027\b[\s\S]{0,120}(?:limit|exceeded|quota)|exceeded\s+(?:daily|free\s*tier|your|the\s+daily|d1)|daily\s+(?:request|row\s+(?:read|write))\s+limit/i;
+
+function fallbackErrorCodeForStatus(status: number, rawBodySnippet?: string): ApiErrorCode {
+  if (rawBodySnippet && CLOUDFLARE_QUOTA_BODY_RE.test(rawBodySnippet)) {
+    return 'QUOTA_EXCEEDED';
+  }
   switch (status) {
     case 400:
       return 'INVALID_REQUEST';
@@ -87,6 +93,7 @@ function fallbackErrorCodeForStatus(status: number): ApiErrorCode {
       return 'PAYLOAD_TOO_LARGE';
     case 429:
       return 'RATE_LIMITED';
+    case 503:
     case 507:
       return 'QUOTA_EXCEEDED';
     default:
@@ -152,9 +159,13 @@ async function requestJson<T>(
     });
   }
 
+  let rawText = '';
   let rawJson: unknown = null;
   try {
-    rawJson = await response.json();
+    rawText = await response.text();
+    if (rawText.length > 0) {
+      rawJson = JSON.parse(rawText);
+    }
   } catch {
     rawJson = null;
   }
@@ -172,10 +183,11 @@ async function requestJson<T>(
         isNetworkError: false,
       });
     }
+    const snippet = rawText.slice(0, 2048);
     throw new SyncApiError({
       message: `Sync API request failed with status ${response.status}`,
       status: response.status,
-      code: fallbackErrorCodeForStatus(response.status),
+      code: fallbackErrorCodeForStatus(response.status, snippet),
       retryAfterSeconds: headerRetryAfter,
       minValidRev: null,
       isNetworkError: false,

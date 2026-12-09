@@ -61,6 +61,18 @@ const SYNC_INTERNAL_STORES = [
   '_syncEntityMeta',
 ] as const;
 
+/** Minimum elapsed gap before a view-only `lessonProgress` timestamp tick emits a cloud write. */
+export const LESSON_VIEW_SYNC_MIN_GAP_MS = 5 * 60 * 1000;
+
+function omitUpdatedAt(row: Record<string, unknown>): Record<string, unknown> {
+  const { updatedAt: _ignored, ...rest } = row;
+  return rest;
+}
+
+function sortedUniqueStrings(values: readonly string[]): string[] {
+  return Array.from(new Set(values)).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+}
+
 const outboxListeners = new WeakMap<Dexie, OutboxMutationListener | null>();
 const lastHlcCache = new WeakMap<Dexie, HlcTimestamp | null>();
 const suppressedDexieTxs = new WeakSet<Transaction>();
@@ -556,6 +568,16 @@ export function createOutboxMiddleware(options: OutboxMiddlewareOptions): Middle
                     case 'lesson_progress': {
                       const nextLesson = nextRow as unknown as LessonProgressRecord;
                       const prevLesson = prevRow as unknown as LessonProgressRecord | undefined;
+                      if (
+                        prevLesson &&
+                        prevLesson.openedAt === nextLesson.openedAt &&
+                        prevLesson.completedAt === nextLesson.completedAt &&
+                        Math.abs(nextLesson.lastViewedAt - prevLesson.lastViewedAt) <
+                          LESSON_VIEW_SYNC_MIN_GAP_MS
+                      ) {
+                        // Suppress scrollPosition-only and rapid same-session view ticks
+                        continue;
+                      }
                       entryHlc = mint(adjustedNow);
                       const completionChanged = prevLesson
                         ? prevLesson.completedAt !== nextLesson.completedAt
@@ -582,12 +604,21 @@ export function createOutboxMiddleware(options: OutboxMiddlewareOptions): Middle
                     case 'roadmap_plan': {
                       const nextPlan = nextRow as unknown as RoadmapPlanRecord;
                       const prevPlan = prevRow as unknown as RoadmapPlanRecord | undefined;
-                      entryHlc = mint(adjustedNow);
                       const scheduleChanged =
                         !prevPlan ||
                         prevPlan.startDate !== nextPlan.startDate ||
                         prevPlan.targetExamDate !== nextPlan.targetExamDate ||
                         prevPlan.dailyMinutes !== nextPlan.dailyMinutes;
+                      if (
+                        prevPlan &&
+                        !scheduleChanged &&
+                        canonicalStringify(sortedUniqueStrings(prevPlan.completedTaskIds)) ===
+                          canonicalStringify(sortedUniqueStrings(nextPlan.completedTaskIds))
+                      ) {
+                        prevRowMap.set(entityKey, nextRow);
+                        continue;
+                      }
+                      entryHlc = mint(adjustedNow);
                       const scheduleHlc = scheduleChanged
                         ? entryHlc
                         : prevMeta?.scheduleHlc ?? entryHlc;
@@ -642,11 +673,23 @@ export function createOutboxMiddleware(options: OutboxMiddlewareOptions): Middle
                     case 'mistake': {
                       const nextMistake = nextRow as unknown as MistakeRecord;
                       const prevMistake = prevRow as unknown as MistakeRecord | undefined;
-                      entryHlc = mint(adjustedNow);
                       const normalizedHistory = normalizeMistakeHistory(nextMistake.history);
                       const prevNormalized = prevMistake
                         ? normalizeMistakeHistory(prevMistake.history)
                         : [];
+                      if (
+                        prevMistake &&
+                        canonicalStringify(
+                          omitUpdatedAt({ ...prevMistake, history: prevNormalized }),
+                        ) ===
+                          canonicalStringify(
+                            omitUpdatedAt({ ...nextMistake, history: normalizedHistory }),
+                          )
+                      ) {
+                        prevRowMap.set(entityKey, nextRow);
+                        continue;
+                      }
+                      entryHlc = mint(adjustedNow);
                       let legacyWrongBaseline =
                         prevMeta?.legacyWrongBaseline ??
                         (prevMistake
@@ -702,6 +745,14 @@ export function createOutboxMiddleware(options: OutboxMiddlewareOptions): Middle
                     case 'question_progress': {
                       const nextProg = nextRow as unknown as QuestionProgressRecord;
                       const prevProg = prevRow as unknown as QuestionProgressRecord | undefined;
+                      if (
+                        prevProg &&
+                        canonicalStringify(omitUpdatedAt(prevRow!)) ===
+                          canonicalStringify(omitUpdatedAt(nextRow))
+                      ) {
+                        prevRowMap.set(entityKey, nextRow);
+                        continue;
+                      }
                       const legacyBaseline = prevMeta?.legacyAttemptBaseline
                         ? { ...prevMeta.legacyAttemptBaseline }
                         : prevProg
@@ -821,6 +872,14 @@ export function createOutboxMiddleware(options: OutboxMiddlewareOptions): Middle
                     case 'flashcard_progress': {
                       const nextCard = nextRow as unknown as FlashcardProgressRecord;
                       const prevCard = prevRow as unknown as FlashcardProgressRecord | undefined;
+                      if (
+                        prevCard &&
+                        canonicalStringify(omitUpdatedAt(prevRow!)) ===
+                          canonicalStringify(omitUpdatedAt(nextRow))
+                      ) {
+                        prevRowMap.set(entityKey, nextRow);
+                        continue;
+                      }
                       entryHlc = mint(adjustedNow);
                       const reviewLog = (prevMeta?.reviewLog ?? []).map((e) => ({ ...e }));
                       const legacyReviewBaseline = prevMeta?.legacyReviewBaseline
@@ -878,6 +937,9 @@ export function createOutboxMiddleware(options: OutboxMiddlewareOptions): Middle
                     }
 
                     case 'practice_attempt': {
+                      if (prevRow && canonicalStringify(prevRow) === canonicalStringify(nextRow)) {
+                        continue;
+                      }
                       const nextAttempt = nextRow as unknown as PracticeAttemptRecord;
                       if (typeof nextAttempt.hlc === 'string' && tryParseHlc(nextAttempt.hlc)) {
                         const cached = maxHlc(
@@ -905,8 +967,13 @@ export function createOutboxMiddleware(options: OutboxMiddlewareOptions): Middle
 
                     default: {
                       // bookmark, question_draft, practice_session, exam_attempt, issue_report:
-                      // ALWAYS mint a fresh HLC — never rely on record.updatedAt (handles Bookmark Undo).
-                      if (prevRow && canonicalStringify(prevRow) === canonicalStringify(nextRow)) {
+                      // ALWAYS mint a fresh HLC on create/recreate (prevRow === undefined, e.g. Bookmark Undo).
+                      if (
+                        prevRow &&
+                        canonicalStringify(omitUpdatedAt(prevRow)) ===
+                          canonicalStringify(omitUpdatedAt(nextRow))
+                      ) {
+                        prevRowMap.set(entityKey, nextRow);
                         continue;
                       }
                       entryHlc = mint(adjustedNow);

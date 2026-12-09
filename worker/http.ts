@@ -77,7 +77,7 @@ const D1_NON_TRANSIENT_RE =
   /(sqlite_constraint|constraint failed|syntax error|no such table|no such column|datatype mismatch|wrong number of arguments)/i;
 
 const D1_QUOTA_OR_TRANSIENT_RE =
-  /(sqlite_full|sqlite_busy|sqlite_locked|sqlite_ioerr|database or disk is full|database is locked|storage (?:limit|quota|capacity)|quota exceeded|daily (?:read|write) limit|row (?:read|write) limit|exceeded[\w\s]{0,32}(?:limit|quota)|too many requests|overloaded|temporarily unavailable|service unavailable|timed out|timeout|network connection lost|cannot start a transaction|reset because the code was updated)/i;
+  /(sqlite_full|sqlite_busy|sqlite_locked|sqlite_ioerr|database or disk is full|database is locked|storage (?:limit|quota|capacity)|maximum (?:db |database )?size|maximum size for a database|quota exceeded|daily (?:read|write) limit|row (?:read|write) limit|exceeded[\w\s]{0,32}(?:limit|quota)|too many requests|overloaded|temporarily unavailable|service unavailable|timed out|timeout|network connection lost|cannot start a transaction|reset because the code was updated)/i;
 
 export function parseAppEnv(env: Env): AppEnv {
   const normalized = env.APP_ENV?.trim().toLowerCase();

@@ -37,3 +37,37 @@
 
 - **Defect (`src/storage/syncEngine.ts`):** When `syncNow()` was invoked directly without `start()`, `this.stopController` was `null`, and loop iterations in `runBootstrap()`, `runPushPhase()` (including right after `await postSyncPush()`), `runPullPhase()`, and `executeSyncCycle()` did not re-check `this.stopped`. Calling `stop()` immediately after an HTTP push resolved allowed iteration 2 of `runPushPhase()` to keep pushing instead of stopping cleanly for reload/account-switch.
 - **Fix:** Lazily allocate `this.stopController` inside `executeSyncCycle()` if absent and guard loop boundaries + post-`postSyncPush` continuation with `if (this.stopped) break/return`. Verified by S8 passing immediately.
+
+
+---
+
+## Wave R1 Live Evidence Update (2026-12-09)
+
+- **Preview URL:** `https://exam-studio-sync-preview.exam-studio.workers.dev` (Worker Version `697862ff-7e64-4ecb-a231-0031daed9619`, Cloudflare account `S***@icloud.com's Account (...026e)`)
+- **Commit Baseline:** `d741da4` (`feature/cloud-sync`)
+- **Preview D1 Anonymous Aggregate Counts (no user rows or PII inspected):** `users = 2`, `sessions = 2`, `devices = 3`, `active_records = 9`, `tombstones = 0`, `size_after = 143,360` bytes.
+- **Environment Separation Note:** Preview (`exam-studio-sync-preview.exam-studio.workers.dev`, D1 `exam-studio-sync-preview-db`) and Production (`exam-studio.exam-studio.workers.dev`, D1 `exam-studio-sync-db`) run on **completely separate origins and isolated D1 databases**. Test records created during Preview validation do **not** migrate automatically into Production.
+
+| # | Wave R1 Criterion | Automated Status | Live Preview Status | Evidence Reference |
+| ---: | --- | --- | --- | --- |
+| 1 | Login / Logout (Google OIDC + session teardown) | `PASS (AUTOMATED)` | `PASS (OWNER CONFIRMED)` | Owner confirmed live Google Login works on Preview (`2026-12-09 22:30+07`); token probe `invalid_grant` HTTP 400 (`outcome: "ok"`); Playwright live button `{ visible: true, enabled: true, errors: 0 }`; D1 aggregate `users=2, sessions=2`; `worker-auth.test.ts` (26/26 PASS) & `cloud-sync.spec.ts` (8/8 PASS). |
+| 2 | Guest → Account migration (v1.1.0 non-destructive) | `PASS (AUTOMATED)` | `MANUAL_CONFIRMATION_PENDING` | `data-migration-v11.test.ts` (5/5 PASS) & `cloud-sync.spec.ts` test `01–04` (`04-migration-dialog.png`). |
+| 3 | 2-device sync (initial pull / bootstrap) | `PASS (AUTOMATED)` | `MANUAL_CONFIRMATION_PENDING` | Preview D1 shows aggregate `devices=3, active_records=9` across 2 users (no explicit owner step-by-step confirmation logged yet); `sync-scenarios.test.ts` (S3) & `cloud-sync.spec.ts` test `08` (2 isolated `BrowserContext`s). |
+| 4 | Bidirectional sync (merge & non-resurrection) | `PASS (AUTOMATED)` | `MANUAL_CONFIRMATION_PENDING` | `sync-scenarios.test.ts` (S4, S5, S20). Real phone ↔ laptop two-way check not yet reported by owner. |
+| 5 | Offline changes (durable outbox & flush) | `PASS (AUTOMATED)` | `MANUAL_CONFIRMATION_PENDING` | `sync-scenarios.test.ts` (S6) & `cloud-sync.spec.ts` test `07` (`context.setOffline(true)`). |
+| 6 | Retry idempotency (no duplicates on dropped response) | `PASS (AUTOMATED)` | `MANUAL_CONFIRMATION_PENDING` | `worker-sync.test.ts` & `sync-scenarios.test.ts` (S7, S8). |
+| 7 | Account isolation (Account A ↔ Guest ↔ Account B) | `PASS (AUTOMATED)` | `MANUAL_CONFIRMATION_PENDING` | `worker-sync.test.ts`, `sync-scenarios.test.ts` (S10–S12), `cloud-sync.spec.ts` test `09` (`09-account-switching.png`), `ACCOUNT-ISOLATION-REPORT.md`. |
+| 8 | Session expiration (`401` → `reauth_required`, outbox intact) | `PASS (AUTOMATED)` | `MANUAL_CONFIRMATION_PENDING` | `worker-auth.test.ts` (7d idle / 14d absolute), `sync-scenarios.test.ts` (S9), `cloud-sync.spec.ts` test `13`. |
+| 9 | Data export (downloadable JSON, zero `provider_sub` / `token_hash`) | `PASS (AUTOMATED)` | `MANUAL_CONFIRMATION_PENDING` | `worker-sync.test.ts`, `sync-scenarios.test.ts` (S17), `cloud-sync.spec.ts` test `13`. |
+| 10 | Account deletion (`DELETE_MY_CLOUD_DATA`, cross-device revoke) | `PASS (AUTOMATED)` | `MANUAL_CONFIRMATION_PENDING` | `worker-sync.test.ts`, `sync-scenarios.test.ts` (S18), `cloud-sync.spec.ts` test `13`. |
+| 11 | Historical Mock exam frozen snapshots | `PASS (AUTOMATED)` | `MANUAL_CONFIRMATION_PENDING` | `worker-sync.test.ts` (immutable `submitted` snapshot), `sync-scenarios.test.ts` (S14 incl. divergent `--conflict-<deviceShort8>` clone). |
+
+### Concise 5-Step Physical Phone Bidirectional Sync Check (`MANUAL_CONFIRMATION_PENDING`)
+
+Before claiming real-device Safari/mobile sync confirmation (macOS headless WebKit 27.2 crashes on `newPage()` under macOS `26.0.1`), complete these 5 quick steps on a physical iPhone (Safari) or Android phone (Chrome) paired with a laptop:
+
+1. **Sign in on both devices** using the same Google account and verify the account popover displays `Đã đồng bộ`.
+2. **Laptop → Phone:** Bookmark 1 question in `IT3190`, tap **Đồng bộ ngay** on laptop, refresh/open `IT3190 → Ôn lại → Đã lưu` on phone, and confirm the bookmark appears.
+3. **Phone → Laptop (Offline toggle):** Turn on Airplane Mode on phone, remove or add a second bookmark note, confirm the popover shows `Đang ngoại tuyến` and the edit survives a reload, then disable Airplane Mode and sync; confirm laptop reflects the exact change without resurrecting deleted items.
+4. **Account switch check:** Sign out on phone (choose **Đăng xuất và giữ trên máy này**), confirm Guest view shows `0` account records; optionally sign into a second Google account and confirm zero record bleed.
+5. **Safari cookie & PDF spot-check:** Open one original exam PDF and reload the signed-in tab to verify the `__Host-es_session` `SameSite=Lax` cookie persists cleanly.

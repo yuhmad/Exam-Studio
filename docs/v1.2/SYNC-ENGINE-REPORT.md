@@ -51,3 +51,38 @@
 - In-memory runtime smoke verification via Vite SSR loader against `fake-indexeddb` (`Dexie` 4.4.7):
   - `verify-sync.mjs`: FIPS 180-4 SHA-256 vectors (`sha256HexSync` & `sha256HexBrowser`), device ID & `acct:<hex24>` namespace formatting, lossless Dexie `v1 → v2` upgrade, guest passthrough (0 outbox rows), Bookmark add/delete/stale-`updatedAt` Undo monotonic HLC, `appSettings` local-only filtering & field clocks, `customPdfs` + `isCustomPdf: true` + `zoomPercent`-only exclusion, non-spread `lessonProgress` `completionStateHlc` preservation & explicit uncheck, synthetic `practice_attempt` event emission on `questionProgress` write, `mistakes.history` descending normalization with `attemptKey` tie-break, `SyncMutationInputSchema` validation of all emitted outbox rows, concurrent `runWithoutSyncOutbox` vs user write isolation, `resetAllData()` `app_settings` upsert reset & custom PDF silence, commutative flashcard SM-2 replay, `question_progress` baseline counter convergence (`5 + 2 + 1 = 8`), divergent closed `exam_attempt` clone, `CloudSyncEngine` bootstrap + push in-flight re-edit preservation + `410 CURSOR_EXPIRED` forced reconcile + `401` `reauth_required` outbox preservation, and guest-to-account migration (backup, `mig:` deterministic key, `clearGuestAfterMerge` keeping `customPdfs` and custom `readingProgress`) → `ALL_SYNC_ENGINE_SMOKE_CHECKS_PASSED`.
   - `verify-sync-extended.mjs`: transparent `db` Proxy isolation across Guest / Account A / Account B + `runWithoutSyncOutbox(db, ...)` proxy unwrapping, commutativity & idempotency of `mergeAppSettings`, `mergeRoadmapPlan`, `mergeReadingProgress` (+ `zoomPercent` retention), `mergeLessonProgress`, `mergeIssueReport`, `mergeBookmark`, end-to-end `question_draft` conflict + `resolveDraftConflict('combine_notes')`, `429` `quota_limited` with `Retry-After`, automatic future HLC drift rebase, non-spread `flashcardProgress` `reviewLog` accumulation, `roadmapPlans` uncheck `removedTaskIds`, and `resumeInterruptedMigrationIfAny` from `'merging'` + idempotent re-run (`alreadyCompleted: true`) → `ALL_EXTENDED_SYNC_CHECKS_PASSED`.
+
+---
+
+## 5. Wave R3 Addendum — Client Quota Protection Audit & Hardening
+
+Zero changes were made to conflict-resolution semantics, user history preservation, or 180-day tombstone retention.
+
+### 5.1. Safe Client Optimizations Applied
+
+1. **Semantic no-op write suppression (`src/storage/outboxMiddleware.ts`):**
+   - Added `omitUpdatedAt()` and `sortedUniqueStrings()` comparisons whenever `prevRow !== undefined` (brand-new inserts and delete → Undo recreates where `prevRow === undefined` continue minting a fresh monotonic `tickHlc()` unconditionally).
+   - `lessonProgress`: suppresses `scrollPosition`-only writes and rapid same-session `lastViewedAt` ticks (`< LESSON_VIEW_SYNC_MIN_GAP_MS = 5 min`) when `openedAt` and `completedAt` are unchanged (covering `LessonDetailPage.tsx` view-recording re-puts on lesson revisit without dropping completion toggles or `>= 5 min` revisits).
+   - `roadmapPlan`: skips unchanged schedule + order-insensitive `completedTaskIds` set equality.
+   - `mistake`: skips unchanged semantic content after `normalizeMistakeHistory()` ordering.
+   - `questionProgress`, `flashcardProgress`, `practiceAttempt`, and default entities (`bookmark`, `questionDraft`, `practiceSession`, `examAttempt`, `issueReport`): skip re-`put`s where only `updatedAt` changed. (`appSettings` local-only fields, `readingProgress.zoomPercent`-only updates, `isCustomPdf: true`, and `customPdfs` remain suppressed as before.)
+2. **Non-JSON Cloudflare quota & error `1027` classification (`src/storage/syncApi.ts`):**
+   - `requestJson()` reads response text once, parses JSON if present, and for non-JSON error responses matches a bounded 2 KiB snippet against `CLOUDFLARE_QUOTA_BODY_RE` (error `1027` / daily request or D1 row limit phrasing) and maps HTTP `503`/`507` fallback codes to `QUOTA_EXCEEDED` without ever placing raw HTML into `SyncApiError.message` or UI messages.
+3. **Active backoff window enforcement & `QUOTA_EXCEEDED` floor (`src/storage/syncEngine.ts`):**
+   - Tracks `backoffUntilMs` and `backoffStatus` (`'quota_limited' | 'error'`).
+   - `QUOTA_EXCEEDED` (including HTTP `503` and Cloudflare `1027` HTML responses) enforces a minimum `60,000 ms` floor escalating exponentially with equal jitter (50%–100%) up to `900,000 ms` (15 min), while honoring larger `Retry-After` headers up to `3,600,000 ms` (1 hr). Transient errors and `429 RATE_LIMITED` continue using `2,000 ms` base up to `300,000 ms` (still honoring `Retry-After`).
+   - `notifyLocalMutation()`, `scheduleDebounce()`, `handleOnline()`, `handleVisibilityChange()` (both hidden `keepalive` flush and visible catch-up), and automatic `syncNow()` reasons (`debounced_mutation`, `visibility`, `online`, `coalesced`, `retry`) never fire premature HTTP calls while `Date.now() < backoffUntilMs`; local writes remain durably saved and coalesced in `_syncOutbox` while `retryTimer` remains armed. Explicit user-driven triggers (`manual`, `pre_logout`, `login`) still execute on demand and reset backoff upon success.
+   - Added early return on `this.stopped` inside `executeSyncCycle()`'s `catch` path to avoid reading a closing IndexedDB instance during teardown/account switch.
+
+### 5.2. Audit Confirmation (Remaining R3 Criteria)
+
+- Debounce coalescing (`5,000 ms`, `1,000 ms` for closed mock exam submit): confirmed — 20 consecutive MCQ writes + 5 repeated draft edits coalesce to `41` outbox entries sent in **1** `POST /api/sync/push` request.
+- No full-DB sync per question, zero idle `setInterval` polling, bounded pagination (`<= 50` push / `<= 512 KiB` body, `<= 100` pull), `navigator.locks` leader serialization, and loop-free `BroadcastChannel('exam-studio-sync-v1')` `sync_completed` handling verified.
+
+### 5.3. Wave R3 Verification Evidence
+
+- Suite added: `tests/integration/quota-protection.test.ts` (**6 / 6 PASS** — semantic no-op suppression across entities + Bookmark Undo, 20-MCQ burst single-batch coalescing, real `createWorkerHandler` D1 daily write limit `503 QUOTA_EXCEEDED` backoff blocking 15 subsequent MCQ writes + exponential escalation + `Retry-After: 480`, non-JSON Cloudflare `429` HTML `1027` classification & automatic zero-duplicate recovery, reload durability during quota outage, and loop-free cross-tab `sync_completed` broadcast).
+- `npm run typecheck:app` → exit `0` (0 errors).
+- `npx eslint --max-warnings=0 src/storage tests/integration/quota-protection.test.ts` → exit `0` (0 errors, 0 warnings).
+- `npx vitest run tests/integration/quota-protection.test.ts tests/integration/sync-scenarios.test.ts tests/integration/data-migration-v11.test.ts tests/unit/storage.test.ts` → exit `0` (**4 files, 33 / 33 PASS**, 0 unhandled errors, 2.28s).
+
