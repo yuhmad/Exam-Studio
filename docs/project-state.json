@@ -3,7 +3,9 @@
   "productName": "Exam Studio — Final Exam Edition",
   "branch": "main",
   "releaseTag": "v1.1.0",
-  "githubRepoUrl": "https://github.com/StayCooI/Exam-Studio",
+  "githubRepoUrl": "https://github.com/yuhmad/Exam-Studio",
+  "githubOwnerLogin": "yuhmad",
+  "githubFormerKeyringLabel": "StayCooI",
   "ownerAuthorizationTimestamp": "2026-12-09T20:00:00+07:00",
   "currentWave": "wave-p9-production-released",
   "currentPhase": "Exam Studio v1.1.0 Deployed & Verified on Cloudflare Workers Static Assets (Option B+, $0 Free Tier, 139 Approved Public PDFs, 8/8 Gates PASS)",
@@ -126,7 +128,7 @@
       "id": "PRE-GH-PUSH",
       "appliesToWave": "wave-p9",
       "status": "AUTHORIZED_BY_OWNER",
-      "description": "Owner approved A4 (2026-12-09T20:00:00+07:00): merge release/v1.1.0-integration -> main, tag v1.1.0, create public GitHub repo StayCooI/Exam-Studio, and push."
+      "description": "Owner approved A4 (2026-12-09T20:00:00+07:00) and confirmed renamed GitHub login yuhmad (formerly cached gh keyring label StayCooI): merge release/v1.1.0-integration -> main, tag v1.1.0, create public GitHub repo yuhmad/Exam-Studio, and push."
     }
   ],
   "deployment": {

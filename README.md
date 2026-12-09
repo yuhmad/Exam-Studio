@@ -3,7 +3,7 @@
 **Exam Studio** là ứng dụng web ôn thi **cuối kỳ** đa môn dạng **static-first SPA** (React + TypeScript + Vite + Dexie IndexedDB + KaTeX + PDF.js), thiết kế theo phong cách học thuật **Ivory Light / Ivory Dark** gọn gàng, tốc độ cao và minh bạch tuyệt đối nguồn tài liệu cũng như độ tin cậy của đáp án.
 
 > **Live Production URL:** **https://exam-studio.exam-studio.workers.dev** *(Cloudflare Workers Static Assets — Option B+, `$0` Free Tier, version `c923e68e-602f-45d4-8341-7c26d7cfd5a5`)*  
-> **GitHub Repository:** **https://github.com/StayCooI/Exam-Studio** *(0 tệp PDF/DOCX gốc trong repo)*
+> **GitHub Repository:** **https://github.com/yuhmad/Exam-Studio** *(tài khoản GitHub `yuhmad`, nhãn keyring `gh` cũ `StayCooI`; 0 tệp PDF/DOCX gốc trong repo)*
 
 ---
 
