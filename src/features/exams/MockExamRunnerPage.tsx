@@ -72,6 +72,11 @@ import {
   isEditableTarget,
   normalizeShortcut,
 } from '@/core/utils';
+import {
+  VERIFICATION_LABELS,
+  sanitizeStudentText,
+  stripSubjectPrefix,
+} from '@/core/utils/studentText';
 import { QuestionCard } from '@/features/practice/QuestionCard';
 import {
   db,
@@ -232,6 +237,10 @@ function formatDateTimeVi(tsMs: number): string {
   const hh = String(d.getHours()).padStart(2, '0');
   const mm = String(d.getMinutes()).padStart(2, '0');
   return `${formatDateVi(d)} · ${hh}:${mm}`;
+}
+
+function cleanExamTitle(title: string, subjectId: SubjectId): string {
+  return stripSubjectPrefix(sanitizeStudentText(title), subjectId);
 }
 
 export interface MockExamRunnerPageProps {
@@ -806,7 +815,7 @@ export function MockExamRunnerPage({
               : 'Đã nộp bài thi thử thành công',
           description:
             wrongMistakes.length > 0
-              ? `Đã đồng bộ ${wrongMistakes.length} câu VERIFIED sai vào Sổ tay lỗi sai.`
+              ? `Đã lưu ${wrongMistakes.length} câu ${VERIFICATION_LABELS.VERIFIED.toLowerCase()} làm sai vào Sổ tay lỗi sai.`
               : undefined,
         });
       } catch (err) {
@@ -1249,6 +1258,8 @@ export function MockExamRunnerPage({
     );
   }
 
+  const displayTitle = cleanExamTitle(attempt.title, subjectId);
+
   // =========================================================================
   // VIEW 1: ACTIVE TIMED EXAM (`status === 'in_progress'`)
   // STRICT: Zero hints, zero verification status, zero answers, zero source proofs!
@@ -1289,18 +1300,30 @@ export function MockExamRunnerPage({
         return true;
       });
 
+    const totalShortcutOpts = Math.min(6, activeDisp?.options.length ?? 0);
+    const maxLetterShortcutOpts = Math.min(5, totalShortcutOpts);
+    const shortcutEndLetter = String.fromCharCode(64 + Math.max(1, maxLetterShortcutOpts));
+
     return (
       <div className="page-container page-container--wide ex-page">
         {/* Sticky Active Exam Bar (REG-006: auto-unsticks on short viewports <=620px) */}
-        <header className="ex-toolbar sticky-bar" aria-label="Thanh điều khiển bài thi đang tính giờ">
+        <header
+          className="ex-toolbar ex-runner-toolbar sticky-bar"
+          aria-label="Thanh điều khiển bài thi đang tính giờ"
+        >
           <div className="ex-toolbar__left">
             <SubjectBadge subjectId={subjectId} size="sm" variant="code" />
-            <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-              <span className="ex-toolbar__title">{attempt.title}</span>
-              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
-                Đã làm <strong className="ex-mono">{answeredCount}/{orderedQuestions.length}</strong>
-                {flaggedCount > 0 ? ` · Đánh dấu ${flaggedCount}` : ''}
-                {' · '}Chế độ thi nghiêm túc (ẩn gợi ý &amp; đáp án)
+            <div className="ex-runner-toolbar__meta">
+              <span className="ex-toolbar__title ex-runner-toolbar__title">{displayTitle}</span>
+              <span className="ex-runner-toolbar__sub">
+                Đã làm{' '}
+                <strong className="ex-mono">
+                  {answeredCount}/{orderedQuestions.length}
+                </strong>
+                {flaggedCount > 0 ? ` · Phân vân ${flaggedCount}` : ''}
+                <span className="ex-runner-mode-hint">
+                  {' · '}Chế độ thi nghiêm túc (ẩn gợi ý &amp; đáp án)
+                </span>
               </span>
             </div>
           </div>
@@ -1312,7 +1335,7 @@ export function MockExamRunnerPage({
               aria-live={countdown?.isUrgent1m ? 'assertive' : 'off'}
               aria-label={`Thời gian còn lại ${countdown?.formatted ?? '00:00'}`}
             >
-              <Clock size={16} aria-hidden="true" />
+              <Clock size={15} aria-hidden="true" />
               <span>
                 {countdown?.shouldAutoSubmit
                   ? '00:00'
@@ -1324,9 +1347,14 @@ export function MockExamRunnerPage({
               type="button"
               className="ex-btn ex-btn--sm ex-rail-toggle-mobile"
               aria-expanded={mobileRailOpen}
+              aria-label={`Bảng câu hỏi (${answeredCount}/${orderedQuestions.length})`}
               onClick={() => setMobileRailOpen((o) => !o)}
             >
-              Câu hỏi ({answeredCount}/{orderedQuestions.length})
+              <span className="ex-label-full">Câu hỏi</span>
+              <span className="ex-label-compact" aria-hidden="true">Câu</span>
+              <span className="ex-mono">
+                ({answeredCount}/{orderedQuestions.length})
+              </span>
               {mobileRailOpen ? (
                 <ChevronUp size={14} aria-hidden="true" />
               ) : (
@@ -1336,12 +1364,12 @@ export function MockExamRunnerPage({
 
             <button
               type="button"
-              className="ex-btn ex-btn--primary"
+              className="ex-btn ex-btn--primary ex-runner-submit"
               disabled={submitting}
               onClick={() => setSubmitModalOpen(true)}
             >
               <Send size={15} aria-hidden="true" />
-              {submitting ? 'Đang nộp…' : 'Nộp bài'}
+              <span>{submitting ? 'Đang nộp…' : 'Nộp bài'}</span>
             </button>
           </div>
         </header>
@@ -1394,7 +1422,7 @@ export function MockExamRunnerPage({
                 showSolution={false}
                 displayOptions={activeDisp.options}
                 optionsShuffled={activeDisp.isShuffled}
-                questionNumberLabel={`Câu ${activeIndex + 1} / ${orderedQuestions.length}`}
+                questionNumberLabel={`Câu ${activeIndex + 1}/${orderedQuestions.length}`}
                 isFlagged={activeFlagged}
                 headerActions={
                   <button
@@ -1444,36 +1472,28 @@ export function MockExamRunnerPage({
               </button>
 
               <span className="ex-mono ex-muted" style={{ fontSize: 'var(--text-sm)' }}>
-                Câu {activeIndex + 1} / {orderedQuestions.length}
+                Câu {activeIndex + 1}/{orderedQuestions.length}
               </span>
 
-              {activeIndex < orderedQuestions.length - 1 ? (
-                <button
-                  type="button"
-                  className="ex-btn ex-btn--primary"
-                  onClick={() => handleJumpTo(activeIndex + 1)}
-                >
-                  Câu tiếp
-                  <ChevronRight size={16} aria-hidden="true" />
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="ex-btn ex-btn--primary"
-                  disabled={submitting}
-                  onClick={() => setSubmitModalOpen(true)}
-                >
-                  <Send size={15} aria-hidden="true" />
-                  Nộp bài
-                </button>
-              )}
+              <button
+                type="button"
+                className="ex-btn ex-btn--tint"
+                disabled={activeIndex >= orderedQuestions.length - 1}
+                onClick={() => handleJumpTo(activeIndex + 1)}
+              >
+                Câu tiếp
+                <ChevronRight size={16} aria-hidden="true" />
+              </button>
             </div>
 
             <div className="ex-shortcut-hint" aria-label="Phím tắt làm bài">
-              <span>
-                <kbd className="ex-kbd">A</kbd>–<kbd className="ex-kbd">F</kbd> /{' '}
-                <kbd className="ex-kbd">1</kbd>–<kbd className="ex-kbd">6</kbd> Chọn đáp án
-              </span>
+              {totalShortcutOpts >= 2 && (
+                <span>
+                  <kbd className="ex-kbd">A</kbd>–<kbd className="ex-kbd">{shortcutEndLetter}</kbd>{' '}
+                  / <kbd className="ex-kbd">1</kbd>–<kbd className="ex-kbd">{totalShortcutOpts}</kbd>{' '}
+                  Chọn đáp án
+                </span>
+              )}
               <span>
                 <kbd className="ex-kbd">←</kbd> <kbd className="ex-kbd">→</kbd> Chuyển câu
               </span>
@@ -1496,7 +1516,7 @@ export function MockExamRunnerPage({
               </span>
             </div>
 
-            <div className="ex-pill-strip">
+            <div className="ex-pill-strip ex-nav-filters">
               <button
                 type="button"
                 className={`ex-pill${navFilter === 'all' ? ' ex-pill--active' : ''}`}
@@ -1569,16 +1589,6 @@ export function MockExamRunnerPage({
                 Phân vân ({flaggedCount})
               </span>
             </div>
-
-            <button
-              type="button"
-              className="ex-btn ex-btn--primary"
-              disabled={submitting}
-              onClick={() => setSubmitModalOpen(true)}
-            >
-              <Send size={15} aria-hidden="true" />
-              Nộp bài thi
-            </button>
           </aside>
         </div>
 
@@ -1590,7 +1600,7 @@ export function MockExamRunnerPage({
           confirmLabel="Xác nhận nộp bài"
           cancelLabel="Quay lại làm tiếp"
           loading={submitting}
-          description="Sau khi nộp bài, bạn sẽ không thể thay đổi đáp án. Hệ thống sẽ chấm tách bạch câu VERIFIED, hiển thị giải thích chi tiết và tự động lưu câu VERIFIED sai vào Sổ tay lỗi sai."
+          description={`Sau khi nộp bài, bạn sẽ không thể thay đổi đáp án. Hệ thống sẽ chấm tách bạch câu ${VERIFICATION_LABELS.VERIFIED.toLowerCase()}, hiển thị giải thích chi tiết và tự động lưu câu sai vào Sổ tay lỗi sai.`}
           onConfirm={() => void finalizeAttempt('submitted')}
           onCancel={() => setSubmitModalOpen(false)}
         >
@@ -1774,10 +1784,11 @@ export function MockExamRunnerPage({
               {formatDateTimeVi(attempt.submittedAt ?? attempt.updatedAt)}
             </span>
           </div>
-          <h1 className="ex-title">{attempt.title}</h1>
+          <h1 className="ex-title">{displayTitle}</h1>
           <p className="ex-subtitle">
-            Báo cáo điểm tách bạch câu <strong>ĐÃ XÁC MINH (VERIFIED)</strong> khỏi câu tạm tính và
-            câu chưa xác minh.
+            Báo cáo điểm tách bạch câu{' '}
+            <strong>{VERIFICATION_LABELS.VERIFIED.toLowerCase()}</strong> khỏi câu{' '}
+            {VERIFICATION_LABELS.PROVISIONAL.toLowerCase()} và câu chưa xác minh.
           </p>
         </div>
 
@@ -1815,8 +1826,8 @@ export function MockExamRunnerPage({
             <span className="ex-banner__title">Phiên bản đáp án đã được cập nhật</span>
             <span>
               Có <strong>{report.staleContractQuestionIds.length}</strong> câu hỏi trong lượt thi
-              này đã nâng <code className="inline-code">answerContractVersion</code> kể từ lúc nộp.
-              Báo cáo bên dưới được đối chiếu theo bộ đáp án mới nhất.
+              này đã được cập nhật đáp án kể từ lúc nộp. Báo cáo bên dưới được đối chiếu theo phiên
+              bản mới nhất.
             </span>
           </div>
         </div>
@@ -1851,21 +1862,25 @@ export function MockExamRunnerPage({
           {/* HERO SCORECARD */}
           <section className="ex-report-hero" aria-label="Bảng điểm tổng hợp">
             <div className="ex-score-dial">
-              <span className="ex-score-dial__label">Điểm chính thức (VERIFIED)</span>
+              <span className="ex-score-dial__label">Điểm câu {VERIFICATION_LABELS.VERIFIED.toLowerCase()}</span>
               <span className="ex-score-dial__main">
                 {sc.verifiedPercent !== null ? `${sc.verifiedPercent.toFixed(1)}%` : '—'}
               </span>
               <span className="ex-score-dial__scale">
                 {sc.verifiedTotal > 0
-                  ? `${sc.verifiedCorrect} / ${sc.verifiedTotal} câu đúng`
-                  : '0 câu VERIFIED'}
+                  ? `${sc.verifiedCorrect}/${sc.verifiedTotal} câu đúng`
+                  : 'Chưa có câu xác minh'}
               </span>
               {sc.simulatedScaleOfficial.score !== null && (
                 <span className="ex-badge ex-badge--accent ex-badge--mono">
                   {sc.simulatedScaleOfficial.score.toFixed(2)} / 10 (mô phỏng)
                 </span>
               )}
-              {comparison && renderDelta(comparison.deltaOfficialPercent, 'Chênh lệch % VERIFIED so với lần thi liền trước')}
+              {comparison &&
+                renderDelta(
+                  comparison.deltaOfficialPercent,
+                  'Chênh lệch tỉ lệ đúng so với lần thi liền trước',
+                )}
               <span className="ex-score-dial__note">
                 Thang 10 chỉ mang tính <strong>mô phỏng</strong> (chia đều trên câu đã xác minh),
                 không phải biểu điểm chính thức của giảng viên.
@@ -1875,21 +1890,21 @@ export function MockExamRunnerPage({
             <div className="ex-report-metrics">
               <div className="ex-report-grid">
                 <div className="ex-kpi">
-                  <span className="ex-kpi__label">Đúng (VERIFIED)</span>
+                  <span className="ex-kpi__label">Đúng</span>
                   <span className="ex-kpi__value ex-kpi__value--success">
                     {sc.verifiedCorrect}
                   </span>
-                  <span className="ex-kpi__sub">trên {sc.verifiedTotal} câu XM</span>
+                  <span className="ex-kpi__sub">trên {sc.verifiedTotal} câu xác minh</span>
                 </div>
                 <div className="ex-kpi">
-                  <span className="ex-kpi__label">Sai (VERIFIED)</span>
+                  <span className="ex-kpi__label">Sai</span>
                   <span className="ex-kpi__value ex-kpi__value--error">{sc.verifiedWrong}</span>
                   <span className="ex-kpi__sub">
                     {sc.verifiedWrong > 0 ? 'Đã lưu Sổ lỗi sai' : 'Không có câu sai'}
                   </span>
                 </div>
                 <div className="ex-kpi">
-                  <span className="ex-kpi__label">Bỏ trống (VERIFIED)</span>
+                  <span className="ex-kpi__label">Bỏ trống</span>
                   <span className="ex-kpi__value">{sc.verifiedUnanswered}</span>
                   <span className="ex-kpi__sub">
                     Tổng bỏ trống: {sc.unansweredCount}/{sc.totalQuestions}
@@ -1912,21 +1927,14 @@ export function MockExamRunnerPage({
               {/* Strictly separated non-VERIFIED counters (REG-009) */}
               {(sc.provisionalTotal > 0 || sc.conflictingCount > 0 || sc.unverifiedCount > 0) && (
                 <div className="ex-card ex-card--compact ex-card--subtle">
-                  <div
-                    style={{
-                      fontSize: 'var(--text-xs)',
-                      fontWeight: 700,
-                      color: 'var(--text-secondary)',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.03em',
-                    }}
-                  >
-                    Nhóm câu tách riêng (KHÔNG gộp vào điểm VERIFIED ở trên)
+                  <div className="ex-separated-heading">
+                    Nhóm câu tách riêng (không gộp vào điểm đã xác minh ở trên)
                   </div>
                   <div className="ex-exam-card__badges">
                     {sc.provisionalTotal > 0 && (
                       <span className="ex-badge ex-badge--provisional ex-mono">
-                        PROVISIONAL (tạm tính): khớp {sc.provisionalMatched}/{sc.provisionalTotal}
+                        {VERIFICATION_LABELS.PROVISIONAL}: khớp {sc.provisionalMatched}/
+                        {sc.provisionalTotal}
                         {sc.provisionalPercent !== null ? ` (${sc.provisionalPercent.toFixed(1)}%)` : ''}
                         {' · '}khác {sc.provisionalMismatched}
                         {sc.provisionalUnanswered > 0 ? ` · trống ${sc.provisionalUnanswered}` : ''}
@@ -1934,19 +1942,20 @@ export function MockExamRunnerPage({
                     )}
                     {sc.conflictingCount > 0 && (
                       <span className="ex-badge ex-badge--conflicting ex-mono">
-                        CONFLICTING (không chấm): {sc.conflictingCount} câu
+                        {VERIFICATION_LABELS.CONFLICTING} (không chấm): {sc.conflictingCount} câu
                       </span>
                     )}
                     {sc.unverifiedCount > 0 && (
                       <span className="ex-badge ex-badge--unverified ex-mono">
-                        UNVERIFIED (không chấm): {sc.unverifiedCount} câu
+                        {VERIFICATION_LABELS.UNVERIFIED} (không chấm): {sc.unverifiedCount} câu
                       </span>
                     )}
                   </div>
                   {sc.simulatedScaleIndicative?.score !== null &&
                     sc.simulatedScaleIndicative && (
                       <p className="ex-field__hint">
-                        Tham khảo mở rộng (VERIFIED + PROVISIONAL):{' '}
+                        Tham khảo mở rộng ({VERIFICATION_LABELS.VERIFIED.toLowerCase()} +{' '}
+                        {VERIFICATION_LABELS.PROVISIONAL.toLowerCase()}):{' '}
                         <strong className="ex-mono">
                           {sc.simulatedScaleIndicative.score.toFixed(2)}/10
                         </strong>{' '}
@@ -1964,8 +1973,8 @@ export function MockExamRunnerPage({
                   <CheckCircle2 size={17} className="ex-banner__icon" aria-hidden="true" />
                   <div className="ex-banner__body">
                     <span>
-                      Đã tự động đồng bộ <strong>{report.wrongQuestionIds.length}</strong> câu{' '}
-                      <code className="inline-code">VERIFIED</code> trả lời sai vào{' '}
+                      Đã tự động lưu <strong>{report.wrongQuestionIds.length}</strong> câu{' '}
+                      {VERIFICATION_LABELS.VERIFIED.toLowerCase()} trả lời sai vào{' '}
                       <strong>Sổ tay lỗi sai</strong> (không tạo trùng khi tải lại trang).
                     </span>
                   </div>
@@ -1988,8 +1997,8 @@ export function MockExamRunnerPage({
                   <div className="ex-banner__body">
                     <span>
                       {sc.verifiedTotal > 0 && sc.verifiedCorrect === sc.verifiedTotal
-                        ? 'Xuất sắc! Bạn đã trả lời đúng toàn bộ câu ĐÃ XÁC MINH trong đề.'
-                        : 'Không có câu VERIFIED nào bị chọn sai trong lượt thi này.'}
+                        ? 'Xuất sắc! Bạn đã trả lời đúng toàn bộ câu đã xác minh trong đề.'
+                        : 'Không có câu đã xác minh nào bị chọn sai trong lượt thi này.'}
                     </span>
                   </div>
                   <div className="ex-banner__actions">
@@ -2037,12 +2046,13 @@ export function MockExamRunnerPage({
                       <div className="ex-breakdown-row__info">
                         <span className="ex-breakdown-row__title">{row.chapterTitle}</span>
                         <span className="ex-breakdown-row__sub ex-mono">
-                          Tổng {row.total} câu · VERIFIED: {row.verifiedCorrect}/{row.verifiedTotal}
+                          Tổng {row.total} câu · {VERIFICATION_LABELS.VERIFIED}:{' '}
+                          {row.verifiedCorrect}/{row.verifiedTotal}
                           {row.wrongQuestionIds.length > 0
                             ? ` · Sai: ${row.wrongQuestionIds.length}`
                             : ''}
                           {row.provisionalTotal > 0
-                            ? ` · Tạm tính: ${row.provisionalMatch}/${row.provisionalTotal}`
+                            ? ` · ${VERIFICATION_LABELS.PROVISIONAL}: ${row.provisionalMatch}/${row.provisionalTotal}`
                             : ''}
                           {row.ungradedTotal > 0 ? ` · Chưa chấm: ${row.ungradedTotal}` : ''}
                         </span>
@@ -2050,7 +2060,7 @@ export function MockExamRunnerPage({
 
                       <div className="ex-breakdown-row__bar">
                         <div className="ex-breakdown-row__pct">
-                          <span>{pct !== null ? `${pct.toFixed(1)}%` : 'Chưa chấm XM'}</span>
+                          <span>{pct !== null ? `${pct.toFixed(1)}%` : 'Chưa có câu xác minh'}</span>
                           {renderDelta(delta, 'So với lần thi liền trước ở chương này')}
                         </div>
                         <div
@@ -2131,7 +2141,8 @@ export function MockExamRunnerPage({
                   className={`ex-pill${reviewFilter === 'provisional' ? ' ex-pill--active' : ''}`}
                   onClick={() => handleSelectReviewFilter('provisional')}
                 >
-                  Tạm tính <span className="ex-pill__count">{reviewCounts.provisional}</span>
+                  {VERIFICATION_LABELS.PROVISIONAL}{' '}
+                  <span className="ex-pill__count">{reviewCounts.provisional}</span>
                 </button>
               )}
               {reviewCounts.blank > 0 && (
@@ -2184,14 +2195,14 @@ export function MockExamRunnerPage({
                     showSolution
                     displayOptions={disp.options}
                     optionsShuffled={disp.isShuffled}
-                    questionNumberLabel={`Câu ${index + 1} / ${orderedQuestions.length}`}
+                    questionNumberLabel={`Câu ${index + 1}/${orderedQuestions.length}`}
                     chapterLabel={chapterLabels.chapters.get(question.chapterId)}
                     topicLabel={chapterLabels.topics.get(question.topicId)}
                     materialsById={materialsById}
                     lessonsById={lessonsById}
                     examsById={examsById}
                     returnTo={reviewReturnTo}
-                    returnLabel={`Xem lại: ${attempt.title}`}
+                    returnLabel={`Xem lại: ${displayTitle}`}
                     isFlagged={isFlagged}
                   />
                 );

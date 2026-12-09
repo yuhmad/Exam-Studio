@@ -103,6 +103,99 @@ export const SUBJECT_NAV_ITEMS: readonly SubjectNavItem[] = [
   },
 ] as const;
 
+export type PrimaryNavSection =
+  | 'overview'
+  | 'knowledge'
+  | 'practice'
+  | 'exams'
+  | 'flashcards'
+  | 'library';
+
+export interface PrimaryNavItem {
+  readonly section: PrimaryNavSection;
+  readonly label: string;
+  readonly mobileLabel: string;
+  readonly description: string;
+}
+
+/**
+ * Exam Studio v1.1 primary 6-item subject sidebar navigation.
+ * All 12 legacy routes remain active and map into one of these 6 destinations.
+ */
+export const PRIMARY_SIDEBAR_NAV: readonly PrimaryNavItem[] = [
+  {
+    section: 'overview',
+    label: 'Tổng quan',
+    mobileLabel: 'Tổng quan',
+    description: 'Tiếp tục học, tiến độ và liên kết lộ trình, thống kê',
+  },
+  {
+    section: 'knowledge',
+    label: 'Học kiến thức',
+    mobileLabel: 'Học',
+    description: 'Danh sách chương, bài học và bản tóm tắt in',
+  },
+  {
+    section: 'practice',
+    label: 'Luyện tập',
+    mobileLabel: 'Luyện',
+    description: 'Luyện trắc nghiệm kèm gợi ý và giải thích từng bước',
+  },
+  {
+    section: 'exams',
+    label: 'Đề & Thi thử',
+    mobileLabel: 'Thi',
+    description: 'Đề thi gốc các học kỳ, thiết lập thi thử và lịch sử',
+  },
+  {
+    section: 'flashcards',
+    label: 'Ôn lại',
+    mobileLabel: 'Ôn lại',
+    description: 'Flashcard, sổ tay lỗi sai và câu hỏi đã đánh dấu',
+  },
+  {
+    section: 'library',
+    label: 'Học liệu',
+    mobileLabel: 'Học liệu',
+    description: 'Slide, đề gốc và tài liệu PDF cá nhân',
+  },
+] as const;
+
+/**
+ * Mobile bottom navigation (5 primary destinations; Học liệu is reachable inside Học).
+ */
+export const MOBILE_BOTTOM_NAV: readonly PrimaryNavItem[] = PRIMARY_SIDEBAR_NAV.filter(
+  (item) => item.section !== 'library',
+);
+
+/**
+ * Maps any of the 12 subject route sections to its parent primary navigation tab.
+ */
+export function getActivePrimarySection(section: SubjectSection | null): PrimaryNavSection | null {
+  switch (section) {
+    case 'overview':
+    case 'roadmap':
+    case 'stats':
+      return 'overview';
+    case 'knowledge':
+    case 'cheatsheet':
+      return 'knowledge';
+    case 'practice':
+      return 'practice';
+    case 'exams':
+    case 'mock':
+      return 'exams';
+    case 'flashcards':
+    case 'mistakes':
+    case 'bookmarks':
+      return 'flashcards';
+    case 'library':
+      return 'library';
+    default:
+      return null;
+  }
+}
+
 const SUBJECT_SECTION_SET: ReadonlySet<string> = new Set(
   SUBJECT_NAV_ITEMS.map((item) => item.section),
 );

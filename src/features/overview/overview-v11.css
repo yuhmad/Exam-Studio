@@ -1,0 +1,913 @@
+/* ==========================================================================
+   Exam Studio — Learning-First Layout Styles (Home, Subject Overview, Stats)
+   Uses exclusively tokens declared in `src/styles/tokens.css` plus local
+   `--ov-*` component-scoped custom properties. Explicit transition properties only.
+   ========================================================================== */
+
+.ov-shrink-0 {
+  flex-shrink: 0;
+}
+
+.ov-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subject identity dot (reads light/dark tuned dot tokens) */
+.ov-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.ov-dot--it3190 {
+  background-color: var(--subject-it3190-dot);
+}
+
+.ov-dot--it3180 {
+  background-color: var(--subject-it3180-dot);
+}
+
+.ov-dot--it3120 {
+  background-color: var(--subject-it3120-dot);
+}
+
+.ov-course-code {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+}
+
+.ov-sep {
+  color: var(--border-strong);
+  user-select: none;
+}
+
+/* Shared editorial buttons */
+.ov-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: var(--touch-target-min);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.ov-btn:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.ov-btn:focus-visible,
+.ov-home-nav__link:focus-visible,
+.ov-date-link:focus-visible,
+.ov-entry-card:focus-visible,
+.ov-secondary-link:focus-visible,
+.ov-back-link:focus-visible,
+.ov-weak-note__link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.ov-btn--primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+.ov-btn--primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--accent-fg);
+}
+
+.ov-btn--lg {
+  min-height: 46px;
+  padding: 0 1.375rem;
+  font-size: var(--text-base);
+}
+
+.ov-btn--secondary {
+  background-color: transparent;
+  border-color: var(--border-default);
+  color: var(--text-secondary);
+}
+
+.ov-btn--secondary:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.ov-btn--compact {
+  min-height: 36px;
+  padding: 0 0.85rem;
+  font-size: var(--text-sm);
+}
+
+/* --------------------------------------------------------------------------
+   1. HomePage (`/`)
+   -------------------------------------------------------------------------- */
+
+.ov-home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  min-width: 0;
+  background-color: var(--bg-canvas);
+}
+
+.ov-home-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
+  width: 100%;
+  background-color: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-default);
+  flex-shrink: 0;
+}
+
+.ov-home-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 1020px;
+  min-height: 54px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  min-width: 0;
+}
+
+.ov-home-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.ov-home-brand__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.ov-home-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.ov-home-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 0.625rem;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.ov-home-nav__link:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.ov-home-main {
+  width: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: clamp(2rem, 7vh, 4.5rem) var(--space-6) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.ov-home-lead {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: -0.012em;
+  color: var(--text-primary);
+}
+
+/* Single slim resume bar */
+.ov-resume-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.625rem var(--space-4);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+}
+
+.ov-resume-bar--exam {
+  background-color: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning-fg);
+}
+
+.ov-resume-bar__summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1 1 auto;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.ov-resume-bar--exam .ov-resume-bar__summary {
+  color: var(--warning-fg);
+}
+
+.ov-resume-bar__code {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.ov-resume-bar--exam .ov-resume-bar__code {
+  color: var(--warning-fg);
+}
+
+.ov-resume-bar__title {
+  color: var(--text-primary);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.ov-resume-bar--exam .ov-resume-bar__title {
+  color: var(--warning-fg);
+}
+
+.ov-resume-bar__meta {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ov-resume-bar--exam .ov-resume-bar__meta {
+  color: var(--warning-fg);
+}
+
+/* 3 equal-height aligned subject cards */
+.ov-subject-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+}
+
+.ov-subject-card {
+  --ov-card-accent: var(--accent);
+  --ov-card-accent-hover: var(--accent-hover);
+  --ov-card-border-hover: var(--border-strong);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+  height: 100%;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.ov-subject-card:hover {
+  border-color: var(--ov-card-border-hover);
+}
+
+.ov-subject-card--it3190 {
+  --ov-card-accent: var(--subject-it3190-accent);
+  --ov-card-accent-hover: #243b64;
+  --ov-card-border-hover: var(--subject-it3190-border);
+}
+
+.ov-subject-card--it3180 {
+  --ov-card-accent: var(--subject-it3180-accent);
+  --ov-card-accent-hover: #174947;
+  --ov-card-border-hover: var(--subject-it3180-border);
+}
+
+.ov-subject-card--it3120 {
+  --ov-card-accent: var(--subject-it3120-accent);
+  --ov-card-accent-hover: #4f2e53;
+  --ov-card-border-hover: var(--subject-it3120-border);
+}
+
+[data-theme='dark'] .ov-subject-card--it3190 {
+  --ov-card-accent-hover: #3b61a4;
+}
+
+[data-theme='dark'] .ov-subject-card--it3180 {
+  --ov-card-accent-hover: #2b7874;
+}
+
+[data-theme='dark'] .ov-subject-card--it3120 {
+  --ov-card-accent-hover: #7c4b82;
+}
+
+.ov-subject-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ov-subject-card__identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ov-subject-card__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+.ov-subject-card__progress {
+  margin: auto 0 0;
+  padding-top: var(--space-1);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-subject-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.ov-btn--subject {
+  width: 100%;
+  background-color: var(--ov-card-accent);
+  border-color: var(--ov-card-accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+.ov-btn--subject:hover {
+  background-color: var(--ov-card-accent-hover);
+  border-color: var(--ov-card-accent-hover);
+  color: var(--accent-fg);
+}
+
+.ov-subject-card__secondary {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   2. SubjectOverviewPage (`/subject/:id`)
+   -------------------------------------------------------------------------- */
+
+.ov-overview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: 820px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 4.5vh, 3rem) var(--space-6) var(--space-8);
+}
+
+.ov-overview > * {
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.ov-overview-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ov-overview-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.ov-date-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.125rem 0.45rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.ov-date-link:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.ov-date-link--set {
+  background-color: var(--accent-tint);
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-date-link--set:hover {
+  background-color: var(--accent-tint);
+  color: var(--text-primary);
+}
+
+.ov-overview-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.018em;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+/* Informational strip when an active timed mock exam is running */
+.ov-exam-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.75rem var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  color: var(--warning-fg);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  min-width: 0;
+}
+
+.ov-exam-alert__icon {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.ov-exam-alert__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ov-exam-alert__title {
+  font-weight: 600;
+}
+
+.ov-exam-alert__meta {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary action row */
+.ov-primary-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.ov-primary-cta-hint {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 2x2 generous entry links (light surface layering, no boxed chrome inside) */
+.ov-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.ov-entry-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  text-decoration: none;
+  min-width: 0;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.ov-entry-card:hover {
+  background-color: var(--bg-elevated);
+  border-color: var(--accent-border);
+  text-decoration: none;
+}
+
+.ov-entry-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ov-entry-card__label-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.ov-entry-card__icon {
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+
+.ov-entry-card__title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.ov-entry-card__count {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--accent-text);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-entry-card__desc {
+  margin: 0;
+  padding-left: 1.675rem;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Quiet typographic progress strip (rendered ONLY with real activity) */
+.ov-progress-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-4) var(--space-6);
+  margin: 0;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border-default);
+  min-width: 0;
+}
+
+.ov-progress-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.ov-progress-stat + .ov-progress-stat {
+  padding-left: var(--space-6);
+  border-left: 1px solid var(--border-default);
+}
+
+.ov-progress-stat__value {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-progress-stat__total {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.ov-progress-stat__label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* Quiet bottom row of 3 secondary links */
+.ov-secondary-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-default);
+  min-width: 0;
+}
+
+.ov-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.ov-secondary-link:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ov-overview-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. StatsPage (`/subject/:id/stats`) scoped refinements
+   -------------------------------------------------------------------------- */
+
+.ov-stats-page .ln-header__eyebrow {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.ov-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 0.15rem 0.4rem;
+  margin-left: -0.4rem;
+  margin-bottom: calc(var(--space-2) * -1);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.ov-back-link:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+/* Balanced 4-column desktop KPI grid (2-col on tablet & mobile) */
+.ln-kpi-grid.ov-stats-kpi-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ov-stats-kpi-total {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: 0.25rem;
+}
+
+/* Prevent awkward mid-label wrapping in verification & flashcard legends */
+.ln-legend.ov-stats-legend {
+  grid-template-columns: repeat(auto-fit, minmax(min(198px, 100%), 1fr));
+}
+
+.ov-stats-legend .ln-legend-item {
+  white-space: nowrap;
+  gap: var(--space-2);
+}
+
+.ov-stats-legend .ln-legend-item__left {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ov-stats-legend .ln-legend-item__val {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Single concise weak-chapter focus line (replaces 6-card suggestion block) */
+.ov-weak-note {
+  margin: 0;
+  padding: 0.75rem var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--text-secondary);
+  overflow-wrap: break-word;
+}
+
+.ov-weak-note__title {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.ov-weak-note__link {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.ov-weak-note__link:hover {
+  color: var(--text-primary);
+}
+
+/* Keep compact table labels legible without forcing broken vertical letters */
+.ov-stats-page .table-scroll th {
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive adjustments
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .ov-subject-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .ov-subject-card {
+    gap: var(--space-5);
+    padding: var(--space-5);
+  }
+
+  .ln-kpi-grid.ov-stats-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .ov-resume-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+
+  .ov-resume-bar__summary {
+    flex-wrap: wrap;
+    row-gap: 0.15rem;
+  }
+
+  .ov-resume-bar__title {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .ov-entry-grid,
+  .ov-overview-skeleton-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ov-overview {
+    padding: var(--space-5) var(--space-4) var(--space-6);
+    gap: var(--space-5);
+  }
+
+  .ov-progress-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .ov-progress-stat + .ov-progress-stat {
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .ov-home-header__inner {
+    flex-wrap: wrap;
+    padding: 0.45rem var(--space-4);
+    gap: var(--space-2);
+  }
+
+  .ov-home-nav__link {
+    padding: 0 0.45rem;
+    font-size: var(--text-xs);
+  }
+
+  .ov-home-main {
+    padding: var(--space-6) var(--space-4) var(--space-8);
+  }
+
+  .ov-entry-card {
+    padding: var(--space-4);
+  }
+
+  .ov-stats-page .ln-kpi {
+    padding: var(--space-3);
+  }
+
+  .ov-stats-page .ln-kpi__value {
+    font-size: 1.35rem;
+  }
+
+  .ov-stats-page .ln-section {
+    padding: var(--space-4);
+  }
+}
+
+@media print {
+  .ov-home-header {
+    position: static;
+  }
+}

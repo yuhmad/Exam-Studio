@@ -18,23 +18,30 @@ import {
   ArrowLeft,
   Bookmark,
   BookmarkCheck,
+  BookOpen,
   CalendarDays,
+  Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Copy,
   Eye,
   EyeOff,
   Flag,
   HelpCircle,
+  Info,
+  Keyboard,
   LayoutGrid,
   Lightbulb,
+  Maximize2,
+  Minimize2,
+  MoreHorizontal,
   NotebookPen,
   RotateCcw,
   Scale,
   Search,
   Shuffle,
   SlidersHorizontal,
-  Sparkles,
   X,
   XCircle,
 } from 'lucide-react';
@@ -50,10 +57,12 @@ import { ConfirmModal } from '@/components/ConfirmModal';
 import { EmptyState } from '@/components/EmptyState';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import { MathText } from '@/components/MathText';
+import { SourceLinkChip } from '@/components/SourceLinkChip';
 import {
   computePracticeFacetCounts,
   createPracticeFilterContext,
   filterPracticeQuestions,
+  type PracticeFacetCounts,
   type PracticeFilterCriteria,
   type PracticeProgressFilter,
 } from '@/core/engine/filters';
@@ -64,7 +73,9 @@ import {
 } from '@/core/engine/grading';
 import {
   SUBJECT_REGISTRY,
+  type AnswerBasis,
   type BookmarkRecord,
+  type Chapter,
   type Difficulty,
   type Lesson,
   type MaterialRecord,
@@ -79,7 +90,9 @@ import {
   type QuestionSourceType,
   type QuestionType,
   type SharedContext,
+  type SourceReference,
   type SubjectId,
+  type Topic,
   type VerificationStatus,
 } from '@/core/types';
 import {
@@ -87,6 +100,11 @@ import {
   isEditableTarget,
   seededShuffle,
 } from '@/core/utils';
+import {
+  stripSubjectPrefix,
+  UNCERTAIN_VERIFICATION_COPY,
+  VERIFICATION_LABELS,
+} from '@/core/utils/studentText';
 import { db, makeScopedId } from '@/storage';
 import { IssueReportModal } from './IssueReportModal';
 import { QuestionCard, getDisplayOptionLetter } from './QuestionCard';
@@ -160,11 +178,30 @@ const SOURCE_TYPE_OPTIONS: readonly { value: QuestionSourceType; label: string }
   { value: 'GENERATED_PRACTICE', label: 'Tự biên soạn bổ sung' },
 ];
 
+const QUICK_SOURCE_CHIPS: readonly { value: QuestionSourceType; label: string }[] = [
+  { value: 'ORIGINAL_FINAL_EXAM', label: 'Đề thi thật' },
+  { value: 'ORIGINAL_QUIZ', label: 'Quiz LMS' },
+  { value: 'ORIGINAL_OTHER_SOURCE', label: 'Tài liệu gốc khác' },
+  { value: 'ADAPTED_SOURCE', label: 'Chuyển thể' },
+  { value: 'GENERATED_PRACTICE', label: 'Tự biên soạn' },
+];
+
+const ANSWER_BASIS_INFO_LABEL: Readonly<Record<AnswerBasis, string>> = {
+  OFFICIAL_KEY: 'Đáp án chính thức',
+  LECTURER_SLIDE_PROOF: 'Chứng minh từ slide giảng viên',
+  TEXTBOOK_OR_MATH_PROOF: 'Chứng minh từ giáo trình / toán học',
+  EMBEDDED_LMS_KEY: 'Đáp án tích hợp trong quiz LMS',
+  COMMUNITY_OR_STUDENT_KEY: 'Đáp án cộng đồng / sinh viên (tham khảo)',
+  INDEPENDENT_SOLVE: 'Giải độc lập (chưa có đáp án chính thức)',
+  CONFLICTING_SOURCES: 'Nhiều nguồn mâu thuẫn',
+  NO_KEY_AVAILABLE: 'Chưa có đáp án xác nhận',
+};
+
 const VERIFICATION_OPTIONS: readonly { value: VerificationStatus; label: string }[] = [
-  { value: 'VERIFIED', label: 'Đã xác minh (VERIFIED)' },
-  { value: 'PROVISIONAL', label: 'Tạm thời (PROVISIONAL)' },
-  { value: 'CONFLICTING', label: 'Mâu thuẫn (CONFLICTING)' },
-  { value: 'UNVERIFIED', label: 'Chưa xác minh (UNVERIFIED)' },
+  { value: 'VERIFIED', label: VERIFICATION_LABELS.VERIFIED },
+  { value: 'PROVISIONAL', label: VERIFICATION_LABELS.PROVISIONAL },
+  { value: 'CONFLICTING', label: VERIFICATION_LABELS.CONFLICTING },
+  { value: 'UNVERIFIED', label: VERIFICATION_LABELS.UNVERIFIED },
 ];
 
 const DIFFICULTY_OPTIONS: readonly { value: Difficulty; label: string }[] = [
@@ -459,26 +496,61 @@ function countActiveFilters(filters: PracticeFilterState): number {
   return count;
 }
 
-function countAdvancedFilters(filters: PracticeFilterState): number {
-  let count = 0;
-  if (filters.chapterId) count += 1;
-  if (filters.topicId) count += 1;
-  if (filters.questionType) count += 1;
-  if (filters.examId) count += 1;
-  if (filters.semester) count += 1;
-  if (filters.difficulty) count += 1;
-  if (filters.verificationStatus) count += 1;
-  if (filters.progressFilter !== 'ALL') count += 1;
-  if (filters.hasFigureOnly) count += 1;
-  if (filters.hasFormulaOnly) count += 1;
-  if (
-    filters.sourceType === 'ORIGINAL_OTHER_SOURCE' ||
-    filters.sourceType === 'ADAPTED_SOURCE'
-  ) {
-    count += 1;
-  }
-  return count;
+function formatChapterHeading(
+  code: string | undefined,
+  title: string,
+  subjectId: SubjectId,
+): string {
+  const cleanTitle = stripSubjectPrefix(title, subjectId);
+  if (!code) return cleanTitle;
+  const match = /^(?:CH|C)0*(\d+)$/i.exec(code.trim());
+  const prefix = match ? `Chương ${match[1]}` : code.trim();
+  return cleanTitle ? `${prefix} · ${cleanTitle}` : prefix;
 }
+
+function isWideReadingQuestion(
+  question: Question | null,
+  sharedContext: SharedContext | null,
+): boolean {
+  if (!question) return false;
+  if (question.options.some((opt) => Boolean(opt.figureId))) return true;
+  if (question.figureRefs.length >= 2) return true;
+  if (
+    question.figureRefs.some(
+      (fig) =>
+        fig.kind === 'UML_DIAGRAM' ||
+        fig.kind === 'TABLE_IMAGE' ||
+        (fig.width !== undefined && fig.width >= 680),
+    )
+  ) {
+    return true;
+  }
+  if (
+    sharedContext &&
+    (sharedContext.figureRefs.length >= 1 ||
+      Boolean(sharedContext.tableData) ||
+      Boolean(sharedContext.codeBlock))
+  ) {
+    return true;
+  }
+  if (question.tableData || question.codeBlock) return true;
+  if (question.stem.includes('| ---') || question.stem.includes('|---')) return true;
+  const displayMath = question.stem.match(/\$\$[\s\S]+?\$\$/g);
+  if (displayMath?.some((block) => block.length > 72)) return true;
+  if (question.options.some((opt) => opt.text.includes('$$') && opt.text.length > 80)) {
+    return true;
+  }
+  return false;
+}
+
+const DIALOG_FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+].join(',');
 
 function toEngineCriteria(
   subjectId: SubjectId,
@@ -714,27 +786,842 @@ function QuestionJumpDrawer({
   );
 }
 
-export function PracticePage() {
-  const { subjectId: rawSubjectId } = useParams<{ subjectId: string }>();
-  const subjectId = parseSubjectId(rawSubjectId);
-  const location = useLocation();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const { pushToast, dataVersion } = useApp();
+interface FilterDrawerProps {
+  open: boolean;
+  subjectId: SubjectId;
+  filters: PracticeFilterState;
+  onChangeFilters: (updater: (prev: PracticeFilterState) => PracticeFilterState) => void;
+  onClearRoadmapDay: () => void;
+  onClearAll: () => void;
+  activeFilterCount: number;
+  hasRoadmapDay: boolean;
+  totalBankCount: number;
+  filteredCount: number;
+  attemptedCount: number;
+  facetCounts: PracticeFacetCounts | null;
+  chapters: readonly Chapter[];
+  availableTopics: readonly Topic[];
+  exams: readonly OriginalExam[];
+  semesters: readonly string[];
+  topicsById: ReadonlyMap<string, { chapterId: string; title: string }>;
+  shuffleOptions: boolean;
+  onToggleShuffle: () => void;
+  onClose: () => void;
+}
 
-  const { pack, loading: packLoading, error: packError, retry: retryPack } =
-    useSubjectPack(subjectId);
-
+function FilterDrawer({
+  open,
+  subjectId,
+  filters,
+  onChangeFilters,
+  onClearRoadmapDay,
+  onClearAll,
+  activeFilterCount,
+  hasRoadmapDay,
+  totalBankCount,
+  filteredCount,
+  attemptedCount,
+  facetCounts,
+  chapters,
+  availableTopics,
+  exams,
+  semesters,
+  topicsById,
+  shuffleOptions,
+  onToggleShuffle,
+  onClose,
+}: FilterDrawerProps) {
+  const titleId = useId();
   const searchInputId = useId();
   const chapterSelectId = useId();
   const topicSelectId = useId();
+  const progressSelectId = useId();
+  const verificationSelectId = useId();
   const sourceSelectId = useId();
   const examSelectId = useId();
   const semesterSelectId = useId();
   const typeSelectId = useId();
   const difficultySelectId = useId();
-  const progressSelectId = useId();
-  const verificationSelectId = useId();
+
+  const drawerRef = useRef<HTMLElement | null>(null);
+  const searchRef = useRef<HTMLInputElement | null>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    prevFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const releaseLock = acquireBodyScrollLock();
+    const rafId = window.requestAnimationFrame(() => {
+      searchRef.current?.focus();
+    });
+
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        onClose();
+        return;
+      }
+      if (e.key === 'Tab' && drawerRef.current) {
+        const focusables = Array.from(
+          drawerRef.current.querySelectorAll<HTMLElement>(DIALOG_FOCUSABLE_SELECTOR),
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (!first || !last) return;
+        if (e.shiftKey) {
+          if (
+            document.activeElement === first ||
+            !drawerRef.current.contains(document.activeElement)
+          ) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (
+          document.activeElement === last ||
+          !drawerRef.current.contains(document.activeElement)
+        ) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleKey, true);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      document.removeEventListener('keydown', handleKey, true);
+      releaseLock();
+      prevFocusRef.current?.focus?.();
+    };
+  }, [open, onClose]);
+
+  if (!open || typeof document === 'undefined') {
+    return null;
+  }
+
+  const allSourceTotal = facetCounts
+    ? QUICK_SOURCE_CHIPS.reduce(
+        (sum, chip) => sum + (facetCounts.bySourceType[chip.value] ?? 0),
+        0,
+      )
+    : totalBankCount;
+
+  const visibleSourceChips = QUICK_SOURCE_CHIPS.filter((chip) => {
+    const count = facetCounts?.bySourceType[chip.value] ?? 0;
+    return count > 0 || filters.sourceType === chip.value;
+  });
+
+  const visibleSourceOptions = SOURCE_TYPE_OPTIONS.filter((opt) => {
+    const count = facetCounts?.bySourceType[opt.value] ?? 0;
+    return count > 0 || filters.sourceType === opt.value;
+  });
+
+  const showFigureToggle = (facetCounts?.withFigure ?? 0) > 0 || filters.hasFigureOnly;
+  const showFormulaToggle = (facetCounts?.withFormula ?? 0) > 0 || filters.hasFormulaOnly;
+
+  return createPortal(
+    <div
+      className="es-pr-drawer-backdrop"
+      role="presentation"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <aside
+        ref={drawerRef}
+        className="es-pr-drawer es-pr-drawer--filters"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+      >
+        <div className="es-pr-drawer-header">
+          <h2 className="es-pr-drawer-title" id={titleId}>
+            Bộ lọc câu hỏi
+          </h2>
+          <button
+            type="button"
+            className="es-pr-btn es-pr-btn--ghost es-pr-btn--icon"
+            aria-label="Đóng bộ lọc"
+            onClick={onClose}
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="es-pr-drawer-body es-pr-filter-drawer-body">
+          {/* Search Input */}
+          <div className="es-pr-filter-section">
+            <label htmlFor={searchInputId} className="es-pr-facet-label">
+              Tìm kiếm câu hỏi
+            </label>
+            <div className="es-pr-search-box">
+              <Search size={15} className="es-pr-search-icon" aria-hidden="true" />
+              <input
+                ref={searchRef}
+                id={searchInputId}
+                type="search"
+                className="es-pr-search-input"
+                value={filters.searchQuery}
+                onChange={(e) =>
+                  onChangeFilters((prev) => ({ ...prev, searchQuery: e.target.value }))
+                }
+                placeholder="Tìm từ khóa, chủ đề, mã câu…"
+              />
+              {filters.searchQuery ? (
+                <button
+                  type="button"
+                  className="es-pr-search-clear"
+                  aria-label="Xóa từ khóa tìm kiếm"
+                  onClick={() => onChangeFilters((prev) => ({ ...prev, searchQuery: '' }))}
+                >
+                  <X size={14} aria-hidden="true" />
+                </button>
+              ) : null}
+            </div>
+          </div>
+
+          {/* Quick Source Chips — zero-count chips hidden; remaining chips always sum to Tất cả */}
+          <div className="es-pr-filter-section">
+            <span className="es-pr-facet-label">Nguồn câu hỏi</span>
+            <div className="es-pr-filter-chips" role="group" aria-label="Lọc nhanh theo nguồn">
+              <button
+                type="button"
+                className={`es-pr-filter-chip ${filters.sourceType === '' ? 'is-active' : ''}`}
+                aria-pressed={filters.sourceType === ''}
+                onClick={() => onChangeFilters((prev) => ({ ...prev, sourceType: '' }))}
+              >
+                <span>Tất cả</span>
+                <span className="es-pr-filter-chip-count">{allSourceTotal}</span>
+              </button>
+
+              {visibleSourceChips.map((chip) => {
+                const count = facetCounts?.bySourceType[chip.value] ?? 0;
+                const isActive = filters.sourceType === chip.value;
+                return (
+                  <button
+                    key={chip.value}
+                    type="button"
+                    className={`es-pr-filter-chip ${isActive ? 'is-active' : ''}`}
+                    aria-pressed={isActive}
+                    onClick={() =>
+                      onChangeFilters((prev) => ({
+                        ...prev,
+                        sourceType: prev.sourceType === chip.value ? '' : chip.value,
+                      }))
+                    }
+                  >
+                    <span>{chip.label}</span>
+                    <span className="es-pr-filter-chip-count">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Balanced 2-Column Facet Selects */}
+          <div className="es-pr-facets">
+            <div className="es-pr-facet-field">
+              <label className="es-pr-facet-label" htmlFor={chapterSelectId}>
+                Chương
+              </label>
+              <select
+                id={chapterSelectId}
+                className="es-pr-select"
+                value={filters.chapterId}
+                onChange={(e) => {
+                  const nextChapter = e.target.value;
+                  onClearRoadmapDay();
+                  onChangeFilters((prev) => {
+                    const topicStillValid =
+                      !prev.topicId ||
+                      !nextChapter ||
+                      topicsById.get(prev.topicId)?.chapterId === nextChapter;
+                    return {
+                      ...prev,
+                      chapterId: nextChapter,
+                      topicId: topicStillValid ? prev.topicId : '',
+                    };
+                  });
+                }}
+              >
+                <option value="">Tất cả chương</option>
+                {chapters.map((ch) => (
+                  <option key={ch.id} value={ch.id}>
+                    {formatChapterHeading(ch.code, ch.title, subjectId)} (
+                    {facetCounts?.byChapter[ch.id] ?? 0})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="es-pr-facet-field">
+              <label className="es-pr-facet-label" htmlFor={topicSelectId}>
+                Chủ đề
+              </label>
+              <select
+                id={topicSelectId}
+                className="es-pr-select"
+                value={filters.topicId}
+                onChange={(e) =>
+                  onChangeFilters((prev) => ({ ...prev, topicId: e.target.value }))
+                }
+              >
+                <option value="">Tất cả chủ đề</option>
+                {availableTopics.map((tp) => (
+                  <option key={tp.id} value={tp.id}>
+                    {stripSubjectPrefix(tp.title, subjectId)} (
+                    {facetCounts?.byTopic[tp.id] ?? 0})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="es-pr-facet-field">
+              <label className="es-pr-facet-label" htmlFor={progressSelectId}>
+                Trạng thái làm bài
+              </label>
+              <select
+                id={progressSelectId}
+                className="es-pr-select"
+                value={filters.progressFilter}
+                onChange={(e) =>
+                  onChangeFilters((prev) => ({
+                    ...prev,
+                    progressFilter: e.target.value as PracticeProgressFilter,
+                  }))
+                }
+              >
+                {PROGRESS_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label} ({facetCounts?.byProgress[opt.value] ?? 0})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="es-pr-facet-field">
+              <label className="es-pr-facet-label" htmlFor={verificationSelectId}>
+                Mức độ xác minh
+              </label>
+              <select
+                id={verificationSelectId}
+                className="es-pr-select"
+                value={filters.verificationStatus}
+                onChange={(e) =>
+                  onChangeFilters((prev) => ({
+                    ...prev,
+                    verificationStatus: e.target.value as VerificationStatus | '',
+                  }))
+                }
+              >
+                <option value="">Tất cả mức xác minh</option>
+                {VERIFICATION_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label} ({facetCounts?.byVerificationStatus[opt.value] ?? 0})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="es-pr-facet-field">
+              <label className="es-pr-facet-label" htmlFor={sourceSelectId}>
+                Nguồn chi tiết
+              </label>
+              <select
+                id={sourceSelectId}
+                className="es-pr-select"
+                value={filters.sourceType}
+                onChange={(e) =>
+                  onChangeFilters((prev) => ({
+                    ...prev,
+                    sourceType: e.target.value as QuestionSourceType | '',
+                  }))
+                }
+              >
+                <option value="">Tất cả nguồn</option>
+                {visibleSourceOptions.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label} ({facetCounts?.bySourceType[opt.value] ?? 0})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="es-pr-facet-field">
+              <label className="es-pr-facet-label" htmlFor={examSelectId}>
+                Đề thi / Quiz gốc
+              </label>
+              <select
+                id={examSelectId}
+                className="es-pr-select"
+                value={filters.examId}
+                onChange={(e) => {
+                  onClearRoadmapDay();
+                  onChangeFilters((prev) => ({ ...prev, examId: e.target.value }));
+                }}
+              >
+                <option value="">Tất cả đề gốc</option>
+                {exams.map((ex) => (
+                  <option key={ex.id} value={ex.id}>
+                    {ex.semester} · {stripSubjectPrefix(ex.title, subjectId)} (
+                    {facetCounts?.byExamId[ex.id] ?? 0})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {semesters.length > 0 ? (
+              <div className="es-pr-facet-field">
+                <label className="es-pr-facet-label" htmlFor={semesterSelectId}>
+                  Học kỳ
+                </label>
+                <select
+                  id={semesterSelectId}
+                  className="es-pr-select"
+                  value={filters.semester}
+                  onChange={(e) =>
+                    onChangeFilters((prev) => ({ ...prev, semester: e.target.value }))
+                  }
+                >
+                  <option value="">Tất cả học kỳ</option>
+                  {semesters.map((sem) => (
+                    <option key={sem} value={sem}>
+                      {sem} ({facetCounts?.bySemester[sem] ?? 0})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ) : null}
+
+            <div className="es-pr-facet-field">
+              <label className="es-pr-facet-label" htmlFor={typeSelectId}>
+                Dạng câu hỏi
+              </label>
+              <select
+                id={typeSelectId}
+                className="es-pr-select"
+                value={filters.questionType}
+                onChange={(e) =>
+                  onChangeFilters((prev) => ({
+                    ...prev,
+                    questionType: e.target.value as QuestionType | '',
+                  }))
+                }
+              >
+                <option value="">Tất cả dạng</option>
+                {QUESTION_TYPE_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label} ({facetCounts?.byQuestionType[opt.value] ?? 0})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="es-pr-facet-field">
+              <label className="es-pr-facet-label" htmlFor={difficultySelectId}>
+                Độ khó
+              </label>
+              <select
+                id={difficultySelectId}
+                className="es-pr-select"
+                value={filters.difficulty}
+                onChange={(e) =>
+                  onChangeFilters((prev) => ({
+                    ...prev,
+                    difficulty: e.target.value as Difficulty | '',
+                  }))
+                }
+              >
+                <option value="">Tất cả mức độ</option>
+                {DIFFICULTY_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label} ({facetCounts?.byDifficulty[opt.value] ?? 0})
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Content Toggles */}
+          {showFigureToggle || showFormulaToggle ? (
+            <div className="es-pr-filter-section">
+              <span className="es-pr-facet-label">Nội dung đính kèm</span>
+              <div className="es-pr-filter-chips">
+                {showFigureToggle ? (
+                  <button
+                    type="button"
+                    className={`es-pr-filter-chip ${filters.hasFigureOnly ? 'is-active' : ''}`}
+                    aria-pressed={filters.hasFigureOnly}
+                    onClick={() =>
+                      onChangeFilters((prev) => ({
+                        ...prev,
+                        hasFigureOnly: !prev.hasFigureOnly,
+                      }))
+                    }
+                  >
+                    <span>Có hình / sơ đồ</span>
+                    <span className="es-pr-filter-chip-count">
+                      {facetCounts?.withFigure ?? 0}
+                    </span>
+                  </button>
+                ) : null}
+                {showFormulaToggle ? (
+                  <button
+                    type="button"
+                    className={`es-pr-filter-chip ${filters.hasFormulaOnly ? 'is-active' : ''}`}
+                    aria-pressed={filters.hasFormulaOnly}
+                    onClick={() =>
+                      onChangeFilters((prev) => ({
+                        ...prev,
+                        hasFormulaOnly: !prev.hasFormulaOnly,
+                      }))
+                    }
+                  >
+                    <span>Có công thức toán</span>
+                    <span className="es-pr-filter-chip-count">
+                      {facetCounts?.withFormula ?? 0}
+                    </span>
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
+
+          {/* Option Shuffle Toggle */}
+          <div className="es-pr-filter-section">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={shuffleOptions}
+              className="es-pr-switch-row"
+              onClick={onToggleShuffle}
+            >
+              <span className="es-pr-switch-copy">
+                <span className="es-pr-switch-title">Xáo thứ tự đáp án</span>
+                <span className="es-pr-switch-desc">
+                  Tự động bỏ qua các câu có phương án phụ thuộc thứ tự.
+                </span>
+              </span>
+              <span className={`es-pr-switch-track ${shuffleOptions ? 'is-on' : ''}`} aria-hidden="true">
+                <span className="es-pr-switch-thumb" />
+              </span>
+            </button>
+          </div>
+
+          <p className="es-pr-filter-summary">
+            Khớp <strong>{filteredCount}</strong> / {totalBankCount} câu · Đã làm {attemptedCount}
+          </p>
+        </div>
+
+        <div className="es-pr-drawer-footer">
+          <button
+            type="button"
+            className="es-pr-btn es-pr-btn--ghost"
+            onClick={onClearAll}
+            disabled={activeFilterCount === 0 && !hasRoadmapDay}
+          >
+            Xóa toàn bộ bộ lọc
+          </button>
+          <button
+            type="button"
+            className="es-pr-btn es-pr-btn--primary"
+            onClick={onClose}
+          >
+            Áp dụng ({filteredCount})
+          </button>
+        </div>
+      </aside>
+    </div>,
+    document.body,
+  );
+}
+
+interface QuestionInfoModalProps {
+  open: boolean;
+  question: Question | null;
+  subjectId: SubjectId;
+  chapterText?: string;
+  topicText?: string;
+  examsById: ReadonlyMap<string, OriginalExam>;
+  materialsById: ReadonlyMap<string, MaterialRecord>;
+  lessonsById: ReadonlyMap<string, Lesson>;
+  returnTo: string;
+  returnLabel: string;
+  onClose: () => void;
+}
+
+function QuestionInfoModal({
+  open,
+  question,
+  subjectId,
+  chapterText,
+  topicText,
+  examsById,
+  materialsById,
+  lessonsById,
+  returnTo,
+  returnLabel,
+  onClose,
+}: QuestionInfoModalProps) {
+  const titleId = useId();
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
+  const [copiedId, setCopiedId] = useState(false);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    setCopiedId(false);
+    prevFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const releaseLock = acquireBodyScrollLock();
+    const rafId = window.requestAnimationFrame(() => {
+      closeBtnRef.current?.focus();
+    });
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        onClose();
+      }
+    };
+    document.addEventListener('keydown', handleKey, true);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      document.removeEventListener('keydown', handleKey, true);
+      releaseLock();
+      prevFocusRef.current?.focus?.();
+    };
+  }, [open, onClose]);
+
+  if (!open || !question || typeof document === 'undefined') {
+    return null;
+  }
+
+  const sourceLabel =
+    SOURCE_TYPE_OPTIONS.find((item) => item.value === question.sourceType)?.label ??
+    question.sourceType;
+  const diffLabel =
+    DIFFICULTY_OPTIONS.find((item) => item.value === question.difficulty)?.label ??
+    question.difficulty;
+  const uncertain =
+    question.verificationStatus !== 'VERIFIED'
+      ? UNCERTAIN_VERIFICATION_COPY[question.verificationStatus]
+      : null;
+
+  const seenRefs = new Set<string>();
+  const sourceRefs: SourceReference[] = [];
+  for (const ref of [...question.sourceRefs, question.answerProvenance.primarySource]) {
+    if (!ref) continue;
+    const key = `${ref.materialId}:${ref.pdfPage ?? ''}:${ref.printedPage ?? ''}:${ref.originalQuestionNumber ?? ''}`;
+    if (!seenRefs.has(key)) {
+      seenRefs.add(key);
+      sourceRefs.push(ref);
+    }
+  }
+
+  const notesText = question.answerProvenance.verificationNotes.trim();
+
+  const handleCopyId = async () => {
+    try {
+      await navigator.clipboard.writeText(question.id);
+      setCopiedId(true);
+      window.setTimeout(() => setCopiedId(false), 1800);
+    } catch {
+      // Clipboard may be restricted in non-secure contexts.
+    }
+  };
+
+  return createPortal(
+    <div
+      className="es-irm-backdrop"
+      role="presentation"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        className="es-irm-dialog es-pr-info-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+      >
+        <div className="es-irm-header">
+          <div className="es-irm-title-wrap">
+            <Info size={17} aria-hidden="true" />
+            <h2 className="es-irm-title" id={titleId}>
+              Nguồn và thông tin câu hỏi
+            </h2>
+          </div>
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className="es-pr-btn es-pr-btn--ghost es-pr-btn--icon"
+            aria-label="Đóng thông tin câu hỏi"
+            onClick={onClose}
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="es-irm-body">
+          <dl className="es-pr-info-list">
+            {chapterText || topicText ? (
+              <div className="es-pr-info-row">
+                <dt>Chuyên mục</dt>
+                <dd>
+                  {chapterText}
+                  {chapterText && topicText ? ' › ' : ''}
+                  {topicText}
+                </dd>
+              </div>
+            ) : null}
+
+            <div className="es-pr-info-row">
+              <dt>Phân loại nguồn</dt>
+              <dd>{sourceLabel}</dd>
+            </div>
+
+            {question.originalExamRefs.length > 0 ? (
+              <div className="es-pr-info-row">
+                <dt>Xuất hiện trong đề</dt>
+                <dd className="es-pr-info-stack">
+                  {question.originalExamRefs.map((ref) => {
+                    const exam = examsById.get(ref.examId);
+                    const text = exam
+                      ? `${exam.semester}${exam.examCode ? ` · Mã ${exam.examCode}` : ''} · Câu ${ref.questionNumber}`
+                      : `${ref.examId} · Câu ${ref.questionNumber}`;
+                    return <span key={`${ref.examId}-${ref.questionNumber}`}>{text}</span>;
+                  })}
+                </dd>
+              </div>
+            ) : null}
+
+            <div className="es-pr-info-row">
+              <dt>Độ tin cậy đáp án</dt>
+              <dd className="es-pr-info-stack">
+                <span>
+                  <strong>{VERIFICATION_LABELS[question.verificationStatus]}</strong>
+                  {' · '}
+                  {ANSWER_BASIS_INFO_LABEL[question.answerProvenance.basis]}
+                </span>
+                {uncertain ? (
+                  <span className="es-pr-info-muted">{uncertain.summary}</span>
+                ) : null}
+                {notesText ? (
+                  <span className="es-pr-info-muted">
+                    <MathText text={notesText} inline />
+                  </span>
+                ) : null}
+              </dd>
+            </div>
+
+            {question.difficulty !== 'UNCLASSIFIED' ? (
+              <div className="es-pr-info-row">
+                <dt>Độ khó</dt>
+                <dd>{diffLabel}</dd>
+              </div>
+            ) : null}
+
+            {sourceRefs.length > 0 ? (
+              <div className="es-pr-info-row">
+                <dt>Học liệu tham chiếu</dt>
+                <dd className="es-qc-chip-row">
+                  {sourceRefs.map((ref, idx) => {
+                    const mat = materialsById.get(ref.materialId);
+                    const href = routes.subjectMaterial(subjectId, ref.materialId, {
+                      page: ref.pdfPage,
+                      returnTo,
+                      returnLabel,
+                    });
+                    return (
+                      <SourceLinkChip
+                        key={`${ref.materialId}-${idx}`}
+                        subjectId={subjectId}
+                        materialId={ref.materialId}
+                        title={mat?.displayTitle ?? ref.materialId}
+                        page={ref.pdfPage}
+                        printedPage={ref.printedPage}
+                        questionNumber={ref.originalQuestionNumber}
+                        section={ref.section}
+                        returnTo={returnTo}
+                        returnLabel={returnLabel}
+                        to={href}
+                        size="sm"
+                      />
+                    );
+                  })}
+                </dd>
+              </div>
+            ) : null}
+
+            {question.relatedLessonIds.length > 0 ? (
+              <div className="es-pr-info-row">
+                <dt>Bài học liên quan</dt>
+                <dd className="es-qc-chip-row">
+                  {question.relatedLessonIds.map((lessonId) => {
+                    const lesson = lessonsById.get(lessonId);
+                    const title = lesson
+                      ? stripSubjectPrefix(lesson.title, subjectId)
+                      : lessonId;
+                    return (
+                      <Link
+                        key={lessonId}
+                        className="es-qc-lesson-link"
+                        to={routes.subjectLesson(subjectId, lessonId)}
+                        onClick={onClose}
+                      >
+                        <BookOpen size={13} aria-hidden="true" />
+                        <span>{title}</span>
+                      </Link>
+                    );
+                  })}
+                </dd>
+              </div>
+            ) : null}
+
+            <div className="es-pr-info-row">
+              <dt>Mã câu hỏi</dt>
+              <dd className="es-pr-info-id-row">
+                <code className="es-irm-code">{question.id}</code>
+                <button
+                  type="button"
+                  className="es-pr-btn es-pr-btn--ghost es-pr-btn--sm"
+                  onClick={() => void handleCopyId()}
+                >
+                  {copiedId ? (
+                    <Check size={13} aria-hidden="true" />
+                  ) : (
+                    <Copy size={13} aria-hidden="true" />
+                  )}
+                  <span>{copiedId ? 'Đã chép' : 'Chép mã'}</span>
+                </button>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+export function PracticePage() {
+  const { subjectId: rawSubjectId } = useParams<{ subjectId: string }>();
+  const subjectId = parseSubjectId(rawSubjectId);
+  const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { pushToast, dataVersion, focusMode, toggleFocusMode, openShortcutsModal } =
+    useApp();
+
+  const { pack, loading: packLoading, error: packError, retry: retryPack } =
+    useSubjectPack(subjectId);
+
   const scratchpadId = useId();
+  const moreMenuRef = useRef<HTMLDivElement | null>(null);
+  const moreTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   // Per-subject Dexie records
   const [hydratedSubjectId, setHydratedSubjectId] = useState<SubjectId | null>(null);
@@ -749,7 +1636,6 @@ export function PracticePage() {
   const [filters, setFilters] = useState<PracticeFilterState>(DEFAULT_FILTERS);
   const [roadmapDay, setRoadmapDay] = useState<string | null>(null);
   const [activeQuestionId, setActiveQuestionId] = useState<string | null>(null);
-  const [advancedOpen, setAdvancedOpen] = useState(false);
   const [shuffleOptions, setShuffleOptions] = useState(false);
   const [sessionRestoreBanner, setSessionRestoreBanner] = useState(false);
 
@@ -766,7 +1652,10 @@ export function PracticePage() {
     Record<string, CollapsiblePanelMode>
   >({});
 
-  // Overlays
+  // Overlays & Menus
+  const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
+  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const [infoModalOpen, setInfoModalOpen] = useState(false);
   const [jumpDrawerOpen, setJumpDrawerOpen] = useState(false);
   const [reportModalOpen, setReportModalOpen] = useState(false);
   const [confirmHint3Open, setConfirmHint3Open] = useState(false);
@@ -811,7 +1700,9 @@ export function PracticePage() {
     setFilters(DEFAULT_FILTERS);
     setRoadmapDay(null);
     setActiveQuestionId(null);
-    setAdvancedOpen(false);
+    setFilterDrawerOpen(false);
+    setMoreMenuOpen(false);
+    setInfoModalOpen(false);
     setShuffleOptions(false);
     setSessionRestoreBanner(false);
     setGradeByQ({});
@@ -959,9 +1850,6 @@ export function PracticePage() {
         initialFilters = parsed.filters;
         initialActiveId = parsed.targetQuestionId;
         initialRoadmapDay = parsed.roadmapDay;
-        if (countAdvancedFilters(initialFilters) > 0) {
-          setAdvancedOpen(true);
-        }
       } else if (sessionRow && sessionRow.subjectId === subjectId) {
         const restoredFilters = restoreFiltersFromRecord(sessionRow.filters);
         const hasMeaningfulRestore =
@@ -976,9 +1864,6 @@ export function PracticePage() {
         setSessionStartedAt(sessionRow.startedAt);
         if (hasMeaningfulRestore) {
           restored = true;
-        }
-        if (countAdvancedFilters(restoredFilters) > 0) {
-          setAdvancedOpen(true);
         }
       }
 
@@ -1100,9 +1985,6 @@ export function PracticePage() {
     setFilters(parsed.filters);
     setRoadmapDay(parsed.roadmapDay);
     setActiveQuestionId(parsed.targetQuestionId);
-    if (countAdvancedFilters(parsed.filters) > 0) {
-      setAdvancedOpen(true);
-    }
   }, [isHydrated, subjectId, currentSearchStr, packLookups.questionIdSet]);
 
   // Persist active practice session in Dexie (debounced slightly)
@@ -1223,8 +2105,8 @@ export function PracticePage() {
     : 'expanded';
 
   const activeScratchpadMode: CollapsiblePanelMode = activeQuestion
-    ? (scratchpadModeByQ[activeQuestion.id] ?? 'collapsed')
-    : 'collapsed';
+    ? (scratchpadModeByQ[activeQuestion.id] ?? 'closed')
+    : 'closed';
 
   // Detect stale answer contract (`REG-013`)
   const activeStaleness = useMemo(() => {
@@ -1275,7 +2157,63 @@ export function PracticePage() {
   }, [filteredQuestions, progressByQ]);
 
   const activeFilterCount = useMemo(() => countActiveFilters(filters), [filters]);
-  const advancedFilterCount = useMemo(() => countAdvancedFilters(filters), [filters]);
+  const isWideQuestion = useMemo(
+    () => isWideReadingQuestion(activeQuestion, activeSharedContext),
+    [activeQuestion, activeSharedContext],
+  );
+
+  // Close overflow menu on outside pointer press or Escape / arrow keys
+  useEffect(() => {
+    if (!moreMenuOpen) return undefined;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (moreMenuRef.current && !moreMenuRef.current.contains(e.target as Node)) {
+        setMoreMenuOpen(false);
+      }
+    };
+    const handleMenuKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        setMoreMenuOpen(false);
+        moreTriggerRef.current?.focus();
+        return;
+      }
+      if (
+        (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') &&
+        moreMenuRef.current
+      ) {
+        const items = Array.from(
+          moreMenuRef.current.querySelectorAll<HTMLButtonElement>(
+            '[role="menuitem"]:not([disabled]), [role="menuitemcheckbox"]:not([disabled])',
+          ),
+        );
+        if (items.length === 0) return;
+        e.preventDefault();
+        const cur = items.indexOf(document.activeElement as HTMLButtonElement);
+        let nextIdx = 0;
+        if (e.key === 'ArrowDown') nextIdx = cur >= 0 ? (cur + 1) % items.length : 0;
+        else if (e.key === 'ArrowUp')
+          nextIdx = cur >= 0 ? (cur - 1 + items.length) % items.length : items.length - 1;
+        else if (e.key === 'End') nextIdx = items.length - 1;
+        items[nextIdx]?.focus();
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleMenuKey, true);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleMenuKey, true);
+    };
+  }, [moreMenuOpen]);
+
+  const handleToggleScratchpad = useCallback(() => {
+    if (!activeQuestion) return;
+    const qId = activeQuestion.id;
+    setScratchpadModeByQ((prev) => ({
+      ...prev,
+      [qId]: (prev[qId] ?? 'closed') === 'closed' ? 'expanded' : 'closed',
+    }));
+  }, [activeQuestion]);
 
   // ---- Navigation & Filter Actions ----
   const handleSelectQuestion = useCallback(
@@ -1703,7 +2641,15 @@ export function PracticePage() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.defaultPrevented) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (reportModalOpen || jumpDrawerOpen || confirmHint3Open) return;
+      if (
+        reportModalOpen ||
+        jumpDrawerOpen ||
+        filterDrawerOpen ||
+        infoModalOpen ||
+        confirmHint3Open
+      ) {
+        return;
+      }
       const bodyLockCount =
         Number.parseInt(document.body.dataset.esScrollLocks ?? '0', 10) || 0;
       if (bodyLockCount > 0) return;
@@ -1735,6 +2681,14 @@ export function PracticePage() {
       if (upper === 'B') {
         e.preventDefault();
         void handleToggleBookmark();
+        return;
+      }
+
+      // Z = toggle focus mode
+      if (upper === 'Z') {
+        e.preventDefault();
+        setMoreMenuOpen(false);
+        toggleFocusMode();
         return;
       }
 
@@ -1786,6 +2740,8 @@ export function PracticePage() {
     activeHintsSorted.length,
     reportModalOpen,
     jumpDrawerOpen,
+    filterDrawerOpen,
+    infoModalOpen,
     confirmHint3Open,
     handlePrev,
     handleNext,
@@ -1793,21 +2749,24 @@ export function PracticePage() {
     handleToggleBookmark,
     handleCheckAnswer,
     handleChangeSelection,
+    toggleFocusMode,
   ]);
 
   // ---- Invalid Subject Route ----
   if (!subjectId) {
     return (
       <div className="es-pr-page">
-        <EmptyState
-          title="Không tìm thấy học phần"
-          description="Mã học phần không hợp lệ. Exam Studio v1.0.0 hỗ trợ IT3190, IT3180 và IT3120."
-          action={
-            <Link className="es-pr-btn es-pr-btn--primary" to={routes.home()}>
-              Về trang chủ
-            </Link>
-          }
-        />
+        <div className="es-pr-column">
+          <EmptyState
+            title="Không tìm thấy học phần"
+            description="Mã học phần không hợp lệ. Exam Studio hỗ trợ IT3190, IT3180 và IT3120."
+            action={
+              <Link className="es-pr-btn es-pr-btn--primary" to={routes.home()}>
+                Về trang chủ
+              </Link>
+            }
+          />
+        </div>
       </div>
     );
   }
@@ -1817,13 +2776,10 @@ export function PracticePage() {
   if (packLoading || (pack && !isHydrated && dbLoading)) {
     return (
       <div className="es-pr-page">
-        <div className="es-pr-topbar">
-          <div className="es-pr-heading-group">
-            <h1 className="es-pr-title">Luyện trắc nghiệm · {subjectMeta.courseCode}</h1>
-            <p className="es-pr-subtitle">Đang tải ngân hàng câu hỏi và khôi phục tiến độ cục bộ...</p>
-          </div>
+        <div className="es-pr-column">
+          <h1 className="sr-only">Luyện trắc nghiệm · {subjectMeta.courseCode}</h1>
+          <LoadingSkeleton variant="question" label="Đang tải câu hỏi luyện tập…" />
         </div>
-        <LoadingSkeleton variant="question" label="Đang tải câu hỏi luyện tập" />
       </div>
     );
   }
@@ -1831,30 +2787,27 @@ export function PracticePage() {
   if (packError || !pack) {
     return (
       <div className="es-pr-page">
-        <div className="es-pr-topbar">
-          <div className="es-pr-heading-group">
-            <h1 className="es-pr-title">Luyện trắc nghiệm · {subjectMeta.courseCode}</h1>
-            <p className="es-pr-subtitle">{subjectMeta.nameVi}</p>
-          </div>
+        <div className="es-pr-column">
+          <h1 className="sr-only">Luyện trắc nghiệm · {subjectMeta.courseCode}</h1>
+          <EmptyState
+            icon={<AlertTriangle size={28} aria-hidden="true" />}
+            title="Chưa thể tải gói câu hỏi"
+            description={
+              packError ??
+              `Gói dữ liệu cho ${subjectMeta.courseCode} chưa sẵn sàng hoặc đang được biên soạn.`
+            }
+            action={
+              <button type="button" className="es-pr-btn es-pr-btn--primary" onClick={retryPack}>
+                Thử tải lại
+              </button>
+            }
+            secondaryAction={
+              <Link className="es-pr-btn" to={routes.subjectOverview(subjectId)}>
+                Về tổng quan môn
+              </Link>
+            }
+          />
         </div>
-        <EmptyState
-          icon={<AlertTriangle size={28} aria-hidden="true" />}
-          title="Chưa thể tải gói câu hỏi"
-          description={
-            packError ??
-            `Gói dữ liệu cho ${subjectMeta.courseCode} chưa sẵn sàng hoặc đang được biên soạn.`
-          }
-          action={
-            <button type="button" className="es-pr-btn es-pr-btn--primary" onClick={retryPack}>
-              Thử tải lại
-            </button>
-          }
-          secondaryAction={
-            <Link className="es-pr-btn" to={routes.subjectOverview(subjectId)}>
-              Về tổng quan môn
-            </Link>
-          }
-        />
       </div>
     );
   }
@@ -1877,514 +2830,288 @@ export function PracticePage() {
 
   const activeSelectedIds = activeDraft?.selectedOptionIds ?? [];
   const hasReveal = Boolean(activeGrade || activeShowSolution);
+  const hasSavedScratchpad = Boolean(activeDraft?.scratchpad.trim());
+  const activeChapterHeading = activeChapter
+    ? formatChapterHeading(activeChapter.code, activeChapter.title, subjectId)
+    : undefined;
+  const activeTopicTitle = activeTopic
+    ? stripSubjectPrefix(activeTopic.title, subjectId)
+    : undefined;
 
-  return (
-    <div className="es-pr-page" data-subject-scope={subjectId}>
-      {/* Top Heading Bar */}
-      <header className="es-pr-topbar">
-        <div className="es-pr-heading-group">
-          <h1 className="es-pr-title">Luyện trắc nghiệm · {subjectMeta.courseCode}</h1>
-          <p className="es-pr-subtitle">
-            {subjectMeta.nameVi} — tự động lưu nháp cục bộ, chấm điểm trung thực theo 4 mức xác minh.
-          </p>
-        </div>
+  const activeFilterChips: Array<{ key: string; label: string; onRemove: () => void }> = [];
+  if (filters.sourceType) {
+    const label =
+      QUICK_SOURCE_CHIPS.find((item) => item.value === filters.sourceType)?.label ??
+      filters.sourceType;
+    activeFilterChips.push({
+      key: 'sourceType',
+      label,
+      onRemove: () => setFilters((prev) => ({ ...prev, sourceType: '' })),
+    });
+  }
+  if (filters.chapterId) {
+    const ch = packLookups.chaptersById.get(filters.chapterId);
+    activeFilterChips.push({
+      key: 'chapterId',
+      label: ch ? formatChapterHeading(ch.code, ch.title, subjectId) : filters.chapterId,
+      onRemove: () => {
+        setRoadmapDay(null);
+        setFilters((prev) => ({ ...prev, chapterId: '', topicId: '' }));
+      },
+    });
+  }
+  if (filters.topicId) {
+    const tp = packLookups.topicsById.get(filters.topicId);
+    activeFilterChips.push({
+      key: 'topicId',
+      label: tp ? stripSubjectPrefix(tp.title, subjectId) : filters.topicId,
+      onRemove: () => setFilters((prev) => ({ ...prev, topicId: '' })),
+    });
+  }
+  if (filters.progressFilter !== 'ALL') {
+    const label =
+      PROGRESS_OPTIONS.find((item) => item.value === filters.progressFilter)?.label ??
+      filters.progressFilter;
+    activeFilterChips.push({
+      key: 'progressFilter',
+      label,
+      onRemove: () => setFilters((prev) => ({ ...prev, progressFilter: 'ALL' })),
+    });
+  }
+  if (filters.verificationStatus) {
+    activeFilterChips.push({
+      key: 'verificationStatus',
+      label: VERIFICATION_LABELS[filters.verificationStatus],
+      onRemove: () => setFilters((prev) => ({ ...prev, verificationStatus: '' })),
+    });
+  }
+  if (filters.examId) {
+    const ex = packLookups.examsById.get(filters.examId);
+    activeFilterChips.push({
+      key: 'examId',
+      label: ex ? `${ex.semester} · ${stripSubjectPrefix(ex.title, subjectId)}` : filters.examId,
+      onRemove: () => {
+        setRoadmapDay(null);
+        setFilters((prev) => ({ ...prev, examId: '' }));
+      },
+    });
+  }
+  if (filters.semester) {
+    activeFilterChips.push({
+      key: 'semester',
+      label: `HK ${filters.semester}`,
+      onRemove: () => setFilters((prev) => ({ ...prev, semester: '' })),
+    });
+  }
+  if (filters.questionType) {
+    const label =
+      QUESTION_TYPE_OPTIONS.find((item) => item.value === filters.questionType)?.label ??
+      filters.questionType;
+    activeFilterChips.push({
+      key: 'questionType',
+      label,
+      onRemove: () => setFilters((prev) => ({ ...prev, questionType: '' })),
+    });
+  }
+  if (filters.difficulty) {
+    const label =
+      DIFFICULTY_OPTIONS.find((item) => item.value === filters.difficulty)?.label ??
+      filters.difficulty;
+    activeFilterChips.push({
+      key: 'difficulty',
+      label,
+      onRemove: () => setFilters((prev) => ({ ...prev, difficulty: '' })),
+    });
+  }
+  if (filters.hasFigureOnly) {
+    activeFilterChips.push({
+      key: 'hasFigureOnly',
+      label: 'Có hình / sơ đồ',
+      onRemove: () => setFilters((prev) => ({ ...prev, hasFigureOnly: false })),
+    });
+  }
+  if (filters.hasFormulaOnly) {
+    activeFilterChips.push({
+      key: 'hasFormulaOnly',
+      label: 'Có công thức toán',
+      onRemove: () => setFilters((prev) => ({ ...prev, hasFormulaOnly: false })),
+    });
+  }
+  if (filters.searchQuery.trim()) {
+    const trimmed = filters.searchQuery.trim();
+    activeFilterChips.push({
+      key: 'searchQuery',
+      label: `“${trimmed.length > 26 ? `${trimmed.slice(0, 25)}…` : trimmed}”`,
+      onRemove: () => setFilters((prev) => ({ ...prev, searchQuery: '' })),
+    });
+  }
 
-        <div className="es-pr-topbar-actions">
-          <button
-            type="button"
-            className={`es-pr-btn ${shuffleOptions ? 'es-pr-btn--tint' : ''}`}
-            aria-pressed={shuffleOptions}
-            onClick={() => setShuffleOptions((prev) => !prev)}
-            title="Xáo thứ tự phương án A–D tất định theo mã câu (tự bỏ qua câu cấm xáo trộn)"
-          >
-            <Shuffle size={15} aria-hidden="true" />
-            <span>{shuffleOptions ? 'Đang xáo A–D' : 'Xáo thứ tự A–D'}</span>
-          </button>
+  const columnClassName = `es-pr-column ${isWideQuestion ? 'es-pr-column--wide' : ''}`;
+  const isLastQuestion = activeIndex >= filteredQuestions.length - 1;
+  const promoteNextAction = hasReveal && !isLastQuestion;
 
-          <button
-            type="button"
-            className="es-pr-btn"
-            onClick={() => setJumpDrawerOpen(true)}
-            disabled={filteredQuestions.length === 0}
-          >
-            <LayoutGrid size={15} aria-hidden="true" />
-            <span>Bảng câu hỏi ({filteredQuestions.length})</span>
-          </button>
-        </div>
-      </header>
+  const hintAccessibleLabel = nextHint
+    ? `Gợi ý tiếp theo (${revealedHints.length}/${activeHintsSorted.length})`
+    : `Xem gợi ý (${activeHintsSorted.length}/${activeHintsSorted.length})`;
 
-      {/* Roadmap Day Scope Banner (FP-054 / REG-011) */}
-      {roadmapDay ? (
-        <div
-          className="es-pr-banner es-pr-banner--roadmap"
-          role="status"
-          data-roadmap-day={roadmapDay}
+  const practiceActionRow = activeQuestion ? (
+    <div className="es-pr-actions" role="toolbar" aria-label="Thao tác luyện tập">
+      <div className="es-pr-actions-group">
+        <button
+          type="button"
+          className="es-pr-btn es-pr-btn--nav"
+          aria-label="Câu trước"
+          onClick={handlePrev}
+          disabled={activeIndex <= 0}
+          title="Câu trước (←)"
         >
-          <span className="es-pr-banner-text">
-            <CalendarDays size={15} aria-hidden="true" />
+          <ChevronLeft size={16} aria-hidden="true" />
+          <span className="es-pr-btn-label-full">Câu trước</span>
+        </button>
+
+        {activeHintsSorted.length > 0 ? (
+          <button
+            type="button"
+            className="es-pr-btn es-pr-btn--hint"
+            aria-label={hintAccessibleLabel}
+            onClick={handleRequestNextHint}
+            title="Mở gợi ý tiếp theo (phím H)"
+          >
+            <Lightbulb size={15} aria-hidden="true" />
             <span>
-              Đang luyện theo Lộ trình — <strong>Ngày {roadmapDay}</strong>
-              {filters.chapterId && packLookups.chaptersById.get(filters.chapterId)
-                ? ` · ${packLookups.chaptersById.get(filters.chapterId)?.title}`
-                : ''}
-              {filters.topicId && packLookups.topicsById.get(filters.topicId)
-                ? ` › ${packLookups.topicsById.get(filters.topicId)?.title}`
-                : ''}
+              Gợi ý ({revealedHints.length}/{activeHintsSorted.length})
             </span>
+          </button>
+        ) : null}
+      </div>
+
+      <div className="es-pr-actions-group es-pr-actions-group--end">
+        <button
+          type="button"
+          className={`es-pr-btn ${promoteNextAction ? 'es-pr-btn--primary' : ''}`}
+          aria-label="Câu tiếp"
+          onClick={handleNext}
+          disabled={isLastQuestion}
+          title="Câu tiếp (→)"
+        >
+          <span>Câu tiếp</span>
+          <ChevronRight size={16} aria-hidden="true" />
+        </button>
+
+        <button
+          type="button"
+          className={`es-pr-btn ${!promoteNextAction ? 'es-pr-btn--primary' : ''}`}
+          aria-label="Kiểm tra đáp án"
+          onClick={() => void handleCheckAnswer()}
+          disabled={activeSelectedIds.length === 0 || Boolean(activeGrade)}
+          title="Kiểm tra đáp án (phím Enter)"
+        >
+          <CheckCircle2 size={15} aria-hidden="true" />
+          <span className="es-pr-btn-label-full">Kiểm tra đáp án</span>
+          <span className="es-pr-btn-label-short" aria-hidden="true">
+            Kiểm tra
           </span>
-          <span className="es-pr-banner-actions">
-            <Link
-              className="es-pr-btn es-pr-btn--sm es-pr-banner-link"
-              to={routes.subjectRoadmap(subjectId)}
-            >
-              <ArrowLeft size={13} aria-hidden="true" />
-              <span>Quay về Lộ trình</span>
-            </Link>
-            <button
-              type="button"
-              className="es-pr-btn es-pr-btn--ghost es-pr-btn--sm"
-              aria-label={`Xóa phạm vi Lộ trình Ngày ${roadmapDay}`}
-              title="Bỏ nhãn ngày lộ trình khỏi URL (giữ nguyên bộ lọc và câu hiện tại)"
-              onClick={handleDismissRoadmapScope}
-            >
-              <X size={14} aria-hidden="true" />
-            </button>
-          </span>
-        </div>
-      ) : null}
+        </button>
+      </div>
+    </div>
+  ) : null;
 
-      {/* Session Restored Banner */}
-      {sessionRestoreBanner ? (
-        <div className="es-pr-banner" role="status">
-          <span className="es-pr-banner-text">
-            <Sparkles size={15} aria-hidden="true" />
-            <span>
-              Đã khôi phục phiên luyện tập trước đó ({subjectMeta.courseCode}).
-            </span>
-          </span>
-          <span className="es-pr-banner-actions">
-            <button
-              type="button"
-              className="es-pr-btn es-pr-btn--sm"
-              onClick={handleResetSession}
-            >
-              Bắt đầu lại
-            </button>
-            <button
-              type="button"
-              className="es-pr-btn es-pr-btn--ghost es-pr-btn--sm"
-              aria-label="Đóng thông báo khôi phục phiên"
-              onClick={() => setSessionRestoreBanner(false)}
-            >
-              <X size={14} aria-hidden="true" />
-            </button>
-          </span>
-        </div>
-      ) : null}
-
-      {/* Multi-Facet Collapsible Filter Bar */}
-      <section className="es-pr-filters" aria-label="Bộ lọc câu hỏi luyện tập">
-        <div className="es-pr-quick-row">
-          <div className="es-pr-pills" role="group" aria-label="Lọc nhanh theo nguồn">
-            <button
-              type="button"
-              className={`es-pr-pill ${filters.sourceType === '' ? 'is-active' : ''}`}
-              aria-pressed={filters.sourceType === ''}
-              onClick={() => setFilters((prev) => ({ ...prev, sourceType: '' }))}
-            >
-              <span>Tất cả</span>
-              <span className="es-pr-pill-count">
-                {facetCounts
-                  ? Object.values(facetCounts.bySourceType).reduce((a, b) => a + b, 0)
-                  : totalBankCount}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              className={`es-pr-pill ${filters.sourceType === 'ORIGINAL_FINAL_EXAM' ? 'is-active' : ''}`}
-              aria-pressed={filters.sourceType === 'ORIGINAL_FINAL_EXAM'}
-              onClick={() =>
-                setFilters((prev) => ({
-                  ...prev,
-                  sourceType:
-                    prev.sourceType === 'ORIGINAL_FINAL_EXAM' ? '' : 'ORIGINAL_FINAL_EXAM',
-                }))
-              }
-            >
-              <span>Đề thi thật</span>
-              <span className="es-pr-pill-count">
-                {facetCounts?.bySourceType.ORIGINAL_FINAL_EXAM ?? 0}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              className={`es-pr-pill ${filters.sourceType === 'ORIGINAL_QUIZ' ? 'is-active' : ''}`}
-              aria-pressed={filters.sourceType === 'ORIGINAL_QUIZ'}
-              onClick={() =>
-                setFilters((prev) => ({
-                  ...prev,
-                  sourceType: prev.sourceType === 'ORIGINAL_QUIZ' ? '' : 'ORIGINAL_QUIZ',
-                }))
-              }
-            >
-              <span>Quiz LMS</span>
-              <span className="es-pr-pill-count">
-                {facetCounts?.bySourceType.ORIGINAL_QUIZ ?? 0}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              className={`es-pr-pill ${filters.sourceType === 'GENERATED_PRACTICE' ? 'is-active' : ''}`}
-              aria-pressed={filters.sourceType === 'GENERATED_PRACTICE'}
-              onClick={() =>
-                setFilters((prev) => ({
-                  ...prev,
-                  sourceType:
-                    prev.sourceType === 'GENERATED_PRACTICE' ? '' : 'GENERATED_PRACTICE',
-                }))
-              }
-            >
-              <span>Tự biên soạn</span>
-              <span className="es-pr-pill-count">
-                {facetCounts?.bySourceType.GENERATED_PRACTICE ?? 0}
-              </span>
-            </button>
-          </div>
-
-          <div className="es-pr-search-group">
-            <div className="es-pr-search-box">
-              <Search size={15} className="es-pr-search-icon" aria-hidden="true" />
-              <label htmlFor={searchInputId} className="sr-only">
-                Tìm kiếm câu hỏi (hỗ trợ không dấu tiếng Việt)
-              </label>
-              <input
-                id={searchInputId}
-                type="search"
-                className="es-pr-search-input"
-                value={filters.searchQuery}
-                onChange={(e) =>
-                  setFilters((prev) => ({ ...prev, searchQuery: e.target.value }))
+  const practiceAboveFeedback =
+    activeQuestion &&
+    ((revealedHints.length > 0 && activeHintPanelMode !== 'closed') ||
+      (revealedHints.length > 0 && activeHintPanelMode === 'closed') ||
+      (hasReveal && activeExplPanelMode === 'closed')) ? (
+      <>
+        {(revealedHints.length > 0 && activeHintPanelMode === 'closed') ||
+        (hasReveal && activeExplPanelMode === 'closed') ? (
+          <div className="es-pr-reopen-bar">
+            {revealedHints.length > 0 && activeHintPanelMode === 'closed' ? (
+              <CollapsiblePanelReopenButton
+                label={`Mở lại gợi ý (${revealedHints.length}/${activeHintsSorted.length})`}
+                onReopen={() =>
+                  setHintPanelModeByQ((prev) => ({
+                    ...prev,
+                    [activeQuestion.id]: 'expanded',
+                  }))
                 }
-                placeholder="Tìm từ khóa, thẻ, mã câu..."
               />
-              {filters.searchQuery ? (
-                <button
-                  type="button"
-                  className="es-pr-search-clear"
-                  aria-label="Xóa từ khóa tìm kiếm"
-                  onClick={() => setFilters((prev) => ({ ...prev, searchQuery: '' }))}
-                >
-                  <X size={14} aria-hidden="true" />
-                </button>
-              ) : null}
-            </div>
-
-            <button
-              type="button"
-              className={`es-pr-btn es-pr-btn--sm ${advancedOpen ? 'es-pr-btn--tint' : ''}`}
-              aria-expanded={advancedOpen}
-              onClick={() => setAdvancedOpen((prev) => !prev)}
-            >
-              <SlidersHorizontal size={14} aria-hidden="true" />
-              <span>Bộ lọc</span>
-              {advancedFilterCount > 0 ? (
-                <span className="es-pr-filter-badge">{advancedFilterCount}</span>
-              ) : null}
-            </button>
-
-            {activeFilterCount > 0 ? (
-              <button
-                type="button"
-                className="es-pr-btn es-pr-btn--ghost es-pr-btn--sm"
-                onClick={handleClearFilters}
-              >
-                <X size={14} aria-hidden="true" />
-                <span>Xóa bộ lọc</span>
-              </button>
             ) : null}
-          </div>
-        </div>
-
-        {/* Collapsible Advanced Facets */}
-        {advancedOpen ? (
-          <div className="es-pr-facets">
-            <div className="es-pr-facet-field">
-              <label className="es-pr-facet-label" htmlFor={chapterSelectId}>
-                Chương
-              </label>
-              <select
-                id={chapterSelectId}
-                className="es-pr-select"
-                value={filters.chapterId}
-                onChange={(e) => {
-                  const nextChapter = e.target.value;
-                  setRoadmapDay(null);
-                  setFilters((prev) => {
-                    const topicStillValid =
-                      !prev.topicId ||
-                      !nextChapter ||
-                      packLookups.topicsById.get(prev.topicId)?.chapterId === nextChapter;
-                    return {
-                      ...prev,
-                      chapterId: nextChapter,
-                      topicId: topicStillValid ? prev.topicId : '',
-                    };
-                  });
-                }}
-              >
-                <option value="">Tất cả chương</option>
-                {pack.chapters.map((ch) => (
-                  <option key={ch.id} value={ch.id}>
-                    {ch.code ? `${ch.code} · ` : ''}
-                    {ch.title} ({facetCounts?.byChapter[ch.id] ?? 0})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="es-pr-facet-field">
-              <label className="es-pr-facet-label" htmlFor={topicSelectId}>
-                Chủ đề
-              </label>
-              <select
-                id={topicSelectId}
-                className="es-pr-select"
-                value={filters.topicId}
-                onChange={(e) =>
-                  setFilters((prev) => ({ ...prev, topicId: e.target.value }))
-                }
-              >
-                <option value="">Tất cả chủ đề</option>
-                {availableTopics.map((tp) => (
-                  <option key={tp.id} value={tp.id}>
-                    {tp.title} ({facetCounts?.byTopic[tp.id] ?? 0})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="es-pr-facet-field">
-              <label className="es-pr-facet-label" htmlFor={progressSelectId}>
-                Trạng thái làm bài
-              </label>
-              <select
-                id={progressSelectId}
-                className="es-pr-select"
-                value={filters.progressFilter}
-                onChange={(e) =>
-                  setFilters((prev) => ({
+            {hasReveal && activeExplPanelMode === 'closed' ? (
+              <CollapsiblePanelReopenButton
+                label="Mở lại lời giải & nguồn đối chiếu"
+                onReopen={() =>
+                  setExplanationPanelModeByQ((prev) => ({
                     ...prev,
-                    progressFilter: e.target.value as PracticeProgressFilter,
+                    [activeQuestion.id]: 'expanded',
                   }))
                 }
-              >
-                {PROGRESS_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label} ({facetCounts?.byProgress[opt.value] ?? 0})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="es-pr-facet-field">
-              <label className="es-pr-facet-label" htmlFor={verificationSelectId}>
-                Mức độ xác minh đáp án
-              </label>
-              <select
-                id={verificationSelectId}
-                className="es-pr-select"
-                value={filters.verificationStatus}
-                onChange={(e) =>
-                  setFilters((prev) => ({
-                    ...prev,
-                    verificationStatus: e.target.value as VerificationStatus | '',
-                  }))
-                }
-              >
-                <option value="">Tất cả mức xác minh</option>
-                {VERIFICATION_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label} ({facetCounts?.byVerificationStatus[opt.value] ?? 0})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="es-pr-facet-field">
-              <label className="es-pr-facet-label" htmlFor={sourceSelectId}>
-                Nguồn chi tiết
-              </label>
-              <select
-                id={sourceSelectId}
-                className="es-pr-select"
-                value={filters.sourceType}
-                onChange={(e) =>
-                  setFilters((prev) => ({
-                    ...prev,
-                    sourceType: e.target.value as QuestionSourceType | '',
-                  }))
-                }
-              >
-                <option value="">Tất cả nguồn</option>
-                {SOURCE_TYPE_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label} ({facetCounts?.bySourceType[opt.value] ?? 0})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="es-pr-facet-field">
-              <label className="es-pr-facet-label" htmlFor={examSelectId}>
-                Đề thi / Quiz gốc
-              </label>
-              <select
-                id={examSelectId}
-                className="es-pr-select"
-                value={filters.examId}
-                onChange={(e) => {
-                  setRoadmapDay(null);
-                  setFilters((prev) => ({ ...prev, examId: e.target.value }));
-                }}
-              >
-                <option value="">Tất cả đề gốc</option>
-                {pack.exams.map((ex) => (
-                  <option key={ex.id} value={ex.id}>
-                    {ex.semester} · {ex.title} ({facetCounts?.byExamId[ex.id] ?? 0})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {packLookups.semesters.length > 0 ? (
-              <div className="es-pr-facet-field">
-                <label className="es-pr-facet-label" htmlFor={semesterSelectId}>
-                  Học kỳ
-                </label>
-                <select
-                  id={semesterSelectId}
-                  className="es-pr-select"
-                  value={filters.semester}
-                  onChange={(e) =>
-                    setFilters((prev) => ({ ...prev, semester: e.target.value }))
-                  }
-                >
-                  <option value="">Tất cả học kỳ</option>
-                  {packLookups.semesters.map((sem) => (
-                    <option key={sem} value={sem}>
-                      {sem} ({facetCounts?.bySemester[sem] ?? 0})
-                    </option>
-                  ))}
-                </select>
-              </div>
+              />
             ) : null}
-
-            <div className="es-pr-facet-field">
-              <label className="es-pr-facet-label" htmlFor={typeSelectId}>
-                Dạng câu hỏi
-              </label>
-              <select
-                id={typeSelectId}
-                className="es-pr-select"
-                value={filters.questionType}
-                onChange={(e) =>
-                  setFilters((prev) => ({
-                    ...prev,
-                    questionType: e.target.value as QuestionType | '',
-                  }))
-                }
-              >
-                <option value="">Tất cả dạng</option>
-                {QUESTION_TYPE_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label} ({facetCounts?.byQuestionType[opt.value] ?? 0})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="es-pr-facet-field">
-              <label className="es-pr-facet-label" htmlFor={difficultySelectId}>
-                Độ khó
-              </label>
-              <select
-                id={difficultySelectId}
-                className="es-pr-select"
-                value={filters.difficulty}
-                onChange={(e) =>
-                  setFilters((prev) => ({
-                    ...prev,
-                    difficulty: e.target.value as Difficulty | '',
-                  }))
-                }
-              >
-                <option value="">Tất cả mức độ</option>
-                {DIFFICULTY_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label} ({facetCounts?.byDifficulty[opt.value] ?? 0})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="es-pr-facet-field es-pr-facet-field--wide">
-              <span className="es-pr-facet-label">Thuộc tính nội dung</span>
-              <div className="es-pr-pills">
-                <button
-                  type="button"
-                  className={`es-pr-pill ${filters.hasFigureOnly ? 'is-active' : ''}`}
-                  aria-pressed={filters.hasFigureOnly}
-                  onClick={() =>
-                    setFilters((prev) => ({
-                      ...prev,
-                      hasFigureOnly: !prev.hasFigureOnly,
-                    }))
-                  }
-                >
-                  <span>Có hình / UML</span>
-                  <span className="es-pr-pill-count">{facetCounts?.withFigure ?? 0}</span>
-                </button>
-
-                <button
-                  type="button"
-                  className={`es-pr-pill ${filters.hasFormulaOnly ? 'is-active' : ''}`}
-                  aria-pressed={filters.hasFormulaOnly}
-                  onClick={() =>
-                    setFilters((prev) => ({
-                      ...prev,
-                      hasFormulaOnly: !prev.hasFormulaOnly,
-                    }))
-                  }
-                >
-                  <span>Có công thức toán</span>
-                  <span className="es-pr-pill-count">{facetCounts?.withFormula ?? 0}</span>
-                </button>
-              </div>
-            </div>
           </div>
         ) : null}
 
-        {/* Summary & Thin Progress Bar */}
-        <div className="es-pr-summary-strip">
-          <span>
-            Hiển thị <strong>{filteredQuestions.length}</strong> / {totalBankCount} câu hỏi
-            {activeIndex >= 0 ? ` · Đang xem câu ${activeIndex + 1}` : ''}
-          </span>
-          <div className="es-pr-summary-stats">
-            <span>
-              Đã làm: <strong>{queueStats.attempted}</strong>/{queueStats.total} ({progressPercent}%)
-            </span>
-            <span>
-              Đúng (xác minh): <strong>{queueStats.verifiedCorrect}</strong>
-            </span>
-            <span>
-              Sai (xác minh): <strong>{queueStats.verifiedWrong}</strong>
-            </span>
-          </div>
-        </div>
+        {revealedHints.length > 0 && activeHintPanelMode !== 'closed' ? (
+          <CollapsiblePanel
+            mode={activeHintPanelMode}
+            onModeChange={(next) =>
+              setHintPanelModeByQ((prev) => ({
+                ...prev,
+                [activeQuestion.id]: next,
+              }))
+            }
+            headingLevel="h2"
+            title={`Gợi ý từng bước (${revealedHints.length}/${activeHintsSorted.length})`}
+            subtitle="Mở tăng dần để tự suy luận trước khi xem đáp án"
+            icon={<Lightbulb size={16} aria-hidden="true" />}
+            tone="info"
+            collapsible
+            closable
+            collapseLabel="Thu gọn gợi ý"
+            expandLabel="Mở rộng gợi ý"
+            closeLabel="Đóng panel gợi ý"
+            headerActions={
+              nextHint ? (
+                <button
+                  type="button"
+                  className="es-pr-btn es-pr-btn--sm es-pr-btn--tint"
+                  onClick={handleRequestNextHint}
+                >
+                  Mở mức {nextHint.level}
+                </button>
+              ) : undefined
+            }
+          >
+            <ol className="es-pr-hints-list">
+              {revealedHints.map((hint) => (
+                <li key={hint.level} className="es-pr-hint-item">
+                  <div className="es-pr-hint-meta">
+                    <span className="es-pr-hint-level">Mức {hint.level}</span>
+                    <span>{hint.title}</span>
+                  </div>
+                  <MathText text={hint.content} />
+                </li>
+              ))}
+            </ol>
+          </CollapsiblePanel>
+        ) : null}
+      </>
+    ) : null;
+
+  return (
+    <div
+      className={`es-pr-page ${focusMode ? 'es-pr-page--focus' : ''}`}
+      data-subject-scope={subjectId}
+    >
+      <h1 className="sr-only">Luyện trắc nghiệm · {subjectMeta.courseCode}</h1>
+
+      {/* Slim Single-Row Practice Topbar */}
+      <header className={`es-pr-topbar ${columnClassName}`}>
+        <span className="es-pr-counter">
+          {filteredQuestions.length > 0 && activeIndex >= 0
+            ? `Câu ${activeIndex + 1} / ${filteredQuestions.length}`
+            : `0 / ${totalBankCount}`}
+        </span>
+
         <div
           className="es-pr-progress-track"
           role="progressbar"
@@ -2395,80 +3122,361 @@ export function PracticePage() {
         >
           <div className="es-pr-progress-fill" style={{ width: `${progressPercent}%` }} />
         </div>
-      </section>
 
-      {/* Main Full-Width Stage (zero shrink on 0 results — REG-005) */}
+        <div className="es-pr-topbar-actions">
+          <button
+            type="button"
+            className={`es-pr-btn es-pr-btn--sm es-pr-topbar-btn ${activeFilterCount > 0 ? 'es-pr-btn--tint' : ''}`}
+            aria-haspopup="dialog"
+            aria-expanded={filterDrawerOpen}
+            onClick={() => {
+              setMoreMenuOpen(false);
+              setFilterDrawerOpen(true);
+            }}
+          >
+            <SlidersHorizontal size={14} aria-hidden="true" />
+            <span>Bộ lọc</span>
+            {activeFilterCount > 0 ? (
+              <span className="es-pr-filter-count">({activeFilterCount})</span>
+            ) : null}
+          </button>
+
+          <div className="es-pr-menu-wrap" ref={moreMenuRef}>
+            <button
+              ref={moreTriggerRef}
+              type="button"
+              className={`es-pr-btn es-pr-btn--sm es-pr-btn--icon es-pr-topbar-btn ${moreMenuOpen ? 'es-pr-btn--tint' : ''}`}
+              aria-label="Công cụ khác"
+              aria-haspopup="menu"
+              aria-expanded={moreMenuOpen}
+              onClick={() => setMoreMenuOpen((prev) => !prev)}
+            >
+              <MoreHorizontal size={16} aria-hidden="true" />
+            </button>
+
+            {moreMenuOpen ? (
+              <div className="es-pr-menu" role="menu" aria-label="Công cụ khác">
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="es-pr-menu-item"
+                  disabled={filteredQuestions.length === 0}
+                  onClick={() => {
+                    setMoreMenuOpen(false);
+                    setJumpDrawerOpen(true);
+                  }}
+                >
+                  <LayoutGrid size={15} aria-hidden="true" />
+                  <span className="es-pr-menu-label">
+                    Bảng câu hỏi ({filteredQuestions.length})
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="es-pr-menu-item"
+                  disabled={!activeQuestion || Boolean(activeGrade)}
+                  onClick={() => {
+                    setMoreMenuOpen(false);
+                    handleToggleSolution();
+                  }}
+                >
+                  {activeShowSolution ? (
+                    <EyeOff size={15} aria-hidden="true" />
+                  ) : (
+                    <Eye size={15} aria-hidden="true" />
+                  )}
+                  <span className="es-pr-menu-label">
+                    {activeShowSolution ? 'Ẩn lời giải' : 'Xem lời giải'}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitemcheckbox"
+                  aria-checked={shuffleOptions}
+                  className="es-pr-menu-item"
+                  onClick={() => {
+                    setShuffleOptions((prev) => !prev);
+                    setMoreMenuOpen(false);
+                  }}
+                >
+                  <Shuffle size={15} aria-hidden="true" />
+                  <span className="es-pr-menu-label">Xáo thứ tự đáp án</span>
+                  {shuffleOptions ? (
+                    <Check size={14} className="es-pr-menu-check" aria-hidden="true" />
+                  ) : null}
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="es-pr-menu-item"
+                  disabled={!activeQuestion}
+                  onClick={() => {
+                    handleToggleScratchpad();
+                    setMoreMenuOpen(false);
+                  }}
+                >
+                  <NotebookPen size={15} aria-hidden="true" />
+                  <span className="es-pr-menu-label">Nháp tính tay</span>
+                  {hasSavedScratchpad ? (
+                    <span
+                      className="es-pr-menu-dot"
+                      aria-label="Đã có ghi chú nháp"
+                      title="Đã có ghi chú nháp"
+                    />
+                  ) : null}
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitemcheckbox"
+                  aria-checked={focusMode}
+                  className="es-pr-menu-item"
+                  onClick={() => {
+                    setMoreMenuOpen(false);
+                    toggleFocusMode();
+                  }}
+                >
+                  {focusMode ? (
+                    <Minimize2 size={15} aria-hidden="true" />
+                  ) : (
+                    <Maximize2 size={15} aria-hidden="true" />
+                  )}
+                  <span className="es-pr-menu-label">Chế độ tập trung</span>
+                  <kbd className="es-pr-menu-kbd">Z</kbd>
+                </button>
+
+                <div className="es-pr-menu-sep" role="separator" />
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="es-pr-menu-item"
+                  disabled={!activeQuestion}
+                  onClick={() => {
+                    setMoreMenuOpen(false);
+                    handleRetryQuestion();
+                  }}
+                >
+                  <RotateCcw size={15} aria-hidden="true" />
+                  <span className="es-pr-menu-label">Làm lại câu này</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="es-pr-menu-item"
+                  disabled={!activeQuestion}
+                  onClick={() => {
+                    setMoreMenuOpen(false);
+                    setReportModalOpen(true);
+                  }}
+                >
+                  <Flag size={15} aria-hidden="true" />
+                  <span className="es-pr-menu-label">Báo lỗi</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="es-pr-menu-item"
+                  disabled={!activeQuestion}
+                  onClick={() => {
+                    setMoreMenuOpen(false);
+                    setInfoModalOpen(true);
+                  }}
+                >
+                  <Info size={15} aria-hidden="true" />
+                  <span className="es-pr-menu-label">Nguồn & thông tin câu hỏi</span>
+                </button>
+
+                <div className="es-pr-menu-sep" role="separator" />
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="es-pr-menu-item"
+                  onClick={() => {
+                    setMoreMenuOpen(false);
+                    openShortcutsModal();
+                  }}
+                >
+                  <Keyboard size={15} aria-hidden="true" />
+                  <span className="es-pr-menu-label">Phím tắt</span>
+                  <kbd className="es-pr-menu-kbd">?</kbd>
+                </button>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </header>
+
+      {/* Active Removable Filter Chips Strip (only mounted when filters active) */}
+      {activeFilterChips.length > 0 ? (
+        <div
+          className={`es-pr-active-filters ${columnClassName}`}
+          aria-label="Bộ lọc đang áp dụng"
+        >
+          {activeFilterChips.map((chip) => (
+            <button
+              key={chip.key}
+              type="button"
+              className="es-pr-active-chip"
+              onClick={chip.onRemove}
+              aria-label={`Bỏ lọc ${chip.label}`}
+            >
+              <span className="es-pr-active-chip-text">{chip.label}</span>
+              <X size={12} aria-hidden="true" />
+            </button>
+          ))}
+          {activeFilterChips.length >= 2 ? (
+            <button
+              type="button"
+              className="es-pr-active-clear"
+              onClick={handleClearFilters}
+            >
+              Xóa hết
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+
+      {/* Roadmap Day Scope Banner (FP-054 / REG-011) */}
+      {roadmapDay ? (
+        <div
+          className={`es-pr-banner es-pr-banner--roadmap ${columnClassName}`}
+          role="status"
+          data-roadmap-day={roadmapDay}
+        >
+          <span className="es-pr-banner-text">
+            <CalendarDays size={14} aria-hidden="true" />
+            <span>
+              Lộ trình — <strong>Ngày {roadmapDay}</strong>
+              {filters.chapterId && packLookups.chaptersById.get(filters.chapterId)
+                ? ` · ${stripSubjectPrefix(packLookups.chaptersById.get(filters.chapterId)?.title ?? '', subjectId)}`
+                : ''}
+            </span>
+          </span>
+          <span className="es-pr-banner-actions">
+            <Link
+              className="es-pr-banner-action"
+              to={routes.subjectRoadmap(subjectId)}
+            >
+              <ArrowLeft size={12} aria-hidden="true" />
+              <span>Lộ trình</span>
+            </Link>
+            <button
+              type="button"
+              className="es-pr-banner-close"
+              aria-label={`Xóa phạm vi Lộ trình Ngày ${roadmapDay}`}
+              onClick={handleDismissRoadmapScope}
+            >
+              <X size={14} aria-hidden="true" />
+            </button>
+          </span>
+        </div>
+      ) : null}
+
+      {/* Ultra-Compact Single-Line Session Restore Banner */}
+      {sessionRestoreBanner ? (
+        <div className={`es-pr-banner es-pr-banner--restore ${columnClassName}`} role="status">
+          <span className="es-pr-banner-text">Đã khôi phục câu trước</span>
+          <span className="es-pr-banner-actions">
+            <button
+              type="button"
+              className="es-pr-banner-action"
+              onClick={handleResetSession}
+            >
+              Về câu đầu
+            </button>
+            <button
+              type="button"
+              className="es-pr-banner-close"
+              aria-label="Đóng thông báo khôi phục phiên"
+              onClick={() => setSessionRestoreBanner(false)}
+            >
+              <X size={14} aria-hidden="true" />
+            </button>
+          </span>
+        </div>
+      ) : null}
+
+      {/* Main Full-Width Stable Stage (`width: 100%` never shrinks on 0 matches — REG-004/005) */}
       <div className="es-pr-stage">
-        {totalBankCount === 0 ? (
-          <EmptyState
-            title={`Ngân hàng câu hỏi ${subjectMeta.courseCode} chưa có dữ liệu`}
-            description="Nội dung môn học đang được trích xuất và xác minh từ học liệu gốc."
-            action={
-              <Link className="es-pr-btn es-pr-btn--primary" to={routes.subjectLibrary(subjectId)}>
-                Mở học liệu gốc
-              </Link>
-            }
-          />
-        ) : !activeQuestion ? (
-          <EmptyState
-            icon={<Search size={28} aria-hidden="true" />}
-            title="Không có câu hỏi nào khớp bộ lọc"
-            description="Hãy nới lỏng tiêu chí lọc hoặc xóa bộ lọc để xem lại toàn bộ ngân hàng câu hỏi của môn học."
-            action={
-              <button
-                type="button"
-                className="es-pr-btn es-pr-btn--primary"
-                onClick={handleClearFilters}
-              >
-                Xóa toàn bộ bộ lọc
-              </button>
-            }
-          />
-        ) : (
-          <>
-            {/* Reusable QuestionCard */}
-            <QuestionCard
-              question={activeQuestion}
-              sharedContext={activeSharedContext}
-              mode="practice"
-              selectedOptionIds={activeSelectedIds}
-              onChangeSelection={handleChangeSelection}
-              gradeResult={activeGrade}
-              showSolution={activeShowSolution}
-              displayOptions={activeRenderedOptions}
-              optionsShuffled={activeOptionsShuffled}
-              questionNumberLabel={`Câu ${activeIndex + 1} / ${filteredQuestions.length}`}
-              chapterLabel={
-                activeChapter
-                  ? `${activeChapter.code ? `${activeChapter.code} · ` : ''}${activeChapter.title}`
-                  : undefined
+        <div className={columnClassName}>
+          {totalBankCount === 0 ? (
+            <EmptyState
+              title={`Ngân hàng câu hỏi ${subjectMeta.courseCode} chưa có dữ liệu`}
+              description="Nội dung môn học đang được trích xuất và xác minh từ học liệu gốc."
+              action={
+                <Link className="es-pr-btn es-pr-btn--primary" to={routes.subjectLibrary(subjectId)}>
+                  Mở học liệu gốc
+                </Link>
               }
-              topicLabel={activeTopic?.title}
-              materialsById={packLookups.materialsById}
-              lessonsById={packLookups.lessonsById}
-              examsById={packLookups.examsById}
-              returnTo={currentReturnTo}
-              returnLabel={currentReturnLabel}
-              isBookmarked={activeIsBookmarked}
-              staleContractNote={
-                activeStaleness
-                  ? `${activeStaleness.reasonVi} Nhấn "Làm lại câu này" để lưu trữ đáp án cũ và làm lại theo phiên bản mới.`
-                  : null
+            />
+          ) : !activeQuestion ? (
+            <EmptyState
+              icon={<Search size={28} aria-hidden="true" />}
+              title="Không có câu hỏi nào khớp bộ lọc"
+              description="Hãy nới lỏng tiêu chí lọc hoặc xóa bộ lọc để xem lại toàn bộ ngân hàng câu hỏi."
+              action={
+                <button
+                  type="button"
+                  className="es-pr-btn es-pr-btn--primary"
+                  onClick={handleClearFilters}
+                >
+                  Xóa toàn bộ bộ lọc
+                </button>
               }
-              previousCheckNote={previousCheckNote}
-              explanationPanelMode={activeExplPanelMode}
-              onExplanationPanelModeChange={(next) => {
-                setExplanationPanelModeByQ((prev) => ({
-                  ...prev,
-                  [activeQuestion.id]: next,
-                }));
-              }}
-              headerActions={
-                <>
+            />
+          ) : (
+            <>
+              {/* Calm Focused QuestionCard */}
+              <QuestionCard
+                question={activeQuestion}
+                sharedContext={activeSharedContext}
+                mode="practice"
+                compactHeader
+                collapseOptionAnalysisByDefault
+                studentClean
+                explanationHeadingLevel="h2"
+                selectedOptionIds={activeSelectedIds}
+                onChangeSelection={handleChangeSelection}
+                gradeResult={activeGrade}
+                showSolution={activeShowSolution}
+                displayOptions={activeRenderedOptions}
+                optionsShuffled={activeOptionsShuffled}
+                questionNumberLabel={`Câu ${activeIndex + 1} / ${filteredQuestions.length}`}
+                chapterLabel={activeChapterHeading}
+                topicLabel={activeTopicTitle}
+                materialsById={packLookups.materialsById}
+                lessonsById={packLookups.lessonsById}
+                examsById={packLookups.examsById}
+                returnTo={currentReturnTo}
+                returnLabel={currentReturnLabel}
+                isBookmarked={activeIsBookmarked}
+                staleContractNote={
+                  activeStaleness
+                    ? `${activeStaleness.reasonVi} Chọn "Làm lại câu này" trong menu công cụ để làm lại theo phiên bản mới.`
+                    : null
+                }
+                previousCheckNote={previousCheckNote}
+                explanationPanelMode={activeExplPanelMode}
+                onExplanationPanelModeChange={(next) => {
+                  setExplanationPanelModeByQ((prev) => ({
+                    ...prev,
+                    [activeQuestion.id]: next,
+                  }));
+                }}
+                headerActions={
                   <button
                     type="button"
-                    className={`es-pr-btn es-pr-btn--sm ${activeIsBookmarked ? 'es-pr-btn--bookmarked' : ''}`}
+                    className={`es-pr-bookmark-btn ${activeIsBookmarked ? 'is-bookmarked' : ''}`}
                     aria-pressed={activeIsBookmarked}
+                    aria-label={activeIsBookmarked ? 'Bỏ đánh dấu câu hỏi' : 'Đánh dấu ôn lại'}
                     onClick={() => void handleToggleBookmark()}
                     title="Đánh dấu ôn lại (phím B)"
                   >
@@ -2477,244 +3485,130 @@ export function PracticePage() {
                     ) : (
                       <Bookmark size={14} aria-hidden="true" />
                     )}
-                    <span>{activeIsBookmarked ? 'Đã lưu' : 'Đánh dấu'}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    className="es-pr-btn es-pr-btn--sm"
-                    onClick={handleRetryQuestion}
-                    title="Đặt lại lựa chọn và gợi ý của câu này (giữ lịch sử sổ lỗi)"
-                  >
-                    <RotateCcw size={14} aria-hidden="true" />
-                    <span>Làm lại</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    className="es-pr-btn es-pr-btn--ghost es-pr-btn--sm"
-                    onClick={() => setReportModalOpen(true)}
-                    title="Gửi báo cáo lỗi nội dung/đáp án (lưu cục bộ)"
-                  >
-                    <Flag size={14} aria-hidden="true" />
-                    <span>Báo lỗi</span>
-                  </button>
-                </>
-              }
-            />
-
-            {/* Reopen buttons when decoupled panels were closed (`REG-002`) */}
-            {(revealedHints.length > 0 && activeHintPanelMode === 'closed') ||
-            (hasReveal && activeExplPanelMode === 'closed') ? (
-              <div className="es-pr-reopen-bar">
-                {revealedHints.length > 0 && activeHintPanelMode === 'closed' ? (
-                  <CollapsiblePanelReopenButton
-                    label={`Mở lại gợi ý (${revealedHints.length}/${activeHintsSorted.length})`}
-                    onReopen={() =>
-                      setHintPanelModeByQ((prev) => ({
-                        ...prev,
-                        [activeQuestion.id]: 'expanded',
-                      }))
-                    }
-                  />
-                ) : null}
-                {hasReveal && activeExplPanelMode === 'closed' ? (
-                  <CollapsiblePanelReopenButton
-                    label="Mở lại lời giải & nguồn đối chiếu"
-                    onReopen={() =>
-                      setExplanationPanelModeByQ((prev) => ({
-                        ...prev,
-                        [activeQuestion.id]: 'expanded',
-                      }))
-                    }
-                  />
-                ) : null}
-              </div>
-            ) : null}
-
-            {/* Incremental Hints CollapsiblePanel (decoupled from revealedHintLevel — REG-002) */}
-            {revealedHints.length > 0 && activeHintPanelMode !== 'closed' ? (
-              <CollapsiblePanel
-                mode={activeHintPanelMode}
-                onModeChange={(next) =>
-                  setHintPanelModeByQ((prev) => ({
-                    ...prev,
-                    [activeQuestion.id]: next,
-                  }))
-                }
-                title={`Gợi ý từng bước (${revealedHints.length}/${activeHintsSorted.length})`}
-                subtitle="Mở tăng dần để tự suy luận trước khi xem đáp án"
-                icon={<Lightbulb size={16} aria-hidden="true" />}
-                tone="info"
-                collapsible
-                closable
-                collapseLabel="Thu gọn gợi ý"
-                expandLabel="Mở rộng gợi ý"
-                closeLabel="Đóng panel gợi ý"
-                headerActions={
-                  nextHint ? (
-                    <button
-                      type="button"
-                      className="es-pr-btn es-pr-btn--sm es-pr-btn--tint"
-                      onClick={handleRequestNextHint}
-                    >
-                      Mở mức {nextHint.level}
-                    </button>
-                  ) : undefined
-                }
-              >
-                <ol className="es-pr-hints-list">
-                  {revealedHints.map((hint) => (
-                    <li key={hint.level} className="es-pr-hint-item">
-                      <div className="es-pr-hint-meta">
-                        <span className="es-pr-hint-level">Mức {hint.level}</span>
-                        <span>{hint.title}</span>
-                      </div>
-                      <MathText text={hint.content} />
-                    </li>
-                  ))}
-                </ol>
-              </CollapsiblePanel>
-            ) : null}
-
-            {/* Optional Personal Scratchpad (saved to Dexie draft) */}
-            <CollapsiblePanel
-              mode={activeScratchpadMode === 'closed' ? 'collapsed' : activeScratchpadMode}
-              onModeChange={(next) =>
-                setScratchpadModeByQ((prev) => ({
-                  ...prev,
-                  [activeQuestion.id]: next === 'closed' ? 'collapsed' : next,
-                }))
-              }
-              title="Nháp & ghi chú tính tay"
-              subtitle={
-                activeDraft?.scratchpad.trim()
-                  ? `Đã lưu nháp (${activeDraft.scratchpad.length} ký tự)`
-                  : 'Tự động lưu cục bộ theo từng câu'
-              }
-              icon={<NotebookPen size={16} aria-hidden="true" />}
-              tone="default"
-              collapsible
-              closable={false}
-            >
-              <label htmlFor={scratchpadId} className="sr-only">
-                Nháp tính tay cho câu hỏi hiện tại
-              </label>
-              <textarea
-                id={scratchpadId}
-                className="es-pr-scratchpad"
-                value={activeDraft?.scratchpad ?? ''}
-                onChange={(e) => handleScratchpadChange(e.target.value)}
-                onBlur={flushPendingScratchpad}
-                placeholder="Ghi lại các bước tính toán, loại trừ phương án hoặc mẹo nhớ của riêng bạn..."
-              />
-              <div className="es-pr-scratchpad-foot">
-                <span>Nháp được giữ nguyên khi chuyển câu hoặc tải lại trang.</span>
-                <span>{activeDraft?.scratchpad.length ?? 0} ký tự</span>
-              </div>
-            </CollapsiblePanel>
-
-            {/* Primary Practice Action Bar */}
-            <div className="es-pr-actions" role="toolbar" aria-label="Thao tác luyện tập">
-              <div className="es-pr-actions-group">
-                <button
-                  type="button"
-                  className="es-pr-btn"
-                  onClick={handlePrev}
-                  disabled={activeIndex <= 0}
-                  title="Câu trước (←)"
-                >
-                  <ChevronLeft size={16} aria-hidden="true" />
-                  <span>Câu trước</span>
-                </button>
-                <button
-                  type="button"
-                  className="es-pr-btn"
-                  onClick={handleNext}
-                  disabled={activeIndex >= filteredQuestions.length - 1}
-                  title="Câu tiếp (→)"
-                >
-                  <span>Câu tiếp</span>
-                  <ChevronRight size={16} aria-hidden="true" />
-                </button>
-              </div>
-
-              <div className="es-pr-actions-group">
-                {activeHintsSorted.length > 0 ? (
-                  <button
-                    type="button"
-                    className="es-pr-btn"
-                    onClick={handleRequestNextHint}
-                    title="Mở gợi ý tiếp theo (phím H)"
-                  >
-                    <Lightbulb size={15} aria-hidden="true" />
-                    <span>
-                      {nextHint
-                        ? `Gợi ý tiếp theo (${revealedHints.length}/${activeHintsSorted.length})`
-                        : `Xem gợi ý (${activeHintsSorted.length}/${activeHintsSorted.length})`}
+                    <span className="es-pr-bookmark-label">
+                      {activeIsBookmarked ? 'Đã lưu' : 'Đánh dấu'}
                     </span>
                   </button>
-                ) : null}
+                }
+                actionSlot={practiceActionRow}
+                aboveFeedbackSlot={practiceAboveFeedback}
+              />
 
-                <button
-                  type="button"
-                  className="es-pr-btn"
-                  onClick={handleToggleSolution}
-                  disabled={Boolean(activeGrade)}
-                  title={
-                    activeGrade
-                      ? 'Đã hiển thị lời giải sau khi kiểm tra đáp án'
-                      : 'Xem đáp án và lời giải mà không ghi điểm sai'
+              {/* Personal Scratchpad — mounted only when opened via `⋯` overflow menu */}
+              {activeScratchpadMode !== 'closed' ? (
+                <CollapsiblePanel
+                  mode={activeScratchpadMode}
+                  onModeChange={(next) =>
+                    setScratchpadModeByQ((prev) => ({
+                      ...prev,
+                      [activeQuestion.id]: next,
+                    }))
                   }
+                  headingLevel="h2"
+                  title="Nháp tính tay"
+                  subtitle={
+                    hasSavedScratchpad
+                      ? `Đã lưu (${activeDraft?.scratchpad.length ?? 0} ký tự)`
+                      : 'Tự động lưu theo từng câu'
+                  }
+                  icon={<NotebookPen size={16} aria-hidden="true" />}
+                  tone="default"
+                  collapsible
+                  closable
+                  collapseLabel="Thu gọn nháp"
+                  expandLabel="Mở rộng nháp"
+                  closeLabel="Đóng nháp tính tay"
                 >
-                  {activeShowSolution ? (
-                    <EyeOff size={15} aria-hidden="true" />
-                  ) : (
-                    <Eye size={15} aria-hidden="true" />
-                  )}
-                  <span>{activeShowSolution ? 'Ẩn lời giải' : 'Xem lời giải'}</span>
-                </button>
-
-                <button
-                  type="button"
-                  className="es-pr-btn es-pr-btn--primary"
-                  onClick={() => void handleCheckAnswer()}
-                  disabled={activeSelectedIds.length === 0}
-                  title="Kiểm tra đáp án (phím Enter)"
-                >
-                  <CheckCircle2 size={15} aria-hidden="true" />
-                  <span>Kiểm tra đáp án</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Subtle Desktop Keyboard Shortcuts Legend */}
-            <div className="es-pr-shortcuts-bar" aria-label="Phím tắt bàn phím">
-              <span>
-                <kbd className="es-pr-kbd">A</kbd>–<kbd className="es-pr-kbd">
-                  {getDisplayOptionLetter(Math.max(1, Math.min(5, activeRenderedOptions.length - 1)))}
-                </kbd>{' '}
-                hoặc <kbd className="es-pr-kbd">1</kbd>–
-                <kbd className="es-pr-kbd">{Math.min(6, activeRenderedOptions.length)}</kbd> chọn đáp án
-              </span>
-              <span>
-                <kbd className="es-pr-kbd">Enter</kbd> kiểm tra
-              </span>
-              <span>
-                <kbd className="es-pr-kbd">←</kbd> <kbd className="es-pr-kbd">→</kbd> chuyển câu
-              </span>
-              {activeHintsSorted.length > 0 ? (
-                <span>
-                  <kbd className="es-pr-kbd">H</kbd> gợi ý
-                </span>
+                  <label htmlFor={scratchpadId} className="sr-only">
+                    Nháp tính tay cho câu hỏi hiện tại
+                  </label>
+                  <textarea
+                    id={scratchpadId}
+                    className="es-pr-scratchpad"
+                    value={activeDraft?.scratchpad ?? ''}
+                    onChange={(e) => handleScratchpadChange(e.target.value)}
+                    onBlur={flushPendingScratchpad}
+                    placeholder="Ghi lại các bước tính toán, loại trừ phương án hoặc mẹo nhớ của riêng bạn…"
+                  />
+                  <div className="es-pr-scratchpad-foot">
+                    <span>Nháp được giữ nguyên khi chuyển câu hoặc tải lại trang.</span>
+                    <span>{activeDraft?.scratchpad.length ?? 0} ký tự</span>
+                  </div>
+                </CollapsiblePanel>
               ) : null}
-              <span>
-                <kbd className="es-pr-kbd">B</kbd> đánh dấu
-              </span>
-            </div>
-          </>
-        )}
+
+              {/* Quiet Non-Interactive Desktop Keyboard Hint Line */}
+              <div className="es-pr-shortcuts-bar" aria-label="Phím tắt bàn phím">
+                <span>
+                  <kbd className="es-pr-kbd">A</kbd>–
+                  <kbd className="es-pr-kbd">
+                    {getDisplayOptionLetter(
+                      Math.max(1, Math.min(5, activeRenderedOptions.length - 1)),
+                    )}
+                  </kbd>{' '}
+                  chọn đáp án
+                </span>
+                <span>
+                  <kbd className="es-pr-kbd">Enter</kbd> kiểm tra
+                </span>
+                <span>
+                  <kbd className="es-pr-kbd">←</kbd> <kbd className="es-pr-kbd">→</kbd> chuyển câu
+                </span>
+                {activeHintsSorted.length > 0 ? (
+                  <span>
+                    <kbd className="es-pr-kbd">H</kbd> gợi ý
+                  </span>
+                ) : null}
+                <span>
+                  <kbd className="es-pr-kbd">B</kbd> đánh dấu
+                </span>
+                <span>
+                  <kbd className="es-pr-kbd">Z</kbd> tập trung
+                </span>
+              </div>
+            </>
+          )}
+        </div>
       </div>
+
+      {/* Slide-Over Filter Drawer */}
+      <FilterDrawer
+        open={filterDrawerOpen}
+        subjectId={subjectId}
+        filters={filters}
+        onChangeFilters={setFilters}
+        onClearRoadmapDay={handleDismissRoadmapScope}
+        onClearAll={handleClearFilters}
+        activeFilterCount={activeFilterCount}
+        hasRoadmapDay={Boolean(roadmapDay)}
+        totalBankCount={totalBankCount}
+        filteredCount={filteredQuestions.length}
+        attemptedCount={queueStats.attempted}
+        facetCounts={facetCounts}
+        chapters={pack.chapters}
+        availableTopics={availableTopics}
+        exams={pack.exams}
+        semesters={packLookups.semesters}
+        topicsById={packLookups.topicsById}
+        shuffleOptions={shuffleOptions}
+        onToggleShuffle={() => setShuffleOptions((prev) => !prev)}
+        onClose={() => setFilterDrawerOpen(false)}
+      />
+
+      {/* Compact Source & Question Info Dialog */}
+      <QuestionInfoModal
+        open={infoModalOpen}
+        question={activeQuestion}
+        subjectId={subjectId}
+        chapterText={activeChapterHeading}
+        topicText={activeTopicTitle}
+        examsById={packLookups.examsById}
+        materialsById={packLookups.materialsById}
+        lessonsById={packLookups.lessonsById}
+        returnTo={currentReturnTo}
+        returnLabel={currentReturnLabel}
+        onClose={() => setInfoModalOpen(false)}
+      />
 
       {/* Question Jump Drawer */}
       <QuestionJumpDrawer
@@ -2752,7 +3646,7 @@ export function PracticePage() {
           pushToast({
             tone: 'success',
             title: 'Đã lưu báo cáo lỗi cục bộ',
-            description: 'Báo cáo được lưu trong IndexedDB và xuất kèm khi sao lưu JSON.',
+            description: 'Báo cáo được lưu trên trình duyệt và đi kèm khi xuất sao lưu trong Cài đặt.',
           });
         }}
       />

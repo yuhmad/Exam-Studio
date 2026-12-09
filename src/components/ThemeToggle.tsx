@@ -49,24 +49,28 @@ const THEME_OPTIONS: ReadonlyArray<{
   readonly value: ThemePreference;
   readonly label: string;
   readonly shortLabel: string;
+  readonly toggleLabel: string;
   readonly description: string;
 }> = [
   {
     value: 'light',
-    label: 'Sáng (Ivory)',
+    label: 'Sáng',
     shortLabel: 'Sáng',
-    description: 'Giao diện giấy sáng Ivory Light',
+    toggleLabel: 'Giao diện tối',
+    description: 'Nền giấy sáng dịu mắt cho ban ngày',
   },
   {
     value: 'dark',
-    label: 'Tối (Ivory Dark)',
+    label: 'Tối',
     shortLabel: 'Tối',
-    description: 'Giao diện tối dịu mắt Ivory Dark',
+    toggleLabel: 'Giao diện sáng',
+    description: 'Nền tối dễ chịu khi học ban đêm',
   },
   {
     value: 'system',
     label: 'Theo hệ thống',
     shortLabel: 'Hệ thống',
+    toggleLabel: 'Theo hệ thống',
     description: 'Tự động đồng bộ theo giao diện thiết bị',
   },
 ];
@@ -99,11 +103,12 @@ export function ThemeToggle({
   value,
   onChange,
   mode = 'cycle',
-  includeSystem = true,
+  includeSystem,
   showLabel = false,
   size = 'md',
   className,
 }: ThemeToggleProps) {
+  const allowSystem = includeSystem ?? mode === 'segmented';
   const isControlled = value !== undefined;
   const [internalPref, setInternalPref] = useState<ThemePreference>(() =>
     readStoredThemePreference(),
@@ -152,7 +157,7 @@ export function ThemeToggle({
   const iconSize = size === 'sm' ? 15 : 16;
 
   if (mode === 'segmented') {
-    const options = includeSystem
+    const options = allowSystem
       ? THEME_OPTIONS
       : THEME_OPTIONS.filter((opt) => opt.value !== 'system');
 
@@ -190,11 +195,11 @@ export function ThemeToggle({
     );
   }
 
-  const order: readonly ThemePreference[] = includeSystem
+  const order: readonly ThemePreference[] = allowSystem
     ? ['light', 'dark', 'system']
     : ['light', 'dark'];
   const effectiveCurrent =
-    !includeSystem && currentPref === 'system' ? resolved : currentPref;
+    !allowSystem && currentPref === 'system' ? resolved : currentPref;
   const currentIdx = Math.max(0, order.indexOf(effectiveCurrent));
   const nextPref = order[(currentIdx + 1) % order.length] ?? 'light';
 
@@ -207,6 +212,8 @@ export function ThemeToggle({
       ? ` (đang dùng: ${resolved === 'dark' ? 'Tối' : 'Sáng'})`
       : '';
   const ariaLabel = `Giao diện hiện tại: ${currentMeta.label}${resolvedHint}. Nhấn để chuyển sang ${nextMeta.label}.`;
+  const iconPref = allowSystem ? effectiveCurrent : nextPref;
+  const visibleLabel = allowSystem ? currentMeta.shortLabel : currentMeta.toggleLabel;
 
   return (
     <button
@@ -226,8 +233,8 @@ export function ThemeToggle({
       title={ariaLabel}
       data-theme-pref={effectiveCurrent}
     >
-      <ThemeIcon pref={effectiveCurrent} size={iconSize} />
-      {showLabel && <span className="es-theme-toggle__label">{currentMeta.shortLabel}</span>}
+      <ThemeIcon pref={iconPref} size={iconSize} />
+      {showLabel && <span className="es-theme-toggle__label">{visibleLabel}</span>}
     </button>
   );
 }

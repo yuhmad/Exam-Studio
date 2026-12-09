@@ -1,419 +1,218 @@
 import { Link } from 'react-router-dom';
-import {
-  BookMarked,
-  Compass,
-  FileCheck2,
-  HardDrive,
-  Keyboard,
-  Scale,
-  ShieldCheck,
-  Timer,
-} from 'lucide-react';
-import { SUBJECT_IDS, routes } from '@/app/routes';
-import { SourceTypeBadge, VerificationBadge } from '@/components/StatusBadge';
-import { SubjectBadge } from '@/components/SubjectBadge';
-import { SUBJECT_REGISTRY } from '@/core/types';
+import { Keyboard } from 'lucide-react';
+import { useApp } from '@/app/AppContext';
+import { routes } from '@/app/routes';
+import { VERIFICATION_LABELS } from '@/core/utils/studentText';
 import './home-settings.css';
 
-const GUIDE_SECTIONS = [
-  { id: 'navigation', label: 'Điều hướng' },
-  { id: 'verification', label: '4 mức xác minh' },
-  { id: 'sources', label: 'Nhãn nguồn' },
-  { id: 'scoring', label: 'Chấm điểm thi thử' },
-  { id: 'shortcuts', label: 'Phím tắt' },
-  { id: 'storage', label: 'Sao lưu & PDF' },
-  { id: 'disclaimer', label: 'Tuyên bố học thuật' },
+const TRUST_ROWS = [
+  {
+    tone: 'verified',
+    label: VERIFICATION_LABELS.VERIFIED,
+    meaning: 'Có đáp án chính thức hoặc đối chiếu rõ ràng từ slide, giáo trình gốc.',
+    scoring: 'Tính vào điểm thi thử.',
+  },
+  {
+    tone: 'provisional',
+    label: VERIFICATION_LABELS.PROVISIONAL,
+    meaning: 'Tổng hợp từ tài liệu học tập hoặc lời giải độc lập, chưa có đáp án chính thức.',
+    scoring: 'Hiển thị tách riêng để tham khảo.',
+  },
+  {
+    tone: 'conflicting',
+    label: VERIFICATION_LABELS.CONFLICTING,
+    meaning: 'Nhiều nguồn đưa ra đáp án khác nhau; hiển thị các nguồn để bạn tự đối chiếu.',
+    scoring: 'Không bao giờ bị trừ điểm.',
+  },
+  {
+    tone: 'unverified',
+    label: VERIFICATION_LABELS.UNVERIFIED,
+    meaning: 'Chưa có đáp án xác nhận hoặc đề gốc mờ, thiếu hình hay thiếu dữ kiện.',
+    scoring: 'Không bao giờ bị trừ điểm.',
+  },
 ] as const;
 
-const SHORTCUT_ROWS = [
-  { keys: ['1', '2', '3', '4'], alt: 'A – D', action: 'Chọn / bỏ chọn phương án trả lời trong Luyện tập & Thi thử' },
-  { keys: ['Enter'], alt: null, action: 'Kiểm tra đáp án hiện tại (hoặc xác nhận trong hộp thoại)' },
-  { keys: ['←', '→'], alt: null, action: 'Chuyển sang câu hỏi / thẻ trước hoặc sau' },
-  { keys: ['Space'], alt: null, action: 'Lật mặt trước / mặt sau của Flashcard' },
-  { keys: ['Esc'], alt: null, action: 'Đóng hộp thoại xác nhận, menu di động hoặc phóng to sơ đồ' },
+const SHORTCUT_ITEMS = [
+  { keys: ['1–6', 'A–F'], label: 'Chọn hoặc bỏ chọn phương án' },
+  { keys: ['Enter'], label: 'Kiểm tra đáp án (luyện tập)' },
+  { keys: ['←', '→'], label: 'Câu hỏi, thẻ hoặc trang trước / sau' },
+  { keys: ['H'], label: 'Mở gợi ý tiếp theo (luyện tập)' },
+  { keys: ['B'], label: 'Đánh dấu câu hỏi (luyện tập)' },
+  { keys: ['F'], label: 'Đánh dấu phân vân (thi thử)' },
+  { keys: ['Z'], label: 'Bật / tắt chế độ tập trung' },
+  { keys: ['Space'], label: 'Lật xem đáp án thẻ ghi nhớ' },
+  { keys: ['?'], label: 'Mở bảng phím tắt' },
+  { keys: ['Esc'], label: 'Đóng hộp thoại hoặc ảnh phóng to' },
 ] as const;
 
 export function GuidePage() {
-  return (
-    <div className="page-container es-hs-page es-guide-page">
-      <header className="es-page-header">
-        <span className="es-hs-eyebrow">Tài liệu &amp; Phương pháp luận · v1.0.0</span>
-        <h1>Hướng dẫn sử dụng</h1>
-        <p className="es-page-header__lead">
-          Tổng quan cách tổ chức 3 học phần, quy chuẩn minh bạch 4 mức xác minh đáp án, cách
-          tính điểm thi thử mô phỏng và bảo toàn tiến độ cục bộ trên trình duyệt.
-        </p>
+  const { openShortcutsModal } = useApp();
 
-        <nav className="es-toc" aria-label="Mục lục hướng dẫn">
-          {GUIDE_SECTIONS.map((sec) => (
-            <a key={sec.id} href={`#${sec.id}`} className="es-toc__pill">
-              {sec.label}
-            </a>
-          ))}
-        </nav>
+  return (
+    <div className="es-doc-page">
+      <header className="es-doc-header es-doc-header--row">
+        <div className="es-doc-header__copy">
+          <h1>Hướng dẫn sử dụng</h1>
+          <p className="es-doc-lead">
+            Cách ôn tập nhanh, làm đề hiệu quả và giữ an toàn tiến độ cho IT3190, IT3180 và
+            IT3120.
+          </p>
+        </div>
+        <button
+          type="button"
+          className="es-hs-btn es-hs-btn--secondary"
+          onClick={openShortcutsModal}
+        >
+          <Keyboard size={16} strokeWidth={1.9} aria-hidden="true" />
+          <span>Xem bảng phím tắt</span>
+        </button>
       </header>
 
-      {/* 1. Navigation & Scope */}
-      <section id="navigation" className="es-card es-guide-section">
-        <div className="es-card__head">
-          <div className="es-card__title-wrap">
-            <Compass size={18} strokeWidth={1.9} className="es-card__icon" aria-hidden="true" />
-            <div>
-              <h2 className="es-card__title">1. Điều hướng &amp; 3 học phần ôn thi</h2>
-              <p className="es-card__sub">
-                Dữ liệu, bộ lọc, sổ lỗi sai, đánh dấu và tiến độ được tách riêng hoàn toàn
-                giữa từng môn.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="es-guide-prose">
-          <p>
-            <strong>Exam Studio</strong> tập trung chuyên sâu cho ôn thi{' '}
-            <strong>cuối kỳ trắc nghiệm</strong> của đúng 3 học phần:
-          </p>
-          <div className="es-guide-subjects">
-            {SUBJECT_IDS.map((id) => (
-              <Link
-                key={id}
-                to={routes.subjectOverview(id)}
-                className="es-guide-subject-link"
-              >
-                <SubjectBadge subjectId={id} variant="code" size="sm" />
-                <span>
-                  <strong>{SUBJECT_REGISTRY[id].nameVi}</strong>{' '}
-                  <span className="es-muted">({SUBJECT_REGISTRY[id].nameEn})</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-          <p>
-            Dùng <strong>bộ chuyển môn (Subject Switcher)</strong> ở đầu thanh bên trái để
-            chuyển nhanh giữa trang <Link to={routes.home()}>Hub 3 môn</Link> và từng học
-            phần. Mỗi học phần gồm <strong>12 công cụ</strong>: Tổng quan, Lộ trình ôn thi,
-            Kiến thức, Luyện trắc nghiệm, Đề thi thật, Thi thử, Sổ tay lỗi sai, Đánh dấu,
-            Cheat Sheet, Flashcard, Học liệu gốc và Thống kê.
-          </p>
-        </div>
+      <section className="es-doc-section" aria-labelledby="guide-quick">
+        <h2 id="guide-quick" className="es-doc-section__title">
+          Ôn nhanh trước ngày thi
+        </h2>
+        <p className="es-guide-text">
+          Từ <Link to={routes.home()} className="es-inline-link">trang chủ</Link>, chọn môn học
+          rồi nhấn <strong>Luyện tập ngay</strong> để vào câu hỏi lập tức. Nếu muốn học theo
+          kế hoạch từng ngày, đặt ngày thi trong{' '}
+          <Link to={routes.settings()} className="es-inline-link">Cài đặt</Link> rồi mở mục{' '}
+          <strong>Lộ trình</strong> để xem danh sách việc gợi ý cho hôm nay. Tiến độ của ba môn
+          luôn được tách riêng hoàn toàn.
+        </p>
       </section>
 
-      {/* 2. 4 Verification Statuses */}
-      <section id="verification" className="es-card es-guide-section">
-        <div className="es-card__head">
-          <div className="es-card__title-wrap">
-            <ShieldCheck
-              size={18}
-              strokeWidth={1.9}
-              className="es-card__icon"
-              aria-hidden="true"
-            />
-            <div>
-              <h2 className="es-card__title">2. Bốn mức độ xác minh đáp án</h2>
-              <p className="es-card__sub">
-                Exam Studio tuyệt đối không bịa đáp án hay gắn nhãn xác minh cho câu thiếu
-                căn cứ.
-              </p>
-            </div>
-          </div>
+      <section className="es-doc-section" aria-labelledby="guide-theory">
+        <h2 id="guide-theory" className="es-doc-section__title">
+          Học lý thuyết &amp; in tờ tóm tắt
+        </h2>
+        <p className="es-guide-text">
+          Vào <strong>Học kiến thức</strong> để xem bài học trọng tâm theo từng chương. Khi cần
+          ôn lướt hoặc in giấy mang theo, chuyển sang mục <strong>Tóm tắt in</strong>. Để xem
+          nguyên văn slide bài giảng hay đề mẫu, mở mục <strong>Học liệu</strong>.
+        </p>
+      </section>
+
+      <section className="es-doc-section" aria-labelledby="guide-practice">
+        <h2 id="guide-practice" className="es-doc-section__title">
+          Luyện trắc nghiệm hiệu quả
+        </h2>
+        <p className="es-guide-text">
+          Mở nút <strong>Lọc</strong> để chọn câu theo chương, mức độ hoặc trạng thái đã làm.
+          Khi gặp câu khó, bạn có thể mở <strong>gợi ý 3 mức</strong> từng bước thay vì xem đáp
+          án ngay. Mở menu <strong>⋯</strong> trên thanh câu hỏi để dùng{' '}
+          <strong>nháp tính tay</strong> hoặc bật <strong>chế độ tập trung</strong>. Mọi câu
+          làm sai và câu đã đánh dấu được gom gọn trong mục <strong>Ôn lại</strong>.
+        </p>
+      </section>
+
+      <section className="es-doc-section" aria-labelledby="guide-mock">
+        <h2 id="guide-mock" className="es-doc-section__title">
+          Thi thử bấm giờ
+        </h2>
+        <p className="es-guide-text">
+          Chọn một <strong>đề gốc</strong> theo học kỳ hoặc tạo <strong>đề tùy chỉnh</strong>{' '}
+          theo số câu và thời gian mong muốn. Bài làm và đồng hồ đếm ngược được tự động lưu khi
+          tải lại trang, và hệ thống tự nộp bài khi hết giờ. Với câu chọn nhiều đáp án, kết quả
+          chỉ tính đúng khi bạn chọn khớp toàn bộ phương án đúng.
+        </p>
+      </section>
+
+      <section className="es-doc-section" aria-labelledby="guide-trust">
+        <div className="es-doc-section__heading">
+          <h2 id="guide-trust" className="es-doc-section__title">
+            Hiểu nhãn độ tin cậy đáp án
+          </h2>
+          <p className="es-doc-section__desc">
+            Mọi câu hỏi đều ghi rõ nguồn và mức kiểm chứng. Câu thuộc nhóm{' '}
+            <strong>{VERIFICATION_LABELS.CONFLICTING}</strong> hoặc{' '}
+            <strong>{VERIFICATION_LABELS.UNVERIFIED}</strong> không bao giờ bị chấm trừ điểm.
+          </p>
         </div>
 
         <div className="table-scroll">
           <table>
             <thead>
               <tr>
-                <th>Nhãn trạng thái</th>
-                <th>Ý nghĩa &amp; Căn cứ</th>
-                <th>Chấm điểm tự động</th>
+                <th>Nhãn</th>
+                <th>Ý nghĩa</th>
+                <th>Khi thi thử</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>
-                  <VerificationBadge value="VERIFIED" size="md" />
-                </td>
-                <td>
-                  Có đáp án chính thức hoặc chứng minh rõ ràng từ slide, giáo trình, công thức
-                  gốc và đã qua rà soát độc lập, không có mâu thuẫn.
-                </td>
-                <td>
-                  <strong>Có</strong> — tính vào điểm xác minh chính thức.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <VerificationBadge value="PROVISIONAL" size="md" />
-                </td>
-                <td>
-                  Lấy từ 1 nguồn cộng đồng/sinh viên hoặc suy luận hợp lý nhưng chưa có đáp án
-                  chính thức từ giảng viên.
-                </td>
-                <td>
-                  <strong>Tách riêng</strong> — chỉ hiển thị tham khảo, không trộn vào điểm
-                  xác minh.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <VerificationBadge value="CONFLICTING" size="md" />
-                </td>
-                <td>
-                  Nhiều nguồn bất đồng đáp án hoặc đáp án cộng đồng trái với slide/công thức
-                  gốc. Hệ thống trình bày đầy đủ các nguồn đối chiếu.
-                </td>
-                <td>
-                  <strong>Không chấm trừ</strong> — chỉ tự đối chiếu.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <VerificationBadge value="UNVERIFIED" size="md" />
-                </td>
-                <td>
-                  Chưa có đáp án đáng tin cậy hoặc trang scan/OCR gốc quá mờ, thiếu hình/dữ
-                  kiện để kết luận chắc chắn.
-                </td>
-                <td>
-                  <strong>Không chấm trừ</strong> — chỉ tự đối chiếu.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div className="es-callout-info">
-          <Scale size={16} strokeWidth={2} aria-hidden="true" />
-          <p>
-            <strong>Vì sao câu Mâu thuẫn &amp; Chưa xác minh không bị trừ điểm?</strong> Để
-            tránh tình trạng sinh viên học thuộc nhầm đáp án sai hoặc bị đánh giá lệch năng
-            lực thật. Những câu này luôn được tách ra khỏi mẫu số điểm và không bị đẩy nhầm
-            vào Sổ tay lỗi sai như câu sai chắc chắn.
-          </p>
-        </div>
-      </section>
-
-      {/* 3. Source Type Badges */}
-      <section id="sources" className="es-card es-guide-section">
-        <div className="es-card__head">
-          <div className="es-card__title-wrap">
-            <FileCheck2
-              size={18}
-              strokeWidth={1.9}
-              className="es-card__icon"
-              aria-hidden="true"
-            />
-            <div>
-              <h2 className="es-card__title">3. Nhãn nguồn gốc câu hỏi</h2>
-              <p className="es-card__sub">
-                Giúp phân biệt rạch ròi câu trích từ tài liệu gốc với câu luyện tập bổ sung.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <ul className="es-badge-guide-list">
-          <li>
-            <SourceTypeBadge value="ORIGINAL_FINAL_EXAM" size="md" />
-            <span>
-              Trích từ đề thi cuối kỳ gốc của học phần, gắn mã tài liệu và số trang đối chiếu.
-            </span>
-          </li>
-          <li>
-            <SourceTypeBadge value="ORIGINAL_QUIZ" size="md" />
-            <span>Trích từ bài kiểm tra nhanh (quiz) hoặc ngân hàng câu hỏi LMS gốc.</span>
-          </li>
-          <li>
-            <SourceTypeBadge value="ORIGINAL_OTHER_SOURCE" size="md" />
-            <span>Trích từ slide bài giảng, đề mẫu hoặc tờ bài tập chính thức.</span>
-          </li>
-          <li>
-            <SourceTypeBadge value="ADAPTED_SOURCE" size="md" />
-            <span>
-              Chuyển thể từ ví dụ/bài tập gốc để phù hợp định dạng trắc nghiệm (có ghi rõ nguồn
-              tham chiếu).
-            </span>
-          </li>
-          <li>
-            <SourceTypeBadge value="GENERATED_PRACTICE" size="md" />
-            <span>
-              Câu tự biên soạn bổ sung để luyện tập thêm theo slide;{' '}
-              <strong>không bao giờ</strong> bị trộn vào danh sách câu của <em>Đề thi thật</em>.
-            </span>
-          </li>
-        </ul>
-      </section>
-
-      {/* 4. Mock Exam Simulated Scoring Notice */}
-      <section id="scoring" className="es-card es-guide-section">
-        <div className="es-card__head">
-          <div className="es-card__title-wrap">
-            <Timer size={18} strokeWidth={1.9} className="es-card__icon" aria-hidden="true" />
-            <div>
-              <h2 className="es-card__title">4. Quy ước chấm điểm thi thử mô phỏng</h2>
-              <p className="es-card__sub">
-                Thang điểm quy đổi 10 chỉ nhằm mục đích tự đánh giá quá trình ôn tập.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="es-guide-prose">
-          <ul className="es-bullet-list">
-            <li>
-              <strong>Tách bạch báo cáo điểm:</strong> Mọi bài thi thử tách riêng số câu{' '}
-              <code>VERIFIED</code> (đúng / sai / bỏ trống / tỉ lệ %), số câu{' '}
-              <code>PROVISIONAL</code> (tham khảo nếu bạn bật tùy chọn), và số câu không chấm
-              tự động (<code>CONFLICTING</code> / <code>UNVERIFIED</code>).
-            </li>
-            <li>
-              <strong>Thang điểm 10 mô phỏng:</strong> Không thay thế barem chấm chính thức
-              hay trọng số từng câu của giảng viên/bộ môn. Với câu chọn nhiều đáp án (
-              <code>multiple_choice</code>), chỉ tính đúng khi khớp chính xác toàn bộ tập đáp
-              án (nhưng vẫn hiển thị chi tiết chọn đúng / thiếu / thừa để bạn rút kinh
-              nghiệm).
-            </li>
-            <li>
-              <strong>Đếm ngược theo đồng hồ thực:</strong> Thời hạn nộp bài (
-              <code>deadlineAt</code>) được lưu trong IndexedDB. Nếu tải lại trang hoặc đóng
-              tab giữa chừng, các đáp án đã chọn vẫn được bảo toàn và đồng hồ tự tính đúng
-              thời gian còn lại.
-            </li>
-            <li>
-              <strong>Khóa điều hướng khi đang thi:</strong> Chuyển môn hoặc bấm mục khác trên
-              thanh bên sẽ hiện hộp thoại xác nhận để tránh rời bài thi ngoài ý muốn.
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      {/* 5. Keyboard Shortcuts */}
-      <section id="shortcuts" className="es-card es-guide-section">
-        <div className="es-card__head">
-          <div className="es-card__title-wrap">
-            <Keyboard
-              size={18}
-              strokeWidth={1.9}
-              className="es-card__icon"
-              aria-hidden="true"
-            />
-            <div>
-              <h2 className="es-card__title">5. Phím tắt toàn cục</h2>
-              <p className="es-card__sub">
-                Tự động vô hiệu hóa khi con trỏ đang ở trong ô tìm kiếm, ô ghi chú hoặc thẻ
-                nhập liệu.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Phím tắt</th>
-                <th>Tác dụng</th>
-              </tr>
-            </thead>
-            <tbody>
-              {SHORTCUT_ROWS.map((row) => (
-                <tr key={row.action}>
-                  <td className="es-kbd-cell">
-                    {row.keys.map((k) => (
-                      <kbd key={k} className="es-kbd">
-                        {k}
-                      </kbd>
-                    ))}
-                    {row.alt && <span className="es-muted">({row.alt})</span>}
+              {TRUST_ROWS.map((row) => (
+                <tr key={row.tone}>
+                  <td>
+                    <span className={`es-trust-tag es-trust-tag--${row.tone}`}>
+                      {row.label}
+                    </span>
                   </td>
-                  <td>{row.action}</td>
+                  <td>{row.meaning}</td>
+                  <td>{row.scoring}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+
+        <p className="es-muted-note">
+          Thang điểm 10 chỉ phục vụ tự đánh giá. Slide bài giảng, giáo trình và hướng dẫn chính
+          thức của giảng viên luôn là căn cứ cao nhất.
+        </p>
       </section>
 
-      {/* 6. Local Backup & Custom PDF */}
-      <section id="storage" className="es-card es-guide-section">
-        <div className="es-card__head">
-          <div className="es-card__title-wrap">
-            <HardDrive
-              size={18}
-              strokeWidth={1.9}
-              className="es-card__icon"
-              aria-hidden="true"
-            />
-            <div>
-              <h2 className="es-card__title">6. Sao lưu JSON &amp; PDF cá nhân</h2>
-              <p className="es-card__sub">
-                100% riêng tư, chạy tĩnh trên trình duyệt, không yêu cầu tài khoản.
-              </p>
-            </div>
-          </div>
+      <section className="es-doc-section" aria-labelledby="guide-files">
+        <h2 id="guide-files" className="es-doc-section__title">
+          Đọc tài liệu gốc &amp; chuyển thiết bị
+        </h2>
+
+        <div className="es-guide-subblock">
+          <h3 className="es-guide-subtitle">Thêm tệp PDF cá nhân</h3>
+          <p className="es-guide-text">
+            Trong mục <strong>Học liệu</strong> của từng môn, bạn có thể đọc tài liệu được công
+            bố hoặc mở thêm tệp PDF bài giảng, đề ôn cá nhân để tìm chữ và nhớ trang đang đọc.
+            Tệp bạn thêm chỉ lưu trên trình duyệt của thiết bị này, không gửi lên mạng.
+          </p>
         </div>
 
-        <div className="es-guide-prose">
-          <ul className="es-bullet-list">
-            <li>
-              <strong>Lưu trữ cục bộ (IndexedDB):</strong> Tiến độ học gắn với từng trình
-              duyệt và tên miền cụ thể. Nếu bạn dùng chế độ ẩn danh hoặc xóa dữ liệu web, dữ
-              liệu có thể bị mất.
-            </li>
-            <li>
-              <strong>Sao lưu &amp; khôi phục JSON:</strong> Vào{' '}
-              <Link to={routes.settings()}>Cài đặt &amp; Sao lưu</Link> để xuất tệp{' '}
-              <code>exam-studio-backup-YYYY-MM-DD.json</code>. Khi nhập lại (tối đa{' '}
-              <strong>10 MiB</strong>), hệ thống kiểm tra cấu trúc Zod, cho xem trước số bản
-              ghi và chọn <em>Gộp thêm (merge)</em> hoặc <em>Ghi đè toàn bộ (replace)</em> kèm
-              hộp thoại xác nhận.
-            </li>
-            <li>
-              <strong>Nạp PDF cá nhân:</strong> Trong mục <em>Học liệu gốc</em> của từng môn,
-              bạn có thể nạp bản PDF bài giảng/đề thi cá nhân để đọc ngay bằng PDF.js (nhảy
-              trang, phóng to, tìm chữ). Các tệp PDF này{' '}
-              <strong>chỉ lưu trong IndexedDB trình duyệt</strong>, không bao giờ tải lên máy
-              chủ và không nằm trong file JSON sao lưu (bạn cần nạp lại nếu đổi thiết bị).
-            </li>
-          </ul>
+        <div className="es-guide-subblock">
+          <h3 className="es-guide-subtitle">Chuyển tiến độ sang thiết bị khác</h3>
+          <p className="es-guide-text">
+            Dữ liệu ôn tập được lưu trực tiếp trên trình duyệt hiện tại và có thể mất nếu bạn
+            dùng chế độ ẩn danh hoặc xóa dữ liệu web. Vào{' '}
+            <Link to={routes.settings()} className="es-inline-link">Cài đặt</Link> để tải xuống
+            tệp sao lưu (tối đa 10 MB), sau đó mở lại ở máy mới với lựa chọn{' '}
+            <strong>Gộp với dữ liệu hiện tại</strong> hoặc{' '}
+            <strong>Thay thế toàn bộ dữ liệu</strong>. Tệp PDF cá nhân cần thêm lại riêng trên
+            thiết bị mới.
+          </p>
         </div>
       </section>
 
-      {/* 7. Academic Disclaimer */}
-      <section id="disclaimer" className="es-card es-guide-section">
-        <div className="es-card__head">
-          <div className="es-card__title-wrap">
-            <BookMarked
-              size={18}
-              strokeWidth={1.9}
-              className="es-card__icon"
-              aria-hidden="true"
-            />
-            <div>
-              <h2 className="es-card__title">7. Tuyên bố học thuật &amp; Bản quyền</h2>
-              <p className="es-card__sub">
-                Lưu ý quan trọng khi sử dụng tài liệu ôn tập.
-              </p>
-            </div>
-          </div>
+      <section className="es-doc-section" aria-labelledby="guide-shortcuts">
+        <div className="es-doc-section__heading">
+          <h2 id="guide-shortcuts" className="es-doc-section__title">
+            Phím tắt nhanh
+          </h2>
+          <p className="es-doc-section__desc">
+            Tự động tạm dừng khi bạn đang gõ trong ô tìm kiếm hoặc ghi chú.
+          </p>
         </div>
 
-        <div className="es-guide-prose">
-          <p>
-            Exam Studio là công cụ hỗ trợ tự ôn tập phi thương mại. Dù mọi câu hỏi và lời giải
-            đều được rà soát và gắn nhãn nguồn gốc/xác minh cẩn trọng,{' '}
-            <strong>
-              slide bài giảng, giáo trình và hướng dẫn chính thức của giảng viên phụ trách học
-              phần luôn là căn cứ cao nhất
-            </strong>
-            .
-          </p>
-          <p>
-            Đối với bản triển khai công khai, chỉ các học liệu đã được duyệt quyền công bố mới
-            mở liên kết PDF trực tuyến. Các tài liệu đang chờ duyệt quyền công bố hoặc cần che
-            thông tin cá nhân sẽ hiển thị trạng thái minh bạch; bạn vẫn có thể tự mở bản PDF
-            cá nhân hợp pháp của mình thông qua trình xem cục bộ trong trình duyệt.
-          </p>
-        </div>
+        <dl className="es-shortcut-grid">
+          {SHORTCUT_ITEMS.map((item) => (
+            <div key={item.label} className="es-shortcut-row">
+              <dt>
+                {item.keys.map((key) => (
+                  <kbd key={key} className="es-kbd">
+                    {key}
+                  </kbd>
+                ))}
+              </dt>
+              <dd>{item.label}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
     </div>
   );

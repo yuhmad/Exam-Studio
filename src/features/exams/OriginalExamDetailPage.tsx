@@ -19,12 +19,12 @@ import {
   Clock,
   Eye,
   FileText,
+  Info,
   LayoutGrid,
   Lightbulb,
   List,
   Lock,
   RotateCcw,
-  ShieldCheck,
   Timer,
 } from 'lucide-react';
 import {
@@ -64,6 +64,11 @@ import {
   type SubjectPack,
 } from '@/core/types';
 import { isEditableTarget, normalizeShortcut } from '@/core/utils';
+import {
+  VERIFICATION_LABELS,
+  sanitizeStudentText,
+  stripSubjectPrefix,
+} from '@/core/utils/studentText';
 import { QuestionCard } from '@/features/practice/QuestionCard';
 import { db, makeScopedId } from '@/storage/db';
 import './exams.css';
@@ -74,12 +79,57 @@ const ANSWER_KEY_LABELS: Record<
   ExamAnswerKeyStatus,
   { readonly label: string; readonly tone: 'success' | 'warning' | 'info' | 'neutral' }
 > = {
-  COMPLETE_OFFICIAL: { label: 'Key chính thức đầy đủ', tone: 'success' },
-  PARTIAL_KEY: { label: 'Key một phần', tone: 'warning' },
-  COMMUNITY_KEY: { label: 'Key cộng đồng (tham khảo)', tone: 'warning' },
-  MIXED: { label: 'Key hỗn hợp', tone: 'info' },
-  NO_KEY: { label: 'Chưa có đáp án', tone: 'neutral' },
+  COMPLETE_OFFICIAL: { label: 'Đáp án chính thức đầy đủ', tone: 'success' },
+  PARTIAL_KEY: { label: 'Đáp án một phần', tone: 'warning' },
+  COMMUNITY_KEY: { label: 'Đáp án tham khảo', tone: 'warning' },
+  MIXED: { label: 'Nhiều nguồn đáp án', tone: 'info' },
+  NO_KEY: { label: VERIFICATION_LABELS.UNVERIFIED, tone: 'neutral' },
 };
+
+function cleanExamTitle(title: string, subjectId: SubjectId): string {
+  return stripSubjectPrefix(sanitizeStudentText(title), subjectId);
+}
+
+function cleanExamCopy(raw: string): string {
+  const base = sanitizeStudentText(raw);
+  if (!base) return '';
+  return base
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\banswerContractVersion\b/g, 'phiên bản đáp án')
+    .replace(/\bVERIFIED\b/g, VERIFICATION_LABELS.VERIFIED.toLowerCase())
+    .replace(/\bPROVISIONAL\b/g, VERIFICATION_LABELS.PROVISIONAL.toLowerCase())
+    .replace(/\bCONFLICTING\b/g, VERIFICATION_LABELS.CONFLICTING.toLowerCase())
+    .replace(/\bUNVERIFIED\b/g, VERIFICATION_LABELS.UNVERIFIED.toLowerCase())
+    .replace(/\bChưa có key\b/gi, VERIFICATION_LABELS.UNVERIFIED)
+    .replace(/\(\s*#[0-9a-f]{5,8}\s*[,;—–-]\s*/gi, '(')
+    .replace(/\(\s*#[0-9a-f]{5,8}\s*\)/gi, '')
+    .replace(/#[0-9a-f]{5,8}\b/gi, '')
+    .replace(/:\s*\d+\s*[×x]\s*\d+đ(?:\s*\+\s*Q\d+\s*\d+đ)?(?:\s*=\s*\d+đ)?/gi, '')
+    .replace(/\b\d+\s*[×x]\s*\d+đ(?:\s*\+\s*Q\d+\s*\d+đ)?(?:\s*=\s*\d+đ)?/gi, '')
+    .replace(/,\s*results hidden\s*(?:—|–|-)\s*/gi, ', ')
+    .replace(/\s*\(\s*results hidden\s*\)/gi, '')
+    .replace(/'ungraded,\s*results hidden'/gi, "'chưa công bố đáp án'")
+    .replace(/\bresults hidden\b/gi, 'chưa công bố đáp án')
+    .replace(/trang\s+ảnh chụp màn hình Moodle/gi, 'trang đề Moodle')
+    .replace(/ảnh chụp màn hình Moodle/gi, 'trang đề Moodle')
+    .replace(/\s*từ hình học vector PDF và sửa thứ tự công thức MathJax/gi, ' từ tài liệu gốc')
+    .replace(/\(\s*không có text layer,\s*/gi, '(')
+    .replace(/văn bản vector-outlined\s*\(OCR Apple Vision bổ sung ([^)]+)\)/gi, 'bản quét (bổ sung $1)')
+    .replace(/\bpixel-identical\b/gi, 'trùng khớp')
+    .replace(/\b(?:ID|câu)\s+canonical\b/gi, 'câu hỏi gốc')
+    .replace(/\bcanonical\b/gi, 'dùng chung')
+    .replace(/\(\s*>=\s*85%\s*confidence,\s*/gi, '(')
+    .replace(/\btrùng byte\s*MD5\b/gi, 'trùng lặp hoàn toàn')
+    .replace(/,?\s*đã OCR lưu tại\s+\.work\/[^\s)]+/gi, ', đã tách riêng')
+    .replace(/\.work\/[^\s)]+/gi, 'kho lưu trữ nội bộ')
+    .replace(/\(\s*[,;—–-]\s*/g, '(')
+    .replace(/[,;—–-]\s*\)/g, ')')
+    .replace(/\(\s*\)/g, '')
+    .replace(/\/\s*\)/g, ')')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/ +([,.;:!?])/g, '$1')
+    .trim();
+}
 
 function formatOrigQuestionNumber(
   question: Question,
@@ -120,17 +170,17 @@ function formatSemesterLabel(semester: string): string {
 function verdictToLabel(verdict: QuestionDraftRecord['lastVerdict']): string {
   switch (verdict) {
     case 'correct':
-      return 'Đúng (VERIFIED)';
+      return 'Đúng';
     case 'incorrect':
-      return 'Sai (VERIFIED)';
+      return 'Sai';
     case 'provisional_match':
-      return 'Khớp đáp án tạm tính';
+      return 'Khớp đáp án tạm thời';
     case 'provisional_mismatch':
-      return 'Khác đáp án tạm tính';
+      return 'Khác đáp án tạm thời';
     case 'ungraded_conflicting':
-      return 'Mâu thuẫn nguồn (không chấm)';
+      return `${VERIFICATION_LABELS.CONFLICTING} (không chấm)`;
     case 'ungraded_unverified':
-      return 'Chưa xác minh (không chấm)';
+      return `${VERIFICATION_LABELS.UNVERIFIED} (không chấm)`;
     default:
       return 'Đã kiểm tra';
   }
@@ -164,6 +214,7 @@ export function OriginalExamDetailPage({
   const [viewMode, setViewMode] = useState<ExamViewMode>(initialView);
   const [activeIndex, setActiveIndex] = useState(0);
   const [mobileRailOpen, setMobileRailOpen] = useState(false);
+  const [infoOpen, setInfoOpen] = useState(false);
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
 
   // Per-question decoupled state maps (REG-002 & REG-008)
@@ -268,6 +319,7 @@ export function OriginalExamDetailPage({
     setBookmarkedIds(new Set());
     setActiveIndex(0);
     setMobileRailOpen(false);
+    setInfoOpen(false);
     setResetConfirmOpen(false);
   }, [subjectId, examId]);
 
@@ -606,7 +658,7 @@ export function OriginalExamDetailPage({
       pushToast({
         tone: 'success',
         title: `Đã kiểm tra ${candidates.length} câu`,
-        description: 'Các câu VERIFIED trả lời sai đã tự động lưu vào Sổ tay lỗi sai.',
+        description: 'Các câu đã xác minh trả lời sai đã tự động lưu vào Sổ tay lỗi sai.',
       });
     } catch {
       pushToast({
@@ -887,6 +939,11 @@ export function OriginalExamDetailPage({
     );
   }
 
+  const cleanTitle = cleanExamTitle(exam.title, subjectId);
+  const cleanGradingNote = cleanExamCopy(exam.gradingNote);
+  const cleanMissingNotes = (exam.missingQuestionNotes ?? [])
+    .map((note) => cleanExamCopy(note))
+    .filter((note) => note.length > 0);
   const sourceMaterial = materialsById.get(exam.sourceMaterialId);
   const matAccess = sourceMaterial ? resolveMaterialAccess(sourceMaterial) : null;
   const keyMeta = ANSWER_KEY_LABELS[exam.answerKeyStatus];
@@ -903,15 +960,29 @@ export function OriginalExamDetailPage({
   const activePdfHref = routes.subjectMaterial(subjectId, exam.sourceMaterialId, {
     page: activePdfPage,
     returnTo: activeReturnTo,
-    returnLabel: activeOrigInfo ? `${exam.title} · ${activeOrigInfo.label}` : exam.title,
+    returnLabel: activeOrigInfo ? `${cleanTitle} · ${activeOrigInfo.label}` : cleanTitle,
   });
+
+  const missingCount =
+    exam.expectedQuestionCount !== undefined &&
+    exam.expectedQuestionCount > exam.actualQuestionCount
+      ? exam.expectedQuestionCount - exam.actualQuestionCount
+      : null;
 
   const showMissingBanner =
     exam.completeness !== 'COMPLETE' ||
-    (exam.missingQuestionNotes && exam.missingQuestionNotes.length > 0) ||
+    cleanMissingNotes.length > 0 ||
     missingOrderIds.length > 0 ||
-    (exam.expectedQuestionCount !== undefined &&
-      exam.expectedQuestionCount > exam.actualQuestionCount);
+    (missingCount !== null && missingCount > 0);
+
+  const compactCompletenessLine =
+    missingCount !== null && missingCount > 0
+      ? `Đề chưa đầy đủ: hiện có ${exam.actualQuestionCount}/${exam.expectedQuestionCount} câu (thiếu ${missingCount} câu từ nguồn gốc).`
+      : exam.completeness === 'EXCERPT'
+        ? 'Bản trích đoạn — chỉ gồm một số câu trích từ đề thi gốc.'
+        : exam.completeness === 'PARTIAL'
+          ? 'Đề khôi phục một phần — chưa đủ toàn bộ số câu của đề gốc.'
+          : 'Có ghi chú đối chiếu về đề gốc — xem thêm trong Thông tin đề gốc.';
 
   const renderHintsBlock = (question: Question) => {
     const sortedHints: QuestionHint[] = question.hints
@@ -1035,11 +1106,11 @@ export function OriginalExamDetailPage({
         </span>
         <span className="ex-nav-legend__item">
           <span className="ex-nav-swatch ex-nav-swatch--correct" />
-          Đúng (XM)
+          Đúng
         </span>
         <span className="ex-nav-legend__item">
           <span className="ex-nav-swatch ex-nav-swatch--incorrect" />
-          Sai (XM)
+          Sai
         </span>
         <span className="ex-nav-legend__item">
           <span className="ex-nav-swatch ex-nav-swatch--flagged" />
@@ -1070,14 +1141,20 @@ export function OriginalExamDetailPage({
     const qPdfHref = routes.subjectMaterial(subjectId, exam.sourceMaterialId, {
       page: qPdfPage,
       returnTo: qReturnTo,
-      returnLabel: `${exam.title} · ${orig.label}`,
+      returnLabel: `${cleanTitle} · ${orig.label}`,
     });
 
     const sharedCtx = question.sharedContextId
       ? contextsById.get(question.sharedContextId) ?? null
       : null;
 
-    const numberLabel = `${orig.label} (vị trí ${idx + 1}/${orderedQuestions.length})`;
+    const numberLabel = `${orig.label} (${idx + 1}/${orderedQuestions.length})`;
+    const hasUtilityActions =
+      (!grade && !showSolution) ||
+      selected.length > 0 ||
+      Boolean(grade) ||
+      showSolution ||
+      revealedHints > 0;
 
     return (
       <div
@@ -1096,7 +1173,7 @@ export function OriginalExamDetailPage({
               questionNumber={orig.shortNum}
               section={orig.section}
               returnTo={qReturnTo}
-              returnLabel={`${exam.title} · ${orig.label}`}
+              returnLabel={`${cleanTitle} · ${orig.label}`}
               to={qPdfHref}
               unavailable={matAccess ? !matAccess.viewable : false}
               unavailableReason={matAccess && !matAccess.viewable ? matAccess.noteVi : undefined}
@@ -1120,16 +1197,18 @@ export function OriginalExamDetailPage({
           lessonsById={lessonsById}
           examsById={examsById}
           returnTo={qReturnTo}
-          returnLabel={`${exam.title} · ${orig.label}`}
+          returnLabel={`${cleanTitle} · ${orig.label}`}
           isBookmarked={isBm}
-          staleContractNote={staleness?.isStale ? staleness.reasonVi : null}
+          staleContractNote={
+            staleness?.isStale && staleness.reasonVi ? cleanExamCopy(staleness.reasonVi) : null
+          }
           previousCheckNote={prevNote}
           explanationPanelMode={panelModeByQid[question.id] ?? 'expanded'}
           onExplanationPanelModeChange={(nextMode) =>
             setPanelModeByQid((prev) => ({ ...prev, [question.id]: nextMode }))
           }
           headerActions={
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
+            <div className="ex-q-header-actions">
               {!showFullBar && (
                 <SourceLinkChip
                   subjectId={subjectId}
@@ -1138,7 +1217,7 @@ export function OriginalExamDetailPage({
                   page={qPdfPage}
                   questionNumber={orig.shortNum}
                   returnTo={qReturnTo}
-                  returnLabel={`${exam.title} · ${orig.label}`}
+                  returnLabel={`${cleanTitle} · ${orig.label}`}
                   to={qPdfHref}
                   unavailable={matAccess ? !matAccess.viewable : false}
                   unavailableReason={matAccess && !matAccess.viewable ? matAccess.noteVi : undefined}
@@ -1158,18 +1237,8 @@ export function OriginalExamDetailPage({
             </div>
           }
           footerSlot={
-            <div className="ex-q-actions__group" style={{ justifyContent: 'space-between', width: '100%' }}>
+            showFullBar ? (
               <div className="ex-q-actions__group">
-                <button
-                  type="button"
-                  className="ex-btn ex-btn--primary ex-btn--sm"
-                  onClick={() => void handleCheckQuestion(question)}
-                  disabled={selected.length === 0}
-                >
-                  <CheckCircle2 size={14} aria-hidden="true" />
-                  Kiểm tra đáp án
-                </button>
-
                 {hintCount > 0 && revealedHints < hintCount && (
                   <button
                     type="button"
@@ -1179,14 +1248,14 @@ export function OriginalExamDetailPage({
                     <Lightbulb size={14} aria-hidden="true" />
                     {revealedHints === 0
                       ? `Gợi ý (0/${hintCount})`
-                      : `Gợi ý tiếp (${revealedHints}/${hintCount})`}
+                      : `Gợi ý (${revealedHints}/${hintCount})`}
                   </button>
                 )}
 
                 {!grade && !showSolution && (
                   <button
                     type="button"
-                    className="ex-btn ex-btn--sm"
+                    className="ex-btn ex-btn--sm ex-btn--ghost"
                     onClick={() => handleRevealSolution(question.id)}
                   >
                     <Eye size={14} aria-hidden="true" />
@@ -1204,8 +1273,41 @@ export function OriginalExamDetailPage({
                     Làm lại
                   </button>
                 )}
+
+                <button
+                  type="button"
+                  className={`ex-btn ex-btn--sm${grade ? '' : ' ex-btn--primary'}`}
+                  onClick={() => void handleCheckQuestion(question)}
+                  disabled={selected.length === 0}
+                >
+                  <CheckCircle2 size={14} aria-hidden="true" />
+                  Kiểm tra đáp án
+                </button>
               </div>
-            </div>
+            ) : hasUtilityActions ? (
+              <div className="ex-q-utility-row">
+                {!grade && !showSolution && (
+                  <button
+                    type="button"
+                    className="ex-btn ex-btn--sm ex-btn--ghost"
+                    onClick={() => handleRevealSolution(question.id)}
+                  >
+                    <Eye size={14} aria-hidden="true" />
+                    Xem lời giải
+                  </button>
+                )}
+                {(selected.length > 0 || grade || showSolution || revealedHints > 0) && (
+                  <button
+                    type="button"
+                    className="ex-btn ex-btn--sm ex-btn--ghost"
+                    onClick={() => handleRetryQuestion(question)}
+                  >
+                    <RotateCcw size={13} aria-hidden="true" />
+                    Làm lại
+                  </button>
+                )}
+              </div>
+            ) : undefined
           }
         />
 
@@ -1214,76 +1316,69 @@ export function OriginalExamDetailPage({
     );
   };
 
+  const activeDraft = activeQuestion ? draftsByQid[activeQuestion.id] : undefined;
+  const activeSelected = activeDraft?.selectedOptionIds ?? [];
+  const activeGrade = activeQuestion ? gradeResultsByQid[activeQuestion.id] ?? null : null;
+  const activeHintCount = activeQuestion?.hints.length ?? 0;
+  const activeRevealedHints = activeDraft?.revealedHintLevel ?? 0;
+  const activeHintMode: CollapsiblePanelMode = activeQuestion
+    ? hintPanelModeByQid[activeQuestion.id] ?? 'expanded'
+    : 'expanded';
+  const activeOptCount = Math.min(6, activeQuestion?.options.length ?? 0);
+  const activeEndLetter = String.fromCharCode(64 + Math.max(1, activeOptCount));
+  const promoteNextAction = Boolean(activeGrade) && activeIndex < orderedQuestions.length - 1;
+
   return (
     <div className="page-container page-container--wide ex-page">
-      <nav className="ex-breadcrumb" aria-label="Đường dẫn">
-        <Link to={routes.subjectExams(subjectId)}>
-          <ArrowLeft size={14} aria-hidden="true" />
-          Đề thi thật ({subjectMeta.courseCode})
+      <nav className="ex-breadcrumb" aria-label="Quay lại">
+        <Link to={routes.subjectExams(subjectId)} className="ex-back-link">
+          <ArrowLeft size={15} aria-hidden="true" />
+          <span>Đề thi gốc</span>
         </Link>
-        <span aria-hidden="true">/</span>
-        <span>{formatSemesterLabel(exam.semester)}</span>
-        <span aria-hidden="true">/</span>
-        <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{exam.title}</span>
       </nav>
 
-      {/* Top Sticky Exam Toolbar (REG-006) */}
-      <div className="ex-toolbar sticky-bar">
-        <div className="ex-toolbar__left">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', minWidth: 0 }}>
-            <div className="ex-exam-card__badges">
-              <span className="ex-badge ex-badge--accent">
-                {formatSemesterLabel(exam.semester)}
-              </span>
-              <CompletenessBadge value={exam.completeness} size="sm" compact />
-              <span className={`ex-badge ex-badge--${keyMeta.tone}`}>{keyMeta.label}</span>
-              {exam.examCode && <span className="ex-badge ex-badge--mono">Mã {exam.examCode}</span>}
-              {exam.durationMinutes !== undefined && (
-                <span className="ex-badge ex-badge--mono">
-                  <Clock size={11} aria-hidden="true" />
-                  {exam.durationMinutes}p{exam.durationIsEstimated ? ' (ước tính)' : ''}
-                </span>
-              )}
-            </div>
-            <h1 className="ex-toolbar__title">{exam.title}</h1>
-          </div>
-        </div>
+      {/* Single concise exam detail header with collapsible provenance info */}
+      <header className="ex-detail-header">
+        <div className="ex-detail-header__top">
+          <h1 className="ex-detail-header__title">{cleanTitle}</h1>
 
-        <div className="ex-toolbar__right">
-          <div className="ex-tabs" role="tablist" aria-label="Chế độ xem đề gốc">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === 'single'}
-              className={`ex-tab${viewMode === 'single' ? ' ex-tab--active' : ''}`}
-              onClick={() => {
-                setViewMode('single');
-                updateUrlParams({ view: 'single' });
-              }}
-            >
-              <LayoutGrid size={14} aria-hidden="true" />
-              Luyện từng câu
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === 'full'}
-              className={`ex-tab${viewMode === 'full' ? ' ex-tab--active' : ''}`}
-              onClick={() => {
-                setViewMode('full');
-                updateUrlParams({ view: 'full' });
-              }}
-            >
-              <List size={14} aria-hidden="true" />
-              Luyện toàn bộ đề
-            </button>
+          <div className="ex-detail-header__controls">
+            <div className="ex-tabs" role="tablist" aria-label="Chế độ xem đề gốc">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={viewMode === 'single'}
+                className={`ex-tab${viewMode === 'single' ? ' ex-tab--active' : ''}`}
+                onClick={() => {
+                  setViewMode('single');
+                  updateUrlParams({ view: 'single' });
+                }}
+              >
+                <LayoutGrid size={14} aria-hidden="true" />
+                Từng câu
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={viewMode === 'full'}
+                className={`ex-tab${viewMode === 'full' ? ' ex-tab--active' : ''}`}
+                onClick={() => {
+                  setViewMode('full');
+                  updateUrlParams({ view: 'full' });
+                }}
+              >
+                <List size={14} aria-hidden="true" />
+                Toàn bộ đề
+              </button>
+            </div>
+
             <Link
               to={activePdfHref}
-              className="ex-tab"
+              className="ex-btn ex-btn--sm"
               title={
                 matAccess && !matAccess.viewable
                   ? matAccess.noteVi
-                  : `Mở PDF gốc${activePdfPage ? ` tại trang ${activePdfPage}` : ''} (có nút quay lại đúng câu này)`
+                  : `Mở PDF gốc${activePdfPage ? ` tại trang ${activePdfPage}` : ''}`
               }
             >
               {matAccess?.viewable ? (
@@ -1291,97 +1386,142 @@ export function OriginalExamDetailPage({
               ) : (
                 <Lock size={14} aria-hidden="true" />
               )}
-              Xem PDF gốc
+              PDF gốc
             </Link>
-          </div>
 
-          <Link
-            to={`${routes.subjectMock(subjectId)}?exam=${encodeURIComponent(exam.id)}`}
-            className="ex-btn ex-btn--tint ex-btn--sm"
-          >
-            <Timer size={14} aria-hidden="true" />
-            Thi thử đề này
-          </Link>
+            <Link
+              to={`${routes.subjectMock(subjectId)}?exam=${encodeURIComponent(exam.id)}`}
+              className="ex-btn ex-btn--tint ex-btn--sm"
+            >
+              <Timer size={14} aria-hidden="true" />
+              Thi thử đề này
+            </Link>
 
-          <button
-            type="button"
-            className="ex-btn ex-btn--sm ex-rail-toggle-mobile"
-            aria-expanded={mobileRailOpen}
-            onClick={() => setMobileRailOpen((o) => !o)}
-          >
-            Bảng câu ({counters.answered}/{counters.total})
-            {mobileRailOpen ? (
-              <ChevronUp size={14} aria-hidden="true" />
-            ) : (
-              <ChevronDown size={14} aria-hidden="true" />
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Integrity & counter strip */}
-      <div className="ex-banner ex-banner--info" role="note">
-        <ShieldCheck size={17} className="ex-banner__icon" aria-hidden="true" />
-        <div className="ex-banner__body">
-          <span>
-            <strong>Nguyên bản đề gốc:</strong> hiển thị đúng thứ tự{' '}
-            <span className="ex-mono">
-              {exam.expectedQuestionCount !== undefined
-                ? `${exam.actualQuestionCount}/${exam.expectedQuestionCount}`
-                : exam.actualQuestionCount}
-            </span>{' '}
-            câu · <strong className="ex-mono">{counters.verifiedTotal}</strong> câu VERIFIED · Đã
-            chọn <strong className="ex-mono">{counters.answered}/{counters.total}</strong> · Đã
-            kiểm tra <strong className="ex-mono">{counters.checked}</strong>
-            {counters.verifiedCorrect > 0 ? ` (${counters.verifiedCorrect} đúng)` : ''} · Đánh dấu{' '}
-            <strong className="ex-mono">{counters.bookmarked}</strong>. Nháp được tự động lưu trên
-            trình duyệt.
-          </span>
-          <span style={{ fontSize: 'var(--text-xs)' }}>{exam.gradingNote}</span>
-        </div>
-        {counters.answered > 0 && (
-          <div className="ex-banner__actions">
             <button
               type="button"
-              className="ex-btn ex-btn--sm ex-btn--ghost"
-              onClick={() => setResetConfirmOpen(true)}
+              className="ex-btn ex-btn--sm ex-rail-toggle-mobile"
+              aria-expanded={mobileRailOpen}
+              onClick={() => setMobileRailOpen((o) => !o)}
             >
-              <RotateCcw size={13} aria-hidden="true" />
-              Đặt lại nháp
+              Bảng câu ({counters.answered}/{counters.total})
+              {mobileRailOpen ? (
+                <ChevronUp size={14} aria-hidden="true" />
+              ) : (
+                <ChevronDown size={14} aria-hidden="true" />
+              )}
             </button>
           </div>
-        )}
-      </div>
+        </div>
 
-      {/* Transparent missing-question banner for PARTIAL / EXCERPT exams */}
-      {showMissingBanner && (
-        <div className="ex-banner ex-banner--warning" role="status">
-          <AlertTriangle size={18} className="ex-banner__icon" aria-hidden="true" />
-          <div className="ex-banner__body">
-            <span className="ex-banner__title">
-              Cảnh báo độ đầy đủ ({exam.completeness === 'EXCERPT' ? 'Bản trích đoạn' : 'Đề khôi phục một phần'})
+        <div className="ex-detail-header__meta">
+          <span>{formatSemesterLabel(exam.semester)}</span>
+          {exam.examCode && <span className="ex-mono">Mã {exam.examCode}</span>}
+          <span className="ex-mono">
+            {exam.expectedQuestionCount !== undefined
+              ? `${exam.actualQuestionCount}/${exam.expectedQuestionCount} câu`
+              : `${exam.actualQuestionCount} câu`}
+          </span>
+          <span>
+            <strong className="ex-mono">{counters.verifiedTotal}</strong>{' '}
+            {VERIFICATION_LABELS.VERIFIED.toLowerCase()}
+          </span>
+          {exam.durationMinutes !== undefined && (
+            <span className="ex-exam-card__meta-item">
+              <Clock size={13} aria-hidden="true" />
+              {exam.durationMinutes} phút{exam.durationIsEstimated ? ' (ước tính)' : ''}
             </span>
-            <span>
-              {exam.expectedQuestionCount !== undefined &&
-              exam.expectedQuestionCount > exam.actualQuestionCount
-                ? `Đề gốc dự kiến có ${exam.expectedQuestionCount} câu, hiện đã số hóa trung thực ${exam.actualQuestionCount} câu (thiếu ${exam.expectedQuestionCount - exam.actualQuestionCount} câu). Tuyệt đối không chèn câu tự biên soạn để bù số lượng.`
-                : 'Đề này chưa bao gồm toàn bộ số câu của đề thi gốc. Hãy đối chiếu trực tiếp PDF nguồn khi cần.'}
-            </span>
-            {exam.missingQuestionNotes && exam.missingQuestionNotes.length > 0 && (
+          )}
+          <span>
+            Đã chọn <strong className="ex-mono">{counters.answered}/{counters.total}</strong>
+            {counters.checked > 0 ? ` · Đã kiểm tra ${counters.checked}` : ''}
+          </span>
+
+          <span className="ex-detail-header__meta-actions">
+            <button
+              type="button"
+              className="ex-inline-toggle"
+              aria-expanded={infoOpen}
+              aria-controls="ex-orig-detail-info"
+              onClick={() => setInfoOpen((prev) => !prev)}
+            >
+              <Info size={13} aria-hidden="true" />
+              <span>Thông tin đề gốc</span>
+              {infoOpen ? (
+                <ChevronUp size={13} aria-hidden="true" />
+              ) : (
+                <ChevronDown size={13} aria-hidden="true" />
+              )}
+            </button>
+
+            {counters.answered > 0 && (
+              <button
+                type="button"
+                className="ex-inline-toggle"
+                onClick={() => setResetConfirmOpen(true)}
+              >
+                <RotateCcw size={12} aria-hidden="true" />
+                <span>Đặt lại nháp</span>
+              </button>
+            )}
+          </span>
+        </div>
+
+        {showMissingBanner && (
+          <p className="ex-detail-completeness" role="status">
+            <AlertTriangle size={14} className="ex-exam-card__partial-icon" aria-hidden="true" />
+            <span>{compactCompletenessLine}</span>
+          </p>
+        )}
+
+        {infoOpen && (
+          <div id="ex-orig-detail-info" className="ex-detail-info-panel">
+            <div className="ex-exam-card__badges">
+              <CompletenessBadge value={exam.completeness} size="sm" compact />
+              <span className={`ex-badge ex-badge--${keyMeta.tone}`}>{keyMeta.label}</span>
+              {counters.bookmarked > 0 && (
+                <span className="ex-badge ex-badge--flagged">
+                  Đã đánh dấu {counters.bookmarked}
+                </span>
+              )}
+            </div>
+            <p className="ex-detail-info-panel__text">
+              Đề giữ đúng thứ tự gốc, không chèn câu tự biên soạn để bù số lượng. Bài làm nháp được
+              tự động lưu trên trình duyệt của bạn.
+            </p>
+            {cleanGradingNote && (
+              <p className="ex-detail-info-panel__text">{cleanGradingNote}</p>
+            )}
+            {cleanMissingNotes.length > 0 && (
               <ul className="ex-banner__list">
-                {exam.missingQuestionNotes.map((note, i) => (
+                {cleanMissingNotes.map((note, i) => (
                   <li key={`miss-${i}`}>{note}</li>
                 ))}
               </ul>
             )}
             {missingOrderIds.length > 0 && (
-              <span style={{ fontSize: 'var(--text-xs)' }}>
-                Lưu ý kỹ thuật: {missingOrderIds.length} mã câu chưa tìm thấy trong shard câu hỏi.
-              </span>
+              <p className="ex-field__hint">
+                Lưu ý: có {missingOrderIds.length} câu chưa có nội dung chi tiết trong gói câu hỏi.
+              </p>
+            )}
+            {sourceMaterial && (
+              <div>
+                <SourceLinkChip
+                  subjectId={subjectId}
+                  materialId={exam.sourceMaterialId}
+                  title={sourceMaterial.displayTitle}
+                  page={exam.pdfPageStart}
+                  returnTo={activeReturnTo}
+                  returnLabel={cleanTitle}
+                  to={activePdfHref}
+                  unavailable={matAccess ? !matAccess.viewable : false}
+                  unavailableReason={matAccess && !matAccess.viewable ? matAccess.noteVi : undefined}
+                  size="sm"
+                />
+              </div>
             )}
           </div>
-        </div>
-      )}
+        )}
+      </header>
 
       {orderedQuestions.length === 0 ? (
         <EmptyState
@@ -1400,47 +1540,93 @@ export function OriginalExamDetailPage({
           <div className="ex-workspace__main">
             {activeQuestion && renderQuestionBlock(activeQuestion, activeIndex, false)}
 
-            <div className="ex-q-actions">
-              <button
-                type="button"
-                className="ex-btn"
-                disabled={activeIndex <= 0}
-                onClick={() => selectQuestionByIndex(activeIndex - 1)}
-              >
-                <ChevronLeft size={16} aria-hidden="true" />
-                Câu trước
-              </button>
+            {activeQuestion && (
+              <div className="ex-q-actions" role="toolbar" aria-label="Thao tác câu hỏi">
+                <div className="ex-q-actions__group">
+                  <button
+                    type="button"
+                    className="ex-btn"
+                    disabled={activeIndex <= 0}
+                    onClick={() => selectQuestionByIndex(activeIndex - 1)}
+                    title="Câu trước (←)"
+                  >
+                    <ChevronLeft size={16} aria-hidden="true" />
+                    Câu trước
+                  </button>
 
-              <span className="ex-mono ex-muted" style={{ fontSize: 'var(--text-sm)' }}>
-                {activeOrigInfo ? `${activeOrigInfo.label} · ` : ''}
-                {activeIndex + 1} / {orderedQuestions.length}
-              </span>
+                  {activeHintCount > 0 && (
+                    <button
+                      type="button"
+                      className="ex-btn ex-btn--tint"
+                      onClick={() => {
+                        if (activeRevealedHints < activeHintCount) {
+                          handleRevealNextHint(activeQuestion);
+                        } else {
+                          setHintPanelModeByQid((prev) => ({
+                            ...prev,
+                            [activeQuestion.id]:
+                              activeHintMode === 'expanded' ? 'collapsed' : 'expanded',
+                          }));
+                        }
+                      }}
+                      title="Gợi ý (phím H)"
+                    >
+                      <Lightbulb size={15} aria-hidden="true" />
+                      {activeRevealedHints === 0
+                        ? `Gợi ý (0/${activeHintCount})`
+                        : activeRevealedHints < activeHintCount
+                          ? `Gợi ý (${activeRevealedHints}/${activeHintCount})`
+                          : activeHintMode === 'expanded'
+                            ? `Ẩn gợi ý (${activeHintCount}/${activeHintCount})`
+                            : `Gợi ý (${activeHintCount}/${activeHintCount})`}
+                    </button>
+                  )}
+                </div>
 
-              <button
-                type="button"
-                className="ex-btn ex-btn--primary"
-                disabled={activeIndex >= orderedQuestions.length - 1}
-                onClick={() => selectQuestionByIndex(activeIndex + 1)}
-              >
-                Câu tiếp
-                <ChevronRight size={16} aria-hidden="true" />
-              </button>
-            </div>
+                <div className="ex-q-actions__group">
+                  <button
+                    type="button"
+                    className={`ex-btn${promoteNextAction ? ' ex-btn--primary' : ''}`}
+                    disabled={activeIndex >= orderedQuestions.length - 1}
+                    onClick={() => selectQuestionByIndex(activeIndex + 1)}
+                    title="Câu tiếp (→)"
+                  >
+                    Câu tiếp
+                    <ChevronRight size={16} aria-hidden="true" />
+                  </button>
+
+                  <button
+                    type="button"
+                    className={`ex-btn${activeGrade ? '' : ' ex-btn--primary'}`}
+                    disabled={activeSelected.length === 0}
+                    onClick={() => void handleCheckQuestion(activeQuestion)}
+                    title="Kiểm tra đáp án (phím Enter)"
+                  >
+                    <CheckCircle2 size={15} aria-hidden="true" />
+                    Kiểm tra đáp án
+                  </button>
+                </div>
+              </div>
+            )}
 
             <div className="ex-shortcut-hint" aria-label="Phím tắt nhanh">
-              <span>
-                <kbd className="ex-kbd">A</kbd>–<kbd className="ex-kbd">F</kbd> /{' '}
-                <kbd className="ex-kbd">1</kbd>–<kbd className="ex-kbd">6</kbd> Chọn đáp án
-              </span>
+              {activeOptCount >= 2 && (
+                <span>
+                  <kbd className="ex-kbd">A</kbd>–<kbd className="ex-kbd">{activeEndLetter}</kbd> /{' '}
+                  <kbd className="ex-kbd">1</kbd>–<kbd className="ex-kbd">{activeOptCount}</kbd> Chọn đáp án
+                </span>
+              )}
               <span>
                 <kbd className="ex-kbd">Enter</kbd> Kiểm tra
               </span>
               <span>
                 <kbd className="ex-kbd">←</kbd> <kbd className="ex-kbd">→</kbd> Chuyển câu
               </span>
-              <span>
-                <kbd className="ex-kbd">H</kbd> Gợi ý tiếp
-              </span>
+              {activeHintCount > 0 && (
+                <span>
+                  <kbd className="ex-kbd">H</kbd> Gợi ý
+                </span>
+              )}
               <span>
                 <kbd className="ex-kbd">B</kbd> Đánh dấu
               </span>

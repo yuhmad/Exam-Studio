@@ -9,8 +9,6 @@ import {
 import { Link, useLocation, useParams } from 'react-router-dom';
 import {
   AlertTriangle,
-  ArrowRight,
-  Bookmark,
   Check,
   CheckCircle2,
   CircleAlert,
@@ -23,6 +21,7 @@ import {
   RotateCcw,
   Save,
   Search,
+  SlidersHorizontal,
   StickyNote,
   X,
   XCircle,
@@ -33,35 +32,40 @@ import { useSubjectPack } from '@/app/useSubjectPack';
 import { EmptyState } from '@/components/EmptyState';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import { MathText } from '@/components/MathText';
+import { SectionTabs, type SectionTabItem } from '@/components/SectionTabs';
 import { SourceLinkChip } from '@/components/SourceLinkChip';
-import {
-  DifficultyBadge,
-  SourceTypeBadge,
-  VerificationBadge,
-} from '@/components/StatusBadge';
-import { SubjectBadge } from '@/components/SubjectBadge';
 import { resolveMaterialAccess } from '@/core/engine/packLoader';
-import {
-  SUBJECT_REGISTRY,
-  type Chapter,
-  type MaterialRecord,
-  type MistakeRecord,
-  type Question,
-  type QuestionOption,
-  type SubjectId,
-  type SubjectPack,
-  type Topic,
+import type {
+  Chapter,
+  MaterialRecord,
+  MistakeRecord,
+  Question,
+  QuestionOption,
+  SubjectId,
+  SubjectPack,
+  Topic,
 } from '@/core/types';
 import {
   formatDateVi,
   matchesVietnameseSearch,
   normalizeNfc,
 } from '@/core/utils';
+import {
+  sanitizeStudentText,
+  stripSubjectPrefix,
+  VERIFICATION_LABELS,
+} from '@/core/utils/studentText';
 import { db } from '@/storage/db';
 import '../library-notes.css';
+import '../review-v11.css';
 
 type MistakeTab = 'active' | 'resolved' | 'all';
 type MistakeSort = 'most_wrong' | 'most_recent';
+
+interface BookmarkCountState {
+  readonly subjectId: SubjectId;
+  readonly count?: number;
+}
 
 function formatTimestampVi(ms: number): string {
   const date = new Date(ms);
@@ -71,28 +75,33 @@ function formatTimestampVi(ms: number): string {
   return `${hh}:${mm} · ${formatDateVi(date)}`;
 }
 
-function buildChapterLabel(ch: Chapter | undefined, fallbackId: string): string {
-  if (!ch) return `Chương (${fallbackId})`;
-  const prefix = ch.code ? `${ch.code} — ` : `Chương ${ch.order}: `;
-  return `${prefix}${ch.title}`;
+function buildChapterLabel(
+  ch: Chapter | undefined,
+  subjectId: SubjectId,
+): string {
+  if (!ch) return 'Chưa phân chương';
+  const cleanTitle = sanitizeStudentText(
+    stripSubjectPrefix(normalizeNfc(ch.title), subjectId),
+  );
+  return `Chương ${ch.order}: ${cleanTitle}`;
 }
 
 function resolveOptionsByIds(
   question: Question,
   ids: readonly string[],
-): { found: QuestionOption[]; missingIds: string[] } {
+): { found: QuestionOption[]; missingCount: number } {
   const byId = new Map(question.options.map((opt) => [opt.id, opt]));
   const found: QuestionOption[] = [];
-  const missingIds: string[] = [];
+  let missingCount = 0;
   for (const id of ids) {
     const opt = byId.get(id);
     if (opt) {
       found.push(opt);
     } else {
-      missingIds.push(id);
+      missingCount += 1;
     }
   }
-  return { found, missingIds };
+  return { found, missingCount };
 }
 
 export interface MistakesPageProps {
@@ -121,23 +130,26 @@ export function MistakesPage({
   const sortSelectId = useId();
 
   const loadTokenRef = useRef(0);
+  const bookmarkCountTokenRef = useRef(0);
   const noteDraftsRef = useRef<Record<string, string>>({});
 
   const [records, setRecords] = useState<MistakeRecord[]>([]);
   const [recordsLoading, setRecordsLoading] = useState(true);
+  const [bookmarkCount, setBookmarkCount] = useState<BookmarkCountState | null>(null);
   const [activeTab, setActiveTab] = useState<MistakeTab>('active');
   const [chapterFilter, setChapterFilter] = useState<string>('ALL');
   const [sortBy, setSortBy] = useState<MistakeSort>('most_wrong');
   const [searchQuery, setSearchQuery] = useState('');
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
+  const [editingNoteIds, setEditingNoteIds] = useState<Record<string, boolean>>({});
   const [savingNoteIds, setSavingNoteIds] = useState<Record<string, boolean>>({});
   const [savedNoticeIds, setSavedNoticeIds] = useState<Record<string, boolean>>({});
   const [expandedExplanations, setExpandedExplanations] = useState<
     Record<string, boolean>
   >({});
 
-  // Keep ref in sync for async safety (REG-003)
   noteDraftsRef.current = noteDrafts;
 
   // Strict subject isolation on switch
@@ -147,7 +159,9 @@ export function MistakesPage({
     setChapterFilter('ALL');
     setSortBy('most_wrong');
     setSearchQuery('');
+    setMobileFiltersOpen(false);
     setNoteDrafts({});
+    setEditingNoteIds({});
     setSavingNoteIds({});
     setSavedNoticeIds({});
     setExpandedExplanations({});
@@ -193,6 +207,28 @@ export function MistakesPage({
     void loadMistakes();
   }, [loadMistakes, dataVersion]);
 
+  // Independent numeric count only for the shared SectionTabs switcher
+  useEffect(() => {
+    bookmarkCountTokenRef.current += 1;
+    const token = bookmarkCountTokenRef.current;
+    if (!subjectId) {
+      setBookmarkCount(null);
+      return;
+    }
+    void db.bookmarks
+      .where('subjectId')
+      .equals(subjectId)
+      .count()
+      .then((count) => {
+        if (bookmarkCountTokenRef.current !== token) return;
+        setBookmarkCount({ subjectId, count });
+      })
+      .catch(() => {
+        if (bookmarkCountTokenRef.current !== token) return;
+        setBookmarkCount({ subjectId });
+      });
+  }, [subjectId, dataVersion]);
+
   const lookups = useMemo(() => {
     const questionsById = new Map<string, Question>();
     const chaptersById = new Map<string, Chapter>();
@@ -233,21 +269,14 @@ export function MistakesPage({
   const counts = useMemo(() => {
     let active = 0;
     let resolved = 0;
-    let totalWrongAttempts = 0;
     for (const r of records) {
-      totalWrongAttempts += r.wrongCount;
       if (r.reviewStatus === 'resolved') {
         resolved += 1;
       } else {
         active += 1;
       }
     }
-    return {
-      active,
-      resolved,
-      all: records.length,
-      totalWrongAttempts,
-    };
+    return { active, resolved, all: records.length };
   }, [records]);
 
   const filteredRecords = useMemo(() => {
@@ -268,12 +297,10 @@ export function MistakesPage({
         const tp = lookups.topicsById.get(q?.topicId ?? rec.topicId);
         const currentNote = noteDrafts[rec.id] ?? rec.personalNote;
         const haystack = [
-          rec.questionId,
           q?.stem ?? '',
           ...(q?.options.map((o) => o.text) ?? []),
           ...(q?.tags ?? []),
           ch?.title ?? '',
-          ch?.code ?? '',
           tp?.title ?? '',
           currentNote,
         ].join(' ');
@@ -302,10 +329,32 @@ export function MistakesPage({
     noteDrafts,
   ]);
 
+  const handleOpenNoteEditor = useCallback((rec: MistakeRecord) => {
+    setNoteDrafts((prev) => ({
+      ...prev,
+      [rec.id]: prev[rec.id] !== undefined ? prev[rec.id]! : rec.personalNote,
+    }));
+    setEditingNoteIds((prev) => ({ ...prev, [rec.id]: true }));
+  }, []);
+
+  const handleCancelNoteEditor = useCallback((rec: MistakeRecord) => {
+    setNoteDrafts((prev) => ({ ...prev, [rec.id]: rec.personalNote }));
+    setEditingNoteIds((prev) => {
+      const copy = { ...prev };
+      delete copy[rec.id];
+      return copy;
+    });
+  }, []);
+
   const handleSaveNote = useCallback(
     async (rec: MistakeRecord, showToastOnSave: boolean) => {
       const draft = noteDraftsRef.current[rec.id] ?? rec.personalNote;
       if (draft === rec.personalNote) {
+        setEditingNoteIds((prev) => {
+          const copy = { ...prev };
+          delete copy[rec.id];
+          return copy;
+        });
         return;
       }
       setSavingNoteIds((prev) => ({ ...prev, [rec.id]: true }));
@@ -322,6 +371,11 @@ export function MistakesPage({
         setRecords((prev) =>
           prev.map((item) => (item.id === rec.id ? updated : item)),
         );
+        setEditingNoteIds((prev) => {
+          const copy = { ...prev };
+          delete copy[rec.id];
+          return copy;
+        });
         setSavedNoticeIds((prev) => ({ ...prev, [rec.id]: true }));
         window.setTimeout(() => {
           setSavedNoticeIds((prev) => {
@@ -380,7 +434,7 @@ export function MistakesPage({
           tone: nextResolved ? 'success' : 'info',
           title: nextResolved
             ? 'Đã đánh dấu khắc phục'
-            : 'Đã mở lại để tiếp tục ôn',
+            : 'Đã chuyển về cần ôn lại',
           durationMs: 2400,
         });
       } catch (err) {
@@ -394,12 +448,43 @@ export function MistakesPage({
     [bumpDataVersion, pushToast],
   );
 
+  const sectionTabItems = useMemo<readonly SectionTabItem[]>(() => {
+    if (!subjectId) return [];
+    const savedCount =
+      bookmarkCount?.subjectId === subjectId ? bookmarkCount.count : undefined;
+    return [
+      {
+        id: 'flashcards',
+        label: 'Flashcard',
+        to: routes.subjectFlashcards(subjectId),
+        active: false,
+      },
+      {
+        id: 'mistakes',
+        label: 'Lỗi sai',
+        to: routes.subjectMistakes(subjectId),
+        active: true,
+        count: counts.active,
+      },
+      {
+        id: 'bookmarks',
+        label: 'Đã lưu',
+        to: routes.subjectBookmarks(subjectId),
+        active: false,
+        count: savedCount,
+      },
+    ];
+  }, [bookmarkCount, counts.active, subjectId]);
+
   const hasFilters =
     chapterFilter !== 'ALL' || searchQuery.trim().length > 0;
+  const hasSecondaryFilter = chapterFilter !== 'ALL' || sortBy !== 'most_wrong';
 
   if (!subjectId) {
     return (
-      <div className="ln-page">
+      <div className="ln-page rv-page">
+        <h1 className="rv-sr-only">Sổ tay lỗi sai</h1>
+        <h2 className="rv-sr-only">Thông báo</h2>
         <EmptyState
           title="Không tìm thấy học phần"
           description="Vui lòng chọn môn học hợp lệ từ trang chủ."
@@ -413,286 +498,239 @@ export function MistakesPage({
     );
   }
 
-  const subjectMeta = SUBJECT_REGISTRY[subjectId];
   const currentReturnTo = `${location.pathname}${location.search}`;
   const retryMistakesHref = `${routes.subjectPractice(subjectId)}?mode=mistakes`;
-  const bookmarksHref = routes.subjectBookmarks(subjectId);
 
   return (
-    <div className="ln-page">
-      {/* Header */}
-      <header className="ln-header">
-        <div className="ln-header__main">
-          <div className="ln-header__eyebrow">
-            <SubjectBadge subjectId={subjectId} variant="code" size="sm" />
-            <span>Ôn tập lỗi sai có trọng tâm</span>
-          </div>
-          <h1 className="ln-header__title">
-            Sổ tay lỗi sai {subjectMeta.courseCode}
-          </h1>
-          <p className="ln-header__desc">
-            Tự động lưu các câu bạn trả lời sai trong Luyện trắc nghiệm và Thi thử của môn{' '}
-            <strong>{subjectMeta.nameVi}</strong>. Các câu chưa xác minh hoặc mâu thuẫn nguồn không
-            bị tính là sai tự động.
+    <div className="ln-page rv-page">
+      <SectionTabs items={sectionTabItems} ariaLabel="Khu vực ôn lại" />
+
+      <header className="rv-header">
+        <div className="rv-header__text">
+          <h1 className="rv-title">Sổ tay lỗi sai</h1>
+          <p className="rv-subtitle">
+            Các câu bạn trả lời sai khi luyện tập và thi thử được gom lại tại đây để xem lại.
           </p>
         </div>
-        <div className="ln-header__actions">
-          {counts.active > 0 && (
+        {counts.active > 0 && (
+          <div className="rv-header__action">
             <Link to={retryMistakesHref} className="ln-btn ln-btn--primary">
               <Play size={15} aria-hidden="true" />
-              <span>Luyện lại {counts.active} câu chưa khắc phục</span>
+              <span>Luyện lại câu sai</span>
             </Link>
-          )}
-        </div>
+          </div>
+        )}
       </header>
 
-      {/* Separation Link Banner to Bookmarks */}
-      <div className="ln-banner ln-banner--accent" role="note">
-        <div className="ln-banner__body">
-          <Bookmark size={16} className="ln-banner__icon" aria-hidden="true" />
-          <span>
-            Câu đánh dấu được quản lý riêng tại <strong>Đánh dấu</strong> để không trộn lẫn với các
-            câu làm sai tự động.
-          </span>
-        </div>
-        <div className="ln-banner__actions">
-          <Link to={bookmarksHref} className="ln-btn ln-btn--sm">
-            <span>Mở Đánh dấu</span>
-            <ArrowRight size={14} aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
+      {records.length > 0 && (
+        <section className="rv-controls" aria-label="Lọc và phân loại lỗi sai">
+          <h2 className="rv-sr-only">Bộ lọc sổ tay lỗi sai</h2>
+          <div className="ln-tabs" role="tablist" aria-label="Trạng thái lỗi sai">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'active'}
+              className={`ln-tab ${activeTab === 'active' ? 'ln-tab--active' : ''}`}
+              onClick={() => setActiveTab('active')}
+            >
+              <span>Cần khắc phục</span>
+              <span className="ln-tab__count">{counts.active}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'resolved'}
+              className={`ln-tab ${activeTab === 'resolved' ? 'ln-tab--active' : ''}`}
+              onClick={() => setActiveTab('resolved')}
+            >
+              <span>Đã khắc phục</span>
+              <span className="ln-tab__count">{counts.resolved}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'all'}
+              className={`ln-tab ${activeTab === 'all' ? 'ln-tab--active' : ''}`}
+              onClick={() => setActiveTab('all')}
+            >
+              <span>Tất cả</span>
+              <span className="ln-tab__count">{counts.all}</span>
+            </button>
+          </div>
 
-      {/* KPI Row */}
-      <section className="ln-kpi-grid" aria-label="Tóm tắt sổ tay lỗi sai">
-        <div className="ln-kpi ln-kpi--error">
-          <span className="ln-kpi__label">
-            <XCircle size={14} aria-hidden="true" />
-            Cần khắc phục
-          </span>
-          <span className="ln-kpi__value">{counts.active}</span>
-          <span className="ln-kpi__sub">Ưu tiên luyện lại trước ngày thi</span>
-        </div>
-        <div className="ln-kpi ln-kpi--success">
-          <span className="ln-kpi__label">
-            <CheckCircle2 size={14} aria-hidden="true" />
-            Đã khắc phục
-          </span>
-          <span className="ln-kpi__value">{counts.resolved}</span>
-          <span className="ln-kpi__sub">Đã tự đánh dấu nắm vững</span>
-        </div>
-        <div className="ln-kpi ln-kpi--accent">
-          <span className="ln-kpi__label">
-            <Clock size={14} aria-hidden="true" />
-            Tổng câu từng sai
-          </span>
-          <span className="ln-kpi__value">{counts.all}</span>
-          <span className="ln-kpi__sub">
-            {counts.totalWrongAttempts} lượt sai đã ghi nhận
-          </span>
-        </div>
-      </section>
+          <div className="rv-filter-bar">
+            <div className="rv-filter-bar__main">
+              <div className="ln-search-wrap">
+                <Search size={16} className="ln-search-icon" aria-hidden="true" />
+                <label htmlFor={searchInputId} className="rv-sr-only">
+                  Tìm kiếm câu lỗi sai
+                </label>
+                <input
+                  id={searchInputId}
+                  type="search"
+                  className="ln-search-input"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Tìm theo đề bài, đáp án, ghi chú hoặc chương…"
+                />
+                {searchQuery.length > 0 && (
+                  <button
+                    type="button"
+                    className="ln-search-clear"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Xóa từ khóa tìm kiếm"
+                  >
+                    <X size={15} aria-hidden="true" />
+                  </button>
+                )}
+              </div>
 
-      {/* Tabs */}
-      <div className="ln-tabs" role="tablist" aria-label="Trạng thái lỗi sai">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'active'}
-          className={`ln-tab ${activeTab === 'active' ? 'ln-tab--active' : ''}`}
-          onClick={() => setActiveTab('active')}
-        >
-          <span>Cần khắc phục</span>
-          <span className="ln-tab__count">{counts.active}</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'resolved'}
-          className={`ln-tab ${activeTab === 'resolved' ? 'ln-tab--active' : ''}`}
-          onClick={() => setActiveTab('resolved')}
-        >
-          <span>Đã khắc phục</span>
-          <span className="ln-tab__count">{counts.resolved}</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'all'}
-          className={`ln-tab ${activeTab === 'all' ? 'ln-tab--active' : ''}`}
-          onClick={() => setActiveTab('all')}
-        >
-          <span>Tất cả</span>
-          <span className="ln-tab__count">{counts.all}</span>
-        </button>
-      </div>
-
-      {/* Filters & Sort */}
-      <section className="ln-toolbar" aria-label="Bộ lọc sổ tay lỗi sai">
-        <div className="ln-toolbar__row">
-          <div className="ln-search-wrap">
-            <Search size={16} className="ln-search-icon" aria-hidden="true" />
-            <label htmlFor={searchInputId} className="sr-only">
-              Tìm kiếm câu lỗi sai
-            </label>
-            <input
-              id={searchInputId}
-              type="search"
-              className="ln-search-input"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm theo đề bài, đáp án, ghi chú cá nhân, chương hoặc mã câu…"
-            />
-            {searchQuery.length > 0 && (
               <button
                 type="button"
-                className="ln-search-clear"
-                onClick={() => setSearchQuery('')}
-                aria-label="Xóa từ khóa tìm kiếm"
+                className={`rv-tool-btn rv-mobile-filter-toggle${
+                  mobileFiltersOpen || hasSecondaryFilter ? ' is-active' : ''
+                }`}
+                aria-expanded={mobileFiltersOpen}
+                aria-controls="rv-mistakes-selects"
+                onClick={() => setMobileFiltersOpen((prev) => !prev)}
               >
-                <X size={15} aria-hidden="true" />
+                <SlidersHorizontal size={14} aria-hidden="true" />
+                <span>Lọc</span>
+                {hasSecondaryFilter && <span className="rv-tool-btn__dot" aria-hidden="true" />}
               </button>
+
+              <div
+                id="rv-mistakes-selects"
+                className={`rv-filter-bar__selects${mobileFiltersOpen ? ' is-open' : ''}`}
+              >
+                <label htmlFor={chapterSelectId} className="rv-sr-only">
+                  Lọc theo chương
+                </label>
+                <select
+                  id={chapterSelectId}
+                  className="ln-select"
+                  value={chapterFilter}
+                  onChange={(e) => setChapterFilter(e.target.value)}
+                >
+                  <option value="ALL">Tất cả chương</option>
+                  {sortedChapters.map((ch) => (
+                    <option key={ch.id} value={ch.id}>
+                      {buildChapterLabel(ch, subjectId)}
+                    </option>
+                  ))}
+                </select>
+
+                <label htmlFor={sortSelectId} className="rv-sr-only">
+                  Sắp xếp theo
+                </label>
+                <select
+                  id={sortSelectId}
+                  className="ln-select"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as MistakeSort)}
+                >
+                  <option value="most_wrong">Sai nhiều nhất</option>
+                  <option value="most_recent">Mới sai gần đây</option>
+                </select>
+              </div>
+            </div>
+
+            {hasFilters && (
+              <div>
+                <button
+                  type="button"
+                  className="rv-link-btn"
+                  onClick={() => {
+                    setChapterFilter('ALL');
+                    setSearchQuery('');
+                  }}
+                >
+                  <RotateCcw size={13} aria-hidden="true" />
+                  <span>Xóa bộ lọc</span>
+                </button>
+              </div>
             )}
           </div>
-          {hasFilters && (
-            <button
-              type="button"
-              className="ln-btn ln-btn--ghost ln-btn--sm"
-              onClick={() => {
-                setChapterFilter('ALL');
-                setSearchQuery('');
-              }}
-            >
-              <RotateCcw size={14} aria-hidden="true" />
-              <span>Xóa bộ lọc</span>
-            </button>
-          )}
-        </div>
+        </section>
+      )}
 
-        <div className="ln-filter-grid">
-          <div className="ln-field">
-            <label htmlFor={chapterSelectId} className="ln-label">
-              Chương
-            </label>
-            <select
-              id={chapterSelectId}
-              className="ln-select"
-              value={chapterFilter}
-              onChange={(e) => setChapterFilter(e.target.value)}
-            >
-              <option value="ALL">Tất cả chương</option>
-              {sortedChapters.map((ch) => (
-                <option key={ch.id} value={ch.id}>
-                  {buildChapterLabel(ch, ch.id)}
-                </option>
-              ))}
-            </select>
+      <section aria-label="Danh sách lỗi sai">
+        <h2 className="rv-sr-only">Danh sách lỗi sai</h2>
+        {packLoading || recordsLoading ? (
+          <div className="ln-q-list" aria-busy="true" aria-label="Đang tải sổ tay lỗi sai">
+            <LoadingSkeleton variant="question" />
+            <LoadingSkeleton variant="question" />
           </div>
-          <div className="ln-field">
-            <label htmlFor={sortSelectId} className="ln-label">
-              Sắp xếp theo
-            </label>
-            <select
-              id={sortSelectId}
-              className="ln-select"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as MistakeSort)}
-            >
-              <option value="most_wrong">Sai nhiều nhất</option>
-              <option value="most_recent">Mới sai gần đây</option>
-            </select>
-          </div>
-        </div>
-      </section>
-
-      {/* Content */}
-      {packLoading || recordsLoading ? (
-        <div className="ln-q-list" aria-label="Đang tải sổ tay lỗi sai">
-          <LoadingSkeleton variant="question" />
-          <LoadingSkeleton variant="question" />
-        </div>
-      ) : packError ? (
-        <EmptyState
-          icon={<AlertTriangle size={28} />}
-          title="Không thể tải ngân hàng câu hỏi"
-          description={packError}
-          action={
-            <button
-              type="button"
-              className="ln-btn ln-btn--primary"
-              onClick={packResult.retry}
-            >
-              <RefreshCw size={15} aria-hidden="true" />
-              <span>Thử lại</span>
-            </button>
-          }
-        />
-      ) : records.length === 0 ? (
-        <EmptyState
-          icon={<CheckCircle2 size={28} />}
-          title="Chưa có lỗi sai nào được ghi nhận"
-          description={`Khi bạn làm sai câu hỏi trong Luyện trắc nghiệm hoặc Thi thử môn ${subjectMeta.courseCode}, hệ thống sẽ tự động lưu lại tại đây để bạn ghi chú và ôn tập lại.`}
-          action={
-            <Link
-              to={routes.subjectPractice(subjectId)}
-              className="ln-btn ln-btn--primary"
-            >
-              Bắt đầu luyện trắc nghiệm
-            </Link>
-          }
-          secondaryAction={
-            <Link to={bookmarksHref} className="ln-btn">
-              Xem câu đã đánh dấu
-            </Link>
-          }
-        />
-      ) : filteredRecords.length === 0 ? (
-        <EmptyState
-          icon={<Search size={26} />}
-          title={
-            activeTab === 'active' && !hasFilters
-              ? 'Bạn đã khắc phục hết các lỗi sai hiện tại'
-              : activeTab === 'resolved' && !hasFilters
-                ? 'Chưa có câu nào được đánh dấu đã khắc phục'
-                : 'Không có lỗi sai nào khớp bộ lọc'
-          }
-          description={
-            activeTab === 'active' && !hasFilters
-              ? 'Chuyển sang tab "Đã khắc phục" nếu bạn muốn xem lại ghi chú cũ.'
-              : 'Thử đổi tab trạng thái, chọn chương khác hoặc xóa từ khóa tìm kiếm.'
-          }
-          action={
-            hasFilters ? (
+        ) : packError ? (
+          <EmptyState
+            icon={<AlertTriangle size={28} />}
+            title="Không thể tải ngân hàng câu hỏi"
+            description={packError}
+            action={
               <button
                 type="button"
                 className="ln-btn ln-btn--primary"
-                onClick={() => {
-                  setChapterFilter('ALL');
-                  setSearchQuery('');
-                }}
+                onClick={packResult.retry}
               >
-                <RotateCcw size={14} aria-hidden="true" />
-                <span>Xóa bộ lọc</span>
+                <RefreshCw size={15} aria-hidden="true" />
+                <span>Thử lại</span>
               </button>
-            ) : activeTab !== 'all' ? (
-              <button
-                type="button"
-                className="ln-btn"
-                onClick={() => setActiveTab('all')}
+            }
+          />
+        ) : records.length === 0 ? (
+          <EmptyState
+            icon={<CheckCircle2 size={28} />}
+            title="Chưa có lỗi sai nào"
+            description="Khi bạn làm sai câu hỏi trong luyện tập hoặc thi thử, câu hỏi sẽ tự động hiện tại đây để bạn đối chiếu và ôn lại."
+            action={
+              <Link
+                to={routes.subjectPractice(subjectId)}
+                className="ln-btn ln-btn--primary"
               >
-                Xem tất cả ({counts.all})
-              </button>
-            ) : undefined
-          }
-        />
-      ) : (
-        <>
-          <div className="ln-results-bar" role="status" aria-live="polite">
-            <span>
-              Hiển thị <strong>{filteredRecords.length}</strong> câu lỗi sai
-            </span>
-          </div>
-
+                Bắt đầu luyện tập
+              </Link>
+            }
+          />
+        ) : filteredRecords.length === 0 ? (
+          <EmptyState
+            icon={<Search size={26} />}
+            title={
+              activeTab === 'active' && !hasFilters
+                ? 'Bạn đã khắc phục hết các câu sai hiện tại'
+                : activeTab === 'resolved' && !hasFilters
+                  ? 'Chưa có câu nào đã khắc phục'
+                  : 'Không có câu nào khớp bộ lọc'
+            }
+            description={
+              activeTab === 'active' && !hasFilters
+                ? 'Chuyển sang tab Đã khắc phục nếu bạn muốn xem lại ghi chú cũ.'
+                : 'Thử chọn tab khác, đổi chương hoặc xóa từ khóa tìm kiếm.'
+            }
+            action={
+              hasFilters ? (
+                <button
+                  type="button"
+                  className="ln-btn ln-btn--primary"
+                  onClick={() => {
+                    setChapterFilter('ALL');
+                    setSearchQuery('');
+                  }}
+                >
+                  <RotateCcw size={14} aria-hidden="true" />
+                  <span>Xóa bộ lọc</span>
+                </button>
+              ) : activeTab !== 'all' ? (
+                <button
+                  type="button"
+                  className="ln-btn"
+                  onClick={() => setActiveTab('all')}
+                >
+                  Xem tất cả ({counts.all})
+                </button>
+              ) : undefined
+            }
+          />
+        ) : (
           <div className="ln-q-list">
             {filteredRecords.map((rec) => {
               const question = lookups.questionsById.get(rec.questionId);
@@ -704,6 +742,8 @@ export function MistakesPage({
               );
               const isResolved = rec.reviewStatus === 'resolved';
               const isReviewing = rec.reviewStatus === 'reviewing';
+              const savedNote = rec.personalNote.trim();
+              const isEditingNote = Boolean(editingNoteIds[rec.id]);
               const draftNote = noteDrafts[rec.id] ?? rec.personalNote;
               const isDirty = draftNote !== rec.personalNote;
               const isSaving = Boolean(savingNoteIds[rec.id]);
@@ -713,15 +753,6 @@ export function MistakesPage({
                 question: rec.questionId,
               });
 
-              const cardClass = [
-                'ln-q-card',
-                isResolved
-                  ? 'ln-q-card--resolved'
-                  : isReviewing
-                    ? 'ln-q-card--reviewing'
-                    : 'ln-q-card--unresolved',
-              ].join(' ');
-
               const chosenResolved = question
                 ? resolveOptionsByIds(question, rec.lastSelectedOptionIds)
                 : null;
@@ -729,129 +760,120 @@ export function MistakesPage({
                 ? resolveOptionsByIds(question, question.correctOptionIds)
                 : null;
 
+              const cleanTopic = topic
+                ? sanitizeStudentText(
+                    stripSubjectPrefix(normalizeNfc(topic.title), subjectId),
+                  )
+                : '';
+
               return (
-                <article key={rec.id} className={cardClass}>
-                  {/* Top Badges & Wrong Count */}
-                  <div className="ln-q-card__head">
-                    <div className="ln-q-card__badges">
+                <article
+                  key={rec.id}
+                  className={`ln-q-card rv-card${isResolved ? ' ln-q-card--resolved' : ''}`}
+                >
+                  <div className="rv-card__meta-row">
+                    <div className="rv-card__meta-left">
                       <span
-                        className={`ln-chip ${isResolved ? 'ln-chip--success' : 'ln-chip--error'}`}
-                      >
-                        <XCircle size={12} aria-hidden="true" />
-                        <span>Sai {rec.wrongCount} lần</span>
-                      </span>
-                      <span
-                        className={`ln-chip ${
-                          isResolved
-                            ? 'ln-chip--success'
-                            : isReviewing
-                              ? 'ln-chip--warning'
-                              : 'ln-chip--flagged'
+                        className={`rv-wrong-count${
+                          isResolved ? ' rv-wrong-count--resolved' : ''
                         }`}
                       >
-                        {isResolved
-                          ? 'Đã khắc phục'
-                          : isReviewing
-                            ? 'Đang ôn lại'
-                            : 'Cần khắc phục'}
+                        Sai {rec.wrongCount} lần
                       </span>
+                      {activeTab === 'all' && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span
+                            className={`rv-status-text${
+                              isResolved ? ' rv-status-text--resolved' : ''
+                            }`}
+                          >
+                            {isResolved
+                              ? 'Đã khắc phục'
+                              : isReviewing
+                                ? 'Cần ôn lại'
+                                : 'Cần khắc phục'}
+                          </span>
+                        </>
+                      )}
                       {question && (
                         <>
-                          <VerificationBadge
-                            value={question.verificationStatus}
-                            size="sm"
-                          />
-                          <SourceTypeBadge value={question.sourceType} size="sm" />
-                          <DifficultyBadge
-                            value={question.difficulty}
-                            size="sm"
-                            compact
-                          />
+                          <span aria-hidden="true">·</span>
+                          <span
+                            className={
+                              question.verificationStatus === 'PROVISIONAL'
+                                ? 'rv-verify-note rv-verify-note--provisional'
+                                : question.verificationStatus === 'CONFLICTING'
+                                  ? 'rv-verify-note rv-verify-note--conflicting'
+                                  : question.verificationStatus === 'UNVERIFIED'
+                                    ? 'rv-verify-note rv-verify-note--unverified'
+                                    : 'rv-verify-note'
+                            }
+                          >
+                            {VERIFICATION_LABELS[question.verificationStatus]}
+                          </span>
                         </>
                       )}
                     </div>
-                    <div className="ln-q-card__meta">
-                      <span title="Lần làm sai gần nhất">
-                        <Clock
-                          size={12}
-                          style={{ verticalAlign: '-2px', marginRight: '3px' }}
-                          aria-hidden="true"
-                        />
-                        {formatTimestampVi(rec.lastWrongAt)}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span className="ln-mono">{rec.questionId}</span>
+
+                    <div className="rv-card__meta-right">
+                      <Clock size={12} aria-hidden="true" />
+                      <span>{formatTimestampVi(rec.lastWrongAt)}</span>
                     </div>
                   </div>
 
-                  {/* Chapter / Topic Breadcrumb (Human-readable labels, REG-018) */}
-                  <div className="ln-q-card__context">
-                    <strong>{buildChapterLabel(chapter, rec.chapterId)}</strong>
-                    {topic && (
-                      <>
-                        <span aria-hidden="true">/</span>
-                        <span>{topic.title}</span>
-                      </>
-                    )}
+                  <div className="rv-card__chapter">
+                    <strong>{buildChapterLabel(chapter, subjectId)}</strong>
+                    {cleanTopic && <span> · {cleanTopic}</span>}
                   </div>
 
-                  {/* Stem & Answer Comparison */}
                   {question ? (
                     <>
-                      <div className="ln-q-card__stem">
-                        <MathText text={question.stem} />
+                      <div className="rv-card__stem rv-math-wrap">
+                        <MathText text={sanitizeStudentText(question.stem)} />
                       </div>
 
                       <div className="ln-compare-grid">
-                        {/* User's Last Wrong Choice */}
                         <div className="ln-option-box ln-option-box--wrong">
                           <span className="ln-option-box__title">
                             <XCircle size={14} aria-hidden="true" />
-                            <span>Lựa chọn gần nhất của bạn</span>
+                            <span>Lựa chọn của bạn</span>
                           </span>
                           {chosenResolved &&
                           (chosenResolved.found.length > 0 ||
-                            chosenResolved.missingIds.length > 0) ? (
+                            chosenResolved.missingCount > 0) ? (
                             <ul className="ln-option-list">
                               {chosenResolved.found.map((opt) => (
                                 <li key={opt.id} className="ln-option-item">
-                                  <span className="ln-option-letter">
-                                    {opt.label}
-                                  </span>
-                                  <span>
-                                    <MathText text={opt.text} inline />
+                                  <span className="ln-option-letter">{opt.label}</span>
+                                  <span className="rv-math-wrap">
+                                    <MathText text={sanitizeStudentText(opt.text)} inline />
                                   </span>
                                 </li>
                               ))}
-                              {chosenResolved.missingIds.map((mid) => (
-                                <li
-                                  key={mid}
-                                  className="ln-option-item ln-muted ln-mono"
-                                >
-                                  Phương án cũ ({mid}) không còn trong phiên bản đề hiện tại.
+                              {chosenResolved.missingCount > 0 && (
+                                <li className="ln-option-item ln-muted">
+                                  Phương án trước đó không còn trong phiên bản câu hỏi hiện tại.
                                 </li>
-                              ))}
+                              )}
                             </ul>
                           ) : (
-                            <span className="ln-muted">Chưa chọn phương án (bỏ trống)</span>
+                            <span className="ln-muted">Chưa chọn phương án</span>
                           )}
                         </div>
 
-                        {/* Verified / Provisional Correct Answer (Honest Status Labeling) */}
                         {question.verificationStatus === 'VERIFIED' ? (
                           <div className="ln-option-box ln-option-box--correct">
                             <span className="ln-option-box__title">
                               <CheckCircle2 size={14} aria-hidden="true" />
-                              <span>Đáp án đúng (Đã xác minh)</span>
+                              <span>Đáp án đúng</span>
                             </span>
                             <ul className="ln-option-list">
                               {(correctResolved?.found ?? []).map((opt) => (
                                 <li key={opt.id} className="ln-option-item">
-                                  <span className="ln-option-letter">
-                                    {opt.label}
-                                  </span>
-                                  <span>
-                                    <MathText text={opt.text} inline />
+                                  <span className="ln-option-letter">{opt.label}</span>
+                                  <span className="rv-math-wrap">
+                                    <MathText text={sanitizeStudentText(opt.text)} inline />
                                   </span>
                                 </li>
                               ))}
@@ -861,16 +883,14 @@ export function MistakesPage({
                           <div className="ln-option-box ln-option-box--provisional">
                             <span className="ln-option-box__title">
                               <CircleAlert size={14} aria-hidden="true" />
-                              <span>Đáp án tạm tính (Tham khảo — thiếu key chính thức)</span>
+                              <span>Đáp án tạm thời (tham khảo)</span>
                             </span>
                             <ul className="ln-option-list">
                               {(correctResolved?.found ?? []).map((opt) => (
                                 <li key={opt.id} className="ln-option-item">
-                                  <span className="ln-option-letter">
-                                    {opt.label}
-                                  </span>
-                                  <span>
-                                    <MathText text={opt.text} inline />
+                                  <span className="ln-option-letter">{opt.label}</span>
+                                  <span className="rv-math-wrap">
+                                    <MathText text={sanitizeStudentText(opt.text)} inline />
                                   </span>
                                 </li>
                               ))}
@@ -880,35 +900,33 @@ export function MistakesPage({
                           <div className="ln-option-box ln-option-box--conflicting">
                             <span className="ln-option-box__title">
                               <GitCompareArrows size={14} aria-hidden="true" />
-                              <span>Nguồn mâu thuẫn — đối chiếu khi mở câu hỏi</span>
+                              <span>Nguồn mâu thuẫn</span>
                             </span>
                             <span className="ln-muted">
-                              Câu hỏi này hiện có các nguồn đáp án bất đồng nên không chốt một đáp
-                              án duy nhất.
+                              Các nguồn tài liệu hiện có đáp án khác nhau. Mở câu hỏi để đối chiếu chi tiết.
                             </span>
                           </div>
                         ) : (
                           <div className="ln-option-box ln-option-box--unverified">
                             <span className="ln-option-box__title">
                               <CircleHelp size={14} aria-hidden="true" />
-                              <span>Chưa có đáp án xác minh</span>
+                              <span>Chưa xác minh</span>
                             </span>
                             <span className="ln-muted">
-                              Vui lòng đối chiếu trực tiếp với tài liệu / đề gốc.
+                              Chưa có đáp án xác nhận. Vui lòng đối chiếu trực tiếp với tài liệu gốc.
                             </span>
                           </div>
                         )}
                       </div>
 
-                      {/* Optional Brief Explanation Toggle */}
                       {isExplOpen && (
-                        <div className="ln-explanation-snippet">
-                          <MathText text={question.explanation.summary} />
+                        <div className="ln-explanation-snippet rv-math-wrap">
+                          <MathText text={sanitizeStudentText(question.explanation.summary)} />
                           {question.explanation.keyTakeaway && (
-                            <p style={{ marginTop: '0.4rem' }}>
+                            <p className="rv-explanation-takeaway">
                               <strong>Điểm cần nhớ: </strong>
                               <MathText
-                                text={question.explanation.keyTakeaway}
+                                text={sanitizeStudentText(question.explanation.keyTakeaway)}
                                 inline
                               />
                             </p>
@@ -916,15 +934,16 @@ export function MistakesPage({
                         </div>
                       )}
 
-                      {/* Source Chips */}
                       {question.sourceRefs.length > 0 && (
                         <div className="ln-q-card__sources">
                           {question.sourceRefs.map((ref, idx) => {
                             const mat = lookups.materialsById.get(ref.materialId);
                             const access = mat ? resolveMaterialAccess(mat) : null;
                             const label = mat
-                              ? normalizeNfc(mat.displayTitle)
-                              : ref.materialId;
+                              ? sanitizeStudentText(
+                                  stripSubjectPrefix(normalizeNfc(mat.displayTitle), subjectId),
+                                )
+                              : 'Tài liệu gốc';
                             const href = routes.subjectMaterial(
                               subjectId,
                               ref.materialId,
@@ -964,85 +983,110 @@ export function MistakesPage({
                           aria-hidden="true"
                         />
                         <span>
-                          Câu hỏi <code>{rec.questionId}</code> không tồn tại trong gói dữ liệu
-                          hiện tại (có thể đến từ bản sao lưu cũ). Ghi chú cá nhân của bạn vẫn được
-                          bảo toàn bên dưới.
+                          Câu hỏi này không còn trong gói dữ liệu hiện tại. Ghi chú cá nhân của bạn
+                          vẫn được giữ lại bên dưới.
                         </span>
                       </div>
                     </div>
                   )}
 
-                  {/* Personal Note Editor */}
-                  <div className="ln-note-editor">
-                    <div className="ln-note-editor__head">
-                      <label
-                        htmlFor={`mistake-note-${rec.id}`}
-                        className="ln-label"
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
-                      >
-                        <StickyNote size={13} aria-hidden="true" />
-                        <span>Ghi chú cá nhân (vì sao sai / mẹo tránh nhầm)</span>
-                      </label>
-                      <span
-                        className={`ln-save-status ${
-                          isDirty
-                            ? 'ln-save-status--dirty'
-                            : showSaved
-                              ? 'ln-save-status--saved'
-                              : ''
-                        }`}
-                      >
-                        {isSaving ? (
-                          'Đang lưu…'
-                        ) : isDirty ? (
-                          'Chưa lưu (tự lưu khi rời ô)'
-                        ) : showSaved ? (
-                          <>
-                            <Check size={12} aria-hidden="true" />
-                            <span>Đã lưu</span>
-                          </>
-                        ) : rec.personalNote.trim().length > 0 ? (
-                          'Đã lưu trong IndexedDB'
-                        ) : (
-                          'Tùy chọn'
-                        )}
-                      </span>
-                    </div>
-                    <textarea
-                      id={`mistake-note-${rec.id}`}
-                      className="ln-textarea"
-                      rows={2}
-                      value={draftNote}
-                      onChange={(e) => {
-                        const value = e.target.value;
-                        setNoteDrafts((prev) => ({ ...prev, [rec.id]: value }));
-                      }}
-                      onBlur={() => {
-                        void handleSaveNote(rec, false);
-                      }}
-                      placeholder="Ghi lại bẫy đề, công thức hay nhầm hoặc lưu ý để ôn nhanh trước ngày thi…"
-                    />
-                    {isDirty && (
-                      <div className="ln-note-editor__foot">
-                        <span className="ln-muted">
-                          Nhấn ra ngoài ô nhập hoặc bấm Lưu ghi chú.
-                        </span>
+                  {/* Collapsed personal note disclosure */}
+                  <div className="rv-note">
+                    {isEditingNote ? (
+                      <div className="rv-note-editor-box">
+                        <div className="ln-note-editor__head">
+                          <label htmlFor={`mistake-note-${rec.id}`} className="ln-label">
+                            Ghi chú cá nhân
+                          </label>
+                          {isSaving ? (
+                            <span className="ln-save-status">Đang lưu…</span>
+                          ) : isDirty ? (
+                            <span className="ln-save-status ln-save-status--dirty">Chưa lưu</span>
+                          ) : null}
+                        </div>
+                        <textarea
+                          id={`mistake-note-${rec.id}`}
+                          className="ln-textarea"
+                          rows={2}
+                          value={draftNote}
+                          onChange={(e) => {
+                            const value = e.target.value;
+                            setNoteDrafts((prev) => ({ ...prev, [rec.id]: value }));
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Escape') {
+                              e.preventDefault();
+                              handleCancelNoteEditor(rec);
+                            } else if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+                              e.preventDefault();
+                              void handleSaveNote(rec, true);
+                            }
+                          }}
+                          placeholder="Ghi lại lỗi hay nhầm hoặc mẹo nhớ nhanh…"
+                        />
+                        <div className="rv-note-editor-box__actions">
+                          <button
+                            type="button"
+                            className="ln-btn ln-btn--ghost ln-btn--sm"
+                            disabled={isSaving}
+                            onClick={() => handleCancelNoteEditor(rec)}
+                          >
+                            Hủy
+                          </button>
+                          <button
+                            type="button"
+                            className="ln-btn ln-btn--tint ln-btn--sm"
+                            disabled={isSaving}
+                            onClick={() => {
+                              void handleSaveNote(rec, true);
+                            }}
+                          >
+                            <Save size={13} aria-hidden="true" />
+                            <span>Lưu ghi chú</span>
+                          </button>
+                        </div>
+                      </div>
+                    ) : savedNote.length > 0 ? (
+                      <div className="rv-note-preview">
+                        <div className="rv-note-preview__body">
+                          <StickyNote
+                            size={14}
+                            className="rv-note-preview__icon"
+                            aria-hidden="true"
+                          />
+                          <p className="rv-note-preview__text">{rec.personalNote}</p>
+                        </div>
                         <button
                           type="button"
-                          className="ln-btn ln-btn--tint ln-btn--sm"
-                          disabled={isSaving}
-                          onClick={() => {
-                            void handleSaveNote(rec, true);
-                          }}
+                          className="rv-note-toggle"
+                          aria-expanded={false}
+                          onClick={() => handleOpenNoteEditor(rec)}
                         >
-                          <Save size={13} aria-hidden="true" />
-                          <span>Lưu ghi chú</span>
+                          Sửa ghi chú
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="rv-note-editor-box__actions">
+                        {showSaved && (
+                          <span className="rv-note-saved">
+                            <Check size={12} aria-hidden="true" />
+                            <span>Đã lưu</span>
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          className="rv-note-toggle"
+                          aria-expanded={false}
+                          style={{ marginRight: showSaved ? undefined : 'auto' }}
+                          onClick={() => handleOpenNoteEditor(rec)}
+                        >
+                          <StickyNote size={13} aria-hidden="true" />
+                          <span>Thêm ghi chú</span>
                         </button>
                       </div>
                     )}
                   </div>
 
-                  {/* Quick Actions */}
                   <div className="ln-q-card__actions">
                     <div className="ln-q-card__actions-group">
                       {question && (
@@ -1052,7 +1096,7 @@ export function MistakesPage({
                             className="ln-btn ln-btn--primary ln-btn--sm"
                           >
                             <ExternalLink size={13} aria-hidden="true" />
-                            <span>Mở lại câu hỏi</span>
+                            <span>Luyện câu này</span>
                           </Link>
                           <button
                             type="button"
@@ -1065,7 +1109,7 @@ export function MistakesPage({
                               }))
                             }
                           >
-                            {isExplOpen ? 'Ẩn tóm tắt giải thích' : 'Xem tóm tắt giải thích'}
+                            {isExplOpen ? 'Ẩn giải thích' : 'Xem giải thích'}
                           </button>
                         </>
                       )}
@@ -1074,9 +1118,7 @@ export function MistakesPage({
                     <div className="ln-q-card__actions-group">
                       <button
                         type="button"
-                        className={`ln-btn ln-btn--sm ${
-                          isResolved ? '' : 'ln-btn--success'
-                        }`}
+                        className={`ln-btn ln-btn--sm ${isResolved ? '' : 'ln-btn--success'}`}
                         onClick={() => {
                           void handleToggleResolved(rec);
                         }}
@@ -1084,7 +1126,7 @@ export function MistakesPage({
                         {isResolved ? (
                           <>
                             <RotateCcw size={13} aria-hidden="true" />
-                            <span>Mở lại ôn</span>
+                            <span>Cần ôn lại</span>
                           </>
                         ) : (
                           <>
@@ -1099,8 +1141,8 @@ export function MistakesPage({
               );
             })}
           </div>
-        </>
-      )}
+        )}
+      </section>
     </div>
   );
 }

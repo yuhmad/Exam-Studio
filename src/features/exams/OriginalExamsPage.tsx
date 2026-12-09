@@ -4,20 +4,18 @@ import {
   AlertTriangle,
   ArrowRight,
   BookOpen,
-  Calendar,
-  Clock,
+  ChevronDown,
+  ChevronUp,
   FileText,
-  Filter,
   Lock,
   RotateCcw,
   Search,
-  ShieldCheck,
+  SlidersHorizontal,
   Timer,
 } from 'lucide-react';
 import { EmptyState } from '@/components/EmptyState';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
-import { CompletenessBadge } from '@/components/StatusBadge';
-import { SubjectBadge } from '@/components/SubjectBadge';
+import { SectionTabs } from '@/components/SectionTabs';
 import { useApp } from '@/app/AppContext';
 import { parseSubjectId, routes } from '@/app/routes';
 import { useSubjectPack } from '@/app/useSubjectPack';
@@ -35,6 +33,11 @@ import {
   type SubjectPack,
 } from '@/core/types';
 import { formatPercent, matchesVietnameseSearch } from '@/core/utils';
+import {
+  VERIFICATION_LABELS,
+  sanitizeStudentText,
+  stripSubjectPrefix,
+} from '@/core/utils/studentText';
 import { db } from '@/storage/db';
 import './exams.css';
 
@@ -68,45 +71,49 @@ const EXAM_SOURCE_TYPE_META: Record<OriginalExamSourceType, ExamSourceTypeMeta> 
   },
 };
 
-interface AnswerKeyStatusMeta {
-  readonly label: string;
-  readonly shortLabel: string;
-  readonly tone: 'success' | 'warning' | 'info' | 'neutral';
-  readonly description: string;
+function cleanExamTitle(title: string, subjectId: SubjectId): string {
+  return stripSubjectPrefix(sanitizeStudentText(title), subjectId);
 }
 
-const ANSWER_KEY_STATUS_META: Record<ExamAnswerKeyStatus, AnswerKeyStatusMeta> = {
-  COMPLETE_OFFICIAL: {
-    label: 'Đáp án chính thức đầy đủ',
-    shortLabel: 'Key chính thức',
-    tone: 'success',
-    description: 'Toàn bộ câu trong đề có đáp án chính thức hoặc đối chiếu xác minh.',
-  },
-  PARTIAL_KEY: {
-    label: 'Đáp án một phần',
-    shortLabel: 'Key một phần',
-    tone: 'warning',
-    description: 'Chỉ một phần câu hỏi có đáp án xác minh; các câu còn lại chỉ để tự đối chiếu.',
-  },
-  COMMUNITY_KEY: {
-    label: 'Đáp án cộng đồng / sinh viên',
-    shortLabel: 'Key cộng đồng',
-    tone: 'warning',
-    description: 'Nguồn đáp án từ sinh viên hoặc cộng đồng, chưa có key chính thức từ giảng viên.',
-  },
-  MIXED: {
-    label: 'Đáp án hỗn hợp nhiều nguồn',
-    shortLabel: 'Key hỗn hợp',
-    tone: 'info',
-    description: 'Kết hợp nhiều loại nguồn đáp án (xác minh, tạm tính, hoặc có mâu thuẫn cần đối chiếu).',
-  },
-  NO_KEY: {
-    label: 'Chưa có đáp án',
-    shortLabel: 'Chưa có key',
-    tone: 'neutral',
-    description: 'Đề gốc chưa kèm đáp án. Bạn vẫn có thể xem, tự làm và đối chiếu PDF gốc.',
-  },
-};
+function cleanExamCopy(raw: string): string {
+  const base = sanitizeStudentText(raw);
+  if (!base) return '';
+  return base
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\bVERIFIED\b/g, VERIFICATION_LABELS.VERIFIED.toLowerCase())
+    .replace(/\bPROVISIONAL\b/g, VERIFICATION_LABELS.PROVISIONAL.toLowerCase())
+    .replace(/\bCONFLICTING\b/g, VERIFICATION_LABELS.CONFLICTING.toLowerCase())
+    .replace(/\bUNVERIFIED\b/g, VERIFICATION_LABELS.UNVERIFIED.toLowerCase())
+    .replace(/\bChưa có key\b/gi, VERIFICATION_LABELS.UNVERIFIED)
+    .replace(/\(\s*#[0-9a-f]{5,8}\s*[,;—–-]\s*/gi, '(')
+    .replace(/\(\s*#[0-9a-f]{5,8}\s*\)/gi, '')
+    .replace(/#[0-9a-f]{5,8}\b/gi, '')
+    .replace(/:\s*\d+\s*[×x]\s*\d+đ(?:\s*\+\s*Q\d+\s*\d+đ)?(?:\s*=\s*\d+đ)?/gi, '')
+    .replace(/\b\d+\s*[×x]\s*\d+đ(?:\s*\+\s*Q\d+\s*\d+đ)?(?:\s*=\s*\d+đ)?/gi, '')
+    .replace(/,\s*results hidden\s*(?:—|–|-)\s*/gi, ', ')
+    .replace(/\s*\(\s*results hidden\s*\)/gi, '')
+    .replace(/'ungraded,\s*results hidden'/gi, "'chưa công bố đáp án'")
+    .replace(/\bresults hidden\b/gi, 'chưa công bố đáp án')
+    .replace(/trang\s+ảnh chụp màn hình Moodle/gi, 'trang đề Moodle')
+    .replace(/ảnh chụp màn hình Moodle/gi, 'trang đề Moodle')
+    .replace(/\s*từ hình học vector PDF và sửa thứ tự công thức MathJax/gi, ' từ tài liệu gốc')
+    .replace(/\(\s*không có text layer,\s*/gi, '(')
+    .replace(/văn bản vector-outlined\s*\(OCR Apple Vision bổ sung ([^)]+)\)/gi, 'bản quét (bổ sung $1)')
+    .replace(/\bpixel-identical\b/gi, 'trùng khớp')
+    .replace(/\b(?:ID|câu)\s+canonical\b/gi, 'câu hỏi gốc')
+    .replace(/\bcanonical\b/gi, 'dùng chung')
+    .replace(/\(\s*>=\s*85%\s*confidence,\s*/gi, '(')
+    .replace(/\btrùng byte\s*MD5\b/gi, 'trùng lặp hoàn toàn')
+    .replace(/,?\s*đã OCR lưu tại\s+\.work\/[^\s)]+/gi, ', đã tách riêng')
+    .replace(/\.work\/[^\s)]+/gi, 'kho lưu trữ nội bộ')
+    .replace(/\(\s*[,;—–-]\s*/g, '(')
+    .replace(/[,;—–-]\s*\)/g, ')')
+    .replace(/\(\s*\)/g, '')
+    .replace(/\/\s*\)/g, ')')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/ +([,.;:!?])/g, '$1')
+    .trim();
+}
 
 interface ExamComputedStats {
   readonly exam: OriginalExam;
@@ -171,6 +178,7 @@ export function OriginalExamsPage({
   const [completenessFilter, setCompletenessFilter] = useState<'ALL' | ExamCompleteness>('ALL');
   const [answerKeyFilter, setAnswerKeyFilter] = useState<'ALL' | ExamAnswerKeyStatus>('ALL');
   const [groupMode, setGroupMode] = useState<GroupSortMode>('semester_desc');
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [progressByQuestion, setProgressByQuestion] = useState<
     ReadonlyMap<string, QuestionProgressRecord>
   >(() => new Map());
@@ -183,6 +191,7 @@ export function OriginalExamsPage({
     setCompletenessFilter('ALL');
     setAnswerKeyFilter('ALL');
     setGroupMode('semester_desc');
+    setFiltersOpen(false);
     setProgressByQuestion(new Map());
   }, [subjectId]);
 
@@ -372,13 +381,13 @@ export function OriginalExamsPage({
       if (trimmed.length > 0) {
         const haystack = [
           exam.title,
+          subjectId ? cleanExamTitle(exam.title, subjectId) : exam.title,
           exam.semester,
+          formatSemesterLabel(exam.semester),
           exam.academicYear ?? '',
           exam.examCode ?? '',
-          exam.gradingNote,
-          exam.id,
+          cleanExamCopy(exam.gradingNote),
           material?.displayTitle ?? '',
-          material?.originalFilename ?? '',
         ].join(' ');
         if (!matchesVietnameseSearch(haystack, trimmed)) {
           return false;
@@ -388,6 +397,7 @@ export function OriginalExamsPage({
     });
   }, [
     examStatsList,
+    subjectId,
     semesterFilter,
     sourceTypeFilter,
     completenessFilter,
@@ -448,19 +458,27 @@ export function OriginalExamsPage({
     }
     return Array.from(bySemester.entries())
       .sort(([semA], [semB]) => compareSemestersDesc(semA, semB))
-      .map(([semester, items]) => ({
-        key: semester,
-        title: formatSemesterLabel(semester),
-        items: items.slice().sort(sortByTypeThenTitle),
-      }));
+      .map(([semester, items]) => {
+        const years = Array.from(
+          new Set(items.map((item) => item.exam.academicYear?.trim()).filter(Boolean)),
+        );
+        const semLabel = formatSemesterLabel(semester);
+        const title = years.length === 1 ? `${semLabel} · ${years[0]}` : semLabel;
+        return {
+          key: semester,
+          title,
+          items: items.slice().sort(sortByTypeThenTitle),
+        };
+      });
   }, [filteredExams, groupMode]);
 
-  const hasActiveFilters =
-    searchQuery.trim().length > 0 ||
-    semesterFilter !== 'ALL' ||
-    sourceTypeFilter !== 'ALL' ||
-    completenessFilter !== 'ALL' ||
-    answerKeyFilter !== 'ALL';
+  const activeSecondaryFilterCount =
+    (semesterFilter !== 'ALL' ? 1 : 0) +
+    (sourceTypeFilter !== 'ALL' ? 1 : 0) +
+    (completenessFilter !== 'ALL' ? 1 : 0) +
+    (answerKeyFilter !== 'ALL' ? 1 : 0);
+
+  const hasActiveFilters = searchQuery.trim().length > 0 || activeSecondaryFilterCount > 0;
 
   const resetFilters = () => {
     setSearchQuery('');
@@ -476,12 +494,27 @@ export function OriginalExamsPage({
 
   const subjectMeta = SUBJECT_REGISTRY[subjectId];
 
+  const sectionTabs = [
+    {
+      id: 'exams',
+      label: 'Đề thi gốc',
+      to: routes.subjectExams(subjectId),
+      active: true,
+    },
+    {
+      id: 'mock',
+      label: 'Thi thử',
+      to: routes.subjectMock(subjectId),
+      active: false,
+    },
+  ] as const;
+
   if (!propPack && packState.loading) {
     return (
       <div className="page-container ex-page">
-        <LoadingSkeleton variant="heading" width="48%" label="Đang tải danh sách đề thi thật…" />
-        <div className="ex-exam-grid">
-          <LoadingSkeleton variant="card" lines={4} />
+        <SectionTabs ariaLabel="Đề thi và thi thử" items={sectionTabs} />
+        <LoadingSkeleton variant="heading" width="48%" label="Đang tải danh sách đề thi gốc…" />
+        <div className="ex-exam-grid" data-count={2}>
           <LoadingSkeleton variant="card" lines={4} />
           <LoadingSkeleton variant="card" lines={4} />
         </div>
@@ -519,191 +552,179 @@ export function OriginalExamsPage({
 
   return (
     <div className="page-container ex-page">
-      <header className="ex-header">
+      <SectionTabs ariaLabel="Đề thi và thi thử" items={sectionTabs} />
+
+      <header className="ex-header ex-header--compact ex-header--with-summary">
         <div className="ex-header__main">
-          <div className="ex-eyebrow">
-            <SubjectBadge subjectId={subjectId} size="sm" />
-            <span>Hệ thống đề thi gốc</span>
-          </div>
-          <h1 className="ex-title">Đề thi thật &amp; Quiz gốc</h1>
+          <h1 className="ex-title">Đề thi gốc</h1>
           <p className="ex-subtitle">
-            Ôn tập trực tiếp trên đề thi cuối kỳ, đề mẫu và quiz LMS gốc của học phần{' '}
-            <strong>
-              {subjectMeta.courseCode} — {subjectMeta.nameVi}
-            </strong>
-            , giữ nguyên cấu trúc và đối chiếu trực tiếp trang PDF nguồn.
+            Giữ nguyên thứ tự đề thi cuối kỳ, đề mẫu và quiz LMS gốc; không trộn câu tự biên soạn
+            và gắn nhãn rõ khi tài liệu gốc thiếu câu.
           </p>
         </div>
         <div className="ex-header__actions">
-          <Link to={routes.subjectMock(subjectId)} className="ex-btn ex-btn--primary">
-            <Timer size={16} aria-hidden="true" />
-            Vào phòng thi thử
-          </Link>
-          <Link to={routes.subjectLibrary(subjectId)} className="ex-btn">
-            <FileText size={16} aria-hidden="true" />
+          <Link to={routes.subjectLibrary(subjectId)} className="ex-btn ex-btn--sm">
+            <FileText size={14} aria-hidden="true" />
             Thư viện PDF gốc
           </Link>
         </div>
       </header>
 
-      <div className="ex-banner ex-banner--info" role="note">
-        <ShieldCheck size={18} className="ex-banner__icon" aria-hidden="true" />
-        <div className="ex-banner__body">
-          <span className="ex-banner__title">Nguyên tắc liêm chính học thuật</span>
-          <span>
-            Đề gốc giữ nguyên thứ tự và số câu; tuyệt đối không trộn câu tự biên soạn vào đề thật.
-            Các đề chỉ khôi phục được một phần hoặc thiếu trang gốc luôn được gắn nhãn trung thực.
-          </span>
-        </div>
-      </div>
-
-      <section className="ex-kpi-strip" aria-label="Tổng quan đề thi gốc">
-        <div className="ex-kpi">
-          <span className="ex-kpi__label">Tổng số đề / bộ quiz</span>
-          <span className="ex-kpi__value">{summaryKpis.totalExams}</span>
-          <span className="ex-kpi__sub">
-            {summaryKpis.finalExams} đề cuối kỳ · {summaryKpis.completeExams} đủ đề
-          </span>
-        </div>
-        <div className="ex-kpi">
-          <span className="ex-kpi__label">Tổng câu gốc (duy nhất)</span>
-          <span className="ex-kpi__value">{summaryKpis.uniqueQuestions}</span>
-          <span className="ex-kpi__sub">Không gồm câu tự biên soạn</span>
-        </div>
-        <div className="ex-kpi">
-          <span className="ex-kpi__label">Câu đã xác minh đáp án</span>
-          <span className="ex-kpi__value ex-kpi__value--success">
-            {summaryKpis.uniqueVerified}
-          </span>
-          <span className="ex-kpi__sub">
-            {summaryKpis.uniqueQuestions > 0
-              ? `${formatPercent(summaryKpis.uniqueVerified, summaryKpis.uniqueQuestions)} trong các đề gốc`
-              : 'Chưa có câu số hóa'}
-          </span>
-        </div>
-        <div className="ex-kpi">
-          <span className="ex-kpi__label">Tiến độ đã làm</span>
-          <span className="ex-kpi__value ex-kpi__value--accent">
+      <p className="ex-summary-line" aria-label="Tổng quan đề thi gốc">
+        <span>
+          <strong className="ex-mono">{summaryKpis.totalExams}</strong> đề
+          {summaryKpis.finalExams > 0 ? ` (${summaryKpis.finalExams} cuối kỳ)` : ''}
+        </span>
+        <span className="ex-summary-line__sep" aria-hidden="true">·</span>
+        <span>
+          <strong className="ex-mono">{summaryKpis.uniqueQuestions}</strong> câu gốc
+        </span>
+        <span className="ex-summary-line__sep" aria-hidden="true">·</span>
+        <span>
+          <strong className="ex-mono">{summaryKpis.uniqueVerified}</strong>{' '}
+          {VERIFICATION_LABELS.VERIFIED.toLowerCase()}
+          {summaryKpis.uniqueQuestions > 0
+            ? ` (${formatPercent(summaryKpis.uniqueVerified, summaryKpis.uniqueQuestions)})`
+            : ''}
+        </span>
+        <span className="ex-summary-line__sep" aria-hidden="true">·</span>
+        <span>
+          Đã làm{' '}
+          <strong className="ex-mono">
             {summaryKpis.uniqueAttempted}/{summaryKpis.uniqueQuestions}
-          </span>
-          <span className="ex-kpi__sub">
-            {summaryKpis.uniqueQuestions > 0
-              ? formatPercent(summaryKpis.uniqueAttempted, summaryKpis.uniqueQuestions)
-              : '0%'}{' '}
-            câu gốc đã thử
-          </span>
-        </div>
-      </section>
+          </strong>
+        </span>
+      </p>
 
-      <section className="ex-filter-bar" aria-label="Bộ lọc đề thi gốc">
-        <div className="ex-filter-grid">
-          <label className="ex-field">
-            <span className="ex-field__label">Tìm kiếm đề</span>
-            <span className="ex-search-wrap">
-              <Search size={15} className="ex-search-wrap__icon" aria-hidden="true" />
-              <input
-                type="search"
-                className="ex-input"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Tên đề, mã đề, học kỳ, tên tệp…"
-              />
+      <section className="ex-filter-bar ex-filter-bar--compact" aria-label="Tìm kiếm và lọc đề thi gốc">
+        <div className="ex-filter-row">
+          <span className="ex-search-wrap ex-filter-row__search">
+            <Search size={15} className="ex-search-wrap__icon" aria-hidden="true" />
+            <input
+              type="search"
+              className="ex-input"
+              aria-label="Tìm theo kỳ thi hoặc tên đề"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Tìm theo kỳ thi hoặc tên đề…"
+            />
+          </span>
+
+          <select
+            className="ex-select ex-filter-row__sort"
+            aria-label="Sắp xếp và nhóm đề thi"
+            value={groupMode}
+            onChange={(e) => setGroupMode(e.target.value as GroupSortMode)}
+          >
+            <option value="semester_desc">Theo học kỳ (mới nhất)</option>
+            <option value="source_type">Theo loại đề</option>
+            <option value="question_count_desc">Số câu (nhiều nhất)</option>
+          </select>
+
+          <button
+            type="button"
+            className={`ex-btn ex-filter-toggle${filtersOpen || activeSecondaryFilterCount > 0 ? ' ex-btn--tint' : ''}`}
+            aria-expanded={filtersOpen}
+            aria-controls="ex-exam-secondary-filters"
+            onClick={() => setFiltersOpen((open) => !open)}
+          >
+            <SlidersHorizontal size={15} aria-hidden="true" />
+            <span>Bộ lọc</span>
+            {activeSecondaryFilterCount > 0 && (
+              <span className="ex-filter-toggle__count">{activeSecondaryFilterCount}</span>
+            )}
+            {filtersOpen ? (
+              <ChevronUp size={14} aria-hidden="true" />
+            ) : (
+              <ChevronDown size={14} aria-hidden="true" />
+            )}
+          </button>
+        </div>
+
+        {filtersOpen && (
+          <div id="ex-exam-secondary-filters" className="ex-filter-drawer-grid">
+            <label className="ex-field">
+              <span className="ex-field__label">Học kỳ</span>
+              <select
+                className="ex-select"
+                value={semesterFilter}
+                onChange={(e) => setSemesterFilter(e.target.value)}
+              >
+                <option value="ALL">Tất cả học kỳ ({semesterOptions.length})</option>
+                {semesterOptions.map((sem) => (
+                  <option key={sem} value={sem}>
+                    {formatSemesterLabel(sem)}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="ex-field">
+              <span className="ex-field__label">Loại đề</span>
+              <select
+                className="ex-select"
+                value={sourceTypeFilter}
+                onChange={(e) =>
+                  setSourceTypeFilter(e.target.value as 'ALL' | OriginalExamSourceType)
+                }
+              >
+                <option value="ALL">Tất cả loại đề</option>
+                <option value="ORIGINAL_FINAL_EXAM">Đề thi cuối kỳ gốc</option>
+                <option value="SAMPLE_EXAM">Đề mẫu / tham khảo</option>
+                <option value="ORIGINAL_QUIZ">Quiz LMS gốc</option>
+              </select>
+            </label>
+
+            <label className="ex-field">
+              <span className="ex-field__label">Độ đầy đủ</span>
+              <select
+                className="ex-select"
+                value={completenessFilter}
+                onChange={(e) =>
+                  setCompletenessFilter(e.target.value as 'ALL' | ExamCompleteness)
+                }
+              >
+                <option value="ALL">Tất cả mức độ</option>
+                <option value="COMPLETE">Đầy đủ</option>
+                <option value="PARTIAL">Một phần</option>
+                <option value="EXCERPT">Trích đoạn</option>
+              </select>
+            </label>
+
+            <label className="ex-field">
+              <span className="ex-field__label">Tình trạng đáp án</span>
+              <select
+                className="ex-select"
+                value={answerKeyFilter}
+                onChange={(e) =>
+                  setAnswerKeyFilter(e.target.value as 'ALL' | ExamAnswerKeyStatus)
+                }
+              >
+                <option value="ALL">Tất cả trạng thái</option>
+                <option value="COMPLETE_OFFICIAL">Đáp án chính thức đầy đủ</option>
+                <option value="PARTIAL_KEY">Đáp án một phần</option>
+                <option value="COMMUNITY_KEY">Đáp án tham khảo</option>
+                <option value="MIXED">Nhiều nguồn đáp án</option>
+                <option value="NO_KEY">{VERIFICATION_LABELS.UNVERIFIED}</option>
+              </select>
+            </label>
+          </div>
+        )}
+
+        {(hasActiveFilters || filtersOpen) && (
+          <div className="ex-filter-footer">
+            <span>
+              Hiển thị <strong className="ex-mono">{filteredExams.length}</strong> /{' '}
+              <span className="ex-mono">{examStatsList.length}</span> đề thi gốc
             </span>
-          </label>
-
-          <label className="ex-field">
-            <span className="ex-field__label">Học kỳ</span>
-            <select
-              className="ex-select"
-              value={semesterFilter}
-              onChange={(e) => setSemesterFilter(e.target.value)}
-            >
-              <option value="ALL">Tất cả học kỳ ({semesterOptions.length})</option>
-              {semesterOptions.map((sem) => (
-                <option key={sem} value={sem}>
-                  {formatSemesterLabel(sem)}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="ex-field">
-            <span className="ex-field__label">Loại đề</span>
-            <select
-              className="ex-select"
-              value={sourceTypeFilter}
-              onChange={(e) =>
-                setSourceTypeFilter(e.target.value as 'ALL' | OriginalExamSourceType)
-              }
-            >
-              <option value="ALL">Tất cả loại đề</option>
-              <option value="ORIGINAL_FINAL_EXAM">Đề thi cuối kỳ gốc</option>
-              <option value="SAMPLE_EXAM">Đề mẫu / tham khảo</option>
-              <option value="ORIGINAL_QUIZ">Quiz LMS gốc</option>
-            </select>
-          </label>
-
-          <label className="ex-field">
-            <span className="ex-field__label">Độ đầy đủ</span>
-            <select
-              className="ex-select"
-              value={completenessFilter}
-              onChange={(e) =>
-                setCompletenessFilter(e.target.value as 'ALL' | ExamCompleteness)
-              }
-            >
-              <option value="ALL">Tất cả mức độ</option>
-              <option value="COMPLETE">Đầy đủ (COMPLETE)</option>
-              <option value="PARTIAL">Một phần (PARTIAL)</option>
-              <option value="EXCERPT">Trích đoạn (EXCERPT)</option>
-            </select>
-          </label>
-
-          <label className="ex-field">
-            <span className="ex-field__label">Tình trạng đáp án</span>
-            <select
-              className="ex-select"
-              value={answerKeyFilter}
-              onChange={(e) =>
-                setAnswerKeyFilter(e.target.value as 'ALL' | ExamAnswerKeyStatus)
-              }
-            >
-              <option value="ALL">Tất cả trạng thái key</option>
-              <option value="COMPLETE_OFFICIAL">Chính thức đầy đủ</option>
-              <option value="PARTIAL_KEY">Đáp án một phần</option>
-              <option value="COMMUNITY_KEY">Đáp án cộng đồng</option>
-              <option value="MIXED">Hỗn hợp nhiều nguồn</option>
-              <option value="NO_KEY">Chưa có đáp án</option>
-            </select>
-          </label>
-
-          <label className="ex-field">
-            <span className="ex-field__label">Sắp xếp / Nhóm</span>
-            <select
-              className="ex-select"
-              value={groupMode}
-              onChange={(e) => setGroupMode(e.target.value as GroupSortMode)}
-            >
-              <option value="semester_desc">Nhóm theo học kỳ (mới → cũ)</option>
-              <option value="source_type">Nhóm theo loại đề</option>
-              <option value="question_count_desc">Số câu (nhiều → ít)</option>
-            </select>
-          </label>
-        </div>
-
-        <div className="ex-filter-footer">
-          <span>
-            <Filter size={13} style={{ verticalAlign: '-2px', marginRight: '0.3rem' }} aria-hidden="true" />
-            Đang hiển thị <strong className="ex-mono">{filteredExams.length}</strong> /{' '}
-            <span className="ex-mono">{examStatsList.length}</span> đề thi gốc
-          </span>
-          {hasActiveFilters && (
-            <button type="button" className="ex-btn ex-btn--sm ex-btn--ghost" onClick={resetFilters}>
-              <RotateCcw size={13} aria-hidden="true" />
-              Xóa bộ lọc
-            </button>
-          )}
-        </div>
+            {hasActiveFilters && (
+              <button type="button" className="ex-btn ex-btn--sm ex-btn--ghost" onClick={resetFilters}>
+                <RotateCcw size={13} aria-hidden="true" />
+                Xóa bộ lọc
+              </button>
+            )}
+          </div>
+        )}
       </section>
 
       {examStatsList.length === 0 ? (
@@ -742,15 +763,15 @@ export function OriginalExamsPage({
               <span className="ex-group__count">{group.items.length} đề</span>
             </div>
 
-            <div className="ex-exam-grid">
+            <div className="ex-exam-grid" data-count={Math.min(group.items.length, 3)}>
               {group.items.map((item) => {
                 const { exam } = item;
+                const displayTitle = cleanExamTitle(exam.title, subjectId);
                 const typeMeta = EXAM_SOURCE_TYPE_META[exam.sourceType];
-                const keyMeta = ANSWER_KEY_STATUS_META[exam.answerKeyStatus];
                 const pdfHref = routes.subjectMaterial(subjectId, exam.sourceMaterialId, {
                   page: exam.pdfPageStart,
                   returnTo: returnToExams,
-                  returnLabel: 'Danh sách đề thi thật',
+                  returnLabel: 'Đề thi gốc',
                 });
                 const mockHref = `${routes.subjectMock(subjectId)}?exam=${encodeURIComponent(exam.id)}`;
 
@@ -759,201 +780,84 @@ export function OriginalExamsPage({
                     ? Math.round((item.attemptedCount / item.totalInOrder) * 100)
                     : 0;
 
-                const denom = Math.max(1, item.resolvedCount);
-                const vPct = (item.verifiedCount / denom) * 100;
-                const pPct = (item.provisionalCount / denom) * 100;
-                const cPct = (item.conflictingCount / denom) * 100;
-                const uPct = (item.unverifiedCount / denom) * 100;
+                const partialCue = item.isIncomplete
+                  ? item.missingCount !== null && item.missingCount > 0
+                    ? `Thiếu ${item.missingCount} câu`
+                    : exam.completeness === 'EXCERPT'
+                      ? 'Trích đoạn'
+                      : 'Một phần'
+                  : null;
 
                 return (
-                  <article
-                    key={exam.id}
-                    className={`ex-exam-card${item.isIncomplete ? ' ex-exam-card--partial' : ''}`}
-                  >
-                    <div className="ex-exam-card__badges">
-                      <span className={`ex-badge ex-badge--${typeMeta.tone}`}>
-                        {typeMeta.shortLabel}
-                      </span>
-                      <CompletenessBadge value={exam.completeness} size="sm" />
-                      <span
-                        className={`ex-badge ex-badge--${keyMeta.tone}`}
-                        title={keyMeta.description}
-                      >
-                        {keyMeta.shortLabel}
-                      </span>
-                      {exam.examCode && (
-                        <span className="ex-badge ex-badge--mono">Mã {exam.examCode}</span>
-                      )}
-                    </div>
-
+                  <article key={exam.id} className="ex-exam-card">
                     <h3 className="ex-exam-card__title">
-                      <Link to={routes.subjectExam(subjectId, exam.id)}>{exam.title}</Link>
+                      <Link to={routes.subjectExam(subjectId, exam.id)}>{displayTitle}</Link>
                     </h3>
 
                     <div className="ex-exam-card__meta">
-                      <span className="ex-exam-card__meta-item">
-                        <Calendar size={13} aria-hidden="true" />
-                        {formatSemesterLabel(exam.semester)}
-                        {exam.academicYear ? ` (${exam.academicYear})` : ''}
+                      <span>{typeMeta.shortLabel}</span>
+                      <span>{formatSemesterLabel(exam.semester)}</span>
+                      {exam.examCode && <span className="ex-mono">Mã {exam.examCode}</span>}
+                      <span className="ex-mono">
+                        {exam.expectedQuestionCount !== undefined
+                          ? `${exam.actualQuestionCount}/${exam.expectedQuestionCount} câu`
+                          : `${exam.actualQuestionCount} câu`}
                       </span>
-
-                      <span className="ex-exam-card__meta-item ex-mono">
-                        <BookOpen size={13} aria-hidden="true" />
-                        {exam.expectedQuestionCount !== undefined ? (
-                          <>
-                            <strong>{exam.actualQuestionCount}</strong> /{' '}
-                            {exam.expectedQuestionCount} câu
-                          </>
-                        ) : (
-                          <>
-                            <strong>{exam.actualQuestionCount}</strong> câu
-                          </>
-                        )}
-                      </span>
-
                       {exam.durationMinutes !== undefined && (
-                        <span className="ex-exam-card__meta-item">
-                          <Clock size={13} aria-hidden="true" />
+                        <span>
                           {exam.durationMinutes} phút
                           {exam.durationIsEstimated ? ' (ước tính)' : ''}
                         </span>
                       )}
-
-                      {exam.pdfPageStart !== undefined && (
-                        <span className="ex-exam-card__meta-item ex-mono">
-                          PDF tr. {exam.pdfPageStart}
-                          {exam.pdfPageEnd && exam.pdfPageEnd > exam.pdfPageStart
-                            ? `–${exam.pdfPageEnd}`
-                            : ''}
-                        </span>
-                      )}
+                      <span>
+                        {item.verifiedCount > 0 ? (
+                          <>
+                            <span className="ex-mono">
+                              {item.verifiedCount}/{item.totalInOrder}
+                            </span>{' '}
+                            {VERIFICATION_LABELS.VERIFIED.toLowerCase()}
+                          </>
+                        ) : (
+                          VERIFICATION_LABELS.UNVERIFIED
+                        )}
+                      </span>
+                      {partialCue && <span className="ex-exam-card__partial-cue">{partialCue}</span>}
                     </div>
 
-                    {item.isIncomplete && (
-                      <div className="ex-exam-card__partial-note">
-                        <AlertTriangle
-                          size={12}
-                          style={{ verticalAlign: '-1px', marginRight: '0.3rem' }}
-                          aria-hidden="true"
-                        />
-                        {item.missingCount !== null && item.missingCount > 0 ? (
-                          <>
-                            Đề chưa đầy đủ: hiện có <strong>{exam.actualQuestionCount}</strong>/
-                            <strong>{exam.expectedQuestionCount}</strong> câu (thiếu{' '}
-                            {item.missingCount} câu do nguồn gốc không đầy đủ/bị mờ).
-                          </>
-                        ) : exam.completeness === 'EXCERPT' ? (
-                          'Bản trích đoạn — chỉ chứa một số câu trích từ đề gốc, không phải trọn bộ đề.'
-                        ) : (
-                          'Đề khôi phục một phần — không đủ toàn bộ số câu của đề gốc.'
-                        )}
+                    {item.attemptedCount > 0 && (
+                      <div className="ex-progress ex-progress--quiet">
+                        <div className="ex-progress__row">
+                          <span>
+                            Đã làm{' '}
+                            <span className="ex-mono">
+                              {item.attemptedCount}/{item.totalInOrder}
+                            </span>
+                            {item.verifiedCorrectCount > 0
+                              ? ` · ${item.verifiedCorrectCount} đúng`
+                              : ''}
+                          </span>
+                          <span className="ex-mono">{progressPct}%</span>
+                        </div>
+                        <div
+                          className="ex-progress__track ex-progress__track--thin"
+                          role="progressbar"
+                          aria-valuenow={progressPct}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          aria-label={`Đã làm ${item.attemptedCount} trên ${item.totalInOrder} câu`}
+                        >
+                          <span
+                            className="ex-progress__fill"
+                            style={{ width: `${progressPct}%` }}
+                          />
+                        </div>
                       </div>
                     )}
-
-                    <div className="ex-progress">
-                      <div className="ex-progress__row">
-                        <span>
-                          Xác minh đáp án:{' '}
-                          <strong className="ex-mono">
-                            {item.verifiedCount}/{item.totalInOrder}
-                          </strong>{' '}
-                          VERIFIED
-                        </span>
-                        <span className="ex-mono">
-                          {formatPercent(item.verifiedCount, item.totalInOrder)}
-                        </span>
-                      </div>
-                      <div
-                        className="ex-progress__track"
-                        role="img"
-                        aria-label={`Phân bố xác minh: ${item.verifiedCount} xác minh, ${item.provisionalCount} tạm tính, ${item.conflictingCount} mâu thuẫn, ${item.unverifiedCount} chưa xác minh`}
-                      >
-                        {item.verifiedCount > 0 && (
-                          <span
-                            className="ex-progress__fill ex-progress__fill--verified"
-                            style={{ width: `${vPct}%` }}
-                          />
-                        )}
-                        {item.provisionalCount > 0 && (
-                          <span
-                            className="ex-progress__fill ex-progress__fill--provisional"
-                            style={{ width: `${pPct}%` }}
-                          />
-                        )}
-                        {item.conflictingCount > 0 && (
-                          <span
-                            className="ex-progress__fill ex-progress__fill--conflicting"
-                            style={{ width: `${cPct}%` }}
-                          />
-                        )}
-                        {item.unverifiedCount > 0 && (
-                          <span
-                            className="ex-progress__fill ex-progress__fill--unverified"
-                            style={{ width: `${uPct}%` }}
-                          />
-                        )}
-                      </div>
-                      <div className="ex-exam-card__verify-legend">
-                        <span>
-                          <span className="ex-dot ex-dot--verified" />
-                          Xác minh: {item.verifiedCount}
-                        </span>
-                        {item.provisionalCount > 0 && (
-                          <span>
-                            <span className="ex-dot ex-dot--provisional" />
-                            Tạm tính: {item.provisionalCount}
-                          </span>
-                        )}
-                        {item.conflictingCount > 0 && (
-                          <span>
-                            <span className="ex-dot ex-dot--conflicting" />
-                            Mâu thuẫn: {item.conflictingCount}
-                          </span>
-                        )}
-                        {item.unverifiedCount > 0 && (
-                          <span>
-                            <span className="ex-dot ex-dot--unverified" />
-                            Chưa XM: {item.unverifiedCount}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="ex-progress">
-                      <div className="ex-progress__row">
-                        <span>
-                          Tiến độ đã làm:{' '}
-                          <strong className="ex-mono">
-                            {item.attemptedCount}/{item.totalInOrder}
-                          </strong>{' '}
-                          câu
-                          {item.verifiedCorrectCount > 0
-                            ? ` (${item.verifiedCorrectCount} đúng)`
-                            : ''}
-                        </span>
-                        <span className="ex-mono">{progressPct}%</span>
-                      </div>
-                      <div
-                        className="ex-progress__track"
-                        role="progressbar"
-                        aria-valuenow={progressPct}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-label={`Đã làm ${item.attemptedCount} trên ${item.totalInOrder} câu`}
-                      >
-                        <span
-                          className="ex-progress__fill"
-                          style={{ width: `${progressPct}%` }}
-                        />
-                      </div>
-                    </div>
-
-                    <p className="ex-exam-card__note">{exam.gradingNote}</p>
 
                     <div className="ex-exam-card__actions">
                       <Link
                         to={routes.subjectExam(subjectId, exam.id)}
-                        className="ex-btn ex-btn--primary ex-btn--sm"
+                        className="ex-btn ex-btn--tint ex-btn--sm"
                       >
                         Mở đề gốc
                         <ArrowRight size={14} aria-hidden="true" />
@@ -961,7 +865,7 @@ export function OriginalExamsPage({
 
                       <Link
                         to={pdfHref}
-                        className="ex-btn ex-btn--sm"
+                        className="ex-btn ex-btn--ghost ex-btn--sm"
                         title={
                           item.materialLockReason ??
                           `Mở PDF gốc${exam.pdfPageStart ? ` tại trang ${exam.pdfPageStart}` : ''}`
@@ -976,19 +880,19 @@ export function OriginalExamsPage({
                       </Link>
 
                       {exam.actualQuestionCount > 0 ? (
-                        <Link to={mockHref} className="ex-btn ex-btn--tint ex-btn--sm">
+                        <Link to={mockHref} className="ex-btn ex-btn--ghost ex-btn--sm">
                           <Timer size={14} aria-hidden="true" />
-                          Thi thử theo đề này
+                          Thi thử
                         </Link>
                       ) : (
                         <button
                           type="button"
-                          className="ex-btn ex-btn--sm"
+                          className="ex-btn ex-btn--ghost ex-btn--sm"
                           disabled
                           title="Đề chưa có câu hỏi số hóa để tạo bài thi thử"
                         >
                           <Timer size={14} aria-hidden="true" />
-                          Thi thử theo đề này
+                          Thi thử
                         </button>
                       )}
                     </div>

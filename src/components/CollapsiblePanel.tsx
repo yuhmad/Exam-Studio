@@ -26,6 +26,7 @@ export interface CollapsiblePanelProps {
   onModeChange?: (next: CollapsiblePanelMode, meta: { byKeyboard: boolean }) => void;
   title: ReactNode;
   subtitle?: ReactNode;
+  headingLevel?: 'h2' | 'h3' | 'h4';
   icon?: ReactNode;
   badge?: ReactNode;
   /** Extra controls placed before collapse/close buttons in the header. */
@@ -51,6 +52,7 @@ export function CollapsiblePanel({
   onModeChange,
   title,
   subtitle,
+  headingLevel = 'h3',
   icon,
   badge,
   headerActions,
@@ -109,6 +111,7 @@ export function CollapsiblePanel({
 
   const isExpanded = mode === 'expanded';
   const toggleText = isExpanded ? collapseLabel : expandLabel;
+  const HeadingTag = headingLevel;
 
   return (
     <section
@@ -134,9 +137,9 @@ export function CollapsiblePanel({
           )}
           <div className="es-collapsible__titles">
             <div className="es-collapsible__title-row">
-              <h3 id={headingId} className="es-collapsible__title">
+              <HeadingTag id={headingId} className="es-collapsible__title">
                 {title}
-              </h3>
+              </HeadingTag>
               {badge}
             </div>
             {subtitle && <div className="es-collapsible__subtitle">{subtitle}</div>}

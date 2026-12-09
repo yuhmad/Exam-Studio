@@ -262,7 +262,7 @@ export function IssueReportModal({
       onClose();
     } catch (err) {
       const detail = err instanceof Error ? err.message : String(err);
-      setErrorMsg(`Không thể lưu báo cáo vào IndexedDB (${detail}).`);
+      setErrorMsg(`Không thể lưu báo cáo cục bộ (${detail}).`);
       setSubmitting(false);
     }
   };
@@ -356,7 +356,7 @@ export function IssueReportModal({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 maxLength={MAX_DESCRIPTION_LEN}
-                placeholder="Ví dụ: Ở slide Chương 4 trang 18, công thức margin là 2/||w|| chứ không phải 1/||w||..."
+                placeholder="Ví dụ: Ở slide Chương 4 trang 18, công thức margin là 2/||w|| chứ không phải 1/||w||…"
                 required
                 disabled={submitting}
               />
@@ -378,7 +378,7 @@ export function IssueReportModal({
                 value={suggestedFix}
                 onChange={(e) => setSuggestedFix(e.target.value)}
                 maxLength={MAX_SUGGESTED_FIX_LEN}
-                placeholder="Đáp án đề xuất, trang PDF đúng hoặc đoạn nội dung sửa..."
+                placeholder="Đáp án đề xuất, trang PDF đúng hoặc đoạn nội dung sửa…"
                 disabled={submitting}
               />
               <div className="es-irm-field-foot">
@@ -396,7 +396,7 @@ export function IssueReportModal({
             ) : null}
 
             <p className="es-irm-note">
-              Báo cáo được lưu cục bộ trong trình duyệt (IndexedDB) và đi kèm khi bạn xuất bản sao lưu JSON trong mục Cài đặt. Không có dữ liệu nào bị gửi ra máy chủ bên ngoài.
+              Báo cáo được lưu cục bộ trên trình duyệt của bạn và đi kèm khi xuất bản sao lưu trong mục Cài đặt. Không có dữ liệu nào bị gửi ra máy chủ bên ngoài.
             </p>
           </div>
 
@@ -425,7 +425,7 @@ export function IssueReportModal({
                 className="es-pr-btn es-pr-btn--primary"
                 disabled={submitting || description.trim().length === 0}
               >
-                {submitting ? 'Đang lưu...' : 'Lưu báo cáo'}
+                {submitting ? 'Đang lưu…' : 'Lưu báo cáo'}
               </button>
             </div>
           </div>

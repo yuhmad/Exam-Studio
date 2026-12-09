@@ -27,6 +27,7 @@ import {
   watchSystemTheme,
   type ResolvedTheme,
 } from '@/core/utils/theme';
+import { STUDY_MINUTES_MAX, STUDY_MINUTES_MIN } from '@/core/utils/studentText';
 import {
   checkStorageHealth,
   createDefaultAppSettings,
@@ -36,11 +37,30 @@ import {
 } from '@/storage/db';
 import { isSameMockAttemptPath } from './routes';
 
-const DEFAULT_TOAST_MS = 4200;
+const DEFAULT_TOAST_MS = 3800;
 const ERROR_TOAST_MS = 6500;
-const MAX_VISIBLE_TOASTS = 4;
-const MIN_DAILY_MINUTES = 10;
-const MAX_DAILY_MINUTES = 720;
+const MAX_VISIBLE_TOASTS = 3;
+const MIN_DAILY_MINUTES = STUDY_MINUTES_MIN;
+const MAX_DAILY_MINUTES = STUDY_MINUTES_MAX;
+const FOCUS_MODE_KEY = 'exam-studio-focus-mode';
+
+function readStoredFocusMode(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(FOCUS_MODE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function writeStoredFocusMode(enabled: boolean): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(FOCUS_MODE_KEY, enabled ? '1' : '0');
+  } catch {
+    // Ignore storage write restrictions.
+  }
+}
 
 let appToastSeq = 0;
 function createToastId(): string {
@@ -93,12 +113,18 @@ export interface AppContextValue {
   readonly storageBannerDismissed: boolean;
   readonly toasts: readonly ToastRecord[];
   readonly examNavigationLock: ExamNavigationLock | null;
+  readonly focusMode: boolean;
+  readonly shortcutsOpen: boolean;
   /** Monotonic revision bumped after backup restore, subject reset, or PDF clearing. */
   readonly dataVersion: number;
 
   setTheme: (next: ThemePreference) => Promise<void>;
   setFontSize: (next: FontSizePreference) => Promise<void>;
   setCompactMode: (next: boolean) => Promise<void>;
+  setFocusMode: (next: boolean) => void;
+  toggleFocusMode: () => void;
+  openShortcutsModal: () => void;
+  closeShortcutsModal: () => void;
   setExamDate: (subjectId: SubjectId, isoDate: string | null) => Promise<void>;
   setDailyMinutes: (subjectId: SubjectId, minutes: number) => Promise<void>;
   reloadSettings: () => Promise<AppSettingsRecord>;
@@ -139,7 +165,30 @@ export function AppProvider({ children }: AppProviderProps) {
     useState<ExamNavigationLock | null>(null);
   const [pendingNav, setPendingNav] = useState<PendingGuardedNav | null>(null);
   const [leavingExam, setLeavingExam] = useState(false);
+  const [focusMode, setFocusModeState] = useState<boolean>(() => readStoredFocusMode());
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [dataVersion, setDataVersion] = useState(0);
+
+  const setFocusMode = useCallback((next: boolean) => {
+    setFocusModeState(next);
+    writeStoredFocusMode(next);
+  }, []);
+
+  const toggleFocusMode = useCallback(() => {
+    setFocusModeState((prev) => {
+      const next = !prev;
+      writeStoredFocusMode(next);
+      return next;
+    });
+  }, []);
+
+  const openShortcutsModal = useCallback(() => {
+    setShortcutsOpen(true);
+  }, []);
+
+  const closeShortcutsModal = useCallback(() => {
+    setShortcutsOpen(false);
+  }, []);
 
   const lockRef = useRef<ExamNavigationLock | null>(null);
   lockRef.current = examNavigationLock;
@@ -282,7 +331,7 @@ export function AppProvider({ children }: AppProviderProps) {
         pushToast({
           tone: 'warning',
           title: 'Đã đổi giao diện tạm thời',
-          description: 'Không thể ghi vào IndexedDB trên trình duyệt hiện tại.',
+          description: 'Không thể lưu cài đặt trên trình duyệt hiện tại.',
         });
       }
     },
@@ -345,7 +394,7 @@ export function AppProvider({ children }: AppProviderProps) {
         pushToast({
           tone: 'error',
           title: 'Không thể lưu ngày thi',
-          description: 'Vui lòng kiểm tra quyền lưu trữ IndexedDB của trình duyệt.',
+          description: 'Vui lòng kiểm tra quyền lưu dữ liệu của trình duyệt.',
         });
       }
     },
@@ -372,7 +421,7 @@ export function AppProvider({ children }: AppProviderProps) {
         pushToast({
           tone: 'error',
           title: 'Không thể lưu mục tiêu học mỗi ngày',
-          description: 'Vui lòng kiểm tra quyền lưu trữ IndexedDB của trình duyệt.',
+          description: 'Vui lòng kiểm tra quyền lưu dữ liệu của trình duyệt.',
         });
       }
     },
@@ -452,10 +501,16 @@ export function AppProvider({ children }: AppProviderProps) {
       storageBannerDismissed,
       toasts,
       examNavigationLock,
+      focusMode,
+      shortcutsOpen,
       dataVersion,
       setTheme,
       setFontSize,
       setCompactMode,
+      setFocusMode,
+      toggleFocusMode,
+      openShortcutsModal,
+      closeShortcutsModal,
       setExamDate,
       setDailyMinutes,
       reloadSettings,
@@ -477,10 +532,16 @@ export function AppProvider({ children }: AppProviderProps) {
       storageBannerDismissed,
       toasts,
       examNavigationLock,
+      focusMode,
+      shortcutsOpen,
       dataVersion,
       setTheme,
       setFontSize,
       setCompactMode,
+      setFocusMode,
+      toggleFocusMode,
+      openShortcutsModal,
+      closeShortcutsModal,
       setExamDate,
       setDailyMinutes,
       reloadSettings,

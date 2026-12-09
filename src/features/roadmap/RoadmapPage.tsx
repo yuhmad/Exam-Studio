@@ -3,32 +3,22 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { liveQuery } from 'dexie';
 import {
   AlertCircle,
-  AlertTriangle,
+  ArrowLeft,
   ArrowRight,
-  BookOpen,
-  Calendar,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
   Circle,
-  ClipboardCheck,
-  Clock,
   FileText,
-  Flame,
   Info,
-  Map as MapIcon,
+  Lock,
   RefreshCw,
-  ShieldCheck,
-  Timer,
 } from 'lucide-react';
 import { useApp } from '@/app/AppContext';
 import { parseSubjectId, routes } from '@/app/routes';
 import { useSubjectPack } from '@/app/useSubjectPack';
-import { CollapsiblePanel } from '@/components/CollapsiblePanel';
 import { EmptyState } from '@/components/EmptyState';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
-import { SourceLinkChip } from '@/components/SourceLinkChip';
-import { SubjectBadge } from '@/components/SubjectBadge';
 import {
   buildCustomMockExam,
   createExamAttemptRecord,
@@ -36,15 +26,15 @@ import {
 import { resolveMaterialAccess } from '@/core/engine/packLoader';
 import {
   generateStudyRoadmap,
+  type RoadmapDayBlock,
+  type RoadmapMaterialLink,
   type RoadmapMode,
-  type RoadmapPhaseId,
   type RoadmapTask,
   type RoadmapTaskKind,
 } from '@/core/engine/roadmap';
 import {
   SUBJECT_REGISTRY,
   type ExamAttemptRecord,
-  type ExamPriority,
   type LessonProgressRecord,
   type MaterialRecord,
   type QuestionProgressRecord,
@@ -53,6 +43,13 @@ import {
   type SubjectPack,
 } from '@/core/types';
 import { formatDateVi, formatRelativeDaysUntil } from '@/core/utils/format';
+import {
+  STUDY_MINUTES_MAX,
+  STUDY_MINUTES_MIN,
+  STUDY_MINUTES_PRESETS,
+  sanitizeStudentText,
+  stripSubjectPrefix,
+} from '@/core/utils/studentText';
 import { db, saveExamAttemptAtomic } from '@/storage/db';
 import '@/features/study.css';
 
@@ -81,10 +78,17 @@ interface RoadmapDbState {
 const MIN_CUSTOM_DAYS = 1;
 const MAX_CUSTOM_DAYS = 90;
 const DEFAULT_CUSTOM_DAYS = 14;
-const MIN_DAILY_MINUTES = 30;
-const MAX_DAILY_MINUTES = 360;
-const DAILY_MINUTE_PRESETS = [45, 60, 90, 120, 180] as const;
+const UPCOMING_PREVIEW_COUNT = 5;
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+const TASK_KIND_LABELS: Record<RoadmapTaskKind, string> = {
+  LESSON: 'Bài học',
+  MATERIAL_READING: 'Tài liệu gốc',
+  PRACTICE_QUEUE: 'Luyện tập',
+  CHECKPOINT_QUIZ: 'Kiểm tra chương',
+  MOCK_EXAM: 'Thi thử cuối kỳ',
+  MISTAKE_REVIEW: 'Ôn lỗi sai',
+};
 
 function clampInt(value: number, min: number, max: number, fallback: number): number {
   if (!Number.isFinite(value)) return fallback;
@@ -154,23 +158,17 @@ function createEmptyDbState(subjectId: SubjectId): RoadmapDbState {
   };
 }
 
-const TASK_KIND_META: Record<
-  RoadmapTaskKind,
-  { label: string; tagClass: string }
-> = {
-  LESSON: { label: 'Bài học', tagClass: 'study-tag study-tag--accent' },
-  MATERIAL_READING: { label: 'Tài liệu gốc', tagClass: 'study-tag study-tag--info' },
-  PRACTICE_QUEUE: { label: 'Luyện trắc nghiệm', tagClass: 'study-tag' },
-  CHECKPOINT_QUIZ: { label: 'Checkpoint chương', tagClass: 'study-tag study-tag--warning' },
-  MOCK_EXAM: { label: 'Thi thử cuối kỳ', tagClass: 'study-tag study-tag--accent' },
-  MISTAKE_REVIEW: { label: 'Ôn lỗi sai', tagClass: 'study-tag study-tag--error' },
-};
-
-const PRIORITY_LABELS: Record<ExamPriority, string> = {
-  CORE: 'Trọng tâm',
-  IMPORTANT: 'Quan trọng',
-  SUPPORTING: 'Bổ trợ',
-};
+function dedupeMaterialLinks(refs: readonly RoadmapMaterialLink[]): RoadmapMaterialLink[] {
+  const seen = new Set<string>();
+  const out: RoadmapMaterialLink[] = [];
+  for (const ref of refs) {
+    if (seen.has(ref.materialId)) continue;
+    seen.add(ref.materialId);
+    out.push(ref);
+    if (out.length >= 2) break;
+  }
+  return out;
+}
 
 export function RoadmapPage({
   subjectId: subjectIdProp,
@@ -208,15 +206,18 @@ export function RoadmapPage({
   const [customDaysInput, setCustomDaysInput] = useState<number>(DEFAULT_CUSTOM_DAYS);
   const [dailyMinutesInput, setDailyMinutesInput] = useState<number>(60);
   const [examDateDraft, setExamDateDraft] = useState<string>('');
+  const [editOpen, setEditOpen] = useState(false);
   const [savingPlan, setSavingPlan] = useState(false);
   const [launchingTaskId, setLaunchingTaskId] = useState<string | null>(null);
-  const [activePhaseFilter, setActivePhaseFilter] = useState<RoadmapPhaseId | 'ALL'>('ALL');
-  const [collapsedDays, setCollapsedDays] = useState<Record<number, boolean>>({});
+  const [expandedDays, setExpandedDays] = useState<Record<number, boolean>>({});
+  const [pastOpen, setPastOpen] = useState(false);
+  const [showAllUpcoming, setShowAllUpcoming] = useState(false);
+  const [chaptersOpen, setChaptersOpen] = useState(false);
   const hydratedPlanKeyRef = useRef<string>('');
 
   const subjectExamDate = subjectId ? (examDates[subjectId] ?? null) : null;
   const defaultMinutes = subjectId
-    ? clampInt(settingsDailyMinutes[subjectId], MIN_DAILY_MINUTES, MAX_DAILY_MINUTES, 60)
+    ? clampInt(settingsDailyMinutes[subjectId], STUDY_MINUTES_MIN, STUDY_MINUTES_MAX, 60)
     : 60;
 
   useEffect(() => {
@@ -225,8 +226,11 @@ export function RoadmapPage({
     setMode(pref.mode);
     setScheduleSource(pref.scheduleSource);
     setCustomDaysInput(pref.customDays);
-    setActivePhaseFilter('ALL');
-    setCollapsedDays({});
+    setEditOpen(false);
+    setExpandedDays({});
+    setPastOpen(false);
+    setShowAllUpcoming(false);
+    setChaptersOpen(false);
     hydratedPlanKeyRef.current = '';
   }, [subjectId]);
 
@@ -308,8 +312,8 @@ export function RoadmapPage({
       setDailyMinutesInput(
         clampInt(
           isolatedDb.plan.dailyMinutes,
-          MIN_DAILY_MINUTES,
-          MAX_DAILY_MINUTES,
+          STUDY_MINUTES_MIN,
+          STUDY_MINUTES_MAX,
           defaultMinutes,
         ),
       );
@@ -335,8 +339,8 @@ export function RoadmapPage({
       dailyMinutes: number;
       examDateIso: string | null;
       notify?: boolean;
-    }) => {
-      if (!subjectId) return;
+    }): Promise<boolean> => {
+      if (!subjectId) return false;
       const safeDays = clampInt(
         next.customDays,
         MIN_CUSTOM_DAYS,
@@ -345,8 +349,8 @@ export function RoadmapPage({
       );
       const safeMinutes = clampInt(
         next.dailyMinutes,
-        MIN_DAILY_MINUTES,
-        MAX_DAILY_MINUTES,
+        STUDY_MINUTES_MIN,
+        STUDY_MINUTES_MAX,
         60,
       );
       writeLocalRoadmapPref(subjectId, {
@@ -367,7 +371,6 @@ export function RoadmapPage({
         startDate: toLocalIsoDate(now),
         targetExamDate,
         dailyMinutes: safeMinutes,
-        // Never use manual checkbox IDs to inflate real completion metrics
         completedTaskIds: [],
         updatedAt: Date.now(),
       };
@@ -390,18 +393,20 @@ export function RoadmapPage({
             title: 'Đã lưu kế hoạch ôn tập',
             description:
               next.scheduleSource === 'custom_days'
-                ? `${safeDays} ngày tùy chỉnh · ${safeMinutes} phút/ngày (${next.mode === 'INTENSIVE' ? 'Cấp tốc' : 'Thông thường'}).`
+                ? `${safeDays} ngày · ${safeMinutes} phút/ngày.`
                 : `${next.examDateIso ? `Ngày thi ${formatDateVi(next.examDateIso)}` : 'Chưa đặt ngày thi'} · ${safeMinutes} phút/ngày.`,
           });
         }
+        return true;
       } catch {
         if (next.notify) {
           pushToast({
             tone: 'error',
             title: 'Không thể lưu kế hoạch',
-            description: 'Trình duyệt đang hạn chế ghi vào IndexedDB.',
+            description: 'Trình duyệt đang hạn chế quyền lưu trữ.',
           });
         }
+        return false;
       } finally {
         setSavingPlan(false);
       }
@@ -414,34 +419,6 @@ export function RoadmapPage({
       subjectExamDate,
       subjectId,
     ],
-  );
-
-  const handleModeChange = useCallback(
-    (nextMode: RoadmapMode) => {
-      setMode(nextMode);
-      void persistPlan({
-        mode: nextMode,
-        scheduleSource,
-        customDays: customDaysInput,
-        dailyMinutes: dailyMinutesInput,
-        examDateIso: subjectExamDate,
-      });
-    },
-    [customDaysInput, dailyMinutesInput, persistPlan, scheduleSource, subjectExamDate],
-  );
-
-  const handleScheduleSourceChange = useCallback(
-    (nextSource: ScheduleSource) => {
-      setScheduleSource(nextSource);
-      void persistPlan({
-        mode,
-        scheduleSource: nextSource,
-        customDays: customDaysInput,
-        dailyMinutes: dailyMinutesInput,
-        examDateIso: subjectExamDate,
-      });
-    },
-    [customDaysInput, dailyMinutesInput, mode, persistPlan, subjectExamDate],
   );
 
   const handleSaveControls = useCallback(async () => {
@@ -466,14 +443,14 @@ export function RoadmapPage({
     );
     const safeMinutes = clampInt(
       dailyMinutesInput,
-      MIN_DAILY_MINUTES,
-      MAX_DAILY_MINUTES,
+      STUDY_MINUTES_MIN,
+      STUDY_MINUTES_MAX,
       60,
     );
     setCustomDaysInput(safeDays);
     setDailyMinutesInput(safeMinutes);
 
-    await persistPlan({
+    const saved = await persistPlan({
       mode,
       scheduleSource,
       customDays: safeDays,
@@ -481,6 +458,9 @@ export function RoadmapPage({
       examDateIso: trimmedDate.length > 0 ? trimmedDate : null,
       notify: true,
     });
+    if (saved) {
+      setEditOpen(false);
+    }
   }, [
     customDaysInput,
     dailyMinutesInput,
@@ -491,12 +471,30 @@ export function RoadmapPage({
     scheduleSource,
   ]);
 
+  const handleCancelEdit = useCallback(() => {
+    if (subjectId) {
+      const pref = readLocalRoadmapPref(subjectId);
+      setMode(pref.mode);
+      setScheduleSource(pref.scheduleSource);
+      setCustomDaysInput(pref.customDays);
+    }
+    setExamDateDraft(subjectExamDate ?? '');
+    setDailyMinutesInput(
+      isolatedDb?.plan
+        ? clampInt(
+            isolatedDb.plan.dailyMinutes,
+            STUDY_MINUTES_MIN,
+            STUDY_MINUTES_MAX,
+            defaultMinutes,
+          )
+        : defaultMinutes,
+    );
+    setEditOpen(false);
+  }, [defaultMinutes, isolatedDb?.plan, subjectExamDate, subjectId]);
+
   const roadmap = useMemo(() => {
     if (!subjectId || !pack || !isolatedDb) return null;
-    const effectiveExamDate =
-      scheduleSource === 'exam_date'
-        ? subjectExamDate
-        : null;
+    const effectiveExamDate = scheduleSource === 'exam_date' ? subjectExamDate : null;
     const effectiveDaysRemaining =
       scheduleSource === 'custom_days'
         ? clampInt(customDaysInput, MIN_CUSTOM_DAYS, MAX_CUSTOM_DAYS, DEFAULT_CUSTOM_DAYS)
@@ -512,7 +510,7 @@ export function RoadmapPage({
       lessonProgress: isolatedDb.lessonProgress,
       questionProgress: isolatedDb.questionProgress,
       mode,
-      dailyMinutes: clampInt(dailyMinutesInput, MIN_DAILY_MINUTES, MAX_DAILY_MINUTES, 60),
+      dailyMinutes: clampInt(dailyMinutesInput, STUDY_MINUTES_MIN, STUDY_MINUTES_MAX, 60),
       targetExamDate: effectiveExamDate,
       daysRemaining: effectiveDaysRemaining,
     });
@@ -526,6 +524,17 @@ export function RoadmapPage({
     subjectExamDate,
     subjectId,
   ]);
+
+  const chapterOrderById = useMemo(() => {
+    const map = new Map<string, number>();
+    if (!pack || !subjectId) return map;
+    for (const ch of pack.chapters) {
+      if (ch.subjectId === subjectId) {
+        map.set(ch.id, ch.order);
+      }
+    }
+    return map;
+  }, [pack, subjectId]);
 
   const materialMap = useMemo(() => {
     const map = new Map<string, MaterialRecord>();
@@ -555,7 +564,7 @@ export function RoadmapPage({
         pushToast({
           tone: 'warning',
           title: 'Đang có bài thi thử chưa nộp',
-          description: 'Hãy hoàn tất hoặc nộp bài thi thử đang làm trước khi tạo checkpoint mới.',
+          description: 'Hãy hoàn tất hoặc nộp bài thi thử đang làm trước khi tạo bài mới.',
           action: {
             label: 'Mở bài đang làm',
             onClick: () => {
@@ -586,8 +595,8 @@ export function RoadmapPage({
       if (built.actualCount === 0) {
         pushToast({
           tone: 'info',
-          title: 'Chưa có câu VERIFIED cho checkpoint bấm giờ',
-          description: 'Chuyển sang luyện trắc nghiệm theo chuyên đề để ôn các câu hiện có.',
+          title: 'Chưa có câu đã xác minh cho bài kiểm tra bấm giờ',
+          description: 'Chuyển sang luyện tập theo chuyên đề để ôn các câu hiện có.',
         });
         navigate(
           routes.subjectPractice(subjectId, {
@@ -602,13 +611,11 @@ export function RoadmapPage({
       try {
         const attempt = createExamAttemptRecord(built, { accessMode: 'strict_exam' });
         await saveExamAttemptAtomic(attempt, null);
-        navigate(
-          routes.subjectMockAttempt(subjectId, attempt.attemptId, { mode: 'take' }),
-        );
+        navigate(routes.subjectMockAttempt(subjectId, attempt.attemptId, { mode: 'take' }));
       } catch {
         pushToast({
           tone: 'error',
-          title: 'Không thể khởi tạo bài checkpoint',
+          title: 'Không thể khởi tạo bài kiểm tra',
           description: 'Vui lòng thử lại hoặc mở qua mục Thi thử.',
         });
       } finally {
@@ -619,23 +626,11 @@ export function RoadmapPage({
   );
 
   const toggleDay = useCallback((dayIndex: number) => {
-    setCollapsedDays((prev) => ({
+    setExpandedDays((prev) => ({
       ...prev,
       [dayIndex]: !(prev[dayIndex] ?? false),
     }));
   }, []);
-
-  const setAllDaysCollapsed = useCallback(
-    (collapsed: boolean) => {
-      if (!roadmap) return;
-      const next: Record<number, boolean> = {};
-      for (const d of roadmap.days) {
-        next[d.dayIndex] = collapsed;
-      }
-      setCollapsedDays(next);
-    },
-    [roadmap],
-  );
 
   const currentReturnTo = `${location.pathname}${location.search}`;
 
@@ -661,9 +656,14 @@ export function RoadmapPage({
   if (loading) {
     return (
       <div className="study-page" aria-busy="true">
-        <LoadingSkeleton variant="card" lines={3} label={`Đang tạo lộ trình ${meta.courseCode}…`} />
-        <LoadingSkeleton variant="card" lines={4} />
-        <LoadingSkeleton variant="card" lines={4} />
+        <nav className="lesson-back-bar" aria-label="Điều hướng quay lại">
+          <Link to={routes.subjectOverview(subjectId)} className="study-back-link">
+            <ArrowLeft size={15} aria-hidden="true" />
+            Tổng quan
+          </Link>
+        </nav>
+        <LoadingSkeleton variant="card" lines={2} label={`Đang tạo lộ trình ${meta.courseCode}…`} />
+        <LoadingSkeleton variant="card" lines={5} />
       </div>
     );
   }
@@ -671,6 +671,12 @@ export function RoadmapPage({
   if (error || !pack || !roadmap) {
     return (
       <div className="study-page">
+        <nav className="lesson-back-bar" aria-label="Điều hướng quay lại">
+          <Link to={routes.subjectOverview(subjectId)} className="study-back-link">
+            <ArrowLeft size={15} aria-hidden="true" />
+            Tổng quan
+          </Link>
+        </nav>
         <EmptyState
           icon={<AlertCircle size={28} />}
           title={`Không thể tải lộ trình ${meta.courseCode}`}
@@ -690,186 +696,418 @@ export function RoadmapPage({
     );
   }
 
-  const visiblePhases =
-    activePhaseFilter === 'ALL'
-      ? roadmap.phases
-      : roadmap.phases.filter((p) => p.id === activePhaseFilter);
-
   const overall = roadmap.overallCompletion;
+  const modeLabel = mode === 'INTENSIVE' ? 'Cấp tốc' : 'Thông thường';
+
+  let planSummaryPrefix = 'Chưa đặt ngày thi';
+  if (scheduleSource === 'custom_days') {
+    planSummaryPrefix = `${roadmap.daysRemaining ?? customDaysInput} ngày`;
+  } else if (subjectExamDate) {
+    const rel = formatRelativeDaysUntil(subjectExamDate);
+    if (rel) {
+      if (rel.isPast) {
+        planSummaryPrefix = `Ngày thi đã qua (${formatDateVi(subjectExamDate)})`;
+      } else if (rel.isToday) {
+        planSummaryPrefix = 'Thi hôm nay';
+      } else {
+        planSummaryPrefix = `Còn ${rel.daysLeft} ngày`;
+      }
+    }
+  }
+  const planSummaryLine = `${planSummaryPrefix} · ${roadmap.dailyMinutes} phút/ngày · ${modeLabel}`;
+
+  const firstIncompleteIdx = roadmap.days.findIndex((d) => d.completedTasks < d.totalTasks);
+  const currentIdx =
+    roadmap.days.length === 0
+      ? -1
+      : firstIncompleteIdx >= 0
+        ? firstIncompleteIdx
+        : roadmap.days.length - 1;
+
+  const pastDays = currentIdx > 0 ? roadmap.days.slice(0, currentIdx) : [];
+  const todayDay = currentIdx >= 0 ? roadmap.days[currentIdx] ?? null : null;
+  const upcomingDays = currentIdx >= 0 ? roadmap.days.slice(currentIdx + 1) : [];
+  const visibleUpcomingDays = showAllUpcoming
+    ? upcomingDays
+    : upcomingDays.slice(0, UPCOMING_PREVIEW_COUNT);
+  const hiddenUpcomingDays = showAllUpcoming
+    ? []
+    : upcomingDays.slice(UPCOMING_PREVIEW_COUNT);
+
+  const editPanelId = `roadmap-edit-panel-${subjectId}`;
+  const pastPanelId = `roadmap-past-panel-${subjectId}`;
+  const chaptersPanelId = `roadmap-chapters-panel-${subjectId}`;
+
+  const renderSourceLinks = (refs: readonly RoadmapMaterialLink[], returnLabel: string) => {
+    const deduped = dedupeMaterialLinks(refs);
+    if (deduped.length === 0) return null;
+
+    return (
+      <div className="roadmap-source-list">
+        {deduped.map((ref) => {
+          const mat = materialMap.get(ref.materialId);
+          const access = mat ? resolveMaterialAccess(mat) : null;
+          const label = stripSubjectPrefix(ref.displayTitle, subjectId);
+          const pageSuffix = ref.pdfPage && ref.pdfPage > 1 ? `, tr. ${ref.pdfPage}` : '';
+          const href = routes.subjectMaterial(subjectId, ref.materialId, {
+            page: ref.pdfPage,
+            returnTo: currentReturnTo,
+            returnLabel,
+          });
+          const unavailable = access ? !access.viewable : false;
+
+          return (
+            <Link
+              key={ref.materialId}
+              to={href}
+              className={`roadmap-source-link${unavailable ? ' is-unavailable' : ''}`}
+              title={unavailable ? (access?.noteVi ?? 'Tệp PDF chưa công khai') : label}
+            >
+              {unavailable ? (
+                <Lock size={12} aria-hidden="true" />
+              ) : (
+                <FileText size={12} aria-hidden="true" />
+              )}
+              <span>
+                {label}
+                {pageSuffix}
+              </span>
+            </Link>
+          );
+        })}
+      </div>
+    );
+  };
+
+  const renderTaskRow = (task: RoadmapTask, day: RoadmapDayBlock) => {
+    const isLessonRead =
+      task.kind === 'LESSON' && task.lessonId
+        ? completedLessonIds.has(task.lessonId)
+        : task.isCompleted;
+    const isDone = task.isCompleted || isLessonRead;
+    const chapterNum = task.chapterId ? chapterOrderById.get(task.chapterId) : undefined;
+    const cleanTitle = stripSubjectPrefix(sanitizeStudentText(task.title), subjectId);
+
+    const metaParts: string[] = [TASK_KIND_LABELS[task.kind]];
+    if (chapterNum !== undefined) metaParts.push(`Chương ${chapterNum}`);
+    if (task.priority === 'CORE') metaParts.push('Trọng tâm');
+    metaParts.push(`~${task.estimatedMinutes} phút`);
+    if (task.totalCount > 0 && task.kind !== 'LESSON') {
+      metaParts.push(`${task.completedCount}/${task.totalCount} câu`);
+    } else if (task.kind === 'CHECKPOINT_QUIZ' && task.checkpointConfig) {
+      metaParts.push(`${task.checkpointConfig.count} câu đã xác minh`);
+    }
+
+    return (
+      <li key={task.id} className={`roadmap-task-row${isDone ? ' is-done' : ''}`}>
+        <span className="roadmap-task-row__status" aria-hidden="true">
+          {isDone ? (
+            <CheckCircle2 size={17} className="roadmap-task-row__icon--done" />
+          ) : (
+            <Circle size={17} className="roadmap-task-row__icon--pending" />
+          )}
+        </span>
+
+        <div className="roadmap-task-row__main">
+          <span className="roadmap-task-row__title prose-safe">{cleanTitle}</span>
+          <span className="roadmap-task-row__meta study-tabular">{metaParts.join(' · ')}</span>
+          {renderSourceLinks(task.materialRefs, `Quay lại ${day.labelVi}`)}
+        </div>
+
+        <div className="roadmap-task-row__actions">
+          {task.kind === 'LESSON' && task.lessonId && (
+            <Link
+              to={routes.subjectLesson(subjectId, task.lessonId)}
+              className="roadmap-task-action"
+            >
+              {isLessonRead ? 'Đọc lại' : 'Mở bài'}
+              <ArrowRight size={13} aria-hidden="true" />
+            </Link>
+          )}
+
+          {task.kind === 'PRACTICE_QUEUE' && task.practiceFilter && (
+            <Link
+              to={routes.subjectPractice(subjectId, {
+                chapter: task.practiceFilter.chapterId,
+                topic: task.practiceFilter.topicId,
+                roadmapDay: day.dayIndex,
+              })}
+              className="roadmap-task-action"
+            >
+              Luyện tập
+              <ArrowRight size={13} aria-hidden="true" />
+            </Link>
+          )}
+
+          {task.kind === 'CHECKPOINT_QUIZ' && task.checkpointConfig && (
+            <>
+              <Link
+                to={routes.subjectPractice(subjectId, {
+                  chapter: task.checkpointConfig.chapterId,
+                  topic: task.checkpointConfig.topicId,
+                  status: 'VERIFIED',
+                  roadmapDay: day.dayIndex,
+                })}
+                className="study-quiet-action"
+              >
+                Luyện đề
+              </Link>
+              <button
+                type="button"
+                className="roadmap-task-action roadmap-task-action--btn"
+                disabled={launchingTaskId === task.id}
+                onClick={() => {
+                  void handleLaunchCheckpointMock(task);
+                }}
+              >
+                {launchingTaskId === task.id ? 'Đang tạo…' : 'Kiểm tra nhanh'}
+              </button>
+            </>
+          )}
+
+          {task.kind === 'MOCK_EXAM' && (
+            <Link
+              to={
+                task.examId
+                  ? routes.subjectExam(subjectId, task.examId)
+                  : routes.subjectMock(subjectId)
+              }
+              className="roadmap-task-action"
+            >
+              {task.examId ? 'Mở đề gốc' : 'Vào thi thử'}
+              <ArrowRight size={13} aria-hidden="true" />
+            </Link>
+          )}
+
+          {task.kind === 'MISTAKE_REVIEW' && (
+            <Link to={routes.subjectMistakes(subjectId)} className="roadmap-task-action">
+              Ôn lỗi sai
+              <ArrowRight size={13} aria-hidden="true" />
+            </Link>
+          )}
+
+          {task.kind === 'MATERIAL_READING' && task.materialRefs.length === 0 && (
+            <Link to={routes.subjectLibrary(subjectId)} className="roadmap-task-action">
+              Mở học liệu
+              <ArrowRight size={13} aria-hidden="true" />
+            </Link>
+          )}
+        </div>
+      </li>
+    );
+  };
+
+  const renderCollapsibleDayRow = (day: RoadmapDayBlock) => {
+    const isExpanded = expandedDays[day.dayIndex] ?? false;
+    const isComplete = day.totalTasks > 0 && day.completedTasks === day.totalTasks;
+    const bodyId = `roadmap-day-body-${day.dayIndex}`;
+
+    return (
+      <div key={day.dayIndex} className="roadmap-day-item">
+        <h3 className="roadmap-day-item__heading">
+          <button
+            type="button"
+            className="roadmap-day-item__toggle"
+            aria-expanded={isExpanded}
+            aria-controls={bodyId}
+            onClick={() => toggleDay(day.dayIndex)}
+          >
+            <span className="roadmap-day-item__lead">
+              {isExpanded ? (
+                <ChevronDown size={15} className="knowledge-chapter__chevron" aria-hidden="true" />
+              ) : (
+                <ChevronRight size={15} className="knowledge-chapter__chevron" aria-hidden="true" />
+              )}
+              <span className="roadmap-day-item__label">{day.labelVi}</span>
+              <span className="roadmap-day-item__sub study-tabular">
+                {day.totalTasks} mục · ~{day.estimatedMinutes} phút
+              </span>
+            </span>
+            <span
+              className={`knowledge-chapter__count study-tabular${isComplete ? ' is-done' : ''}`}
+            >
+              {day.completedTasks}/{day.totalTasks}
+            </span>
+          </button>
+        </h3>
+
+        {isExpanded && (
+          <ul id={bodyId} className="roadmap-task-list roadmap-task-list--nested">
+            {day.tasks.map((task) => renderTaskRow(task, day))}
+          </ul>
+        )}
+      </div>
+    );
+  };
 
   return (
     <div className="study-page" data-testid="roadmap-page">
-      {/* Page Header */}
-      <header className="study-page-header">
-        <div className="study-page-header__row">
-          <div className="study-page-header__title-group">
-            <div className="study-pills">
-              <SubjectBadge subjectId={subjectId} variant="short" size="sm" active />
-              <span className="study-tag">
-                <MapIcon size={12} aria-hidden="true" />
-                Lộ trình thích ứng
-              </span>
-            </div>
-            <h1>Lộ trình ôn thi cuối kỳ</h1>
-            <p className="study-section-subtitle prose-safe">
-              {scheduleSource === 'custom_days'
-                ? `${roadmap.daysRemaining ?? customDaysInput} ngày tùy chỉnh (chưa đặt/không thay thế ngày thi chính thức) · ${roadmap.dailyMinutes} phút/ngày.`
-                : roadmap.scheduleNoteVi}
-            </p>
-          </div>
+      <nav className="lesson-back-bar" aria-label="Điều hướng quay lại">
+        <Link to={routes.subjectOverview(subjectId)} className="study-back-link">
+          <ArrowLeft size={15} aria-hidden="true" />
+          Tổng quan
+        </Link>
+      </nav>
 
+      <header className="study-compact-header">
+        <div className="study-compact-header__row">
+          <h1 className="study-compact-header__title">Lộ trình ôn thi</h1>
+          <span className="study-compact-header__meta study-tabular">
+            {overall.completionPercent}% · {overall.completedLessons}/{overall.totalLessons} bài ·{' '}
+            {overall.attemptedQuestions}/{overall.totalQuestions} câu
+          </span>
+        </div>
+        <div
+          className="study-progress study-progress--thin"
+          role="progressbar"
+          aria-valuenow={overall.completionPercent}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label={`Tiến độ ôn tập ${overall.completionPercent}%`}
+        >
           <div
-            className="study-segmented"
-            role="group"
-            aria-label="Chọn chế độ ôn tập"
-          >
-            <button
-              type="button"
-              className="study-segmented__btn"
-              aria-pressed={mode === 'STANDARD'}
-              onClick={() => handleModeChange('STANDARD')}
-            >
-              <BookOpen size={14} aria-hidden="true" />
-              Ôn thông thường
-            </button>
-            <button
-              type="button"
-              className="study-segmented__btn"
-              aria-pressed={mode === 'INTENSIVE'}
-              onClick={() => handleModeChange('INTENSIVE')}
-            >
-              <Flame size={14} aria-hidden="true" />
-              Ôn cấp tốc
-            </button>
-          </div>
+            className="study-progress__fill"
+            style={{ width: `${overall.completionPercent}%` }}
+          />
         </div>
       </header>
 
-      {/* Schedule Configuration Bar (saved to Dexie roadmapPlans) */}
-      <form
-        className="study-filter-bar"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void handleSaveControls();
-        }}
-        aria-label="Cấu hình lịch ôn tập"
-      >
-        <div className="study-filter-bar__row" style={{ justifyContent: 'space-between' }}>
-          <div
-            className="study-segmented"
-            role="group"
-            aria-label="Nguồn tính số ngày ôn"
+      {/* Compact inline plan bar + collapsible edit form */}
+      <section className="roadmap-plan-shell" aria-label="Thiết lập kế hoạch ôn tập">
+        <div className="roadmap-plan-bar">
+          <span className="roadmap-plan-bar__text study-tabular">{planSummaryLine}</span>
+          <button
+            type="button"
+            className="study-quiet-action"
+            aria-expanded={editOpen}
+            aria-controls={editPanelId}
+            onClick={() => setEditOpen((prev) => !prev)}
           >
-            <button
-              type="button"
-              className="study-segmented__btn"
-              aria-pressed={scheduleSource === 'exam_date'}
-              onClick={() => handleScheduleSourceChange('exam_date')}
-            >
-              <Calendar size={14} aria-hidden="true" />
-              Theo ngày thi
-            </button>
-            <button
-              type="button"
-              className="study-segmented__btn"
-              aria-pressed={scheduleSource === 'custom_days'}
-              onClick={() => handleScheduleSourceChange('custom_days')}
-            >
-              <Clock size={14} aria-hidden="true" />
-              Số ngày tùy chỉnh (1–90)
-            </button>
-          </div>
-
-          <span className="study-tag study-tabular">
-            Kế hoạch hiện tại: {roadmap.plannedDays} ngày · {roadmap.overallCompletion.totalTasks}{' '}
-            đầu việc
-          </span>
+            {editOpen ? 'Đóng' : 'Chỉnh sửa'}
+          </button>
         </div>
 
-        <div className="roadmap-controls-grid">
-          {scheduleSource === 'exam_date' ? (
-            <div className="study-field">
-              <label className="study-field__label" htmlFor={`roadmap-date-${subjectId}`}>
-                Ngày thi của bạn (tùy chọn — không tự bịa)
-              </label>
-              <div className="study-filter-bar__row" style={{ gap: 'var(--space-2)' }}>
-                <input
-                  id={`roadmap-date-${subjectId}`}
-                  type="date"
-                  className="study-input"
-                  style={{ flex: '1 1 150px' }}
-                  value={examDateDraft}
-                  onChange={(e) => setExamDateDraft(e.target.value)}
-                />
-                {examDateDraft && (
-                  <button
-                    type="button"
-                    className="study-btn study-btn--ghost study-btn--sm"
-                    onClick={() => {
-                      setExamDateDraft('');
-                      void persistPlan({
-                        mode,
-                        scheduleSource: 'exam_date',
-                        customDays: customDaysInput,
-                        dailyMinutes: dailyMinutesInput,
-                        examDateIso: null,
-                        notify: true,
-                      });
-                    }}
-                  >
-                    Xóa ngày
-                  </button>
-                )}
+        {editOpen && (
+          <form
+            id={editPanelId}
+            className="roadmap-edit-panel"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void handleSaveControls();
+            }}
+          >
+            <div className="roadmap-edit-switches">
+              <div className="study-segmented" role="group" aria-label="Chọn chế độ ôn tập">
+                <button
+                  type="button"
+                  className="study-segmented__btn"
+                  aria-pressed={mode === 'STANDARD'}
+                  onClick={() => setMode('STANDARD')}
+                >
+                  Thông thường
+                </button>
+                <button
+                  type="button"
+                  className="study-segmented__btn"
+                  aria-pressed={mode === 'INTENSIVE'}
+                  onClick={() => setMode('INTENSIVE')}
+                >
+                  Cấp tốc
+                </button>
+              </div>
+
+              <div className="study-segmented" role="group" aria-label="Nguồn tính số ngày ôn">
+                <button
+                  type="button"
+                  className="study-segmented__btn"
+                  aria-pressed={scheduleSource === 'exam_date'}
+                  onClick={() => setScheduleSource('exam_date')}
+                >
+                  Theo ngày thi
+                </button>
+                <button
+                  type="button"
+                  className="study-segmented__btn"
+                  aria-pressed={scheduleSource === 'custom_days'}
+                  onClick={() => setScheduleSource('custom_days')}
+                >
+                  Số ngày tùy chỉnh
+                </button>
               </div>
             </div>
-          ) : (
-            <div className="study-field">
-              <label className="study-field__label" htmlFor={`roadmap-days-${subjectId}`}>
-                Số ngày còn lại tùy chỉnh (1–90 ngày)
-              </label>
-              <input
-                id={`roadmap-days-${subjectId}`}
-                type="number"
-                className="study-input study-tabular"
-                min={MIN_CUSTOM_DAYS}
-                max={MAX_CUSTOM_DAYS}
-                value={customDaysInput}
-                onChange={(e) => {
-                  const parsed = Number.parseInt(e.target.value, 10);
-                  if (!Number.isNaN(parsed)) {
-                    setCustomDaysInput(parsed);
-                  }
-                }}
-              />
+
+            <div className="roadmap-controls-grid">
+              {scheduleSource === 'exam_date' ? (
+                <div className="study-field">
+                  <label className="study-field__label" htmlFor={`roadmap-date-${subjectId}`}>
+                    Ngày thi của bạn
+                  </label>
+                  <div className="roadmap-date-row">
+                    <input
+                      id={`roadmap-date-${subjectId}`}
+                      type="date"
+                      className="study-input roadmap-date-input"
+                      value={examDateDraft}
+                      onChange={(e) => setExamDateDraft(e.target.value)}
+                    />
+                    {examDateDraft && (
+                      <button
+                        type="button"
+                        className="study-btn study-btn--ghost study-btn--sm"
+                        onClick={() => setExamDateDraft('')}
+                      >
+                        Xóa ngày
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className="study-field">
+                  <label className="study-field__label" htmlFor={`roadmap-days-${subjectId}`}>
+                    Số ngày còn lại ({MIN_CUSTOM_DAYS}–{MAX_CUSTOM_DAYS} ngày)
+                  </label>
+                  <input
+                    id={`roadmap-days-${subjectId}`}
+                    type="number"
+                    className="study-input study-tabular"
+                    min={MIN_CUSTOM_DAYS}
+                    max={MAX_CUSTOM_DAYS}
+                    value={customDaysInput}
+                    onChange={(e) => {
+                      const parsed = Number.parseInt(e.target.value, 10);
+                      if (!Number.isNaN(parsed)) {
+                        setCustomDaysInput(parsed);
+                      }
+                    }}
+                  />
+                </div>
+              )}
+
+              <div className="study-field">
+                <label className="study-field__label" htmlFor={`roadmap-minutes-${subjectId}`}>
+                  Thời lượng mỗi ngày ({STUDY_MINUTES_MIN}–{STUDY_MINUTES_MAX} phút)
+                </label>
+                <input
+                  id={`roadmap-minutes-${subjectId}`}
+                  type="number"
+                  className="study-input study-tabular"
+                  min={STUDY_MINUTES_MIN}
+                  max={STUDY_MINUTES_MAX}
+                  step={5}
+                  value={dailyMinutesInput}
+                  onChange={(e) => {
+                    const parsed = Number.parseInt(e.target.value, 10);
+                    if (!Number.isNaN(parsed)) {
+                      setDailyMinutesInput(parsed);
+                    }
+                  }}
+                />
+              </div>
             </div>
-          )}
 
-          <div className="study-field">
-            <label className="study-field__label" htmlFor={`roadmap-minutes-${subjectId}`}>
-              Mục tiêu học mỗi ngày (30–360 phút)
-            </label>
-            <input
-              id={`roadmap-minutes-${subjectId}`}
-              type="number"
-              className="study-input study-tabular"
-              min={MIN_DAILY_MINUTES}
-              max={MAX_DAILY_MINUTES}
-              step={5}
-              value={dailyMinutesInput}
-              onChange={(e) => {
-                const parsed = Number.parseInt(e.target.value, 10);
-                if (!Number.isNaN(parsed)) {
-                  setDailyMinutesInput(parsed);
-                }
-              }}
-            />
-          </div>
-
-          <div className="study-field">
-            <span className="study-field__label">Chọn nhanh &amp; lưu</span>
-            <div className="study-filter-bar__row" style={{ gap: 'var(--space-2)' }}>
-              <div className="study-pills" style={{ gap: '0.3rem' }}>
-                {DAILY_MINUTE_PRESETS.map((preset) => (
+            <div className="roadmap-edit-footer">
+              <div className="study-pills" role="group" aria-label="Chọn nhanh số phút học mỗi ngày">
+                {STUDY_MINUTES_PRESETS.map((preset) => (
                   <button
                     key={preset}
                     type="button"
@@ -881,515 +1119,176 @@ export function RoadmapPage({
                   </button>
                 ))}
               </div>
-              <button
-                type="submit"
-                className="study-btn study-btn--primary"
-                disabled={savingPlan}
-              >
-                {savingPlan ? 'Đang lưu…' : 'Lưu kế hoạch'}
-              </button>
+
+              <div className="study-page-header__actions">
+                <button
+                  type="button"
+                  className="study-btn study-btn--ghost study-btn--sm"
+                  onClick={handleCancelEdit}
+                >
+                  Hủy
+                </button>
+                <button
+                  type="submit"
+                  className="study-btn study-btn--primary study-btn--sm"
+                  disabled={savingPlan}
+                >
+                  {savingPlan ? 'Đang lưu…' : 'Lưu kế hoạch'}
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
-      </form>
-
-      {/* Overall REAL Completion Summary */}
-      <section className="roadmap-summary-card" aria-labelledby="roadmap-progress-heading">
-        <div className="study-section-head" style={{ marginBottom: 0 }}>
-          <div>
-            <h2 id="roadmap-progress-heading" className="study-section-title">
-              Tiến độ thực tế: <span className="study-tabular">{overall.completionPercent}%</span>
-            </h2>
-            <p className="study-section-subtitle">
-              {mode === 'INTENSIVE'
-                ? 'Chế độ Cấp tốc ưu tiên chương có nhiều câu sai, trọng số cao và chủ đề trọng tâm.'
-                : 'Chế độ Thông thường sắp xếp tuần tự theo đề cương môn học từ nền tảng đến thi thử.'}
-            </p>
-          </div>
-          <span className="study-tag study-tag--accent study-tabular">
-            {overall.completedTasks}/{overall.totalTasks} mục đạt chuẩn
-          </span>
-        </div>
-
-        <div
-          className="study-progress"
-          role="progressbar"
-          aria-valuenow={overall.completionPercent}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-label={`Tiến độ hoàn thành thực tế ${overall.completionPercent}%`}
-        >
-          <div
-            className="study-progress__fill"
-            style={{ width: `${overall.completionPercent}%` }}
-          />
-        </div>
-
-        <div className="roadmap-summary-metrics">
-          <div className="roadmap-metric">
-            <span className="roadmap-metric__label">Bài lý thuyết đã học</span>
-            <span className="roadmap-metric__value">
-              {overall.completedLessons}/{overall.totalLessons}
-            </span>
-          </div>
-          <div className="roadmap-metric">
-            <span className="roadmap-metric__label">Câu hỏi đã làm</span>
-            <span className="roadmap-metric__value">
-              {overall.attemptedQuestions}/{overall.totalQuestions}
-            </span>
-          </div>
-          <div className="roadmap-metric">
-            <span className="roadmap-metric__label">VERIFIED làm đúng ≥1 lần</span>
-            <span className="roadmap-metric__value">
-              {overall.masteredVerifiedQuestions}/{overall.verifiedQuestions}
-            </span>
-          </div>
-          <div className="roadmap-metric">
-            <span className="roadmap-metric__label">Số ngày chia lộ trình</span>
-            <span className="roadmap-metric__value">{roadmap.plannedDays} ngày</span>
-          </div>
-        </div>
-
-        <div className="roadmap-honesty-note">
-          <ShieldCheck size={16} aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }} />
-          <span>
-            <strong>Không có nút đánh dấu hoàn thành ảo:</strong> Mọi tỷ lệ % trên lộ trình được
-            tính hoàn toàn tự động từ số bài lý thuyết bạn đã học và số câu trắc nghiệm bạn đã thực
-            sự làm trong IndexedDB.
-          </span>
-        </div>
+          </form>
+        )}
       </section>
 
-      {/* Collapsible Chapter Progress Summary */}
-      {roadmap.chapterProgress.length > 0 && (
-        <CollapsiblePanel
-          defaultMode="collapsed"
-          closable={false}
-          title={`Tổng hợp tiến độ ${roadmap.chapterProgress.length} chương`}
-          subtitle="Theo thứ tự đề cương kèm liên kết slide/tài liệu gốc"
-        >
-          <div className="overview-chapter-grid">
-            {roadmap.chapterProgress.map((ch) => (
-              <div key={ch.chapterId} className="overview-chapter-card">
-                <div className="overview-chapter-card__head">
-                  <div className="min-w-0">
-                    <div className="study-eyebrow">
-                      Chương {ch.order}
-                      {ch.examWeightPercent !== null ? ` · ~${ch.examWeightPercent}%` : ''}
-                    </div>
-                    <h3 className="overview-chapter-card__title">{ch.title}</h3>
-                  </div>
-                  <span className="study-tag study-tag--accent study-tabular">
-                    {ch.completionPercent}%
-                  </span>
-                </div>
-                <div className="study-progress study-progress--sm">
-                  <div
-                    className="study-progress__fill"
-                    style={{ width: `${ch.completionPercent}%` }}
-                  />
-                </div>
-                <div className="overview-chapter-card__stats">
-                  <span>
-                    Bài học: <strong>{ch.lessonsCompleted}</strong>/{ch.lessonsTotal}
-                  </span>
-                  <span>
-                    Đã làm: <strong>{ch.questionsAttempted}</strong>/{ch.questionsTotal}
-                  </span>
-                  <span>
-                    Đúng VERIFIED: <strong>{ch.verifiedCorrectOnce}</strong>/{ch.verifiedTotal}
-                  </span>
-                </div>
-                {ch.materialRefs.length > 0 && (
-                  <div className="study-source-row">
-                    {ch.materialRefs.slice(0, 2).map((ref, idx) => {
-                      const mat = materialMap.get(ref.materialId);
-                      const access = mat ? resolveMaterialAccess(mat) : null;
-                      return (
-                        <SourceLinkChip
-                          key={`${ch.chapterId}-${ref.materialId}-${ref.pdfPage ?? idx}`}
-                          subjectId={subjectId}
-                          materialId={ref.materialId}
-                          title={ref.displayTitle}
-                          page={ref.pdfPage}
-                          section={ref.section}
-                          returnTo={currentReturnTo}
-                          returnLabel="Quay lại lộ trình"
-                          to={routes.subjectMaterial(subjectId, ref.materialId, {
-                            page: ref.pdfPage,
-                            returnTo: currentReturnTo,
-                            returnLabel: 'Quay lại lộ trình',
-                          })}
-                          unavailable={access ? !access.viewable : false}
-                          unavailableReason={access?.noteVi}
-                        />
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </CollapsiblePanel>
-      )}
-
-      {/* Phase Filter Pills & Expand/Collapse Controls */}
-      {roadmap.days.length > 0 && (
-        <div
-          className="study-filter-bar__row"
-          style={{ justifyContent: 'space-between', gap: 'var(--space-3)' }}
-        >
-          <div className="study-pills" role="group" aria-label="Lọc theo giai đoạn">
-            <button
-              type="button"
-              className={`study-pill${activePhaseFilter === 'ALL' ? ' study-pill--active' : ''}`}
-              aria-pressed={activePhaseFilter === 'ALL'}
-              onClick={() => setActivePhaseFilter('ALL')}
-            >
-              Tất cả giai đoạn
-              <span className="study-pill__count">{roadmap.days.length} ngày</span>
-            </button>
-            {roadmap.phases.map((phase) => (
-              <button
-                key={phase.id}
-                type="button"
-                className={`study-pill${activePhaseFilter === phase.id ? ' study-pill--active' : ''}`}
-                aria-pressed={activePhaseFilter === phase.id}
-                onClick={() => setActivePhaseFilter(phase.id)}
-              >
-                Ngày {phase.startDay}
-                {phase.endDay > phase.startDay ? `–${phase.endDay}` : ''}
-                <span className="study-pill__count">{phase.dayCount}</span>
-              </button>
-            ))}
-          </div>
-
-          <div className="study-page-header__actions">
-            <button
-              type="button"
-              className="study-btn study-btn--sm study-btn--ghost"
-              onClick={() => setAllDaysCollapsed(false)}
-            >
-              Mở tất cả
-            </button>
-            <button
-              type="button"
-              className="study-btn study-btn--sm study-btn--ghost"
-              onClick={() => setAllDaysCollapsed(true)}
-            >
-              Thu gọn tất cả
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Phases & Adaptive Daily Blocks */}
-      {roadmap.days.length === 0 ? (
+      {/* Main Daily Focus */}
+      {!todayDay ? (
         <EmptyState
           icon={<Info size={26} />}
           title="Chưa có đầu việc trong lộ trình"
           description="Gói dữ liệu môn học chưa có bài học hoặc câu hỏi để phân bổ theo ngày."
         />
       ) : (
-        visiblePhases.map((phase) => {
-          const phaseDays = roadmap.days.filter((d) => d.phaseId === phase.id);
-          const phaseTasksDone = phaseDays.reduce((s, d) => s + d.completedTasks, 0);
-          const phaseTasksTotal = phaseDays.reduce((s, d) => s + d.totalTasks, 0);
-          const phasePct =
-            phaseTasksTotal > 0
-              ? Math.round((phaseTasksDone / phaseTasksTotal) * 100)
-              : 0;
+        <>
+          <section className="roadmap-today" aria-labelledby="roadmap-today-heading">
+            <div className="roadmap-today__head">
+              <h2 id="roadmap-today-heading" className="roadmap-section-title">
+                Hôm nay · {todayDay.labelVi}
+              </h2>
+              <span className="study-compact-header__meta study-tabular">
+                ~{todayDay.estimatedMinutes} phút · {todayDay.completedTasks}/{todayDay.totalTasks} xong
+              </span>
+            </div>
+            <ul className="roadmap-task-list">
+              {todayDay.tasks.map((task) => renderTaskRow(task, todayDay))}
+            </ul>
+          </section>
 
-          return (
-            <section
-              key={phase.id}
-              className="roadmap-phase-section"
-              aria-labelledby={`phase-heading-${phase.id}`}
-            >
-              <div className="roadmap-phase-header">
-                <div className="min-w-0">
-                  <h2 id={`phase-heading-${phase.id}`} className="roadmap-phase-header__title">
-                    {phase.titleVi}
-                  </h2>
-                  <p className="study-section-subtitle" style={{ marginTop: 2 }}>
-                    {phase.descriptionVi}
-                  </p>
+          {pastDays.length > 0 && (
+            <section className="roadmap-disclosure-card">
+              <h2 className="roadmap-disclosure__heading">
+                <button
+                  type="button"
+                  className="roadmap-disclosure__toggle"
+                  aria-expanded={pastOpen}
+                  aria-controls={pastPanelId}
+                  onClick={() => setPastOpen((prev) => !prev)}
+                >
+                  <span className="roadmap-day-item__lead">
+                    {pastOpen ? (
+                      <ChevronDown size={16} className="knowledge-chapter__chevron" aria-hidden="true" />
+                    ) : (
+                      <ChevronRight size={16} className="knowledge-chapter__chevron" aria-hidden="true" />
+                    )}
+                    <span>Ngày đã qua</span>
+                  </span>
+                  <span className="knowledge-chapter__count study-tabular">
+                    {pastDays.length} ngày
+                  </span>
+                </button>
+              </h2>
+              {pastOpen && (
+                <div id={pastPanelId} className="roadmap-day-list roadmap-day-list--embedded">
+                  {pastDays.map((day) => renderCollapsibleDayRow(day))}
                 </div>
-                <span className="study-tag study-tag--accent study-tabular">
-                  Ngày {phase.startDay}
-                  {phase.endDay > phase.startDay ? `–${phase.endDay}` : ''} · {phasePct}%
+              )}
+            </section>
+          )}
+
+          {upcomingDays.length > 0 && (
+            <section className="roadmap-section-block" aria-labelledby="roadmap-upcoming-heading">
+              <div className="roadmap-section-bar">
+                <h2 id="roadmap-upcoming-heading" className="roadmap-section-title">
+                  Các ngày tiếp theo
+                </h2>
+                <span className="study-compact-header__meta study-tabular">
+                  {upcomingDays.length} ngày
                 </span>
               </div>
 
-              {phaseDays.map((day) => {
-                const isCollapsed = collapsedDays[day.dayIndex] ?? false;
-                return (
-                  <article key={day.dayIndex} className="roadmap-day-card">
-                    <button
-                      type="button"
-                      className="roadmap-day-card__toggle"
-                      aria-expanded={!isCollapsed}
-                      aria-controls={`roadmap-day-body-${day.dayIndex}`}
-                      onClick={() => toggleDay(day.dayIndex)}
-                    >
-                      <div className="roadmap-day-card__left">
-                        {isCollapsed ? (
-                          <ChevronRight size={18} aria-hidden="true" />
-                        ) : (
-                          <ChevronDown size={18} aria-hidden="true" />
-                        )}
-                        <div className="min-w-0">
-                          <strong style={{ fontSize: 'var(--text-base)' }}>{day.labelVi}</strong>
-                          <div className="study-section-subtitle" style={{ marginTop: 0 }}>
-                            {day.totalTasks} mục · ~{day.estimatedMinutes} phút dự kiến
-                          </div>
-                        </div>
-                      </div>
+              <div className="roadmap-day-list">
+                {visibleUpcomingDays.map((day) => renderCollapsibleDayRow(day))}
 
-                      <div className="roadmap-day-card__right">
-                        <span
-                          className={`study-tag study-tabular${
-                            day.completionPercent === 100 && day.totalTasks > 0
-                              ? ' study-tag--success'
-                              : ''
-                          }`}
-                        >
-                          {day.completedTasks}/{day.totalTasks} xong ({day.completionPercent}%)
-                        </span>
-                      </div>
-                    </button>
+                {hiddenUpcomingDays.length > 0 && (
+                  <button
+                    type="button"
+                    className="roadmap-day-list__more"
+                    onClick={() => setShowAllUpcoming(true)}
+                  >
+                    Xem thêm {hiddenUpcomingDays.length} ngày (Ngày {hiddenUpcomingDays[0]!.dayIndex}
+                    –{hiddenUpcomingDays[hiddenUpcomingDays.length - 1]!.dayIndex})
+                  </button>
+                )}
 
-                    {!isCollapsed && (
-                      <div
-                        id={`roadmap-day-body-${day.dayIndex}`}
-                        className="roadmap-day-card__body"
-                      >
-                        {day.tasks.map((task) => {
-                          const kindMeta = TASK_KIND_META[task.kind];
-                          const isLessonRead =
-                            task.kind === 'LESSON' && task.lessonId
-                              ? completedLessonIds.has(task.lessonId)
-                              : task.isCompleted;
-                          const isDone = task.isCompleted || isLessonRead;
-
-                          return (
-                            <div
-                              key={task.id}
-                              className={`roadmap-task${isDone ? ' roadmap-task--done' : ''}`}
-                            >
-                              <div className="roadmap-task__top">
-                                <div className="roadmap-task__title-wrap">
-                                  <div className="study-pills">
-                                    <span className={kindMeta.tagClass}>{kindMeta.label}</span>
-                                    <span className="study-tag">
-                                      {PRIORITY_LABELS[task.priority]}
-                                    </span>
-                                    {task.kind === 'LESSON' && (
-                                      <span
-                                        className={
-                                          isLessonRead
-                                            ? 'study-tag study-tag--success'
-                                            : 'study-tag study-tag--muted'
-                                        }
-                                      >
-                                        {isLessonRead ? 'Đã học' : 'Chưa học'}
-                                      </span>
-                                    )}
-                                  </div>
-                                  <div className="roadmap-task__title">
-                                    {isDone ? (
-                                      <CheckCircle2
-                                        size={16}
-                                        aria-hidden="true"
-                                        style={{ color: 'var(--success-fg)', flexShrink: 0 }}
-                                      />
-                                    ) : (
-                                      <Circle
-                                        size={16}
-                                        aria-hidden="true"
-                                        style={{ color: 'var(--text-muted)', flexShrink: 0 }}
-                                      />
-                                    )}
-                                    <span>{task.title}</span>
-                                  </div>
-                                  <p className="roadmap-task__desc prose-safe">
-                                    {task.descriptionVi}
-                                  </p>
-                                </div>
-
-                                <div className="roadmap-task__meta">
-                                  <span>~{task.estimatedMinutes} phút</span>
-                                  {task.totalCount > 0 && task.kind !== 'LESSON' && (
-                                    <span className="study-tag study-tabular">
-                                      {task.completedCount}/{task.totalCount} ({task.completionPercent}
-                                      %)
-                                    </span>
-                                  )}
-                                </div>
-                              </div>
-
-                              {task.totalCount > 1 && (
-                                <div className="study-progress study-progress--sm">
-                                  <div
-                                    className={`study-progress__fill${
-                                      isDone ? ' study-progress__fill--success' : ''
-                                    }`}
-                                    style={{ width: `${task.completionPercent}%` }}
-                                  />
-                                </div>
-                              )}
-
-                              {/* Original Source Materials & Exact PDF Page Jump Chips */}
-                              {task.materialRefs.length > 0 && (
-                                <div className="study-source-row">
-                                  {task.materialRefs.map((ref, idx) => {
-                                    const mat = materialMap.get(ref.materialId);
-                                    const access = mat ? resolveMaterialAccess(mat) : null;
-                                    return (
-                                      <SourceLinkChip
-                                        key={`${task.id}-${ref.materialId}-${ref.pdfPage ?? idx}`}
-                                        subjectId={subjectId}
-                                        materialId={ref.materialId}
-                                        title={ref.displayTitle}
-                                        page={ref.pdfPage}
-                                        section={ref.section}
-                                        returnTo={currentReturnTo}
-                                        returnLabel={`Quay lại ${day.labelVi}`}
-                                        to={routes.subjectMaterial(subjectId, ref.materialId, {
-                                          page: ref.pdfPage,
-                                          returnTo: currentReturnTo,
-                                          returnLabel: `Quay lại ${day.labelVi}`,
-                                        })}
-                                        unavailable={access ? !access.viewable : false}
-                                        unavailableReason={access?.noteVi}
-                                      />
-                                    );
-                                  })}
-                                </div>
-                              )}
-
-                              {/* Task Primary Actions */}
-                              <div className="roadmap-task__footer">
-                                <span className="roadmap-task__meta">
-                                  {task.kind === 'PRACTICE_QUEUE' &&
-                                    `Tiến độ thực tế: ${task.completedCount}/${task.totalCount} câu`}
-                                  {task.kind === 'CHECKPOINT_QUIZ' &&
-                                    task.checkpointConfig &&
-                                    `Đề kiểm tra chốt: tối đa ${task.checkpointConfig.count} câu VERIFIED · ${task.checkpointConfig.durationMinutes} phút`}
-                                  {task.kind === 'LESSON' &&
-                                    (isLessonRead
-                                      ? 'Đã đánh dấu hoàn thành bài học'
-                                      : 'Mở bài học và đánh dấu hoàn thành sau khi đọc xong')}
-                                  {task.kind === 'MATERIAL_READING' &&
-                                    'Mở đúng trang PDF gốc để đối chiếu kiến thức'}
-                                  {task.kind === 'MOCK_EXAM' &&
-                                    'Thi thử bấm giờ tách bạch điểm câu đã xác minh'}
-                                  {task.kind === 'MISTAKE_REVIEW' &&
-                                    'Ôn lại câu làm sai trong Sổ tay lỗi sai'}
-                                </span>
-
-                                <div className="study-page-header__actions">
-                                  {task.kind === 'LESSON' && task.lessonId && (
-                                    <Link
-                                      to={routes.subjectLesson(subjectId, task.lessonId)}
-                                      className="study-btn study-btn--sm study-btn--tint"
-                                    >
-                                      <BookOpen size={13} aria-hidden="true" />
-                                      {isLessonRead ? 'Đọc lại bài' : 'Mở bài học'}
-                                    </Link>
-                                  )}
-
-                                  {task.kind === 'PRACTICE_QUEUE' && task.practiceFilter && (
-                                    <Link
-                                      to={routes.subjectPractice(subjectId, {
-                                        chapter: task.practiceFilter.chapterId,
-                                        topic: task.practiceFilter.topicId,
-                                        roadmapDay: day.dayIndex,
-                                      })}
-                                      className="study-btn study-btn--sm study-btn--tint"
-                                    >
-                                      <ClipboardCheck size={13} aria-hidden="true" />
-                                      Luyện câu ({task.completedCount}/{task.totalCount})
-                                    </Link>
-                                  )}
-
-                                  {task.kind === 'CHECKPOINT_QUIZ' && task.checkpointConfig && (
-                                    <>
-                                      <Link
-                                        to={routes.subjectPractice(subjectId, {
-                                          chapter: task.checkpointConfig.chapterId,
-                                          topic: task.checkpointConfig.topicId,
-                                          status: 'VERIFIED',
-                                          roadmapDay: day.dayIndex,
-                                        })}
-                                        className="study-btn study-btn--sm"
-                                      >
-                                        <ClipboardCheck size={13} aria-hidden="true" />
-                                        Luyện chuyên đề
-                                      </Link>
-                                      <button
-                                        type="button"
-                                        className="study-btn study-btn--sm study-btn--primary"
-                                        disabled={launchingTaskId === task.id}
-                                        onClick={() => {
-                                          void handleLaunchCheckpointMock(task);
-                                        }}
-                                      >
-                                        <Timer size={13} aria-hidden="true" />
-                                        {launchingTaskId === task.id
-                                          ? 'Đang tạo đề…'
-                                          : 'Thi thử Checkpoint'}
-                                      </button>
-                                    </>
-                                  )}
-
-                                  {task.kind === 'MOCK_EXAM' && (
-                                    <Link
-                                      to={
-                                        task.examId
-                                          ? routes.subjectExam(subjectId, task.examId)
-                                          : routes.subjectMock(subjectId)
-                                      }
-                                      className="study-btn study-btn--sm study-btn--primary"
-                                    >
-                                      <FileText size={13} aria-hidden="true" />
-                                      {task.examId ? 'Mở đề gốc' : 'Vào phòng thi thử'}
-                                      <ArrowRight size={13} aria-hidden="true" />
-                                    </Link>
-                                  )}
-
-                                  {task.kind === 'MISTAKE_REVIEW' && (
-                                    <Link
-                                      to={routes.subjectMistakes(subjectId)}
-                                      className="study-btn study-btn--sm study-btn--tint"
-                                    >
-                                      <AlertTriangle size={13} aria-hidden="true" />
-                                      Mở Sổ tay lỗi sai
-                                    </Link>
-                                  )}
-
-                                  {task.kind === 'MATERIAL_READING' &&
-                                    task.materialRefs.length === 0 && (
-                                      <Link
-                                        to={routes.subjectLibrary(subjectId)}
-                                        className="study-btn study-btn--sm"
-                                      >
-                                        Mở thư viện học liệu
-                                      </Link>
-                                    )}
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </article>
-                );
-              })}
+                {showAllUpcoming && upcomingDays.length > UPCOMING_PREVIEW_COUNT && (
+                  <button
+                    type="button"
+                    className="roadmap-day-list__more"
+                    onClick={() => setShowAllUpcoming(false)}
+                  >
+                    Thu gọn bớt
+                  </button>
+                )}
+              </div>
             </section>
-          );
-        })
+          )}
+        </>
+      )}
+
+      {/* Secondary Collapsible Chapter Progress */}
+      {roadmap.chapterProgress.length > 0 && (
+        <section className="roadmap-disclosure-card">
+          <h2 className="roadmap-disclosure__heading">
+            <button
+              type="button"
+              className="roadmap-disclosure__toggle"
+              aria-expanded={chaptersOpen}
+              aria-controls={chaptersPanelId}
+              onClick={() => setChaptersOpen((prev) => !prev)}
+            >
+              <span className="roadmap-day-item__lead">
+                {chaptersOpen ? (
+                  <ChevronDown size={16} className="knowledge-chapter__chevron" aria-hidden="true" />
+                ) : (
+                  <ChevronRight size={16} className="knowledge-chapter__chevron" aria-hidden="true" />
+                )}
+                <span>Tiến độ theo chương</span>
+              </span>
+              <span className="knowledge-chapter__count study-tabular">
+                {roadmap.chapterProgress.length} chương
+              </span>
+            </button>
+          </h2>
+
+          {chaptersOpen && (
+            <div id={chaptersPanelId} className="roadmap-chapter-grid">
+              {roadmap.chapterProgress.map((ch) => (
+                <div key={ch.chapterId} className="roadmap-chapter-item">
+                  <div className="roadmap-chapter-item__head">
+                    <h3 className="roadmap-chapter-item__title prose-safe">
+                      Chương {ch.order}: {stripSubjectPrefix(ch.title, subjectId)}
+                    </h3>
+                    <span className="knowledge-chapter__count study-tabular">
+                      {ch.completionPercent}%
+                    </span>
+                  </div>
+                  <div className="study-progress study-progress--thin">
+                    <div
+                      className="study-progress__fill"
+                      style={{ width: `${ch.completionPercent}%` }}
+                    />
+                  </div>
+                  <p className="roadmap-task-row__meta study-tabular">
+                    Bài học {ch.lessonsCompleted}/{ch.lessonsTotal} · Đã làm {ch.questionsAttempted}
+                    /{ch.questionsTotal} · Đúng đã xác minh {ch.verifiedCorrectOnce}/
+                    {ch.verifiedTotal}
+                  </p>
+                  {renderSourceLinks(ch.materialRefs, 'Quay lại lộ trình')}
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
       )}
     </div>
   );

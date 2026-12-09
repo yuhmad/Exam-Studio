@@ -11,51 +11,45 @@ import {
 import { createPortal } from 'react-dom';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
-  AlertCircle,
   AlertTriangle,
+  ArrowLeft,
   BarChart3,
   BookOpen,
-  Bookmark,
+  Check,
   CheckSquare,
-  ChevronRight,
-  FileSpreadsheet,
+  ChevronDown,
   FileText,
+  FolderOpen,
   HelpCircle,
   Home,
   Keyboard,
-  Layers,
   LayoutDashboard,
-  Library,
   Lock,
-  Maximize2,
   Menu,
   Minimize2,
-  PanelLeftClose,
-  PanelLeftOpen,
+  RotateCcw,
   Route,
   Settings,
-  Timer,
   X,
 } from 'lucide-react';
-import { SubjectBadge } from '@/components/SubjectBadge';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { SUBJECT_REGISTRY, type SubjectId } from '@/core/types';
 import { isEditableTarget } from '@/core/utils/shortcuts';
 import { useApp } from './AppContext';
 import {
+  MOBILE_BOTTOM_NAV,
+  PRIMARY_SIDEBAR_NAV,
   SUBJECT_IDS,
-  SUBJECT_NAV_ITEMS,
   extractSectionFromPath,
   extractSubjectIdFromPath,
+  getActivePrimarySection,
   isSameMockAttemptPath,
   routes,
-  type SubjectSection,
+  type PrimaryNavSection,
 } from './routes';
 import { useSubjectDocumentAttribute } from './useSubjectPack';
 import './layout.css';
 
-const SIDEBAR_COLLAPSED_KEY = 'exam-studio-sidebar-collapsed';
-const FOCUS_MODE_KEY = 'exam-studio-focus-mode';
 const MOBILE_BREAKPOINT_PX = 960;
 
 interface ShortcutGroup {
@@ -68,36 +62,38 @@ interface ShortcutGroup {
 
 const SHORTCUT_GROUPS: readonly ShortcutGroup[] = [
   {
-    title: 'Toàn cục',
+    title: 'Chung',
     items: [
-      { keys: ['?'], label: 'Mở / đóng bảng phím tắt này' },
-      { keys: ['Esc'], label: 'Đóng hộp thoại, menu hoặc phóng to hình' },
+      { keys: ['?'], label: 'Mở hoặc đóng bảng phím tắt' },
+      { keys: ['Esc'], label: 'Đóng hộp thoại, menu hoặc ảnh phóng to' },
     ],
   },
   {
     title: 'Luyện tập & Thi thử',
     items: [
-      { keys: ['1–6', 'A–F'], label: 'Chọn / bỏ chọn phương án trả lời' },
-      { keys: ['Enter'], label: 'Kiểm tra đáp án hiện tại' },
+      { keys: ['1–6', 'A–F'], label: 'Chọn hoặc bỏ chọn phương án trả lời' },
+      { keys: ['Enter'], label: 'Kiểm tra đáp án hiện tại (Luyện tập)' },
       { keys: ['←', '→'], label: 'Chuyển câu trước / câu tiếp' },
       { keys: ['H'], label: 'Mở gợi ý tiếp theo (Luyện tập)' },
-      { keys: ['B'], label: 'Đánh dấu / bỏ đánh dấu câu hỏi' },
+      { keys: ['B'], label: 'Đánh dấu câu hỏi (Luyện tập)' },
+      { keys: ['F'], label: 'Đánh dấu phân vân (Thi thử)' },
+      { keys: ['Z'], label: 'Bật hoặc tắt chế độ tập trung (Luyện tập)' },
     ],
   },
   {
     title: 'Flashcard',
     items: [
-      { keys: ['Space'], label: 'Lật mặt trước / mặt sau thẻ' },
+      { keys: ['Space'], label: 'Lật xem đáp án' },
       { keys: ['1–4'], label: 'Đánh giá mức nhớ (Lại / Khó / Tốt / Dễ)' },
       { keys: ['←', '→'], label: 'Thẻ trước / thẻ tiếp' },
     ],
   },
   {
-    title: 'Trình xem PDF & Sơ đồ',
+    title: 'Trình xem PDF & Hình ảnh',
     items: [
       { keys: ['←', '→'], label: 'Trang trước / trang tiếp' },
       { keys: ['+', '−', '0'], label: 'Phóng to / thu nhỏ / đặt lại tỉ lệ' },
-      { keys: ['Esc'], label: 'Thoát toàn màn hình hoặc đóng lightbox' },
+      { keys: ['Esc'], label: 'Thoát toàn màn hình hoặc đóng phóng to' },
     ],
   },
 ];
@@ -109,60 +105,17 @@ type IconComponent = ComponentType<{
   'aria-hidden'?: boolean;
 }>;
 
-const SECTION_ICONS: Readonly<Record<SubjectSection, IconComponent>> = {
+const PRIMARY_ICONS: Readonly<Record<PrimaryNavSection, IconComponent>> = {
   overview: LayoutDashboard,
-  roadmap: Route,
   knowledge: BookOpen,
   practice: CheckSquare,
   exams: FileText,
-  mock: Timer,
-  mistakes: AlertCircle,
-  bookmarks: Bookmark,
-  cheatsheet: FileSpreadsheet,
-  flashcards: Layers,
-  library: Library,
-  stats: BarChart3,
+  flashcards: RotateCcw,
+  library: FolderOpen,
 };
 
-function readInitialSidebarCollapsed(): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    return window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function writeSidebarCollapsed(collapsed: boolean): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(SIDEBAR_COLLAPSED_KEY, collapsed ? '1' : '0');
-  } catch {
-    // Ignore restricted/private browser storage errors.
-  }
-}
-
-function readInitialFocusMode(): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    return window.localStorage.getItem(FOCUS_MODE_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function writeFocusMode(enabled: boolean): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(FOCUS_MODE_KEY, enabled ? '1' : '0');
-  } catch {
-    // Ignore restricted/private browser storage errors.
-  }
-}
-
 /**
- * Shared ref-counted body scroll lock matching `ConfirmModal.tsx` (`esScrollLocks`),
- * so layering a modal above the mobile drawer always restores scroll reliably (`REG-006`).
+ * Shared ref-counted body scroll lock matching `ConfirmModal.tsx` (`esScrollLocks`).
  */
 function acquireBodyScrollLock(): () => void {
   if (typeof document === 'undefined') return () => undefined;
@@ -190,7 +143,7 @@ function acquireBodyScrollLock(): () => void {
   };
 }
 
-function ExamStudioMonogram({ size = 30 }: { size?: number }) {
+export function ExamStudioMonogram({ size = 28 }: { size?: number }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -274,6 +227,161 @@ function GuardedLink({
   );
 }
 
+interface SubjectSwitcherProps {
+  activeSubjectId: SubjectId;
+  activeSection: ReturnType<typeof extractSectionFromPath>;
+  align?: 'left' | 'right';
+  compact?: boolean;
+  onSwitchSubject: (subjectId: SubjectId) => void;
+  onGoHome: () => void;
+}
+
+function SubjectSwitcher({
+  activeSubjectId,
+  activeSection,
+  align = 'left',
+  compact = false,
+  onSwitchSubject,
+  onGoHome,
+}: SubjectSwitcherProps) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const menuId = useId();
+  const currentMeta = SUBJECT_REGISTRY[activeSubjectId];
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={rootRef}
+      className={`es-switcher${compact ? ' es-switcher--compact' : ''}`}
+      role="group"
+      aria-label="Chuyển học phần"
+    >
+      <button
+        ref={triggerRef}
+        type="button"
+        className="es-switcher__trigger"
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-controls={menuId}
+        onClick={() => setOpen((prev) => !prev)}
+      >
+        <span
+          className={`es-switcher__dot es-switcher__dot--${activeSubjectId}`}
+          aria-hidden="true"
+        />
+        <span className="es-switcher__current">
+          <span className="es-switcher__code">{currentMeta.courseCode}</span>
+          {!compact && <span className="es-switcher__short">{currentMeta.shortName}</span>}
+        </span>
+        <ChevronDown
+          size={15}
+          strokeWidth={1.9}
+          className={`es-switcher__caret${open ? ' is-open' : ''}`}
+          aria-hidden="true"
+        />
+      </button>
+
+      {open && (
+        <div
+          id={menuId}
+          className={`es-switcher__menu${align === 'right' ? ' es-switcher__menu--right' : ''}`}
+          role="menu"
+          aria-label="Chọn môn học"
+        >
+          {SUBJECT_IDS.map((id) => {
+            const meta = SUBJECT_REGISTRY[id];
+            const isCurrent = id === activeSubjectId;
+            const targetPath =
+              activeSection && activeSection !== 'mock'
+                ? routes.subjectSection(id, activeSection)
+                : routes.subjectOverview(id);
+            return (
+              <a
+                key={id}
+                href={targetPath}
+                role="menuitem"
+                aria-current={isCurrent ? 'true' : undefined}
+                className={`es-switcher__option${isCurrent ? ' is-active' : ''}`}
+                onClick={(event) => {
+                  if (
+                    event.defaultPrevented ||
+                    event.button !== 0 ||
+                    event.metaKey ||
+                    event.ctrlKey ||
+                    event.shiftKey ||
+                    event.altKey
+                  ) {
+                    return;
+                  }
+                  event.preventDefault();
+                  setOpen(false);
+                  onSwitchSubject(id);
+                }}
+              >
+                <span className={`es-switcher__dot es-switcher__dot--${id}`} aria-hidden="true" />
+                <span className="es-switcher__opt-text">
+                  <span className="es-switcher__opt-code">{meta.courseCode}</span>
+                  <span className="es-switcher__opt-name">{meta.nameVi}</span>
+                </span>
+                {isCurrent && (
+                  <Check size={14} strokeWidth={2.2} className="es-switcher__check" aria-hidden="true" />
+                )}
+              </a>
+            );
+          })}
+          <div className="es-switcher__divider" role="separator" />
+          <a
+            href={routes.home()}
+            role="menuitem"
+            className="es-switcher__home"
+            onClick={(event) => {
+              if (
+                event.defaultPrevented ||
+                event.button !== 0 ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+              ) {
+                return;
+              }
+              event.preventDefault();
+              setOpen(false);
+              onGoHome();
+            }}
+          >
+            <Home size={14} strokeWidth={1.9} aria-hidden="true" />
+            <span>Tất cả môn học</span>
+          </a>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export interface LayoutProps {
   /** Optional explicit content; defaults to React Router `<Outlet />`. */
   children?: ReactNode;
@@ -285,6 +393,11 @@ export function Layout({ children }: LayoutProps) {
   const {
     theme,
     setTheme,
+    focusMode,
+    setFocusMode,
+    shortcutsOpen,
+    openShortcutsModal,
+    closeShortcutsModal,
     storageHealth,
     storageBannerDismissed,
     dismissStorageBanner,
@@ -292,11 +405,6 @@ export function Layout({ children }: LayoutProps) {
     requestGuardedNavigation,
   } = useApp();
 
-  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() =>
-    readInitialSidebarCollapsed(),
-  );
-  const [focusMode, setFocusMode] = useState<boolean>(() => readInitialFocusMode());
-  const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const shortcutsTitleId = useId();
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -306,45 +414,31 @@ export function Layout({ children }: LayoutProps) {
 
   const activeSubjectId = extractSubjectIdFromPath(location.pathname);
   const activeSection = extractSectionFromPath(location.pathname);
+  const activePrimary = getActivePrimarySection(activeSection);
   const isHome = location.pathname === '/' || location.pathname === '';
   const isSettings = location.pathname.startsWith('/settings');
   const isGuide = location.pathname.startsWith('/guide');
+  const isSubjectWorkspace = activeSubjectId !== null;
+  const isPracticeRoute = activeSection === 'practice';
 
-  // Remove `data-subject` on global routes (`/`, `/settings`, `/guide`) so Oxford Slate shows.
+  // Remove `data-subject` on global routes (`/`, `/settings`, `/guide`) so Oxford Slate stays active.
   useSubjectDocumentAttribute(activeSubjectId);
 
-  const toggleSidebarCollapsed = useCallback(() => {
-    setSidebarCollapsed((prev) => {
-      const next = !prev;
-      writeSidebarCollapsed(next);
-      return next;
-    });
-  }, []);
+  const onActiveExamRoute = Boolean(
+    examNavigationLock?.active &&
+      isSameMockAttemptPath(
+        location.pathname,
+        examNavigationLock.subjectId,
+        examNavigationLock.attemptId,
+      ),
+  );
 
-  const toggleFocusMode = useCallback(() => {
-    setFocusMode((prev) => {
-      const next = !prev;
-      writeFocusMode(next);
-      return next;
-    });
-    setDrawerOpen(false);
-  }, []);
+  const effectiveFocusMode = focusMode && isSubjectWorkspace && !onActiveExamRoute;
+  const showMobileBottomNav = isSubjectWorkspace && !onActiveExamRoute && !effectiveFocusMode;
 
   const exitFocusMode = useCallback(() => {
     setFocusMode(false);
-    writeFocusMode(false);
-  }, []);
-
-  const openShortcutsModal = useCallback(() => {
-    prevFocusBeforeShortcutsRef.current =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    setDrawerOpen(false);
-    setShortcutsOpen(true);
-  }, []);
-
-  const closeShortcutsModal = useCallback(() => {
-    setShortcutsOpen(false);
-  }, []);
+  }, [setFocusMode]);
 
   const closeDrawer = useCallback((restoreFocus = false) => {
     setDrawerOpen(false);
@@ -360,7 +454,14 @@ export function Layout({ children }: LayoutProps) {
     setDrawerOpen(false);
   }, [location.pathname, location.search]);
 
-  // Global `?` shortcut to open/close keyboard shortcut help modal (NEW-013)
+  // Turn off focus mode automatically when leaving a subject route.
+  useEffect(() => {
+    if (!isSubjectWorkspace && focusMode) {
+      setFocusMode(false);
+    }
+  }, [isSubjectWorkspace, focusMode, setFocusMode]);
+
+  // Global `?` shortcut to open/close keyboard shortcut help modal.
   useEffect(() => {
     const handleGlobalKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) {
@@ -377,8 +478,11 @@ export function Layout({ children }: LayoutProps) {
       }
       event.preventDefault();
       if (shortcutsOpen) {
-        setShortcutsOpen(false);
+        closeShortcutsModal();
       } else {
+        prevFocusBeforeShortcutsRef.current =
+          document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        setDrawerOpen(false);
         openShortcutsModal();
       }
     };
@@ -387,9 +491,9 @@ export function Layout({ children }: LayoutProps) {
     return () => {
       window.removeEventListener('keydown', handleGlobalKeyDown);
     };
-  }, [shortcutsOpen, openShortcutsModal]);
+  }, [shortcutsOpen, openShortcutsModal, closeShortcutsModal]);
 
-  // Ref-counted body scroll lock, Escape dismiss & focus restore for shortcut modal (REG-006)
+  // Ref-counted body scroll lock, Escape dismiss & focus restore for shortcut modal (REG-006).
   useEffect(() => {
     if (!shortcutsOpen) return undefined;
 
@@ -401,7 +505,7 @@ export function Layout({ children }: LayoutProps) {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        setShortcutsOpen(false);
+        closeShortcutsModal();
       }
     };
 
@@ -415,9 +519,9 @@ export function Layout({ children }: LayoutProps) {
         target.focus();
       }
     };
-  }, [shortcutsOpen]);
+  }, [shortcutsOpen, closeShortcutsModal]);
 
-  // Body scroll lock, Escape dismiss, and viewport resize cleanup for mobile drawer (`REG-006`).
+  // Body scroll lock, Escape dismiss, and viewport resize cleanup for mobile drawer (REG-006).
   useEffect(() => {
     if (!drawerOpen) return undefined;
 
@@ -464,8 +568,6 @@ export function Layout({ children }: LayoutProps) {
 
   const handleSwitchSubject = useCallback(
     (subjectId: SubjectId) => {
-      // Preserve current section when switching between subjects for quick comparison,
-      // except detail views or active mock attempts which land cleanly on section root.
       const target =
         activeSubjectId && activeSection && activeSection !== 'mock'
           ? routes.subjectSection(subjectId, activeSection)
@@ -481,394 +583,254 @@ export function Layout({ children }: LayoutProps) {
       !storageBannerDismissed,
   );
 
-  const activeExamPath = examNavigationLock?.active
-    ? routes.subjectMockAttempt(examNavigationLock.subjectId, examNavigationLock.attemptId, {
-        mode: 'take',
-      })
-    : null;
-  const onActiveExamRoute = Boolean(
-    examNavigationLock?.active &&
-      isSameMockAttemptPath(
-        location.pathname,
-        examNavigationLock.subjectId,
-        examNavigationLock.attemptId,
-      ),
-  );
-
-  const renderSidebarInner = (isCompactDesktop: boolean, inDrawer: boolean) => (
-    <div className="es-sidebar__inner">
-      <div className="es-sidebar__header">
-        <GuardedLink
-          to={routes.home()}
-          className="es-brand"
-          active={isHome}
-          title="Exam Studio — Tổng quan 3 học phần"
-          ariaLabel="Exam Studio — về trang chủ"
-          onNavigate={handleGuardedNavigate}
-        >
-          <ExamStudioMonogram size={30} />
-          {!isCompactDesktop && (
-            <span className="es-brand__text">
-              <span className="es-brand__title">Exam Studio</span>
-              <span className="es-brand__subtitle">Ôn thi cuối kỳ</span>
-            </span>
-          )}
-        </GuardedLink>
-
-        {inDrawer ? (
-          <button
-            ref={drawerCloseBtnRef}
-            type="button"
-            className="es-sidebar__icon-btn touch-target"
-            onClick={() => closeDrawer(true)}
-            aria-label="Đóng menu điều hướng"
-            title="Đóng menu (Esc)"
-          >
-            <X size={18} strokeWidth={2} aria-hidden="true" />
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="es-sidebar__icon-btn"
-            onClick={toggleSidebarCollapsed}
-            aria-label={isCompactDesktop ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'}
-            title={isCompactDesktop ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'}
-          >
-            {isCompactDesktop ? (
-              <PanelLeftOpen size={16} strokeWidth={1.9} aria-hidden="true" />
-            ) : (
-              <PanelLeftClose size={16} strokeWidth={1.9} aria-hidden="true" />
-            )}
-          </button>
-        )}
-      </div>
-
-      {/* Active timed exam lock indicator (REG-009 / REG-010) */}
-      {examNavigationLock?.active && activeExamPath && (
-        <div
-          className="es-sidebar__lock"
-          role="status"
-          aria-live="polite"
-          title={`Đang thi thử: ${examNavigationLock.title}`}
-        >
-          <Lock size={14} strokeWidth={2} className="es-sidebar__lock-icon" aria-hidden="true" />
-          {!isCompactDesktop && (
-            <div className="es-sidebar__lock-body">
-              <span className="es-sidebar__lock-label">Đang khóa điều hướng</span>
-              <GuardedLink
-                to={activeExamPath}
-                className="es-sidebar__lock-link"
-                onNavigate={handleGuardedNavigate}
-              >
-                {onActiveExamRoute ? examNavigationLock.title : 'Quay lại bài thi'}
-              </GuardedLink>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Subject Switcher: Hub + 3 Scoped Subjects */}
-      <div
-        className="es-switcher"
-        role="group"
-        aria-label="Chuyển học phần"
-      >
-        <GuardedLink
-          to={routes.home()}
-          className={`es-switcher__hub${isHome ? ' is-active' : ''}`}
-          active={isHome}
-          title="Tổng quan 3 học phần (Hub)"
-          onNavigate={handleGuardedNavigate}
-        >
-          <Home size={15} strokeWidth={1.9} aria-hidden="true" />
-          {!isCompactDesktop && <span>Hub 3 môn</span>}
-        </GuardedLink>
-
-        <div className="es-switcher__pills">
-          {SUBJECT_IDS.map((id) => {
-            const meta = SUBJECT_REGISTRY[id];
-            const isCurrent = activeSubjectId === id;
-            const targetPath =
-              activeSubjectId && activeSection && activeSection !== 'mock'
-                ? routes.subjectSection(id, activeSection)
-                : routes.subjectOverview(id);
-            return (
-              <a
-                key={id}
-                href={targetPath}
-                className={`es-switcher__pill es-switcher__pill--${id}${isCurrent ? ' is-active' : ''}`}
-                aria-current={isCurrent ? 'true' : undefined}
-                title={`${meta.courseCode} — ${meta.nameVi}`}
-                onClick={(event) => {
-                  if (
-                    event.defaultPrevented ||
-                    event.button !== 0 ||
-                    event.metaKey ||
-                    event.ctrlKey ||
-                    event.shiftKey ||
-                    event.altKey
-                  ) {
-                    return;
-                  }
-                  event.preventDefault();
-                  handleSwitchSubject(id);
-                }}
-              >
-                <span className="es-switcher__dot" aria-hidden="true" />
-                <span className="es-switcher__code">
-                  {isCompactDesktop ? meta.courseCode.replace('IT', '') : meta.courseCode}
-                </span>
-              </a>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Scrollable Navigation Region (REG-001: .scroll-region > * { flex-shrink: 0 }) */}
-      <nav
-        className={`es-sidebar__nav ${inDrawer ? 'overlay-scroll' : 'scroll-region'}`}
-        aria-label={
-          activeSubjectId
-            ? `Công cụ học phần ${SUBJECT_REGISTRY[activeSubjectId].courseCode}`
-            : 'Danh sách học phần'
-        }
-      >
-        {activeSubjectId ? (
-          <>
-            {!isCompactDesktop && (
-              <div className="es-sidebar__section-head">
-                <span className="es-sidebar__section-eyebrow">
-                  {SUBJECT_REGISTRY[activeSubjectId].courseCode} ·{' '}
-                  {SUBJECT_REGISTRY[activeSubjectId].shortName}
-                </span>
-                <span className="es-sidebar__section-name">
-                  {SUBJECT_REGISTRY[activeSubjectId].nameVi}
-                </span>
-              </div>
-            )}
-            <ul className="es-nav-list">
-              {SUBJECT_NAV_ITEMS.map((item) => {
-                const Icon = SECTION_ICONS[item.section];
-                const to = routes.subjectSection(activeSubjectId, item.section);
-                const isActive = activeSection === item.section;
-                return (
-                  <li key={item.section} className="es-nav-list__item">
-                    <GuardedLink
-                      to={to}
-                      className={`es-nav-link${isActive ? ' is-active' : ''}`}
-                      active={isActive}
-                      title={
-                        isCompactDesktop
-                          ? `${item.label} — ${item.description}`
-                          : item.description
-                      }
-                      ariaLabel={isCompactDesktop ? item.label : undefined}
-                      onNavigate={handleGuardedNavigate}
-                    >
-                      <Icon
-                        size={17}
-                        strokeWidth={isActive ? 2.1 : 1.85}
-                        className="es-nav-link__icon"
-                        aria-hidden={true}
-                      />
-                      {!isCompactDesktop && (
-                        <span className="es-nav-link__label">{item.label}</span>
-                      )}
-                    </GuardedLink>
-                  </li>
-                );
-              })}
-            </ul>
-          </>
-        ) : (
-          <div className="es-sidebar__global-group">
-            {!isCompactDesktop && (
-              <div className="es-sidebar__section-head">
-                <span className="es-sidebar__section-eyebrow">3 học phần cuối kỳ</span>
-                <span className="es-sidebar__section-hint">
-                  Chọn một môn để mở 12 công cụ ôn thi độc lập.
-                </span>
-              </div>
-            )}
-            <ul className="es-nav-list">
-              {SUBJECT_IDS.map((id) => {
-                const meta = SUBJECT_REGISTRY[id];
-                const to = routes.subjectOverview(id);
-                return (
-                  <li key={id} className="es-nav-list__item">
-                    <GuardedLink
-                      to={to}
-                      className={`es-nav-link es-nav-link--subject es-nav-link--${id}`}
-                      title={`${meta.courseCode} — ${meta.nameVi}`}
-                      ariaLabel={isCompactDesktop ? `${meta.courseCode} ${meta.shortName}` : undefined}
-                      onNavigate={handleGuardedNavigate}
-                    >
-                      <span className="es-nav-link__dot" aria-hidden="true" />
-                      {!isCompactDesktop ? (
-                        <>
-                          <span className="es-nav-link__subject-meta">
-                            <span className="es-nav-link__subject-code">
-                              {meta.courseCode} · {meta.shortName}
-                            </span>
-                            <span className="es-nav-link__subject-vi">{meta.nameVi}</span>
-                          </span>
-                          <ChevronRight
-                            size={15}
-                            strokeWidth={1.8}
-                            className="es-nav-link__chevron"
-                            aria-hidden="true"
-                          />
-                        </>
-                      ) : (
-                        <span className="es-nav-link__mini-code">
-                          {meta.courseCode.replace('IT', '')}
-                        </span>
-                      )}
-                    </GuardedLink>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        )}
-      </nav>
-
-      {/* Bottom Utilities */}
-      <div className="es-sidebar__footer">
-        <GuardedLink
-          to={routes.settings()}
-          className={`es-nav-link es-nav-link--util${isSettings ? ' is-active' : ''}`}
-          active={isSettings}
-          title="Cài đặt, ngày thi và sao lưu JSON cục bộ"
-          ariaLabel={isCompactDesktop ? 'Cài đặt và sao lưu' : undefined}
-          onNavigate={handleGuardedNavigate}
-        >
-          <Settings size={16} strokeWidth={1.85} className="es-nav-link__icon" aria-hidden="true" />
-          {!isCompactDesktop && <span className="es-nav-link__label">Cài đặt &amp; Sao lưu</span>}
-        </GuardedLink>
-
-        <GuardedLink
-          to={routes.guide()}
-          className={`es-nav-link es-nav-link--util${isGuide ? ' is-active' : ''}`}
-          active={isGuide}
-          title="Hướng dẫn sử dụng, phím tắt và 4 mức xác minh đáp án"
-          ariaLabel={isCompactDesktop ? 'Hướng dẫn sử dụng' : undefined}
-          onNavigate={handleGuardedNavigate}
-        >
-          <HelpCircle
-            size={16}
-            strokeWidth={1.85}
-            className="es-nav-link__icon"
-            aria-hidden="true"
-          />
-          {!isCompactDesktop && <span className="es-nav-link__label">Hướng dẫn</span>}
-        </GuardedLink>
-
-        <div className="es-sidebar__theme">
-          <ThemeToggle
-            value={theme}
-            onChange={(next) => {
-              void setTheme(next);
-            }}
-            mode="cycle"
-            showLabel={!isCompactDesktop}
-            size="sm"
-            className="es-sidebar__theme-btn"
-          />
-          <button
-            type="button"
-            className="es-sidebar__icon-btn es-sidebar__util-icon"
-            onClick={openShortcutsModal}
-            aria-label="Xem phím tắt bàn phím (?)"
-            title="Phím tắt bàn phím (?)"
-          >
-            <Keyboard size={15} strokeWidth={1.9} aria-hidden="true" />
-          </button>
-          {!inDrawer && (
-            <button
-              type="button"
-              className="es-sidebar__icon-btn es-sidebar__util-icon"
-              onClick={toggleFocusMode}
-              aria-label={focusMode ? 'Thoát chế độ tập trung' : 'Bật chế độ tập trung'}
-              aria-pressed={focusMode}
-              title={focusMode ? 'Thoát chế độ tập trung' : 'Chế độ tập trung (ẩn thanh bên)'}
-            >
-              <Maximize2 size={14} strokeWidth={1.9} aria-hidden="true" />
-            </button>
-          )}
-        </div>
-      </div>
-    </div>
-  );
+  const activeSubjectMeta = activeSubjectId ? SUBJECT_REGISTRY[activeSubjectId] : null;
 
   return (
     <div
       className={[
         'es-shell',
-        sidebarCollapsed ? 'es-shell--collapsed' : '',
-        focusMode ? 'es-shell--focus' : '',
+        isHome ? 'es-shell--home' : '',
+        !isHome && !isSubjectWorkspace ? 'es-shell--global' : '',
+        effectiveFocusMode ? 'es-shell--focus' : '',
+        onActiveExamRoute ? 'es-shell--exam-active' : '',
+        showMobileBottomNav ? 'es-shell--has-bottom-nav' : '',
+        isPracticeRoute ? 'es-shell--practice' : '',
       ]
         .filter(Boolean)
         .join(' ')}
       data-subject={activeSubjectId ?? undefined}
-      data-focus-mode={focusMode ? 'true' : undefined}
+      data-focus-mode={effectiveFocusMode ? 'true' : undefined}
     >
       <a href="#main-content" className="skip-link">
         Chuyển tới nội dung chính
       </a>
 
-      {/* Desktop Left Sidebar */}
-      <aside
-        className="es-sidebar no-print"
-        aria-label="Thanh điều hướng chính"
-        aria-hidden={focusMode || undefined}
-      >
-        {renderSidebarInner(sidebarCollapsed, false)}
-      </aside>
+      {/* Desktop Left Sidebar — shown only inside a subject workspace, hidden on `/` and during active timed exams */}
+      {isSubjectWorkspace && activeSubjectId && !onActiveExamRoute && (
+        <aside
+          className="es-sidebar no-print"
+          aria-label="Thanh điều hướng chính"
+          aria-hidden={effectiveFocusMode || undefined}
+        >
+          <div className="es-sidebar__inner">
+            <div className="es-sidebar__top">
+              <GuardedLink
+                to={routes.home()}
+                className="es-brand"
+                title="Về trang chọn môn"
+                ariaLabel="Exam Studio — về trang chủ"
+                onNavigate={handleGuardedNavigate}
+              >
+                <ExamStudioMonogram size={26} />
+                <span className="es-brand__title">Exam Studio</span>
+              </GuardedLink>
+
+              <SubjectSwitcher
+                activeSubjectId={activeSubjectId}
+                activeSection={activeSection}
+                onSwitchSubject={handleSwitchSubject}
+                onGoHome={() => handleGuardedNavigate(routes.home())}
+              />
+            </div>
+
+            <nav
+              className="es-sidebar__nav scroll-region"
+              aria-label={`Điều hướng môn ${activeSubjectMeta?.courseCode ?? ''}`}
+            >
+              <ul className="es-nav-list">
+                {PRIMARY_SIDEBAR_NAV.map((item) => {
+                  const Icon = PRIMARY_ICONS[item.section];
+                  const to = routes.subjectSection(activeSubjectId, item.section);
+                  const isActive = activePrimary === item.section;
+                  return (
+                    <li key={item.section} className="es-nav-list__item">
+                      <GuardedLink
+                        to={to}
+                        className={`es-nav-link${isActive ? ' is-active' : ''}`}
+                        active={isActive}
+                        title={item.description}
+                        onNavigate={handleGuardedNavigate}
+                      >
+                        <Icon
+                          size={17}
+                          strokeWidth={isActive ? 2.1 : 1.75}
+                          className="es-nav-link__icon"
+                          aria-hidden={true}
+                        />
+                        <span className="es-nav-link__label">{item.label}</span>
+                      </GuardedLink>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            <div className="es-sidebar__footer">
+              <ThemeToggle
+                value={theme}
+                onChange={(next) => {
+                  void setTheme(next);
+                }}
+                mode="cycle"
+                includeSystem={false}
+                showLabel
+                size="sm"
+                className="es-sidebar__theme-btn"
+              />
+              <div className="es-sidebar__util-row">
+                <GuardedLink
+                  to={routes.settings()}
+                  className={`es-sidebar__util-link${isSettings ? ' is-active' : ''}`}
+                  active={isSettings}
+                  onNavigate={handleGuardedNavigate}
+                >
+                  <Settings size={14} strokeWidth={1.85} aria-hidden="true" />
+                  <span>Cài đặt</span>
+                </GuardedLink>
+                <GuardedLink
+                  to={routes.guide()}
+                  className={`es-sidebar__util-link${isGuide ? ' is-active' : ''}`}
+                  active={isGuide}
+                  onNavigate={handleGuardedNavigate}
+                >
+                  <HelpCircle size={14} strokeWidth={1.85} aria-hidden="true" />
+                  <span>Hướng dẫn</span>
+                </GuardedLink>
+              </div>
+            </div>
+          </div>
+        </aside>
+      )}
 
       {/* Main Column */}
       <div className="es-shell__body">
-        {/* Mobile Topbar (< 960px, unsticks at max-height: 620px per REG-007) */}
-        <header className="es-topbar no-print">
-          <button
-            ref={menuBtnRef}
-            type="button"
-            className="es-topbar__menu-btn"
-            aria-label="Mở menu điều hướng"
-            aria-expanded={drawerOpen}
-            aria-controls="mobile-nav-drawer"
-            onClick={() => setDrawerOpen(true)}
-          >
-            <Menu size={20} strokeWidth={2} aria-hidden="true" />
-          </button>
+        {/* Global Slim Header for /settings and /guide (no redundant 3-subject sidebar) */}
+        {!isHome && !isSubjectWorkspace && (
+          <header className="es-global-bar no-print">
+            <div className="es-global-bar__inner">
+              <div className="es-global-bar__left">
+                <GuardedLink
+                  to={routes.home()}
+                  className="es-global-bar__back"
+                  onNavigate={handleGuardedNavigate}
+                >
+                  <ArrowLeft size={16} strokeWidth={1.9} aria-hidden="true" />
+                  <span>Trang chủ</span>
+                </GuardedLink>
+              </div>
 
-          <GuardedLink
-            to={activeSubjectId ? routes.subjectOverview(activeSubjectId) : routes.home()}
-            className="es-topbar__center"
-            onNavigate={handleGuardedNavigate}
-          >
-            {activeSubjectId ? (
-              <SubjectBadge subjectId={activeSubjectId} variant="short" size="sm" />
-            ) : (
-              <span className="es-topbar__brand">
-                <ExamStudioMonogram size={24} />
-                <span className="es-topbar__title">Exam Studio</span>
-              </span>
-            )}
-          </GuardedLink>
+              <nav className="es-global-bar__right" aria-label="Tiện ích chung">
+                <GuardedLink
+                  to={routes.settings()}
+                  className={`es-global-bar__link${isSettings ? ' is-active' : ''}`}
+                  active={isSettings}
+                  onNavigate={handleGuardedNavigate}
+                >
+                  Cài đặt
+                </GuardedLink>
+                <GuardedLink
+                  to={routes.guide()}
+                  className={`es-global-bar__link${isGuide ? ' is-active' : ''}`}
+                  active={isGuide}
+                  onNavigate={handleGuardedNavigate}
+                >
+                  Hướng dẫn
+                </GuardedLink>
+                <ThemeToggle
+                  value={theme}
+                  onChange={(next) => {
+                    void setTheme(next);
+                  }}
+                  mode="cycle"
+                  includeSystem={false}
+                  size="sm"
+                />
+              </nav>
+            </div>
+          </header>
+        )}
 
-          <div className="es-topbar__actions">
-            <ThemeToggle
-              value={theme}
-              onChange={(next) => {
-                void setTheme(next);
-              }}
-              mode="cycle"
-              size="sm"
-              className="es-topbar__theme-btn"
-            />
-          </div>
-        </header>
+        {/* Quiet Guarded Strip during active timed mock exam (replaces distracting sidebar) */}
+        {onActiveExamRoute && activeSubjectId && examNavigationLock && (
+          <header className="es-exam-bar no-print">
+            <div className="es-exam-bar__left">
+              <Lock size={14} strokeWidth={2} className="es-exam-bar__icon" aria-hidden="true" />
+              <span className="es-exam-bar__label">Đang trong giờ thi thử</span>
+            </div>
+            <div className="es-exam-bar__right">
+              <SubjectSwitcher
+                activeSubjectId={activeSubjectId}
+                activeSection={activeSection}
+                align="right"
+                compact
+                onSwitchSubject={handleSwitchSubject}
+                onGoHome={() => handleGuardedNavigate(routes.home())}
+              />
+              <button
+                type="button"
+                className="es-btn es-btn--ghost es-btn--sm es-exam-bar__leave"
+                onClick={() => handleGuardedNavigate(routes.subjectMock(activeSubjectId))}
+              >
+                Rời phòng thi
+              </button>
+            </div>
+          </header>
+        )}
+
+        {/* Mobile Topbar (< 960px, inside a subject workspace when not in an active timed exam) */}
+        {isSubjectWorkspace && activeSubjectId && activeSubjectMeta && !onActiveExamRoute && (
+          <header className="es-topbar no-print">
+            <button
+              ref={menuBtnRef}
+              type="button"
+              className="es-topbar__menu-btn"
+              aria-label="Mở menu điều hướng"
+              aria-expanded={drawerOpen}
+              aria-controls="mobile-nav-drawer"
+              onClick={() => setDrawerOpen(true)}
+            >
+              <Menu size={20} strokeWidth={1.9} aria-hidden="true" />
+            </button>
+
+            <GuardedLink
+              to={routes.subjectOverview(activeSubjectId)}
+              className="es-topbar__subject"
+              onNavigate={handleGuardedNavigate}
+            >
+              <span
+                className={`es-switcher__dot es-switcher__dot--${activeSubjectId}`}
+                aria-hidden="true"
+              />
+              <span className="es-topbar__code">{activeSubjectMeta.courseCode}</span>
+              <span className="es-topbar__short">{activeSubjectMeta.shortName}</span>
+            </GuardedLink>
+
+            <div className="es-topbar__actions">
+              {effectiveFocusMode ? (
+                <button
+                  type="button"
+                  className="es-btn es-btn--ghost es-btn--sm"
+                  onClick={exitFocusMode}
+                  aria-label="Thoát chế độ tập trung"
+                >
+                  <Minimize2 size={16} strokeWidth={1.9} aria-hidden="true" />
+                  <span>Thoát</span>
+                </button>
+              ) : (
+                <ThemeToggle
+                  value={theme}
+                  onChange={(next) => {
+                    void setTheme(next);
+                  }}
+                  mode="cycle"
+                  includeSystem={false}
+                  size="sm"
+                  className="es-topbar__theme-btn"
+                />
+              )}
+            </div>
+          </header>
+        )}
 
         {/* Browser Storage Health Warning Banner */}
         {showStorageWarning && storageHealth && (
@@ -882,7 +844,7 @@ export function Layout({ children }: LayoutProps) {
               />
               <span className="es-health-banner__text">
                 {storageHealth.warningMessage ??
-                  'Lưu trữ trình duyệt đang bị hạn chế. Hãy sao lưu tiến độ JSON trong Cài đặt.'}
+                  'Dung lượng lưu trữ trên trình duyệt sắp đầy. Bạn nên tải tệp sao lưu trong Cài đặt.'}
               </span>
               <GuardedLink
                 to={routes.settings()}
@@ -910,21 +872,48 @@ export function Layout({ children }: LayoutProps) {
         </main>
       </div>
 
-      {/* Unobtrusive Desktop Focus Mode Exit Pill (FP-007) */}
-      {focusMode && (
+      {/* Mobile Bottom Navigation (5 primary items; hidden on Home, active timed exam, and Focus Mode) */}
+      {showMobileBottomNav && activeSubjectId && (
+        <nav className="es-bottom-nav no-print" aria-label="Điều hướng nhanh">
+          {MOBILE_BOTTOM_NAV.map((item) => {
+            const Icon = PRIMARY_ICONS[item.section];
+            const to = routes.subjectSection(activeSubjectId, item.section);
+            const isActive = activePrimary === item.section;
+            return (
+              <GuardedLink
+                key={item.section}
+                to={to}
+                className={`es-bottom-nav__item${isActive ? ' is-active' : ''}`}
+                active={isActive}
+                onNavigate={handleGuardedNavigate}
+              >
+                <Icon
+                  size={19}
+                  strokeWidth={isActive ? 2.15 : 1.75}
+                  className="es-bottom-nav__icon"
+                  aria-hidden={true}
+                />
+                <span className="es-bottom-nav__label">{item.mobileLabel}</span>
+              </GuardedLink>
+            );
+          })}
+        </nav>
+      )}
+
+      {/* Unobtrusive Desktop Focus Mode Exit Button */}
+      {effectiveFocusMode && (
         <button
           type="button"
           className="es-focus-exit no-print"
           onClick={exitFocusMode}
-          aria-label="Thoát chế độ tập trung và hiện lại thanh bên"
-          title="Hiện lại thanh bên"
+          aria-label="Thoát chế độ tập trung và hiện lại thanh điều hướng"
         >
           <Minimize2 size={14} strokeWidth={2} aria-hidden="true" />
           <span>Thoát tập trung</span>
         </button>
       )}
 
-      {/* Global Keyboard Shortcut Help Modal (NEW-013) */}
+      {/* Global Keyboard Shortcut Help Modal (?) */}
       {shortcutsOpen &&
         typeof document !== 'undefined' &&
         createPortal(
@@ -989,8 +978,7 @@ export function Layout({ children }: LayoutProps) {
                   ))}
                 </div>
                 <p className="es-shortcut-modal__note">
-                  Mọi phím tắt tự động vô hiệu hóa khi bạn đang gõ trong ô tìm kiếm, ô ghi chú
-                  hoặc thẻ nhập liệu.
+                  Phím tắt tự động tạm tắt khi bạn đang nhập liệu trong ô tìm kiếm hoặc ghi chú.
                 </p>
               </div>
             </div>
@@ -998,8 +986,8 @@ export function Layout({ children }: LayoutProps) {
           document.body,
         )}
 
-      {/* Mobile Slide-Over Drawer */}
-      {drawerOpen && (
+      {/* Mobile Slide-Over Drawer (subject switch, 6 primary items, extra links & settings — no keyboard shortcuts icon) */}
+      {drawerOpen && isSubjectWorkspace && activeSubjectId && (
         <div className="es-drawer-root no-print">
           <div
             className="es-drawer-backdrop"
@@ -1013,7 +1001,132 @@ export function Layout({ children }: LayoutProps) {
             aria-modal="true"
             aria-label="Menu điều hướng Exam Studio"
           >
-            {renderSidebarInner(false, true)}
+            <div className="es-drawer__head">
+              <GuardedLink
+                to={routes.home()}
+                className="es-brand"
+                onNavigate={handleGuardedNavigate}
+              >
+                <ExamStudioMonogram size={24} />
+                <span className="es-brand__title">Exam Studio</span>
+              </GuardedLink>
+              <button
+                ref={drawerCloseBtnRef}
+                type="button"
+                className="es-sidebar__icon-btn touch-target"
+                onClick={() => closeDrawer(true)}
+                aria-label="Đóng menu điều hướng"
+              >
+                <X size={18} strokeWidth={2} aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="es-drawer__body overlay-scroll">
+              <div className="es-drawer__section" role="group" aria-label="Chuyển học phần">
+                <p className="es-drawer__label">Môn học</p>
+                <ul className="es-nav-list">
+                  {SUBJECT_IDS.map((id) => {
+                    const meta = SUBJECT_REGISTRY[id];
+                    const isCurrent = id === activeSubjectId;
+                    const targetPath =
+                      activeSection && activeSection !== 'mock'
+                        ? routes.subjectSection(id, activeSection)
+                        : routes.subjectOverview(id);
+                    return (
+                      <li key={id}>
+                        <GuardedLink
+                          to={targetPath}
+                          className={`es-drawer__subject${isCurrent ? ' is-active' : ''}`}
+                          active={isCurrent}
+                          onNavigate={handleGuardedNavigate}
+                        >
+                          <span className={`es-switcher__dot es-switcher__dot--${id}`} aria-hidden="true" />
+                          <span className="es-drawer__subject-text">
+                            <strong>{meta.courseCode}</strong> {meta.shortName}
+                          </span>
+                          {isCurrent && <Check size={15} strokeWidth={2.2} aria-hidden="true" />}
+                        </GuardedLink>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+
+              <div className="es-drawer__divider" />
+
+              <nav className="es-drawer__section" aria-label="Khu vực học tập">
+                <ul className="es-nav-list">
+                  {PRIMARY_SIDEBAR_NAV.map((item) => {
+                    const Icon = PRIMARY_ICONS[item.section];
+                    const to = routes.subjectSection(activeSubjectId, item.section);
+                    const isActive = activePrimary === item.section;
+                    return (
+                      <li key={item.section}>
+                        <GuardedLink
+                          to={to}
+                          className={`es-nav-link${isActive ? ' is-active' : ''}`}
+                          active={isActive}
+                          onNavigate={handleGuardedNavigate}
+                        >
+                          <Icon size={17} strokeWidth={isActive ? 2.1 : 1.75} aria-hidden={true} />
+                          <span>{item.label}</span>
+                        </GuardedLink>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+
+              <div className="es-drawer__divider" />
+
+              <div className="es-drawer__section">
+                <ul className="es-nav-list">
+                  <li>
+                    <GuardedLink
+                      to={routes.subjectRoadmap(activeSubjectId)}
+                      className={`es-nav-link es-nav-link--sub${activeSection === 'roadmap' ? ' is-active' : ''}`}
+                      active={activeSection === 'roadmap'}
+                      onNavigate={handleGuardedNavigate}
+                    >
+                      <Route size={16} strokeWidth={1.75} aria-hidden={true} />
+                      <span>Lộ trình ôn thi</span>
+                    </GuardedLink>
+                  </li>
+                  <li>
+                    <GuardedLink
+                      to={routes.subjectStats(activeSubjectId)}
+                      className={`es-nav-link es-nav-link--sub${activeSection === 'stats' ? ' is-active' : ''}`}
+                      active={activeSection === 'stats'}
+                      onNavigate={handleGuardedNavigate}
+                    >
+                      <BarChart3 size={16} strokeWidth={1.75} aria-hidden={true} />
+                      <span>Thống kê chi tiết</span>
+                    </GuardedLink>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="es-drawer__footer">
+              <GuardedLink
+                to={routes.settings()}
+                className={`es-nav-link es-nav-link--sub${isSettings ? ' is-active' : ''}`}
+                active={isSettings}
+                onNavigate={handleGuardedNavigate}
+              >
+                <Settings size={16} strokeWidth={1.75} aria-hidden={true} />
+                <span>Cài đặt</span>
+              </GuardedLink>
+              <GuardedLink
+                to={routes.guide()}
+                className={`es-nav-link es-nav-link--sub${isGuide ? ' is-active' : ''}`}
+                active={isGuide}
+                onNavigate={handleGuardedNavigate}
+              >
+                <HelpCircle size={16} strokeWidth={1.75} aria-hidden={true} />
+                <span>Hướng dẫn</span>
+              </GuardedLink>
+            </div>
           </aside>
         </div>
       )}

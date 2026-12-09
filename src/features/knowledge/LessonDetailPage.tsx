@@ -9,8 +9,9 @@ import {
   BookOpen,
   Calculator,
   CheckCircle2,
+  ChevronDown,
+  ChevronRight,
   ClipboardCheck,
-  Clock,
   FileText,
   HelpCircle,
   Image as ImageIcon,
@@ -31,7 +32,6 @@ import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import { MathText } from '@/components/MathText';
 import { SourceLinkChip } from '@/components/SourceLinkChip';
 import { StatusBadge } from '@/components/StatusBadge';
-import { SubjectBadge } from '@/components/SubjectBadge';
 import {
   gradeQuestion,
   type QuestionGradeResult,
@@ -43,9 +43,11 @@ import {
   type MaterialRecord,
   type Question,
   type QuestionProgressRecord,
+  type SourceReference,
   type SubjectId,
   type SubjectPack,
 } from '@/core/types';
+import { sanitizeStudentText, stripSubjectPrefix } from '@/core/utils/studentText';
 import { db, makeScopedId } from '@/storage/db';
 import '@/features/study.css';
 
@@ -65,6 +67,24 @@ interface DynamicSectionEntry {
   readonly id: string;
   readonly title: string;
   readonly letter: string;
+}
+
+function cleanLessonText(raw: string): string {
+  return sanitizeStudentText(raw)
+    .replace(/`([^`\n]+\.pdf)`/gi, '$1')
+    .replace(/([`*_$\])]) +([,.;:!?])/g, '$1$2');
+}
+
+function dedupeLessonSourceRefs(refs: readonly SourceReference[]): SourceReference[] {
+  const seen = new Set<string>();
+  const out: SourceReference[] = [];
+  for (const ref of refs) {
+    const key = `${ref.materialId}::${ref.pdfPage ?? ''}::${ref.printedPage ?? ''}::${ref.section ?? ''}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(ref);
+  }
+  return out;
 }
 
 function wrapDisplayLatex(latex: string): string {
@@ -118,12 +138,16 @@ export function LessonDetailPage({
   const [lessonProg, setLessonProg] = useState<LessonProgressRecord | null>(null);
   const [togglingComplete, setTogglingComplete] = useState(false);
   const [selfChecks, setSelfChecks] = useState<Record<string, SelfCheckState>>({});
+  const [activeSectionId, setActiveSectionId] = useState<string>('');
+  const [mobileTocOpen, setMobileTocOpen] = useState(false);
   const reqIdRef = useRef(0);
 
   // Reset inline self-check state strictly on subject or lesson switch
   useEffect(() => {
     setSelfChecks({});
     setLessonProg(null);
+    setActiveSectionId('');
+    setMobileTocOpen(false);
   }, [subjectId, lessonId]);
 
   const orderedLessons = useMemo(() => {
@@ -156,10 +180,6 @@ export function LessonDetailPage({
     () => (lesson && pack ? (pack.chapters.find((c) => c.id === lesson.chapterId) ?? null) : null),
     [lesson, pack],
   );
-  const topic = useMemo(
-    () => (lesson && chapter ? (chapter.topics.find((t) => t.id === lesson.topicId) ?? null) : null),
-    [chapter, lesson],
-  );
 
   const materialMap = useMemo(() => {
     const map = new Map<string, MaterialRecord>();
@@ -182,6 +202,11 @@ export function LessonDetailPage({
       .map((qid) => byId.get(qid))
       .filter((q): q is Question => q !== undefined);
   }, [lesson, pack, subjectId]);
+
+  const dedupedSourceRefs = useMemo(
+    () => (lesson ? dedupeLessonSourceRefs(lesson.sourceRefs) : []),
+    [lesson],
+  );
 
   // Observe Dexie lessonProgress for THIS subject + lesson
   useEffect(() => {
@@ -269,13 +294,13 @@ export function LessonDetailPage({
       pushToast({
         tone: nextCompleted ? 'success' : 'info',
         title: nextCompleted ? 'Đã đánh dấu hoàn thành bài học' : 'Đã bỏ đánh dấu hoàn thành',
-        description: lesson.title,
+        description: stripSubjectPrefix(lesson.title, subjectId),
       });
     } catch {
       pushToast({
         tone: 'error',
         title: 'Không thể lưu tiến độ bài học',
-        description: 'Vui lòng kiểm tra quyền IndexedDB trên trình duyệt.',
+        description: 'Vui lòng kiểm tra quyền lưu trữ trên trình duyệt.',
       });
     } finally {
       setTogglingComplete(false);
@@ -404,7 +429,7 @@ export function LessonDetailPage({
     if (selfCheckQuestions.length > 0) {
       raw.push({ key: 'selfCheck', id: 'sec-selfcheck', title: 'Tự kiểm tra nhanh' });
     }
-    if (lesson.sourceRefs.length > 0) {
+    if (dedupedSourceRefs.length > 0) {
       raw.push({ key: 'sourceRefs', id: 'sec-sources', title: 'Tài liệu gốc & trang PDF' });
     }
 
@@ -412,7 +437,58 @@ export function LessonDetailPage({
       ...item,
       letter: String.fromCharCode(65 + idx),
     }));
-  }, [lesson, selfCheckQuestions.length]);
+  }, [dedupedSourceRefs.length, lesson, selfCheckQuestions.length]);
+
+  // Track active section in sticky table of contents
+  useEffect(() => {
+    if (sections.length === 0) return undefined;
+    const hashId = location.hash ? location.hash.slice(1) : '';
+    const initialId = sections.some((s) => s.id === hashId) ? hashId : sections[0]!.id;
+    setActiveSectionId(initialId);
+
+    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
+      return undefined;
+    }
+
+    const elements = sections
+      .map((s) => document.getElementById(s.id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (elements.length === 0) return undefined;
+
+    const visibleIds = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visibleIds.add(entry.target.id);
+          } else {
+            visibleIds.delete(entry.target.id);
+          }
+        }
+        const firstVisible = sections.find((s) => visibleIds.has(s.id));
+        if (firstVisible) {
+          setActiveSectionId(firstVisible.id);
+          return;
+        }
+        let passedId = sections[0]!.id;
+        for (const el of elements) {
+          if (el.getBoundingClientRect().top <= 140) {
+            passedId = el.id;
+          }
+        }
+        setActiveSectionId(passedId);
+      },
+      { rootMargin: '-12% 0px -66% 0px', threshold: [0, 0.25] },
+    );
+
+    for (const el of elements) {
+      observer.observe(el);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [location.hash, sections]);
 
   const sectionLetterByKey = useMemo(
     () => new Map(sections.map((s) => [s.key, s.letter])),
@@ -485,7 +561,7 @@ export function LessonDetailPage({
               className="study-btn study-btn--primary"
             >
               <ArrowLeft size={15} aria-hidden="true" />
-              Về danh mục Kiến thức {meta.courseCode}
+              Quay lại bài học
             </Link>
           }
         />
@@ -493,57 +569,50 @@ export function LessonDetailPage({
     );
   }
 
+  const cleanTitle = stripSubjectPrefix(cleanLessonText(lesson.title), subjectId);
   const practiceHref = routes.subjectPractice(subjectId, {
     chapter: lesson.practiceTopicFilter.chapterId ?? lesson.chapterId,
     topic: lesson.practiceTopicFilter.topicId ?? lesson.topicId,
   });
-
-  const returnLabel = `Bài học: ${lesson.title}`;
+  const returnLabel = `Bài học: ${cleanTitle}`;
 
   return (
-    <div className="study-page study-page--wide" data-testid="lesson-detail-page">
-      {/* Breadcrumb */}
-      <nav className="lesson-breadcrumb" aria-label="Đường dẫn bài học">
-        <Link to={routes.subjectKnowledge(subjectId)}>Kiến thức {meta.courseCode}</Link>
-        {chapter && (
-          <>
-            <span aria-hidden="true">/</span>
-            <Link
-              to={`${routes.subjectKnowledge(subjectId)}?chapter=${encodeURIComponent(chapter.id)}`}
-            >
-              Chương {chapter.order}: {chapter.title}
-            </Link>
-          </>
-        )}
-        {topic && (
-          <>
-            <span aria-hidden="true">/</span>
-            <span>{topic.title}</span>
-          </>
-        )}
+    <div className="study-page study-page--wide lesson-detail-page" data-testid="lesson-detail-page">
+      {/* Quiet back navigation (no SectionTabs in detail view) */}
+      <nav className="lesson-back-bar" aria-label="Điều hướng quay lại">
+        <Link to={routes.subjectKnowledge(subjectId)} className="study-back-link">
+          <ArrowLeft size={15} aria-hidden="true" />
+          Bài học
+        </Link>
       </nav>
 
       {/* Textbook Header */}
-      <header className="study-page-header">
+      <header className="study-page-header lesson-header">
         <div className="study-page-header__row">
           <div className="study-page-header__title-group">
-            <div className="study-pills">
-              <SubjectBadge subjectId={subjectId} variant="code" size="sm" active />
-              {chapter && <span className="study-tag">Chương {chapter.order}</span>}
-              <span className="study-tag study-tabular">
-                <Clock size={11} aria-hidden="true" />
-                ~{lesson.estimatedMinutes} phút đọc
-              </span>
+            <p className="lesson-header__meta study-tabular">
+              {chapter ? (
+                <>
+                  <Link
+                    to={`${routes.subjectKnowledge(subjectId)}?chapter=${encodeURIComponent(chapter.id)}`}
+                    className="lesson-header__chapter-link"
+                  >
+                    Chương {chapter.order}
+                  </Link>
+                  <span aria-hidden="true"> · </span>
+                </>
+              ) : null}
+              <span>~{lesson.estimatedMinutes} phút đọc</span>
               {isCompleted && (
-                <span className="study-tag study-tag--success">
-                  <CheckCircle2 size={11} aria-hidden="true" />
-                  Đã học
-                </span>
+                <>
+                  <span aria-hidden="true"> · </span>
+                  <span className="lesson-header__done">Đã học</span>
+                </>
               )}
-            </div>
-            <h1 className="prose-safe">{lesson.title}</h1>
-            <p className="lesson-prose" style={{ color: 'var(--text-secondary)', marginTop: 4 }}>
-              <MathText text={lesson.summary} inline />
+            </p>
+            <h1 className="prose-safe">{cleanTitle}</h1>
+            <p className="lesson-prose lesson-header__summary">
+              <MathText text={cleanLessonText(lesson.summary)} inline />
             </p>
           </div>
 
@@ -557,7 +626,7 @@ export function LessonDetailPage({
               }}
             >
               <CheckCircle2 size={15} aria-hidden="true" />
-              {isCompleted ? 'Đã học (bỏ đánh dấu)' : 'Đánh dấu đã học'}
+              {isCompleted ? 'Đã học' : 'Đánh dấu đã học'}
             </button>
             <Link to={practiceHref} className="study-btn study-btn--tint">
               <ClipboardCheck size={15} aria-hidden="true" />
@@ -567,7 +636,7 @@ export function LessonDetailPage({
         </div>
       </header>
 
-      {/* Main 2-column Textbook Layout (Article + Right TOC) */}
+      {/* Main 2-column Textbook Layout (Article + Right Sticky TOC) */}
       <div className={`lesson-layout${sections.length <= 2 ? ' lesson-layout--single' : ''}`}>
         <article className="lesson-article">
           {/* Objectives */}
@@ -581,7 +650,7 @@ export function LessonDetailPage({
                 <span className="lesson-section__letter">
                   {sectionLetterByKey.get('objectives')}
                 </span>
-                <Target size={17} aria-hidden="true" />
+                <Target size={16} aria-hidden="true" className="lesson-section__icon" />
                 <h2 id="heading-objectives" className="lesson-section__title">
                   Mục tiêu bài học
                 </h2>
@@ -589,7 +658,9 @@ export function LessonDetailPage({
               <ul className="lesson-list">
                 {lesson.objectives.map((obj, idx) => (
                   <li key={idx}>
-                    <MathText text={obj} inline />
+                    <span className="lesson-list__content">
+                      <MathText text={cleanLessonText(obj)} inline />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -607,15 +678,15 @@ export function LessonDetailPage({
                 <span className="lesson-section__letter">
                   {sectionLetterByKey.get('foundations')}
                 </span>
-                <BookOpen size={17} aria-hidden="true" />
+                <BookOpen size={16} aria-hidden="true" className="lesson-section__icon" />
                 <h2 id="heading-foundations" className="lesson-section__title">
                   Giải thích từ nền tảng
                 </h2>
               </div>
               <div className="lesson-prose">
                 {lesson.foundations.map((para, idx) => (
-                  <div key={idx} style={{ marginTop: idx > 0 ? 'var(--space-3)' : 0 }}>
-                    <MathText text={para} />
+                  <div key={idx} className={idx > 0 ? 'lesson-prose__block' : undefined}>
+                    <MathText text={cleanLessonText(para)} />
                   </div>
                 ))}
               </div>
@@ -649,11 +720,11 @@ export function LessonDetailPage({
                       )}
                     </div>
                     <div className="lesson-prose">
-                      <MathText text={def.definition} />
+                      <MathText text={cleanLessonText(def.definition)} />
                     </div>
                     {def.note && (
                       <p className="lesson-def-card__note">
-                        Lưu ý: <MathText text={def.note} inline />
+                        Lưu ý: <MathText text={cleanLessonText(def.note)} inline />
                       </p>
                     )}
                   </div>
@@ -673,7 +744,7 @@ export function LessonDetailPage({
                 <span className="lesson-section__letter">
                   {sectionLetterByKey.get('keyPoints')}
                 </span>
-                <Lightbulb size={17} aria-hidden="true" />
+                <Lightbulb size={16} aria-hidden="true" className="lesson-section__icon" />
                 <h2 id="heading-keypoints" className="lesson-section__title">
                   Kiến thức trọng tâm
                 </h2>
@@ -681,7 +752,9 @@ export function LessonDetailPage({
               <ul className="lesson-list">
                 {lesson.keyPoints.map((pt, idx) => (
                   <li key={idx}>
-                    <MathText text={pt} inline />
+                    <span className="lesson-list__content">
+                      <MathText text={cleanLessonText(pt)} inline />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -699,64 +772,64 @@ export function LessonDetailPage({
                 <span className="lesson-section__letter">
                   {sectionLetterByKey.get('formulas')}
                 </span>
-                <Sigma size={17} aria-hidden="true" />
+                <Sigma size={16} aria-hidden="true" className="lesson-section__icon" />
                 <h2 id="heading-formulas" className="lesson-section__title">
                   Công thức &amp; giải thích ký hiệu
                 </h2>
               </div>
-              {lesson.formulas.map((formula, idx) => (
-                <div key={`${formula.name}-${idx}`} className="formula-card">
-                  <div className="formula-card__name">{formula.name}</div>
-                  <div className="formula-card__equation math-scroll">
-                    <MathText text={wrapDisplayLatex(formula.latex)} />
-                  </div>
-                  {formula.variables.length > 0 && (
-                    <div className="table-scroll">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th scope="col">Ký hiệu</th>
-                            <th scope="col">Ý nghĩa</th>
-                            {formula.variables.some((v) => v.unit) && (
-                              <th scope="col">Đơn vị / miền</th>
-                            )}
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {formula.variables.map((v, vIdx) => (
-                            <tr key={`${v.symbol}-${vIdx}`}>
-                              <td>
-                                <MathText text={v.symbol} inline />
-                              </td>
-                              <td>
-                                <MathText text={v.meaning} inline />
-                              </td>
-                              {formula.variables.some((x) => x.unit) && (
-                                <td>{v.unit ?? '—'}</td>
-                              )}
+              {lesson.formulas.map((formula, idx) => {
+                const hasUnits = formula.variables.some((v) => v.unit);
+                return (
+                  <div key={`${formula.name}-${idx}`} className="formula-card">
+                    <div className="formula-card__name">{cleanLessonText(formula.name)}</div>
+                    <div className="formula-card__equation math-scroll">
+                      <MathText text={wrapDisplayLatex(formula.latex)} />
+                    </div>
+                    {formula.variables.length > 0 && (
+                      <div className="table-scroll">
+                        <table>
+                          <thead>
+                            <tr>
+                              <th scope="col">Ký hiệu</th>
+                              <th scope="col">Ý nghĩa</th>
+                              {hasUnits && <th scope="col">Đơn vị / miền</th>}
                             </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
-                  {(formula.conditions || formula.note) && (
-                    <div className="formula-card__meta">
-                      {formula.conditions && (
-                        <p>
-                          <strong>Điều kiện áp dụng:</strong>{' '}
-                          <MathText text={formula.conditions} inline />
-                        </p>
-                      )}
-                      {formula.note && (
-                        <p>
-                          <strong>Ghi chú:</strong> <MathText text={formula.note} inline />
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </div>
-              ))}
+                          </thead>
+                          <tbody>
+                            {formula.variables.map((v, vIdx) => (
+                              <tr key={`${v.symbol}-${vIdx}`}>
+                                <td>
+                                  <MathText text={v.symbol} inline />
+                                </td>
+                                <td>
+                                  <MathText text={cleanLessonText(v.meaning)} inline />
+                                </td>
+                                {hasUnits && <td>{v.unit ?? '—'}</td>}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                    {(formula.conditions || formula.note) && (
+                      <div className="formula-card__meta">
+                        {formula.conditions && (
+                          <p>
+                            <strong>Điều kiện áp dụng:</strong>{' '}
+                            <MathText text={cleanLessonText(formula.conditions)} inline />
+                          </p>
+                        )}
+                        {formula.note && (
+                          <p>
+                            <strong>Ghi chú:</strong>{' '}
+                            <MathText text={cleanLessonText(formula.note)} inline />
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </section>
           )}
 
@@ -777,20 +850,22 @@ export function LessonDetailPage({
               </div>
               {lesson.examples.map((ex, idx) => (
                 <div key={`${ex.title}-${idx}`} className="lesson-example-card">
-                  <h3 style={{ fontSize: 'var(--text-base)' }}>
-                    Ví dụ {idx + 1}: {ex.title}
+                  <h3 className="lesson-subcard-title">
+                    Ví dụ {idx + 1}: {cleanLessonText(ex.title)}
                   </h3>
                   <div className="lesson-prose">
                     <p>
-                      <strong>Bối cảnh:</strong> <MathText text={ex.context} inline />
+                      <strong>Bối cảnh:</strong>{' '}
+                      <MathText text={cleanLessonText(ex.context)} inline />
                     </p>
-                    <div style={{ marginTop: 'var(--space-2)' }}>
-                      <strong>Phân tích:</strong> <MathText text={ex.analysis} />
+                    <div className="lesson-prose__subblock">
+                      <strong>Phân tích:</strong> <MathText text={cleanLessonText(ex.analysis)} />
                     </div>
                   </div>
                   {ex.takeaway && (
                     <div className="lesson-example-card__takeaway">
-                      <strong>Rút ra:</strong> <MathText text={ex.takeaway} inline />
+                      <strong>Rút ra:</strong>{' '}
+                      <MathText text={cleanLessonText(ex.takeaway)} inline />
                     </div>
                   )}
                 </div>
@@ -798,7 +873,7 @@ export function LessonDetailPage({
             </section>
           )}
 
-          {/* Worked Calculations (collapsible step-by-step cards) */}
+          {/* Worked Calculations */}
           {lesson.workedCalculations.length > 0 && (
             <section
               id="sec-worked"
@@ -809,7 +884,7 @@ export function LessonDetailPage({
                 <span className="lesson-section__letter">
                   {sectionLetterByKey.get('workedCalculations')}
                 </span>
-                <Calculator size={17} aria-hidden="true" />
+                <Calculator size={16} aria-hidden="true" className="lesson-section__icon" />
                 <h2 id="heading-worked" className="lesson-section__title">
                   Ví dụ tính toán từng bước
                 </h2>
@@ -820,29 +895,31 @@ export function LessonDetailPage({
                   defaultMode={idx === 0 ? 'expanded' : 'collapsed'}
                   closable={false}
                   tone="accent"
-                  title={`Bài mẫu ${idx + 1}: ${wc.title}`}
+                  headingLevel="h3"
+                  title={`Bài mẫu ${idx + 1}: ${cleanLessonText(wc.title)}`}
                   subtitle={`${wc.steps.length} bước giải chi tiết`}
                 >
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+                  <div className="lesson-worked-body">
                     <div className="lesson-prose">
-                      <strong>Đề bài:</strong> <MathText text={wc.problem} />
+                      <strong>Đề bài:</strong> <MathText text={cleanLessonText(wc.problem)} />
                     </div>
                     <ol className="lesson-worked-steps">
                       {wc.steps.map((step, sIdx) => (
                         <li key={sIdx} className="lesson-worked-step">
                           <span className="lesson-worked-step__num">{sIdx + 1}</span>
-                          <div className="math-scroll" style={{ padding: 0 }}>
-                            <MathText text={step} />
+                          <div className="math-scroll lesson-worked-step__math">
+                            <MathText text={cleanLessonText(step)} />
                           </div>
                         </li>
                       ))}
                     </ol>
                     <div className="lesson-worked-result">
-                      <strong>Kết quả:</strong> <MathText text={wc.result} inline />
+                      <strong>Kết quả:</strong>{' '}
+                      <MathText text={cleanLessonText(wc.result)} inline />
                     </div>
                     {wc.note && (
                       <p className="lesson-def-card__note">
-                        Lưu ý: <MathText text={wc.note} inline />
+                        Lưu ý: <MathText text={cleanLessonText(wc.note)} inline />
                       </p>
                     )}
                   </div>
@@ -862,24 +939,21 @@ export function LessonDetailPage({
                 <span className="lesson-section__letter">
                   {sectionLetterByKey.get('comparisonTables')}
                 </span>
-                <Table2 size={17} aria-hidden="true" />
+                <Table2 size={16} aria-hidden="true" className="lesson-section__icon" />
                 <h2 id="heading-tables" className="lesson-section__title">
                   Bảng so sánh
                 </h2>
               </div>
               {lesson.comparisonTables.map((tbl, idx) => (
-                <div
-                  key={`${tbl.title}-${idx}`}
-                  style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}
-                >
-                  <h3 style={{ fontSize: 'var(--text-base)' }}>{tbl.title}</h3>
+                <div key={`${tbl.title}-${idx}`} className="lesson-table-block">
+                  <h3 className="lesson-subcard-title">{cleanLessonText(tbl.title)}</h3>
                   <div className="table-scroll">
                     <table>
                       <thead>
                         <tr>
                           {tbl.headers.map((h, hIdx) => (
                             <th key={hIdx} scope="col">
-                              <MathText text={h} inline />
+                              <MathText text={cleanLessonText(h)} inline />
                             </th>
                           ))}
                         </tr>
@@ -889,7 +963,7 @@ export function LessonDetailPage({
                           <tr key={rIdx}>
                             {row.map((cell, cIdx) => (
                               <td key={cIdx}>
-                                <MathText text={cell} inline />
+                                <MathText text={cleanLessonText(cell)} inline />
                               </td>
                             ))}
                           </tr>
@@ -899,7 +973,7 @@ export function LessonDetailPage({
                   </div>
                   {tbl.note && (
                     <p className="lesson-def-card__note">
-                      Ghi chú: <MathText text={tbl.note} inline />
+                      Ghi chú: <MathText text={cleanLessonText(tbl.note)} inline />
                     </p>
                   )}
                 </div>
@@ -907,7 +981,7 @@ export function LessonDetailPage({
             </section>
           )}
 
-          {/* Diagrams (Zoomable FigureViewer on #FAF8F3 matte) */}
+          {/* Diagrams (Zoomable FigureViewer on fixed paper matte) */}
           {lesson.diagrams.length > 0 && (
             <section
               id="sec-diagrams"
@@ -918,7 +992,7 @@ export function LessonDetailPage({
                 <span className="lesson-section__letter">
                   {sectionLetterByKey.get('diagrams')}
                 </span>
-                <ImageIcon size={17} aria-hidden="true" />
+                <ImageIcon size={16} aria-hidden="true" className="lesson-section__icon" />
                 <h2 id="heading-diagrams" className="lesson-section__title">
                   Sơ đồ &amp; hình minh họa
                 </h2>
@@ -928,9 +1002,10 @@ export function LessonDetailPage({
                   const figMat = fig.sourceRef
                     ? materialMap.get(fig.sourceRef.materialId)
                     : undefined;
+                  const rawTitle = figMat?.displayTitle ?? fig.sourceRef?.materialId ?? '';
                   const figSourceLabel = fig.sourceRef
-                    ? `${figMat?.displayTitle ?? fig.sourceRef.materialId}${
-                        fig.sourceRef.pdfPage ? ` · tr. ${fig.sourceRef.pdfPage}` : ''
+                    ? `${stripSubjectPrefix(rawTitle, subjectId)}${
+                        fig.sourceRef.pdfPage ? `, tr. ${fig.sourceRef.pdfPage}` : ''
                       }`
                     : undefined;
                   const figSourceHref = fig.sourceRef
@@ -946,7 +1021,7 @@ export function LessonDetailPage({
                       key={fig.id}
                       src={fig.src}
                       alt={fig.alt}
-                      caption={fig.caption}
+                      caption={fig.caption ? cleanLessonText(fig.caption) : undefined}
                       kind={fig.kind}
                       isDerivative={fig.isDerivative}
                       sourceRef={figSourceLabel}
@@ -969,7 +1044,7 @@ export function LessonDetailPage({
                 <span className="lesson-section__letter">
                   {sectionLetterByKey.get('commonMistakes')}
                 </span>
-                <AlertTriangle size={17} aria-hidden="true" />
+                <AlertTriangle size={16} aria-hidden="true" className="lesson-section__icon" />
                 <h2 id="heading-mistakes" className="lesson-section__title">
                   Lỗi thường gặp
                 </h2>
@@ -977,7 +1052,9 @@ export function LessonDetailPage({
               <ul className="lesson-list">
                 {lesson.commonMistakes.map((m, idx) => (
                   <li key={idx}>
-                    <MathText text={m} inline />
+                    <span className="lesson-list__content">
+                      <MathText text={cleanLessonText(m)} inline />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -995,7 +1072,7 @@ export function LessonDetailPage({
                 <span className="lesson-section__letter">
                   {sectionLetterByKey.get('mcqTraps')}
                 </span>
-                <AlertCircle size={17} aria-hidden="true" />
+                <AlertCircle size={16} aria-hidden="true" className="lesson-section__icon" />
                 <h2 id="heading-traps" className="lesson-section__title">
                   Bẫy trắc nghiệm cần tránh
                 </h2>
@@ -1003,7 +1080,9 @@ export function LessonDetailPage({
               <ul className="lesson-list">
                 {lesson.mcqTraps.map((trap, idx) => (
                   <li key={idx}>
-                    <MathText text={trap} inline />
+                    <span className="lesson-list__content">
+                      <MathText text={cleanLessonText(trap)} inline />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -1021,7 +1100,7 @@ export function LessonDetailPage({
                 <span className="lesson-section__letter">
                   {sectionLetterByKey.get('selfCheck')}
                 </span>
-                <HelpCircle size={17} aria-hidden="true" />
+                <HelpCircle size={16} aria-hidden="true" className="lesson-section__icon" />
                 <h2 id="heading-selfcheck" className="lesson-section__title">
                   Tự kiểm tra nhanh ({selfCheckQuestions.length} câu)
                 </h2>
@@ -1040,28 +1119,24 @@ export function LessonDetailPage({
 
                 return (
                   <div key={q.id} className="selfcheck-card">
-                    <div
-                      className="study-filter-bar__row"
-                      style={{ justifyContent: 'space-between' }}
-                    >
-                      <div className="study-pills">
-                        <span className="study-tag study-tag--accent study-tabular">
-                          Câu {qIdx + 1}
-                        </span>
+                    <div className="selfcheck-card__head">
+                      <div className="selfcheck-card__meta">
+                        <span className="selfcheck-card__num study-tabular">Câu {qIdx + 1}</span>
                         <StatusBadge kind="verification" value={q.verificationStatus} compact />
-                        <StatusBadge kind="source" value={q.sourceType} compact />
-                        {isMulti && <span className="study-tag">Chọn nhiều đáp án</span>}
+                        {isMulti && (
+                          <span className="selfcheck-card__hint">Chọn nhiều đáp án</span>
+                        )}
                       </div>
                       <Link
                         to={routes.subjectPractice(subjectId, { question: q.id })}
-                        className="study-btn study-btn--sm study-btn--ghost"
+                        className="study-quiet-action"
                       >
-                        Mở trong Luyện tập
+                        Mở trong luyện tập
                       </Link>
                     </div>
 
                     <div className="lesson-prose">
-                      <MathText text={q.stem} />
+                      <MathText text={cleanLessonText(q.stem)} />
                     </div>
 
                     <div
@@ -1072,7 +1147,11 @@ export function LessonDetailPage({
                       {q.options.map((opt) => {
                         const isSelected = selectedSet.has(opt.id);
                         let optClass = 'selfcheck-option';
-                        if (result && (result.countsTowardOfficialScore || result.countsTowardProvisionalScore)) {
+                        if (
+                          result &&
+                          (result.countsTowardOfficialScore ||
+                            result.countsTowardProvisionalScore)
+                        ) {
                           if (isSelected && correctSet.has(opt.id)) {
                             optClass += ' selfcheck-option--correct';
                           } else if (isSelected && !correctSet.has(opt.id)) {
@@ -1094,8 +1173,8 @@ export function LessonDetailPage({
                             onClick={() => handleSelectSelfCheckOption(q, opt.id)}
                           >
                             <span className="selfcheck-option__label">{opt.label}</span>
-                            <span className="min-w-0 prose-safe">
-                              <MathText text={opt.text} inline />
+                            <span className="selfcheck-option__text prose-safe">
+                              <MathText text={cleanLessonText(opt.text)} inline />
                             </span>
                           </button>
                         );
@@ -1128,12 +1207,12 @@ export function LessonDetailPage({
                     {result && (
                       <div className={getVerdictCssClass(result)} role="status" aria-live="polite">
                         <strong>{result.messageVi}</strong>
-                        <div style={{ color: 'var(--text-primary)' }}>
-                          <MathText text={q.explanation.summary} />
+                        <div className="selfcheck-verdict__body">
+                          <MathText text={cleanLessonText(q.explanation.summary)} />
                           {q.explanation.correctReasoning &&
                             q.explanation.correctReasoning !== q.explanation.summary && (
-                              <div style={{ marginTop: 'var(--space-1)' }}>
-                                <MathText text={q.explanation.correctReasoning} />
+                              <div className="selfcheck-verdict__detail">
+                                <MathText text={cleanLessonText(q.explanation.correctReasoning)} />
                               </div>
                             )}
                         </div>
@@ -1151,8 +1230,8 @@ export function LessonDetailPage({
                                     <strong>
                                       {ca.sourceLabel}: chọn {labels}
                                     </strong>
-                                    <p style={{ marginTop: 4 }}>
-                                      <MathText text={ca.rationale} inline />
+                                    <p className="selfcheck-competing-card__text">
+                                      <MathText text={cleanLessonText(ca.rationale)} inline />
                                     </p>
                                   </div>
                                 );
@@ -1167,8 +1246,8 @@ export function LessonDetailPage({
             </section>
           )}
 
-          {/* Source References with PDF page jump & return link */}
-          {lesson.sourceRefs.length > 0 && (
+          {/* Source References with PDF page jump & return link (CF-02) */}
+          {dedupedSourceRefs.length > 0 && (
             <section
               id="sec-sources"
               className="lesson-section"
@@ -1178,17 +1257,13 @@ export function LessonDetailPage({
                 <span className="lesson-section__letter">
                   {sectionLetterByKey.get('sourceRefs')}
                 </span>
-                <FileText size={17} aria-hidden="true" />
+                <FileText size={16} aria-hidden="true" className="lesson-section__icon" />
                 <h2 id="heading-sources" className="lesson-section__title">
                   Tài liệu gốc &amp; đối chiếu PDF
                 </h2>
               </div>
-              <p className="study-section-subtitle" style={{ marginTop: 0 }}>
-                Nhấn vào thẻ nguồn để mở đúng trang PDF trong trình xem tài liệu kèm nút quay lại
-                đúng bài học này.
-              </p>
               <div className="study-source-row">
-                {lesson.sourceRefs.map((ref, idx) => {
+                {dedupedSourceRefs.map((ref, idx) => {
                   const mat = materialMap.get(ref.materialId);
                   const access = mat ? resolveMaterialAccess(mat) : null;
                   return (
@@ -1214,14 +1289,16 @@ export function LessonDetailPage({
                   );
                 })}
               </div>
-              {lesson.sourceRefs.some((r) => r.quote) && (
-                <ul className="lesson-list" style={{ fontSize: 'var(--text-xs)' }}>
-                  {lesson.sourceRefs
+              {dedupedSourceRefs.some((r) => r.quote) && (
+                <ul className="lesson-list lesson-source-quotes">
+                  {dedupedSourceRefs
                     .filter((r) => r.quote)
                     .map((r, idx) => (
-                      <li key={idx} style={{ color: 'var(--text-secondary)' }}>
-                        <em>“{r.quote}”</em>
-                        {r.pdfPage ? ` (tr. ${r.pdfPage})` : ''}
+                      <li key={idx}>
+                        <span className="lesson-list__content">
+                          <em>“{cleanLessonText(r.quote ?? '')}”</em>
+                          {r.pdfPage ? `, tr. ${r.pdfPage}` : ''}
+                        </span>
                       </li>
                     ))}
                 </ul>
@@ -1233,17 +1310,14 @@ export function LessonDetailPage({
           <footer className="lesson-nav-bar" aria-label="Điều hướng bài học">
             <div>
               {prevLesson ? (
-                <Link
-                  to={routes.subjectLesson(subjectId, prevLesson.id)}
-                  className="study-btn"
-                >
+                <Link to={routes.subjectLesson(subjectId, prevLesson.id)} className="study-btn">
                   <ArrowLeft size={15} aria-hidden="true" />
                   Bài trước
                 </Link>
               ) : (
                 <Link to={routes.subjectKnowledge(subjectId)} className="study-btn">
                   <ArrowLeft size={15} aria-hidden="true" />
-                  Danh mục bài học
+                  Danh sách bài học
                 </Link>
               )}
             </div>
@@ -1258,20 +1332,17 @@ export function LessonDetailPage({
                 }}
               >
                 <CheckCircle2 size={15} aria-hidden="true" />
-                {isCompleted ? 'Đã học ✓' : 'Đánh dấu đã học'}
+                {isCompleted ? 'Đã học' : 'Đánh dấu đã học'}
               </button>
               <Link to={practiceHref} className="study-btn study-btn--tint">
                 <ClipboardCheck size={15} aria-hidden="true" />
-                Luyện trắc nghiệm chuyên đề này
+                Luyện chuyên đề
               </Link>
             </div>
 
             <div>
               {nextLesson && (
-                <Link
-                  to={routes.subjectLesson(subjectId, nextLesson.id)}
-                  className="study-btn"
-                >
+                <Link to={routes.subjectLesson(subjectId, nextLesson.id)} className="study-btn">
                   Bài tiếp
                   <ArrowRight size={15} aria-hidden="true" />
                 </Link>
@@ -1280,16 +1351,48 @@ export function LessonDetailPage({
           </footer>
         </article>
 
-        {/* Sticky Table of Contents Rail */}
+        {/* Sticky Table of Contents Rail (collapsible accordion closed by default on < 960px) */}
         {sections.length > 2 && (
           <aside className="lesson-toc" aria-label="Mục lục bài học">
-            <span className="lesson-toc__title">Mục lục bài học</span>
-            {sections.map((sec) => (
-              <a key={sec.id} href={`#${sec.id}`} className="lesson-toc__link">
-                <span className="lesson-toc__letter">{sec.letter}</span>
-                <span>{sec.title}</span>
-              </a>
-            ))}
+            <span className="lesson-toc__title">Mục lục</span>
+            <button
+              type="button"
+              className="lesson-toc__toggle"
+              aria-expanded={mobileTocOpen}
+              aria-controls={`lesson-toc-list-${lesson.id}`}
+              onClick={() => setMobileTocOpen((prev) => !prev)}
+            >
+              <span className="study-tabular">Mục lục ({sections.length})</span>
+              {mobileTocOpen ? (
+                <ChevronDown size={16} className="lesson-toc__chevron" aria-hidden="true" />
+              ) : (
+                <ChevronRight size={16} className="lesson-toc__chevron" aria-hidden="true" />
+              )}
+            </button>
+            <ul
+              id={`lesson-toc-list-${lesson.id}`}
+              className={`lesson-toc__list${mobileTocOpen ? ' is-open' : ''}`}
+            >
+              {sections.map((sec) => {
+                const isActive = activeSectionId === sec.id;
+                return (
+                  <li key={sec.id}>
+                    <a
+                      href={`#${sec.id}`}
+                      aria-current={isActive ? 'location' : undefined}
+                      className={`lesson-toc__link${isActive ? ' is-active' : ''}`}
+                      onClick={() => {
+                        setActiveSectionId(sec.id);
+                        setMobileTocOpen(false);
+                      }}
+                    >
+                      <span className="lesson-toc__letter">{sec.letter}</span>
+                      <span>{sec.title}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </aside>
         )}
       </div>

@@ -74,6 +74,8 @@ export interface FigureViewerProps {
   kind?: FigureKind;
   /** Caps inline height: default 360px, compact 220px, option 190px. */
   size?: 'default' | 'compact' | 'option';
+  width?: number;
+  height?: number;
   loading?: 'lazy' | 'eager';
   className?: string;
 }
@@ -87,11 +89,14 @@ export function FigureViewer({
   isDerivative = false,
   kind,
   size = 'default',
+  width,
+  height,
   loading = 'lazy',
   className,
 }: FigureViewerProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [imgError, setImgError] = useState(false);
+  const [intrinsicSize, setIntrinsicSize] = useState<{ w: number; h: number } | null>(null);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
@@ -298,9 +303,17 @@ export function FigureViewer({
                 <img
                   src={src}
                   alt={alt}
+                  width={width ?? intrinsicSize?.w ?? (size === 'option' ? 400 : 640)}
+                  height={height ?? intrinsicSize?.h ?? (size === 'option' ? 240 : 360)}
                   loading={loading}
                   decoding="async"
                   className="es-figure__img"
+                  onLoad={(event) => {
+                    const img = event.currentTarget;
+                    if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+                      setIntrinsicSize({ w: img.naturalWidth, h: img.naturalHeight });
+                    }
+                  }}
                   onError={() => setImgError(true)}
                 />
                 <span className="es-figure__zoom-hint" aria-hidden="true">

@@ -201,9 +201,12 @@ test.describe('Anti-Regression Layout, Scroll & State Guards (REG-001..REG-021)'
       const widthBefore = await stage.evaluate((el) => el.getBoundingClientRect().width);
       expect(widthBefore).toBeGreaterThan(500);
 
-      // Filter to 0 matches via search input.
+      // Filter to 0 matches via search input inside the FilterDrawer.
+      await page.getByRole('button', { name: /^Bộ lọc/i }).click();
       const searchInput = page.locator('.es-pr-search-input');
+      await expect(searchInput).toBeVisible();
       await searchInput.fill('zz-khong-ton-tai-reg004-005');
+      await page.keyboard.press('Escape');
       await expect(
         page.getByText(/Không có câu hỏi nào khớp bộ lọc/i),
       ).toBeVisible();
@@ -213,7 +216,7 @@ test.describe('Anti-Regression Layout, Scroll & State Guards (REG-001..REG-021)'
       expect(Math.abs(widthEmpty - widthBefore)).toBeLessThanOrEqual(16);
 
       // Clear filters via 1-click button -> width restored cleanly, no scroll jump to weird position.
-      await page.getByRole('button', { name: /Xóa toàn bộ bộ lọc/i }).click();
+      await page.getByRole('button', { name: /Xóa toàn bộ bộ lọc/i }).first().click();
       await expect(page.locator('.es-qc')).toBeVisible();
 
       const widthAfter = await stage.evaluate((el) => el.getBoundingClientRect().width);
@@ -225,10 +228,12 @@ test.describe('Anti-Regression Layout, Scroll & State Guards (REG-001..REG-021)'
         .evaluate((el) => getComputedStyle(el).overflowAnchor);
       expect(anchorStyle).toBe('none');
 
-      // Check filter button click at scrollTop=0 does not jump downward unexpectedly.
+      // Check filter button click inside FilterDrawer at scrollTop=0 does not jump downward unexpectedly.
       await page.evaluate(() => window.scrollTo(0, 0));
       const scrollBefore = await page.evaluate(() => window.scrollY);
+      await page.getByRole('button', { name: /^Bộ lọc/i }).click();
       await page.getByRole('button', { name: /Đề thi thật/i }).click();
+      await page.keyboard.press('Escape');
       const scrollAfter = await page.evaluate(() => window.scrollY);
       expect(Math.abs(scrollAfter - scrollBefore)).toBeLessThanOrEqual(2);
 
@@ -250,16 +255,18 @@ test.describe('Anti-Regression Layout, Scroll & State Guards (REG-001..REG-021)'
       await page.goto('/subject/it3190/practice', { waitUntil: 'domcontentloaded' });
       await waitForAppReady(page);
 
-      // 1. IssueReportModal open -> lock active -> Escape close -> lock cleared.
-      await page.getByRole('button', { name: 'Báo lỗi' }).click();
+      // 1. IssueReportModal open via overflow menu -> lock active -> Escape close -> lock cleared.
+      await page.getByRole('button', { name: 'Công cụ khác' }).click();
+      await page.getByRole('menuitem', { name: /Báo lỗi/i }).click();
       const reportDialog = page.getByRole('dialog', { name: /Báo lỗi câu hỏi/i });
       await expect(reportDialog).toBeVisible();
       await page.keyboard.press('Escape');
       await expect(reportDialog).toBeHidden();
       await assertBodyScrollUnlocked(page, 'IssueReportModal close');
 
-      // 2. QuestionJumpDrawer open -> Escape close -> lock cleared.
-      await page.getByRole('button', { name: /Bảng câu hỏi/i }).click();
+      // 2. QuestionJumpDrawer open via overflow menu -> Escape close -> lock cleared.
+      await page.getByRole('button', { name: 'Công cụ khác' }).click();
+      await page.getByRole('menuitem', { name: /Bảng câu hỏi/i }).click();
       const jumpDrawer = page.getByRole('dialog', { name: /Bảng câu hỏi/i });
       await expect(jumpDrawer).toBeVisible();
       await page.keyboard.press('Escape');
@@ -391,10 +398,11 @@ test.describe('Anti-Regression Layout, Scroll & State Guards (REG-001..REG-021)'
       await waitForAppReady(page);
       const activeAttemptUrl = page.url();
 
-      // Click IT3180 inside the sidebar Subject Switcher -> must open AppContext nav-lock ConfirmModal!
-      const switcher = page.getByRole('group', { name: 'Chuyển học phần' });
+      // Open Subject Switcher dropdown inside `.es-exam-bar` and click IT3180 -> must open nav-lock ConfirmModal!
+      const switcher = page.locator('.es-exam-bar').getByRole('group', { name: 'Chuyển học phần' });
       await expect(switcher).toBeVisible();
-      await switcher.getByRole('link', { name: /IT3180/i }).click();
+      await switcher.getByRole('button').first().click();
+      await switcher.getByRole('menuitem', { name: /IT3180/i }).click();
 
       const lockModal = page.getByRole('dialog');
       await expect(lockModal).toBeVisible();
@@ -407,7 +415,8 @@ test.describe('Anti-Regression Layout, Scroll & State Guards (REG-001..REG-021)'
       await assertBodyScrollUnlocked(page, 'Exam nav-lock cancel');
 
       // Trigger again & confirm leaving -> navigates cleanly to IT3180.
-      await switcher.getByRole('link', { name: /IT3180/i }).click();
+      await switcher.getByRole('button').first().click();
+      await switcher.getByRole('menuitem', { name: /IT3180/i }).click();
       await expect(lockModal).toBeVisible();
       await lockModal.getByRole('button', { name: 'Vẫn rời khỏi bài thi' }).click();
       await expect(lockModal).toBeHidden();

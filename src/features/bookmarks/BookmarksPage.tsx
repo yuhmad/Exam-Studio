@@ -9,7 +9,6 @@ import {
 import { Link, useLocation, useParams } from 'react-router-dom';
 import {
   AlertTriangle,
-  ArrowRight,
   Bookmark,
   BookmarkX,
   Check,
@@ -26,9 +25,9 @@ import {
   RotateCcw,
   Save,
   Search,
+  SlidersHorizontal,
   StickyNote,
   X,
-  XCircle,
 } from 'lucide-react';
 import { useApp } from '@/app/AppContext';
 import { parseSubjectId, routes } from '@/app/routes';
@@ -36,38 +35,48 @@ import { useSubjectPack } from '@/app/useSubjectPack';
 import { EmptyState } from '@/components/EmptyState';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import { MathText } from '@/components/MathText';
+import { SectionTabs, type SectionTabItem } from '@/components/SectionTabs';
 import { SourceLinkChip } from '@/components/SourceLinkChip';
-import {
-  DifficultyBadge,
-  SourceTypeBadge,
-  VerificationBadge,
-} from '@/components/StatusBadge';
-import { SubjectBadge } from '@/components/SubjectBadge';
 import { resolveMaterialAccess } from '@/core/engine/packLoader';
-import {
-  SUBJECT_REGISTRY,
-  type BookmarkRecord,
-  type Chapter,
-  type MaterialRecord,
-  type Question,
-  type SubjectId,
-  type SubjectPack,
-  type Topic,
+import type {
+  BookmarkRecord,
+  Chapter,
+  MaterialRecord,
+  Question,
+  SubjectId,
+  SubjectPack,
+  Topic,
 } from '@/core/types';
 import {
   formatDateVi,
   matchesVietnameseSearch,
   normalizeNfc,
 } from '@/core/utils';
+import {
+  sanitizeStudentText,
+  stripSubjectPrefix,
+  VERIFICATION_LABELS,
+} from '@/core/utils/studentText';
 import { db } from '@/storage/db';
 import '../library-notes.css';
+import '../review-v11.css';
 
 type BookmarkSort = 'newest' | 'oldest' | 'chapter';
 
-function buildChapterLabel(ch: Chapter | undefined, fallbackId: string): string {
-  if (!ch) return `Chương (${fallbackId})`;
-  const prefix = ch.code ? `${ch.code} — ` : `Chương ${ch.order}: `;
-  return `${prefix}${ch.title}`;
+interface MistakeCountState {
+  readonly subjectId: SubjectId;
+  readonly count?: number;
+}
+
+function buildChapterLabel(
+  ch: Chapter | undefined,
+  subjectId: SubjectId,
+): string {
+  if (!ch) return 'Chưa phân chương';
+  const cleanTitle = sanitizeStudentText(
+    stripSubjectPrefix(normalizeNfc(ch.title), subjectId),
+  );
+  return `Chương ${ch.order}: ${cleanTitle}`;
 }
 
 export interface BookmarksPageProps {
@@ -96,15 +105,20 @@ export function BookmarksPage({
   const sortSelectId = useId();
 
   const loadTokenRef = useRef(0);
+  const mistakeCountTokenRef = useRef(0);
   const noteDraftsRef = useRef<Record<string, string>>({});
 
   const [records, setRecords] = useState<BookmarkRecord[]>([]);
   const [recordsLoading, setRecordsLoading] = useState(true);
+  const [activeMistakeCount, setActiveMistakeCount] =
+    useState<MistakeCountState | null>(null);
   const [chapterFilter, setChapterFilter] = useState<string>('ALL');
   const [sortBy, setSortBy] = useState<BookmarkSort>('newest');
   const [searchQuery, setSearchQuery] = useState('');
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
+  const [editingNoteIds, setEditingNoteIds] = useState<Record<string, boolean>>({});
   const [savingNoteIds, setSavingNoteIds] = useState<Record<string, boolean>>({});
   const [savedNoticeIds, setSavedNoticeIds] = useState<Record<string, boolean>>({});
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
@@ -117,7 +131,9 @@ export function BookmarksPage({
     setChapterFilter('ALL');
     setSortBy('newest');
     setSearchQuery('');
+    setMobileFiltersOpen(false);
     setNoteDrafts({});
+    setEditingNoteIds({});
     setSavingNoteIds({});
     setSavedNoticeIds({});
     setRevealedIds({});
@@ -162,6 +178,29 @@ export function BookmarksPage({
   useEffect(() => {
     void loadBookmarks();
   }, [loadBookmarks, dataVersion]);
+
+  // Independent numeric count only for the shared SectionTabs switcher
+  useEffect(() => {
+    mistakeCountTokenRef.current += 1;
+    const token = mistakeCountTokenRef.current;
+    if (!subjectId) {
+      setActiveMistakeCount(null);
+      return;
+    }
+    void db.mistakes
+      .where('subjectId')
+      .equals(subjectId)
+      .filter((r) => r.reviewStatus !== 'resolved')
+      .count()
+      .then((count) => {
+        if (mistakeCountTokenRef.current !== token) return;
+        setActiveMistakeCount({ subjectId, count });
+      })
+      .catch(() => {
+        if (mistakeCountTokenRef.current !== token) return;
+        setActiveMistakeCount({ subjectId });
+      });
+  }, [subjectId, dataVersion]);
 
   const lookups = useMemo(() => {
     const questionsById = new Map<string, Question>();
@@ -212,12 +251,10 @@ export function BookmarksPage({
         const tp = q ? lookups.topicsById.get(q.topicId) : undefined;
         const currentNote = noteDrafts[rec.id] ?? rec.note;
         const haystack = [
-          rec.questionId,
           q?.stem ?? '',
           ...(q?.options.map((o) => o.text) ?? []),
           ...(q?.tags ?? []),
           ch?.title ?? '',
-          ch?.code ?? '',
           tp?.title ?? '',
           currentNote,
         ].join(' ');
@@ -246,15 +283,34 @@ export function BookmarksPage({
     });
   }, [records, chapterFilter, searchQuery, sortBy, lookups, noteDrafts]);
 
-  const withNotesCount = useMemo(
-    () => records.filter((r) => r.note.trim().length > 0).length,
-    [records],
-  );
+  const handleOpenNoteEditor = useCallback((rec: BookmarkRecord) => {
+    setNoteDrafts((prev) => ({
+      ...prev,
+      [rec.id]: prev[rec.id] !== undefined ? prev[rec.id]! : rec.note,
+    }));
+    setEditingNoteIds((prev) => ({ ...prev, [rec.id]: true }));
+  }, []);
+
+  const handleCancelNoteEditor = useCallback((rec: BookmarkRecord) => {
+    setNoteDrafts((prev) => ({ ...prev, [rec.id]: rec.note }));
+    setEditingNoteIds((prev) => {
+      const copy = { ...prev };
+      delete copy[rec.id];
+      return copy;
+    });
+  }, []);
 
   const handleSaveNote = useCallback(
     async (rec: BookmarkRecord, showToastOnSave: boolean) => {
       const draft = noteDraftsRef.current[rec.id] ?? rec.note;
-      if (draft === rec.note) return;
+      if (draft === rec.note) {
+        setEditingNoteIds((prev) => {
+          const copy = { ...prev };
+          delete copy[rec.id];
+          return copy;
+        });
+        return;
+      }
 
       setSavingNoteIds((prev) => ({ ...prev, [rec.id]: true }));
       try {
@@ -270,6 +326,11 @@ export function BookmarksPage({
         setRecords((prev) =>
           prev.map((item) => (item.id === rec.id ? updated : item)),
         );
+        setEditingNoteIds((prev) => {
+          const copy = { ...prev };
+          delete copy[rec.id];
+          return copy;
+        });
         setSavedNoticeIds((prev) => ({ ...prev, [rec.id]: true }));
         window.setTimeout(() => {
           setSavedNoticeIds((prev) => {
@@ -282,7 +343,7 @@ export function BookmarksPage({
         if (showToastOnSave) {
           pushToast({
             tone: 'success',
-            title: 'Đã lưu ghi chú đánh dấu',
+            title: 'Đã lưu ghi chú',
             durationMs: 2200,
           });
         }
@@ -315,8 +376,7 @@ export function BookmarksPage({
         bumpDataVersion();
         pushToast({
           tone: 'info',
-          title: 'Đã bỏ đánh dấu câu hỏi',
-          description: rec.questionId,
+          title: 'Đã bỏ lưu câu hỏi',
           durationMs: 5000,
           action: {
             label: 'Hoàn tác',
@@ -335,7 +395,7 @@ export function BookmarksPage({
       } catch (err) {
         pushToast({
           tone: 'error',
-          title: 'Không thể bỏ đánh dấu',
+          title: 'Không thể bỏ lưu câu hỏi',
           description: err instanceof Error ? err.message : 'Vui lòng thử lại.',
         });
       }
@@ -343,11 +403,44 @@ export function BookmarksPage({
     [bumpDataVersion, pushToast],
   );
 
+  const sectionTabItems = useMemo<readonly SectionTabItem[]>(() => {
+    if (!subjectId) return [];
+    const mistakeCount =
+      activeMistakeCount?.subjectId === subjectId
+        ? activeMistakeCount.count
+        : undefined;
+    return [
+      {
+        id: 'flashcards',
+        label: 'Flashcard',
+        to: routes.subjectFlashcards(subjectId),
+        active: false,
+      },
+      {
+        id: 'mistakes',
+        label: 'Lỗi sai',
+        to: routes.subjectMistakes(subjectId),
+        active: false,
+        count: mistakeCount,
+      },
+      {
+        id: 'bookmarks',
+        label: 'Đã lưu',
+        to: routes.subjectBookmarks(subjectId),
+        active: true,
+        count: records.length,
+      },
+    ];
+  }, [activeMistakeCount, records.length, subjectId]);
+
   const hasFilters = chapterFilter !== 'ALL' || searchQuery.trim().length > 0;
+  const hasSecondaryFilter = chapterFilter !== 'ALL' || sortBy !== 'newest';
 
   if (!subjectId) {
     return (
-      <div className="ln-page">
+      <div className="ln-page rv-page">
+        <h1 className="rv-sr-only">Câu hỏi đã lưu</h1>
+        <h2 className="rv-sr-only">Thông báo</h2>
         <EmptyState
           title="Không tìm thấy học phần"
           description="Vui lòng chọn môn học hợp lệ từ trang chủ."
@@ -361,224 +454,185 @@ export function BookmarksPage({
     );
   }
 
-  const subjectMeta = SUBJECT_REGISTRY[subjectId];
   const currentReturnTo = `${location.pathname}${location.search}`;
   const practiceBookmarksHref = `${routes.subjectPractice(subjectId)}?mode=bookmarks`;
-  const mistakesHref = routes.subjectMistakes(subjectId);
 
   return (
-    <div className="ln-page">
-      {/* Header */}
-      <header className="ln-header">
-        <div className="ln-header__main">
-          <div className="ln-header__eyebrow">
-            <SubjectBadge subjectId={subjectId} variant="code" size="sm" />
-            <span>Danh sách lưu ôn riêng</span>
-          </div>
-          <h1 className="ln-header__title">
-            Câu đã đánh dấu {subjectMeta.courseCode}
-          </h1>
-          <p className="ln-header__desc">
-            Các câu hỏi hay, dạng bài trọng tâm hoặc cần xem lại do bạn chủ động đánh dấu trong môn{' '}
-            <strong>{subjectMeta.nameVi}</strong>. Đáp án được ẩn mặc định để tránh lộ đáp án khi ôn
-            lại.
+    <div className="ln-page rv-page">
+      <SectionTabs items={sectionTabItems} ariaLabel="Khu vực ôn lại" />
+
+      <header className="rv-header">
+        <div className="rv-header__text">
+          <h1 className="rv-title">Câu hỏi đã lưu</h1>
+          <p className="rv-subtitle">
+            Các câu trọng tâm bạn chủ động lưu lại. Đáp án được ẩn mặc định để tự nhớ trước.
           </p>
         </div>
-        <div className="ln-header__actions">
-          {records.length > 0 && (
+        {records.length > 0 && (
+          <div className="rv-header__action">
             <Link to={practiceBookmarksHref} className="ln-btn ln-btn--primary">
               <Play size={15} aria-hidden="true" />
-              <span>Luyện tất cả câu đã đánh dấu ({records.length})</span>
+              <span>Luyện câu đã lưu</span>
             </Link>
-          )}
-        </div>
+          </div>
+        )}
       </header>
 
-      {/* Separation Link Banner to Mistakes */}
-      <div className="ln-banner ln-banner--info" role="note">
-        <div className="ln-banner__body">
-          <XCircle size={16} className="ln-banner__icon" aria-hidden="true" />
-          <span>
-            Đánh dấu độc lập hoàn toàn với lỗi sai — các câu bạn trả lời sai tự động được quản lý
-            riêng tại <strong>Sổ tay lỗi sai</strong>.
-          </span>
-        </div>
-        <div className="ln-banner__actions">
-          <Link to={mistakesHref} className="ln-btn ln-btn--sm">
-            <span>Mở Sổ tay lỗi sai</span>
-            <ArrowRight size={14} aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
+      {records.length > 0 && (
+        <section className="rv-filter-bar" aria-label="Bộ lọc câu hỏi đã lưu">
+          <h2 className="rv-sr-only">Bộ lọc câu hỏi đã lưu</h2>
+          <div className="rv-filter-bar__main">
+            <div className="ln-search-wrap">
+              <Search size={16} className="ln-search-icon" aria-hidden="true" />
+              <label htmlFor={searchInputId} className="rv-sr-only">
+                Tìm kiếm câu hỏi đã lưu
+              </label>
+              <input
+                id={searchInputId}
+                type="search"
+                className="ln-search-input"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Tìm theo đề bài, ghi chú, từ khóa hoặc chương…"
+              />
+              {searchQuery.length > 0 && (
+                <button
+                  type="button"
+                  className="ln-search-clear"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Xóa từ khóa tìm kiếm"
+                >
+                  <X size={15} aria-hidden="true" />
+                </button>
+              )}
+            </div>
 
-      {/* Summary KPIs */}
-      <section className="ln-kpi-grid" aria-label="Tóm tắt đánh dấu">
-        <div className="ln-kpi ln-kpi--accent">
-          <span className="ln-kpi__label">
-            <Bookmark size={14} aria-hidden="true" />
-            Tổng câu đã đánh dấu
-          </span>
-          <span className="ln-kpi__value">{records.length}</span>
-          <span className="ln-kpi__sub">Lưu cục bộ riêng cho {subjectMeta.courseCode}</span>
-        </div>
-        <div className="ln-kpi">
-          <span className="ln-kpi__label">
-            <StickyNote size={14} aria-hidden="true" />
-            Có ghi chú cá nhân
-          </span>
-          <span className="ln-kpi__value">{withNotesCount}</span>
-          <span className="ln-kpi__sub">Tự động lưu vào IndexedDB</span>
-        </div>
-      </section>
+            <button
+              type="button"
+              className={`rv-tool-btn rv-mobile-filter-toggle${
+                mobileFiltersOpen || hasSecondaryFilter ? ' is-active' : ''
+              }`}
+              aria-expanded={mobileFiltersOpen}
+              aria-controls="rv-bookmarks-selects"
+              onClick={() => setMobileFiltersOpen((prev) => !prev)}
+            >
+              <SlidersHorizontal size={14} aria-hidden="true" />
+              <span>Lọc</span>
+              {hasSecondaryFilter && <span className="rv-tool-btn__dot" aria-hidden="true" />}
+            </button>
 
-      {/* Filter Toolbar */}
-      <section className="ln-toolbar" aria-label="Bộ lọc câu đã đánh dấu">
-        <div className="ln-toolbar__row">
-          <div className="ln-search-wrap">
-            <Search size={16} className="ln-search-icon" aria-hidden="true" />
-            <label htmlFor={searchInputId} className="sr-only">
-              Tìm kiếm câu đã đánh dấu
-            </label>
-            <input
-              id={searchInputId}
-              type="search"
-              className="ln-search-input"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm theo đề bài, ghi chú cá nhân, từ khóa, chương hoặc mã câu…"
-            />
-            {searchQuery.length > 0 && (
+            <div
+              id="rv-bookmarks-selects"
+              className={`rv-filter-bar__selects${mobileFiltersOpen ? ' is-open' : ''}`}
+            >
+              <label htmlFor={chapterSelectId} className="rv-sr-only">
+                Lọc theo chương
+              </label>
+              <select
+                id={chapterSelectId}
+                className="ln-select"
+                value={chapterFilter}
+                onChange={(e) => setChapterFilter(e.target.value)}
+              >
+                <option value="ALL">Tất cả chương</option>
+                {sortedChapters.map((ch) => (
+                  <option key={ch.id} value={ch.id}>
+                    {buildChapterLabel(ch, subjectId)}
+                  </option>
+                ))}
+              </select>
+
+              <label htmlFor={sortSelectId} className="rv-sr-only">
+                Sắp xếp theo
+              </label>
+              <select
+                id={sortSelectId}
+                className="ln-select"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as BookmarkSort)}
+              >
+                <option value="newest">Mới lưu gần đây</option>
+                <option value="oldest">Lưu sớm nhất</option>
+                <option value="chapter">Theo thứ tự chương</option>
+              </select>
+            </div>
+          </div>
+
+          {hasFilters && (
+            <div>
               <button
                 type="button"
-                className="ln-search-clear"
-                onClick={() => setSearchQuery('')}
-                aria-label="Xóa từ khóa tìm kiếm"
+                className="rv-link-btn"
+                onClick={() => {
+                  setChapterFilter('ALL');
+                  setSearchQuery('');
+                }}
               >
-                <X size={15} aria-hidden="true" />
+                <RotateCcw size={13} aria-hidden="true" />
+                <span>Xóa bộ lọc</span>
               </button>
-            )}
-          </div>
-          {hasFilters && (
-            <button
-              type="button"
-              className="ln-btn ln-btn--ghost ln-btn--sm"
-              onClick={() => {
-                setChapterFilter('ALL');
-                setSearchQuery('');
-              }}
-            >
-              <RotateCcw size={14} aria-hidden="true" />
-              <span>Xóa bộ lọc</span>
-            </button>
+            </div>
           )}
-        </div>
+        </section>
+      )}
 
-        <div className="ln-filter-grid">
-          <div className="ln-field">
-            <label htmlFor={chapterSelectId} className="ln-label">
-              Chương
-            </label>
-            <select
-              id={chapterSelectId}
-              className="ln-select"
-              value={chapterFilter}
-              onChange={(e) => setChapterFilter(e.target.value)}
-            >
-              <option value="ALL">Tất cả chương</option>
-              {sortedChapters.map((ch) => (
-                <option key={ch.id} value={ch.id}>
-                  {buildChapterLabel(ch, ch.id)}
-                </option>
-              ))}
-            </select>
+      <section aria-label="Danh sách câu hỏi đã lưu">
+        <h2 className="rv-sr-only">Danh sách câu hỏi đã lưu</h2>
+        {packLoading || recordsLoading ? (
+          <div className="ln-q-list" aria-busy="true" aria-label="Đang tải câu hỏi đã lưu">
+            <LoadingSkeleton variant="question" />
+            <LoadingSkeleton variant="question" />
           </div>
-          <div className="ln-field">
-            <label htmlFor={sortSelectId} className="ln-label">
-              Sắp xếp theo
-            </label>
-            <select
-              id={sortSelectId}
-              className="ln-select"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as BookmarkSort)}
-            >
-              <option value="newest">Mới đánh dấu gần đây</option>
-              <option value="oldest">Đánh dấu sớm nhất</option>
-              <option value="chapter">Theo thứ tự chương</option>
-            </select>
-          </div>
-        </div>
-      </section>
-
-      {/* Content */}
-      {packLoading || recordsLoading ? (
-        <div className="ln-q-list" aria-label="Đang tải danh sách đánh dấu">
-          <LoadingSkeleton variant="question" />
-          <LoadingSkeleton variant="question" />
-        </div>
-      ) : packError ? (
-        <EmptyState
-          icon={<AlertTriangle size={28} />}
-          title="Không thể tải ngân hàng câu hỏi"
-          description={packError}
-          action={
-            <button
-              type="button"
-              className="ln-btn ln-btn--primary"
-              onClick={packResult.retry}
-            >
-              <RefreshCw size={15} aria-hidden="true" />
-              <span>Thử lại</span>
-            </button>
-          }
-        />
-      ) : records.length === 0 ? (
-        <EmptyState
-          icon={<Bookmark size={28} />}
-          title="Chưa có câu hỏi nào được đánh dấu"
-          description={`Nhấn nút "Đánh dấu ôn lại" (phím B) khi luyện tập môn ${subjectMeta.courseCode} để lưu các câu trọng tâm vào danh sách này.`}
-          action={
-            <Link
-              to={routes.subjectPractice(subjectId)}
-              className="ln-btn ln-btn--primary"
-            >
-              Mở Luyện trắc nghiệm
-            </Link>
-          }
-          secondaryAction={
-            <Link to={mistakesHref} className="ln-btn">
-              Mở Sổ tay lỗi sai
-            </Link>
-          }
-        />
-      ) : filteredRecords.length === 0 ? (
-        <EmptyState
-          icon={<Search size={26} />}
-          title="Không có câu đánh dấu nào khớp bộ lọc"
-          description="Thử chọn chương khác hoặc xóa từ khóa tìm kiếm."
-          action={
-            <button
-              type="button"
-              className="ln-btn ln-btn--primary"
-              onClick={() => {
-                setChapterFilter('ALL');
-                setSearchQuery('');
-              }}
-            >
-              <RotateCcw size={14} aria-hidden="true" />
-              <span>Xóa bộ lọc</span>
-            </button>
-          }
-        />
-      ) : (
-        <>
-          <div className="ln-results-bar" role="status" aria-live="polite">
-            <span>
-              Hiển thị <strong>{filteredRecords.length}</strong> /{' '}
-              <strong>{records.length}</strong> câu đã đánh dấu
-            </span>
-          </div>
-
+        ) : packError ? (
+          <EmptyState
+            icon={<AlertTriangle size={28} />}
+            title="Không thể tải ngân hàng câu hỏi"
+            description={packError}
+            action={
+              <button
+                type="button"
+                className="ln-btn ln-btn--primary"
+                onClick={packResult.retry}
+              >
+                <RefreshCw size={15} aria-hidden="true" />
+                <span>Thử lại</span>
+              </button>
+            }
+          />
+        ) : records.length === 0 ? (
+          <EmptyState
+            icon={<Bookmark size={28} />}
+            title="Chưa có câu hỏi nào được lưu"
+            description="Khi luyện tập, nhấn nút Đánh dấu (hoặc phím B) để lưu các câu hay hoặc cần xem lại tại đây."
+            action={
+              <Link
+                to={routes.subjectPractice(subjectId)}
+                className="ln-btn ln-btn--primary"
+              >
+                Bắt đầu luyện tập
+              </Link>
+            }
+          />
+        ) : filteredRecords.length === 0 ? (
+          <EmptyState
+            icon={<Search size={26} />}
+            title="Không có câu đã lưu nào khớp bộ lọc"
+            description="Thử chọn chương khác hoặc xóa từ khóa tìm kiếm."
+            action={
+              <button
+                type="button"
+                className="ln-btn ln-btn--primary"
+                onClick={() => {
+                  setChapterFilter('ALL');
+                  setSearchQuery('');
+                }}
+              >
+                <RotateCcw size={14} aria-hidden="true" />
+                <span>Xóa bộ lọc</span>
+              </button>
+            }
+          />
+        ) : (
           <div className="ln-q-list">
             {filteredRecords.map((rec) => {
               const question = lookups.questionsById.get(rec.questionId);
@@ -588,6 +642,8 @@ export function BookmarksPage({
               const topic = question
                 ? lookups.topicsById.get(question.topicId)
                 : undefined;
+              const savedNote = rec.note.trim();
+              const isEditingNote = Boolean(editingNoteIds[rec.id]);
               const draftNote = noteDrafts[rec.id] ?? rec.note;
               const isDirty = draftNote !== rec.note;
               const isSaving = Boolean(savingNoteIds[rec.id]);
@@ -603,77 +659,63 @@ export function BookmarksPage({
                   )
                 : [];
 
+              const cleanTopic = topic
+                ? sanitizeStudentText(
+                    stripSubjectPrefix(normalizeNfc(topic.title), subjectId),
+                  )
+                : '';
+
               return (
-                <article key={rec.id} className="ln-q-card ln-q-card--bookmark">
-                  {/* Top Badges */}
-                  <div className="ln-q-card__head">
-                    <div className="ln-q-card__badges">
-                      <span className="ln-chip ln-chip--accent">
-                        <Bookmark size={12} aria-hidden="true" />
-                        <span>Đã đánh dấu</span>
-                      </span>
+                <article key={rec.id} className="ln-q-card rv-card">
+                  <div className="rv-card__meta-row">
+                    <div className="rv-card__meta-left">
+                      <strong>{buildChapterLabel(chapter, subjectId)}</strong>
+                      {cleanTopic && <span>· {cleanTopic}</span>}
                       {question && (
                         <>
-                          <VerificationBadge
-                            value={question.verificationStatus}
-                            size="sm"
-                          />
-                          <SourceTypeBadge value={question.sourceType} size="sm" />
-                          <DifficultyBadge
-                            value={question.difficulty}
-                            size="sm"
-                            compact
-                          />
+                          <span aria-hidden="true">·</span>
+                          <span
+                            className={
+                              question.verificationStatus === 'PROVISIONAL'
+                                ? 'rv-verify-note rv-verify-note--provisional'
+                                : question.verificationStatus === 'CONFLICTING'
+                                  ? 'rv-verify-note rv-verify-note--conflicting'
+                                  : question.verificationStatus === 'UNVERIFIED'
+                                    ? 'rv-verify-note rv-verify-note--unverified'
+                                    : 'rv-verify-note'
+                            }
+                          >
+                            {VERIFICATION_LABELS[question.verificationStatus]}
+                          </span>
                         </>
                       )}
                     </div>
-                    <div className="ln-q-card__meta">
-                      <span>
-                        <Clock
-                          size={12}
-                          style={{ verticalAlign: '-2px', marginRight: '3px' }}
-                          aria-hidden="true"
-                        />
-                        Lưu ngày {formatDateVi(new Date(rec.createdAt))}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span className="ln-mono">{rec.questionId}</span>
-                    </div>
-                  </div>
 
-                  {/* Chapter / Topic */}
-                  <div className="ln-q-card__context">
-                    <strong>{buildChapterLabel(chapter, rec.chapterId)}</strong>
-                    {topic && (
-                      <>
-                        <span aria-hidden="true">/</span>
-                        <span>{topic.title}</span>
-                      </>
-                    )}
+                    <div className="rv-card__meta-right">
+                      <Clock size={12} aria-hidden="true" />
+                      <span>Lưu ngày {formatDateVi(new Date(rec.createdAt))}</span>
+                    </div>
                   </div>
 
                   {question ? (
                     <>
-                      <div className="ln-q-card__stem">
-                        <MathText text={question.stem} />
+                      <div className="rv-card__stem rv-math-wrap">
+                        <MathText text={sanitizeStudentText(question.stem)} />
                       </div>
 
-                      {/* Optional Reveal Answer Panel (hidden by default to respect REG-015) */}
-                      {isRevealed && (
-                        question.verificationStatus === 'VERIFIED' ? (
+                      {isRevealed &&
+                        (question.verificationStatus === 'VERIFIED' ? (
                           <div className="ln-option-box ln-option-box--correct">
                             <span className="ln-option-box__title">
                               <CheckCircle2 size={14} aria-hidden="true" />
-                              <span>Đáp án đúng (Đã xác minh)</span>
+                              <span>Đáp án đúng</span>
                             </span>
                             <ul className="ln-option-list">
                               {correctOptions.map((opt) => (
                                 <li key={opt.id} className="ln-option-item">
-                                  <span className="ln-option-letter">
-                                    {opt.label}
-                                  </span>
-                                  <span>
-                                    <MathText text={opt.text} inline />
+                                  <span className="ln-option-letter">{opt.label}</span>
+                                  <span className="rv-math-wrap">
+                                    <MathText text={sanitizeStudentText(opt.text)} inline />
                                   </span>
                                 </li>
                               ))}
@@ -683,16 +725,14 @@ export function BookmarksPage({
                           <div className="ln-option-box ln-option-box--provisional">
                             <span className="ln-option-box__title">
                               <CircleAlert size={14} aria-hidden="true" />
-                              <span>Đáp án tạm tính (Tham khảo)</span>
+                              <span>Đáp án tạm thời (tham khảo)</span>
                             </span>
                             <ul className="ln-option-list">
                               {correctOptions.map((opt) => (
                                 <li key={opt.id} className="ln-option-item">
-                                  <span className="ln-option-letter">
-                                    {opt.label}
-                                  </span>
-                                  <span>
-                                    <MathText text={opt.text} inline />
+                                  <span className="ln-option-letter">{opt.label}</span>
+                                  <span className="rv-math-wrap">
+                                    <MathText text={sanitizeStudentText(opt.text)} inline />
                                   </span>
                                 </li>
                               ))}
@@ -705,38 +745,38 @@ export function BookmarksPage({
                               <span>Nguồn mâu thuẫn</span>
                             </span>
                             <span className="ln-muted">
-                              Mở câu hỏi để đối chiếu đầy đủ các nguồn đáp án bất đồng.
+                              Mở câu hỏi để đối chiếu đầy đủ các nguồn đáp án khác nhau.
                             </span>
                           </div>
                         ) : (
                           <div className="ln-option-box ln-option-box--unverified">
                             <span className="ln-option-box__title">
                               <CircleHelp size={14} aria-hidden="true" />
-                              <span>Chưa có đáp án xác minh</span>
+                              <span>Chưa xác minh</span>
                             </span>
                             <span className="ln-muted">
-                              Câu hỏi này chưa có key xác nhận đáng tin cậy.
+                              Chưa có đáp án xác nhận từ tài liệu chính thức.
                             </span>
                           </div>
-                        )
-                      )}
+                        ))}
 
-                      {/* Source Links */}
                       {question.sourceRefs.length > 0 && (
                         <div className="ln-q-card__sources">
                           {question.sourceRefs.map((ref, idx) => {
                             const mat = lookups.materialsById.get(ref.materialId);
                             const access = mat ? resolveMaterialAccess(mat) : null;
                             const label = mat
-                              ? normalizeNfc(mat.displayTitle)
-                              : ref.materialId;
+                              ? sanitizeStudentText(
+                                  stripSubjectPrefix(normalizeNfc(mat.displayTitle), subjectId),
+                                )
+                              : 'Tài liệu gốc';
                             const href = routes.subjectMaterial(
                               subjectId,
                               ref.materialId,
                               {
                                 page: ref.pdfPage,
                                 returnTo: currentReturnTo,
-                                returnLabel: 'Đánh dấu',
+                                returnLabel: 'Đã lưu',
                               },
                             );
                             return (
@@ -751,7 +791,7 @@ export function BookmarksPage({
                                 section={ref.section}
                                 to={href}
                                 returnTo={currentReturnTo}
-                                returnLabel="Đánh dấu"
+                                returnLabel="Đã lưu"
                                 unavailable={access ? !access.viewable : false}
                                 unavailableReason={access?.noteVi}
                               />
@@ -769,84 +809,110 @@ export function BookmarksPage({
                           aria-hidden="true"
                         />
                         <span>
-                          Câu hỏi <code>{rec.questionId}</code> không tồn tại trong gói dữ liệu
-                          hiện tại. Ghi chú của bạn vẫn được giữ nguyên bên dưới.
+                          Câu hỏi này không còn trong gói dữ liệu hiện tại. Ghi chú cá nhân của bạn
+                          vẫn được giữ lại bên dưới.
                         </span>
                       </div>
                     </div>
                   )}
 
-                  {/* Optional Personal Note Editor */}
-                  <div className="ln-note-editor">
-                    <div className="ln-note-editor__head">
-                      <label
-                        htmlFor={`bookmark-note-${rec.id}`}
-                        className="ln-label"
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
-                      >
-                        <StickyNote size={13} aria-hidden="true" />
-                        <span>Ghi chú cá nhân</span>
-                      </label>
-                      <span
-                        className={`ln-save-status ${
-                          isDirty
-                            ? 'ln-save-status--dirty'
-                            : showSaved
-                              ? 'ln-save-status--saved'
-                              : ''
-                        }`}
-                      >
-                        {isSaving ? (
-                          'Đang lưu…'
-                        ) : isDirty ? (
-                          'Chưa lưu (tự lưu khi rời ô)'
-                        ) : showSaved ? (
-                          <>
-                            <Check size={12} aria-hidden="true" />
-                            <span>Đã lưu</span>
-                          </>
-                        ) : rec.note.trim().length > 0 ? (
-                          'Đã lưu trong IndexedDB'
-                        ) : (
-                          'Tùy chọn'
-                        )}
-                      </span>
-                    </div>
-                    <textarea
-                      id={`bookmark-note-${rec.id}`}
-                      className="ln-textarea"
-                      rows={2}
-                      value={draftNote}
-                      onChange={(e) => {
-                        const value = e.target.value;
-                        setNoteDrafts((prev) => ({ ...prev, [rec.id]: value }));
-                      }}
-                      onBlur={() => {
-                        void handleSaveNote(rec, false);
-                      }}
-                      placeholder="Thêm ghi chú gợi nhớ, lý do đánh dấu hoặc công thức cần xem lại…"
-                    />
-                    {isDirty && (
-                      <div className="ln-note-editor__foot">
-                        <span className="ln-muted">
-                          Nhấn ra ngoài ô nhập hoặc bấm Lưu ghi chú.
-                        </span>
+                  {/* Collapsed personal note disclosure */}
+                  <div className="rv-note">
+                    {isEditingNote ? (
+                      <div className="rv-note-editor-box">
+                        <div className="ln-note-editor__head">
+                          <label htmlFor={`bookmark-note-${rec.id}`} className="ln-label">
+                            Ghi chú cá nhân
+                          </label>
+                          {isSaving ? (
+                            <span className="ln-save-status">Đang lưu…</span>
+                          ) : isDirty ? (
+                            <span className="ln-save-status ln-save-status--dirty">Chưa lưu</span>
+                          ) : null}
+                        </div>
+                        <textarea
+                          id={`bookmark-note-${rec.id}`}
+                          className="ln-textarea"
+                          rows={2}
+                          value={draftNote}
+                          onChange={(e) => {
+                            const value = e.target.value;
+                            setNoteDrafts((prev) => ({ ...prev, [rec.id]: value }));
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Escape') {
+                              e.preventDefault();
+                              handleCancelNoteEditor(rec);
+                            } else if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+                              e.preventDefault();
+                              void handleSaveNote(rec, true);
+                            }
+                          }}
+                          placeholder="Thêm ghi chú gợi nhớ hoặc công thức cần xem lại…"
+                        />
+                        <div className="rv-note-editor-box__actions">
+                          <button
+                            type="button"
+                            className="ln-btn ln-btn--ghost ln-btn--sm"
+                            disabled={isSaving}
+                            onClick={() => handleCancelNoteEditor(rec)}
+                          >
+                            Hủy
+                          </button>
+                          <button
+                            type="button"
+                            className="ln-btn ln-btn--tint ln-btn--sm"
+                            disabled={isSaving}
+                            onClick={() => {
+                              void handleSaveNote(rec, true);
+                            }}
+                          >
+                            <Save size={13} aria-hidden="true" />
+                            <span>Lưu ghi chú</span>
+                          </button>
+                        </div>
+                      </div>
+                    ) : savedNote.length > 0 ? (
+                      <div className="rv-note-preview">
+                        <div className="rv-note-preview__body">
+                          <StickyNote
+                            size={14}
+                            className="rv-note-preview__icon"
+                            aria-hidden="true"
+                          />
+                          <p className="rv-note-preview__text">{rec.note}</p>
+                        </div>
                         <button
                           type="button"
-                          className="ln-btn ln-btn--tint ln-btn--sm"
-                          disabled={isSaving}
-                          onClick={() => {
-                            void handleSaveNote(rec, true);
-                          }}
+                          className="rv-note-toggle"
+                          aria-expanded={false}
+                          onClick={() => handleOpenNoteEditor(rec)}
                         >
-                          <Save size={13} aria-hidden="true" />
-                          <span>Lưu ghi chú</span>
+                          Sửa ghi chú
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="rv-note-editor-box__actions">
+                        {showSaved && (
+                          <span className="rv-note-saved">
+                            <Check size={12} aria-hidden="true" />
+                            <span>Đã lưu</span>
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          className="rv-note-toggle"
+                          aria-expanded={false}
+                          style={{ marginRight: showSaved ? undefined : 'auto' }}
+                          onClick={() => handleOpenNoteEditor(rec)}
+                        >
+                          <StickyNote size={13} aria-hidden="true" />
+                          <span>Thêm ghi chú</span>
                         </button>
                       </div>
                     )}
                   </div>
 
-                  {/* Quick Actions */}
                   <div className="ln-q-card__actions">
                     <div className="ln-q-card__actions-group">
                       {question && (
@@ -856,7 +922,7 @@ export function BookmarksPage({
                             className="ln-btn ln-btn--primary ln-btn--sm"
                           >
                             <ExternalLink size={13} aria-hidden="true" />
-                            <span>Mở câu hỏi</span>
+                            <span>Luyện câu này</span>
                           </Link>
                           <button
                             type="button"
@@ -877,7 +943,7 @@ export function BookmarksPage({
                             ) : (
                               <>
                                 <Eye size={13} aria-hidden="true" />
-                                <span>Xem nhanh đáp án</span>
+                                <span>Xem đáp án</span>
                               </>
                             )}
                           </button>
@@ -893,7 +959,7 @@ export function BookmarksPage({
                         }}
                       >
                         <BookmarkX size={14} aria-hidden="true" />
-                        <span>Bỏ đánh dấu</span>
+                        <span>Bỏ lưu</span>
                       </button>
                     </div>
                   </div>
@@ -901,8 +967,8 @@ export function BookmarksPage({
               );
             })}
           </div>
-        </>
-      )}
+        )}
+      </section>
     </div>
   );
 }

@@ -2,11 +2,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
   AlertCircle,
-  Columns2,
+  ChevronDown,
+  ChevronRight,
   FileSpreadsheet,
   Printer,
   RefreshCw,
-  Rows2,
   Search,
   Star,
   X,
@@ -17,11 +17,12 @@ import { EmptyState } from '@/components/EmptyState';
 import { FigureViewer } from '@/components/FigureViewer';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import { MathText } from '@/components/MathText';
+import { SectionTabs, type SectionTabItem } from '@/components/SectionTabs';
 import { SourceLinkChip } from '@/components/SourceLinkChip';
-import { SubjectBadge } from '@/components/SubjectBadge';
 import { resolveMaterialAccess } from '@/core/engine/packLoader';
 import {
   SUBJECT_REGISTRY,
+  type Chapter,
   type CheatSheetEntry,
   type CheatSheetEntryKind,
   type MaterialRecord,
@@ -29,13 +30,16 @@ import {
   type SubjectPack,
 } from '@/core/types';
 import { formatDateVi } from '@/core/utils/format';
-import { matchesVietnameseSearch } from '@/core/utils/vietnamese';
+import { sanitizeStudentText, stripSubjectPrefix } from '@/core/utils/studentText';
+import { matchesVietnameseSearch, normalizeSearchQuery } from '@/core/utils/vietnamese';
 import '@/features/study.css';
 
 export interface CheatSheetPageProps {
   subjectId?: SubjectId;
   pack?: SubjectPack;
 }
+
+const DEFAULT_EXPANDED_GROUPS = 2;
 
 const ENTRY_KIND_ORDER: readonly CheatSheetEntryKind[] = [
   'FORMULA',
@@ -50,49 +54,50 @@ const ENTRY_KIND_ORDER: readonly CheatSheetEntryKind[] = [
 
 const ENTRY_KIND_META: Record<
   CheatSheetEntryKind,
-  { label: string; tagClass: string; cardModifier: string }
+  { label: string; cardModifier: string }
 > = {
-  FORMULA: {
-    label: 'Công thức',
-    tagClass: 'study-tag study-tag--accent',
-    cardModifier: 'cheatsheet-card--formula',
-  },
-  TERM: {
-    label: 'Thuật ngữ',
-    tagClass: 'study-tag',
-    cardModifier: '',
-  },
-  DEFINITION: {
-    label: 'Định nghĩa',
-    tagClass: 'study-tag study-tag--info',
-    cardModifier: '',
-  },
-  COMPARISON: {
-    label: 'Bảng phân biệt',
-    tagClass: 'study-tag study-tag--info',
-    cardModifier: 'cheatsheet-card--comparison',
-  },
-  ALGORITHM: {
-    label: 'Quy trình thuật toán',
-    tagClass: 'study-tag study-tag--warning',
-    cardModifier: 'cheatsheet-card--algorithm',
-  },
-  TIP: {
-    label: 'Mẹo làm bài',
-    tagClass: 'study-tag study-tag--success',
-    cardModifier: 'cheatsheet-card--tip',
-  },
-  PITFALL: {
-    label: 'Lỗi dễ nhầm',
-    tagClass: 'study-tag study-tag--error',
-    cardModifier: 'cheatsheet-card--pitfall',
-  },
-  DIAGRAM: {
-    label: 'Sơ đồ',
-    tagClass: 'study-tag study-tag--accent',
-    cardModifier: '',
-  },
+  FORMULA: { label: 'Công thức', cardModifier: 'cheatsheet-card--formula' },
+  TERM: { label: 'Thuật ngữ', cardModifier: '' },
+  DEFINITION: { label: 'Định nghĩa', cardModifier: '' },
+  COMPARISON: { label: 'Bảng phân biệt', cardModifier: 'cheatsheet-card--comparison' },
+  ALGORITHM: { label: 'Quy trình', cardModifier: 'cheatsheet-card--algorithm' },
+  TIP: { label: 'Mẹo làm bài', cardModifier: 'cheatsheet-card--tip' },
+  PITFALL: { label: 'Lỗi dễ nhầm', cardModifier: 'cheatsheet-card--pitfall' },
+  DIAGRAM: { label: 'Sơ đồ', cardModifier: '' },
 };
+
+const CHAPTER_PREFIX_RE = /^(?:chương|chuong|ch|c)\s*\.?\s*(\d+)\s*(?:[.:—–-]\s*)?(.*)$/i;
+
+function cleanText(raw: string): string {
+  return sanitizeStudentText(raw)
+    .replace(/`([^`\n]+\.pdf)`/gi, '$1')
+    .replace(/([`*_$\])]) +([,.;:!?])/g, '$1$2');
+}
+
+function formatGroupHeading(
+  rawGroupTitle: string,
+  chapterMeta: Chapter | undefined,
+  subjectId: SubjectId,
+): string {
+  const cleaned = stripSubjectPrefix(cleanText(rawGroupTitle), subjectId).trim();
+  const prefixMatch = cleaned.match(CHAPTER_PREFIX_RE);
+  if (prefixMatch) {
+    const num = prefixMatch[1];
+    const rest = (prefixMatch[2] ?? '').trim();
+    return rest ? `Chương ${num} — ${rest}` : `Chương ${num}`;
+  }
+
+  if (!chapterMeta) return cleaned;
+
+  const normGroup = normalizeSearchQuery(cleaned.replace(/\([^)]*\)/g, ' '));
+  const normChapter = normalizeSearchQuery(
+    stripSubjectPrefix(chapterMeta.title, subjectId).replace(/\([^)]*\)/g, ' '),
+  );
+  if (normGroup === normChapter || normGroup.includes(normChapter)) {
+    return `Chương ${chapterMeta.order} — ${cleaned}`;
+  }
+  return cleaned;
+}
 
 function wrapDisplayLatex(latex: string): string {
   const trimmed = latex.trim();
@@ -152,19 +157,17 @@ export function CheatSheetPage({
 
   const [searchQuery, setSearchQuery] = useState('');
   const [chapterFilter, setChapterFilter] = useState('');
-  const [topicFilter, setTopicFilter] = useState('');
   const [selectedKinds, setSelectedKinds] = useState<CheatSheetEntryKind[]>([]);
   const [highYieldOnly, setHighYieldOnly] = useState(false);
-  const [columns, setColumns] = useState<1 | 2>(2);
+  const [groupOverrides, setGroupOverrides] = useState<Record<string, boolean>>({});
 
-  // Strict subject isolation: reset filters cleanly on subject switch
+  // Strict subject isolation: reset filters & accordion overrides on subject switch
   useEffect(() => {
     setSearchQuery('');
     setChapterFilter('');
-    setTopicFilter('');
     setSelectedKinds([]);
     setHighYieldOnly(false);
-    setColumns(2);
+    setGroupOverrides({});
   }, [subjectId]);
 
   const sortedChapters = useMemo(() => {
@@ -185,32 +188,10 @@ export function CheatSheetPage({
     return map;
   }, [sortedChapters]);
 
-  const topicTitleById = useMemo(() => {
-    const map = new Map<string, string>();
-    for (const ch of sortedChapters) {
-      for (const t of ch.topics) {
-        map.set(t.id, t.title);
-      }
-    }
-    return map;
-  }, [sortedChapters]);
-
   const chapterMetaById = useMemo(
     () => new Map(sortedChapters.map((ch) => [ch.id, ch])),
     [sortedChapters],
   );
-
-  const availableTopics = useMemo(() => {
-    const sourceChapters = chapterFilter
-      ? sortedChapters.filter((ch) => ch.id === chapterFilter)
-      : sortedChapters;
-    return sourceChapters.flatMap((ch) =>
-      ch.topics
-        .slice()
-        .sort((a, b) => a.order - b.order)
-        .map((t) => ({ id: t.id, title: t.title, chapterOrder: ch.order })),
-    );
-  }, [chapterFilter, sortedChapters]);
 
   const materialMap = useMemo(() => {
     const map = new Map<string, MaterialRecord>();
@@ -226,7 +207,6 @@ export function CheatSheetPage({
     return pack.cheatsheets.filter((cs) => cs.subjectId === subjectId);
   }, [pack, subjectId]);
 
-  // Flatten all groups with resolved chapterId for filtering & kind counts
   const normalizedGroups = useMemo(() => {
     const chOrder = new Map(sortedChapters.map((c) => [c.id, c.order]));
     return subjectSheets
@@ -249,7 +229,6 @@ export function CheatSheetPage({
               chapterOrder: resolvedChapterId
                 ? (chOrder.get(resolvedChapterId) ?? Number.MAX_SAFE_INTEGER)
                 : Number.MAX_SAFE_INTEGER,
-              topicId: group.topicId,
               entries: group.entries,
             };
           }),
@@ -266,7 +245,7 @@ export function CheatSheetPage({
     [normalizedGroups],
   );
 
-  // Live entry-kind counts respecting search, chapter, topic, and high-yield filters
+  // Live entry-kind counts respecting search, chapter, and high-yield filters
   const kindCounts = useMemo(() => {
     const counts: Record<CheatSheetEntryKind, number> = {
       FORMULA: 0,
@@ -281,27 +260,31 @@ export function CheatSheetPage({
     const q = searchQuery.trim();
     for (const g of normalizedGroups) {
       if (chapterFilter && g.chapterId !== chapterFilter) continue;
-      if (topicFilter && g.topicId !== topicFilter) continue;
       for (const entry of g.entries) {
         if (highYieldOnly && !entry.highYield) continue;
-        if (q && !matchesVietnameseSearch(buildEntrySearchHaystack(entry, g.groupTitle, g.sheetTitle), q)) {
+        if (
+          q &&
+          !matchesVietnameseSearch(buildEntrySearchHaystack(entry, g.groupTitle, g.sheetTitle), q)
+        ) {
           continue;
         }
         counts[entry.kind] += 1;
       }
     }
     return counts;
-  }, [chapterFilter, highYieldOnly, normalizedGroups, searchQuery, topicFilter]);
+  }, [chapterFilter, highYieldOnly, normalizedGroups, searchQuery]);
+
+  // Hide any entry-type chip with count === 0
+  const visibleKinds = useMemo(
+    () => ENTRY_KIND_ORDER.filter((kind) => kindCounts[kind] > 0),
+    [kindCounts],
+  );
 
   const filteredGroups = useMemo(() => {
     const q = searchQuery.trim();
     const kindSet = selectedKinds.length > 0 ? new Set(selectedKinds) : null;
     return normalizedGroups
-      .filter((g) => {
-        if (chapterFilter && g.chapterId !== chapterFilter) return false;
-        if (topicFilter && g.topicId !== topicFilter) return false;
-        return true;
-      })
+      .filter((g) => (!chapterFilter ? true : g.chapterId === chapterFilter))
       .map((g) => ({
         ...g,
         entries: g.entries.filter((entry) => {
@@ -320,12 +303,50 @@ export function CheatSheetPage({
         }),
       }))
       .filter((g) => g.entries.length > 0);
-  }, [chapterFilter, highYieldOnly, normalizedGroups, searchQuery, selectedKinds, topicFilter]);
+  }, [chapterFilter, highYieldOnly, normalizedGroups, searchQuery, selectedKinds]);
 
   const visibleEntriesCount = useMemo(
     () => filteredGroups.reduce((sum, g) => sum + g.entries.length, 0),
     [filteredGroups],
   );
+
+  const hasActiveFilter =
+    searchQuery.trim().length > 0 ||
+    chapterFilter.length > 0 ||
+    selectedKinds.length > 0 ||
+    highYieldOnly;
+
+  const forceExpandAll = hasActiveFilter;
+
+  const isGroupExpanded = useCallback(
+    (key: string, index: number) => {
+      if (forceExpandAll) return true;
+      const override = groupOverrides[key];
+      if (override !== undefined) return override;
+      return index < DEFAULT_EXPANDED_GROUPS;
+    },
+    [forceExpandAll, groupOverrides],
+  );
+
+  const allGroupsExpanded =
+    filteredGroups.length > 0 &&
+    filteredGroups.every((group, index) => isGroupExpanded(group.key, index));
+
+  const toggleGroup = useCallback((key: string, currentlyExpanded: boolean) => {
+    setGroupOverrides((prev) => ({
+      ...prev,
+      [key]: !currentlyExpanded,
+    }));
+  }, []);
+
+  const handleToggleAllGroups = useCallback(() => {
+    const nextExpanded = !allGroupsExpanded;
+    const next: Record<string, boolean> = {};
+    for (const group of filteredGroups) {
+      next[group.key] = nextExpanded;
+    }
+    setGroupOverrides(next);
+  }, [allGroupsExpanded, filteredGroups]);
 
   const toggleKind = useCallback((kind: CheatSheetEntryKind) => {
     setSelectedKinds((prev) =>
@@ -333,15 +354,9 @@ export function CheatSheetPage({
     );
   }, []);
 
-  const handleChapterChange = useCallback((nextChapter: string) => {
-    setChapterFilter(nextChapter);
-    setTopicFilter('');
-  }, []);
-
   const handleResetFilters = useCallback(() => {
     setSearchQuery('');
     setChapterFilter('');
-    setTopicFilter('');
     setSelectedKinds([]);
     setHighYieldOnly(false);
   }, []);
@@ -352,12 +367,30 @@ export function CheatSheetPage({
     }
   }, []);
 
-  const hasActiveFilter =
-    searchQuery.trim().length > 0 ||
-    chapterFilter.length > 0 ||
-    topicFilter.length > 0 ||
-    selectedKinds.length > 0 ||
-    highYieldOnly;
+  const sectionTabs = useMemo<SectionTabItem[]>(() => {
+    if (!subjectId) return [];
+    return [
+      {
+        id: 'knowledge',
+        label: 'Bài học',
+        to: routes.subjectKnowledge(subjectId),
+        active: false,
+      },
+      {
+        id: 'cheatsheet',
+        label: 'Tóm tắt in',
+        to: routes.subjectCheatsheet(subjectId),
+        active: true,
+      },
+      {
+        id: 'library',
+        label: 'Học liệu',
+        to: routes.subjectLibrary(subjectId),
+        active: false,
+        mobileOnly: true,
+      },
+    ];
+  }, [subjectId]);
 
   const currentReturnTo = `${location.pathname}${location.search}`;
 
@@ -383,7 +416,8 @@ export function CheatSheetPage({
   if (loading) {
     return (
       <div className="study-page study-page--wide" aria-busy="true">
-        <LoadingSkeleton variant="card" lines={3} label={`Đang tải Cheat Sheet ${meta.courseCode}…`} />
+        <SectionTabs items={sectionTabs} ariaLabel="Học kiến thức" />
+        <LoadingSkeleton variant="card" lines={2} label={`Đang tải tóm tắt nhanh ${meta.courseCode}…`} />
         <div className="cheatsheet-grid cheatsheet-grid--2">
           <LoadingSkeleton variant="card" lines={4} />
           <LoadingSkeleton variant="card" lines={4} />
@@ -395,9 +429,10 @@ export function CheatSheetPage({
   if (error || !pack) {
     return (
       <div className="study-page">
+        <SectionTabs items={sectionTabs} ariaLabel="Học kiến thức" />
         <EmptyState
           icon={<AlertCircle size={28} />}
-          title={`Không thể tải Cheat Sheet ${meta.courseCode}`}
+          title={`Không thể tải tóm tắt nhanh ${meta.courseCode}`}
           description={error ?? 'Dữ liệu học phần chưa sẵn sàng.'}
           action={
             <button
@@ -415,98 +450,69 @@ export function CheatSheetPage({
   }
 
   const activeChapterObj = chapterFilter ? chapterMetaById.get(chapterFilter) : undefined;
-  const activeTopicTitle = topicFilter ? topicTitleById.get(topicFilter) : undefined;
   const printDateStr = formatDateVi(new Date());
 
   return (
     <div className="study-page study-page--wide cheatsheet-page" data-testid="cheatsheet-page">
+      <SectionTabs items={sectionTabs} ariaLabel="Học kiến thức" />
+
       {/* Print-only Compact Academic A4 Header */}
       <div className="cheatsheet-print-header">
         <div>
-          <h1>
-            {meta.courseCode} — Cheat Sheet Ôn thi Cuối kỳ
-          </h1>
-          <div style={{ fontSize: '8.5pt' }}>
+          <p className="cheatsheet-print-header__title">
+            {meta.courseCode} — Tóm tắt nhanh ôn thi cuối kỳ
+          </p>
+          <p className="cheatsheet-print-header__sub">
             {meta.nameVi} ({meta.nameEn})
-          </div>
+          </p>
         </div>
         <div className="cheatsheet-print-header__meta">
           <div>
             In ngày: {printDateStr} · {visibleEntriesCount} mục
           </div>
-          {activeChapterObj && <div>Chương {activeChapterObj.order}: {activeChapterObj.title}</div>}
-          {activeTopicTitle && <div>Chủ đề: {activeTopicTitle}</div>}
-          {highYieldOnly && <div>Lọc: Chỉ mục trọng tâm</div>}
+          {activeChapterObj && (
+            <div>
+              Chương {activeChapterObj.order}: {stripSubjectPrefix(activeChapterObj.title, subjectId)}
+            </div>
+          )}
+          {highYieldOnly && <div>Chỉ mục trọng tâm</div>}
         </div>
       </div>
 
       {/* Screen Header */}
-      <header className="study-page-header no-print">
-        <div className="study-page-header__row">
-          <div className="study-page-header__title-group">
-            <div className="study-pills">
-              <SubjectBadge subjectId={subjectId} variant="short" size="sm" active />
-              <span className="study-tag study-tabular">
-                <FileSpreadsheet size={12} aria-hidden="true" />
-                {totalEntriesCount} mục tóm tắt
-              </span>
-            </div>
-            <h1>Cheat Sheet ôn tập &amp; in ấn</h1>
-            <p className="study-section-subtitle">
-              Tổng hợp mật độ cao công thức KaTeX, thuật ngữ, bảng phân biệt, quy trình thuật toán,
-              mẹo làm bài và lỗi dễ nhầm. Hỗ trợ in A4 sạch sẽ.
-            </p>
+      <header className="study-compact-header no-print">
+        <div className="study-compact-header__row">
+          <div className="cheatsheet-title-wrap">
+            <h1 className="study-compact-header__title">Tóm tắt nhanh</h1>
+            <span className="study-compact-header__meta study-tabular">
+              {totalEntriesCount} mục
+            </span>
           </div>
 
-          <div className="study-page-header__actions">
-            <div className="study-segmented" role="group" aria-label="Bố cục số cột">
-              <button
-                type="button"
-                className="study-segmented__btn"
-                aria-pressed={columns === 2}
-                onClick={() => setColumns(2)}
-                title="Hiển thị 2 cột trên màn hình rộng và khi in A4"
-              >
-                <Columns2 size={14} aria-hidden="true" />
-                2 cột
-              </button>
-              <button
-                type="button"
-                className="study-segmented__btn"
-                aria-pressed={columns === 1}
-                onClick={() => setColumns(1)}
-                title="Hiển thị 1 cột rộng"
-              >
-                <Rows2 size={14} aria-hidden="true" />
-                1 cột
-              </button>
-            </div>
-
-            <button
-              type="button"
-              className="study-btn study-btn--primary"
-              onClick={handlePrint}
-            >
-              <Printer size={15} aria-hidden="true" />
-              In / Xuất PDF
-            </button>
-          </div>
+          <button
+            type="button"
+            className="study-btn study-btn--primary"
+            onClick={handlePrint}
+          >
+            <Printer size={15} aria-hidden="true" />
+            In / Xuất PDF
+          </button>
         </div>
       </header>
 
-      {/* Search & Multi-Facet Filter Toolbar (hidden when printing) */}
-      <section className="study-filter-bar no-print" aria-label="Bộ lọc Cheat Sheet">
-        <div className="study-filter-bar__row">
+      {/* Compact Filter Toolbar */}
+      <section className="cheatsheet-toolbar no-print" aria-label="Lọc tóm tắt nhanh">
+        <div className="study-toolbar">
           <div className="study-search-box">
             <Search size={16} className="study-search-box__icon" aria-hidden="true" />
             <label className="sr-only" htmlFor={`cheatsheet-search-${subjectId}`}>
-              Tìm nhanh trong Cheat Sheet
+              Tìm công thức, định nghĩa hoặc thuật ngữ
             </label>
             <input
               id={`cheatsheet-search-${subjectId}`}
               type="search"
               className="study-search-box__input"
-              placeholder="Tìm công thức, định nghĩa, thuật ngữ, mẹo làm bài (không cần dấu)…"
+              placeholder="Tìm công thức, định nghĩa, thuật ngữ…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -514,7 +520,7 @@ export function CheatSheetPage({
               <button
                 type="button"
                 className="study-search-box__clear"
-                aria-label="Xóa từ khóa"
+                aria-label="Xóa từ khóa tìm kiếm"
                 onClick={() => setSearchQuery('')}
               >
                 <X size={15} aria-hidden="true" />
@@ -524,28 +530,14 @@ export function CheatSheetPage({
 
           <select
             aria-label="Lọc theo chương"
-            className="study-select"
+            className="study-select cheatsheet-chapter-select"
             value={chapterFilter}
-            onChange={(e) => handleChapterChange(e.target.value)}
+            onChange={(e) => setChapterFilter(e.target.value)}
           >
-            <option value="">Tất cả chương ({sortedChapters.length})</option>
+            <option value="">Tất cả chương</option>
             {sortedChapters.map((ch) => (
               <option key={ch.id} value={ch.id}>
-                Chương {ch.order}: {ch.title}
-              </option>
-            ))}
-          </select>
-
-          <select
-            aria-label="Lọc theo chủ đề"
-            className="study-select"
-            value={topicFilter}
-            onChange={(e) => setTopicFilter(e.target.value)}
-          >
-            <option value="">Tất cả chủ đề ({availableTopics.length})</option>
-            {availableTopics.map((t) => (
-              <option key={t.id} value={t.id}>
-                Ch.{t.chapterOrder} · {t.title}
+                Chương {ch.order}: {stripSubjectPrefix(ch.title, subjectId)}
               </option>
             ))}
           </select>
@@ -557,66 +549,80 @@ export function CheatSheetPage({
             onClick={() => setHighYieldOnly((prev) => !prev)}
           >
             <Star size={12} aria-hidden="true" />
-            Chỉ mục trọng tâm
+            Trọng tâm
           </button>
         </div>
 
-        {/* 8 Entry Kind Filter Pills */}
-        <div className="study-pills" role="group" aria-label="Lọc theo loại mục tóm tắt">
-          <button
-            type="button"
-            className={`study-pill${selectedKinds.length === 0 ? ' study-pill--active' : ''}`}
-            aria-pressed={selectedKinds.length === 0}
-            onClick={() => setSelectedKinds([])}
-          >
-            Tất cả loại
-          </button>
-          {ENTRY_KIND_ORDER.map((kind) => {
-            const active = selectedKinds.includes(kind);
-            return (
-              <button
-                key={kind}
-                type="button"
-                className={`study-pill${active ? ' study-pill--active' : ''}`}
-                aria-pressed={active}
-                onClick={() => toggleKind(kind)}
-              >
-                {ENTRY_KIND_META[kind].label}
-                <span className="study-pill__count">{kindCounts[kind]}</span>
-              </button>
-            );
-          })}
-        </div>
+        {(visibleKinds.length > 1 || hasActiveFilter || (!forceExpandAll && filteredGroups.length > DEFAULT_EXPANDED_GROUPS)) && (
+          <div className="cheatsheet-toolbar__sub">
+            {visibleKinds.length > 1 ? (
+              <div className="study-pills" role="group" aria-label="Lọc theo loại mục">
+                <button
+                  type="button"
+                  className={`study-pill${selectedKinds.length === 0 ? ' study-pill--active' : ''}`}
+                  aria-pressed={selectedKinds.length === 0}
+                  onClick={() => setSelectedKinds([])}
+                >
+                  Tất cả
+                </button>
+                {visibleKinds.map((kind) => {
+                  const active = selectedKinds.includes(kind);
+                  return (
+                    <button
+                      key={kind}
+                      type="button"
+                      className={`study-pill${active ? ' study-pill--active' : ''}`}
+                      aria-pressed={active}
+                      onClick={() => toggleKind(kind)}
+                    >
+                      {ENTRY_KIND_META[kind].label}
+                      <span className="study-pill__count">{kindCounts[kind]}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <span />
+            )}
 
-        <div
-          className="study-filter-bar__row"
-          style={{ justifyContent: 'space-between', fontSize: 'var(--text-xs)' }}
-        >
-          <span className="study-tabular" style={{ color: 'var(--text-secondary)' }}>
-            Đang hiển thị <strong>{visibleEntriesCount}</strong> / {totalEntriesCount} mục (khi in
-            sẽ xuất đúng các mục đang lọc).
-          </span>
-          {hasActiveFilter && (
-            <button
-              type="button"
-              className="study-btn study-btn--sm study-btn--tint"
-              onClick={handleResetFilters}
-            >
-              Xóa bộ lọc
-            </button>
-          )}
-        </div>
+            <div className="cheatsheet-toolbar__actions">
+              {hasActiveFilter && (
+                <>
+                  <span className="study-compact-header__meta study-tabular">
+                    {visibleEntriesCount}/{totalEntriesCount} mục
+                  </span>
+                  <button
+                    type="button"
+                    className="study-quiet-action"
+                    onClick={handleResetFilters}
+                  >
+                    Xóa bộ lọc
+                  </button>
+                </>
+              )}
+              {!forceExpandAll && filteredGroups.length > DEFAULT_EXPANDED_GROUPS && (
+                <button
+                  type="button"
+                  className="study-quiet-action"
+                  onClick={handleToggleAllGroups}
+                >
+                  {allGroupsExpanded ? 'Thu gọn chương' : 'Mở tất cả chương'}
+                </button>
+              )}
+            </div>
+          </div>
+        )}
       </section>
 
-      {/* Cheat Sheet Groups & High-Density Cards */}
+      {/* Collapsible Chapter/Topic Groups (collapsed groups stay mounted for @media print) */}
       {filteredGroups.length === 0 ? (
         <EmptyState
-          icon={<FileSpreadsheet size={28} />}
-          title="Không có mục Cheat Sheet nào khớp bộ lọc"
+          icon={<FileSpreadsheet size={26} />}
+          title="Không có mục tóm tắt phù hợp"
           description={
             hasActiveFilter
-              ? 'Thử bỏ bớt điều kiện lọc hoặc tìm bằng từ khóa khác.'
-              : 'Học phần này chưa có mục Cheat Sheet nào.'
+              ? 'Thử bỏ bớt điều kiện lọc hoặc đổi từ khóa tìm kiếm.'
+              : 'Học phần này chưa có nội dung tóm tắt nhanh.'
           }
           action={
             hasActiveFilter ? (
@@ -625,218 +631,201 @@ export function CheatSheetPage({
                 className="study-btn study-btn--primary"
                 onClick={handleResetFilters}
               >
-                Hiển thị tất cả mục
+                Hiển thị tất cả
               </button>
             ) : undefined
           }
         />
       ) : (
-        filteredGroups.map((group) => {
-          const chMeta = group.chapterId ? chapterMetaById.get(group.chapterId) : undefined;
-          return (
-            <section
-              key={group.key}
-              className="cheatsheet-group"
-              aria-labelledby={`cs-group-${group.key}`}
-            >
-              <div className="cheatsheet-group-heading">
-                <div className="min-w-0">
-                  {chMeta && (
-                    <span className="study-eyebrow" style={{ display: 'block' }}>
-                      Chương {chMeta.order} · {chMeta.title}
+        <div className="cheatsheet-groups">
+          {filteredGroups.map((group, groupIndex) => {
+            const chMeta = group.chapterId ? chapterMetaById.get(group.chapterId) : undefined;
+            const headingText = formatGroupHeading(group.groupTitle, chMeta, subjectId);
+            const isExpanded = isGroupExpanded(group.key, groupIndex);
+            const headingId = `cs-group-${group.key}`;
+            const bodyId = `cs-group-body-${group.key}`;
+
+            return (
+              <section key={group.key} className="cheatsheet-group" aria-labelledby={headingId}>
+                <h2 id={headingId} className="cheatsheet-group-heading">
+                  <button
+                    type="button"
+                    className="cheatsheet-group__toggle print-keep"
+                    aria-expanded={isExpanded}
+                    aria-controls={bodyId}
+                    onClick={() => toggleGroup(group.key, isExpanded)}
+                  >
+                    <span className="cheatsheet-group__toggle-lead">
+                      <span className="cheatsheet-group__chevron no-print" aria-hidden="true">
+                        {isExpanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+                      </span>
+                      <span className="cheatsheet-group__title prose-safe">{headingText}</span>
                     </span>
-                  )}
-                  <h2 id={`cs-group-${group.key}`} className="study-section-title">
-                    {group.groupTitle}
-                  </h2>
-                </div>
-                <span className="study-tag study-tabular no-print">
-                  {group.entries.length} mục
-                </span>
-              </div>
+                    <span className="cheatsheet-group__count study-tabular no-print">
+                      {group.entries.length} mục
+                    </span>
+                  </button>
+                </h2>
 
-              <div
-                className={`cheatsheet-grid${columns === 2 ? ' cheatsheet-grid--2' : ''}`}
-              >
-                {group.entries.map((entry) => {
-                  const kMeta = ENTRY_KIND_META[entry.kind];
-                  const srcMat = entry.sourceRef
-                    ? materialMap.get(entry.sourceRef.materialId)
-                    : undefined;
-                  const srcAccess = srcMat ? resolveMaterialAccess(srcMat) : null;
+                <div
+                  id={bodyId}
+                  className={`cheatsheet-group__body${isExpanded ? '' : ' is-collapsed'}`}
+                >
+                  <div className="cheatsheet-grid cheatsheet-grid--2">
+                    {group.entries.map((entry) => {
+                      const kMeta = ENTRY_KIND_META[entry.kind];
+                      const srcMat = entry.sourceRef
+                        ? materialMap.get(entry.sourceRef.materialId)
+                        : undefined;
+                      const srcAccess = srcMat ? resolveMaterialAccess(srcMat) : null;
 
-                  const figMat = entry.figureRef?.sourceRef
-                    ? materialMap.get(entry.figureRef.sourceRef.materialId)
-                    : undefined;
-                  const figSourceHref = entry.figureRef?.sourceRef
-                    ? routes.subjectMaterial(subjectId, entry.figureRef.sourceRef.materialId, {
-                        page: entry.figureRef.sourceRef.pdfPage,
-                        returnTo: currentReturnTo,
-                        returnLabel: `Cheat Sheet ${meta.courseCode}`,
-                      })
-                    : undefined;
+                      const figMat = entry.figureRef?.sourceRef
+                        ? materialMap.get(entry.figureRef.sourceRef.materialId)
+                        : undefined;
+                      const figRawTitle =
+                        figMat?.displayTitle ?? entry.figureRef?.sourceRef?.materialId ?? '';
+                      const figSourceHref = entry.figureRef?.sourceRef
+                        ? routes.subjectMaterial(subjectId, entry.figureRef.sourceRef.materialId, {
+                            page: entry.figureRef.sourceRef.pdfPage,
+                            returnTo: currentReturnTo,
+                            returnLabel: `Tóm tắt ${meta.courseCode}`,
+                          })
+                        : undefined;
 
-                  return (
-                    <article
-                      key={entry.id}
-                      className={`cheatsheet-card cheat-card ${kMeta.cardModifier}`.trim()}
-                    >
-                      <div className="cheatsheet-card__head">
-                        <h3 className="cheatsheet-card__title prose-safe">{entry.title}</h3>
-                        <div className="study-pills" style={{ flexShrink: 0, gap: '0.25rem' }}>
-                          {entry.highYield && (
+                      return (
+                        <article
+                          key={entry.id}
+                          className={`cheatsheet-card cheat-card ${kMeta.cardModifier}`.trim()}
+                        >
+                          <div className="cheatsheet-card__head">
                             <span
-                              className="study-tag study-tag--warning"
-                              title="Kiến thức trọng tâm hay gặp trong đề cuối kỳ"
+                              className={`cheatsheet-card__kicker${entry.highYield ? ' is-high-yield' : ''}`}
                             >
-                              <Star size={10} aria-hidden="true" />
-                              Trọng tâm
+                              {entry.highYield ? `Trọng tâm · ${kMeta.label}` : kMeta.label}
                             </span>
-                          )}
-                          <span className={kMeta.tagClass}>{kMeta.label}</span>
-                        </div>
-                      </div>
+                            <h3 className="cheatsheet-card__title prose-safe">
+                              {cleanText(entry.title)}
+                            </h3>
+                          </div>
 
-                      <div
-                        className="prose-safe"
-                        style={{ fontSize: 'var(--text-sm)', lineHeight: 1.58 }}
-                      >
-                        <MathText text={entry.body} />
-                      </div>
-
-                      {entry.latex && (
-                        <div className="cheatsheet-card__formula math-scroll">
-                          <MathText text={wrapDisplayLatex(entry.latex)} />
-                        </div>
-                      )}
-
-                      {entry.tableData && (
-                        <div className="table-scroll">
-                          <table>
-                            {entry.tableData.caption && (
-                              <caption
-                                style={{
-                                  captionSide: 'bottom',
-                                  fontSize: 'var(--text-xs)',
-                                  color: 'var(--text-muted)',
-                                  padding: 'var(--space-1)',
-                                }}
-                              >
-                                {entry.tableData.caption}
-                              </caption>
-                            )}
-                            <thead>
-                              <tr>
-                                {entry.tableData.headers.map((header, hIdx) => (
-                                  <th key={hIdx} scope="col">
-                                    <MathText text={header} inline />
-                                  </th>
-                                ))}
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {entry.tableData.rows.map((row, rIdx) => (
-                                <tr key={rIdx}>
-                                  {row.map((cell, cIdx) => (
-                                    <td key={cIdx}>
-                                      {cell === null ? (
-                                        '—'
-                                      ) : (
-                                        <MathText text={String(cell)} inline />
-                                      )}
-                                    </td>
-                                  ))}
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        </div>
-                      )}
-
-                      {entry.codeBlock && (
-                        <figure style={{ margin: 0 }}>
-                          <pre className="cheatsheet-card__code">
-                            <code>{entry.codeBlock.code}</code>
-                          </pre>
-                          {entry.codeBlock.caption && (
-                            <figcaption
-                              style={{
-                                fontSize: 'var(--text-xs)',
-                                color: 'var(--text-muted)',
-                                marginTop: 4,
-                              }}
-                            >
-                              {entry.codeBlock.caption}
-                            </figcaption>
-                          )}
-                        </figure>
-                      )}
-
-                      {entry.figureRef && (
-                        <FigureViewer
-                          src={entry.figureRef.src}
-                          alt={entry.figureRef.alt}
-                          caption={entry.figureRef.caption}
-                          kind={entry.figureRef.kind}
-                          isDerivative={entry.figureRef.isDerivative}
-                          size="compact"
-                          sourceRef={
-                            entry.figureRef.sourceRef
-                              ? `${figMat?.displayTitle ?? entry.figureRef.sourceRef.materialId}${
-                                  entry.figureRef.sourceRef.pdfPage
-                                    ? ` · tr. ${entry.figureRef.sourceRef.pdfPage}`
-                                    : ''
-                                }`
-                              : undefined
-                          }
-                          onOpenSource={
-                            figSourceHref ? () => navigate(figSourceHref) : undefined
-                          }
-                        />
-                      )}
-
-                      {(entry.sourceRef || (entry.tags && entry.tags.length > 0)) && (
-                        <footer className="cheatsheet-card__footer">
-                          {entry.sourceRef ? (
-                            <SourceLinkChip
-                              subjectId={subjectId}
-                              materialId={entry.sourceRef.materialId}
-                              title={srcMat?.displayTitle ?? entry.sourceRef.materialId}
-                              page={entry.sourceRef.pdfPage}
-                              printedPage={entry.sourceRef.printedPage}
-                              section={entry.sourceRef.section}
-                              returnTo={currentReturnTo}
-                              returnLabel={`Cheat Sheet ${meta.courseCode}`}
-                              to={routes.subjectMaterial(subjectId, entry.sourceRef.materialId, {
-                                page: entry.sourceRef.pdfPage,
-                                returnTo: currentReturnTo,
-                                returnLabel: `Cheat Sheet ${meta.courseCode}`,
-                              })}
-                              unavailable={srcAccess ? !srcAccess.viewable : false}
-                              unavailableReason={srcAccess?.noteVi}
-                            />
-                          ) : (
-                            <span />
-                          )}
-
-                          {entry.tags && entry.tags.length > 0 && (
-                            <div className="study-pills no-print" style={{ gap: '0.25rem' }}>
-                              {entry.tags.slice(0, 3).map((tag) => (
-                                <span key={tag} className="study-tag">
-                                  #{tag}
-                                </span>
-                              ))}
+                          {entry.body && (
+                            <div className="cheatsheet-card__body prose-safe">
+                              <MathText text={cleanText(entry.body)} />
                             </div>
                           )}
-                        </footer>
-                      )}
-                    </article>
-                  );
-                })}
-              </div>
-            </section>
-          );
-        })
+
+                          {entry.latex && (
+                            <div className="cheatsheet-card__formula math-scroll">
+                              <MathText text={wrapDisplayLatex(entry.latex)} />
+                            </div>
+                          )}
+
+                          {entry.tableData && (
+                            <div className="table-scroll">
+                              <table>
+                                {entry.tableData.caption && (
+                                  <caption className="cheatsheet-table-caption">
+                                    {cleanText(entry.tableData.caption)}
+                                  </caption>
+                                )}
+                                <thead>
+                                  <tr>
+                                    {entry.tableData.headers.map((header, hIdx) => (
+                                      <th key={hIdx} scope="col">
+                                        <MathText text={cleanText(header)} inline />
+                                      </th>
+                                    ))}
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {entry.tableData.rows.map((row, rIdx) => (
+                                    <tr key={rIdx}>
+                                      {row.map((cell, cIdx) => (
+                                        <td key={cIdx}>
+                                          {cell === null ? (
+                                            '—'
+                                          ) : (
+                                            <MathText text={cleanText(String(cell))} inline />
+                                          )}
+                                        </td>
+                                      ))}
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                          )}
+
+                          {entry.codeBlock && (
+                            <figure className="cheatsheet-code-figure">
+                              <pre className="cheatsheet-card__code">
+                                <code>{entry.codeBlock.code}</code>
+                              </pre>
+                              {entry.codeBlock.caption && (
+                                <figcaption className="cheatsheet-code-caption">
+                                  {cleanText(entry.codeBlock.caption)}
+                                </figcaption>
+                              )}
+                            </figure>
+                          )}
+
+                          {entry.figureRef && (
+                            <FigureViewer
+                              src={entry.figureRef.src}
+                              alt={entry.figureRef.alt}
+                              caption={
+                                entry.figureRef.caption
+                                  ? cleanText(entry.figureRef.caption)
+                                  : undefined
+                              }
+                              kind={entry.figureRef.kind}
+                              isDerivative={entry.figureRef.isDerivative}
+                              size="compact"
+                              sourceRef={
+                                entry.figureRef.sourceRef
+                                  ? `${stripSubjectPrefix(figRawTitle, subjectId)}${
+                                      entry.figureRef.sourceRef.pdfPage
+                                        ? `, tr. ${entry.figureRef.sourceRef.pdfPage}`
+                                        : ''
+                                    }`
+                                  : undefined
+                              }
+                              onOpenSource={
+                                figSourceHref ? () => navigate(figSourceHref) : undefined
+                              }
+                            />
+                          )}
+
+                          {entry.sourceRef && (
+                            <footer className="cheatsheet-card__footer">
+                              <SourceLinkChip
+                                subjectId={subjectId}
+                                materialId={entry.sourceRef.materialId}
+                                title={srcMat?.displayTitle ?? entry.sourceRef.materialId}
+                                page={entry.sourceRef.pdfPage}
+                                printedPage={entry.sourceRef.printedPage}
+                                section={entry.sourceRef.section}
+                                returnTo={currentReturnTo}
+                                returnLabel={`Tóm tắt ${meta.courseCode}`}
+                                to={routes.subjectMaterial(subjectId, entry.sourceRef.materialId, {
+                                  page: entry.sourceRef.pdfPage,
+                                  returnTo: currentReturnTo,
+                                  returnLabel: `Tóm tắt ${meta.courseCode}`,
+                                })}
+                                unavailable={srcAccess ? !srcAccess.viewable : false}
+                                unavailableReason={srcAccess?.noteVi}
+                              />
+                            </footer>
+                          )}
+                        </article>
+                      );
+                    })}
+                  </div>
+                </div>
+              </section>
+            );
+          })}
+        </div>
       )}
     </div>
   );

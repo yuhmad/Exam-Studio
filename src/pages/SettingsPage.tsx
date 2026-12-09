@@ -8,20 +8,12 @@ import {
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
-  Calendar,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
   Copy,
   Download,
-  FileJson,
-  FileText,
-  Flag,
-  HardDrive,
-  Lock,
-  Palette,
   RefreshCw,
-  RotateCcw,
   Trash2,
   Upload,
   X,
@@ -29,7 +21,6 @@ import {
 import { useApp } from '@/app/AppContext';
 import { SUBJECT_IDS, routes } from '@/app/routes';
 import { ConfirmModal } from '@/components/ConfirmModal';
-import { SubjectBadge } from '@/components/SubjectBadge';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import {
   SUBJECT_REGISTRY,
@@ -44,6 +35,11 @@ import {
   formatRelativeDaysUntil,
 } from '@/core/utils/format';
 import {
+  STUDY_MINUTES_MAX,
+  STUDY_MINUTES_MIN,
+  STUDY_MINUTES_PRESETS,
+} from '@/core/utils/studentText';
+import {
   exportBackupJson,
   importBackup,
   inspectBackupFile,
@@ -54,27 +50,24 @@ import {
   countTotalLearningRecords,
   db,
   getCustomPdfUsage,
+  resetAllData,
   resetSubjectData,
 } from '@/storage/db';
 import './home-settings.css';
 
-/**
- * Hard 10 MiB limit checked BEFORE reading/parsing JSON backups
- * to mitigate Zod collection memory exhaustion (`GHSA-mrhx-c7xc-m3w5`).
- */
+/** Hard 10 MB upper bound verified before parsing user-selected backup files. */
 export const MAX_BACKUP_FILE_BYTES = 10 * 1024 * 1024;
+
+const RESET_ALL_CONFIRM_TEXT = 'XOA TAT CA';
 
 const FONT_SIZE_OPTIONS: ReadonlyArray<{
   readonly value: FontSizePreference;
   readonly label: string;
-  readonly sample: string;
 }> = [
-  { value: 'sm', label: 'Nhỏ', sample: '14.5px' },
-  { value: 'md', label: 'Mặc định', sample: '16px' },
-  { value: 'lg', label: 'Lớn', sample: '17.5px' },
+  { value: 'sm', label: 'Nhỏ' },
+  { value: 'md', label: 'Vừa' },
+  { value: 'lg', label: 'Lớn' },
 ];
-
-const MINUTE_PRESETS = [30, 60, 90, 120] as const;
 
 const ISSUE_CATEGORY_LABELS: Readonly<Record<IssueReportCategory, string>> = {
   WRONG_ANSWER: 'Sai đáp án',
@@ -87,11 +80,47 @@ const ISSUE_CATEGORY_LABELS: Readonly<Record<IssueReportCategory, string>> = {
 
 const ISSUE_STATUS_LABELS: Readonly<Record<IssueReportRecord['status'], string>> = {
   open: 'Đang mở',
-  exported: 'Đã xuất',
+  exported: 'Đã tải xuống',
   resolved: 'Đã xử lý',
 };
 
-function formatIssueReportsMarkdown(reports: readonly IssueReportRecord[]): string {
+function humanizeSystemText(raw: string): string {
+  return raw
+    .replace(/không phải JSON/gi, 'không đúng định dạng')
+    .replace(/IndexedDB/gi, 'bộ nhớ trình duyệt')
+    .replace(/tên miền\s*\(origin\)/gi, 'địa chỉ trang web')
+    .replace(/\borigin\b/gi, 'trang web')
+    .replace(/Cloudflare/gi, 'máy chủ bên ngoài')
+    .replace(/JSON\s*schema/gi, 'cấu trúc tệp')
+    .replace(/\bZod\b/g, 'định dạng')
+    .replace(/\bschemaVersion\b/g, 'phiên bản tệp')
+    .replace(/\bupdatedAt\b/g, 'thời điểm cập nhật')
+    .replace(/\bMiB\b/g, 'MB')
+    .replace(/\bKiB\b/g, 'KB')
+    .replace(/\bGiB\b/g, 'GB')
+    .replace(/binary\s+PDF/gi, 'tệp PDF')
+    .replace(/\bmetadata\b/gi, 'thông tin tệp')
+    .replace(/\blocalStorage\b/g, 'bộ nhớ trình duyệt')
+    .replace(/\bKaTeX\b/gi, 'công thức')
+    .replace(/\bPDF\.js\b/gi, 'trình đọc PDF')
+    .replace(/\bOCR\b/g, 'nhận dạng chữ');
+}
+
+function formatPdfMb(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) return '0 MB';
+  const mb = bytes / (1024 * 1024);
+  if (mb < 0.1) return '< 0.1 MB';
+  return `${mb >= 100 ? Math.round(mb) : mb.toFixed(1).replace(/\.0$/, '')} MB`;
+}
+
+function formatLocalIsoDate(date = new Date()): string {
+  const yyyy = date.getFullYear();
+  const mm = String(date.getMonth() + 1).padStart(2, '0');
+  const dd = String(date.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+function formatIssueReportsText(reports: readonly IssueReportRecord[]): string {
   const lines: string[] = [
     `# Báo lỗi câu hỏi — Exam Studio (${formatLocalIsoDate()})`,
     '',
@@ -126,7 +155,7 @@ async function copyTextSafe(text: string): Promise<boolean> {
       await navigator.clipboard.writeText(text);
       return true;
     } catch {
-      // Fallback below when clipboard API is blocked.
+      // Fallback below when clipboard access is blocked.
     }
   }
   if (typeof document === 'undefined') return false;
@@ -144,13 +173,6 @@ async function copyTextSafe(text: string): Promise<boolean> {
   } catch {
     return false;
   }
-}
-
-function formatLocalIsoDate(date = new Date()): string {
-  const yyyy = date.getFullYear();
-  const mm = String(date.getMonth() + 1).padStart(2, '0');
-  const dd = String(date.getDate()).padStart(2, '0');
-  return `${yyyy}-${mm}-${dd}`;
 }
 
 interface PdfUsageState {
@@ -190,7 +212,10 @@ export function SettingsPage() {
   } = useApp();
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const mountedRef = useRef(true);
+  const inspectSeqRef = useRef(0);
 
+  const [minuteDrafts, setMinuteDrafts] = useState<Partial<Record<SubjectId, string>>>({});
   const [recordCounts, setRecordCounts] = useState<Record<SubjectId, number>>({
     it3190: 0,
     it3180: 0,
@@ -215,11 +240,11 @@ export function SettingsPage() {
   const [importConfirmOpen, setImportConfirmOpen] = useState(false);
   const [importing, setImporting] = useState(false);
 
-  // Local PDFs clear modal
+  // Custom PDFs modal
   const [clearPdfsOpen, setClearPdfsOpen] = useState(false);
   const [clearingPdfs, setClearingPdfs] = useState(false);
 
-  // Issue reports (FP-028 / NEW-010)
+  // Issue reports
   const [issueReports, setIssueReports] = useState<IssueReportRecord[]>([]);
   const [issueSubjectFilter, setIssueSubjectFilter] = useState<'all' | SubjectId>('all');
   const [issuesExpanded, setIssuesExpanded] = useState(false);
@@ -227,10 +252,23 @@ export function SettingsPage() {
   const [clearIssuesOpen, setClearIssuesOpen] = useState(false);
   const [deletingIssues, setDeletingIssues] = useState(false);
 
-  // Per-subject reset modal
+  // Safe reset modals
   const [resetTarget, setResetTarget] = useState<SubjectId | null>(null);
   const [resetIncludePdfs, setResetIncludePdfs] = useState(false);
+  const [resetAllOpen, setResetAllOpen] = useState(false);
+  const [resetAllIncludePdfs, setResetAllIncludePdfs] = useState(false);
   const [resetting, setResetting] = useState(false);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    setMinuteDrafts({});
+  }, [dataVersion]);
 
   const loadStorageCounts = useCallback(async (isCancelled: () => boolean) => {
     try {
@@ -277,11 +315,36 @@ export function SettingsPage() {
     try {
       await Promise.all([
         refreshStorageHealth(),
-        loadStorageCounts(() => false),
+        loadStorageCounts(() => !mountedRef.current),
       ]);
     } finally {
-      setRefreshingQuota(false);
+      if (mountedRef.current) setRefreshingQuota(false);
     }
+  };
+
+  const handleMinuteChange = (subjectId: SubjectId, raw: string) => {
+    setMinuteDrafts((prev) => ({ ...prev, [subjectId]: raw }));
+    const parsed = Number.parseInt(raw, 10);
+    if (
+      Number.isFinite(parsed) &&
+      parsed >= STUDY_MINUTES_MIN &&
+      parsed <= STUDY_MINUTES_MAX
+    ) {
+      void setDailyMinutes(subjectId, parsed);
+    }
+  };
+
+  const handleMinuteBlur = (subjectId: SubjectId, raw: string) => {
+    const parsed = Number.parseInt(raw, 10);
+    const next = Number.isFinite(parsed)
+      ? Math.min(STUDY_MINUTES_MAX, Math.max(STUDY_MINUTES_MIN, parsed))
+      : 60;
+    setMinuteDrafts((prev) => {
+      const copy = { ...prev };
+      delete copy[subjectId];
+      return copy;
+    });
+    void setDailyMinutes(subjectId, next);
   };
 
   const handleExportBackup = async () => {
@@ -306,24 +369,29 @@ export function SettingsPage() {
 
       pushToast({
         tone: 'success',
-        title: 'Đã xuất tệp sao lưu JSON',
+        title: 'Đã tải xuống tệp sao lưu',
         description: `${filename} (${formatBytes(blob.size)})`,
       });
     } catch (err) {
       pushToast({
         tone: 'error',
-        title: 'Xuất sao lưu thất bại',
-        description: err instanceof Error ? err.message : 'Không thể đọc IndexedDB.',
+        title: 'Không thể tạo tệp sao lưu',
+        description:
+          err instanceof Error
+            ? humanizeSystemText(err.message)
+            : 'Không thể đọc dữ liệu trên trình duyệt.',
       });
     } finally {
-      setExporting(false);
+      if (mountedRef.current) setExporting(false);
     }
   };
 
   const clearImportSelection = () => {
+    inspectSeqRef.current += 1;
     setSelectedFileMeta(null);
     setFileSizeError(null);
     setInspection(null);
+    setInspecting(false);
     setImportConfirmOpen(false);
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
@@ -334,18 +402,19 @@ export function SettingsPage() {
     const file = event.target.files?.[0];
     if (!file) return;
 
+    const seq = ++inspectSeqRef.current;
     setFileSizeError(null);
     setInspection(null);
     setSelectedFileMeta({ name: file.name, size: file.size });
 
-    // Strict pre-parse size gate (<= 10 MiB) mitigating GHSA-mrhx-c7xc-m3w5
     if (file.size > MAX_BACKUP_FILE_BYTES) {
-      const msg = `Tệp "${file.name}" có dung lượng ${formatBytes(file.size)}, vượt quá giới hạn tối đa ${formatBytes(MAX_BACKUP_FILE_BYTES)}. Hệ thống từ chối đọc để bảo vệ bộ nhớ trình duyệt.`;
-      setFileSizeError(msg);
+      setFileSizeError(
+        `Tệp "${file.name}" nặng ${formatBytes(file.size)}, vượt giới hạn tối đa 10 MB nên không thể mở.`,
+      );
       pushToast({
         tone: 'error',
-        title: 'Tệp sao lưu quá lớn (> 10 MiB)',
-        description: 'Chỉ chấp nhận tệp JSON sao lưu từ Exam Studio tối đa 10 MiB.',
+        title: 'Tệp sao lưu quá lớn',
+        description: 'Vui lòng chọn tệp sao lưu từ Exam Studio tối đa 10 MB.',
       });
       return;
     }
@@ -353,24 +422,34 @@ export function SettingsPage() {
     setInspecting(true);
     try {
       const rawText = await file.text();
+      if (seq !== inspectSeqRef.current || !mountedRef.current) return;
+
       const utf8Bytes = new TextEncoder().encode(rawText).byteLength;
       if (utf8Bytes > MAX_BACKUP_FILE_BYTES) {
-        const msg = `Nội dung tệp (${formatBytes(utf8Bytes)}) vượt quá giới hạn 10 MiB và đã bị từ chối trước khi phân tích.`;
-        setFileSizeError(msg);
+        setFileSizeError(
+          `Nội dung tệp (${formatBytes(utf8Bytes)}) vượt giới hạn tối đa 10 MB.`,
+        );
         return;
       }
 
       const result = await inspectBackupFile(rawText);
+      if (seq !== inspectSeqRef.current || !mountedRef.current) return;
+
       setInspection(result);
       if (result.valid) {
         setImportMode(result.existingRecordsInScope > 0 ? 'merge' : 'replace');
       }
     } catch (err) {
+      if (seq !== inspectSeqRef.current || !mountedRef.current) return;
       setFileSizeError(
-        err instanceof Error ? err.message : 'Không thể đọc tệp sao lưu đã chọn.',
+        err instanceof Error
+          ? humanizeSystemText(err.message)
+          : 'Không thể đọc tệp sao lưu đã chọn.',
       );
     } finally {
-      setInspecting(false);
+      if (seq === inspectSeqRef.current && mountedRef.current) {
+        setInspecting(false);
+      }
     }
   };
 
@@ -379,36 +458,40 @@ export function SettingsPage() {
     setImporting(true);
     try {
       const result = await importBackup(inspection.payload, importMode);
-      // Immediately re-hydrate React context & stats without requiring reload (REG-014)
       await reloadSettings();
       bumpDataVersion();
       await Promise.all([
         refreshStorageHealth(),
-        loadStorageCounts(() => false),
+        loadStorageCounts(() => !mountedRef.current),
       ]);
 
-      const modeLabel = importMode === 'replace' ? 'ghi đè' : 'gộp thêm';
+      const modeLabel =
+        importMode === 'replace' ? 'thay thế toàn bộ' : 'gộp với dữ liệu hiện tại';
       const missingNote =
         result.missingCustomPdfs.length > 0
-          ? ` (${result.missingCustomPdfs.length} PDF cá nhân cần nạp lại thủ công trong Học liệu gốc).`
+          ? ` (${result.missingCustomPdfs.length} tệp PDF cá nhân cần thêm lại trong Học liệu).`
           : '';
 
       pushToast({
         tone: 'success',
-        title: `Đã nhập sao lưu (${modeLabel})`,
-        description: `Đã xử lý ${result.importedRecords} bản ghi học tập${missingNote}`,
+        title: `Đã khôi phục dữ liệu (${modeLabel})`,
+        description: `Đã cập nhật ${result.importedRecords} mục học tập${missingNote}`,
       });
-      clearImportSelection();
+      if (mountedRef.current) clearImportSelection();
     } catch (err) {
       pushToast({
         tone: 'error',
-        title: 'Nhập sao lưu thất bại',
+        title: 'Khôi phục thất bại',
         description:
-          err instanceof Error ? err.message : 'Dữ liệu hiện tại không bị thay đổi.',
+          err instanceof Error
+            ? humanizeSystemText(err.message)
+            : 'Dữ liệu hiện tại không bị thay đổi.',
       });
     } finally {
-      setImporting(false);
-      setImportConfirmOpen(false);
+      if (mountedRef.current) {
+        setImporting(false);
+        setImportConfirmOpen(false);
+      }
     }
   };
 
@@ -422,45 +505,50 @@ export function SettingsPage() {
       bumpDataVersion();
       await Promise.all([
         refreshStorageHealth(),
-        loadStorageCounts(() => false),
+        loadStorageCounts(() => !mountedRef.current),
       ]);
       pushToast({
         tone: 'success',
-        title: 'Đã xóa toàn bộ PDF cá nhân cục bộ',
+        title: 'Đã xóa toàn bộ PDF cá nhân',
         description: 'Tiến độ câu hỏi, bài học và thi thử vẫn được giữ nguyên.',
       });
     } catch (err) {
       pushToast({
         tone: 'error',
-        title: 'Không thể xóa PDF cá nhân',
-        description: err instanceof Error ? err.message : 'Lỗi IndexedDB.',
+        title: 'Không thể xóa tệp PDF cá nhân',
+        description:
+          err instanceof Error
+            ? humanizeSystemText(err.message)
+            : 'Không thể cập nhật dữ liệu trên trình duyệt.',
       });
     } finally {
-      setClearingPdfs(false);
-      setClearPdfsOpen(false);
+      if (mountedRef.current) {
+        setClearingPdfs(false);
+        setClearPdfsOpen(false);
+      }
     }
   };
 
-  const handleCopyIssuesMarkdown = async (targetReports: readonly IssueReportRecord[]) => {
+  const handleCopyIssues = async (targetReports: readonly IssueReportRecord[]) => {
     if (targetReports.length === 0) return;
-    const md = formatIssueReportsMarkdown(targetReports);
-    const copied = await copyTextSafe(md);
+    const text = formatIssueReportsText(targetReports);
+    const copied = await copyTextSafe(text);
     if (copied) {
       pushToast({
         tone: 'success',
-        title: `Đã sao chép ${targetReports.length} báo lỗi (Markdown)`,
-        description: 'Bạn có thể dán trực tiếp vào GitHub Issue hoặc ghi chú rà soát.',
+        title: `Đã sao chép ${targetReports.length} báo lỗi`,
+        description: 'Bạn có thể dán vào tin nhắn hoặc ghi chú để gửi góp ý.',
       });
     } else {
       pushToast({
         tone: 'warning',
-        title: 'Không thể truy cập clipboard',
-        description: 'Hãy dùng nút "Xuất JSON" để lưu danh sách báo lỗi.',
+        title: 'Không thể sao chép tự động',
+        description: 'Hãy dùng nút Tải xuống tệp để lưu danh sách báo lỗi.',
       });
     }
   };
 
-  const handleExportIssuesJson = async (targetReports: readonly IssueReportRecord[]) => {
+  const handleExportIssues = async (targetReports: readonly IssueReportRecord[]) => {
     if (targetReports.length === 0) return;
     try {
       const payload = {
@@ -492,19 +580,22 @@ export function SettingsPage() {
         await db.issueReports.bulkPut(
           toMark.map((r) => ({ ...r, status: 'exported' as const, updatedAt: now })),
         );
-        await loadStorageCounts(() => false);
+        await loadStorageCounts(() => !mountedRef.current);
       }
 
       pushToast({
         tone: 'success',
-        title: 'Đã xuất tệp báo lỗi JSON',
+        title: 'Đã tải xuống danh sách báo lỗi',
         description: `${filename} (${targetReports.length} mục)`,
       });
     } catch (err) {
       pushToast({
         tone: 'error',
-        title: 'Xuất báo lỗi thất bại',
-        description: err instanceof Error ? err.message : 'Lỗi IndexedDB.',
+        title: 'Không thể tải xuống báo lỗi',
+        description:
+          err instanceof Error
+            ? humanizeSystemText(err.message)
+            : 'Không thể đọc dữ liệu trên trình duyệt.',
       });
     }
   };
@@ -515,7 +606,7 @@ export function SettingsPage() {
     try {
       await db.issueReports.delete(deleteIssueTarget.reportId);
       bumpDataVersion();
-      await loadStorageCounts(() => false);
+      await loadStorageCounts(() => !mountedRef.current);
       pushToast({
         tone: 'info',
         title: 'Đã xóa 1 báo lỗi',
@@ -524,11 +615,16 @@ export function SettingsPage() {
       pushToast({
         tone: 'error',
         title: 'Không thể xóa báo lỗi',
-        description: err instanceof Error ? err.message : 'Lỗi IndexedDB.',
+        description:
+          err instanceof Error
+            ? humanizeSystemText(err.message)
+            : 'Không thể cập nhật dữ liệu trên trình duyệt.',
       });
     } finally {
-      setDeletingIssues(false);
-      setDeleteIssueTarget(null);
+      if (mountedRef.current) {
+        setDeletingIssues(false);
+        setDeleteIssueTarget(null);
+      }
     }
   };
 
@@ -541,23 +637,28 @@ export function SettingsPage() {
         await db.issueReports.where('subjectId').equals(issueSubjectFilter).delete();
       }
       bumpDataVersion();
-      await loadStorageCounts(() => false);
+      await loadStorageCounts(() => !mountedRef.current);
       pushToast({
         tone: 'success',
         title:
           issueSubjectFilter === 'all'
-            ? 'Đã xóa toàn bộ báo lỗi đã ghi nhận'
+            ? 'Đã xóa toàn bộ báo lỗi'
             : `Đã xóa báo lỗi môn ${SUBJECT_REGISTRY[issueSubjectFilter].courseCode}`,
       });
     } catch (err) {
       pushToast({
         tone: 'error',
         title: 'Không thể xóa danh sách báo lỗi',
-        description: err instanceof Error ? err.message : 'Lỗi IndexedDB.',
+        description:
+          err instanceof Error
+            ? humanizeSystemText(err.message)
+            : 'Không thể cập nhật dữ liệu trên trình duyệt.',
       });
     } finally {
-      setDeletingIssues(false);
-      setClearIssuesOpen(false);
+      if (mountedRef.current) {
+        setDeletingIssues(false);
+        setClearIssuesOpen(false);
+      }
     }
   };
 
@@ -574,28 +675,75 @@ export function SettingsPage() {
       bumpDataVersion();
       await Promise.all([
         refreshStorageHealth(),
-        loadStorageCounts(() => false),
+        loadStorageCounts(() => !mountedRef.current),
       ]);
       pushToast({
         tone: 'success',
-        title: `Đã đặt lại tiến độ ${meta.courseCode}`,
-        description: `Đã xóa ${result.deletedRecords} bản ghi. Các học phần khác hoàn toàn không bị ảnh hưởng.`,
+        title: `Đã đặt lại môn ${meta.courseCode}`,
+        description: `Đã xóa ${result.deletedRecords} mục dữ liệu. Hai môn còn lại không bị ảnh hưởng.`,
       });
     } catch (err) {
       pushToast({
         tone: 'error',
         title: `Không thể đặt lại ${meta.courseCode}`,
-        description: err instanceof Error ? err.message : 'Lỗi IndexedDB.',
+        description:
+          err instanceof Error
+            ? humanizeSystemText(err.message)
+            : 'Không thể cập nhật dữ liệu trên trình duyệt.',
       });
     } finally {
-      setResetting(false);
-      setResetTarget(null);
-      setResetIncludePdfs(false);
+      if (mountedRef.current) {
+        setResetting(false);
+        setResetTarget(null);
+        setResetIncludePdfs(false);
+      }
+    }
+  };
+
+  const handleConfirmResetAll = async () => {
+    setResetting(true);
+    try {
+      await resetAllData({ includeCustomPdfs: resetAllIncludePdfs });
+      await reloadSettings();
+      bumpDataVersion();
+      await Promise.all([
+        refreshStorageHealth(),
+        loadStorageCounts(() => !mountedRef.current),
+      ]);
+      pushToast({
+        tone: 'success',
+        title: 'Đã đặt lại toàn bộ dữ liệu',
+        description: resetAllIncludePdfs
+          ? 'Tất cả tiến độ, cài đặt và tệp PDF cá nhân đã được xóa.'
+          : 'Tất cả tiến độ và cài đặt đã trở về mặc định.',
+      });
+    } catch (err) {
+      pushToast({
+        tone: 'error',
+        title: 'Không thể đặt lại toàn bộ dữ liệu',
+        description:
+          err instanceof Error
+            ? humanizeSystemText(err.message)
+            : 'Không thể cập nhật dữ liệu trên trình duyệt.',
+      });
+    } finally {
+      if (mountedRef.current) {
+        setResetting(false);
+        setResetAllOpen(false);
+        setResetAllIncludePdfs(false);
+      }
     }
   };
 
   const totalAllRecords =
     recordCounts.it3190 + recordCounts.it3180 + recordCounts.it3120;
+  const hasAnyExamDate = SUBJECT_IDS.some((id) => examDates[id] !== null);
+  const hasAnyData =
+    totalAllRecords > 0 ||
+    pdfUsage.totalCount > 0 ||
+    issueReports.length > 0 ||
+    hasAnyExamDate;
+
   const quotaPct =
     storageHealth?.usagePercent !== null && storageHealth?.usagePercent !== undefined
       ? Math.min(100, Math.max(0, storageHealth.usagePercent))
@@ -618,40 +766,35 @@ export function SettingsPage() {
   const summary = inspection?.summary;
   const counts = summary?.countsByTable;
   const resetMeta = resetTarget ? SUBJECT_REGISTRY[resetTarget] : null;
+  const friendlyStorageWarning = storageHealth?.warningMessage
+    ? humanizeSystemText(storageHealth.warningMessage)
+    : null;
 
   return (
-    <div className="page-container es-hs-page es-settings-page">
-      <header className="es-page-header">
-        <span className="es-hs-eyebrow">Quản lý cục bộ · IndexedDB</span>
-        <h1>Cài đặt &amp; Sao lưu</h1>
-        <p className="es-page-header__lead">
-          Tùy chỉnh giao diện, đặt ngày thi cho từng học phần, theo dõi dung lượng trình
-          duyệt và xuất/nhập bản sao lưu JSON an toàn.
+    <div className="es-doc-page">
+      <header className="es-doc-header">
+        <h1>Cài đặt</h1>
+        <p className="es-doc-lead">
+          Tùy chỉnh giao diện, lịch thi và quản lý dữ liệu ôn tập trên thiết bị này.
         </p>
       </header>
 
       {/* 1. Appearance */}
-      <section className="es-card" aria-labelledby="set-appearance-title">
-        <div className="es-card__head">
-          <div className="es-card__title-wrap">
-            <Palette size={18} strokeWidth={1.9} className="es-card__icon" aria-hidden="true" />
-            <div>
-              <h2 id="set-appearance-title" className="es-card__title">
-                Giao diện &amp; Hiển thị
-              </h2>
-              <p className="es-card__sub">
-                Đồng bộ tức thì, lưu cục bộ trên trình duyệt này.
-              </p>
-            </div>
+      <section className="es-doc-section" aria-labelledby="set-appearance-title">
+        <div className="es-doc-section__head">
+          <div className="es-doc-section__heading">
+            <h2 id="set-appearance-title" className="es-doc-section__title">
+              Giao diện
+            </h2>
           </div>
         </div>
 
-        <div className="es-setting-rows">
+        <div className="es-setting-list">
           <div className="es-setting-row">
             <div className="es-setting-row__info">
               <span className="es-setting-row__label">Chế độ màu</span>
               <span className="es-setting-row__hint">
-                Bảng màu giấy Ivory Light / Ivory Dark dịu mắt cho đọc dài.
+                Chọn nền sáng, nền tối hoặc tự động theo thiết bị.
               </span>
             </div>
             <div className="es-setting-row__control">
@@ -661,7 +804,7 @@ export function SettingsPage() {
                   void setTheme(next);
                 }}
                 mode="segmented"
-                size="sm"
+                includeSystem={true}
               />
             </div>
           </div>
@@ -669,76 +812,78 @@ export function SettingsPage() {
           <div className="es-setting-row">
             <div className="es-setting-row__info">
               <span className="es-setting-row__label" id="font-size-group-label">
-                Cỡ chữ cơ bản
+                Cỡ chữ
               </span>
               <span className="es-setting-row__hint">
-                Điều chỉnh tỉ lệ văn bản, câu hỏi và công thức toán học.
+                Áp dụng cho bài học, câu hỏi và công thức.
               </span>
             </div>
-            <div
-              className="es-seg-group"
-              role="radiogroup"
-              aria-labelledby="font-size-group-label"
-            >
-              {FONT_SIZE_OPTIONS.map((opt) => {
-                const selected = fontSize === opt.value;
-                return (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    role="radio"
-                    aria-checked={selected}
-                    className={`es-seg-btn${selected ? ' is-active' : ''}`}
-                    onClick={() => {
-                      void setFontSize(opt.value);
-                    }}
-                  >
-                    <span>{opt.label}</span>
-                    <span className="es-seg-btn__meta font-mono">{opt.sample}</span>
-                  </button>
-                );
-              })}
+            <div className="es-setting-row__control">
+              <div
+                className="es-seg-group"
+                role="radiogroup"
+                aria-labelledby="font-size-group-label"
+              >
+                {FONT_SIZE_OPTIONS.map((opt) => {
+                  const selected = fontSize === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      className={`es-seg-btn${selected ? ' is-active' : ''}`}
+                      onClick={() => {
+                        void setFontSize(opt.value);
+                      }}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
           <div className="es-setting-row">
             <div className="es-setting-row__info">
               <label htmlFor="compact-mode-toggle" className="es-setting-row__label">
-                Mật độ hiển thị gọn
+                Bố cục gọn
               </label>
               <span className="es-setting-row__hint">
-                Giảm khoảng đệm khung trang để xem được nhiều nội dung hơn trên màn hình nhỏ.
+                Giảm khoảng trống giữa các khối để xem được nhiều nội dung hơn.
               </span>
             </div>
-            <label className="es-checkbox-pill" htmlFor="compact-mode-toggle">
-              <input
-                id="compact-mode-toggle"
-                type="checkbox"
-                checked={compactMode}
-                onChange={(event) => {
-                  void setCompactMode(event.target.checked);
-                }}
-              />
-              <span>{compactMode ? 'Đang bật' : 'Mặc định'}</span>
-            </label>
+            <div className="es-setting-row__control">
+              <label className="es-switch" htmlFor="compact-mode-toggle">
+                <input
+                  id="compact-mode-toggle"
+                  type="checkbox"
+                  className="es-switch__input"
+                  checked={compactMode}
+                  onChange={(event) => {
+                    void setCompactMode(event.target.checked);
+                  }}
+                />
+                <span className="es-switch__track" aria-hidden="true" />
+                <span className="es-switch__state">{compactMode ? 'Bật' : 'Tắt'}</span>
+              </label>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Per-subject exam dates & daily target minutes */}
-      <section className="es-card" aria-labelledby="set-schedule-title">
-        <div className="es-card__head">
-          <div className="es-card__title-wrap">
-            <Calendar size={18} strokeWidth={1.9} className="es-card__icon" aria-hidden="true" />
-            <div>
-              <h2 id="set-schedule-title" className="es-card__title">
-                Lịch thi &amp; Mục tiêu hàng ngày
-              </h2>
-              <p className="es-card__sub">
-                Ngày thi hoàn toàn tùy chọn — dùng để tính đếm ngược và chia lộ trình ôn tập
-                cho từng môn (10–720 phút/ngày).
-              </p>
-            </div>
+      {/* 2. Exam dates & daily study target */}
+      <section className="es-doc-section" aria-labelledby="set-schedule-title">
+        <div className="es-doc-section__head">
+          <div className="es-doc-section__heading">
+            <h2 id="set-schedule-title" className="es-doc-section__title">
+              Lịch thi &amp; mục tiêu học mỗi ngày
+            </h2>
+            <p className="es-doc-section__desc">
+              Dùng để đếm ngược ngày thi và chia lộ trình ôn tập cho từng môn (
+              {STUDY_MINUTES_MIN}–{STUDY_MINUTES_MAX} phút/ngày).
+            </p>
           </div>
         </div>
 
@@ -748,18 +893,26 @@ export function SettingsPage() {
             const dateVal = examDates[subjectId] ?? '';
             const countdown = formatRelativeDaysUntil(examDates[subjectId]);
             const mins = dailyMinutes[subjectId];
+            const inputValue = minuteDrafts[subjectId] ?? String(mins);
 
             return (
               <div key={subjectId} className="es-schedule-item">
                 <div className="es-schedule-item__head">
-                  <SubjectBadge subjectId={subjectId} variant="short" size="md" />
+                  <div className="es-subj-label">
+                    <span
+                      className={`es-subj-dot es-subj-dot--${subjectId}`}
+                      aria-hidden="true"
+                    />
+                    <span className="es-subj-code">{meta.courseCode}</span>
+                    <span className="es-subj-name">{meta.nameVi}</span>
+                  </div>
                   {countdown && (
                     <span
-                      className={`es-countdown-chip${
+                      className={`es-countdown-text${
                         countdown.isToday
-                          ? ' es-countdown-chip--today'
+                          ? ' es-countdown-text--today'
                           : countdown.isPast
-                            ? ' es-countdown-chip--past'
+                            ? ' es-countdown-text--past'
                             : ''
                       }`}
                     >
@@ -771,7 +924,7 @@ export function SettingsPage() {
                 <div className="es-schedule-item__controls">
                   <div className="es-field">
                     <label htmlFor={`settings-date-${subjectId}`} className="es-field__label">
-                      Ngày thi {meta.courseCode}
+                      Ngày thi <span className="sr-only">{meta.courseCode}</span>
                     </label>
                     <div className="es-field__inline">
                       <input
@@ -787,13 +940,13 @@ export function SettingsPage() {
                       {dateVal && (
                         <button
                           type="button"
-                          className="es-hs-btn es-hs-btn--ghost es-hs-btn--sm"
+                          className="es-hs-btn es-hs-btn--ghost es-hs-btn--icon"
                           aria-label={`Xóa ngày thi ${meta.courseCode}`}
                           onClick={() => {
                             void setExamDate(subjectId, null);
                           }}
                         >
-                          <X size={14} strokeWidth={2} aria-hidden="true" />
+                          <X size={15} strokeWidth={2} aria-hidden="true" />
                         </button>
                       )}
                     </div>
@@ -801,38 +954,41 @@ export function SettingsPage() {
 
                   <div className="es-field">
                     <label htmlFor={`settings-min-${subjectId}`} className="es-field__label">
-                      Mục tiêu (phút/ngày)
+                      Mục tiêu (phút/ngày) <span className="sr-only">{meta.courseCode}</span>
                     </label>
                     <div className="es-field__inline es-field__inline--wrap">
                       <input
                         id={`settings-min-${subjectId}`}
                         type="number"
-                        min={10}
-                        max={720}
+                        min={STUDY_MINUTES_MIN}
+                        max={STUDY_MINUTES_MAX}
                         step={5}
-                        className="es-input es-input--num font-mono"
-                        value={mins}
+                        className="es-input es-input--num"
+                        value={inputValue}
                         onChange={(event) => {
-                          const parsed = Number.parseInt(event.target.value, 10);
-                          if (Number.isFinite(parsed) && parsed >= 10 && parsed <= 720) {
-                            void setDailyMinutes(subjectId, parsed);
-                          }
+                          handleMinuteChange(subjectId, event.target.value);
                         }}
                         onBlur={(event) => {
-                          const parsed = Number.parseInt(event.target.value, 10);
-                          void setDailyMinutes(
-                            subjectId,
-                            Number.isFinite(parsed) ? parsed : 60,
-                          );
+                          handleMinuteBlur(subjectId, event.target.value);
                         }}
                       />
-                      <div className="es-preset-chips">
-                        {MINUTE_PRESETS.map((preset) => (
+                      <div
+                        className="es-preset-chips"
+                        role="group"
+                        aria-label={`Mức gợi ý phút mỗi ngày cho ${meta.courseCode}`}
+                      >
+                        {STUDY_MINUTES_PRESETS.map((preset) => (
                           <button
                             key={preset}
                             type="button"
+                            aria-pressed={mins === preset}
                             className={`es-chip-btn${mins === preset ? ' is-active' : ''}`}
                             onClick={() => {
+                              setMinuteDrafts((prev) => {
+                                const copy = { ...prev };
+                                delete copy[subjectId];
+                                return copy;
+                              });
                               void setDailyMinutes(subjectId, preset);
                             }}
                           >
@@ -849,79 +1005,54 @@ export function SettingsPage() {
         </div>
       </section>
 
-      {/* 3. Storage Availability & Quota */}
-      <section className="es-card" aria-labelledby="set-storage-title">
-        <div className="es-card__head">
-          <div className="es-card__title-wrap">
-            <HardDrive size={18} strokeWidth={1.9} className="es-card__icon" aria-hidden="true" />
-            <div>
-              <h2 id="set-storage-title" className="es-card__title">
-                Tình trạng lưu trữ trình duyệt
-              </h2>
-              <p className="es-card__sub">
-                Dữ liệu gắn với trình duyệt và tên miền (origin) hiện tại, không tự đồng bộ
-                đám mây.
-              </p>
-            </div>
+      {/* 3. Backup & restore */}
+      <section className="es-doc-section" aria-labelledby="set-backup-title">
+        <div className="es-doc-section__head">
+          <div className="es-doc-section__heading">
+            <h2 id="set-backup-title" className="es-doc-section__title">
+              Sao lưu &amp; khôi phục dữ liệu
+            </h2>
+            <p className="es-doc-section__desc">
+              Lưu toàn bộ tiến độ, lỗi sai, đánh dấu và lịch thi về máy (tối đa 10 MB). Tệp
+              PDF cá nhân không đi kèm bản sao lưu.
+            </p>
           </div>
-          <button
-            type="button"
-            className="es-hs-btn es-hs-btn--ghost es-hs-btn--sm"
-            disabled={refreshingQuota}
-            onClick={() => {
-              void handleRefreshStorage();
-            }}
-          >
-            <RefreshCw size={14} strokeWidth={2} aria-hidden="true" />
-            <span>{refreshingQuota ? 'Đang kiểm tra…' : 'Cập nhật'}</span>
-          </button>
         </div>
 
-        <div className="es-storage-summary">
-          <div className="es-storage-badges">
-            <span
-              className={`es-pill ${
-                storageHealth?.available === false ? 'es-pill--error' : 'es-pill--verified'
-              }`}
-            >
-              {storageHealth?.available === false ? (
-                <>
-                  <AlertTriangle size={12} strokeWidth={2.2} aria-hidden="true" />
-                  IndexedDB bị hạn chế
-                </>
-              ) : (
-                <>
-                  <CheckCircle2 size={12} strokeWidth={2.2} aria-hidden="true" />
-                  IndexedDB sẵn sàng
-                </>
-              )}
-            </span>
-            <span className="es-pill es-pill--neutral">
-              <strong className="font-mono">{totalAllRecords}</strong> bản ghi học tập
-            </span>
-            {storageHealth?.persisted !== null && storageHealth?.persisted !== undefined && (
-              <span className="es-pill es-pill--muted">
-                {storageHealth.persisted ? 'Lưu trữ bền vững (Persisted)' : 'Lưu trữ tiêu chuẩn'}
+        <div className="es-storage-strip">
+          <div className="es-storage-strip__row">
+            <div className="es-storage-strip__metrics">
+              <span>
+                Đang lưu <strong>{totalAllRecords}</strong> mục học tập trên trình duyệt này
               </span>
-            )}
+              {storageHealth &&
+                storageHealth.usageBytes !== null &&
+                storageHealth.quotaBytes !== null &&
+                quotaPct !== null && (
+                  <span className="es-muted">
+                    · {formatBytes(storageHealth.usageBytes)} /{' '}
+                    {formatBytes(storageHealth.quotaBytes)}
+                  </span>
+                )}
+            </div>
+            <button
+              type="button"
+              className="es-hs-btn es-hs-btn--text"
+              disabled={refreshingQuota}
+              onClick={() => {
+                void handleRefreshStorage();
+              }}
+            >
+              <RefreshCw size={13} strokeWidth={2} aria-hidden="true" />
+              <span>{refreshingQuota ? 'Đang kiểm tra…' : 'Cập nhật'}</span>
+            </button>
           </div>
-
           {storageHealth &&
-          storageHealth.usageBytes !== null &&
-          storageHealth.quotaBytes !== null &&
-          quotaPct !== null ? (
-            <div className="es-progress-block">
-              <div className="es-progress-block__head">
-                <span className="es-progress-block__label">Hạn mức ước tính</span>
-                <span className="es-progress-block__value font-mono">
-                  {formatBytes(storageHealth.usageBytes)} /{' '}
-                  {formatBytes(storageHealth.quotaBytes)} ({quotaPct.toFixed(1)}%)
-                </span>
-              </div>
+            storageHealth.usageBytes !== null &&
+            storageHealth.quotaBytes !== null &&
+            quotaPct !== null && (
               <div
-                className={`es-progress-bar${
-                  storageHealth.lowQuotaWarning ? ' es-progress-bar--warn' : ''
-                }`}
+                className={`es-meter${storageHealth.lowQuotaWarning ? ' es-meter--warn' : ''}`}
                 role="progressbar"
                 aria-label="Tỉ lệ dung lượng lưu trữ đã dùng"
                 aria-valuenow={Math.round(quotaPct)}
@@ -929,58 +1060,31 @@ export function SettingsPage() {
                 aria-valuemax={100}
               >
                 <div
-                  className="es-progress-bar__fill"
-                  style={{ width: `${Math.max(quotaPct, storageHealth.usageBytes > 0 ? 1 : 0)}%` }}
+                  className="es-meter__fill"
+                  style={{
+                    width: `${Math.max(quotaPct, storageHealth.usageBytes > 0 ? 1 : 0)}%`,
+                  }}
                 />
               </div>
-            </div>
-          ) : (
-            <p className="es-muted-note">
-              Trình duyệt không cung cấp thông số <code>navigator.storage.estimate()</code>.
-            </p>
-          )}
-
-          {storageHealth?.warningMessage && (
-            <div className="es-alert es-alert--warning" role="alert">
-              <AlertTriangle size={16} strokeWidth={2} aria-hidden="true" />
-              <span>{storageHealth.warningMessage}</span>
-            </div>
-          )}
+            )}
         </div>
-      </section>
 
-      {/* 4. JSON Backup Export & Import */}
-      <section className="es-card" aria-labelledby="set-backup-title">
-        <div className="es-card__head">
-          <div className="es-card__title-wrap">
-            <FileJson size={18} strokeWidth={1.9} className="es-card__icon" aria-hidden="true" />
-            <div>
-              <h2 id="set-backup-title" className="es-card__title">
-                Sao lưu &amp; Khôi phục JSON
-              </h2>
-              <p className="es-card__sub">
-                Xuất định dạng có phiên bản (<code>schemaVersion: 1</code>) để chuyển thiết bị
-                hoặc dự phòng trước khi xóa dữ liệu trình duyệt. Không đính kèm binary PDF.
-              </p>
-            </div>
+        {friendlyStorageWarning && (
+          <div className="es-alert es-alert--warning" role="alert">
+            <AlertTriangle size={16} strokeWidth={2} aria-hidden="true" />
+            <span>{friendlyStorageWarning}</span>
           </div>
-        </div>
+        )}
 
-        <div className="es-backup-grid">
-          {/* Export */}
-          <div className="es-backup-box">
-            <h3 className="es-backup-box__title">Xuất sao lưu</h3>
-            <p className="es-backup-box__desc">
-              Tải về tệp <code>exam-studio-backup-{formatLocalIsoDate()}.json</code> chứa tiến
-              độ câu hỏi, lần thi thử, sổ lỗi sai, đánh dấu, bài học, flashcard và cài đặt.
-            </p>
-            <div className="es-field">
-              <label htmlFor="export-scope-select" className="es-field__label">
-                Phạm vi xuất
+        <div className="es-backup-rows">
+          <div className="es-backup-row">
+            <div className="es-field es-backup-row__lead">
+              <label htmlFor="export-scope-select" className="es-setting-row__label">
+                Phạm vi sao lưu
               </label>
               <select
                 id="export-scope-select"
-                className="es-input"
+                className="es-input es-input--select"
                 value={exportScope}
                 onChange={(event) => {
                   const val = event.target.value;
@@ -989,74 +1093,74 @@ export function SettingsPage() {
                   );
                 }}
               >
-                <option value="all">
-                  Tất cả 3 học phần ({totalAllRecords} bản ghi)
-                </option>
+                <option value="all">Tất cả 3 môn ({totalAllRecords} mục)</option>
                 {SUBJECT_IDS.map((id) => (
                   <option key={id} value={id}>
                     Chỉ {SUBJECT_REGISTRY[id].courseCode} — {SUBJECT_REGISTRY[id].shortName} (
-                    {recordCounts[id]} bản ghi)
+                    {recordCounts[id]} mục)
                   </option>
                 ))}
               </select>
             </div>
-            <button
-              type="button"
-              className="es-hs-btn es-hs-btn--primary"
-              disabled={exporting}
-              onClick={() => {
-                void handleExportBackup();
-              }}
-            >
-              <Download size={16} strokeWidth={2} aria-hidden="true" />
-              <span>{exporting ? 'Đang xuất tệp…' : 'Tải xuống sao lưu JSON'}</span>
-            </button>
+
+            <div className="es-backup-row__controls">
+              <button
+                type="button"
+                className="es-hs-btn es-hs-btn--primary"
+                disabled={exporting}
+                onClick={() => {
+                  void handleExportBackup();
+                }}
+              >
+                <Download size={16} strokeWidth={2} aria-hidden="true" />
+                <span>{exporting ? 'Đang tạo tệp…' : 'Tải xuống tệp sao lưu'}</span>
+              </button>
+            </div>
           </div>
 
-          {/* Import */}
-          <div className="es-backup-box">
-            <h3 className="es-backup-box__title">Nhập sao lưu</h3>
-            <p className="es-backup-box__desc">
-              Kiểm tra schema bằng Zod và hiển thị bản xem trước số lượng bản ghi trước khi
-              thay đổi dữ liệu. <strong>Giới hạn tối đa 10 MiB</strong> mỗi tệp.
-            </p>
-            <div className="es-upload-row">
-              <input
-                ref={fileInputRef}
-                id="backup-file-input"
-                type="file"
-                accept=".json,application/json"
-                className="sr-only"
-                onChange={(event) => {
-                  void handleFileChange(event);
-                }}
-              />
-              <label
-                htmlFor="backup-file-input"
-                className="es-hs-btn es-hs-btn--secondary es-upload-trigger"
-              >
-                <Upload size={16} strokeWidth={2} aria-hidden="true" />
-                <span>{inspecting ? 'Đang kiểm tra tệp…' : 'Chọn tệp JSON…'}</span>
-              </label>
-              {selectedFileMeta && (
-                <button
-                  type="button"
-                  className="es-hs-btn es-hs-btn--ghost es-hs-btn--sm"
-                  onClick={clearImportSelection}
-                >
-                  Hủy chọn
-                </button>
-              )}
+          <div className="es-backup-row">
+            <div className="es-backup-row__lead">
+              <span className="es-setting-row__label">Khôi phục từ tệp đã lưu</span>
+              <span className="es-setting-row__hint">
+                {selectedFileMeta
+                  ? `${selectedFileMeta.name} · ${formatBytes(selectedFileMeta.size)}`
+                  : 'Hệ thống sẽ cho xem trước dữ liệu trước khi áp dụng.'}
+              </span>
             </div>
-            {selectedFileMeta && (
-              <p className="es-muted-note font-mono">
-                {selectedFileMeta.name} · {formatBytes(selectedFileMeta.size)}
-              </p>
-            )}
+
+            <div className="es-backup-row__controls">
+              <div className="es-upload-wrap">
+                <input
+                  ref={fileInputRef}
+                  id="backup-file-input"
+                  type="file"
+                  accept=".json,application/json"
+                  className="sr-only"
+                  onChange={(event) => {
+                    void handleFileChange(event);
+                  }}
+                />
+                <label
+                  htmlFor="backup-file-input"
+                  className="es-hs-btn es-hs-btn--secondary es-upload-trigger"
+                >
+                  <Upload size={16} strokeWidth={2} aria-hidden="true" />
+                  <span>{inspecting ? 'Đang kiểm tra tệp…' : 'Chọn tệp sao lưu'}</span>
+                </label>
+                {selectedFileMeta && (
+                  <button
+                    type="button"
+                    className="es-hs-btn es-hs-btn--ghost es-hs-btn--sm"
+                    onClick={clearImportSelection}
+                  >
+                    Hủy chọn
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Size Gate Error */}
         {fileSizeError && (
           <div className="es-alert es-alert--error" role="alert">
             <AlertTriangle size={16} strokeWidth={2} aria-hidden="true" />
@@ -1064,89 +1168,78 @@ export function SettingsPage() {
           </div>
         )}
 
-        {/* Validation Error */}
         {inspection && !inspection.valid && (
           <div className="es-alert es-alert--error es-alert--stack" role="alert">
             <div className="es-alert__head">
               <AlertTriangle size={16} strokeWidth={2} aria-hidden="true" />
-              <strong>{inspection.errorMessage ?? 'Tệp sao lưu không hợp lệ.'}</strong>
+              <strong>
+                {inspection.errorMessage
+                  ? humanizeSystemText(inspection.errorMessage)
+                  : 'Tệp sao lưu không hợp lệ.'}
+              </strong>
             </div>
             {inspection.errors.length > 0 && (
               <ul className="es-alert__list">
-                {inspection.errors.slice(0, 8).map((err, idx) => (
-                  <li key={idx} className="font-mono">
-                    {err}
-                  </li>
+                {inspection.errors.slice(0, 6).map((err, idx) => (
+                  <li key={idx}>{humanizeSystemText(err)}</li>
                 ))}
               </ul>
             )}
           </div>
         )}
 
-        {/* Valid Backup Preview + Mode Selection */}
         {inspection?.valid && summary && counts && (
           <div className="es-import-preview" aria-live="polite">
             <div className="es-import-preview__head">
-              <div>
-                <span className="es-pill es-pill--verified">
-                  <CheckCircle2 size={12} strokeWidth={2.2} aria-hidden="true" />
-                  Tệp hợp lệ · v{summary.schemaVersion} (app {summary.appVersion})
-                </span>
-                <h3 className="es-import-preview__title">
-                  Xem trước: {summary.totalRecords} bản ghi học tập
-                </h3>
-                <p className="es-muted-note">
-                  Xuất ngày {formatDateVi(summary.exportedAt)} · Phạm vi:{' '}
-                  <strong>
-                    {summary.scope === 'single_subject' && summary.subjectId
-                      ? `Chỉ ${summary.subjectId.toUpperCase()}`
-                      : 'Tất cả 3 môn'}
-                  </strong>
-                </p>
-              </div>
-              {summary.subjectsPresent.length > 0 && (
-                <div className="es-import-preview__subjects">
-                  {summary.subjectsPresent.map((id) => (
-                    <SubjectBadge key={id} subjectId={id} variant="code" size="sm" />
-                  ))}
-                </div>
-              )}
+              <span className="es-import-preview__status">
+                <CheckCircle2 size={14} strokeWidth={2.2} aria-hidden="true" />
+                Tệp sao lưu hợp lệ
+              </span>
+              <h3 className="es-import-preview__title">
+                Xem trước: {summary.totalRecords} mục học tập
+              </h3>
+              <p className="es-muted-note">
+                Lưu ngày {formatDateVi(summary.exportedAt)} · Phạm vi:{' '}
+                <strong>
+                  {summary.scope === 'single_subject' && summary.subjectId
+                    ? `Chỉ ${summary.subjectId.toUpperCase()}`
+                    : 'Tất cả 3 môn'}
+                </strong>
+              </p>
             </div>
 
             <dl className="es-preview-counts">
               <div className="es-preview-count">
-                <dt>Tiến độ câu hỏi</dt>
-                <dd className="font-mono">{counts.questionProgress}</dd>
+                <dt>Câu hỏi đã làm</dt>
+                <dd>{counts.questionProgress}</dd>
               </div>
               <div className="es-preview-count">
                 <dt>Lần thi thử</dt>
-                <dd className="font-mono">{counts.examAttempts}</dd>
+                <dd>{counts.examAttempts}</dd>
               </div>
               <div className="es-preview-count">
-                <dt>Sổ tay lỗi sai</dt>
-                <dd className="font-mono">{counts.mistakes}</dd>
+                <dt>Lỗi sai</dt>
+                <dd>{counts.mistakes}</dd>
               </div>
               <div className="es-preview-count">
-                <dt>Đánh dấu</dt>
-                <dd className="font-mono">{counts.bookmarks}</dd>
+                <dt>Câu đã lưu</dt>
+                <dd>{counts.bookmarks}</dd>
               </div>
               <div className="es-preview-count">
-                <dt>Tiến độ bài học</dt>
-                <dd className="font-mono">{counts.lessonProgress}</dd>
+                <dt>Bài học đã đọc</dt>
+                <dd>{counts.lessonProgress}</dd>
               </div>
               <div className="es-preview-count">
-                <dt>Flashcard</dt>
-                <dd className="font-mono">{counts.flashcardProgress}</dd>
+                <dt>Thẻ ghi nhớ</dt>
+                <dd>{counts.flashcardProgress}</dd>
               </div>
               <div className="es-preview-count">
-                <dt>Nháp / Phiên</dt>
-                <dd className="font-mono">
-                  {counts.questionDrafts + counts.practiceSessions}
-                </dd>
+                <dt>Nháp &amp; phiên học</dt>
+                <dd>{counts.questionDrafts + counts.practiceSessions}</dd>
               </div>
               <div className="es-preview-count">
-                <dt>PDF cá nhân (meta)</dt>
-                <dd className="font-mono">{counts.customPdfsMeta}</dd>
+                <dt>Danh sách PDF</dt>
+                <dd>{counts.customPdfsMeta}</dd>
               </div>
             </dl>
 
@@ -1154,18 +1247,18 @@ export function SettingsPage() {
               <div className="es-alert es-alert--warning es-alert--stack">
                 <div className="es-alert__head">
                   <AlertTriangle size={15} strokeWidth={2} aria-hidden="true" />
-                  <strong>Lưu ý trước khi nhập</strong>
+                  <strong>Lưu ý trước khi khôi phục</strong>
                 </div>
                 <ul className="es-alert__list">
                   {inspection.warnings.map((w, idx) => (
-                    <li key={idx}>{w}</li>
+                    <li key={idx}>{humanizeSystemText(w)}</li>
                   ))}
                 </ul>
               </div>
             )}
 
             <fieldset className="es-mode-fieldset">
-              <legend className="es-field__label">Chọn chế độ nhập</legend>
+              <legend className="es-field__label">Cách khôi phục</legend>
               <label
                 className={`es-mode-option${importMode === 'merge' ? ' is-selected' : ''}`}
               >
@@ -1176,11 +1269,11 @@ export function SettingsPage() {
                   checked={importMode === 'merge'}
                   onChange={() => setImportMode('merge')}
                 />
-                <span>
-                  <strong>Gộp thêm (merge)</strong>
+                <span className="es-mode-option__copy">
+                  <strong>Gộp với dữ liệu hiện tại</strong>
                   <small>
-                    Giữ dữ liệu hiện có, giữ bản ghi mới hơn theo <code>updatedAt</code> và
-                    gộp ghi chú/lỗi sai.
+                    Giữ lại tiến độ đang có, tự động ưu tiên bản cập nhật mới hơn và gộp thêm
+                    ghi chú, lỗi sai.
                   </small>
                 </span>
               </label>
@@ -1197,17 +1290,17 @@ export function SettingsPage() {
                   checked={importMode === 'replace'}
                   onChange={() => setImportMode('replace')}
                 />
-                <span>
-                  <strong>Ghi đè toàn bộ (replace)</strong>
+                <span className="es-mode-option__copy">
+                  <strong>Thay thế toàn bộ dữ liệu</strong>
                   <small>
-                    Xóa toàn bộ {inspection.existingRecordsInScope} bản ghi hiện có trong phạm
-                    vi tương ứng trước khi khôi phục. PDF cá nhân vẫn được giữ lại.
+                    Xóa {inspection.existingRecordsInScope} mục hiện có trong phạm vi tương
+                    ứng trước khi khôi phục. Tệp PDF cá nhân vẫn được giữ lại.
                   </small>
                 </span>
               </label>
             </fieldset>
 
-            <div className="es-import-preview__actions">
+            <div className="es-action-row">
               <button
                 type="button"
                 className={`es-hs-btn ${
@@ -1216,8 +1309,8 @@ export function SettingsPage() {
                 onClick={() => setImportConfirmOpen(true)}
               >
                 {importMode === 'replace'
-                  ? 'Tiếp tục ghi đè toàn bộ…'
-                  : 'Tiếp tục gộp bản sao lưu…'}
+                  ? 'Tiếp tục ghi đè toàn bộ'
+                  : 'Tiếp tục gộp dữ liệu'}
               </button>
               <button
                 type="button"
@@ -1231,51 +1324,48 @@ export function SettingsPage() {
         )}
       </section>
 
-      {/* 5. Local Custom PDFs */}
-      <section className="es-card" aria-labelledby="set-pdfs-title">
-        <div className="es-card__head">
-          <div className="es-card__title-wrap">
-            <FileText size={18} strokeWidth={1.9} className="es-card__icon" aria-hidden="true" />
-            <div>
-              <h2 id="set-pdfs-title" className="es-card__title">
-                PDF cá nhân cục bộ
-              </h2>
-              <p className="es-card__sub">
-                Hiện lưu <strong className="font-mono">{pdfUsage.totalCount}</strong> tệp (
-                <strong className="font-mono">{formatBytes(pdfUsage.totalBytes)}</strong>).
-              </p>
-            </div>
+      {/* 4. Personal saved PDFs */}
+      <section className="es-doc-section" aria-labelledby="set-pdfs-title">
+        <div className="es-doc-section__head">
+          <div className="es-doc-section__heading">
+            <h2 id="set-pdfs-title" className="es-doc-section__title">
+              Tài liệu cá nhân đã lưu
+            </h2>
+            <p className="es-doc-section__desc">
+              Chỉ lưu trên trình duyệt của thiết bị này, không gửi lên mạng. Hiện có{' '}
+              <strong>{pdfUsage.totalCount} tệp</strong> ({formatPdfMb(pdfUsage.totalBytes)}).
+            </p>
           </div>
-          <button
-            type="button"
-            className="es-hs-btn es-hs-btn--danger-outline es-hs-btn--sm"
-            disabled={pdfUsage.totalCount === 0}
-            onClick={() => setClearPdfsOpen(true)}
-          >
-            <Trash2 size={14} strokeWidth={2} aria-hidden="true" />
-            <span>Xóa toàn bộ PDF cá nhân</span>
-          </button>
+          {pdfUsage.totalCount > 0 && (
+            <button
+              type="button"
+              className="es-hs-btn es-hs-btn--danger-outline es-hs-btn--sm"
+              onClick={() => setClearPdfsOpen(true)}
+            >
+              <Trash2 size={14} strokeWidth={2} aria-hidden="true" />
+              <span>Xóa toàn bộ PDF</span>
+            </button>
+          )}
         </div>
 
-        <div className="es-privacy-note">
-          <Lock size={14} strokeWidth={2} aria-hidden="true" />
-          <span>
-            Mọi tệp PDF bạn tự nạp chỉ được lưu trong <strong>IndexedDB của trình duyệt</strong>{' '}
-            — tuyệt đối không tải lên Cloudflare hay bất kỳ máy chủ bên ngoài nào.
-          </span>
-        </div>
-
-        <div className="es-pdf-subject-row">
+        <div className="es-flat-list">
           {SUBJECT_IDS.map((id) => {
             const sub = pdfUsage.bySubject[id];
+            const meta = SUBJECT_REGISTRY[id];
             return (
-              <div key={id} className="es-pdf-subject-chip">
-                <SubjectBadge subjectId={id} variant="code" size="sm" />
-                <span className="font-mono es-muted">
-                  {sub.count} tệp · {formatBytes(sub.totalBytes)}
-                </span>
-                <Link to={routes.subjectLibrary(id)} className="es-inline-link">
-                  Quản lý
+              <div key={id} className="es-flat-row">
+                <div className="es-flat-row__info">
+                  <div className="es-subj-label">
+                    <span className={`es-subj-dot es-subj-dot--${id}`} aria-hidden="true" />
+                    <span className="es-subj-code">{meta.courseCode}</span>
+                    <span className="es-subj-name">{meta.shortName}</span>
+                  </div>
+                  <span className="es-flat-row__meta">
+                    {sub.count} tệp PDF · {formatPdfMb(sub.totalBytes)}
+                  </span>
+                </div>
+                <Link to={routes.subjectLibrary(id)} className="es-flat-row__link">
+                  Mở học liệu
                 </Link>
               </div>
             );
@@ -1283,61 +1373,78 @@ export function SettingsPage() {
         </div>
       </section>
 
-      {/* 6. Recorded Question Issue Reports (FP-028 / NEW-010) */}
-      <section className="es-card" aria-labelledby="set-issues-title">
-        <div className="es-card__head">
-          <div className="es-card__title-wrap">
-            <Flag size={18} strokeWidth={1.9} className="es-card__icon" aria-hidden="true" />
-            <div>
-              <div className="es-card__title-line">
-                <h2 id="set-issues-title" className="es-card__title">
-                  Báo lỗi câu hỏi đã ghi nhận
-                </h2>
-                <span className="es-pill es-pill--neutral font-mono">
-                  {issueReports.length}
-                </span>
-              </div>
-              <p className="es-card__sub">
-                Lưu cục bộ trong IndexedDB khi bạn báo lỗi sai đáp án, công thức KaTeX, hình
-                ảnh hoặc số trang nguồn.
-              </p>
-            </div>
-          </div>
-
-          {issueReports.length > 0 && (
-            <button
-              type="button"
-              className="es-hs-btn es-hs-btn--ghost es-hs-btn--sm"
-              aria-expanded={issuesExpanded}
-              aria-controls="issue-reports-list-region"
-              onClick={() => setIssuesExpanded((prev) => !prev)}
-            >
-              {issuesExpanded ? (
-                <>
-                  <ChevronUp size={14} strokeWidth={2} aria-hidden="true" />
-                  <span>Thu gọn danh sách</span>
-                </>
-              ) : (
-                <>
-                  <ChevronDown size={14} strokeWidth={2} aria-hidden="true" />
-                  <span>Xem danh sách ({filteredIssues.length})</span>
-                </>
-              )}
-            </button>
-          )}
-        </div>
-
+      {/* 5. Feedback & question issue reports (collapsed quietly when empty) */}
+      <section
+        className={`es-doc-section${issueReports.length === 0 ? ' es-doc-section--quiet' : ''}`}
+        aria-labelledby="set-issues-title"
+      >
         {issueReports.length === 0 ? (
-          <p className="es-muted-note">
-            Chưa có báo lỗi nào được ghi nhận. Khi phát hiện câu hỏi sai sót trong lúc làm
-            bài, nhấn <strong>Báo lỗi câu hỏi</strong> để lưu lại và xuất báo cáo tại đây.
-          </p>
+          <>
+            <h2 id="set-issues-title" className="es-doc-section__title">
+              <button
+                type="button"
+                className="es-quiet-toggle"
+                aria-expanded={issuesExpanded}
+                aria-controls={issuesExpanded ? 'issue-reports-empty-region' : undefined}
+                onClick={() => setIssuesExpanded((prev) => !prev)}
+              >
+                <span>Góp ý &amp; báo lỗi câu hỏi</span>
+                <span className="es-quiet-toggle__meta">
+                  <span>Chưa có mục nào</span>
+                  {issuesExpanded ? (
+                    <ChevronUp size={15} strokeWidth={2} aria-hidden="true" />
+                  ) : (
+                    <ChevronDown size={15} strokeWidth={2} aria-hidden="true" />
+                  )}
+                </span>
+              </button>
+            </h2>
+            {issuesExpanded && (
+              <p id="issue-reports-empty-region" className="es-doc-section__desc">
+                Khi gặp câu hỏi có sai sót về đáp án, công thức, hình ảnh hoặc số trang trong
+                lúc làm bài, hãy chọn <strong>Báo lỗi câu hỏi</strong> để lưu lại và chia sẻ
+                từ đây.
+              </p>
+            )}
+          </>
         ) : (
           <>
+            <div className="es-doc-section__head">
+              <div className="es-doc-section__heading">
+                <h2 id="set-issues-title" className="es-doc-section__title">
+                  Góp ý &amp; báo lỗi câu hỏi
+                  <span className="es-doc-section__count">{issueReports.length}</span>
+                </h2>
+                <p className="es-doc-section__desc">
+                  Các góp ý bạn đã ghi lại khi gặp câu hỏi cần kiểm tra thêm.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="es-hs-btn es-hs-btn--ghost es-hs-btn--sm"
+                aria-expanded={issuesExpanded}
+                aria-controls={issuesExpanded ? 'issue-reports-list-region' : undefined}
+                onClick={() => setIssuesExpanded((prev) => !prev)}
+              >
+                {issuesExpanded ? (
+                  <>
+                    <ChevronUp size={14} strokeWidth={2} aria-hidden="true" />
+                    <span>Thu gọn</span>
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown size={14} strokeWidth={2} aria-hidden="true" />
+                    <span>Xem danh sách ({filteredIssues.length})</span>
+                  </>
+                )}
+              </button>
+            </div>
+
             <div className="es-issues-toolbar">
               <div className="es-preset-chips" role="group" aria-label="Lọc báo lỗi theo môn">
                 <button
                   type="button"
+                  aria-pressed={issueSubjectFilter === 'all'}
                   className={`es-chip-btn${issueSubjectFilter === 'all' ? ' is-active' : ''}`}
                   onClick={() => setIssueSubjectFilter('all')}
                 >
@@ -1347,6 +1454,7 @@ export function SettingsPage() {
                   <button
                     key={id}
                     type="button"
+                    aria-pressed={issueSubjectFilter === id}
                     className={`es-chip-btn${issueSubjectFilter === id ? ' is-active' : ''}`}
                     onClick={() => setIssueSubjectFilter(id)}
                   >
@@ -1355,28 +1463,28 @@ export function SettingsPage() {
                 ))}
               </div>
 
-              <div className="es-issues-toolbar__actions">
+              <div className="es-action-row">
                 <button
                   type="button"
                   className="es-hs-btn es-hs-btn--secondary es-hs-btn--sm"
                   disabled={filteredIssues.length === 0}
                   onClick={() => {
-                    void handleCopyIssuesMarkdown(filteredIssues);
+                    void handleCopyIssues(filteredIssues);
                   }}
                 >
                   <Copy size={13} strokeWidth={2} aria-hidden="true" />
-                  <span>Sao chép Markdown</span>
+                  <span>Sao chép</span>
                 </button>
                 <button
                   type="button"
                   className="es-hs-btn es-hs-btn--secondary es-hs-btn--sm"
                   disabled={filteredIssues.length === 0}
                   onClick={() => {
-                    void handleExportIssuesJson(filteredIssues);
+                    void handleExportIssues(filteredIssues);
                   }}
                 >
                   <Download size={13} strokeWidth={2} aria-hidden="true" />
-                  <span>Xuất JSON</span>
+                  <span>Tải xuống tệp</span>
                 </button>
                 <button
                   type="button"
@@ -1393,84 +1501,76 @@ export function SettingsPage() {
             {issuesExpanded && (
               <div id="issue-reports-list-region" className="es-issue-list">
                 {filteredIssues.length === 0 ? (
-                  <p className="es-muted-note">
-                    Không có báo lỗi nào cho bộ lọc môn học đã chọn.
-                  </p>
+                  <p className="es-muted-note">Không có mục nào cho môn học đang chọn.</p>
                 ) : (
                   filteredIssues.map((report) => (
                     <article key={report.reportId} className="es-issue-item">
                       <div className="es-issue-item__head">
-                        <div className="es-issue-item__tags">
-                          <SubjectBadge
-                            subjectId={report.subjectId}
-                            variant="code"
-                            size="sm"
-                          />
-                          <span className="es-pill es-pill--neutral">
-                            {ISSUE_CATEGORY_LABELS[report.category]}
+                        <div className="es-issue-item__meta">
+                          <span className="es-subj-label">
+                            <span
+                              className={`es-subj-dot es-subj-dot--${report.subjectId}`}
+                              aria-hidden="true"
+                            />
+                            <span className="es-subj-code">
+                              {SUBJECT_REGISTRY[report.subjectId].courseCode}
+                            </span>
                           </span>
-                          <span
-                            className={`es-pill ${
-                              report.status === 'exported'
-                                ? 'es-pill--verified'
-                                : 'es-pill--muted'
-                            }`}
-                          >
-                            {ISSUE_STATUS_LABELS[report.status]}
-                          </span>
-                          <span className="es-muted-note font-mono">
-                            {formatDateVi(new Date(report.createdAt))}
+                          <span>· {ISSUE_CATEGORY_LABELS[report.category]}</span>
+                          <span>· {ISSUE_STATUS_LABELS[report.status]}</span>
+                          <span className="es-muted">
+                            · {formatDateVi(new Date(report.createdAt))}
                           </span>
                         </div>
-                        <div className="es-issue-item__actions">
+
+                        <div className="es-action-row">
                           <button
                             type="button"
-                            className="es-hs-btn es-hs-btn--ghost es-hs-btn--xs"
-                            title="Sao chép báo lỗi dạng Markdown"
+                            className="es-hs-btn es-hs-btn--text"
                             onClick={() => {
-                              void handleCopyIssuesMarkdown([report]);
+                              void handleCopyIssues([report]);
                             }}
                           >
                             <Copy size={12} strokeWidth={2} aria-hidden="true" />
-                            <span>MD</span>
+                            <span>Sao chép</span>
                           </button>
                           <button
                             type="button"
-                            className="es-hs-btn es-hs-btn--danger-outline es-hs-btn--xs"
+                            className="es-hs-btn es-hs-btn--text"
                             aria-label={`Xóa báo lỗi ${report.questionId ?? report.reportId}`}
                             onClick={() => setDeleteIssueTarget(report)}
                           >
                             <Trash2 size={12} strokeWidth={2} aria-hidden="true" />
-                            <span>Xóa mục</span>
+                            <span>Xóa</span>
                           </button>
                         </div>
                       </div>
 
-                      <div className="es-issue-item__refs">
+                      <div className="es-action-row">
                         {report.questionId && (
                           <Link
                             to={routes.subjectPractice(report.subjectId, {
                               question: report.questionId,
                             })}
-                            className="es-inline-link font-mono"
+                            className="es-inline-link"
                           >
-                            {report.questionId}
+                            Mở câu hỏi
                           </Link>
                         )}
                         {report.lessonId && (
                           <Link
                             to={routes.subjectLesson(report.subjectId, report.lessonId)}
-                            className="es-inline-link font-mono"
+                            className="es-inline-link"
                           >
-                            {report.lessonId}
+                            Mở bài học
                           </Link>
                         )}
                         {report.materialId && (
                           <Link
                             to={routes.subjectMaterial(report.subjectId, report.materialId)}
-                            className="es-inline-link font-mono"
+                            className="es-inline-link"
                           >
-                            {report.materialId}
+                            Mở tài liệu
                           </Link>
                         )}
                       </div>
@@ -1490,29 +1590,24 @@ export function SettingsPage() {
         )}
       </section>
 
-      {/* 7. Per-Subject Isolated Reset */}
-      <section className="es-card es-card--danger" aria-labelledby="set-reset-title">
-        <div className="es-card__head">
-          <div className="es-card__title-wrap">
-            <RotateCcw
-              size={18}
-              strokeWidth={1.9}
-              className="es-card__icon es-card__icon--danger"
-              aria-hidden="true"
-            />
-            <div>
-              <h2 id="set-reset-title" className="es-card__title">
-                Đặt lại tiến độ theo từng học phần
-              </h2>
-              <p className="es-card__sub">
-                Chỉ xóa dữ liệu của đúng học phần bạn chọn; hai học phần còn lại được giữ
-                nguyên tuyệt đối. Nên xuất sao lưu JSON trước khi thực hiện.
-              </p>
-            </div>
+      {/* 6. Safe data reset */}
+      <section className="es-doc-section" aria-labelledby="set-reset-title">
+        <div className="es-doc-section__head">
+          <div className="es-doc-section__heading">
+            <h2
+              id="set-reset-title"
+              className="es-doc-section__title es-doc-section__title--danger"
+            >
+              Đặt lại dữ liệu
+            </h2>
+            <p className="es-doc-section__desc">
+              Xóa riêng từng môn hoặc đưa toàn bộ dữ liệu về trạng thái ban đầu. Nên tải xuống
+              tệp sao lưu trước khi thực hiện.
+            </p>
           </div>
         </div>
 
-        <div className="es-reset-list">
+        <div className="es-flat-list">
           {SUBJECT_IDS.map((subjectId) => {
             const meta = SUBJECT_REGISTRY[subjectId];
             const count = recordCounts[subjectId];
@@ -1520,12 +1615,19 @@ export function SettingsPage() {
             const hasAnything = count > 0 || pdfCount > 0 || examDates[subjectId] !== null;
 
             return (
-              <div key={subjectId} className="es-reset-row">
-                <div className="es-reset-row__info">
-                  <SubjectBadge subjectId={subjectId} variant="full" size="sm" />
-                  <span className="es-muted-note">
-                    <strong className="font-mono">{count}</strong> bản ghi học tập
-                    {pdfCount > 0 ? ` · ${pdfCount} PDF cá nhân` : ''}
+              <div key={subjectId} className="es-flat-row">
+                <div className="es-flat-row__info">
+                  <div className="es-subj-label">
+                    <span
+                      className={`es-subj-dot es-subj-dot--${subjectId}`}
+                      aria-hidden="true"
+                    />
+                    <span className="es-subj-code">{meta.courseCode}</span>
+                    <span className="es-subj-name">{meta.nameVi}</span>
+                  </div>
+                  <span className="es-flat-row__meta">
+                    {count} mục học tập
+                    {pdfCount > 0 ? ` · ${pdfCount} tệp PDF cá nhân` : ''}
                   </span>
                 </div>
                 <button
@@ -1537,16 +1639,35 @@ export function SettingsPage() {
                     setResetTarget(subjectId);
                   }}
                 >
-                  <Trash2 size={14} strokeWidth={2} aria-hidden="true" />
-                  <span>Đặt lại {meta.courseCode}</span>
+                  Đặt lại {meta.courseCode}
                 </button>
               </div>
             );
           })}
+
+          <div className="es-flat-row es-flat-row--spaced">
+            <div className="es-flat-row__info">
+              <span className="es-setting-row__label">Đặt lại toàn bộ dữ liệu</span>
+              <span className="es-flat-row__meta">
+                Xóa tiến độ cả 3 môn, lịch thi, báo lỗi và đưa cài đặt về mặc định.
+              </span>
+            </div>
+            <button
+              type="button"
+              className="es-hs-btn es-hs-btn--danger-outline es-hs-btn--sm"
+              disabled={!hasAnyData}
+              onClick={() => {
+                setResetAllIncludePdfs(false);
+                setResetAllOpen(true);
+              }}
+            >
+              Đặt lại tất cả
+            </button>
+          </div>
         </div>
       </section>
 
-      {/* Mandatory Confirm Modal for Backup Import (REG-014) */}
+      {/* Confirm modal: backup import */}
       <ConfirmModal
         open={importConfirmOpen && Boolean(summary)}
         tone={importMode === 'replace' ? 'danger' : 'default'}
@@ -1554,21 +1675,19 @@ export function SettingsPage() {
         loading={importing}
         title={
           importMode === 'replace'
-            ? 'Xác nhận ghi đè toàn bộ tiến độ hiện tại?'
-            : 'Xác nhận gộp bản sao lưu JSON?'
+            ? 'Xác nhận ghi đè toàn bộ dữ liệu?'
+            : 'Xác nhận gộp với dữ liệu hiện tại?'
         }
         description={
           importMode === 'replace'
-            ? `Thao tác này sẽ xóa ${inspection?.existingRecordsInScope ?? 0} bản ghi hiện có${
+            ? `Thao tác này sẽ xóa ${inspection?.existingRecordsInScope ?? 0} mục hiện có${
                 summary?.scope === 'single_subject' && summary.subjectId
                   ? ` của môn ${summary.subjectId.toUpperCase()}`
-                  : ' trên cả 3 học phần'
-              } và thay thế bằng ${summary?.totalRecords ?? 0} bản ghi từ tệp sao lưu. Hành động không thể hoàn tác.`
-            : `Hệ thống sẽ gộp ${summary?.totalRecords ?? 0} bản ghi vào dữ liệu hiện có, ưu tiên bản ghi mới hơn theo updatedAt.`
+                  : ' trên cả 3 môn'
+              } và thay bằng ${summary?.totalRecords ?? 0} mục từ tệp sao lưu. Không thể hoàn tác.`
+            : `Hệ thống sẽ gộp ${summary?.totalRecords ?? 0} mục vào dữ liệu hiện có, tự động ưu tiên bản cập nhật mới hơn.`
         }
-        confirmLabel={
-          importMode === 'replace' ? 'Ghi đè dữ liệu' : 'Xác nhận gộp dữ liệu'
-        }
+        confirmLabel={importMode === 'replace' ? 'Ghi đè dữ liệu' : 'Xác nhận gộp'}
         cancelLabel="Hủy"
         onConfirm={() => {
           void handleConfirmImport();
@@ -1578,14 +1697,14 @@ export function SettingsPage() {
         }}
       />
 
-      {/* Confirm Modal for Clearing All Custom PDFs */}
+      {/* Confirm modal: clear all custom PDFs */}
       <ConfirmModal
         open={clearPdfsOpen}
         tone="danger"
         initialFocus="cancel"
         loading={clearingPdfs}
-        title="Xóa toàn bộ PDF cá nhân đã lưu?"
-        description={`Bạn sắp xóa ${pdfUsage.totalCount} tệp PDF (${formatBytes(pdfUsage.totalBytes)}) và dấu trang đọc tương ứng khỏi IndexedDB. Tiến độ câu hỏi, bài học và thi thử sẽ KHÔNG bị xóa.`}
+        title="Xóa toàn bộ tài liệu cá nhân?"
+        description={`Bạn sắp xóa ${pdfUsage.totalCount} tệp PDF (${formatPdfMb(pdfUsage.totalBytes)}) và vị trí trang đang đọc khỏi trình duyệt này. Tiến độ câu hỏi, bài học và thi thử vẫn được giữ nguyên.`}
         confirmLabel="Xóa toàn bộ PDF"
         cancelLabel="Giữ lại"
         onConfirm={() => {
@@ -1596,7 +1715,7 @@ export function SettingsPage() {
         }}
       />
 
-      {/* Confirm Modal for Deleting a Single Issue Report */}
+      {/* Confirm modal: delete single issue report */}
       <ConfirmModal
         open={deleteIssueTarget !== null}
         tone="danger"
@@ -1605,7 +1724,7 @@ export function SettingsPage() {
         title="Xóa báo lỗi này?"
         description={
           deleteIssueTarget
-            ? `Bạn sắp xóa báo lỗi "${ISSUE_CATEGORY_LABELS[deleteIssueTarget.category]}" (${deleteIssueTarget.questionId ?? deleteIssueTarget.reportId}) khỏi IndexedDB.`
+            ? `Báo lỗi "${ISSUE_CATEGORY_LABELS[deleteIssueTarget.category]}" sẽ bị xóa khỏi thiết bị này.`
             : undefined
         }
         confirmLabel="Xóa mục"
@@ -1618,7 +1737,7 @@ export function SettingsPage() {
         }}
       />
 
-      {/* Confirm Modal for Clearing Issue Reports */}
+      {/* Confirm modal: clear issue reports */}
       <ConfirmModal
         open={clearIssuesOpen}
         tone="danger"
@@ -1626,10 +1745,10 @@ export function SettingsPage() {
         loading={deletingIssues}
         title={
           issueSubjectFilter === 'all'
-            ? 'Xóa toàn bộ báo lỗi đã ghi nhận?'
+            ? 'Xóa toàn bộ báo lỗi đã lưu?'
             : `Xóa báo lỗi môn ${SUBJECT_REGISTRY[issueSubjectFilter].courseCode}?`
         }
-        description={`Thao tác này sẽ xóa ${filteredIssues.length} báo lỗi khỏi trình duyệt. Nên nhấn "Sao chép Markdown" hoặc "Xuất JSON" trước khi xóa.`}
+        description={`Thao tác này sẽ xóa ${filteredIssues.length} báo lỗi khỏi trình duyệt. Bạn nên sao chép hoặc tải xuống trước khi xóa.`}
         confirmLabel="Xóa tất cả"
         cancelLabel="Hủy"
         onConfirm={() => {
@@ -1640,16 +1759,16 @@ export function SettingsPage() {
         }}
       />
 
-      {/* Confirm Modal for Single-Subject Reset */}
+      {/* Confirm modal: per-subject reset */}
       <ConfirmModal
         open={resetTarget !== null && resetMeta !== null}
         tone="danger"
         initialFocus="cancel"
         loading={resetting}
-        title={resetMeta ? `Đặt lại tiến độ ${resetMeta.courseCode}?` : 'Đặt lại tiến độ?'}
+        title={resetMeta ? `Đặt lại môn ${resetMeta.courseCode}?` : 'Đặt lại môn học?'}
         description={
           resetMeta && resetTarget
-            ? `Toàn bộ ${recordCounts[resetTarget]} bản ghi (câu hỏi đã làm, nháp, phiên luyện tập, lần thi thử, sổ lỗi sai, đánh dấu, tiến độ bài học, flashcard, lộ trình và ngày thi) của ${resetMeta.courseCode} — ${resetMeta.nameVi} sẽ bị xóa vĩnh viễn. Hai môn còn lại được giữ nguyên.`
+            ? `Toàn bộ ${recordCounts[resetTarget]} mục dữ liệu (câu đã làm, bài nháp, bài thi thử, lỗi sai, câu đã lưu, bài học, thẻ ghi nhớ và ngày thi) của ${resetMeta.courseCode} — ${resetMeta.nameVi} sẽ bị xóa vĩnh viễn. Hai môn còn lại được giữ nguyên.`
             : undefined
         }
         requireConfirmText={resetMeta?.courseCode}
@@ -1678,10 +1797,49 @@ export function SettingsPage() {
             <span>
               Xóa kèm{' '}
               <strong>
-                {pdfUsage.bySubject[resetTarget].count} PDF cá nhân (
-                {formatBytes(pdfUsage.bySubject[resetTarget].totalBytes)})
+                {pdfUsage.bySubject[resetTarget].count} tệp PDF cá nhân (
+                {formatPdfMb(pdfUsage.bySubject[resetTarget].totalBytes)})
               </strong>{' '}
               của môn {SUBJECT_REGISTRY[resetTarget].courseCode}
+            </span>
+          </label>
+        )}
+      </ConfirmModal>
+
+      {/* Confirm modal: reset all data */}
+      <ConfirmModal
+        open={resetAllOpen}
+        tone="danger"
+        initialFocus="cancel"
+        loading={resetting}
+        title="Đặt lại toàn bộ dữ liệu?"
+        description={`Toàn bộ ${totalAllRecords} mục học tập của cả 3 môn, lịch thi, báo lỗi và các tùy chọn hiển thị sẽ bị xóa khỏi trình duyệt này và không thể hoàn tác.`}
+        requireConfirmText={RESET_ALL_CONFIRM_TEXT}
+        requireConfirmHint={`Nhập chính xác "${RESET_ALL_CONFIRM_TEXT}" để xác nhận`}
+        confirmLabel="Xóa toàn bộ dữ liệu"
+        cancelLabel="Hủy"
+        onConfirm={() => {
+          void handleConfirmResetAll();
+        }}
+        onCancel={() => {
+          if (!resetting) {
+            setResetAllOpen(false);
+            setResetAllIncludePdfs(false);
+          }
+        }}
+      >
+        {pdfUsage.totalCount > 0 && (
+          <label className="es-modal-checkbox">
+            <input
+              type="checkbox"
+              checked={resetAllIncludePdfs}
+              onChange={(event) => setResetAllIncludePdfs(event.target.checked)}
+            />
+            <span>
+              Xóa kèm{' '}
+              <strong>
+                {pdfUsage.totalCount} tệp PDF cá nhân ({formatPdfMb(pdfUsage.totalBytes)})
+              </strong>
             </span>
           </label>
         )}

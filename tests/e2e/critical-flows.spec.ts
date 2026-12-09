@@ -437,13 +437,14 @@ test.describe('Critical End-to-End Flows (§15)', () => {
       });
       await waitForAppReady(page);
       await page.getByRole('button', { name: 'Đánh dấu' }).click();
-      await expect(page.getByRole('button', { name: 'Đã lưu' })).toBeVisible();
+      await expect(page.getByRole('button', { name: /Đã lưu|Bỏ đánh dấu/i })).toBeVisible();
       await expect(page.getByText('Đã lưu vào mục Đánh dấu ôn lại')).toBeVisible();
 
       // 3. Open Mistake Notebook: confirm mistakeQ present, save personal note, toggle resolved.
       await page.goto('/subject/it3190/mistakes', { waitUntil: 'domcontentloaded' });
       await waitForAppReady(page);
       const noteText = 'Nhầm dấu công thức khi tính tay — cần kiểm tra lại chuẩn L2.';
+      await page.getByRole('button', { name: 'Thêm ghi chú' }).first().click();
       const textarea = page.locator('textarea.ln-textarea').first();
       await expect(textarea).toBeVisible();
       await textarea.fill(noteText);
@@ -478,6 +479,8 @@ test.describe('Critical End-to-End Flows (§15)', () => {
       const resolvedTab = page.getByRole('tab', { name: /Đã khắc phục\s*1/i });
       await expect(resolvedTab).toBeVisible();
       await resolvedTab.click();
+      await expect(page.getByText(noteText)).toBeVisible();
+      await page.getByRole('button', { name: 'Sửa ghi chú' }).first().click();
       await expect(page.locator('textarea.ln-textarea').first()).toHaveValue(noteText);
 
       // 4. Verify Bookmarks contains ONLY bookmarkQ (not mistakeQ).
@@ -589,7 +592,7 @@ test.describe('Critical End-to-End Flows (§15)', () => {
       });
       await waitForAppReady(page);
       await page.getByRole('button', { name: 'Đánh dấu' }).click();
-      await expect(page.getByRole('button', { name: 'Đã lưu' })).toBeVisible();
+      await expect(page.getByRole('button', { name: /Đã lưu|Bỏ đánh dấu/i })).toBeVisible();
       // Wait for IndexedDB commit confirmation toast before full-page navigation.
       await expect(page.getByText('Đã lưu vào mục Đánh dấu ôn lại')).toBeVisible();
 
@@ -601,7 +604,7 @@ test.describe('Critical End-to-End Flows (§15)', () => {
 
       // Export versioned JSON backup.
       const downloadPromise = page.waitForEvent('download');
-      await page.getByRole('button', { name: /Tải xuống sao lưu JSON/i }).click();
+      await page.getByRole('button', { name: /Tải xuống (?:tệp )?sao lưu/i }).click();
       const download = await downloadPromise;
       expect(download.suggestedFilename()).toMatch(/^exam-studio-backup-.*\.json$/);
       const savedBackupPath = testInfo.outputPath('exported-backup.json');
@@ -673,15 +676,18 @@ test.describe('Critical End-to-End Flows (§15)', () => {
       });
       await waitForAppReady(page);
       await page.getByRole('button', { name: 'Đánh dấu' }).click();
-      await expect(page.getByRole('button', { name: 'Đã lưu' })).toBeVisible();
+      await expect(page.getByRole('button', { name: /Đã lưu|Bỏ đánh dấu/i })).toBeVisible();
       await expect(page.getByText('Đã lưu vào mục Đánh dấu ôn lại')).toBeVisible();
+      await page.getByRole('button', { name: /^Bộ lọc/i }).click();
       await page.locator('.es-pr-search-input').fill('khong-bao-gio-trung-it3190');
 
       // Switch to IT3180 practice -> search input must reset empty & show IT3180 scope.
       await page.goto('/subject/it3180/practice', { waitUntil: 'domcontentloaded' });
       await waitForAppReady(page);
       await expect(page.locator('.es-pr-page')).toHaveAttribute('data-subject-scope', 'it3180');
+      await page.getByRole('button', { name: /^Bộ lọc/i }).click();
       await expect(page.locator('.es-pr-search-input')).toHaveValue('');
+      await page.keyboard.press('Escape');
       const activeQId = await page.locator('.es-qc').getAttribute('data-question-id');
       expect(activeQId?.startsWith('it3180-')).toBe(true);
 
@@ -710,9 +716,8 @@ test.describe('Critical End-to-End Flows (§15)', () => {
       await waitForAppReady(page);
 
       const customTab = page.getByRole('tab', { name: /PDF cá nhân/i });
-      if ((await customTab.count()) > 0 && (await customTab.isVisible())) {
-        await customTab.click();
-      }
+      await expect(customTab).toBeVisible();
+      await customTab.click();
 
       const fileInput = page.locator('input[type="file"]').first();
       await fileInput.setInputFiles({

@@ -7,6 +7,7 @@ import {
   useState,
   type FormEvent,
   type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
 } from 'react';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
@@ -23,9 +24,11 @@ import {
   ListTree,
   Maximize2,
   Minimize2,
+  Moon,
   RefreshCw,
   ScanText,
   Search,
+  Sun,
   X,
   ZoomIn,
   ZoomOut,
@@ -57,6 +60,26 @@ const MIN_ZOOM = 0.5;
 const MAX_ZOOM = 2.5;
 const ZOOM_STEP = 0.2;
 const SCANNED_TOTAL_CHARS_THRESHOLD = 20;
+const PDF_DIM_STORAGE_KEY = 'exam-studio-pdf-dim';
+
+function readStoredPdfDim(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const raw = window.localStorage.getItem(PDF_DIM_STORAGE_KEY);
+    return raw === '1' || raw === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function writeStoredPdfDim(enabled: boolean): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(PDF_DIM_STORAGE_KEY, enabled ? '1' : '0');
+  } catch {
+    // Ignore storage access restriction cleanly.
+  }
+}
 
 let workerConfigured = false;
 function ensurePdfWorker(): void {
@@ -298,13 +321,19 @@ export interface PdfViewerProps {
   /** URL string, binary buffer, or Blob. Pass `null`/`undefined` with `unavailableReason` for restricted PDFs. */
   source: string | Uint8Array | ArrayBuffer | Blob | null | undefined;
   title: string;
+  /** Semantic heading level for the toolbar document title (defaults to `'h2'`). */
+  titleAs?: 'h1' | 'h2';
   subtitle?: string;
   initialPage?: number;
   onPageChange?: (page: number, total: number) => void;
   downloadUrl?: string;
   openNewTabUrl?: string;
   returnLabel?: string;
+  /** Accessible label & tooltip for the contextual return button when visible label is shortened. */
+  returnAriaLabel?: string;
   onReturn?: () => void;
+  /** Optional extra controls rendered in the compact toolbar right before fullscreen toggle. */
+  toolbarExtra?: ReactNode;
   filename?: string;
   /** Displayed instead of attempting PDF fetch when publication rights restrict viewing. */
   unavailableReason?: string;
@@ -317,22 +346,26 @@ export interface PdfViewerProps {
 export function PdfViewer({
   source,
   title,
+  titleAs = 'h2',
   subtitle,
   initialPage = 1,
   onPageChange,
   downloadUrl,
   openNewTabUrl,
   returnLabel = 'Quay lại',
+  returnAriaLabel,
   onReturn,
+  toolbarExtra,
   filename,
   unavailableReason,
-  unavailableTitle = 'Tài liệu chưa khả dụng trực tuyến',
+  unavailableTitle = 'Tài liệu chưa mở trực tuyến',
   publicationStatus,
   allowDownload = true,
   className,
 }: PdfViewerProps) {
   const pageInputId = useId();
   const searchInputId = useId();
+  const TitleHeading = titleAs;
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -371,6 +404,15 @@ export function PdfViewer({
 
   const [isNativeFullscreen, setIsNativeFullscreen] = useState(false);
   const [isFallbackFullscreen, setIsFallbackFullscreen] = useState(false);
+  const [dimmed, setDimmed] = useState<boolean>(readStoredPdfDim);
+
+  const handleToggleDim = useCallback(() => {
+    setDimmed((prev) => {
+      const next = !prev;
+      writeStoredPdfDim(next);
+      return next;
+    });
+  }, []);
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -1012,6 +1054,12 @@ export function PdfViewer({
       return;
     }
 
+    if (e.key === 'Escape' && searchOpen) {
+      e.preventDefault();
+      closeSearchBar();
+      return;
+    }
+
     if (isEditableElement(e.target)) return;
 
     if (docStatus !== 'ready') return;
@@ -1027,6 +1075,9 @@ export function PdfViewer({
     } else if (e.key === '-') {
       e.preventDefault();
       handleZoomOut();
+    } else if (e.key === '0') {
+      e.preventDefault();
+      handleFitWidth();
     }
   };
 
@@ -1058,6 +1109,7 @@ export function PdfViewer({
       aria-label={`Trình xem PDF: ${title}`}
       className={[
         'es-pdf',
+        dimmed ? 'es-pdf--dimmed' : '',
         isFallbackFullscreen ? 'es-pdf--fullscreen-fallback' : '',
         isNativeFullscreen ? 'es-pdf--fullscreen-native' : '',
         className ?? '',
@@ -1073,6 +1125,8 @@ export function PdfViewer({
               type="button"
               className="es-btn es-btn--secondary es-btn--sm es-pdf__return-btn"
               onClick={onReturn}
+              aria-label={returnAriaLabel ?? returnLabel}
+              title={returnAriaLabel ?? returnLabel}
             >
               <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
               <span>{returnLabel}</span>
@@ -1096,13 +1150,12 @@ export function PdfViewer({
             </button>
           )}
           <div className="es-pdf__title-wrap">
-            <h2 className="es-pdf__title" title={title}>
+            <TitleHeading className="es-pdf__title" title={title}>
               {title}
-            </h2>
-            {(subtitle || publicationStatus) && (
+            </TitleHeading>
+            {subtitle && (
               <div className="es-pdf__meta">
-                {subtitle && <span className="es-pdf__subtitle">{subtitle}</span>}
-                {publicationStatus && <PublicationBadge value={publicationStatus} compact />}
+                <span className="es-pdf__subtitle">{subtitle}</span>
               </div>
             )}
           </div>
@@ -1152,46 +1205,6 @@ export function PdfViewer({
                 </button>
               </div>
 
-              {/* Zoom controls */}
-              <div className="es-pdf__group" role="group" aria-label="Thu phóng">
-                <button
-                  type="button"
-                  className="es-btn es-btn--ghost es-btn--sm es-btn--icon"
-                  onClick={handleZoomOut}
-                  disabled={effectiveScale <= MIN_ZOOM}
-                  aria-label="Thu nhỏ"
-                  title="Thu nhỏ (-)"
-                >
-                  <ZoomOut size={15} strokeWidth={2} aria-hidden="true" />
-                </button>
-                <span className="es-pdf__zoom-label" aria-live="polite">
-                  {zoomPercent}%
-                </span>
-                <button
-                  type="button"
-                  className="es-btn es-btn--ghost es-btn--sm es-btn--icon"
-                  onClick={handleZoomIn}
-                  disabled={effectiveScale >= MAX_ZOOM}
-                  aria-label="Phóng to"
-                  title="Phóng to (+)"
-                >
-                  <ZoomIn size={15} strokeWidth={2} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  className={[
-                    'es-btn',
-                    fitWidth ? 'es-btn--tint' : 'es-btn--ghost',
-                    'es-btn--sm',
-                  ].join(' ')}
-                  onClick={handleFitWidth}
-                  aria-pressed={fitWidth}
-                  title="Khớp chiều rộng khung xem"
-                >
-                  <span className="es-pdf__fit-label">Vừa rộng</span>
-                </button>
-              </div>
-
               {/* Search toggle */}
               <button
                 type="button"
@@ -1207,6 +1220,69 @@ export function PdfViewer({
                 title="Tìm trong PDF (Ctrl+F)"
               >
                 <Search size={15} strokeWidth={2} aria-hidden="true" />
+              </button>
+
+              {/* Zoom controls */}
+              <div className="es-pdf__group" role="group" aria-label="Thu phóng">
+                <button
+                  type="button"
+                  className="es-btn es-btn--ghost es-btn--sm es-btn--icon"
+                  onClick={handleZoomOut}
+                  disabled={effectiveScale <= MIN_ZOOM}
+                  aria-label="Thu nhỏ"
+                  title="Thu nhỏ (-)"
+                >
+                  <ZoomOut size={15} strokeWidth={2} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className={[
+                    'es-btn',
+                    fitWidth ? 'es-btn--tint' : 'es-btn--ghost',
+                    'es-btn--sm',
+                    'es-pdf__zoom-label',
+                    'es-pdf__zoom-btn',
+                  ].join(' ')}
+                  onClick={handleFitWidth}
+                  aria-pressed={fitWidth}
+                  aria-live="polite"
+                  aria-label={`Thu phóng ${zoomPercent}%, nhấn để vừa chiều rộng`}
+                  title="Khớp chiều rộng (0)"
+                >
+                  {zoomPercent}%
+                </button>
+                <button
+                  type="button"
+                  className="es-btn es-btn--ghost es-btn--sm es-btn--icon"
+                  onClick={handleZoomIn}
+                  disabled={effectiveScale >= MAX_ZOOM}
+                  aria-label="Phóng to"
+                  title="Phóng to (+)"
+                >
+                  <ZoomIn size={15} strokeWidth={2} aria-hidden="true" />
+                </button>
+              </div>
+
+              {/* Night-comfort dim toggle */}
+              <button
+                type="button"
+                className={[
+                  'es-btn',
+                  dimmed ? 'es-btn--tint' : 'es-btn--ghost',
+                  'es-btn--sm',
+                  'es-pdf__dim-btn',
+                ].join(' ')}
+                onClick={handleToggleDim}
+                aria-pressed={dimmed}
+                aria-label="Làm dịu PDF"
+                title={dimmed ? 'Tắt chế độ làm dịu PDF' : 'Làm dịu PDF (đỡ chói ban đêm)'}
+              >
+                {dimmed ? (
+                  <Sun size={15} strokeWidth={2} aria-hidden="true" />
+                ) : (
+                  <Moon size={15} strokeWidth={2} aria-hidden="true" />
+                )}
+                <span className="es-pdf__dim-label">Làm dịu PDF</span>
               </button>
             </>
           )}
@@ -1235,6 +1311,8 @@ export function PdfViewer({
               <Download size={15} strokeWidth={2} aria-hidden="true" />
             </a>
           )}
+
+          {toolbarExtra}
 
           {docStatus === 'ready' && (
             <button
@@ -1366,18 +1444,8 @@ export function PdfViewer({
               )}
               <p className="es-pdf__state-desc">
                 {unavailableReason ??
-                  'Tài liệu này chưa được duyệt phát hành công khai trên máy chủ web. Bạn vẫn có thể học từ câu hỏi/bài học đã số hóa hoặc tự nạp bản PDF cá nhân vào trình duyệt (lưu cục bộ trên IndexedDB).'}
+                  'Tài liệu này hiện chưa được mở trực tuyến. Bạn vẫn có thể ôn qua bài học và câu hỏi đã số hóa, hoặc tự thêm tệp PDF cá nhân ngay trên trình duyệt.'}
               </p>
-              {onReturn && (
-                <button
-                  type="button"
-                  className="es-btn es-btn--secondary es-btn--md"
-                  onClick={onReturn}
-                >
-                  <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
-                  <span>{returnLabel}</span>
-                </button>
-              )}
             </div>
           )}
 

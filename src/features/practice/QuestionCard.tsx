@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { Link, useInRouterContext } from 'react-router-dom';
 import {
   AlertCircle,
@@ -21,7 +21,6 @@ import {
   CollapsiblePanel,
   CollapsiblePanelReopenButton,
   type CollapsiblePanelMode,
-  type CollapsiblePanelTone,
 } from '@/components/CollapsiblePanel';
 import { FigureViewer } from '@/components/FigureViewer';
 import { MathText } from '@/components/MathText';
@@ -41,10 +40,16 @@ import type {
   OriginalExam,
   Question,
   QuestionOption,
+  QuestionSourceType,
   SharedContext,
   SourceReference,
   TableData,
 } from '@/core/types';
+import {
+  sanitizeStudentText,
+  stripSubjectPrefix,
+  UNCERTAIN_VERIFICATION_COPY,
+} from '@/core/utils/studentText';
 import './practice.css';
 
 export type QuestionCardMode = 'practice' | 'exam' | 'review';
@@ -94,8 +99,20 @@ export interface QuestionCardProps {
   ) => void;
   /** Default expanded state for attached `SharedContext` passage. */
   defaultContextExpanded?: boolean;
+  /** Render a single-line quiet header optimized for focused practice (no badge row for VERIFIED). */
+  compactHeader?: boolean;
+  /** Collapse per-option breakdown behind a toggle button until requested. */
+  collapseOptionAnalysisByDefault?: boolean;
+  /** Sanitize internal QA/script audit tokens and hide script-audit chips in student views. */
+  studentClean?: boolean;
+  /** Semantic heading level for the explanation panel header (`h2` avoids heading skips under sr-only `h1`). */
+  explanationHeadingLevel?: 'h2' | 'h3' | 'h4';
   /** Extra action controls rendered on the right side of the card header. */
   headerActions?: ReactNode;
+  /** Primary action bar rendered directly below options and above hint/verdict/explanation panels. */
+  actionSlot?: ReactNode;
+  /** Secondary learning panels (e.g. reopen chips, hints) placed below `actionSlot` and above verdict/explanation. */
+  aboveFeedbackSlot?: ReactNode;
   /** Optional slot rendered at the bottom of the card. */
   footerSlot?: ReactNode;
   className?: string;
@@ -117,6 +134,46 @@ const QUESTION_TYPE_LABEL: Record<Question['questionType'], string> = {
   multiple_choice: 'Chọn nhiều đáp án',
   true_false: 'Đúng / Sai',
 };
+
+const SHORT_SOURCE_TYPE_LABEL: Record<QuestionSourceType, string> = {
+  ORIGINAL_FINAL_EXAM: 'Đề thi thật',
+  ORIGINAL_QUIZ: 'Quiz LMS',
+  ORIGINAL_OTHER_SOURCE: 'Tài liệu gốc khác',
+  ADAPTED_SOURCE: 'Chuyển thể',
+  GENERATED_PRACTICE: 'Tự biên soạn',
+};
+
+const BOILERPLATE_OPT_FIG_RE =
+  /^(?:phương án minh họa(?:\s*\([\s\S]*\)|\s+theo hình đính kèm)?|sơ đồ phương án\s+[a-z0-9]+(?:\s*(?:\([\s\S]*\)|—[\s\S]*))?)\.?$/i;
+
+function isBoilerplateOptionFigureText(raw: string): boolean {
+  const trimmed = raw.trim();
+  return trimmed.length === 0 || BOILERPLATE_OPT_FIG_RE.test(trimmed);
+}
+
+/**
+ * Extends shared `sanitizeStudentText` to strip backtick-wrapped hex hashes
+ * (e.g. `` `#8d15ad` ``) and internal Python/OCR/vector audit sentences from
+ * default student-facing explanation views without altering stored pack records.
+ */
+function cleanStudentExplanationText(raw: string): string {
+  let text = sanitizeStudentText(raw);
+  if (!text) return '';
+  text = text.replace(/\s*\(\s*`?#?[0-9a-f]{5,8}`?\s*\)/gi, '');
+  text = text.replace(/\s*`#[0-9a-f]{5,8}`/gi, '');
+  text = text.replace(
+    /(?:^|(?<=[.!?]\s+))[^.!?\n]*(?:Kiểm chứng[^.!?\n]*Python|math-verification\.py|scriptVerified|Apple Vision OCR|PyMuPDF|vector-keys\.json|vector-outlined|vector nút|fill\s*=\s*#[0-9a-f]{3,8})[^.!?\n]*[.!?]?\s*/gi,
+    '',
+  );
+  text = text.replace(/`?#[0-9a-f]{5,8}`?/gi, '');
+  return text
+    .replace(/\(\s*[,;·–—-]?\s*\)/g, '')
+    .replace(/\s+([,.;:!?])/g, '$1')
+    .replace(/([,(])\s*[,;]\s*/g, '$1')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
 
 /**
  * Returns sequential uppercase display letter (`A`, `B`, `C`, ...) for rendered option index.
@@ -281,7 +338,6 @@ function RelatedLessonChip({ subjectId, lessonId, title }: LessonChipProps) {
 
 interface VerdictDisplay {
   tone: 'success' | 'error' | 'provisional' | 'conflicting' | 'unverified';
-  panelTone: CollapsiblePanelTone;
   title: string;
   detail: string;
 }
@@ -299,10 +355,8 @@ function buildVerdictDisplay(
   if (question.verificationStatus === 'CONFLICTING') {
     return {
       tone: 'conflicting',
-      panelTone: 'conflicting',
-      title: 'Câu hỏi có nhiều nguồn đáp án mâu thuẫn (không chấm điểm trừ)',
+      title: 'Nhiều nguồn đáp án mâu thuẫn (không chấm trừ điểm)',
       detail:
-        gradeResult?.messageVi ??
         'Hệ thống không tự chọn một đáp án duy nhất. Vui lòng đối chiếu các nguồn bên dưới.',
     };
   }
@@ -310,10 +364,8 @@ function buildVerdictDisplay(
   if (question.verificationStatus === 'UNVERIFIED') {
     return {
       tone: 'unverified',
-      panelTone: 'default',
-      title: 'Chưa có đáp án xác minh (không chấm điểm trừ tự động)',
+      title: 'Chưa có đáp án xác minh (không chấm trừ điểm)',
       detail:
-        gradeResult?.messageVi ??
         'Tài liệu gốc chưa có đáp án chính thức hoặc đang chờ đối chiếu. Bạn có thể xem phần phân tích tham khảo bên dưới.',
     };
   }
@@ -323,24 +375,38 @@ function buildVerdictDisplay(
       if (gradeResult.outcome === 'PROVISIONAL_MATCH') {
         return {
           tone: 'provisional',
-          panelTone: 'warning',
-          title: 'Khớp đáp án tham khảo (chưa xác minh chính thức)',
-          detail: gradeResult.messageVi,
+          title: 'Khớp đáp án tạm thời',
+          detail:
+            'Đây là đáp án tham khảo chưa xác minh chính thức — nên đối chiếu thêm với slide hoặc giáo trình gốc.',
         };
       }
+      const provParts: string[] = [];
+      if (question.questionType === 'multiple_choice') {
+        if (gradeResult.diagnostic.missed.length > 0) {
+          const missedLetters = gradeResult.diagnostic.missed
+            .map((id) => displayLetterById.get(id) ?? id)
+            .join(', ');
+          provParts.push(`Bỏ sót: ${missedLetters}.`);
+        }
+        if (gradeResult.diagnostic.extra.length > 0) {
+          const extraLetters = gradeResult.diagnostic.extra
+            .map((id) => displayLetterById.get(id) ?? id)
+            .join(', ');
+          provParts.push(`Chọn thừa/sai: ${extraLetters}.`);
+        }
+      }
+      provParts.push('Câu tạm thời không tính điểm trừ chính thức.');
       return {
         tone: 'provisional',
-        panelTone: 'warning',
-        title: `Khác đáp án tham khảo (gợi ý: ${refLetters || '—'})`,
-        detail: `${gradeResult.messageVi} Lưu ý: câu Tạm thời không tính điểm trừ chính thức.`,
+        title: `Khác đáp án tạm thời — gợi ý tham khảo là ${refLetters || '—'}.`,
+        detail: provParts.join(' '),
       };
     }
     return {
       tone: 'provisional',
-      panelTone: 'warning',
-      title: `Đáp án tham khảo (tạm thời): ${refLetters || '—'}`,
+      title: `Đáp án tạm thời: ${refLetters || '—'}`,
       detail:
-        'Nguồn cộng đồng hoặc giải độc lập — nên kiểm chứng lại với slide/giáo trình gốc trước khi học thuộc.',
+        'Nguồn cộng đồng hoặc giải độc lập — nên kiểm chứng lại với slide hoặc giáo trình gốc trước khi học thuộc.',
     };
   }
 
@@ -349,14 +415,22 @@ function buildVerdictDisplay(
     if (gradeResult.outcome === 'CORRECT') {
       return {
         tone: 'success',
-        panelTone: 'success',
         title: 'Chính xác!',
-        detail: gradeResult.messageVi,
+        detail: '',
+      };
+    }
+    if (question.questionType !== 'multiple_choice') {
+      return {
+        tone: 'error',
+        title: `Chưa đúng — đáp án đúng là ${refLetters || '—'}.`,
+        detail: '',
       };
     }
     const parts: string[] = [];
-    if (question.questionType === 'multiple_choice' && gradeResult.diagnostic.isPartial) {
-      parts.push('Đúng một phần nhưng chưa đủ/thừa lựa chọn (câu nhiều đáp án chỉ tính đúng khi khớp hoàn toàn).');
+    if (gradeResult.diagnostic.isPartial) {
+      parts.push(
+        'Đúng một phần nhưng chưa đủ hoặc thừa lựa chọn (câu nhiều đáp án chỉ tính đúng khi khớp hoàn toàn).',
+      );
     }
     if (gradeResult.diagnostic.missed.length > 0) {
       const missedLetters = gradeResult.diagnostic.missed
@@ -372,21 +446,17 @@ function buildVerdictDisplay(
     }
     return {
       tone: 'error',
-      panelTone: 'error',
-      title: `Chưa chính xác · Đáp án đúng: ${refLetters || '—'}`,
-      detail: parts.length > 0 ? parts.join(' ') : gradeResult.messageVi,
+      title: `Chưa đúng — đáp án đúng là ${refLetters || '—'}.`,
+      detail: parts.join(' '),
     };
   }
 
   return {
     tone: isReviewMode ? 'error' : 'success',
-    panelTone: isReviewMode ? 'default' : 'accent',
     title: isReviewMode
-      ? `Chưa trả lời · Đáp án đúng: ${refLetters || '—'}`
-      : `Đáp án đã xác minh: ${refLetters || '—'}`,
-    detail: isReviewMode
-      ? 'Bạn đã bỏ trống câu hỏi này trong bài thi.'
-      : 'Xem phân tích chi tiết và nguồn chứng minh bên dưới.',
+      ? `Chưa trả lời — đáp án đúng là ${refLetters || '—'}.`
+      : `Đáp án đúng: ${refLetters || '—'}`,
+    detail: isReviewMode ? 'Bạn đã bỏ trống câu hỏi này trong bài thi.' : '',
   };
 }
 
@@ -417,15 +487,32 @@ export function QuestionCard({
   explanationPanelMode,
   onExplanationPanelModeChange,
   defaultContextExpanded = true,
+  compactHeader = false,
+  collapseOptionAnalysisByDefault = true,
+  studentClean = true,
+  explanationHeadingLevel = 'h3',
   headerActions,
+  actionSlot,
+  aboveFeedbackSlot,
   footerSlot,
   className,
 }: QuestionCardProps) {
   const stemHeadingId = useId();
   const contextBodyId = useId();
+  const optionAnalysisId = useId();
   const [contextExpanded, setContextExpanded] = useState(defaultContextExpanded);
   const [uncontrolledExplMode, setUncontrolledExplMode] =
     useState<CollapsiblePanelMode>('expanded');
+  const [optionAnalysisExpanded, setOptionAnalysisExpanded] = useState(
+    !collapseOptionAnalysisByDefault,
+  );
+
+  useEffect(() => {
+    setOptionAnalysisExpanded(!collapseOptionAnalysisByDefault);
+  }, [question.id, collapseOptionAnalysisByDefault]);
+
+  const formatProse = (raw: string): string =>
+    studentClean ? cleanStudentExplanationText(raw) : raw;
 
   const isExamMode = mode === 'exam';
   const isReviewMode = mode === 'review';
@@ -553,7 +640,7 @@ export function QuestionCard({
     const list: SourceReference[] = [];
     const pushUnique = (ref: SourceReference | undefined) => {
       if (!ref) return;
-      const key = `${ref.materialId}:${ref.pdfPage ?? ''}:${ref.originalQuestionNumber ?? ''}:${ref.evidenceType}`;
+      const key = `${ref.materialId}:${ref.pdfPage ?? ''}:${ref.printedPage ?? ''}:${ref.originalQuestionNumber ?? ''}`;
       if (!seen.has(key)) {
         seen.add(key);
         list.push(ref);
@@ -571,10 +658,51 @@ export function QuestionCard({
     [renderedOptions, question.optionExplanations],
   );
 
+  const hasOptionFigures = useMemo(
+    () => renderedOptions.some((opt) => Boolean(opt.figureId)),
+    [renderedOptions],
+  );
+
   const competingAnswers = question.answerProvenance.competingAnswers ?? [];
+  const cleanChapterLabel = chapterLabel
+    ? stripSubjectPrefix(chapterLabel, question.subjectId)
+    : undefined;
+  const cleanTopicLabel = topicLabel
+    ? stripSubjectPrefix(topicLabel, question.subjectId)
+    : undefined;
+  const uncertainNotice =
+    !isExamMode && question.verificationStatus !== 'VERIFIED'
+      ? UNCERTAIN_VERIFICATION_COPY[question.verificationStatus]
+      : null;
+
+  const compactMetaParts: string[] = [];
+  if (isExamMode) {
+    if (questionNumberLabel) compactMetaParts.push(questionNumberLabel);
+  } else {
+    compactMetaParts.push(SHORT_SOURCE_TYPE_LABEL[question.sourceType]);
+    if (cleanChapterLabel) compactMetaParts.push(cleanChapterLabel);
+  }
+  if (optionsShuffled) {
+    compactMetaParts.push('Đã xáo đáp án');
+  }
+  const compactMetaText = compactMetaParts.join(' · ');
+
+  const summaryText = formatProse(question.explanation.summary);
+  const reasoningText = formatProse(question.explanation.correctReasoning);
+  const showReasoningSection =
+    reasoningText.length > 0 && reasoningText !== summaryText;
+  const showVerificationNoteInFooter =
+    !studentClean ||
+    question.verificationStatus === 'CONFLICTING' ||
+    question.verificationStatus === 'UNVERIFIED';
+  const verificationNotesText = showVerificationNoteInFooter
+    ? formatProse(question.answerProvenance.verificationNotes)
+    : '';
+  const SubHeadingTag = explanationHeadingLevel === 'h2' ? 'h3' : 'h4';
 
   const rootClassName = [
     'es-qc',
+    compactHeader ? 'es-qc--compact' : '',
     isExamMode ? 'es-qc--exam' : '',
     isReviewMode ? 'es-qc--review' : '',
     className ?? '',
@@ -590,89 +718,127 @@ export function QuestionCard({
       data-mode={mode}
     >
       {/* Card Header */}
-      <header className="es-qc-header">
-        <div className="es-qc-header-left">
-          <div className="es-qc-title-row">
-            {questionNumberLabel ? (
-              <span className="es-qc-number" id={stemHeadingId}>
-                {questionNumberLabel}
-              </span>
-            ) : (
-              <span className="es-qc-number" id={stemHeadingId}>
-                Câu hỏi
-              </span>
-            )}
-
-            <span
-              className={`es-qc-type-pill ${isMultiple ? 'es-qc-type-pill--multi' : ''}`}
-            >
-              {QUESTION_TYPE_LABEL[question.questionType]}
+      {compactHeader ? (
+        <header className="es-qc-header es-qc-header--compact">
+          <div className="es-qc-compact-lead">
+            <span className="sr-only" id={stemHeadingId}>
+              {questionNumberLabel ?? 'Câu hỏi'}
             </span>
-
+            {compactMetaText ? (
+              <span className="es-qc-compact-meta" title={compactMetaText}>
+                {compactMetaText}
+              </span>
+            ) : null}
+            {isMultiple ? (
+              <span className="es-qc-type-pill es-qc-type-pill--multi">
+                {QUESTION_TYPE_LABEL.multiple_choice}
+              </span>
+            ) : null}
+            {uncertainNotice ? (
+              <span
+                className={`es-qc-verify-tag es-qc-verify-tag--${question.verificationStatus.toLowerCase()}`}
+                title={uncertainNotice.summary}
+              >
+                {uncertainNotice.label}
+              </span>
+            ) : null}
             {isFlagged ? (
-              <span className="es-qc-state-pill">
+              <span className="es-qc-compact-flag">
                 <Flag size={12} aria-hidden="true" />
                 Cần xem lại
               </span>
             ) : null}
+          </div>
 
-            {isBookmarked ? (
-              <span className="es-qc-state-pill">
-                <Bookmark size={12} aria-hidden="true" />
-                Đã đánh dấu
+          {headerActions ? (
+            <div className="es-qc-header-actions">{headerActions}</div>
+          ) : null}
+        </header>
+      ) : (
+        <header className="es-qc-header">
+          <div className="es-qc-header-left">
+            <div className="es-qc-title-row">
+              {questionNumberLabel ? (
+                <span className="es-qc-number" id={stemHeadingId}>
+                  {questionNumberLabel}
+                </span>
+              ) : (
+                <span className="es-qc-number" id={stemHeadingId}>
+                  Câu hỏi
+                </span>
+              )}
+
+              <span
+                className={`es-qc-type-pill ${isMultiple ? 'es-qc-type-pill--multi' : ''}`}
+              >
+                {QUESTION_TYPE_LABEL[question.questionType]}
               </span>
+
+              {isFlagged ? (
+                <span className="es-qc-state-pill">
+                  <Flag size={12} aria-hidden="true" />
+                  Cần xem lại
+                </span>
+              ) : null}
+
+              {isBookmarked ? (
+                <span className="es-qc-state-pill">
+                  <Bookmark size={12} aria-hidden="true" />
+                  Đã đánh dấu
+                </span>
+              ) : null}
+
+              {optionsShuffled ? (
+                <span
+                  className="es-qc-shuffle-pill"
+                  title="Thứ tự phương án đang được xáo trộn tất định; chấm điểm theo ID phương án."
+                >
+                  <Shuffle size={11} aria-hidden="true" />
+                  Đã xáo thứ tự
+                </span>
+              ) : null}
+            </div>
+
+            {/* Badges & Provenance refs — strictly suppressed in timed exam mode (REG-009/015) */}
+            {!isExamMode ? (
+              <div className="es-qc-meta-row">
+                <VerificationBadge value={question.verificationStatus} size="sm" />
+                <SourceTypeBadge value={question.sourceType} size="sm" />
+                {question.difficulty !== 'UNCLASSIFIED' ? (
+                  <DifficultyBadge value={question.difficulty} size="sm" />
+                ) : null}
+                {question.originalExamRefs.map((ref) => {
+                  const exam = lookupItem(examsById, ref.examId);
+                  const label = exam
+                    ? `${exam.semester}${exam.examCode ? ` · Mã ${exam.examCode}` : ''} · Câu ${ref.questionNumber}`
+                    : `${ref.examId} · Câu ${ref.questionNumber}`;
+                  return (
+                    <span
+                      key={`${ref.examId}-${ref.questionNumber}`}
+                      className="es-qc-exam-ref"
+                      title={exam?.title ?? ref.examId}
+                    >
+                      {label}
+                    </span>
+                  );
+                })}
+              </div>
             ) : null}
 
-            {optionsShuffled ? (
-              <span
-                className="es-qc-shuffle-pill"
-                title="Thứ tự phương án đang được xáo trộn tất định; chấm điểm theo ID phương án."
-              >
-                <Shuffle size={11} aria-hidden="true" />
-                Đã xáo thứ tự
-              </span>
+            {cleanChapterLabel || cleanTopicLabel ? (
+              <div className="es-qc-crumb">
+                {cleanChapterLabel ? <span>{cleanChapterLabel}</span> : null}
+                {cleanChapterLabel && cleanTopicLabel ? <span aria-hidden="true">›</span> : null}
+                {cleanTopicLabel ? <span>{cleanTopicLabel}</span> : null}
+              </div>
             ) : null}
           </div>
 
-          {/* Badges & Provenance refs — strictly suppressed in timed exam mode (REG-009/015) */}
-          {!isExamMode ? (
-            <div className="es-qc-meta-row">
-              <VerificationBadge value={question.verificationStatus} size="sm" />
-              <SourceTypeBadge value={question.sourceType} size="sm" />
-              {question.difficulty !== 'UNCLASSIFIED' ? (
-                <DifficultyBadge value={question.difficulty} size="sm" />
-              ) : null}
-              {question.originalExamRefs.map((ref) => {
-                const exam = lookupItem(examsById, ref.examId);
-                const label = exam
-                  ? `${exam.semester}${exam.examCode ? ` · Mã ${exam.examCode}` : ''} · Câu ${ref.questionNumber}`
-                  : `${ref.examId} · Câu ${ref.questionNumber}`;
-                return (
-                  <span
-                    key={`${ref.examId}-${ref.questionNumber}`}
-                    className="es-qc-exam-ref"
-                    title={exam?.title ?? ref.examId}
-                  >
-                    {label}
-                  </span>
-                );
-              })}
-            </div>
+          {headerActions ? (
+            <div className="es-qc-header-actions">{headerActions}</div>
           ) : null}
-
-          {chapterLabel || topicLabel ? (
-            <div className="es-qc-crumb">
-              {chapterLabel ? <span>{chapterLabel}</span> : null}
-              {chapterLabel && topicLabel ? <span aria-hidden="true">›</span> : null}
-              {topicLabel ? <span>{topicLabel}</span> : null}
-            </div>
-          ) : null}
-        </div>
-
-        {headerActions ? (
-          <div className="es-qc-header-actions">{headerActions}</div>
-        ) : null}
-      </header>
+        </header>
+      )}
 
       {/* Stale Answer Contract Notice (REG-013) */}
       {staleContractNote && !isExamMode ? (
@@ -792,7 +958,7 @@ export function QuestionCard({
 
       {/* Answer Options */}
       <div
-        className="es-qc-options"
+        className={`es-qc-options ${hasOptionFigures ? 'es-qc-options--grid' : ''}`}
         role={isMultiple ? 'group' : 'radiogroup'}
         aria-label={isMultiple ? 'Chọn một hoặc nhiều phương án' : 'Chọn một phương án'}
       >
@@ -829,12 +995,10 @@ export function QuestionCard({
               );
             } else if (!isSelected && isRefCorrect) {
               optionStateClass = 'is-missed';
-              const missedLabel =
-                isMultiple && selectedOptionIds.length > 0 ? 'Bỏ sót' : 'Đáp án đúng';
               statusBadge = (
                 <span className="es-qc-option-status es-qc-option-status--missed">
                   <CheckCircle2 size={13} aria-hidden="true" />
-                  {missedLabel}
+                  Đáp án đúng
                 </span>
               );
             }
@@ -896,11 +1060,17 @@ export function QuestionCard({
 
           const showOriginalLabel =
             optionsShuffled && opt.label !== displayLetter && !isExamMode;
+          const suppressOptionText =
+            Boolean(optFigure) && isBoilerplateOptionFigureText(opt.text);
+          const optFigureCaption =
+            optFigure?.caption && !isBoilerplateOptionFigureText(optFigure.caption)
+              ? optFigure.caption
+              : undefined;
 
           return (
             <div
               key={opt.id}
-              className={`es-qc-option ${optionStateClass} ${isInteractive ? '' : 'is-disabled'}`}
+              className={`es-qc-option ${optionStateClass} ${optFigure ? 'es-qc-option--has-figure' : ''} ${isInteractive ? '' : 'is-disabled'}`}
             >
               <button
                 type="button"
@@ -917,8 +1087,14 @@ export function QuestionCard({
                   {displayLetter}
                 </span>
 
-                <span className="es-qc-option-content">
-                  <MathText text={opt.text} inline />
+                <span
+                  className={`es-qc-option-content ${suppressOptionText ? 'es-qc-option-content--compact' : ''}`}
+                >
+                  {suppressOptionText ? (
+                    <span className="sr-only">Phương án {displayLetter}</span>
+                  ) : (
+                    <MathText text={opt.text} inline />
+                  )}
                   {showOriginalLabel ? (
                     <span className="es-qc-option-orig-label">(gốc {opt.label})</span>
                   ) : null}
@@ -932,7 +1108,7 @@ export function QuestionCard({
                   <FigureViewer
                     src={optFigure.src}
                     alt={optFigure.alt}
-                    caption={optFigure.caption}
+                    caption={optFigureCaption}
                     kind={optFigure.kind}
                     isDerivative={optFigure.isDerivative}
                     size="option"
@@ -944,6 +1120,9 @@ export function QuestionCard({
         })}
       </div>
 
+      {/* Primary Action Row directly beneath options (above hint / verdict / explanation) */}
+      {actionSlot ? <div className="es-qc-action-slot">{actionSlot}</div> : null}
+
       {/* Previous Check Notice after option change (REG-008) */}
       {previousCheckNote && !revealAnswers && !isExamMode ? (
         <div className="es-qc-notice es-qc-notice--info" role="status">
@@ -951,6 +1130,9 @@ export function QuestionCard({
           <span>{previousCheckNote}</span>
         </div>
       ) : null}
+
+      {/* Secondary Panels (e.g. reopen chips, hints) placed above verdict/explanation */}
+      {aboveFeedbackSlot}
 
       {/* Verdict Banner + Explanation Panel (never shown in `exam` mode) */}
       {revealAnswers && verdictDisplay ? (
@@ -973,7 +1155,9 @@ export function QuestionCard({
             )}
             <div className="es-qc-verdict-body">
               <span className="es-qc-verdict-title">{verdictDisplay.title}</span>
-              <span className="es-qc-verdict-detail">{verdictDisplay.detail}</span>
+              {verdictDisplay.detail ? (
+                <span className="es-qc-verdict-detail">{verdictDisplay.detail}</span>
+              ) : null}
             </div>
           </div>
 
@@ -990,15 +1174,16 @@ export function QuestionCard({
             <CollapsiblePanel
               mode={activeExplMode}
               onModeChange={handleExplModeChange}
+              headingLevel={explanationHeadingLevel}
               title={
                 question.verificationStatus === 'CONFLICTING'
-                  ? 'Đối chiếu các nguồn mâu thuẫn & giải thích'
+                  ? 'Đối chiếu các nguồn mâu thuẫn và giải thích'
                   : question.verificationStatus === 'UNVERIFIED'
-                    ? 'Phân tích tham khảo & nguồn gốc'
-                    : 'Giải thích chi tiết & chứng minh nguồn'
+                    ? 'Phân tích tham khảo'
+                    : 'Lời giải chi tiết'
               }
               subtitle={ANSWER_BASIS_LABEL[question.answerProvenance.basis]}
-              tone={verdictDisplay.panelTone}
+              tone="default"
               collapsible
               closable={!isReviewMode}
               collapseLabel="Thu gọn lời giải"
@@ -1010,9 +1195,9 @@ export function QuestionCard({
                 {question.verificationStatus === 'CONFLICTING' &&
                 competingAnswers.length > 0 ? (
                   <div className="es-qc-expl-section">
-                    <h4 className="es-qc-expl-heading">
+                    <SubHeadingTag className="es-qc-expl-heading">
                       Các nguồn đáp án đang mâu thuẫn ({competingAnswers.length})
-                    </h4>
+                    </SubHeadingTag>
                     <div className="es-qc-conflict-grid">
                       {competingAnswers.map((entry, cIdx) => {
                         const chosenLabels = entry.optionIds.map((oid) => {
@@ -1038,7 +1223,7 @@ export function QuestionCard({
                         return (
                           <div key={`conflict-${cIdx}`} className="es-qc-conflict-card">
                             <span className="es-qc-conflict-source">
-                              Nguồn {cIdx + 1}: {entry.sourceLabel}
+                              Nguồn {cIdx + 1}: {formatProse(entry.sourceLabel)}
                             </span>
                             <div className="es-qc-conflict-choice">
                               <span>
@@ -1047,7 +1232,7 @@ export function QuestionCard({
                               </span>
                             </div>
                             <div className="es-qc-conflict-rationale">
-                              <MathText text={entry.rationale} />
+                              <MathText text={formatProse(entry.rationale)} />
                             </div>
                             {conflictRef ? (
                               <div>
@@ -1070,69 +1255,43 @@ export function QuestionCard({
                 ) : null}
 
                 {/* Summary */}
-                <div className="es-qc-expl-section">
-                  <h4 className="es-qc-expl-heading">Tóm tắt</h4>
-                  <div className="es-qc-expl-summary">
-                    <MathText text={question.explanation.summary} />
+                {summaryText ? (
+                  <div className="es-qc-expl-section">
+                    <SubHeadingTag className="es-qc-expl-heading">Tóm tắt</SubHeadingTag>
+                    <div className="es-qc-expl-summary">
+                      <MathText text={summaryText} />
+                    </div>
                   </div>
-                </div>
+                ) : null}
 
                 {/* Correct reasoning */}
-                <div className="es-qc-expl-section">
-                  <h4 className="es-qc-expl-heading">Lập luận chi tiết</h4>
-                  <MathText text={question.explanation.correctReasoning} />
-                </div>
+                {showReasoningSection ? (
+                  <div className="es-qc-expl-section">
+                    <SubHeadingTag className="es-qc-expl-heading">
+                      Lập luận chi tiết
+                    </SubHeadingTag>
+                    <MathText text={reasoningText} />
+                  </div>
+                ) : null}
 
                 {/* Calculation steps */}
                 {question.explanation.calculationSteps &&
                 question.explanation.calculationSteps.length > 0 ? (
                   <div className="es-qc-expl-section">
-                    <h4 className="es-qc-expl-heading">Các bước tính toán</h4>
+                    <SubHeadingTag className="es-qc-expl-heading">
+                      Các bước tính toán
+                    </SubHeadingTag>
                     <ol className="es-qc-steps">
-                      {question.explanation.calculationSteps.map((step, sIdx) => (
-                        <li key={`step-${sIdx}`}>
-                          <MathText text={step} />
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                ) : null}
-
-                {/* Per-option explanations aligned with rendered letter */}
-                {hasOptionExplanations ? (
-                  <div className="es-qc-expl-section">
-                    <h4 className="es-qc-expl-heading">Phân tích từng phương án</h4>
-                    <ul className="es-qc-opt-expl-list">
-                      {renderedOptions.map((opt, oIdx) => {
-                        const explText = question.optionExplanations[opt.id]?.trim();
-                        if (!explText) return null;
-                        const letter = getDisplayOptionLetter(oIdx);
-                        const isRef = correctSet.has(opt.id);
-                        const itemToneClass = isRef
-                          ? question.verificationStatus === 'VERIFIED'
-                            ? 'is-ref-verified'
-                            : question.verificationStatus === 'PROVISIONAL'
-                              ? 'is-ref-provisional'
-                              : ''
-                          : '';
+                      {question.explanation.calculationSteps.map((step, sIdx) => {
+                        const cleanStep = formatProse(step);
+                        if (!cleanStep) return null;
                         return (
-                          <li
-                            key={`oe-${opt.id}`}
-                            className={`es-qc-opt-expl-item ${itemToneClass}`}
-                          >
-                            <span className="es-qc-opt-expl-letter">{letter}</span>
-                            <div className="es-qc-opt-expl-text">
-                              <MathText text={explText} />
-                              {optionsShuffled && opt.label !== letter ? (
-                                <span className="es-qc-option-orig-label">
-                                  (nhãn gốc {opt.label})
-                                </span>
-                              ) : null}
-                            </div>
+                          <li key={`step-${sIdx}`}>
+                            <MathText text={cleanStep} />
                           </li>
                         );
                       })}
-                    </ul>
+                    </ol>
                   </div>
                 ) : null}
 
@@ -1140,13 +1299,19 @@ export function QuestionCard({
                 {question.explanation.commonPitfalls &&
                 question.explanation.commonPitfalls.length > 0 ? (
                   <div className="es-qc-expl-section">
-                    <h4 className="es-qc-expl-heading">Bẫy thường gặp</h4>
+                    <SubHeadingTag className="es-qc-expl-heading">
+                      Bẫy thường gặp
+                    </SubHeadingTag>
                     <ul className="es-qc-pitfalls">
-                      {question.explanation.commonPitfalls.map((pitfall, pIdx) => (
-                        <li key={`pit-${pIdx}`}>
-                          <MathText text={pitfall} inline />
-                        </li>
-                      ))}
+                      {question.explanation.commonPitfalls.map((pitfall, pIdx) => {
+                        const cleanPitfall = formatProse(pitfall);
+                        if (!cleanPitfall) return null;
+                        return (
+                          <li key={`pit-${pIdx}`}>
+                            <MathText text={cleanPitfall} inline />
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 ) : null}
@@ -1157,56 +1322,122 @@ export function QuestionCard({
                     <Lightbulb size={16} aria-hidden="true" />
                     <div>
                       <strong>Điểm cốt lõi cần nhớ: </strong>
-                      <MathText text={question.explanation.keyTakeaway} inline />
+                      <MathText text={formatProse(question.explanation.keyTakeaway)} inline />
                     </div>
                   </div>
                 ) : null}
 
-                {/* Provenance note + SourceLinkChips + Related Lessons */}
-                <div className="es-qc-provenance">
-                  <div className="es-qc-provenance-row">
-                    <strong>Cơ sở xác minh:</strong>
-                    <span>{ANSWER_BASIS_LABEL[question.answerProvenance.basis]}</span>
-                    {question.answerProvenance.scriptVerified ? (
-                      <span className="es-qc-exam-ref">Đã kiểm toán bằng script</span>
+                {/* Per-option explanations collapsed behind quiet toggle */}
+                {hasOptionExplanations ? (
+                  <div className="es-qc-expl-section">
+                    <button
+                      type="button"
+                      className="es-qc-opt-expl-toggle"
+                      aria-expanded={optionAnalysisExpanded}
+                      aria-controls={optionAnalysisId}
+                      onClick={() => setOptionAnalysisExpanded((prev) => !prev)}
+                    >
+                      <span>
+                        {optionAnalysisExpanded
+                          ? 'Ẩn phân tích từng phương án'
+                          : 'Xem phân tích từng phương án'}
+                      </span>
+                      {optionAnalysisExpanded ? (
+                        <ChevronUp size={15} aria-hidden="true" />
+                      ) : (
+                        <ChevronDown size={15} aria-hidden="true" />
+                      )}
+                    </button>
+                    {optionAnalysisExpanded ? (
+                      <ul id={optionAnalysisId} className="es-qc-opt-expl-list">
+                        {renderedOptions.map((opt, oIdx) => {
+                          const rawExpl = question.optionExplanations[opt.id]?.trim();
+                          if (!rawExpl) return null;
+                          const explText = formatProse(rawExpl);
+                          if (!explText) return null;
+                          const letter = getDisplayOptionLetter(oIdx);
+                          const isRef = correctSet.has(opt.id);
+                          const itemToneClass = isRef
+                            ? question.verificationStatus === 'VERIFIED'
+                              ? 'is-ref-verified'
+                              : question.verificationStatus === 'PROVISIONAL'
+                                ? 'is-ref-provisional'
+                                : ''
+                            : '';
+                          return (
+                            <li
+                              key={`oe-${opt.id}`}
+                              className={`es-qc-opt-expl-item ${itemToneClass}`}
+                            >
+                              <span className="es-qc-opt-expl-letter">{letter}</span>
+                              <div className="es-qc-opt-expl-text">
+                                <MathText text={explText} />
+                                {optionsShuffled && opt.label !== letter ? (
+                                  <span className="es-qc-option-orig-label">
+                                    (nhãn gốc {opt.label})
+                                  </span>
+                                ) : null}
+                              </div>
+                            </li>
+                          );
+                        })}
+                      </ul>
                     ) : null}
                   </div>
-                  <div>
-                    <MathText text={question.answerProvenance.verificationNotes} inline />
+                ) : null}
+
+                {/* Neat provenance & related lesson footer line */}
+                {verificationNotesText ||
+                !studentClean ||
+                combinedSourceRefs.length > 0 ||
+                question.relatedLessonIds.length > 0 ? (
+                  <div className="es-qc-provenance">
+                    {verificationNotesText ? (
+                      <div className="es-qc-provenance-note">
+                        <MathText text={verificationNotesText} inline />
+                      </div>
+                    ) : null}
+                    {!studentClean ? (
+                      <div className="es-qc-provenance-row">
+                        <strong>Cơ sở xác minh:</strong>
+                        <span>{ANSWER_BASIS_LABEL[question.answerProvenance.basis]}</span>
+                        {question.answerProvenance.scriptVerified ? (
+                          <span className="es-qc-exam-ref">Đã kiểm toán bằng script</span>
+                        ) : null}
+                      </div>
+                    ) : null}
+
+                    {combinedSourceRefs.length > 0 || question.relatedLessonIds.length > 0 ? (
+                      <div className="es-qc-chip-row" aria-label="Nguồn học liệu và bài học liên quan">
+                        {combinedSourceRefs.map((ref, rIdx) =>
+                          renderSourceChip(
+                            question,
+                            ref,
+                            `src-${ref.materialId}-${rIdx}`,
+                            materialsById,
+                            returnTo,
+                            returnLabel,
+                            onOpenSource,
+                          ),
+                        )}
+                        {question.relatedLessonIds.map((lessonId) => {
+                          const lesson = lookupItem(lessonsById, lessonId);
+                          const lessonTitle = lesson
+                            ? stripSubjectPrefix(lesson.title, question.subjectId)
+                            : lessonId;
+                          return (
+                            <RelatedLessonChip
+                              key={lessonId}
+                              subjectId={question.subjectId}
+                              lessonId={lessonId}
+                              title={`Bài học: ${lessonTitle}`}
+                            />
+                          );
+                        })}
+                      </div>
+                    ) : null}
                   </div>
-
-                  {combinedSourceRefs.length > 0 ? (
-                    <div className="es-qc-chip-row" aria-label="Nguồn học liệu gốc">
-                      {combinedSourceRefs.map((ref, rIdx) =>
-                        renderSourceChip(
-                          question,
-                          ref,
-                          `src-${ref.materialId}-${rIdx}`,
-                          materialsById,
-                          returnTo,
-                          returnLabel,
-                          onOpenSource,
-                        ),
-                      )}
-                    </div>
-                  ) : null}
-
-                  {question.relatedLessonIds.length > 0 ? (
-                    <div className="es-qc-chip-row" aria-label="Bài học liên quan">
-                      {question.relatedLessonIds.map((lessonId) => {
-                        const lesson = lookupItem(lessonsById, lessonId);
-                        return (
-                          <RelatedLessonChip
-                            key={lessonId}
-                            subjectId={question.subjectId}
-                            lessonId={lessonId}
-                            title={lesson ? `Bài học: ${lesson.title}` : lessonId}
-                          />
-                        );
-                      })}
-                    </div>
-                  ) : null}
-                </div>
+                ) : null}
               </div>
             </CollapsiblePanel>
           )}

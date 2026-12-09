@@ -9,13 +9,12 @@ import { Link, useParams } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowDownRight,
-  ArrowRight,
+  ArrowLeft,
   ArrowUpRight,
   BarChart3,
   Bookmark,
   BookOpen,
   CheckCircle2,
-  Compass,
   ExternalLink,
   FileCheck2,
   Layers,
@@ -34,7 +33,6 @@ import { parseSubjectId, routes } from '@/app/routes';
 import { useSubjectPack } from '@/app/useSubjectPack';
 import { EmptyState } from '@/components/EmptyState';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
-import { SubjectBadge } from '@/components/SubjectBadge';
 import { computeSubjectAnalytics } from '@/core/engine/analytics';
 import { summarizeFlashcardsByChapter } from '@/core/engine/flashcards';
 import {
@@ -55,9 +53,11 @@ import {
   formatDateVi,
   formatDurationSeconds,
   formatPercent,
-} from '@/core/utils';
+} from '@/core/utils/format';
+import { VERIFICATION_LABELS, stripSubjectPrefix } from '@/core/utils/studentText';
 import { db } from '@/storage/db';
 import '../library-notes.css';
+import '@/features/overview/overview-v11.css';
 
 interface LoadedSubjectDexieData {
   questionProgress: QuestionProgressRecord[];
@@ -89,25 +89,25 @@ const VERIFICATION_SERIES: readonly {
 }[] = [
   {
     key: 'VERIFIED',
-    label: 'Đã xác minh',
+    label: VERIFICATION_LABELS.VERIFIED,
     segClass: 'ln-stacked-seg--verified',
     dotClass: 'ln-legend-dot--verified',
   },
   {
     key: 'PROVISIONAL',
-    label: 'Tạm thời',
+    label: VERIFICATION_LABELS.PROVISIONAL,
     segClass: 'ln-stacked-seg--provisional',
     dotClass: 'ln-legend-dot--provisional',
   },
   {
     key: 'CONFLICTING',
-    label: 'Nguồn mâu thuẫn',
+    label: VERIFICATION_LABELS.CONFLICTING,
     segClass: 'ln-stacked-seg--conflicting',
     dotClass: 'ln-legend-dot--conflicting',
   },
   {
     key: 'UNVERIFIED',
-    label: 'Chưa xác minh',
+    label: VERIFICATION_LABELS.UNVERIFIED,
     segClass: 'ln-stacked-seg--unverified',
     dotClass: 'ln-legend-dot--unverified',
   },
@@ -143,6 +143,11 @@ const EXAM_MODE_LABELS: Record<ExamAttemptRecord['mode'], string> = {
   custom: 'Tổng hợp tùy chỉnh',
 };
 
+const VERIFIED_LOWER = VERIFICATION_LABELS.VERIFIED.toLowerCase();
+const PROVISIONAL_LOWER = VERIFICATION_LABELS.PROVISIONAL.toLowerCase();
+const CONFLICTING_LOWER = VERIFICATION_LABELS.CONFLICTING.toLowerCase();
+const UNVERIFIED_LOWER = VERIFICATION_LABELS.UNVERIFIED.toLowerCase();
+
 function computeSimulatedTen(
   correct: number,
   total: number,
@@ -174,33 +179,6 @@ function getTrendBarClass(pct: number | null): string {
   if (pct >= 80) return 'ln-trend-col__bar--high';
   if (pct >= 55) return 'ln-trend-col__bar--mid';
   return 'ln-trend-col__bar--low';
-}
-
-function getPriorityLabel(priority: 'HIGH' | 'MEDIUM' | 'LOW'): {
-  label: string;
-  chipClass: string;
-  itemClass: string;
-} {
-  switch (priority) {
-    case 'HIGH':
-      return {
-        label: 'Ưu tiên cao',
-        chipClass: 'ln-chip--error',
-        itemClass: 'ln-priority-item--high',
-      };
-    case 'MEDIUM':
-      return {
-        label: 'Ưu tiên vừa',
-        chipClass: 'ln-chip--warning',
-        itemClass: 'ln-priority-item--medium',
-      };
-    case 'LOW':
-      return {
-        label: 'Gợi ý',
-        chipClass: 'ln-chip--accent',
-        itemClass: 'ln-priority-item--normal',
-      };
-  }
 }
 
 export interface StatsPageProps {
@@ -331,6 +309,26 @@ export function StatsPage({
     return map;
   }, [pack, subjectId]);
 
+  const weakestChapter = useMemo(() => {
+    if (!analytics) return null;
+    const candidates = analytics.chapterAccuracy.filter(
+      (row) =>
+        row.unresolvedMistakes > 0 ||
+        (row.accuracyPercent !== null && row.accuracyPercent < 80),
+    );
+    if (candidates.length === 0) return null;
+    const sorted = candidates.slice().sort((a, b) => {
+      const aAcc = a.accuracyPercent ?? 101;
+      const bAcc = b.accuracyPercent ?? 101;
+      if (aAcc !== bAcc) return aAcc - bAcc;
+      if (b.unresolvedMistakes !== a.unresolvedMistakes) {
+        return b.unresolvedMistakes - a.unresolvedMistakes;
+      }
+      return a.order - b.order;
+    });
+    return sorted[0] ?? null;
+  }, [analytics]);
+
   // Chronological closed mock exam attempts with delta vs previous attempt
   const mockHistory = useMemo(() => {
     if (!subjectId) return [];
@@ -389,15 +387,13 @@ export function StatsPage({
         elapsedSeconds,
         ungradedCount:
           (snap?.conflictingCount ?? 0) + (snap?.unverifiedCount ?? 0),
-        provisionalTotal: snap?.provisionalTotal ?? 0,
-        provisionalMatch: snap?.provisionalMatch ?? 0,
       };
     });
   }, [subjectId, dexieData.examAttempts]);
 
   if (!subjectId) {
     return (
-      <div className="ln-page">
+      <div className="ln-page ov-stats-page">
         <EmptyState
           title="Không tìm thấy học phần"
           description="Vui lòng chọn môn học hợp lệ từ trang chủ."
@@ -415,9 +411,9 @@ export function StatsPage({
 
   if (packLoading || dexieLoading) {
     return (
-      <div className="ln-page">
+      <div className="ln-page ov-stats-page">
         <LoadingSkeleton variant="heading" width="48%" />
-        <div className="ln-kpi-grid">
+        <div className="ln-kpi-grid ov-stats-kpi-grid">
           <LoadingSkeleton variant="card" lines={2} />
           <LoadingSkeleton variant="card" lines={2} />
           <LoadingSkeleton variant="card" lines={2} />
@@ -430,11 +426,11 @@ export function StatsPage({
 
   if (packError || !pack || !analytics || !flashcardSummary) {
     return (
-      <div className="ln-page">
+      <div className="ln-page ov-stats-page">
         <EmptyState
           icon={<AlertTriangle size={28} />}
           title="Không thể tải dữ liệu thống kê"
-          description={packError ?? 'Gói dữ liệu học phần chưa sẵn sàng.'}
+          description={packError ?? 'Dữ liệu học phần chưa sẵn sàng.'}
           action={
             <button
               type="button"
@@ -459,21 +455,25 @@ export function StatsPage({
   const mockHistoryNewestFirst = mockHistory.slice().reverse();
 
   return (
-    <div className="ln-page">
+    <div className="ln-page ov-stats-page">
+      <Link to={routes.subjectOverview(subjectId)} className="ov-back-link">
+        <ArrowLeft size={15} strokeWidth={1.9} className="ov-shrink-0" aria-hidden="true" />
+        <span>Tổng quan</span>
+      </Link>
+
       {/* Header */}
       <header className="ln-header">
         <div className="ln-header__main">
           <div className="ln-header__eyebrow">
-            <SubjectBadge subjectId={subjectId} variant="code" size="sm" />
-            <span>Phân tích học tập thực tế</span>
+            <span className={`ov-dot ov-dot--${subjectId}`} aria-hidden="true" />
+            <span className="ov-course-code">{subjectMeta.courseCode}</span>
           </div>
           <h1 className="ln-header__title">
-            Thống kê học phần {subjectMeta.courseCode}
+            Thống kê chi tiết
           </h1>
           <p className="ln-header__desc">
-            Mọi chỉ số của môn <strong>{subjectMeta.nameVi}</strong> đều được tính trực tiếp từ
-            ngân hàng câu hỏi hiện có và lịch sử học lưu cục bộ trên trình duyệt này — không ước
-            lượng hay tạo số liệu giả.
+            Tiến độ ôn tập, hiệu suất theo chương và lịch sử thi thử của môn{' '}
+            <strong>{subjectMeta.nameVi}</strong>.
           </p>
         </div>
         <div className="ln-header__actions">
@@ -491,7 +491,7 @@ export function StatsPage({
         </div>
       </header>
 
-      {/* Honest Starter Banner when 0 activity */}
+      {/* Starter notice when no activity yet */}
       {!analytics.hasAnyActivity && (
         <div className="ln-banner ln-banner--accent" role="status">
           <div className="ln-banner__body">
@@ -501,9 +501,8 @@ export function StatsPage({
                 Bạn chưa có lượt luyện tập nào cho {subjectMeta.courseCode}
               </span>
               <span>
-                Độ chính xác, phân tích điểm yếu theo chương và biểu đồ thi thử sẽ tự động cập nhật
-                ngay khi bạn làm câu hỏi đầu tiên, hoàn thành bài học hoặc ôn Flashcard. Các biểu đồ
-                phân bố ngân hàng câu hỏi bên dưới phản ánh dữ liệu thực của học phần.
+                Độ chính xác, hiệu suất theo chương và biểu đồ thi thử sẽ tự động cập nhật ngay khi
+                bạn bắt đầu làm bài, hoàn thành lý thuyết hoặc ôn Flashcard.
               </span>
             </div>
           </div>
@@ -524,29 +523,57 @@ export function StatsPage({
         </div>
       )}
 
-      {/* Summary KPI Row */}
-      <section className="ln-kpi-grid" aria-label="Chỉ số tổng quan học phần">
+      {/* Single concise focus link for the weakest chapter when present */}
+      {weakestChapter && (
+        <p className="ov-weak-note">
+          Chương cần ưu tiên ôn lại:{' '}
+          <span className="ov-weak-note__title">
+            {chapterCodeById.get(weakestChapter.chapterId) ??
+              `Chương ${weakestChapter.order}`}{' '}
+            · {weakestChapter.title}
+          </span>{' '}
+          (
+          {[
+            weakestChapter.accuracyPercent !== null
+              ? `đúng ${weakestChapter.accuracyPercent.toFixed(0)}%`
+              : null,
+            weakestChapter.unresolvedMistakes > 0
+              ? `${weakestChapter.unresolvedMistakes} lỗi chưa khắc phục`
+              : null,
+          ]
+            .filter(Boolean)
+            .join(', ')}
+          ).{' '}
+          <Link
+            to={routes.subjectPractice(subjectId, { chapter: weakestChapter.chapterId })}
+            className="ov-weak-note__link"
+          >
+            Luyện chương này
+          </Link>
+        </p>
+      )}
+
+      {/* Balanced 4x2 Summary KPI Grid */}
+      <section className="ln-kpi-grid ov-stats-kpi-grid" aria-label="Chỉ số tổng quan học phần">
         <div className="ln-kpi ln-kpi--accent">
           <span className="ln-kpi__label">
-            <FileCheck2 size={14} aria-hidden="true" />
+            <FileCheck2 size={14} className="ov-shrink-0" aria-hidden="true" />
             Ngân hàng câu hỏi
           </span>
           <span className="ln-kpi__value">{totalQ}</span>
           <span className="ln-kpi__sub">
-            {verifiedCount} đã xác minh ({formatPercent(verifiedCount, totalQ)})
+            {verifiedCount} {VERIFIED_LOWER} ({formatPercent(verifiedCount, totalQ)})
           </span>
         </div>
 
         <div className="ln-kpi">
           <span className="ln-kpi__label">
-            <Target size={14} aria-hidden="true" />
+            <Target size={14} className="ov-shrink-0" aria-hidden="true" />
             Đã luyện tập
           </span>
           <span className="ln-kpi__value">
             {analytics.attemptedQuestions}
-            <span className="ln-muted" style={{ fontFamily: 'var(--font-mono)', marginLeft: '4px' }}>
-              /{totalQ}
-            </span>
+            <span className="ov-stats-kpi-total">/{totalQ}</span>
           </span>
           <span className="ln-kpi__sub">
             Độ phủ {formatPercent(analytics.attemptedQuestions, totalQ)} ngân hàng
@@ -565,8 +592,8 @@ export function StatsPage({
           }`}
         >
           <span className="ln-kpi__label">
-            <CheckCircle2 size={14} aria-hidden="true" />
-            Độ chính xác (VERIFIED)
+            <CheckCircle2 size={14} className="ov-shrink-0" aria-hidden="true" />
+            Độ chính xác
           </span>
           <span className="ln-kpi__value">
             {analytics.accuracyPercent !== null
@@ -575,14 +602,14 @@ export function StatsPage({
           </span>
           <span className="ln-kpi__sub">
             {analytics.verifiedAttempted > 0
-              ? `${analytics.verifiedCorrect} đúng · ${analytics.verifiedWrong} sai (lần gần nhất)`
-              : 'Chưa có lượt chấm VERIFIED'}
+              ? `${analytics.verifiedCorrect} đúng · ${analytics.verifiedWrong} sai (${VERIFIED_LOWER})`
+              : `Chưa có câu ${VERIFIED_LOWER}`}
           </span>
         </div>
 
         <div className={`ln-kpi ${analytics.unresolvedMistakeCount > 0 ? 'ln-kpi--error' : ''}`}>
           <span className="ln-kpi__label">
-            <XCircle size={14} aria-hidden="true" />
+            <XCircle size={14} className="ov-shrink-0" aria-hidden="true" />
             Lỗi chưa khắc phục
           </span>
           <span className="ln-kpi__value">{analytics.unresolvedMistakeCount}</span>
@@ -593,7 +620,7 @@ export function StatsPage({
 
         <div className="ln-kpi">
           <span className="ln-kpi__label">
-            <Bookmark size={14} aria-hidden="true" />
+            <Bookmark size={14} className="ov-shrink-0" aria-hidden="true" />
             Câu đã đánh dấu
           </span>
           <span className="ln-kpi__value">{analytics.bookmarkedCount}</span>
@@ -602,20 +629,20 @@ export function StatsPage({
 
         <div className="ln-kpi">
           <span className="ln-kpi__label">
-            <BookOpen size={14} aria-hidden="true" />
+            <BookOpen size={14} className="ov-shrink-0" aria-hidden="true" />
             Lý thuyết hoàn thành
           </span>
           <span className="ln-kpi__value">
             {analytics.lessonProgressPercent.toFixed(0)}%
           </span>
           <span className="ln-kpi__sub">
-            {analytics.lessonsCompleted} / {analytics.lessonsTotal} bài học
+            {analytics.lessonsCompleted}/{analytics.lessonsTotal} bài học
           </span>
         </div>
 
         <div className="ln-kpi">
           <span className="ln-kpi__label">
-            <Layers size={14} aria-hidden="true" />
+            <Layers size={14} className="ov-shrink-0" aria-hidden="true" />
             Flashcard thành thạo
           </span>
           <span className="ln-kpi__value">
@@ -629,7 +656,7 @@ export function StatsPage({
 
         <div className="ln-kpi ln-kpi--accent">
           <span className="ln-kpi__label">
-            <TrendingUp size={14} aria-hidden="true" />
+            <TrendingUp size={14} className="ov-shrink-0" aria-hidden="true" />
             Thi thử gần nhất
           </span>
           <span className="ln-kpi__value">
@@ -648,7 +675,6 @@ export function StatsPage({
 
       {/* Bank Composition: Verification Status + Source Breakdown */}
       <div className="ln-two-col">
-        {/* Verification Status Distribution */}
         <section className="ln-section" aria-labelledby="stats-verify-heading">
           <div className="ln-section__head">
             <h2 id="stats-verify-heading" className="ln-section__title">
@@ -661,7 +687,7 @@ export function StatsPage({
           <div
             className="ln-stacked-bar"
             role="img"
-            aria-label={`Phân bố xác minh: ${analytics.byVerification.VERIFIED} đã xác minh, ${analytics.byVerification.PROVISIONAL} tạm thời, ${analytics.byVerification.CONFLICTING} mâu thuẫn, ${analytics.byVerification.UNVERIFIED} chưa xác minh`}
+            aria-label={`Phân bố xác minh: ${analytics.byVerification.VERIFIED} ${VERIFIED_LOWER}, ${analytics.byVerification.PROVISIONAL} ${PROVISIONAL_LOWER}, ${analytics.byVerification.CONFLICTING} ${CONFLICTING_LOWER}, ${analytics.byVerification.UNVERIFIED} ${UNVERIFIED_LOWER}`}
           >
             {VERIFICATION_SERIES.map((item) => {
               const count = analytics.byVerification[item.key];
@@ -678,7 +704,7 @@ export function StatsPage({
             })}
           </div>
 
-          <div className="ln-legend">
+          <div className="ln-legend ov-stats-legend">
             {VERIFICATION_SERIES.map((item) => {
               const count = analytics.byVerification[item.key];
               return (
@@ -696,13 +722,12 @@ export function StatsPage({
           </div>
 
           <p className="ln-muted">
-            Chỉ câu <strong>Đã xác minh (VERIFIED)</strong> được tính vào điểm chấm tự động chính
-            thức. Câu <strong>Mâu thuẫn</strong> và <strong>Chưa xác minh</strong> không bao giờ bị
-            trừ điểm.
+            Chỉ câu <strong>{VERIFICATION_LABELS.VERIFIED}</strong> được tính vào điểm chấm tự động
+            chính thức. Câu <strong>{VERIFICATION_LABELS.CONFLICTING}</strong> và{' '}
+            <strong>{VERIFICATION_LABELS.UNVERIFIED}</strong> không bao giờ bị trừ điểm.
           </p>
         </section>
 
-        {/* Source Type Breakdown */}
         <section className="ln-section" aria-labelledby="stats-source-heading">
           <div className="ln-section__head">
             <h2 id="stats-source-heading" className="ln-section__title">
@@ -745,7 +770,7 @@ export function StatsPage({
             <span>Hiệu suất theo chương</span>
           </h2>
           <span className="ln-section__sub">
-            {analytics.chapterAccuracy.length} chương · độ chính xác tính riêng câu VERIFIED
+            {analytics.chapterAccuracy.length} chương · tính trên câu {VERIFIED_LOWER}
           </span>
         </div>
 
@@ -753,7 +778,7 @@ export function StatsPage({
           <EmptyState
             compact
             title="Chưa có dữ liệu chương"
-            description="Gói học phần chưa có chương nào được cấu hình."
+            description="Học phần chưa có chương nào được thiết lập."
           />
         ) : (
           <div className="table-scroll">
@@ -762,7 +787,7 @@ export function StatsPage({
                 <tr>
                   <th>Chương</th>
                   <th>Tổng câu</th>
-                  <th>Đã X/M</th>
+                  <th>{VERIFICATION_LABELS.VERIFIED}</th>
                   <th>Đã làm</th>
                   <th>Đúng</th>
                   <th>Sai</th>
@@ -855,7 +880,7 @@ export function StatsPage({
             compact
             icon={<Timer size={24} />}
             title="Chưa có bài thi thử nào được nộp"
-            description={`Thực hiện một bài thi thử tính giờ cho môn ${subjectMeta.courseCode} để theo dõi biến động điểm VERIFIED và điểm thang 10 mô phỏng qua từng lần.`}
+            description={`Thực hiện một bài thi thử tính giờ cho môn ${subjectMeta.courseCode} để theo dõi kết quả câu ${VERIFIED_LOWER} và điểm thang 10 mô phỏng qua từng lần.`}
             action={
               <Link
                 to={routes.subjectMock(subjectId)}
@@ -869,29 +894,29 @@ export function StatsPage({
           <div className="ln-trend-wrap">
             <p className="ln-muted">
               Biểu đồ theo thứ tự thời gian (từ cũ đến mới). Thang điểm 10 là{' '}
-              <strong>điểm mô phỏng</strong> tính riêng trên các câu đã xác minh (VERIFIED), không
-              thay thế quy chế chấm điểm chính thức của giảng viên.
+              <strong>điểm mô phỏng</strong> tính riêng trên các câu {VERIFIED_LOWER}, không thay
+              thế quy chế chấm điểm chính thức của giảng viên.
             </p>
 
-            {/* Chronological CSS Bar Chart */}
             <div
               className="ln-trend-chart"
               role="img"
-              aria-label={`Biểu đồ điểm VERIFIED của ${mockHistory.length} lần thi thử`}
+              aria-label={`Biểu đồ điểm câu ${VERIFIED_LOWER} của ${mockHistory.length} lần thi thử`}
             >
               {mockHistory.map((item) => {
                 const heightPct =
                   item.verifiedPct !== null
                     ? Math.max(4, Math.min(100, item.verifiedPct))
                     : 4;
+                const cleanTitle = stripSubjectPrefix(item.attempt.title, subjectId);
                 return (
                   <div
                     key={item.attempt.attemptId}
                     className="ln-trend-col"
-                    title={`Lần #${item.index} (${formatDateVi(new Date(item.submittedAt))}) · ${item.attempt.title}: ${
+                    title={`Lần #${item.index} (${formatDateVi(new Date(item.submittedAt))}) · ${cleanTitle}: ${
                       item.verifiedPct !== null
                         ? `${item.verifiedPct.toFixed(1)}% (${item.simulatedTen ?? '—'}/10 mô phỏng)`
-                        : 'Không có câu VERIFIED'
+                        : `Không có câu ${VERIFIED_LOWER}`
                     }`}
                   >
                     <span className="ln-trend-col__pct">
@@ -913,7 +938,6 @@ export function StatsPage({
               })}
             </div>
 
-            {/* Detailed History Table (newest first) */}
             <div className="table-scroll">
               <table>
                 <thead>
@@ -921,7 +945,7 @@ export function StatsPage({
                     <th>Lần</th>
                     <th>Ngày nộp</th>
                     <th>Đề / Chế độ</th>
-                    <th>VERIFIED</th>
+                    <th>{VERIFICATION_LABELS.VERIFIED}</th>
                     <th>Tỷ lệ %</th>
                     <th>Thang 10 (mô phỏng)</th>
                     <th>Biến động</th>
@@ -938,7 +962,7 @@ export function StatsPage({
                       </td>
                       <td className="ln-ch-title-cell">
                         <div className="ln-ch-title-cell__name">
-                          {item.attempt.title}
+                          {stripSubjectPrefix(item.attempt.title, subjectId)}
                         </div>
                         <div className="ln-muted">
                           {EXAM_MODE_LABELS[item.attempt.mode]}
@@ -1006,7 +1030,6 @@ export function StatsPage({
 
       {/* Theory Completion & Flashcard Mastery Bars */}
       <div className="ln-two-col">
-        {/* Theory Progress */}
         <section className="ln-section" aria-labelledby="stats-theory-heading">
           <div className="ln-section__head">
             <h2 id="stats-theory-heading" className="ln-section__title">
@@ -1017,8 +1040,7 @@ export function StatsPage({
               to={routes.subjectKnowledge(subjectId)}
               className="ln-btn ln-btn--ghost ln-btn--sm"
             >
-              <span>Mở Kiến thức</span>
-              <ArrowRight size={13} aria-hidden="true" />
+              <span>Mở lý thuyết</span>
             </Link>
           </div>
 
@@ -1078,7 +1100,6 @@ export function StatsPage({
           )}
         </section>
 
-        {/* Flashcard Mastery */}
         <section className="ln-section" aria-labelledby="stats-fc-heading">
           <div className="ln-section__head">
             <h2 id="stats-fc-heading" className="ln-section__title">
@@ -1090,7 +1111,6 @@ export function StatsPage({
               className="ln-btn ln-btn--ghost ln-btn--sm"
             >
               <span>Ôn Flashcard</span>
-              <ArrowRight size={13} aria-hidden="true" />
             </Link>
           </div>
 
@@ -1098,7 +1118,7 @@ export function StatsPage({
             <EmptyState
               compact
               title="Chưa có bộ Flashcard"
-              description="Gói học phần chưa chứa thẻ ghi nhớ nào."
+              description="Học phần chưa có thẻ ghi nhớ nào."
             />
           ) : (
             <>
@@ -1145,7 +1165,7 @@ export function StatsPage({
                 )}
               </div>
 
-              <div className="ln-legend">
+              <div className="ln-legend ov-stats-legend">
                 <div className="ln-legend-item">
                   <span className="ln-legend-item__left">
                     <span className="ln-legend-dot ln-legend-dot--mastered" />
@@ -1214,89 +1234,6 @@ export function StatsPage({
           )}
         </section>
       </div>
-
-      {/* Real-Data Study Priority Suggestions */}
-      <section className="ln-section" aria-labelledby="stats-rec-heading">
-        <div className="ln-section__head">
-          <h2 id="stats-rec-heading" className="ln-section__title">
-            <Compass size={18} aria-hidden="true" />
-            <span>Gợi ý ưu tiên ôn tập (từ dữ liệu thực)</span>
-          </h2>
-          <span className="ln-section__sub">
-            Tự động tổng hợp theo tỷ lệ sai, lỗi tồn đọng và bài chưa đọc
-          </span>
-        </div>
-
-        {analytics.recommendations.length === 0 ? (
-          <EmptyState
-            compact
-            icon={<CheckCircle2 size={24} />}
-            title="Chưa có mục cảnh báo ưu tiên"
-            description="Tiến độ hiện tại đang ổn định. Bạn có thể làm thêm đề thi thử để kiểm tra tốc độ."
-            action={
-              <Link
-                to={routes.subjectMock(subjectId)}
-                className="ln-btn ln-btn--sm"
-              >
-                Mở Thi thử
-              </Link>
-            }
-          />
-        ) : (
-          <div className="ln-priority-list">
-            {analytics.recommendations.map((rec) => {
-              const pMeta = getPriorityLabel(rec.priority);
-              return (
-                <div
-                  key={rec.id}
-                  className={`ln-priority-item ${pMeta.itemClass}`}
-                >
-                  <div className="ln-priority-item__body">
-                    <div className="ln-mat-badges">
-                      <span className={`ln-chip ${pMeta.chipClass}`}>
-                        {pMeta.label}
-                      </span>
-                      {rec.evidence.accuracyPercent !== undefined &&
-                        rec.evidence.accuracyPercent !== null && (
-                          <span className="ln-chip ln-chip--mono">
-                            Đúng {rec.evidence.accuracyPercent.toFixed(0)}%
-                          </span>
-                        )}
-                      {rec.evidence.wrongCount !== undefined &&
-                        rec.evidence.wrongCount > 0 && (
-                          <span className="ln-chip ln-chip--error ln-chip--mono">
-                            {rec.evidence.wrongCount} lỗi
-                          </span>
-                        )}
-                      {rec.evidence.dueCount !== undefined &&
-                        rec.evidence.dueCount > 0 && (
-                          <span className="ln-chip ln-chip--warning ln-chip--mono">
-                            {rec.evidence.dueCount} thẻ đến hạn
-                          </span>
-                        )}
-                      {rec.evidence.unreadLessons !== undefined &&
-                        rec.evidence.unreadLessons > 0 && (
-                          <span className="ln-chip ln-chip--info ln-chip--mono">
-                            {rec.evidence.unreadLessons} bài chưa học
-                          </span>
-                        )}
-                    </div>
-                    <div className="ln-priority-item__title">{rec.titleVi}</div>
-                    <p className="ln-priority-item__reason">{rec.rationaleVi}</p>
-                  </div>
-                  <Link
-                    to={rec.targetRoute}
-                    className="ln-btn ln-btn--tint ln-btn--sm"
-                  >
-                    <span>Thực hiện ngay</span>
-                    <ArrowRight size={14} aria-hidden="true" />
-                  </Link>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </section>
     </div>
   );
 }

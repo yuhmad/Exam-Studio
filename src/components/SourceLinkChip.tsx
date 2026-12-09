@@ -2,6 +2,7 @@ import type { MouseEvent } from 'react';
 import { Link, useInRouterContext } from 'react-router-dom';
 import { FileText, Lock } from 'lucide-react';
 import type { SubjectId } from '@/core/types';
+import { stripSubjectPrefix } from '@/core/utils/studentText';
 
 export interface SourceLinkRouteState {
   readonly returnTo?: string;
@@ -130,6 +131,7 @@ export function SourceLinkChip({
     to,
   });
 
+  const displayTitle = stripSubjectPrefix(title, subjectId);
   const qLabel = questionNumber ? formatQuestionNumber(questionNumber) : '';
   const pageLabel = page !== undefined && page >= 1 ? `tr. ${Math.trunc(page)}` : '';
   const printedHint =
@@ -139,7 +141,7 @@ export function SourceLinkChip({
         ? `tr. ${printedPage}`
         : '';
 
-  const tooltipParts = [title];
+  const tooltipParts = [displayTitle];
   if (section) tooltipParts.push(section);
   if (pageLabel || printedHint) tooltipParts.push(`${pageLabel}${printedHint}`.trim());
   if (qLabel) tooltipParts.push(qLabel);
@@ -175,7 +177,7 @@ export function SourceLinkChip({
           aria-hidden="true"
         />
       )}
-      <span className="es-source-chip__title">{title}</span>
+      <span className="es-source-chip__title">{displayTitle}</span>
       {pageLabel && (
         <>
           <span className="es-source-chip__sep" aria-hidden="true">

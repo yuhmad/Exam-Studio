@@ -12,17 +12,17 @@
   /* Core Surfaces & Ink (Ivory Paper) */
   --bg-canvas: #F5F4EF;
   --bg-surface: #FFFEFB;
-  --bg-subtle: #EFECE3;
+  --bg-subtle: #ECE9DF;
   --bg-elevated: #FFFEFB;
   --bg-code: #F1EFE7;
 
   --text-primary: #242824;        /* 13.58:1 on #F5F4EF */
-  --text-secondary: #525851;      /* 7.05:1 on #FFFEFB */
-  --text-muted: #666B65;          /* 5.40:1 on #FFFEFB — fixes DB Studio 3.64:1 */
+  --text-secondary: #4E544D;      /* 7.52:1 on #FFFEFB */
+  --text-muted: #666B65;          /* 5.40:1 on #FFFEFB — contract-pinned */
 
-  --border-default: #E2E3DA;
-  --border-subtle: #ECECE4;
-  --border-strong: #C9CBC0;
+  --border-default: #E4E2D8;
+  --border-subtle: #ECEAE1;
+  --border-strong: #C8C7BC;
 
   /* Global Brand Accent — Academic Oxford Slate (Hub / Settings / Guide) */
   --accent: #264653;              /* #FFFEFB on #264653 = 9.99:1 */
@@ -34,16 +34,19 @@
 
   /* Named Subject Accent Tokens (usable on Multi-Subject Hub cards simultaneously) */
   --subject-it3190-accent: #2E4A7D;
+  --subject-it3190-dot: #2E4A7D;
   --subject-it3190-text: #263F6B;
   --subject-it3190-tint: #E8EEF7;
   --subject-it3190-border: #B4C4E0;
 
   --subject-it3180-accent: #1F5E5B;
+  --subject-it3180-dot: #1F5E5B;
   --subject-it3180-text: #184C4A;
   --subject-it3180-tint: #E5F1F0;
   --subject-it3180-border: #ABD0CE;
 
   --subject-it3120-accent: #643B69;
+  --subject-it3120-dot: #643B69;
   --subject-it3120-text: #542F59;
   --subject-it3120-tint: #F2EAF3;
   --subject-it3120-border: #CFBAD2;
@@ -61,9 +64,9 @@
   --warning-bg: #FBF0D4;
   --warning-border: #D9A043;
 
-  --missed-fg: #92400E;
-  --missed-bg: #FEF0D9;
-  --missed-border: #D97706;
+  --missed-fg: #185830;
+  --missed-bg: #EAF6EE;
+  --missed-border: #3F8C5C;
 
   --flagged-fg: #8A4A05;
   --flagged-bg: #FEF2D6;
@@ -110,20 +113,20 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  /* Core Surfaces & Ink (Warm Charcoal Ivory Dark) */
-  --bg-canvas: #151716;
-  --bg-surface: #1C1F1D;
-  --bg-subtle: #232724;
-  --bg-elevated: #202421;
-  --bg-code: #181B19;
+  /* Core Surfaces & Ink (Warm Charcoal Ivory Dark — distinct tonal layering) */
+  --bg-canvas: #101211;
+  --bg-surface: #1A1E1C;
+  --bg-subtle: #242A26;
+  --bg-elevated: #282F2B;
+  --bg-code: #151816;
 
-  --text-primary: #EDF0EB;        /* 15.66:1 on #151716 */
-  --text-secondary: #B0B9B2;      /* 8.26:1 on #1C1F1D */
-  --text-muted: #869189;          /* 5.09:1 on #1C1F1D */
+  --text-primary: #EEF1EC;        /* 16.5:1 on #101211 */
+  --text-secondary: #B8C1BA;      /* 8.8:1 on #1A1E1C */
+  --text-muted: #98A49B;          /* 6.1:1 on #1A1E1C, 5.1:1 on #242A26 */
 
-  --border-default: #2D332F;
-  --border-subtle: #252A27;
-  --border-strong: #3E4741;
+  --border-default: #2E3531;
+  --border-subtle: #232926;
+  --border-strong: #434D47;
 
   /* Global Brand Accent — Oxford Slate (Dark) */
   --accent: #285363;              /* #FFFEFB on #285363 = 8.30:1 */
@@ -133,38 +136,41 @@
   --accent-tint: #1C2D33;         /* high contrast tint */
   --accent-border: #3B6D80;
 
-  /* Named Subject Accent Tokens (Dark) */
-  --subject-it3190-accent: #304F87;
-  --subject-it3190-text: #95B4EB;
-  --subject-it3190-tint: #1D283B;
-  --subject-it3190-border: #4366A1;
+  /* Named Subject Accent Tokens (Dark — brighter dots for quiet readability) */
+  --subject-it3190-accent: #355896;
+  --subject-it3190-dot: #6D96DE;
+  --subject-it3190-text: #9DBDFF;
+  --subject-it3190-tint: #1B273B;
+  --subject-it3190-border: #3E619B;
 
-  --subject-it3180-accent: #22615E;
-  --subject-it3180-text: #7EC7C2;
-  --subject-it3180-tint: #1A2F2E;
-  --subject-it3180-border: #387B77;
+  --subject-it3180-accent: #246864;
+  --subject-it3180-dot: #56BDB7;
+  --subject-it3180-text: #86D1CC;
+  --subject-it3180-tint: #182E2D;
+  --subject-it3180-border: #357773;
 
-  --subject-it3120-accent: #663D6B;
-  --subject-it3120-text: #CFA0D5;
-  --subject-it3120-tint: #2E2030;
-  --subject-it3120-border: #7D5382;
+  --subject-it3120-accent: #704376;
+  --subject-it3120-dot: #C08AC8;
+  --subject-it3120-text: #D7ACE0;
+  --subject-it3120-tint: #2C1F2F;
+  --subject-it3120-border: #7B5281;
 
   /* Semantic Status (Ivory Dark >= 4.5:1) */
   --success-fg: #6EE7A0;
-  --success-bg: rgba(34, 197, 94, 0.22);
-  --success-border: rgba(74, 222, 128, 0.65);
+  --success-bg: rgba(34, 197, 94, 0.17);
+  --success-border: rgba(74, 222, 128, 0.58);
 
   --error-fg: #FDA4AF;
-  --error-bg: rgba(239, 68, 68, 0.22);
-  --error-border: rgba(248, 113, 113, 0.65);
+  --error-bg: rgba(239, 68, 68, 0.17);
+  --error-border: rgba(248, 113, 113, 0.58);
 
   --warning-fg: #FCD34D;
-  --warning-bg: rgba(245, 158, 11, 0.20);
-  --warning-border: rgba(251, 191, 36, 0.60);
+  --warning-bg: rgba(245, 158, 11, 0.13);
+  --warning-border: rgba(251, 191, 36, 0.45);
 
-  --missed-fg: #FDBA74;
-  --missed-bg: rgba(249, 115, 22, 0.22);
-  --missed-border: rgba(251, 146, 60, 0.65);
+  --missed-fg: #86EFAC;
+  --missed-bg: rgba(34, 197, 94, 0.12);
+  --missed-border: rgba(74, 222, 128, 0.68);
 
   --flagged-fg: #FCD34D;
   --flagged-bg: rgba(245, 158, 11, 0.22);
@@ -314,14 +320,17 @@
   --radius-pill: 9999px;
 
   /* Shell Dimensions */
-  --header-height: 56px;
-  --sidebar-width: 232px;
+  --header-height: 52px;
+  --mobile-header-height: 48px;
+  --sidebar-width: 224px;
   --sidebar-collapsed-width: 56px;
-  --mobile-nav-height: 56px;
+  --mobile-nav-height: 58px;
   --rail-width: 64px;
-  --content-max-width: 1120px;
+  --content-max-width: 1040px;
+  --reading-max-width: 740px;
+  --reading-wide-max-width: 1020px;
   --review-max-width: 1680px;
-  --touch-target-min: 40px;
+  --touch-target-min: 44px;
 
   /* Transitions */
   --transition-fast: 110ms ease;

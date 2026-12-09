@@ -131,6 +131,14 @@ a:hover {
 }
 
 button,
+a,
+[role='button'],
+input,
+select {
+  touch-action: manipulation;
+}
+
+button,
 input,
 select,
 textarea {
