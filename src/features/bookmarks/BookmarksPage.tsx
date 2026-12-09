@@ -725,7 +725,7 @@ export function BookmarksPage({
                           <div className="ln-option-box ln-option-box--provisional">
                             <span className="ln-option-box__title">
                               <CircleAlert size={14} aria-hidden="true" />
-                              <span>Đáp án tạm thời (tham khảo)</span>
+                              <span>{VERIFICATION_LABELS.PROVISIONAL}</span>
                             </span>
                             <ul className="ln-option-list">
                               {correctOptions.map((opt) => (
@@ -742,7 +742,7 @@ export function BookmarksPage({
                           <div className="ln-option-box ln-option-box--conflicting">
                             <span className="ln-option-box__title">
                               <GitCompareArrows size={14} aria-hidden="true" />
-                              <span>Nguồn mâu thuẫn</span>
+                              <span>{VERIFICATION_LABELS.CONFLICTING}</span>
                             </span>
                             <span className="ln-muted">
                               Mở câu hỏi để đối chiếu đầy đủ các nguồn đáp án khác nhau.
@@ -752,7 +752,7 @@ export function BookmarksPage({
                           <div className="ln-option-box ln-option-box--unverified">
                             <span className="ln-option-box__title">
                               <CircleHelp size={14} aria-hidden="true" />
-                              <span>Chưa xác minh</span>
+                              <span>{VERIFICATION_LABELS.UNVERIFIED}</span>
                             </span>
                             <span className="ln-muted">
                               Chưa có đáp án xác nhận từ tài liệu chính thức.

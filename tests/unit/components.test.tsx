@@ -112,9 +112,9 @@ describe('StatusBadge & SourceTypeBadge', () => {
     );
 
     expect(screen.getByText('Đã xác minh')).toBeInTheDocument();
-    expect(screen.getByText('Tạm thời')).toBeInTheDocument();
-    expect(screen.getByText('Nguồn mâu thuẫn')).toBeInTheDocument();
-    expect(screen.getByText('Chưa xác minh')).toBeInTheDocument();
+    expect(screen.getByText('Đáp án tham khảo')).toBeInTheDocument();
+    expect(screen.getByText('Đáp án còn mâu thuẫn')).toBeInTheDocument();
+    expect(screen.getByText('Chưa đủ dữ kiện')).toBeInTheDocument();
 
     expect(
       container.querySelector('[data-badge-kind="verification"][data-badge-value="VERIFIED"]'),

@@ -32,7 +32,9 @@ import {
   buildMockExamFromOriginal,
   compareExamAttempts,
   createExamAttemptRecord,
+  dedupeCanonicalQuestions,
   evaluateExamAttempt,
+  getEffectiveExamCompleteness,
   getExamCountdownState,
   type BuiltMockExam,
 } from '@/core/engine';
@@ -188,7 +190,6 @@ export function MockExamPage({
   const [selectedDifficulties, setSelectedDifficulties] = useState<Difficulty[]>([]);
   const [requestedCount, setRequestedCount] = useState<number>(20);
   const [customDurationMinutes, setCustomDurationMinutes] = useState<number>(30);
-  const [includeProvisional, setIncludeProvisional] = useState(false);
   const [customShuffleOptions, setCustomShuffleOptions] = useState(true);
   const [customAutoSubmit, setCustomAutoSubmit] = useState(true);
   const [customTitle, setCustomTitle] = useState('');
@@ -212,7 +213,6 @@ export function MockExamPage({
     setSelectedChapterIds([]);
     setSelectedTopicIds([]);
     setSelectedDifficulties([]);
-    setIncludeProvisional(false);
     setCustomShuffleOptions(true);
     setCustomAutoSubmit(true);
     setCustomTitle('');
@@ -372,8 +372,9 @@ export function MockExamPage({
   const chapterPoolCounts = useMemo(() => {
     const map = new Map<string, { verified: number; provisional: number; ungraded: number }>();
     if (!pack || !subjectId) return map;
-    for (const q of pack.questions) {
-      if (q.subjectId !== subjectId) continue;
+    const subjectQuestions = pack.questions.filter((q) => q.subjectId === subjectId);
+    const { canonical: dedupedSubject } = dedupeCanonicalQuestions(subjectQuestions);
+    for (const q of dedupedSubject) {
       const cur = map.get(q.chapterId) ?? { verified: 0, provisional: 0, ungraded: 0 };
       if (q.verificationStatus === 'VERIFIED') cur.verified += 1;
       else if (q.verificationStatus === 'PROVISIONAL') cur.provisional += 1;
@@ -393,8 +394,9 @@ export function MockExamPage({
   const topicPoolCounts = useMemo(() => {
     const map = new Map<string, { verified: number; provisional: number }>();
     if (!pack || !subjectId) return map;
-    for (const q of pack.questions) {
-      if (q.subjectId !== subjectId) continue;
+    const subjectQuestions = pack.questions.filter((q) => q.subjectId === subjectId);
+    const { canonical: dedupedSubject } = dedupeCanonicalQuestions(subjectQuestions);
+    for (const q of dedupedSubject) {
       const cur = map.get(q.topicId) ?? { verified: 0, provisional: 0 };
       if (q.verificationStatus === 'VERIFIED') cur.verified += 1;
       else if (q.verificationStatus === 'PROVISIONAL') cur.provisional += 1;
@@ -403,16 +405,23 @@ export function MockExamPage({
     return map;
   }, [pack, subjectId]);
 
-  // Exact eligible pool matching custom criteria (REG-010)
+  // Exact eligible pool matching custom criteria: strict VERIFIED-only with 16-pair canonical dedupe.
   const customPoolStats = useMemo(() => {
     if (!pack || !subjectId) {
-      return { verified: 0, provisional: 0, excludedUngraded: 0, totalEligible: 0 };
+      return {
+        rawVerified: 0,
+        verified: 0,
+        collapsedDuplicates: 0,
+        provisional: 0,
+        excludedUngraded: 0,
+        totalEligible: 0,
+      };
     }
     const chSet = selectedChapterIds.length > 0 ? new Set(selectedChapterIds) : null;
     const tpSet = selectedTopicIds.length > 0 ? new Set(selectedTopicIds) : null;
     const diffSet = selectedDifficulties.length > 0 ? new Set(selectedDifficulties) : null;
 
-    let verified = 0;
+    const matchingVerified = [];
     let provisional = 0;
     let excludedUngraded = 0;
 
@@ -422,58 +431,29 @@ export function MockExamPage({
       if (tpSet && !tpSet.has(q.topicId)) continue;
       if (diffSet && !diffSet.has(q.difficulty)) continue;
 
-      if (q.verificationStatus === 'VERIFIED') verified += 1;
+      if (q.verificationStatus === 'VERIFIED') matchingVerified.push(q);
       else if (q.verificationStatus === 'PROVISIONAL') provisional += 1;
       else excludedUngraded += 1;
     }
 
-    const totalEligible = includeProvisional ? verified + provisional : verified;
-    return { verified, provisional, excludedUngraded, totalEligible };
-  }, [
-    pack,
-    subjectId,
-    selectedChapterIds,
-    selectedTopicIds,
-    selectedDifficulties,
-    includeProvisional,
-  ]);
+    const { canonical, collapsedCount } = dedupeCanonicalQuestions(matchingVerified);
+    return {
+      rawVerified: matchingVerified.length,
+      verified: canonical.length,
+      collapsedDuplicates: collapsedCount,
+      provisional,
+      excludedUngraded,
+      totalEligible: canonical.length,
+    };
+  }, [pack, subjectId, selectedChapterIds, selectedTopicIds, selectedDifficulties]);
 
-  const effectiveCustomCount = Math.min(
-    Math.max(0, Math.floor(requestedCount)),
-    customPoolStats.totalEligible,
-  );
-  const clampedByPool =
-    customPoolStats.totalEligible > 0 && requestedCount > customPoolStats.totalEligible;
-
-  const customPreview = useMemo<BuiltMockExam | null>(() => {
-    if (!pack || !subjectId) return null;
-    return buildCustomMockExam(pack.questions, {
-      subjectId,
-      chapterIds: selectedChapterIds.length > 0 ? selectedChapterIds : undefined,
-      topicIds: selectedTopicIds.length > 0 ? selectedTopicIds : undefined,
-      difficulty: selectedDifficulties.length > 0 ? selectedDifficulties : undefined,
-      count: effectiveCustomCount,
-      durationMinutes: customDurationMinutes,
-      includeProvisional,
-      chapterQuotas: useBlueprintQuotas
-        ? pack.manifest.defaultMockBlueprint.chapterQuotas
-        : undefined,
-      shuffleOptions: customShuffleOptions,
-      title: customTitle.trim() || undefined,
-    });
-  }, [
-    pack,
-    subjectId,
-    selectedChapterIds,
-    selectedTopicIds,
-    selectedDifficulties,
-    effectiveCustomCount,
-    customDurationMinutes,
-    includeProvisional,
-    useBlueprintQuotas,
-    customShuffleOptions,
-    customTitle,
-  ]);
+  const normalizedRequestedCount = Math.max(0, Math.floor(requestedCount));
+  const hasShortfall =
+    customPoolStats.totalEligible > 0 && normalizedRequestedCount > customPoolStats.totalEligible;
+  const hasCustomFilters =
+    selectedChapterIds.length > 0 ||
+    selectedTopicIds.length > 0 ||
+    selectedDifficulties.length > 0;
 
   const handleSelectExam = (exam: OriginalExam) => {
     setSelectedExamId(exam.id);
@@ -586,16 +566,18 @@ export function MockExamPage({
   };
 
   const handleStartCustomMock = async () => {
-    if (!pack || !subjectId || effectiveCustomCount <= 0) return;
+    if (!pack || !subjectId || normalizedRequestedCount <= 0 || customPoolStats.totalEligible <= 0 || hasShortfall) {
+      return;
+    }
     const seed = createAttemptSeed();
     const built = buildCustomMockExam(pack.questions, {
       subjectId,
       chapterIds: selectedChapterIds.length > 0 ? selectedChapterIds : undefined,
       topicIds: selectedTopicIds.length > 0 ? selectedTopicIds : undefined,
       difficulty: selectedDifficulties.length > 0 ? selectedDifficulties : undefined,
-      count: effectiveCustomCount,
+      count: normalizedRequestedCount,
       durationMinutes: customDurationMinutes,
-      includeProvisional,
+      includeProvisional: false,
       chapterQuotas: useBlueprintQuotas
         ? pack.manifest.defaultMockBlueprint.chapterQuotas
         : undefined,
@@ -632,37 +614,34 @@ export function MockExamPage({
       }
     }
 
-    // Retake custom/blueprint attempt preserving available questions in the current pack
-    const validIds = new Set(
-      pack.questions.filter((q) => q.subjectId === subjectId).map((q) => q.id),
+    // Retake custom/blueprint attempt: strictly keep unique VERIFIED questions in current pack.
+    const qMap = new Map(
+      pack.questions.filter((q) => q.subjectId === subjectId).map((q) => [q.id, q]),
     );
-    const retakeOrder = previous.questionOrder.filter((qid) => validIds.has(qid));
+    const verifiedPrevious = previous.questionOrder
+      .map((qid) => qMap.get(qid))
+      .filter((q): q is NonNullable<typeof q> => q !== undefined && q.verificationStatus === 'VERIFIED');
+    const { canonical: dedupedRetake } = dedupeCanonicalQuestions(verifiedPrevious);
+    const retakeOrder = dedupedRetake.map((q) => q.id);
     if (retakeOrder.length === 0) {
       pushToast({
         tone: 'warning',
         title: 'Không thể thi lại đề cũ',
-        description: 'Các câu hỏi của lần thi này không còn trong gói dữ liệu hiện tại.',
+        description: `Không còn câu ${VERIFICATION_LABELS.VERIFIED.toLowerCase()} nào của lần thi này trong gói dữ liệu hiện tại.`,
       });
       return;
     }
-    const qMap = new Map(pack.questions.map((q) => [q.id, q]));
+    const droppedCount = previous.questionOrder.length - retakeOrder.length;
+    if (droppedCount > 0) {
+      pushToast({
+        tone: 'info',
+        title: `Đã loại ${droppedCount} câu khỏi lượt thi lại`,
+        description: `Chỉ giữ ${retakeOrder.length} câu ${VERIFICATION_LABELS.VERIFIED.toLowerCase()} duy nhất (đã bỏ câu không còn xác minh hoặc bản sao trùng).`,
+      });
+    }
     const optionOrder: Record<string, string[]> = {};
-    const verifiedIds: string[] = [];
-    const provisionalIds: string[] = [];
-    const ungradedIds: string[] = [];
-    let conflictingCount = 0;
-    let unverifiedCount = 0;
-    for (const qid of retakeOrder) {
-      const q = qMap.get(qid);
-      if (!q) continue;
-      optionOrder[qid] = q.options.map((o) => o.id);
-      if (q.verificationStatus === 'VERIFIED') verifiedIds.push(qid);
-      else if (q.verificationStatus === 'PROVISIONAL') provisionalIds.push(qid);
-      else {
-        ungradedIds.push(qid);
-        if (q.verificationStatus === 'CONFLICTING') conflictingCount += 1;
-        else unverifiedCount += 1;
-      }
+    for (const q of dedupedRetake) {
+      optionOrder[q.id] = q.options.map((o) => o.id);
     }
     const built: BuiltMockExam = {
       mode: previous.mode,
@@ -671,23 +650,23 @@ export function MockExamPage({
       title: previous.title,
       durationMinutes: previous.durationMinutes,
       durationIsEstimated: false,
-      includeProvisional: previous.includeProvisional,
+      includeProvisional: false,
       questionOrder: retakeOrder,
       optionOrderByQuestion: optionOrder,
-      verifiedIds,
-      provisionalIds,
-      ungradedReviewOnlyIds: ungradedIds,
+      verifiedIds: retakeOrder.slice(),
+      provisionalIds: [],
+      ungradedReviewOnlyIds: [],
       missingQuestionIds: [],
       requestedCount: previous.questionOrder.length,
       actualCount: retakeOrder.length,
       shortfallCount: Math.max(0, previous.questionOrder.length - retakeOrder.length),
       bannerCounts: {
         total: retakeOrder.length,
-        verified: verifiedIds.length,
-        provisional: provisionalIds.length,
-        conflicting: conflictingCount,
-        unverified: unverifiedCount,
-        ungradedReviewOnly: ungradedIds.length,
+        verified: retakeOrder.length,
+        provisional: 0,
+        conflicting: 0,
+        unverified: 0,
+        ungradedReviewOnly: 0,
       },
       bannerNoticeVi: null,
       seed: createAttemptSeed(),
@@ -920,11 +899,15 @@ export function MockExamPage({
         `Đề có ${verified}/${total} câu ${VERIFICATION_LABELS.VERIFIED.toLowerCase()} tính vào điểm chính thức; ${breakdown.join(', ')}${ungraded > 0 ? ' (không bị chấm trừ điểm)' : ''}.`,
       );
     }
-    if (selectedExam.completeness !== 'COMPLETE') {
+    const effectiveCompleteness = getEffectiveExamCompleteness(selectedExam);
+    if (effectiveCompleteness !== 'COMPLETE') {
       notes.push(
-        selectedExam.completeness === 'PARTIAL'
-          ? 'Đây là đề khôi phục một phần, chưa đủ toàn bộ câu của đề gốc.'
-          : 'Đây là bản trích đoạn một số câu từ đề gốc.',
+        effectiveCompleteness === 'EXCERPT'
+          ? 'Đây là bản trích đoạn một số câu từ đề gốc.'
+          : selectedExam.expectedQuestionCount !== undefined &&
+              selectedExam.actualQuestionCount < selectedExam.expectedQuestionCount
+            ? `Đề hiện có ${selectedExam.actualQuestionCount}/${selectedExam.expectedQuestionCount} câu so với số câu dự kiến của đề gốc.`
+            : 'Đây là đề khôi phục một phần, chưa đủ toàn bộ câu của đề gốc.',
       );
     }
     return notes.length > 0 ? notes.join(' ') : null;
@@ -1098,7 +1081,7 @@ export function MockExamPage({
                           <span className="ex-picker-item__title">
                             {cleanExamTitle(exam.title, subjectId)}
                           </span>
-                          <CompletenessBadge value={exam.completeness} size="sm" compact />
+                          <CompletenessBadge value={getEffectiveExamCompleteness(exam)} size="sm" compact />
                         </div>
                         <div className="ex-picker-item__meta">
                           <span>{formatSemesterShort(exam.semester)}</span>
@@ -1397,9 +1380,7 @@ export function MockExamPage({
                     {visibleTopics.map((tp) => {
                       const active = selectedTopicIds.includes(tp.id);
                       const tc = topicPoolCounts.get(tp.id) ?? { verified: 0, provisional: 0 };
-                      const eligible = includeProvisional
-                        ? tc.verified + tc.provisional
-                        : tc.verified;
+                      const eligible = tc.verified;
                       return (
                         <button
                           key={tp.id}
@@ -1509,16 +1490,45 @@ export function MockExamPage({
                 </div>
               </div>
 
-              {clampedByPool && (
-                <div className="ex-banner ex-banner--warning" role="status">
+              {hasShortfall && (
+                <div className="ex-banner ex-banner--warning" role="status" data-testid="mock-shortfall-banner">
                   <AlertTriangle size={16} className="ex-banner__icon" aria-hidden="true" />
                   <div className="ex-banner__body">
                     <span>
-                      Bạn chọn <strong>{requestedCount}</strong> câu nhưng quỹ câu khả dụng theo bộ
-                      lọc hiện có đúng <strong>{customPoolStats.totalEligible}</strong> câu. Hệ
-                      thống sẽ tự động sinh đề gồm <strong>{effectiveCustomCount}</strong> câu thực
-                      tế (không nhân bản câu hỏi và không tự chèn câu chưa xác minh).
+                      Bạn yêu cầu <strong>{normalizedRequestedCount}</strong> câu nhưng phạm vi đã
+                      lọc hiện chỉ có <strong>{customPoolStats.totalEligible}</strong> câu{' '}
+                      <strong>{VERIFICATION_LABELS.VERIFIED.toLowerCase()}</strong> duy nhất. Hệ
+                      thống <strong>không</strong> tự động bù bằng câu{' '}
+                      {VERIFICATION_LABELS.PROVISIONAL.toLowerCase()},{' '}
+                      {VERIFICATION_LABELS.CONFLICTING.toLowerCase()} hoặc{' '}
+                      {VERIFICATION_LABELS.UNVERIFIED.toLowerCase()}. Vui lòng chọn cách điều chỉnh:
                     </span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.5rem' }}>
+                      <button
+                        type="button"
+                        className="ex-btn ex-btn--sm ex-btn--primary"
+                        onClick={() => {
+                          setUseBlueprintQuotas(false);
+                          setRequestedCount(customPoolStats.totalEligible);
+                        }}
+                      >
+                        Dùng {customPoolStats.totalEligible} câu đã xác minh
+                      </button>
+                      {hasCustomFilters && (
+                        <button
+                          type="button"
+                          className="ex-btn ex-btn--sm"
+                          onClick={() => {
+                            setUseBlueprintQuotas(false);
+                            setSelectedChapterIds([]);
+                            setSelectedTopicIds([]);
+                            setSelectedDifficulties([]);
+                          }}
+                        >
+                          Xóa bộ lọc để mở rộng quỹ câu
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               )}
@@ -1531,30 +1541,22 @@ export function MockExamPage({
                   className="ex-input"
                   value={customTitle}
                   onChange={(e) => setCustomTitle(e.target.value)}
-                  placeholder={`VD: Đề tổng ôn ${subjectMeta.courseCode} (${effectiveCustomCount} câu)`}
+                  placeholder={`VD: Đề tổng ôn ${subjectMeta.courseCode} (${normalizedRequestedCount} câu)`}
                 />
               </label>
 
-              <label className="ex-toggle-row">
-                <input
-                  type="checkbox"
-                  checked={includeProvisional}
-                  onChange={(e) => setIncludeProvisional(e.target.checked)}
-                />
-                <span className="ex-toggle-row__text">
-                  <span className="ex-toggle-row__title">
-                    Kèm câu {VERIFICATION_LABELS.PROVISIONAL.toLowerCase()} (chấm tách riêng,
-                    không gộp điểm chính thức)
-                  </span>
-                  <span className="ex-toggle-row__desc">
-                    Mặc định tắt — chỉ lấy câu {VERIFICATION_LABELS.VERIFIED.toLowerCase()}. Hiện có{' '}
-                    <strong className="ex-mono">{customPoolStats.provisional}</strong> câu{' '}
-                    {VERIFICATION_LABELS.PROVISIONAL.toLowerCase()} trong phạm vi đã lọc. Câu{' '}
-                    {VERIFICATION_LABELS.CONFLICTING.toLowerCase()} và{' '}
-                    {VERIFICATION_LABELS.UNVERIFIED.toLowerCase()} luôn được loại khỏi chế độ này.
-                  </span>
-                </span>
-              </label>
+              <p className="ex-field__hint" role="note">
+                Đề thi thử tạo tự động chỉ lấy câu{' '}
+                <strong>{VERIFICATION_LABELS.VERIFIED.toLowerCase()}</strong> duy nhất (đã loại{' '}
+                <strong className="ex-mono">
+                  {customPoolStats.provisional + customPoolStats.excludedUngraded}
+                </strong>{' '}
+                câu chưa xác minh chính thức). Để ôn thêm câu{' '}
+                {VERIFICATION_LABELS.PROVISIONAL.toLowerCase()},{' '}
+                {VERIFICATION_LABELS.CONFLICTING.toLowerCase()} hoặc{' '}
+                {VERIFICATION_LABELS.UNVERIFIED.toLowerCase()}, hãy dùng Bộ lọc nâng cao trong mục
+                Luyện tập hoặc mở trực tiếp Đề thi thật.
+              </p>
 
               <label className="ex-toggle-row">
                 <input
@@ -1591,48 +1593,38 @@ export function MockExamPage({
             <div className="ex-config-rows">
               <div className="ex-config-row">
                 <span className="ex-config-row__k">
-                  Quỹ câu {VERIFICATION_LABELS.VERIFIED.toLowerCase()}
+                  Quỹ câu {VERIFICATION_LABELS.VERIFIED.toLowerCase()} duy nhất
                 </span>
                 <span className="ex-config-row__v" style={{ color: 'var(--success-fg)' }}>
                   {customPoolStats.verified} câu
+                  {customPoolStats.collapsedDuplicates > 0
+                    ? ` (gộp ${customPoolStats.collapsedDuplicates} trùng)`
+                    : ''}
                 </span>
               </div>
               <div className="ex-config-row">
                 <span className="ex-config-row__k">
-                  Quỹ câu {VERIFICATION_LABELS.PROVISIONAL.toLowerCase()}
+                  {VERIFICATION_LABELS.PROVISIONAL} (không đưa vào đề)
                 </span>
                 <span className="ex-config-row__v" style={{ color: 'var(--warning-fg)' }}>
-                  {includeProvisional
-                    ? `+${customPoolStats.provisional} câu (tách riêng)`
-                    : `${customPoolStats.provisional} (không kèm)`}
+                  {customPoolStats.provisional} câu
                 </span>
               </div>
               <div className="ex-config-row">
-                <span className="ex-config-row__k">Không đưa vào đề</span>
+                <span className="ex-config-row__k">Không đưa vào đề (mâu thuẫn / thiếu dữ kiện)</span>
                 <span className="ex-config-row__v">{customPoolStats.excludedUngraded} câu</span>
               </div>
               <div className="ex-config-row">
-                <span className="ex-config-row__k">Số câu thực tế sẽ sinh</span>
+                <span className="ex-config-row__k">Số câu yêu cầu</span>
                 <span className="ex-config-row__v">
-                  {effectiveCustomCount} câu
-                  {clampedByPool ? ` (yêu cầu ${requestedCount})` : ''}
+                  {normalizedRequestedCount} câu
+                  {hasShortfall ? ` (thiếu ${normalizedRequestedCount - customPoolStats.totalEligible})` : ''}
                 </span>
               </div>
               <div className="ex-config-row">
                 <span className="ex-config-row__k">Thời lượng</span>
                 <span className="ex-config-row__v">{customDurationMinutes} phút</span>
               </div>
-              {customPreview && includeProvisional && (
-                <div className="ex-config-row">
-                  <span className="ex-config-row__k">Dự kiến phân bổ</span>
-                  <span className="ex-config-row__v">
-                    {customPreview.bannerCounts.verified}{' '}
-                    {VERIFICATION_LABELS.VERIFIED.toLowerCase()} ·{' '}
-                    {customPreview.bannerCounts.provisional}{' '}
-                    {VERIFICATION_LABELS.PROVISIONAL.toLowerCase()}
-                  </span>
-                </div>
-              )}
               <div className="ex-config-row">
                 <span className="ex-config-row__k">Chế độ hết giờ</span>
                 <span className="ex-config-row__v">
@@ -1645,8 +1637,8 @@ export function MockExamPage({
               <div className="ex-summary-notice" role="status">
                 <AlertTriangle size={15} className="ex-summary-notice__icon" aria-hidden="true" />
                 <span>
-                  Không có câu hỏi khả dụng theo bộ lọc hiện tại. Hãy mở rộng chương, độ khó hoặc
-                  bật tùy chọn kèm câu {VERIFICATION_LABELS.PROVISIONAL.toLowerCase()}.
+                  Không có câu hỏi {VERIFICATION_LABELS.VERIFIED.toLowerCase()} theo bộ lọc hiện
+                  tại. Hãy mở rộng chương, chủ đề hoặc độ khó.
                 </span>
               </div>
             )}
@@ -1654,11 +1646,20 @@ export function MockExamPage({
             <button
               type="button"
               className="ex-btn ex-btn--primary ex-btn--lg"
-              disabled={starting || effectiveCustomCount <= 0}
+              disabled={
+                starting ||
+                normalizedRequestedCount <= 0 ||
+                customPoolStats.totalEligible <= 0 ||
+                hasShortfall
+              }
               onClick={() => void handleStartCustomMock()}
             >
               <Play size={17} aria-hidden="true" />
-              {starting ? 'Đang tạo đề…' : `Bắt đầu thi (${effectiveCustomCount} câu)`}
+              {starting
+                ? 'Đang tạo đề…'
+                : hasShortfall
+                  ? `Cần điều chỉnh (tối đa ${customPoolStats.totalEligible} câu)`
+                  : `Bắt đầu thi (${normalizedRequestedCount} câu)`}
             </button>
           </aside>
         </div>

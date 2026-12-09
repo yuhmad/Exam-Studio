@@ -14,11 +14,22 @@ export {
 } from './grading';
 
 export {
+  LEGACY_EXACT_DUPLICATE_PAIRS,
+  LEGACY_EXACT_DUPLICATE_TO_CANONICAL,
+  getCanonicalQuestionId,
+  dedupeCanonicalQuestions,
+  getEffectiveExamCompleteness,
+  formatOriginalExamQuestionLabel,
+  type LegacyExactDuplicatePair,
+} from './canonicalDuplicates';
+
+export {
   buildMockExamFromOriginal,
   buildCustomMockExam,
   createExamAttemptRecord,
   getExamCountdownState,
   evaluateExamAttempt,
+  buildReportFromSnapshot,
   compareExamAttempts,
   type MockExamBannerCounts,
   type BuiltMockExam,

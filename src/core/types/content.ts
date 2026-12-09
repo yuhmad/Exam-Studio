@@ -172,8 +172,8 @@ export const VERIFICATION_META: Record<VerificationStatus, VerificationDisplayMe
   },
   PROVISIONAL: {
     status: 'PROVISIONAL',
-    labelVi: 'Tạm tính (tham khảo)',
-    shortLabelVi: 'Tạm tính',
+    labelVi: 'Đáp án tham khảo',
+    shortLabelVi: 'Tham khảo',
     autoGradableOfficial: false,
     autoGradableIndicative: true,
     descriptionVi:
@@ -181,7 +181,7 @@ export const VERIFICATION_META: Record<VerificationStatus, VerificationDisplayMe
   },
   CONFLICTING: {
     status: 'CONFLICTING',
-    labelVi: 'Mâu thuẫn nguồn',
+    labelVi: 'Đáp án còn mâu thuẫn',
     shortLabelVi: 'Mâu thuẫn',
     autoGradableOfficial: false,
     autoGradableIndicative: false,
@@ -190,8 +190,8 @@ export const VERIFICATION_META: Record<VerificationStatus, VerificationDisplayMe
   },
   UNVERIFIED: {
     status: 'UNVERIFIED',
-    labelVi: 'Chưa xác minh',
-    shortLabelVi: 'Chưa X/M',
+    labelVi: 'Chưa đủ dữ kiện',
+    shortLabelVi: 'Thiếu dữ kiện',
     autoGradableOfficial: false,
     autoGradableIndicative: false,
     descriptionVi:
