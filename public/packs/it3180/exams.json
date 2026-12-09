@@ -970,7 +970,7 @@
     "answerKeyStatus": "MIXED",
     "durationMinutes": 30,
     "durationIsEstimated": true,
-    "gradingNote": "Đề gốc it3180-mat-066 (HOLD_PRIVACY — giữ nguyên, không công bố PDF gốc) gồm Phần 1: 20 ảnh chụp trắc nghiệm Moodle LMS (tr. 1–23, chưa nộp/không có đáp án kèm theo, đã ánh xạ đủ 20/20 gồm 17 câu trùng ngân hàng hiện hữu và 3 câu hợp nhất với it3180-mat-072 Part B) + Phần 2: 4 câu tự luận PlaceOrder (tr. 24–25, 6,0 điểm, ngoài phạm vi tự chấm). Lưu ý: Câu 1 (it3180-q-m67-006) kế thừa trạng thái kiểm định hiện hành; Câu 7 gốc trên Moodle bị dán nhầm stem 'composition' kèm sơ đồ & 4 lựa chọn của biểu đồ B--|>A, B*—*C (it3180-q-m72v11-019).",
+    "gradingNote": "Đề gốc (tài liệu hạn chế chia sẻ để bảo vệ quyền riêng tư) gồm Phần 1: 20 câu trắc nghiệm Moodle LMS (tr. 1–23, bản chưa nộp/không kèm đáp án gốc, đã ánh xạ đủ 20/20 câu gồm 17 câu trùng ngân hàng hiện hữu và 3 câu hợp nhất từ bộ đề ôn tập cùng kỳ) + Phần 2: 4 câu tự luận PlaceOrder (tr. 24–25, 6,0 điểm, nằm ngoài phạm vi tự chấm). Lưu ý: Câu 1 kế thừa trạng thái xác minh hiện hành; Câu 7 gốc trên Moodle bị dán nhầm nội dung 'composition' kèm sơ đồ và 4 lựa chọn của biểu đồ B--|>A, B*—*C.",
     "sourceMaterialId": "it3180-mat-066",
     "pdfPageStart": 1,
     "pdfPageEnd": 23,
@@ -997,9 +997,9 @@
       "it3180-q-m60-026"
     ],
     "missingQuestionNotes": [
-      "Đã ánh xạ đầy đủ 20/20 câu Phần 1 (Trắc nghiệm Moodle LMS, tr. 1–23, ẩn danh hoàn toàn và không cắt hình từ trang chứa PII).",
-      "Phần 2 (Tự luận viết 6,0/10 điểm, tr. 24–25: 4 câu về hệ thống đặt Pizza/Drink PlaceOrder — vẽ Use Case, bảng đặc tả Use Case, biểu đồ lớp, giải pháp mở rộng cổng thanh toán PayByMoMo/ZaloPay, không có barem đáp án) bị loại khỏi chế độ thi thử trắc nghiệm theo phạm vi sản phẩm.",
-      "Tài liệu nguồn it3180-mat-066 giữ nguyên trạng thái publicationStatus = HOLD_PRIVACY (có tên + MSSV ở ảnh chụp tr. 1, 9, 12)."
+      "Đã ánh xạ đầy đủ 20/20 câu Phần 1 (Trắc nghiệm Moodle LMS, tr. 1–23, đã ẩn danh hoàn toàn và không cắt hình từ trang chứa thông tin cá nhân).",
+      "Phần 2 (Tự luận viết 6,0/10 điểm, tr. 24–25: 4 câu về hệ thống đặt Pizza/Drink PlaceOrder — vẽ Use Case, bảng đặc tả Use Case, biểu đồ lớp, giải pháp mở rộng cổng thanh toán PayByMoMo/ZaloPay, không có barem đáp án) nằm ngoài phạm vi thi thử trắc nghiệm.",
+      "Tệp đề gốc được giữ ở chế độ hạn chế chia sẻ do ảnh chụp chứa thông tin cá nhân của sinh viên."
     ],
     "sourceType": "ORIGINAL_FINAL_EXAM"
   },

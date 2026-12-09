@@ -48175,7 +48175,7 @@
       },
       "verifiedBy": "it3180-lms",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Khóa đáp án chính thức nhúng trực tiếp từ Moodle LMS Attempt review (`The correct answer(s) is/are:`), đồng nhất trên 1 lượt xuất hiện (it3180-mat-061). Đã khôi phục toán tử MathJax bị tách dòng trong PDF `it3180-mat-061` tr. 99 Câu 5 (`opt-c`: `$X \\land Y$`, `opt-d`: `$X \\lor (Y \\land Y)$`), khớp bản trùng `it3180-q-lms-171` (`it3180-mat-064` tr. 116). Đề nghị `integrator` Wave B5 gộp trùng vào `it3180-q-lms-171` nếu phù hợp."
+      "verificationNotes": "Khóa đáp án chính thức nhúng trực tiếp từ Moodle LMS Attempt review (`The correct answer(s) is/are:`), đồng nhất trên 1 lượt xuất hiện (it3180-mat-061). Đã khôi phục toán tử MathJax bị tách dòng trong PDF `it3180-mat-061` tr. 99 Câu 5 (`opt-c`: `$X \\land Y$`, `opt-d`: `$X \\lor (Y \\land Y)$`), khớp bản trùng `it3180-q-lms-171` (`it3180-mat-064` tr. 116)."
     },
     "explanation": {
       "summary": "Kết hợp actor hợp lệ để thực hiện use case `B` là **$X \\land Y$** (cả hai actor `X` và `Y` cùng tham gia).",
@@ -91998,11 +91998,11 @@
         "pdfPage": 1,
         "originalQuestionNumber": "1",
         "evidenceType": "ANSWER_KEY",
-        "quote": "Tick xanh tự động (\\uf116, 1/1 đ): 'Làm thế nào để phát triển phần mềm thông qua cách tiếp cận có hệ thống'."
+        "quote": "Tick xanh tự động (1/1 đ): 'Làm thế nào để phát triển phần mềm thông qua cách tiếp cận có hệ thống'."
       },
       "verifiedBy": "se-extractor-b",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Xác minh từ text layer và glyph tick xanh \\uf116 trong it3180-mat-072 tr. 1 (HOLD_PRIVACY — đã tách sạch email sinh viên ở đầu trang); khớp nguyên lý định nghĩa IEEE 1993 trong slide it3180-mat-004 tr. 6."
+      "verificationNotes": "Xác minh từ text layer và ký hiệu dấu tích xanh trong it3180-mat-072 tr. 1 (tài liệu hạn chế quyền riêng tư — đã tách sạch thông tin cá nhân ở đầu trang); khớp nguyên lý định nghĩa IEEE 1993 trong slide it3180-mat-004 tr. 6."
     },
     "explanation": {
       "summary": "Theo định nghĩa IEEE [1993], đặc trưng cốt lõi và **đúng nhất** của Kỹ nghệ phần mềm là phát triển, vận hành và bảo trì phần mềm bằng **cách tiếp cận có hệ thống**, bài bản và lượng hóa.",
@@ -92044,7 +92044,7 @@
         "originalQuestionNumber": "1",
         "evidenceType": "QUIZ",
         "section": "Part A — Graded Quilgo/Forms quiz (tr. 1–13)",
-        "quote": "Tick xanh tự động (\\uf116, 1/1 đ): 'Làm thế nào để phát triển phần mềm thông qua cách tiếp cận có hệ thống'."
+        "quote": "Tick xanh tự động (1/1 đ): 'Làm thế nào để phát triển phần mềm thông qua cách tiếp cận có hệ thống'."
       },
       {
         "materialId": "it3180-mat-004",
@@ -92107,11 +92107,11 @@
         "pdfPage": 1,
         "originalQuestionNumber": "2",
         "evidenceType": "ANSWER_KEY",
-        "quote": "Tick xanh tự động (\\uf116): 'Làm thế nào để đáp ứng nhu cầu ngày càng tăng trong khi vẫn duy trì kiểm soát ngân sách?'."
+        "quote": "Tick xanh tự động: 'Làm thế nào để đáp ứng nhu cầu ngày càng tăng trong khi vẫn duy trì kiểm soát ngân sách?'."
       },
       "verifiedBy": "se-extractor-b",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Giữ PROVISIONAL dù it3180-mat-072 tr. 1 có tick xanh tự động \\uf116 ở 'đáp ứng nhu cầu ngày càng tăng trong khi vẫn duy trì kiểm soát ngân sách' (sửa lỗi chính tả OCR/bản gốc 'distrasous' -> 'disastrous', 'kê biên' -> 'nghiêm trọng' cho tự nhiên, giữ ngữ nghĩa gốc): vì tính từ so sánh nhất 'quan trọng nhất' phụ thuộc nguồn giáo trình/quiz gốc (slide it3180-mat-006 tr. 10 coi chất lượng, tiến độ và chi phí đều trọng yếu)."
+      "verificationNotes": "Giữ PROVISIONAL dù it3180-mat-072 tr. 1 có tick xanh tự động ở 'đáp ứng nhu cầu ngày càng tăng trong khi vẫn duy trì kiểm soát ngân sách' (sửa lỗi chính tả OCR/bản gốc 'distrasous' -> 'disastrous', 'kê biên' -> 'nghiêm trọng' cho tự nhiên, giữ ngữ nghĩa gốc): vì tính từ so sánh nhất 'quan trọng nhất' phụ thuộc nguồn giáo trình/quiz gốc (slide it3180-mat-006 tr. 10 coi chất lượng, tiến độ và chi phí đều trọng yếu)."
     },
     "explanation": {
       "summary": "Theo đáp án quiz cô Mai Anh, câu hỏi trọng tâm nhất mà CNPM giải quyết là làm sao **đáp ứng nhu cầu phần mềm ngày càng tăng mà vẫn kiểm soát được ngân sách**.",
@@ -92123,7 +92123,7 @@
     },
     "optionExplanations": {
       "opt-a": "Sai theo key quiz: đảm bảo chất lượng là mục tiêu lớn nhưng không phải đáp án được khóa của câu hỏi này (lưu ý trạng thái PROVISIONAL).",
-      "opt-b": "Đúng theo key quiz (\\uf116): phản ánh bài toán cốt lõi của kỹ nghệ phần mềm — giải quyết nhu cầu mở rộng đồng thời kiểm soát chi phí/ngân sách.",
+      "opt-b": "Đúng theo key quiz: phản ánh bài toán cốt lõi của kỹ nghệ phần mềm — giải quyết nhu cầu mở rộng đồng thời kiểm soát chi phí/ngân sách.",
       "opt-c": "Sai theo key quiz: tránh trễ tiến độ là một phần của quản lý dự án, thường là hệ quả đi kèm bài toán quy mô và nguồn lực.",
       "opt-d": "Sai theo key quiz: độ tin cậy chỉ là một tiêu chí con nằm trong tổng thể chất lượng phần mềm."
     },
@@ -92153,7 +92153,7 @@
         "originalQuestionNumber": "2",
         "evidenceType": "QUIZ",
         "section": "Part A — Graded Quilgo/Forms quiz (tr. 1–13)",
-        "quote": "Tick xanh tự động (\\uf116): 'Làm thế nào để đáp ứng nhu cầu ngày càng tăng trong khi vẫn duy trì kiểm soát ngân sách?'."
+        "quote": "Tick xanh tự động: 'Làm thế nào để đáp ứng nhu cầu ngày càng tăng trong khi vẫn duy trì kiểm soát ngân sách?'."
       }
     ],
     "relatedLessonIds": [
@@ -92210,11 +92210,11 @@
         "pdfPage": 3,
         "originalQuestionNumber": "9",
         "evidenceType": "ANSWER_KEY",
-        "quote": "Tick xanh tự động (\\uf116, 1/1 đ): 'Không yêu cầu nào trong số được đề cập trên.'."
+        "quote": "Tick xanh tự động (1/1 đ): 'Không yêu cầu nào trong số được đề cập trên.'."
       },
       "verifiedBy": "se-extractor-b",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Xác minh từ text layer và tick xanh \\uf116 trong it3180-mat-072 tr. 3; khớp hoàn toàn định nghĩa FR vs NFR trong slide it3180-mat-023."
+      "verificationNotes": "Xác minh từ text layer và tick xanh trong it3180-mat-072 tr. 3; khớp hoàn toàn định nghĩa FR vs NFR trong slide it3180-mat-023."
     },
     "explanation": {
       "summary": "Cả ba thuộc tính *khả năng bảo trì*, *tính khả chuyển* và *độ bền* đều là **yêu cầu phi chức năng (NFR)**, nên đáp án là **Không yêu cầu nào trong số được đề cập trên**.",
@@ -92256,7 +92256,7 @@
         "originalQuestionNumber": "9",
         "evidenceType": "QUIZ",
         "section": "Part A — Graded Quilgo/Forms quiz (tr. 1–13)",
-        "quote": "Tick xanh tự động (\\uf116, 1/1 đ): 'Không yêu cầu nào trong số được đề cập trên.'."
+        "quote": "Tick xanh tự động (1/1 đ): 'Không yêu cầu nào trong số được đề cập trên.'."
       },
       {
         "materialId": "it3180-mat-023",
@@ -92319,11 +92319,11 @@
         "pdfPage": 6,
         "originalQuestionNumber": "18",
         "evidenceType": "ANSWER_KEY",
-        "quote": "Tick xanh tự động (\\uf116, 1/1 đ): 'Loại bỏ việc sử dụng lập kế hoạch và kiểm tra dự án'."
+        "quote": "Tick xanh tự động (1/1 đ): 'Loại bỏ việc sử dụng lập kế hoạch và kiểm tra dự án'."
       },
       "verifiedBy": "se-extractor-b",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Xác minh từ text layer và tick xanh \\uf116 trong it3180-mat-072 tr. 6; khớp Tuyên ngôn Agile & slide it3180-mat-012."
+      "verificationNotes": "Xác minh từ text layer và tick xanh trong it3180-mat-072 tr. 6; khớp Tuyên ngôn Agile & slide it3180-mat-012."
     },
     "explanation": {
       "summary": "Agile **không hề loại bỏ** lập kế hoạch và kiểm tra dự án — ngược lại Agile lập kế hoạch liên tục theo từng sprint và kiểm thử chặt chẽ trong mỗi vòng lặp.",
@@ -92365,7 +92365,7 @@
         "originalQuestionNumber": "18",
         "evidenceType": "QUIZ",
         "section": "Part A — Graded Quilgo/Forms quiz (tr. 1–13)",
-        "quote": "Tick xanh tự động (\\uf116, 1/1 đ): 'Loại bỏ việc sử dụng lập kế hoạch và kiểm tra dự án'."
+        "quote": "Tick xanh tự động (1/1 đ): 'Loại bỏ việc sử dụng lập kế hoạch và kiểm tra dự án'."
       },
       {
         "materialId": "it3180-mat-012",
@@ -92428,11 +92428,11 @@
         "pdfPage": 6,
         "originalQuestionNumber": "21",
         "evidenceType": "ANSWER_KEY",
-        "quote": "Tick xanh tự động (\\uf116, tr. 7): 'Tất cả những điều đã đề cập'."
+        "quote": "Tick xanh tự động (tr. 7): 'Tất cả những điều đã đề cập'."
       },
       "verifiedBy": "se-extractor-b",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Xác minh từ text layer và tick xanh \\uf116 trong it3180-mat-072 tr. 6–7."
+      "verificationNotes": "Xác minh từ text layer và tick xanh trong it3180-mat-072 tr. 6–7."
     },
     "explanation": {
       "summary": "Không có một mô hình quy trình nào tốt cho mọi dự án; việc lựa chọn phải cân nhắc **đồng thời** yêu cầu, nhóm phát triển & người dùng, cũng như loại dự án và rủi ro.",
@@ -92474,7 +92474,7 @@
         "originalQuestionNumber": "21",
         "evidenceType": "QUIZ",
         "section": "Part A — Graded Quilgo/Forms quiz (tr. 1–13)",
-        "quote": "Tick xanh tự động (\\uf116, tr. 7): 'Tất cả những điều đã đề cập'."
+        "quote": "Tick xanh tự động (tr. 7): 'Tất cả những điều đã đề cập'."
       },
       {
         "materialId": "it3180-mat-009",
@@ -92538,11 +92538,11 @@
         "pdfPage": 7,
         "originalQuestionNumber": "25",
         "evidenceType": "ANSWER_KEY",
-        "quote": "Tick xanh tự động (\\uf116, tr. 8): 'Nhận xét (feedback)'."
+        "quote": "Tick xanh tự động (tr. 8): 'Nhận xét (feedback)'."
       },
       "verifiedBy": "se-extractor-b",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Xác minh từ text layer và tick xanh \\uf116 trong it3180-mat-072 tr. 7–8; khớp sơ đồ Pressman trong slide it3180-mat-009 tr. 10."
+      "verificationNotes": "Xác minh từ text layer và tick xanh trong it3180-mat-072 tr. 7–8; khớp sơ đồ Pressman trong slide it3180-mat-009 tr. 10."
     },
     "explanation": {
       "summary": "Trong vòng lặp Pressman của mô hình nguyên mẫu, bước trực tiếp dùng để tinh chỉnh yêu cầu là **phản hồi / nhận xét (`feedback`)** của khách hàng sau khi đánh giá bản mẫu.",
@@ -92584,7 +92584,7 @@
         "originalQuestionNumber": "25",
         "evidenceType": "QUIZ",
         "section": "Part A — Graded Quilgo/Forms quiz (tr. 1–13)",
-        "quote": "Tick xanh tự động (\\uf116, tr. 8): 'Nhận xét (feedback)'."
+        "quote": "Tick xanh tự động (tr. 8): 'Nhận xét (feedback)'."
       },
       {
         "materialId": "it3180-mat-009",
@@ -92647,11 +92647,11 @@
         "pdfPage": 8,
         "originalQuestionNumber": "26",
         "evidenceType": "ANSWER_KEY",
-        "quote": "Tick xanh tự động (\\uf116, 1/1 đ): 'Mô hình xoắn ốc'."
+        "quote": "Tick xanh tự động (1/1 đ): 'Mô hình xoắn ốc'."
       },
       "verifiedBy": "se-extractor-b",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Xác minh từ text layer và tick xanh \\uf116 trong it3180-mat-072 tr. 8; khớp nguyên văn định nghĩa Spiral Model của Pressman / it3180-mat-009."
+      "verificationNotes": "Xác minh từ text layer và tick xanh trong it3180-mat-072 tr. 8; khớp nguyên văn định nghĩa Spiral Model của Pressman / it3180-mat-009."
     },
     "explanation": {
       "summary": "**Mô hình xoắn ốc (Spiral model)** của Barry Boehm kết hợp tính lặp của Prototyping với tính tuần tự, có kiểm soát và có hệ thống của Waterfall (kèm phân tích rủi ro ở mỗi vòng).",
@@ -92693,7 +92693,7 @@
         "originalQuestionNumber": "26",
         "evidenceType": "QUIZ",
         "section": "Part A — Graded Quilgo/Forms quiz (tr. 1–13)",
-        "quote": "Tick xanh tự động (\\uf116, 1/1 đ): 'Mô hình xoắn ốc'."
+        "quote": "Tick xanh tự động (1/1 đ): 'Mô hình xoắn ốc'."
       },
       {
         "materialId": "it3180-mat-009",
@@ -92788,11 +92788,11 @@
         "pdfPage": 11,
         "originalQuestionNumber": "29",
         "evidenceType": "ANSWER_KEY",
-        "quote": "Tick xanh tự động (\\uf116) chọn đúng 3 ô: 'X ^ Y', 'Y ^ Y', '(X v Y) ^ Y'."
+        "quote": "Tick xanh tự động chọn đúng 3 ô: 'X ^ Y', 'Y ^ Y', '(X v Y) ^ Y'."
       },
       "verifiedBy": "se-extractor-b",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Xác minh trực quan sheet_m72_partA_diags.png (tr. 11) + text layer glyph \\uf116 đúng 3 đáp án và chứng minh đầy đủ theo chuẩn UML 2.5 (TU Wien UML@Classroom Use Case Quiz). Hình cắt chỉ chứa biểu đồ gốc, 0 PII."
+      "verificationNotes": "Xác minh trực quan sheet_m72_partA_diags.png (tr. 11) + text layer ký hiệu dấu tích xanh đúng 3 đáp án và chứng minh đầy đủ theo chuẩn UML 2.5 (TU Wien UML@Classroom Use Case Quiz). Hình cắt chỉ chứa biểu đồ gốc, 0 PII."
     },
     "explanation": {
       "summary": "Use case `B` có 2 đường association (1 trực tiếp tới `Y` và 1 kế thừa từ `A` tới `X`). Vì `Y` kế thừa `X`, vị trí của `X` có thể do `X` hoặc `Y` đảm nhận → biểu thức tổng quát là $(X \\vee Y) \\wedge Y$, ứng với hai tổ hợp cụ thể $X \\wedge Y$ và $Y \\wedge Y$.",
@@ -92841,7 +92841,7 @@
         "originalQuestionNumber": "29",
         "evidenceType": "QUIZ",
         "section": "Part A — Graded Quilgo/Forms quiz (tr. 1–13)",
-        "quote": "Tick xanh tự động (\\uf116) chọn đúng 3 ô: 'X ^ Y', 'Y ^ Y', '(X v Y) ^ Y'."
+        "quote": "Tick xanh tự động chọn đúng 3 ô: 'X ^ Y', 'Y ^ Y', '(X v Y) ^ Y'."
       },
       {
         "materialId": "it3180-mat-027",
@@ -92949,11 +92949,11 @@
         "pdfPage": 12,
         "originalQuestionNumber": "30",
         "evidenceType": "ANSWER_KEY",
-        "quote": "Tick xanh tự động (\\uf116) chọn duy nhất 'U'."
+        "quote": "Tick xanh tự động chọn duy nhất 'U'."
       },
       "verifiedBy": "se-extractor-b",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Xác minh trực quan sheet_m72_partA_diags.png (tr. 12) + text layer glyph \\uf116 chọn duy nhất 'U' (dùng single_choice vì chỉ có 1 đáp án đúng, tránh cảnh báo single-key VERIFIED multiple_choice). Khớp quy ước TU Wien UML@Classroom Use Case Quiz (Slide 12, mat-072 tr. 43). Lưu ý trên hình: S --|> R, U --|> T, C «include»-> J, C «include»-> B, U—C, U—J, T—J, R—B. Hình trích trực tiếp, 0 PII."
+      "verificationNotes": "Xác minh trực quan sheet_m72_partA_diags.png (tr. 12) + text layer ký hiệu dấu tích xanh chọn duy nhất 'U' (dùng single_choice vì chỉ có 1 đáp án đúng, tránh cảnh báo single-key VERIFIED multiple_choice). Khớp quy ước TU Wien UML@Classroom Use Case Quiz (Slide 12, mat-072 tr. 43). Lưu ý trên hình: S --|> R, U --|> T, C «include»-> J, C «include»-> B, U—C, U—J, T—J, R—B. Hình trích trực tiếp, 0 PII."
     },
     "explanation": {
       "summary": "Khác với generalization, quan hệ `«include»` **không** truyền association sang use case cơ sở. Bản thân `C` chỉ có đúng một đường association tới tác nhân **`U`**, và `U` không có tác nhân con nào nên đáp án duy nhất là **$U$**.",
@@ -93001,7 +93001,7 @@
         "originalQuestionNumber": "30",
         "evidenceType": "QUIZ",
         "section": "Part A — Graded Quilgo/Forms quiz (tr. 1–13)",
-        "quote": "Tick xanh tự động (\\uf116) chọn duy nhất 'U'."
+        "quote": "Tick xanh tự động chọn duy nhất 'U'."
       },
       {
         "materialId": "it3180-mat-027",

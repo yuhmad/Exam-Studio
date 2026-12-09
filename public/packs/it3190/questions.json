@@ -2151,9 +2151,9 @@
       "correctReasoning": "Mẹo tính nhanh: tập có đúng $8$ mẫu ($4$ mẫu $c_1$, $4$ mẫu $c_2$) và đề hỏi $k = 7$, nên chỉ cần tìm **1 điểm xa $(1,1)$ nhất** rồi loại nó đi! Điểm xa nhất là $(2,3)$ có $d^2 = (2-1)^2 + (3-1)^2 = 5$ mang nhãn $c_1$, suy ra $7$ điểm còn lại gồm $3$ nhãn $c_1$ và $4$ nhãn $c_2$.",
       "calculationSteps": [
         "Tính $d^2(\\mathbf{x}, (1,1)) = (x_1 - 1)^2 + (x_2 - 1)^2$ cho cả $8$ mẫu:",
-        "$(0,1): d^2 = 1\\ (c_1)$;\\quad $(1,0): d^2 = 1\\ (c_1)$;\\quad $(1,2): d^2 = 1\\ (c_1)$.",
-        "$(0,2): d^2 = 2\\ (c_2)$;\\quad $(2,2): d^2 = 2\\ (c_2)$.",
-        "$(-1,1): d^2 = 4\\ (c_2)$;\\quad $(1,-1): d^2 = 4\\ (c_2)$.",
+        "$(0,1): d^2 = 1\\ (c_1)$; $(1,0): d^2 = 1\\ (c_1)$; $(1,2): d^2 = 1\\ (c_1)$.",
+        "$(0,2): d^2 = 2\\ (c_2)$; $(2,2): d^2 = 2\\ (c_2)$.",
+        "$(-1,1): d^2 = 4\\ (c_2)$; $(1,-1): d^2 = 4\\ (c_2)$.",
         "$(2,3): d^2 = 1^2 + 2^2 = 5\\ (c_1)$ — **xa nhất** ($d_8 = \\sqrt{5} > d_7 = 2$, không hòa).",
         "Lấy $7$ điểm gần nhất: $c_1$ có $3$ phiếu, $c_2$ có $4$ phiếu $\\Rightarrow \\hat{y} = c_2$."
       ],
@@ -12995,7 +12995,7 @@
       "summary": "Nghiệm OLS là $w_0^* \\approx -0.971$ và $w_1^* \\approx 0.751$, thuộc khoảng $w_0 \\in [-1, -0.5];\\ w_1 \\in [0.7, 0.8]$.",
       "correctReasoning": "Giải hệ phương trình chuẩn (normal equations) $A^T A \\mathbf{w} = A^T \\mathbf{y}$ cho $M = 6$: $w_1^* = \\frac{M\\sum x_i y_i - (\\sum x_i)(\\sum y_i)}{M\\sum x_i^2 - (\\sum x_i)^2}$ và $w_0^* = \\bar{y} - w_1^* \\bar{x}$.",
       "calculationSteps": [
-        "$M = 6$;\\quad $\\sum x_i = 8.96$ ($\\bar{x} \\approx 1.4933$);\\quad $\\sum y_i = 0.90$ ($\\bar{y} = 0.15$).",
+        "$M = 6$; $\\sum x_i = 8.96$ ($\\bar{x} \\approx 1.4933$); $\\sum y_i = 0.90$ ($\\bar{y} = 0.15$).",
         "$\\sum x_i^2 = 1 + 1.0404 + 9 + 6.25 + 2.0736 + 25 = 44.364$.",
         "$\\sum x_i y_i = -2 - 0.1734 + 4.83 + 5 + 0.144 + 16.8 = 24.6006$.",
         "$w_1^* = \\frac{6(24.6006) - 8.96(0.90)}{6(44.364) - 8.96^2} = \\frac{139.5396}{185.9024} \\approx 0.7506$.",
@@ -14915,9 +14915,9 @@
       "summary": "Theo quy ước slide `L3` tr. 15 (phạt cả $w_0, w_1$ với $\\lambda=0.4$), $J(\\mathbf{w}^*) \\approx \\mathbf{7.110}$.",
       "correctReasoning": "Đây là lưu ý **cực kỳ quan trọng** cho kỳ thi IT3190 HUST: công thức Ridge ở slide `L3` tr. 15–17 dùng ma trận đơn vị đầy đủ $I_{n+1}$: $\\mathbf{w}^* = (A^T A + \\lambda I_{n+1})^{-1} A^T \\mathbf{y}$ (phạt **cả $w_0$**). Khi $J(\\mathbf{w}^*)$ hỏi 'có gồm cả đại lượng hiệu chỉnh', nhớ cộng $\\lambda (w_0^2 + w_1^2)$!",
       "calculationSteps": [
-        "$\\sum x_i = 3+4+1+5 = 13$;\\quad $\\sum x_i^2 = 9+16+1+25 = 51$;\\quad $\\sum y_i = 4+3+2+1 = 10$;\\quad $\\sum x_i y_i = 12+12+2+5 = 31$.",
+        "$\\sum x_i = 3+4+1+5 = 13$; $\\sum x_i^2 = 9+16+1+25 = 51$; $\\sum y_i = 4+3+2+1 = 10$; $\\sum x_i y_i = 12+12+2+5 = 31$.",
         "$A^T A + 0.4 I_2 = \\begin{pmatrix} 4.4 & 13 \\\\ 13 & 51.4 \\end{pmatrix}$, định thức $\\det = 4.4(51.4) - 169 = 57.16$.",
-        "$w_0^* = \\frac{51.4(10) - 13(31)}{57.16} = \\frac{111}{57.16} \\approx 1.9419$;\\quad $w_1^* = \\frac{4.4(31) - 13(10)}{57.16} = \\frac{6.4}{57.16} \\approx 0.1120$.",
+        "$w_0^* = \\frac{51.4(10) - 13(31)}{57.16} = \\frac{111}{57.16} \\approx 1.9419$; $w_1^* = \\frac{4.4(31) - 13(10)}{57.16} = \\frac{6.4}{57.16} \\approx 0.1120$.",
         "Mẹo đại số nhanh: $J(\\mathbf{w}^*) = \\mathbf{y}^T\\mathbf{y} - \\mathbf{y}^T A \\mathbf{w}^* = 30 - (10 \\times 1.941917 + 31 \\times 0.111966) = 30 - 22.890133 \\approx \\mathbf{7.110}$!"
       ],
       "commonPitfalls": [
@@ -15037,7 +15037,7 @@
       "calculationSteps": [
         "$M=4$, $\\sum x_i = 13$, $\\sum x_i^2 = 51$, $\\sum y_i = 10$, $\\sum x_i y_i = 31$, $\\sum y_i^2 = 1+16+9+4 = 30$.",
         "$\\det(A^T A) = 4\\times 51 - 13^2 = 204 - 169 = 35$.",
-        "$w_1^* = \\frac{4(31) - 13(10)}{35} = -\\frac{6}{35} \\approx -0.1714$;\\quad $w_0^* = \\frac{51(10) - 13(31)}{35} = \\frac{107}{35} \\approx 3.0571$.",
+        "$w_1^* = \\frac{4(31) - 13(10)}{35} = -\\frac{6}{35} \\approx -0.1714$; $w_0^* = \\frac{51(10) - 13(31)}{35} = \\frac{107}{35} \\approx 3.0571$.",
         "$\\text{RSS}(\\mathbf{w}^*) = 30 - \\frac{107}{35}(10) - \\left(-\\frac{6}{35}\\right)(31) = \\frac{1050 - 1070 + 186}{35} = \\frac{166}{35} \\approx \\mathbf{4.743}$."
       ],
       "commonPitfalls": [
@@ -15989,7 +15989,7 @@
       "summary": "Tại $x_i = 0$: $\\gamma(z_{i1}) = \\frac{1}{1 + e^{-2}} \\approx \\mathbf{0.881}$ (và $\\gamma(z_{i2}) \\approx 0.119$).",
       "correctReasoning": "Vì hai thành phần có cùng trọng số $\\pi_1 = \\pi_2 = 0.5$ và cùng phương sai $\\sigma^2 = 1$, thừa số $0.5 / \\sqrt{2\\pi}$ triệt tiêu sạch ở cả tử và mẫu, chỉ còn lại tỷ số hàm mũ $e^{-\\frac{1}{2}(x-\\mu_k)^2}$!",
       "calculationSteps": [
-        "$\\mathcal{N}(0 \\mid 0, 1) \\propto e^{-\\frac{(0-0)^2}{2}} = 1$;\\quad $\\mathcal{N}(0 \\mid 2, 1) \\propto e^{-\\frac{(0-2)^2}{2}} = e^{-2} \\approx 0.135335$.",
+        "$\\mathcal{N}(0 \\mid 0, 1) \\propto e^{-\\frac{(0-0)^2}{2}} = 1$; $\\mathcal{N}(0 \\mid 2, 1) \\propto e^{-\\frac{(0-2)^2}{2}} = e^{-2} \\approx 0.135335$.",
         "Do $\\pi_1 = \\pi_2 = 0.5$: $\\gamma(z_{i1}) = \\frac{1}{1 + e^{-2}} \\approx \\frac{1}{1.135335} \\approx \\mathbf{0.8808}$.",
         "Kiểm tra: $\\gamma(z_{i2}) = 1 - 0.8808 = 0.1192$ ($\\gamma_1 + \\gamma_2 = 1$)."
       ],

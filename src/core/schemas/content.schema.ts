@@ -28,7 +28,7 @@ export const IsoDateSchema = z
   .string()
   .regex(ISO_DATE_REGEX, 'Expected ISO date formatted as YYYY-MM-DD');
 
-export const IsoDateTimeSchema = z.string().datetime({ offset: true }).or(
+export const IsoDateTimeSchema = z.iso.datetime({ offset: true }).or(
   z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/, 'Expected ISO-8601 datetime'),
 );
 

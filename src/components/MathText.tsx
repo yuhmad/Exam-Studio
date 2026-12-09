@@ -406,6 +406,16 @@ function parseBlocks(raw: string): BlockNode[] {
       continue;
     }
 
+    // Standalone single-line `\[...\]` display math block
+    if (trimmed.startsWith('\\[') && trimmed.length >= 4 && trimmed.endsWith('\\]')) {
+      const expr = trimmed.slice(2, -2).trim();
+      if (expr.length > 0) {
+        blocks.push({ type: 'displayMath', value: expr });
+      }
+      i += 1;
+      continue;
+    }
+
     // Multi-line or standalone display math block $$...$$
     if (trimmed.startsWith('$$')) {
       if (trimmed.length >= 4 && trimmed.endsWith('$$')) {
@@ -736,6 +746,120 @@ function renderBlockNodes(blocks: readonly BlockNode[]): ReactNode[] {
         );
     }
   });
+}
+
+const KNOWN_SYMBOL_LATEX_CMD_RE =
+  /\\(?:operatorname|mathcal|mathbb|mathrm|mathbf|mathit|mathsf|mathtt|boldsymbol|bm|text|textbf|textit|texttt|frac|dfrac|tfrac|sqrt|sum|prod|int|lim|arg|argmin|argmax|min|max|sup|inf|log|ln|exp|sin|cos|tan|sinh|cosh|tanh|det|tr|rank|dim|diag|sign|ge|geq|le|leq|ne|neq|approx|equiv|sim|simeq|cong|propto|in|notin|ni|subset|subseteq|supset|supseteq|cup|cap|setminus|emptyset|varnothing|forall|exists|neg|lnot|land|lor|wedge|vee|implies|iff|to|gets|mapsto|rightarrow|leftarrow|leftrightarrow|Rightarrow|Leftarrow|Leftrightarrow|alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|iota|kappa|lambda|mu|nu|xi|pi|rho|sigma|tau|upsilon|phi|varphi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega|hat|widehat|bar|overline|underline|tilde|widetilde|vec|dot|ddot|left|right|big|Big|mid|langle|rangle|lfloor|rfloor|lceil|rceil|cdot|cdots|ldots|times|div|pm|mp|circ|oplus|otimes|nabla|partial|infty|ell|top|bot|perp|binom|not)(?![A-Za-z])|\\\|/;
+
+const NON_MATH_SYMBOL_UML_RE =
+  /<<|>>|«|»|[─━│┃┌┐└┘├┤┬┴┼═║▷◁▶◀◇◆▬●○→←↔⇒⇐]|-\s+-|^[+\-#~]\s+\S|^:[\p{L}]|`|\bevent\b.*\[.*\].*\//u;
+
+const PLAIN_GUARD_RE = /^\[[\p{L}\p{N}_ ]+\]$/u;
+const PLAIN_ACRONYM_RE = /^[A-Z]{2,8}$/;
+const LATEX_TEXT_GROUP_RE = /\\(?:text|textbf|textit|mathrm|operatorname|mathbf)\{[^{}]*\}/g;
+const VIETNAMESE_DIACRITIC_RE = /[À-ỹĐđ]/u;
+const SUB_OR_SUP_RE = /[A-Za-z0-9)\]}][_^](?:[A-Za-z0-9]|\{[^}]+\})/;
+const ASCII_MATH_CHARS_RE = /^[A-Za-z0-9\\{}()[\]|.,;:=<>+\-*/^_!' ]+$/;
+const ASCII_FUNC_CALL_RE = /^[A-Za-z][A-Za-z0-9_]*\([^()]+\)$/;
+const UNESCAPED_LATEX_TEXT_CMD_RE = /\\(?:n|r|t)(?![A-Za-z])/;
+const WINDOWS_OR_UNIX_PATH_RE = /(?:^|[\s(])(?:[A-Za-z]:\\|\/(?:Users|home|etc|var|opt|tmp)\/)/;
+
+/**
+ * Normalizes a structured display-equation field (e.g. `formula.latex`, `entry.latex`)
+ * into canonical `$$...$$` syntax consumed by `MathText`, including converting `\[...\]`.
+ */
+export function wrapDisplayLatex(latex: string): string {
+  const trimmed = latex.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('$$') && trimmed.endsWith('$$') && trimmed.length >= 4) {
+    return trimmed;
+  }
+  if (trimmed.startsWith('\\[') && trimmed.endsWith('\\]') && trimmed.length >= 4) {
+    const inner = trimmed.slice(2, -2).trim();
+    return inner ? `$$${inner}$$` : '';
+  }
+  if (
+    trimmed.startsWith('$') &&
+    !trimmed.startsWith('$$') &&
+    trimmed.endsWith('$') &&
+    !trimmed.endsWith('$$') &&
+    trimmed.length >= 2 &&
+    !trimmed.slice(1, -1).includes('$')
+  ) {
+    const inner = trimmed.slice(1, -1).trim();
+    return inner ? `$$${inner}$$` : '';
+  }
+  return `$$${trimmed}$$`;
+}
+
+export type MathSymbolMode = 'formula-variable' | 'definition-symbol';
+
+/**
+ * Returns `true` when an undelimited `definition.symbol` badge represents genuine
+ * mathematical notation rather than UML notation, code syntax, file paths, or plain text.
+ */
+export function isMathDefinitionSymbol(symbol: string): boolean {
+  const trimmed = symbol.trim();
+  if (!trimmed) return false;
+  if (
+    NON_MATH_SYMBOL_UML_RE.test(trimmed) ||
+    PLAIN_GUARD_RE.test(trimmed) ||
+    PLAIN_ACRONYM_RE.test(trimmed) ||
+    WINDOWS_OR_UNIX_PATH_RE.test(trimmed) ||
+    UNESCAPED_LATEX_TEXT_CMD_RE.test(trimmed)
+  ) {
+    return false;
+  }
+  const withoutTextCmds = trimmed.replace(LATEX_TEXT_GROUP_RE, '');
+  if (VIETNAMESE_DIACRITIC_RE.test(withoutTextCmds)) {
+    return false;
+  }
+  if (KNOWN_SYMBOL_LATEX_CMD_RE.test(trimmed) || SUB_OR_SUP_RE.test(trimmed)) {
+    return true;
+  }
+  return (
+    ASCII_MATH_CHARS_RE.test(trimmed) &&
+    (/[=<>]/.test(trimmed) || ASCII_FUNC_CALL_RE.test(trimmed))
+  );
+}
+
+/**
+ * Wraps structured undelimited math symbols (`formulas[].variables[].symbol` or
+ * `definitions[].symbol`) in `$...$` for unified KaTeX rendering via `MathText`
+ * while preserving UML notation (e.g. IT3120 `<<stereotype>>`, `[guard]`), code,
+ * file paths, and already-delimited content verbatim.
+ */
+export function wrapMathSymbol(
+  symbol: string,
+  mode: MathSymbolMode = 'formula-variable',
+): string {
+  const trimmed = symbol.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('$$') && trimmed.endsWith('$$') && trimmed.length >= 4) {
+    return trimmed;
+  }
+  if (trimmed.startsWith('$') && trimmed.endsWith('$') && trimmed.length >= 2) {
+    return trimmed;
+  }
+  if (trimmed.startsWith('\\(') && trimmed.endsWith('\\)') && trimmed.length >= 4) {
+    const inner = trimmed.slice(2, -2).trim();
+    return inner ? `$${inner}$` : '';
+  }
+  if (trimmed.startsWith('\\[') && trimmed.endsWith('\\]') && trimmed.length >= 4) {
+    const inner = trimmed.slice(2, -2).trim();
+    return inner ? `$${inner}$` : '';
+  }
+  if (mode === 'formula-variable') {
+    if (
+      NON_MATH_SYMBOL_UML_RE.test(trimmed) ||
+      WINDOWS_OR_UNIX_PATH_RE.test(trimmed) ||
+      UNESCAPED_LATEX_TEXT_CMD_RE.test(trimmed)
+    ) {
+      return trimmed;
+    }
+    return `$${trimmed}$`;
+  }
+  return isMathDefinitionSymbol(trimmed) ? `$${trimmed}$` : trimmed;
 }
 
 export interface MathTextProps {

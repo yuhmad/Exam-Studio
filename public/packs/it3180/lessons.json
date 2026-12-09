@@ -3580,7 +3580,7 @@
       {
         "title": "Phân lớp tương đương mật khẩu `6–10` ký tự (Slide C9.5 tr. 14)",
         "context": "Trường mật khẩu chấp nhận độ dài từ $6$ đến $10$ ký tự (kiểu số nguyên $\\ge 0$).",
-        "analysis": "• **3 phân lớp:** Lớp không hợp lệ 1 (`0–5` ký tự, vd. `3`) → Từ chối; Lớp hợp lệ (`6–10` ký tự, vd. `8`) → Chấp nhận; Lớp không hợp lệ 2 (`\\ge 11` ký tự, vd. `12`) → Từ chối.\n• Nếu kết hợp **Robust BVA** ($n=1 \\Rightarrow 6(1)+1 = 7$ giá trị): **`5, 6, 7, 8, 9, 10, 11`** (giá trị biên `5, 6, 10, 11` bắt lỗi `<` vs `<=`!).",
+        "analysis": "• **3 phân lớp:** Lớp không hợp lệ 1 (`0–5` ký tự, vd. `3`) → Từ chối; Lớp hợp lệ (`6–10` ký tự, vd. `8`) → Chấp nhận; Lớp không hợp lệ 2 ($\\ge 11$ ký tự, vd. `12`) → Từ chối.\n• Nếu kết hợp **Robust BVA** ($n=1 \\Rightarrow 6(1)+1 = 7$ giá trị): **`5, 6, 7, 8, 9, 10, 11`** (giá trị biên `5, 6, 10, 11` bắt lỗi `<` vs `<=`!).",
         "takeaway": "EP chia miền; BVA đánh thẳng vào mép ranh giới giữa hai miền!"
       },
       {

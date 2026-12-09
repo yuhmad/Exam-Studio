@@ -1018,7 +1018,7 @@
         "chapterId": "it3190-ch-12",
         "order": 2,
         "title": "Giải thuật Apriori & Luật kết hợp phân lớp (CARs)",
-        "summary": "Nguyên lý Apriori (anti-monotonicity), bước nối F_{k-1} × F_{k-1} và cắt tỉa (prune), sinh luật từ tập phổ biến, nút thắt cổ chai 2-itemsets, số vòng lặp và mở rộng CARs.",
+        "summary": "Nguyên lý Apriori (anti-monotonicity), bước nối $F_{k-1} \\times F_{k-1}$ và cắt tỉa (prune), sinh luật từ tập phổ biến, nút thắt cổ chai 2-itemsets, số vòng lặp và mở rộng CARs.",
         "examPriority": "CORE",
         "keywords": [
           "apriori",

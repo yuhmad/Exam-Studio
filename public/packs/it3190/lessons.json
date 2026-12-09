@@ -29,7 +29,7 @@
       },
       {
         "term": "Học không giám sát (Unsupervised learning)",
-        "symbol": "D = {x_i}",
+        "symbol": "D = \\{x_i\\}",
         "definition": "Bài toán phân tích tập dữ liệu **không có nhãn** đầu ra $D = \\{\\mathbf{x}_1, \\dots, \\mathbf{x}_N\\}$ nhằm khám phá cấu trúc ẩn (nhóm cụm, phân bố mật độ, luật kết hợp)."
       },
       {
@@ -3178,7 +3178,7 @@
     "topicId": "it3190-tp-support-confidence",
     "order": 14,
     "title": "Khai phá luật kết hợp & Giải thuật Apriori",
-    "summary": "Bài toán phân tích giỏ hàng, khái niệm itemset, support count, support, confidence, tính chất đóng ngược Apriori (anti-monotonicity), thuật toán Apriori (sinh ứng viên F_{k-1} × F_{k-1}, cắt tỉa, nút thắt cổ chai 2-itemsets, số vòng lặp) và mở rộng CARs.",
+    "summary": "Bài toán phân tích giỏ hàng, khái niệm itemset, support count, support, confidence, tính chất đóng ngược Apriori (anti-monotonicity), thuật toán Apriori (sinh ứng viên $F_{k-1} \\times F_{k-1}$, cắt tỉa, nút thắt cổ chai 2-itemsets, số vòng lặp) và mở rộng CARs.",
     "examPriority": "CORE",
     "objectives": [
       "Tính chính xác **support count** $\\sigma(X)$, **support** $\\operatorname{sup}(X \\to Y)$ và **confidence** $\\operatorname{conf}(X \\to Y)$ cho dữ liệu giao dịch.",

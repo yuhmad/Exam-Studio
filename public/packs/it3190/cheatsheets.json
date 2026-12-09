@@ -914,7 +914,7 @@
           {
             "id": "it3190-cs-m-50",
             "kind": "ALGORITHM",
-            "title": "Sinh C_k từ F_{k-1} (Join + Prune)",
+            "title": "Sinh $C_k$ từ $F_{k-1}$ (Join + Prune)",
             "body": "1) **Nối:** trùng $k-2$ phần tử đầu. 2) **Cắt tỉa:** loại $c \\in C_k$ nếu **có ít nhất 1 tập con $(k-1)$-phần tử $\\notin F_{k-1}$**. Quét $T$ đếm support.",
             "sourceRef": {
               "materialId": "it3190-mat-006",
