@@ -6,8 +6,8 @@
   "nameEn": "Software Engineering",
   "shortName": "CNPM",
   "description": "Ngân hàng câu hỏi, đề thi cuối kỳ gốc, quiz LMS, bài học lý thuyết, cheat sheet và flashcards môn Nhập môn Công nghệ phần mềm (IT3180 — HUST SoICT).",
-  "packVersion": "1.0.0",
-  "updatedAt": "2026-12-08T21:54:48Z",
+  "packVersion": "1.1.0",
+  "updatedAt": "2026-12-09T10:09:01Z",
   "examDate": null,
   "defaultMockBlueprint": {
     "questionCount": 40,
@@ -28,23 +28,23 @@
     "chapters": 9,
     "topics": 23,
     "lessons": 16,
-    "questions": 723,
+    "questions": 1003,
     "questionsByVerification": {
-      "VERIFIED": 683,
-      "PROVISIONAL": 11,
+      "VERIFIED": 943,
+      "PROVISIONAL": 38,
       "CONFLICTING": 6,
-      "UNVERIFIED": 23
+      "UNVERIFIED": 16
     },
     "questionsBySourceType": {
-      "ORIGINAL_FINAL_EXAM": 64,
-      "ORIGINAL_QUIZ": 488,
-      "ORIGINAL_OTHER_SOURCE": 171,
+      "ORIGINAL_FINAL_EXAM": 67,
+      "ORIGINAL_QUIZ": 560,
+      "ORIGINAL_OTHER_SOURCE": 376,
       "ADAPTED_SOURCE": 0,
       "GENERATED_PRACTICE": 0
     },
-    "exams": 17,
+    "exams": 19,
     "cheatsheets": 3,
-    "flashcards": 81,
+    "flashcards": 84,
     "materials": 83,
     "contexts": 0
   },

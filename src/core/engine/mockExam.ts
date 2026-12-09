@@ -21,8 +21,12 @@ import {
 import {
   computeScorecard,
   detectAnswerContractStaleness,
+  outcomeToVerdict,
+  type GradeOutcome,
+  type QuestionGradeResult,
   type ScorecardSummary,
 } from './grading';
+import { dedupeCanonicalQuestions } from './canonicalDuplicates';
 
 export interface MockExamBannerCounts {
   total: number;
@@ -205,13 +209,13 @@ function summarizeBanner(questions: readonly Question[]): {
 
   const parts: string[] = [];
   if (provisionalIds.length > 0) {
-    parts.push(`${provisionalIds.length} câu tạm tính (tách khỏi điểm xác minh)`);
+    parts.push(`${provisionalIds.length} câu đáp án tham khảo (tách khỏi điểm đã xác minh)`);
   }
   if (conflictingIds.length > 0) {
-    parts.push(`${conflictingIds.length} câu mâu thuẫn nguồn (chỉ tự đối chiếu)`);
+    parts.push(`${conflictingIds.length} câu đáp án còn mâu thuẫn (chỉ tự đối chiếu)`);
   }
   if (unverifiedIds.length > 0) {
-    parts.push(`${unverifiedIds.length} câu chưa xác minh (chỉ tự đối chiếu)`);
+    parts.push(`${unverifiedIds.length} câu chưa đủ dữ kiện (chỉ tự đối chiếu)`);
   }
 
   const bannerNoticeVi =
@@ -343,7 +347,7 @@ export function buildCustomMockExam(
       ? new Set(config.sourceTypes)
       : null;
 
-  const eligible = questions.filter((q) => {
+  const rawEligible = questions.filter((q) => {
     if (q.subjectId !== config.subjectId) return false;
     // STRICT RULE: never silently inject CONFLICTING or UNVERIFIED into custom mock pool.
     if (q.verificationStatus === 'CONFLICTING' || q.verificationStatus === 'UNVERIFIED') {
@@ -358,6 +362,8 @@ export function buildCustomMockExam(
     if (sourceTypeFilter && !sourceTypeFilter.has(q.sourceType)) return false;
     return true;
   });
+  // Collapse the 16 verified exact legacy duplicate pairs so an auto mock never co-samples duplicates.
+  const { canonical: eligible } = dedupeCanonicalQuestions(rawEligible);
 
   const requestedCount = Math.max(0, Math.floor(config.count));
   const seed = config.seed ?? null;
@@ -681,7 +687,7 @@ export function evaluateExamAttempt(
   const totalExcluded = conflictingIds.length + unverifiedIds.length;
   const noteVi =
     totalExcluded > 0
-      ? `Đã loại trừ ${totalExcluded} câu (${conflictingIds.length} mâu thuẫn nguồn, ${unverifiedIds.length} chưa xác minh) khỏi điểm chính thức để tránh chấm sai.`
+      ? `Đã loại trừ ${totalExcluded} câu (${conflictingIds.length} đáp án còn mâu thuẫn, ${unverifiedIds.length} chưa đủ dữ kiện) khỏi điểm chính thức để tránh chấm sai.`
       : null;
 
   return {
@@ -693,6 +699,232 @@ export function evaluateExamAttempt(
     elapsedSeconds,
     scorecard,
     snapshot,
+    chapterBreakdown,
+    wrongQuestionIds,
+    provisionalMismatchIds,
+    ungradedExcluded: {
+      conflictingIds,
+      unverifiedIds,
+      totalExcluded,
+      noteVi,
+    },
+    staleContractQuestionIds,
+  };
+}
+
+function verdictToOutcome(verdict: ExamQuestionScoreSnapshot['verdict']): GradeOutcome {
+  switch (verdict) {
+    case 'correct':
+      return 'CORRECT';
+    case 'incorrect':
+      return 'INCORRECT';
+    case 'provisional_match':
+      return 'PROVISIONAL_MATCH';
+    case 'provisional_mismatch':
+      return 'PROVISIONAL_MISMATCH';
+    case 'ungraded_conflicting':
+      return 'UNGRADED_CONFLICTING';
+    case 'ungraded_unverified':
+      return 'UNGRADED_UNVERIFIED';
+    default:
+      return 'UNANSWERED';
+  }
+}
+
+function roundTwo(value: number): number {
+  const rounded = Math.round(value * 100) / 100;
+  return rounded === 0 ? 0 : rounded;
+}
+
+/**
+ * Reconstructs a closed attempt's `EvaluatedExamReport` strictly from its persisted
+ * `attempt.snapshot` so updating answer keys in a newer content pack never silently
+ * alters historical mock exam scores. Still detects `staleContractQuestionIds` for
+ * transparent user notification and optional read-only comparison.
+ */
+export function buildReportFromSnapshot(
+  attempt: ExamAttemptRecord,
+  questions: readonly Question[],
+  chapters: readonly Chapter[],
+): EvaluatedExamReport {
+  const snap = attempt.snapshot;
+  if (!snap) {
+    return evaluateExamAttempt(attempt, questions, chapters, attempt.submittedAt);
+  }
+
+  const questionById = new Map<string, Question>();
+  for (const q of questions) {
+    if (q.subjectId === attempt.subjectId) {
+      questionById.set(q.id, q);
+    }
+  }
+  const chapterMeta = new Map<string, Chapter>();
+  for (const ch of chapters) {
+    if (ch.subjectId === attempt.subjectId) {
+      chapterMeta.set(ch.id, ch);
+    }
+  }
+
+  const orderedQuestions: Question[] = [];
+  for (const qid of attempt.questionOrder) {
+    const q = questionById.get(qid);
+    if (q) orderedQuestions.push(q);
+  }
+  const liveScorecard = computeScorecard(orderedQuestions, attempt.answers);
+  const liveById = new Map(liveScorecard.results.map((r) => [r.questionId, r]));
+
+  const results: QuestionGradeResult[] = [];
+  const wrongByChapter = new Map<string, string[]>();
+  const wrongQuestionIds: string[] = [];
+  const provisionalMismatchIds: string[] = [];
+  const conflictingIds: string[] = [];
+  const unverifiedIds: string[] = [];
+  const staleContractQuestionIds: string[] = [];
+
+  for (const q of orderedQuestions) {
+    const saved = snap.perQuestion[q.id];
+    const live = liveById.get(q.id);
+    if (!saved) {
+      if (live) results.push(live);
+      continue;
+    }
+
+    const staleness = detectAnswerContractStaleness(q, saved);
+    if (staleness.isStale) {
+      staleContractQuestionIds.push(q.id);
+    }
+
+    const outcome = verdictToOutcome(saved.verdict);
+    if (saved.verificationStatus === 'VERIFIED' && outcome === 'INCORRECT') {
+      wrongQuestionIds.push(q.id);
+      const list = wrongByChapter.get(q.chapterId) ?? [];
+      list.push(q.id);
+      wrongByChapter.set(q.chapterId, list);
+    } else if (saved.verificationStatus === 'PROVISIONAL' && outcome === 'PROVISIONAL_MISMATCH') {
+      provisionalMismatchIds.push(q.id);
+    } else if (saved.verificationStatus === 'CONFLICTING') {
+      conflictingIds.push(q.id);
+    } else if (saved.verificationStatus === 'UNVERIFIED') {
+      unverifiedIds.push(q.id);
+    }
+
+    if (!staleness.isStale && live) {
+      results.push(live);
+    } else {
+      const selectedOptionIds = saved.selectedOptionIds.slice();
+      results.push({
+        questionId: q.id,
+        questionType: q.questionType,
+        verificationStatus: saved.verificationStatus,
+        selectedOptionIds,
+        invalidOptionIds: [],
+        correctOptionIds: q.correctOptionIds.slice(),
+        isAnswered: selectedOptionIds.length > 0,
+        outcome,
+        verdict: outcomeToVerdict(outcome),
+        countsTowardOfficialScore: saved.countedInOfficialScore,
+        countsTowardProvisionalScore: saved.countedInProvisionalScore,
+        isOfficialPointAwarded:
+          saved.verificationStatus === 'VERIFIED' && outcome === 'CORRECT',
+        isProvisionalMatch:
+          saved.verificationStatus === 'PROVISIONAL' && outcome === 'PROVISIONAL_MATCH',
+        shouldRecordMistake:
+          saved.verificationStatus === 'VERIFIED' && outcome === 'INCORRECT',
+        diagnostic: {
+          matched: [],
+          missed: [],
+          extra: [],
+          isExactMatch: outcome === 'CORRECT' || outcome === 'PROVISIONAL_MATCH',
+          isPartial: false,
+        },
+        answerContractVersion: saved.answerContractVersion,
+        messageVi:
+          staleness.reasonVi ??
+          'Kết quả được giữ nguyên theo đáp án tại thời điểm nộp bài.',
+      });
+    }
+  }
+
+  const combinedTotal = snap.verifiedTotal + snap.provisionalTotal;
+  const scorecard: ScorecardSummary = {
+    totalQuestions: snap.totalQuestions,
+    answeredCount: snap.answeredCount,
+    unansweredCount: snap.blankCount,
+    verifiedTotal: snap.verifiedTotal,
+    verifiedCorrect: snap.verifiedCorrect,
+    verifiedWrong: snap.verifiedIncorrect,
+    verifiedUnanswered: snap.verifiedBlank,
+    verifiedPercent: snap.officialAccuracyPercent,
+    provisionalTotal: snap.provisionalTotal,
+    provisionalMatched: snap.provisionalMatch,
+    provisionalMismatched: snap.provisionalMismatch,
+    provisionalUnanswered: snap.provisionalBlank,
+    provisionalPercent: snap.provisionalAccuracyPercent,
+    conflictingCount: snap.conflictingCount,
+    unverifiedCount: snap.unverifiedCount,
+    ungradedTotal: snap.conflictingCount + snap.unverifiedCount,
+    simulatedScaleOfficial: {
+      score:
+        snap.verifiedTotal > 0 ? roundTwo((snap.verifiedCorrect / snap.verifiedTotal) * 10) : null,
+      maxScore: 10,
+      isSimulatedScale: true,
+      basis: 'VERIFIED_ONLY',
+      noteVi:
+        snap.verifiedTotal > 0
+          ? `Thang điểm 10 mô phỏng (chia đều trên ${snap.verifiedTotal} câu ĐÃ XÁC MINH tại thời điểm nộp bài, không phải biểu điểm chính thức của giảng viên).`
+          : 'Không có câu đã xác minh để quy đổi thang 10 mô phỏng.',
+    },
+    simulatedScaleIndicative:
+      snap.provisionalTotal > 0 && combinedTotal > 0
+        ? {
+            score: roundTwo(
+              ((snap.verifiedCorrect + snap.provisionalMatch) / combinedTotal) * 10,
+            ),
+            maxScore: 10,
+            isSimulatedScale: true,
+            basis: 'VERIFIED_PLUS_PROVISIONAL',
+            noteVi: `Thang 10 mô phỏng mở rộng (gồm ${snap.verifiedTotal} câu đã xác minh + ${snap.provisionalTotal} câu đáp án tham khảo tại thời điểm nộp bài).`,
+          }
+        : null,
+    results,
+  };
+
+  const chapterBreakdown: EvaluatedChapterRow[] = Object.entries(snap.byChapter)
+    .map(([chapterId, stats]) => {
+      const meta = chapterMeta.get(chapterId);
+      return {
+        ...stats,
+        chapterId,
+        chapterTitle: meta?.title ?? chapterId,
+        chapterOrder: meta?.order ?? Number.MAX_SAFE_INTEGER,
+        verifiedPercent:
+          stats.verifiedTotal > 0
+            ? roundOne((stats.verifiedCorrect / stats.verifiedTotal) * 100)
+            : null,
+        provisionalPercent:
+          stats.provisionalTotal > 0
+            ? roundOne((stats.provisionalMatch / stats.provisionalTotal) * 100)
+            : null,
+        wrongQuestionIds: wrongByChapter.get(chapterId) ?? [],
+      };
+    })
+    .sort((a, b) => a.chapterOrder - b.chapterOrder || a.chapterId.localeCompare(b.chapterId));
+
+  const totalExcluded = snap.conflictingCount + snap.unverifiedCount;
+  const noteVi =
+    totalExcluded > 0
+      ? `Đã loại trừ ${totalExcluded} câu (${snap.conflictingCount} đáp án còn mâu thuẫn, ${snap.unverifiedCount} chưa đủ dữ kiện) khỏi điểm chính thức để tránh chấm sai.`
+      : null;
+
+  return {
+    attemptId: attempt.attemptId,
+    subjectId: attempt.subjectId,
+    title: attempt.title,
+    mode: attempt.mode,
+    examId: attempt.examId,
+    elapsedSeconds: snap.elapsedSeconds,
+    scorecard,
+    snapshot: snap,
     chapterBreakdown,
     wrongQuestionIds,
     provisionalMismatchIds,

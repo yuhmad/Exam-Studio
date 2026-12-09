@@ -51,9 +51,9 @@
     "back": "**Ai kiểm soát đặc tả yêu cầu (SRS):**\n- *Generic* (bán đại trà): **nhà phát triển** kiểm soát.\n- *Customized* (đặt hàng riêng): **khách hàng** kiểm soát.",
     "sourceRef": {
       "materialId": "it3180-mat-003",
-      "pdfPage": 11,
-      "section": "C1.1",
-      "evidenceType": "SLIDE"
+      "pdfPage": 12,
+      "evidenceType": "SLIDE",
+      "section": "C1.1: Phân loại phần mềm (tham chiếu Sommerville)"
     },
     "tags": [
       "c1",
@@ -114,9 +114,9 @@
     "back": "1. Khả năng bảo trì (*Maintainability*)\n2. Độ tin cậy & an ninh (*Dependability & Security*)\n3. Hiệu quả (*Efficiency*)\n4. Tính chấp nhận được (*Acceptability*).",
     "sourceRef": {
       "materialId": "it3180-mat-004",
-      "pdfPage": 12,
-      "section": "C1.2",
-      "evidenceType": "SLIDE"
+      "pdfPage": 7,
+      "evidenceType": "SLIDE",
+      "section": "C1.2: Tham chiếu Sommerville (4 thuộc tính PM tốt)"
     },
     "tags": [
       "c1",
@@ -240,9 +240,9 @@
     "back": "**SRS** (*Software Requirements Specification*): đặc tả **yêu cầu** (*What* — pha phân tích).\n**SDD** (*Software Design Description*): mô tả **thiết kế** kiến trúc & chi tiết (*How* — pha thiết kế).",
     "sourceRef": {
       "materialId": "it3180-mat-001",
-      "pdfPage": 5,
-      "section": "Pr01",
-      "evidenceType": "SLIDE"
+      "pdfPage": 13,
+      "evidenceType": "SLIDE",
+      "section": "Pr01: Tài liệu SRS & phân tích thiết kế (tr. 13–14)"
     },
     "tags": [
       "c2",
@@ -319,7 +319,7 @@
       "id": "it3180-fig-m64-p56-01",
       "src": "/figures/it3180/it3180-fig-m64-p56-01.png",
       "alt": "Sơ đồ chế thử Throwaway Prototyping",
-      "caption": "Đối chiếu đường đi từ bản mẫu tới hệ thống cuối (`it3180-mat-064`, tr. 56).",
+      "caption": "Đối chiếu đường đi từ bản mẫu tới hệ thống cuối (Quiz LMS).",
       "kind": "ILLUSTRATION",
       "isDerivative": false,
       "hasOriginalAnswerMarkings": false,
@@ -514,9 +514,9 @@
     "back": "- **Product Backlog:** toàn bộ yêu cầu sản phẩm, xếp theo ưu tiên, **PO sở hữu**.\n- **Sprint Backlog:** các item chọn cho Sprint hiện tại + kế hoạch task chi tiết, **Dev Team sở hữu**.",
     "sourceRef": {
       "materialId": "it3180-mat-014",
-      "pdfPage": 15,
-      "section": "C3.4",
-      "evidenceType": "SLIDE"
+      "pdfPage": 12,
+      "evidenceType": "SLIDE",
+      "section": "C3.4: Product Owner & Backlog (tr. 12, 18)"
     },
     "tags": [
       "c3",
@@ -620,9 +620,9 @@
     "back": "**People** (Con người — **quan trọng nhất!**), **Product** (Sản phẩm), **Process** (Quy trình), **Project** (Dự án).",
     "sourceRef": {
       "materialId": "it3180-mat-015",
-      "pdfPage": 6,
-      "section": "C4.1",
-      "evidenceType": "SLIDE"
+      "pdfPage": 11,
+      "evidenceType": "SLIDE",
+      "section": "C4.1: 4 Ps of project management"
     },
     "tags": [
       "c4",
@@ -741,7 +741,7 @@
       "id": "it3180-fig-m80-p05-01",
       "src": "/figures/it3180/it3180-fig-m80-p05-01.png",
       "alt": "Sơ đồ mạng công việc PERT/CPM",
-      "caption": "Minh họa mạng công việc từ đề mẫu `20252` (`it3180-mat-080`, tr. 5).",
+      "caption": "Minh họa mạng công việc từ đề mẫu `20252`.",
       "kind": "CHART",
       "isDerivative": false,
       "hasOriginalAnswerMarkings": false,
@@ -928,7 +928,7 @@
       "id": "it3180-fig-m64-p99-01",
       "src": "/figures/it3180/it3180-fig-m64-p99-01.png",
       "alt": "Cây phiên bản phân nhánh 1.2 -> 1.3 và 2.0",
-      "caption": "Minh họa phân nhánh phiên bản (`it3180-mat-064`, tr. 99).",
+      "caption": "Minh họa phân nhánh phiên bản (Quiz LMS).",
       "kind": "ILLUSTRATION",
       "isDerivative": false,
       "hasOriginalAnswerMarkings": false,
@@ -991,20 +991,20 @@
     "chapterId": "it3180-ch-05",
     "topicId": "it3180-tp-version-control",
     "kind": "CONFUSABLE",
-    "front": "Phân biệt `git fetch`, `git pull`, `git log -p` và `.gitignore`?",
-    "back": "- `git fetch`: tải thay đổi từ remote, **KHÔNG** tự merge.\n- `git pull`: = `git fetch` + `git merge`.\n- `git log -p`: xem commit **kèm diff chi tiết từng thay đổi**.\n- `.gitignore`: liệt kê file/thư mục **không cho Git theo dõi**.",
+    "front": "Phân biệt `git fetch` và `git pull` trong Git?",
+    "back": "- **`git fetch`:** chỉ tải các commit/nhánh mới từ remote về *remote-tracking branch*, **KHÔNG** tự động gộp vào nhánh đang làm việc.\n- **`git pull`:** tương đương **`git fetch` + `git merge`** (tải về và gộp ngay vào nhánh hiện tại).",
     "sourceRef": {
       "materialId": "it3180-mat-022",
       "pdfPage": 16,
-      "section": "C5.4",
-      "evidenceType": "SLIDE"
+      "evidenceType": "SLIDE",
+      "section": "C5.4: Các lệnh thao tác trên Git (tr. 16–19)"
     },
     "tags": [
       "c5",
       "git"
     ],
     "difficulty": "STANDARD",
-    "hint": "Hai lệnh `log -p` & `.gitignore` đều ra ở đề mẫu `20252`!"
+    "hint": "Lệnh nào an toàn hơn khi muốn xem thay đổi trước khi gộp?"
   },
   {
     "id": "it3180-fc-06-001",
@@ -1016,9 +1016,9 @@
     "back": "- **FR:** hệ thống **làm gì** (tính năng, dịch vụ cụ thể).\n- **NFR:** làm **tốt thế nào / ràng buộc** (hiệu năng, bảo mật, độ tin cậy, bảo trì, khả chuyển, chuẩn pháp lý). *Lưu ý:* NFR ảnh hưởng toàn cục kiến trúc!",
     "sourceRef": {
       "materialId": "it3180-mat-023",
-      "pdfPage": 18,
-      "section": "C6.1",
-      "evidenceType": "SLIDE"
+      "pdfPage": 20,
+      "evidenceType": "SLIDE",
+      "section": "C6.1: Yêu cầu chức năng & phi chức năng (tr. 20–22)"
     },
     "tags": [
       "c6",
@@ -1117,7 +1117,7 @@
       "id": "it3180-fig-m68-p01-01",
       "src": "/figures/it3180/it3180-fig-m68-p01-01.png",
       "alt": "Sơ đồ <<include>> UML2",
-      "caption": "Quan hệ `<<include>>` chuẩn UML2 (`it3180-mat-068`, tr. 1).",
+      "caption": "Quan hệ `<<include>>` chuẩn UML2 (Đề giữa kỳ 20231).",
       "kind": "UML_DIAGRAM",
       "isDerivative": false,
       "hasOriginalAnswerMarkings": false,
@@ -1156,7 +1156,7 @@
       "id": "it3180-fig-m68-p02-01",
       "src": "/figures/it3180/it3180-fig-m68-p02-01.png",
       "alt": "Sơ đồ <<extend>> UML2",
-      "caption": "Quan hệ `<<extend>>` chuẩn UML2 (`it3180-mat-068`, tr. 2).",
+      "caption": "Quan hệ `<<extend>>` chuẩn UML2 (Đề giữa kỳ 20231).",
       "kind": "UML_DIAGRAM",
       "isDerivative": false,
       "hasOriginalAnswerMarkings": false,
@@ -1323,7 +1323,7 @@
       "id": "it3180-fig-m60-p03-01",
       "src": "/figures/it3180/it3180-fig-m60-p03-01.png",
       "alt": "Quan hệ lớp A và B",
-      "caption": "Đọc đầu hình thoi trong biểu đồ lớp (`it3180-mat-060`, tr. 3).",
+      "caption": "Đọc đầu hình thoi trong biểu đồ lớp UML (Đề giữa kỳ 20242).",
       "kind": "UML_DIAGRAM",
       "isDerivative": false,
       "hasOriginalAnswerMarkings": false,
@@ -1364,8 +1364,8 @@
     "chapterId": "it3180-ch-07",
     "topicId": "it3180-tp-architecture-design",
     "kind": "DIAGRAM",
-    "front": "So sánh vai trò 3 thành phần trong kiến trúc MVC và nhận diện kiến trúc Component (`BankService`)?",
-    "back": "- **Model:** dữ liệu & logic nghiệp vụ.\n- **View:** hiển thị giao diện.\n- **Controller:** nhận input & điều phối.\n- Trên **Component Diagram**, giao diện cung cấp là hình tròn (**lollipop**), giao diện yêu cầu là hình bán nguyệt (**socket**).",
+    "front": "Trên **Component Diagram** UML 2 (như hình minh họa `BankService`), phân biệt ký hiệu hình tròn (**lollipop**) và bán nguyệt (**socket**)?",
+    "back": "- **Lollipop (hình tròn đặc/trống trên que):** **Provided Interface** — giao diện/API mà thành phần **cung cấp** cho bên ngoài gọi.\n- **Socket (hình bán nguyệt lõm):** **Required Interface** — giao diện/API mà thành phần **yêu cầu** từ thành phần khác để hoạt động.",
     "sourceRef": {
       "materialId": "it3180-mat-078",
       "pdfPage": 2,
@@ -1378,12 +1378,12 @@
       "component"
     ],
     "difficulty": "STANDARD",
-    "hint": "Xem hình Component Diagram đáp án `20242`.",
+    "hint": "Tròn = cung cấp dịch vụ; khuyết/ổ cắm = cần dịch vụ. *(Kiến trúc MVC được tách sang thẻ riêng.)*",
     "figureRef": {
       "id": "it3180-fig-m78-p02-01",
       "src": "/figures/it3180/it3180-fig-m78-p02-01.png",
       "alt": "Sơ đồ Component Diagram BankService",
-      "caption": "Đáp án chính thức cuối kỳ 20242 (`it3180-mat-078`, tr. 2).",
+      "caption": "Minh họa Component & giao diện API (Đáp án cuối kỳ 20242).",
       "kind": "UML_DIAGRAM",
       "isDerivative": false,
       "hasOriginalAnswerMarkings": false,
@@ -1406,17 +1406,17 @@
     "front": "Mẫu thiết kế Composite Pattern dùng cho bài toán nào?",
     "back": "Tổ chức đối tượng thành **cấu trúc cây** (vd. thư mục chứa tập tin & thư mục con; bức tranh chứa hình & nhóm hình) để xử lý đối tượng đơn và nhóm **một cách thống nhất**.",
     "sourceRef": {
-      "materialId": "it3180-mat-034",
-      "pdfPage": 20,
-      "section": "C7.3",
-      "evidenceType": "SLIDE"
+      "materialId": "it3180-mat-033",
+      "pdfPage": 10,
+      "evidenceType": "SLIDE",
+      "section": "C7.2: Mẫu thiết kế (Design patterns)"
     },
     "tags": [
       "c7",
       "composite"
     ],
     "difficulty": "STANDARD",
-    "hint": "Ra ở cả `m64-p174` và đề mẫu `20252` câu 38!"
+    "hint": "Dạng câu quen thuộc trong quiz ôn tập và đề mẫu `20252`!"
   },
   {
     "id": "it3180-fc-07-008",
@@ -1428,9 +1428,9 @@
     "back": "1. **Đặt người dùng vào vị trí kiểm soát / trung tâm**\n2. **Giảm tải bộ nhớ người dùng**\n3. **Giao diện nhất quán (*consistent*)**.\n*(Bẫy: 'tương tác đa dạng' KHÔNG thuộc 3 quy tắc này!)*",
     "sourceRef": {
       "materialId": "it3180-mat-036",
-      "pdfPage": 10,
-      "section": "C7.5",
-      "evidenceType": "SLIDE"
+      "pdfPage": 9,
+      "evidenceType": "SLIDE",
+      "section": "C7.5: Nguyên tắc thiết kế giao diện"
     },
     "tags": [
       "c7",
@@ -1445,8 +1445,8 @@
     "chapterId": "it3180-ch-07",
     "topicId": "it3180-tp-ui-design",
     "kind": "DIAGRAM",
-    "front": "Trên bố cục màn hình đọc trái→phải, vùng nào dễ tìm thấy thông tin nhất? Và Mockup khác Prototype thế nào?",
-    "back": "- Vùng **góc trên bên trái** dễ nhìn thấy nhất (mẫu quét mắt **F / Z**).\n- **Mockup:** hình ảnh **tĩnh** (bố cục, màu sắc, nhãn).\n- **Prototype:** mẫu **có tương tác** (nhấn chuyển màn).",
+    "front": "Trên bố cục màn hình đọc trái → phải, vùng nào **dễ tìm thấy thông tin nhất** và vùng nào dễ bị bỏ qua nhất?",
+    "back": "- **Dễ thấy nhất:** vùng **góc trên bên trái** (nơi mắt bắt đầu theo mẫu quét **F / Z** — đặt logo, tiêu đề, thông tin chính).\n- **Dễ bị bỏ qua nhất:** vùng **góc dưới bên phải** (hoặc rìa khuất phía dưới).",
     "sourceRef": {
       "materialId": "it3180-mat-064",
       "pdfPage": 168,
@@ -1459,12 +1459,12 @@
       "ui"
     ],
     "difficulty": "FOUNDATION",
-    "hint": "Liên hệ vị trí logo & tiêu đề web.",
+    "hint": "Liên hệ vị trí logo & thanh điều hướng chính trên website. *(Mockup vs Prototype được tách sang thẻ riêng.)*",
     "figureRef": {
       "id": "it3180-fig-m64-p168-01",
       "src": "/figures/it3180/it3180-fig-m64-p168-01.png",
       "alt": "Sơ đồ vùng nhìn trên màn hình UI",
-      "caption": "Phân bố mức chú ý thị giác trên bố cục màn hình (`it3180-mat-064`, tr. 168).",
+      "caption": "Phân bố mức chú ý thị giác trên bố cục màn hình (Quiz LMS).",
       "kind": "ILLUSTRATION",
       "isDerivative": false,
       "hasOriginalAnswerMarkings": false,
@@ -1509,9 +1509,9 @@
     "back": "Giải thích **TẠI SAO (*Why*)** — ý định thiết kế, giả định nghiệp vụ, ràng buộc biên; **KHÔNG** lặp lại hiển nhiên dòng code đang làm gì và không dùng comment để che code đặt tên tệ.",
     "sourceRef": {
       "materialId": "it3180-mat-041",
-      "pdfPage": 10,
-      "section": "C8.2",
-      "evidenceType": "SLIDE"
+      "pdfPage": 19,
+      "evidenceType": "SLIDE",
+      "section": "C8.2: Quy ước chú thích (comment, tr. 19–20)"
     },
     "tags": [
       "c8",
@@ -1635,9 +1635,9 @@
     "back": "Phải có **bộ kiểm thử tự động (Unit Tests)** chạy **pass** cả trước và sau từng bước refactoring nhỏ để đảm bảo hành vi ngoài không bị phá vỡ.",
     "sourceRef": {
       "materialId": "it3180-mat-042",
-      "pdfPage": 16,
-      "section": "C8.3",
-      "evidenceType": "SLIDE"
+      "pdfPage": 10,
+      "evidenceType": "SLIDE",
+      "section": "C8.3: Kiểm thử đảm bảo bảo toàn hành vi khi refactor"
     },
     "tags": [
       "c8",
@@ -1799,7 +1799,7 @@
       "id": "it3180-fig-m61-p193-01",
       "src": "/figures/it3180/it3180-fig-m61-p193-01.png",
       "alt": "CFG hàm kq(qt, ck)",
-      "caption": "Đồ thị luồng điều khiển xét đạt môn (`it3180-mat-061`, tr. 193).",
+      "caption": "Đồ thị luồng điều khiển xét đạt môn `kq(qt, ck)` (Quiz LMS).",
       "kind": "CHART",
       "isDerivative": false,
       "hasOriginalAnswerMarkings": false,
@@ -1860,7 +1860,7 @@
       "id": "it3180-fig-m61-p201-01",
       "src": "/figures/it3180/it3180-fig-m61-p201-01.png",
       "alt": "Phân miền tương đương Toán và Vật lý",
-      "caption": "Đồ thị phân lớp tương đương 2 biến (`it3180-mat-061`, tr. 201).",
+      "caption": "Đồ thị phân lớp tương đương 2 biến Toán & Vật lý (Quiz LMS).",
       "kind": "CHART",
       "isDerivative": false,
       "hasOriginalAnswerMarkings": false,
@@ -1894,5 +1894,70 @@
     ],
     "difficulty": "FOUNDATION",
     "hint": "Không phải Corrective chiếm nhiều nhất!"
+  },
+  {
+    "id": "it3180-fc-05-010",
+    "subjectId": "it3180",
+    "chapterId": "it3180-ch-05",
+    "topicId": "it3180-tp-version-control",
+    "kind": "TERM",
+    "front": "Chức năng của `git checkout <branch>`, `git log -p` và tệp `.gitignore` trong Git?",
+    "back": "- **`git checkout <branch>`** *(hoặc `git switch <branch>`)*: chuyển sang nhánh đã có (thêm `-b`/`-c` để tạo mới rồi chuyển).\n- **`git log -p`:** xem lịch sử commit **kèm diff chi tiết từng thay đổi**.\n- **`.gitignore`:** khai báo tệp/thư mục chưa theo dõi mà Git cần **bỏ qua** (vd. build artifacts, `.env`).",
+    "hint": "Tách riêng từ nhóm lệnh Git hay gặp trong đề cuối kỳ.",
+    "sourceRef": {
+      "materialId": "it3180-mat-022",
+      "pdfPage": 17,
+      "evidenceType": "SLIDE",
+      "section": "C5.4: git log -p & quản lý nhánh (tr. 17–18)"
+    },
+    "tags": [
+      "c5",
+      "git"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3180-fc-07-010",
+    "subjectId": "it3180",
+    "chapterId": "it3180-ch-07",
+    "topicId": "it3180-tp-architecture-design",
+    "kind": "CONCEPT",
+    "front": "Vai trò 3 thành phần trong mẫu kiến trúc **MVC** (`Model – View – Controller`)?",
+    "back": "- **Model:** quản lý dữ liệu và logic nghiệp vụ cốt lõi.\n- **View:** hiển thị giao diện và trình bày dữ liệu cho người dùng.\n- **Controller:** tiếp nhận đầu vào/yêu cầu người dùng, gọi xử lý ở Model và chọn View phản hồi.",
+    "hint": "Nhiều View có thể cùng quan sát và dùng chung 1 Model.",
+    "sourceRef": {
+      "materialId": "it3180-mat-035",
+      "pdfPage": 6,
+      "evidenceType": "SLIDE",
+      "section": "C7.4-Ex: Hướng dẫn mẫu kiến trúc MVC"
+    },
+    "tags": [
+      "c7",
+      "architecture",
+      "mvc"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3180-fc-07-011",
+    "subjectId": "it3180",
+    "chapterId": "it3180-ch-07",
+    "topicId": "it3180-tp-ui-design",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **Wireframe**, **Mockup** và **Prototype** trong thiết kế giao diện người dùng (UI)?",
+    "back": "- **Wireframe:** khung dây đơn sắc (bố cục, phân cấp thông tin, vị trí nút — **không** tương tác).\n- **Mockup:** hình ảnh **tĩnh** hoàn thiện màu sắc, font chữ, nhãn để duyệt thẩm mỹ.\n- **Prototype:** mẫu **có tương tác** (nhấn chuyển màn hình mô phỏng luồng sử dụng).",
+    "hint": "Tĩnh ít chi tiết → Tĩnh giàu thị giác → Có thể bấm tương tác.",
+    "sourceRef": {
+      "materialId": "it3180-mat-036",
+      "pdfPage": 17,
+      "evidenceType": "SLIDE",
+      "section": "C7.5: Tạo mẫu thử giao diện & tương tác (tr. 17–18)"
+    },
+    "tags": [
+      "c7",
+      "ui",
+      "prototype"
+    ],
+    "difficulty": "FOUNDATION"
   }
 ]

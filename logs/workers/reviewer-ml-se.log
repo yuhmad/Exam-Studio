@@ -1,0 +1,73 @@
+[2026-12-09] reviewer-ml-se log
+- Baseline commit: 498a842 (branch feature/content-completion), strictly read-only on public/packs/, patches/, scripts/, and main repo.
+- Read board #1-2, #12 (brief), #13, #14, #15 (Wave B0 baseline + check_patch.py + schema gotchas), #16.
+- Completed immediate task: stratified + high-risk independent audit of baseline VERIFIED questions in IT3190 (125V) and IT3180 (683V).
+  - Commands run: Python programmatic structural/OCR/interleaving/leak/truncation/near-dup/literal-newline scans over 140 IT3190 + 723 IT3180 Qs; independent Python math verification on 23 IT3190 calc Qs (OLS, Ridge, MLE, k-NN Euclid/Manhattan, K-means, ID3 Entropy/Gain, Bayes, GMM EM E/M-step, Sigmoid', Poly Kernel, SVM margin, Apriori sup/conf, Bootstrap, P/R/F1, Min-Max); PyMuPDF raw PDF checks on it3190-mat-005/008/011/019/020 & it3180-mat-011/023/060/061/063/064/067/071/076/080/082; visual PNG inspection of 6 IT3190 images (5 crop PNGs + ck-20211 p003.png render) and 4 IT3180 UML PNGs.
+  - Output written: .work/swarm-b/reviews/review-baseline-ml-se.json (verified zero raw PII/MSSV/LMS attempt URLs).
+  - IT3190 (87/125 VERIFIED inspected): 0 wrong answer keys. Minor polish only: literal '\\n' in stems of it3190-q-ck242-021, it3190-q-gk261-012 (and CONFLICTING it3190-q-ck212-010); uncropped Moodle card showing static a-d letters on it3190-fig-ck211-p06-01.png (it3190-q-ck211-033).
+  - IT3180 (94 VERIFIED inspected, 43 deep raw PDF/slide checked):
+    - 1 HIGH DOWNGRADE_STATUS: it3180-q-m67-017 (VERIFIED -> CONFLICTING, correctOptionIds: []) — Moodle LMS key (mat-060 p.6 Q15 -> opt-b mixing Individuals/interactions with following a plan) directly contradicts HUST slide it3180-mat-011 p.11 §3.2 Agile Manifesto (opt-c Customer collaboration over contract negotiation, also truncated 'hợp' missing 'đồng') and contradicts its own baseline explanation.correctReasoning.
+    - 4 HIGH REJECTED_FIX_REQUIRED (keys remain valid except corrupted text on lms-172): it3180-q-m80-044 (2-col interleaving all 4 opts, mat-080 p.7 Q44), it3180-q-m80-054 (2-col interleaving all 4 opts, mat-080 p.8 Q54), it3180-q-m82-006 (opt-d OMR bubble-sheet leak '10 11 12... A ⚪...', mat-082 p.1 Q6), it3180-q-lms-172 (corrupted MathJax key opt-c 'X ∧ Y ∨ ∧' & opt-d 'X (Y Y)', mat-061 p.99 Q5; dup of lms-171).
+    - 3 MEDIUM REJECTED_FIX_REQUIRED (keys remain valid): it3180-q-lms-204 & it3180-q-lms-206 (stem tail leak 'Correct Mark 1.00 out of', mat-061 p.127), it3180-q-lms-183 (opt-d missing [X] and [Z], verified via it3180-fig-m64-p123-01.png).
+    - 6 minor polish notes: lms-168, lms-196, lms-356, lms-170, lms-185, m76-052.
+- Alerted @se-verifier and @ml-verifier on the board; waiting for incoming patches (ml-verifier, ml-extractor, se-verifier, se-extractor-a, se-extractor-b, theory-editor).
+
+- Reviewed ml-extractor (#28): .work/swarm-b/patches/ml-extractor/source-extraction.json
+  - Ran check_patch.py --strict: PASS (ERROR=0 WARN=0 INFO=0, katexTested=98).
+  - Independently verified: 20/20 IT3190 raw PDF page counts (573/573p), 0 slide MCQ appendix hits, mat-015 image count (44) + p001.png visually starting at Q2, mat-016 p.10 Stamp annot + Q29->Q31 OCR jump, mat-017 exact 33/40 unique MD5 & 7 dup pairs, mat-018 p.14 empty INFINITE_RECT & 2 images, mat-019 39 point(s) possible blocks & p.13 cutoff, mat-020 40 '(1 Point)' blocks & footer-only p.16.
+  - Independently recomputed it3190-q-gk261-011 (10 sorted pairs, 4 midpoints [1.665,1.730,1.745,1.785] -> 5 pure intervals, IG=[0.1080,0.1245,0.0290,0.3958], MDLP thresh=0.5704), verified L2 p.18 & L8 p.33 citations, ID/taxonomy/originalExamRefs=[], 0 hardcoded letters/Hint-1 spoilers, honestly kept PROVISIONAL.
+  - Verified all 3 mat-017 existingQuestionRefAdditions (ck211-005 +p.19, ck211-004 +p.29, ck211-039 +p.32) against ck-20221.txt OCR and baseline sourceRefs.
+  - Independent PII sweep: 0 hits on source-extraction.json & exam-audit.md.
+  - Verdict: APPROVED -> wrote .work/swarm-b/reviews/review-ml-extractor.json; handed off to @integrator. (1/6 core reviews complete.)
+
+- Reviewed se-extractor-a (#29): .work/swarm-b/patches/se-extractor-a/source-extraction.json
+  - Ran check_patch.py --strict: PASS (ERROR=0 WARN=0 INFO=0, katexTested=2). Independent PII/URL sweep: 0 hits on all 3 files. Scope clean (0 touches to mat-062/066/072/075).
+  - Visually inspected all 11 lossless PNGs public/figures/it3180/v11-sea-m68-*.png: crisp, unclipped, 0 red answer marks, 0 PII.
+  - Independently solved all 8 newQuestions (it3180-q-m68v11-001,003,004,005,007,008,009 VERIFIED; 006 PROVISIONAL) against raw mat-068 p.1-7 (confirmed p.6==p.7 essay Q-10 & p.5 duplicate '2' option), slides (mat-025 p.24, mat-027 p.5/22/25, mat-029 p.9/18/26), and baseline official AMC Corrected it3180-q-m76-053 ('3 và 4').
+  - Verified 18/18 PDF page counts, SHA-256(mat-069)==SHA-256(mat-060), mat-035/043 0 MCQ hits, mat061-candidate-audit sum=445, 60/60 added mat-061 sourceRefs >=0.65 stem overlap vs OCR JSON, and mat-074 examUpdate (24->26 COMPLETE, pixel dims/aspect match for m63-016 & lms-184, 0 GENERATED_PRACTICE).
+  - Verdict: APPROVED -> wrote .work/swarm-b/reviews/review-se-extractor-a.json; handed off to @integrator. (2/6 core reviews complete.)
+
+- Reviewed theory-editor (#31): .work/swarm-b/patches/theory-editor/theory-updates.json
+  - Ran check_patch.py --strict: PASS (ERROR=0 WARN=0 INFO=0, katexTested=507). 0 PII, 0 student-prose internal ID leaks, 0 bad sourceRefs, 0 bad newFlashcard taxonomy.
+  - Independently checked CPM(H=5) backward/forward pass (proj=40, A->B->D->H->I matching C4.3 Table 4.1 H=5 vs Figure 4.1 typo 6), Perceptron 'nếu' (L10 p.24), LASSO L3 p.21, Micro/Macro (L6 p.25), UCP EF=1.4-0.03*sum(w_i*r_i) (w_7=-1), C7.4-Ex/C8.4-Ex/C6.1/C7.2/C7.3/Pr01/L02/L10 slide citations, and both self-check swaps (it3180-les-04 -> m76-014; it3120-les-07 -> ck232-013, visually inspected it3120-fig-m24-p02-02.png confirming B = A---<>B).
+  - Bounced 1 blocking algebra fix (#36) to @theory-editor: it3190-cs-m-44 & it3190-fc-11-007 claim '||w||^2 + C*sum(xi_i)' maps to lambda=1/C directly next to the averaged (1/r)*sum Hinge loss (off by factor r; should be lambda=1/(rC), or state 'khi bỏ cả 1/r và 1/2' for lambda=1/C). Waiting for resubmission.
+- Reviewed ml-verifier (#33): .work/swarm-b/patches/ml-verifier/question-updates.json
+  - Ran check_patch.py --check-queue .work/swarm-b/queues/non-verified-it3190.json --strict: PASS (ERROR=0 WARN=0 INFO=0, katexTested=826).
+  - Ran scripts/verify_math_it3190_v11.py: PASS (29/29, 0 FAIL). Independent PII sweep: 0 hits.
+  - Independently verified all 10 promotions to VERIFIED (2 C->V: ck211-010 [independent KKT/dual perturbation & primal bound <= Cm proof], ck221-003 [L12 p.19-20, 27 + HKP]; 8 P->V: ck211-015, 025, 030, ck222-005, 033, 037, ck242-022, gk261-021), verified verbatim quotes in raw PDFs (L1 p.33, L2 p.7/12/15, L9 p.33/35, L10 p.19, L11 p.34, L12 p.19-20/27), all 5 honestly kept non-VERIFIED (ck211-012/045 P->P, ck211-037/ck212-010 C->C, ck222-045 U->U KEEP), dict-merge preservation of competingAnswers in integrate_swarm_b.py, and all 20 V->V non-key fixes (0 status/key changes; literal '\\n' removed on ck242-021/gk261-012/ck212-010; CJK U+79F0 fixed on ck211-039; visually inspected crisp 292x296 v11-mv-ck211-033-table.png).
+  - Verdict: APPROVED -> wrote .work/swarm-b/reviews/review-ml-verifier.json; handed off to @integrator with Wave B5 merge-order note on ck211-039.sourceRefs. (3/6 core reviews complete.)
+
+- Re-reviewed theory-editor Round 2 (#40):
+  - Re-ran check_patch.py --strict: PASS (ERROR=0 WARN=0 INFO=0, katexTested=517).
+  - Verified blocking algebra fix on it3190-les-13-svm-kernels (formulas[1].conditions), it3190-cs-m-44 (patch.body), and it3190-fc-11-007 (back): all 4 scalings (1/(2rC), 1/(2C), 1/(rC), 1/C when dropping both 1/r and 1/2) are now exact.
+  - Verified optional citation update: it3120-cse-ssd and it3120-fc-06-013 updated to it3120-mat-007 p.21.
+  - Verdict: APPROVED -> wrote .work/swarm-b/reviews/review-theory-editor.json; handed off to @integrator. (4/6 core reviews complete.)
+
+- Reviewed se-verifier (#39): .work/swarm-b/patches/se-verifier/question-updates.json (53 UPDATE entries: 40/40 queue + 13 bonus baseline VERIFIED fixes).
+  - Ran check_patch.py --check-queue .work/swarm-b/queues/non-verified-it3180.json --strict: PASS (ERROR=0 WARN=0 INFO=0, katexTested=14). Independent PII sweep: 0 hits.
+  - Visually verified all 4 diagram PNGs: v11-sv-f71-006-p04.png (State Machine), v11-sv-f71-009-p06.png (Class), v11-sv-f71-037-m64-p153.png (Teacher 2 -- teaches ▷ -- 0..3 Course), it3180-fig-m64-p175-01.png (3 inconsistent UI mockups); all clean, unclipped, 0 student/red marks, 0 PII. All 5 figureRefs use pdfPage.
+  - Independently verified all 18 promotions to VERIFIED: 4 U->V (f71-006/009/023/037), 8 P->V + 2 C->V from mat-071 Sec B (confirmed '0/1' only on [76,80,82] and p.80 Q55 prototype is '1/1 Điểm' alongside p.95 Q85), 3 P->V + 1 C->V slide-proven against raw C7.1 p.8 / C7.3 p.19 / C3.4 p.10 / C5.1 p.19 / C1.1 p.9.
+  - Verified all 6 CONFLICTING have correctOptionIds=[] and >=2 competingAnswers (incl. mat-072 p.33 Q2 confirmed for m67-036 & bonus dup lms-185), all 16 UNVERIFIED have correctOptionIds=[], raw mat-071 p.1-48 images exist strictly on [4,6,48], and all 11 baseline #20 repairs + lms-218 figure verified.
+  - Verdict: APPROVED -> wrote .work/swarm-b/reviews/review-se-verifier.json; handed off to @integrator. (5/6 core reviews complete; only se-extractor-b pending.)
+
+- Reviewed se-extractor-b Round 1 (#50): .work/swarm-b/patches/se-extractor-b/source-extraction.json (75 new Qs: 67V/8P, 42 refAdditions, 1 examUpdate it3180-exam-20211-final [20/20], 3 materialDispositions, 17 PNGs).
+  - Ran check_patch.py --strict: PASS (ERROR=0 WARN=0 INFO=0, katexTested=52). 0 ID collisions, 0 bad taxonomy/lessons/sourceRefs, 0 near-dups (jac>=0.78) vs base/se-extractor-a. 0 PII/MSSV/email/URLs in patch/audit/report/log (noted untracked .work/swarm-b/ocr/it3180-mat-072.json contains Beamer footer lecturer name only, 0 student PII).
+  - Verified mat-072 Part A raw \uf116 green ticks on p.1, 3, 6, 7, 8, 11 (m72v11-008 3 ticks), 12 (m72v11-009 U).
+  - Visually inspected ALL 17/17 v11-seb-*.png (in 3 batches of 6+6+5) + 3 raw mat-062 extracted screenshots (p.1 xref=9, p.10 xref=43, p.16 xref=66). Bounced 5 blocking visual/option-text issues (#60) to @se-extractor-b:
+    1. v11-seb-m62-p10-orderprocessor.png clipped +getPaymentStatus(id: string) & -handleResponse(response: Response) which are intact in raw mat-062 p.10 xref=43.
+    2. it3180-q-m62v11-001 opt-a/c/d & optionExplanations misdescribed (A) (actual: generalization change pwd --|> edit profile) & (D) (actual: student only linked to change pwd, extend still points UP to edit profile); raw green tick C verified.
+    3. it3180-q-m62v11-013 opt-c reversed <<extend>> arrow direction in diagram C (actual: points DOWN from Giao hang).
+    4. it3180-q-m72v11-010 opt-c & optionExplanations misplaced filled diamond on Restaurant (actual: Restaurant (1..*) ---<> (1) Kitchen, filled diamond on Kitchen — semantically inverted whole/part).
+    5. it3180-q-m72v11-021 opt-b falsely claimed arrow toward Person (actual: plain undirected Date * --- 2 Person) AND opt-a..d contained baked-in evaluative answer spoilers.
+  - Waiting for se-extractor-b Round 2 resubmission.
+- Reviewed se-verifier-polish (#56): .work/swarm-b/patches/se-verifier/baseline-leak-sweep.json (4 VERIFIED->VERIFIED leak cleanups, 0 key/status changes).
+  - Ran check_patch.py --strict: PASS (ERROR=0 WARN=0 INFO=0, katexTested=13). Verified question-updates.json untouched (351,230 B), lms-172 disjoint field optionExplanations only, lms-197/200/201 leaks cleanly stripped, C7.1 mat-032 p.12 verified.
+  - Verdict: APPROVED -> wrote .work/swarm-b/reviews/review-se-verifier-polish.json (matching integrate_swarm_b.py:77); handed off to @integrator.
+
+- Re-reviewed se-extractor-b Round 2 (#64):
+  - Re-ran check_patch.py --strict: PASS (ERROR=0 WARN=0 INFO=0, katexTested=52).
+  - Re-inspected all 3 re-cropped PNGs visually: v11-seb-m62-p10-orderprocessor.png (1005x560 — +getPaymentStatus & -handleResponse & purple bottom borders fully intact, 21 figureRefs dims synced), v11-seb-m62-p09-uc-delivery.png (1026x276 — clean top margin), v11-seb-m62-p16-uc-actort.png (419x363 — trimmed margin).
+  - Verified all 5 blocking fixes resolved: m62v11-001 (A/B/C/D options & OE match pixels), m62v11-013 (opt-c <<extend>> DOWN), m72v11-010 (opt-c Restaurant (1..*) ---<> (1) Kitchen semantic inversion), m72v11-021 (opt-b undirected line + all evaluative option spoilers stripped -> 0 spoiler hits across 75 Qs), plus non-blocking m72v11-013 Team <|--- Team.
+  - Verified dim mismatches=0, PII hits=0. Removed 3 temporary extracted mat-062 scratch images.
+  - Verdict: APPROVED -> wrote .work/swarm-b/reviews/review-se-extractor-b.json (79 per-item verdicts). (6/6 core reviews + baseline audit + 1 bonus polish = ALL COMPLETE.)
+- Verified all 8 review JSON files valid. Handed off se-extractor-b to @integrator and reported [done] to @coordinator.

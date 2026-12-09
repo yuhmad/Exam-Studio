@@ -1,0 +1,208 @@
+{
+  "scannedAt": "2026-12-09T11:43:03.304Z",
+  "gitBaseHead": "05edfb4",
+  "baseUrl": "http://127.0.0.1:4177",
+  "engine": "Chromium (Google Chrome 159.0.8154.59)",
+  "summary": {
+    "totalPagesScanned": 88,
+    "totalKatexNodes": 2811,
+    "totalKatexErrors": 0,
+    "totalRedFallback": 0,
+    "totalRawLatexHits": 0,
+    "totalUnbalancedDollarHits": 0,
+    "it3120UmlSymbolsTotal": 32,
+    "it3120UmlSymbolsVerbatim": 32,
+    "it3120UmlSymbolsMangled": 0,
+    "it3180ShellPromptsPreserved": 0,
+    "runtimeErrorsCount": 0
+  },
+  "poLessonVerification": {
+    "secFormulasKatexCount": 16,
+    "lessonKatexCount": 76,
+    "lessonKatexErrorCount": 0,
+    "poTokensRenderedInKatex": {
+      "\\operatorname{error}_{\\text{train}}": true,
+      "\\operatorname{error}_{\\text{test}}": true,
+      "\\mathcal{L}_{\\text{train}}(w)": true,
+      "\\Omega(w)": true,
+      "\\lambda \\ge 0": true
+    },
+    "datasetSetBracesFound": true,
+    "datasetSetBracesText": "D={xi​}"
+  },
+  "it3120UmlMangled": [],
+  "shellPromptSamples": [],
+  "mobileLessonOverflow": {
+    "390x844": {
+      "pageOverflowPx": 0,
+      "tableScrollCount": 6,
+      "tableScrolls": [
+        {
+          "tag": "div",
+          "className": "table-scroll",
+          "overflowX": "auto",
+          "clientWidth": 304,
+          "scrollWidth": 304
+        },
+        {
+          "tag": "table",
+          "className": "",
+          "overflowX": "visible",
+          "clientWidth": 304,
+          "scrollWidth": 304
+        },
+        {
+          "tag": "div",
+          "className": "table-scroll",
+          "overflowX": "auto",
+          "clientWidth": 304,
+          "scrollWidth": 304
+        },
+        {
+          "tag": "table",
+          "className": "",
+          "overflowX": "visible",
+          "clientWidth": 304,
+          "scrollWidth": 304
+        },
+        {
+          "tag": "div",
+          "className": "table-scroll",
+          "overflowX": "auto",
+          "clientWidth": 304,
+          "scrollWidth": 304
+        },
+        {
+          "tag": "table",
+          "className": "",
+          "overflowX": "visible",
+          "clientWidth": 304,
+          "scrollWidth": 304
+        }
+      ]
+    },
+    "375x667": {
+      "pageOverflowPx": 0,
+      "tableScrollCount": 6,
+      "tableScrolls": [
+        {
+          "tag": "div",
+          "className": "table-scroll",
+          "overflowX": "auto",
+          "clientWidth": 289,
+          "scrollWidth": 289
+        },
+        {
+          "tag": "table",
+          "className": "",
+          "overflowX": "visible",
+          "clientWidth": 289,
+          "scrollWidth": 289
+        },
+        {
+          "tag": "div",
+          "className": "table-scroll",
+          "overflowX": "auto",
+          "clientWidth": 289,
+          "scrollWidth": 289
+        },
+        {
+          "tag": "table",
+          "className": "",
+          "overflowX": "visible",
+          "clientWidth": 289,
+          "scrollWidth": 289
+        },
+        {
+          "tag": "div",
+          "className": "table-scroll",
+          "overflowX": "auto",
+          "clientWidth": 289,
+          "scrollWidth": 289
+        },
+        {
+          "tag": "table",
+          "className": "",
+          "overflowX": "visible",
+          "clientWidth": 289,
+          "scrollWidth": 289
+        }
+      ]
+    }
+  },
+  "surfaces": {
+    "lessons": {
+      "visited": 44,
+      "katexNodes": 1748,
+      "katexErrors": 0,
+      "redFallback": 0,
+      "rawHits": [],
+      "unbalanced": []
+    },
+    "knowledge": {
+      "visited": 3,
+      "katexNodes": 1,
+      "katexErrors": 0,
+      "redFallback": 0,
+      "rawHits": [],
+      "unbalanced": []
+    },
+    "cheatsheets": {
+      "visited": 3,
+      "katexNodes": 223,
+      "katexErrors": 0,
+      "redFallback": 0,
+      "rawHits": [],
+      "unbalanced": []
+    },
+    "practice": {
+      "visited": 29,
+      "katexNodes": 375,
+      "katexErrors": 0,
+      "redFallback": 0,
+      "rawHits": [],
+      "unbalanced": []
+    },
+    "flashcards": {
+      "visited": 3,
+      "katexNodes": 9,
+      "katexErrors": 0,
+      "redFallback": 0,
+      "rawHits": [],
+      "unbalanced": []
+    },
+    "exams": {
+      "visited": 3,
+      "katexNodes": 36,
+      "katexErrors": 0,
+      "redFallback": 0,
+      "rawHits": [],
+      "unbalanced": []
+    },
+    "mockReview": {
+      "visited": 1,
+      "katexNodes": 361,
+      "katexErrors": 0,
+      "redFallback": 0,
+      "rawHits": [],
+      "unbalanced": []
+    },
+    "mistakes": {
+      "visited": 1,
+      "katexNodes": 52,
+      "katexErrors": 0,
+      "redFallback": 0,
+      "rawHits": [],
+      "unbalanced": []
+    },
+    "bookmarks": {
+      "visited": 1,
+      "katexNodes": 6,
+      "katexErrors": 0,
+      "redFallback": 0,
+      "rawHits": [],
+      "unbalanced": []
+    }
+  },
+  "runtimeErrors": []
+}

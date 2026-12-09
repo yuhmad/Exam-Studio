@@ -29,7 +29,7 @@
       },
       {
         "term": "Học không giám sát (Unsupervised learning)",
-        "symbol": "D = {x_i}",
+        "symbol": "D = \\{x_i\\}",
         "definition": "Bài toán phân tích tập dữ liệu **không có nhãn** đầu ra $D = \\{\\mathbf{x}_1, \\dots, \\mathbf{x}_N\\}$ nhằm khám phá cấu trúc ẩn (nhóm cụm, phân bố mật độ, luật kết hợp)."
       },
       {
@@ -792,7 +792,7 @@
             "meaning": "Chuẩn $L_1$ (không khả vi tại $w_j = 0$)"
           }
         ],
-        "conditions": "Tương đương ràng buộc $\\sum |w_j| \\le t$; **không có công thức nghiệm dạng đóng tổng quát** như Ridge (`L3`, tr. 21)."
+        "conditions": "Tương đương ràng buộc $\\sum |w_j| \\le t$; **không có công thức nghiệm dạng đóng tổng quát** như Ridge (`L3`, tr. 21). Slide `L3` tr. 21 viết tổng quát phạt $\\lambda \\|\\mathbf{w}\\|_1$; trong thực hành thường không phạt hệ số tự do $w_0$ ($j = 1, \\dots, n$)."
       }
     ],
     "examples": [
@@ -865,7 +865,7 @@
     ],
     "diagrams": [],
     "commonMistakes": [
-      "Nghĩ rằng OLS **cả hai** đều loại bỏ thuộc tính: thực tế **chỉ LASSO** loại bỏ tập con thuộc tính không quan trọng ($w_j = 0$), còn Ridge chỉ co nhỏ $w_j$ gần $0$.",
+      "Nghĩ rằng Ridge ($L_2$) và LASSO ($L_1$) **cả hai** đều loại bỏ thuộc tính: thực tế **chỉ LASSO** loại bỏ tập con thuộc tính không quan trọng ($w_j = 0$), còn Ridge chỉ co nhỏ $w_j$ gần $0$.",
       "Đánh giá *“sau khi cực tiểu hóa RSS trên tập train về rất nhỏ, mô hình chắc chắn dự đoán hoàn hảo trên dữ liệu mới”* — **SAI** vì có thể bị overfitting hoặc dữ liệu có nhiễu!",
       "Quên cột $1$ (hệ số chặn $w_0$) khi lập ma trận $\\mathbf{A}$."
     ],
@@ -873,7 +873,8 @@
       "**Câu tủ (CK 20211 Q16, CK 20212 Q12):** Hỏi về Ridge với $\\lambda = 0$ và $\\lambda \\to \\infty$ → **$\\lambda = 0$** quay về OLS; **$\\lambda \\to \\infty$** cho nghiệm tầm thường $\\mathbf{w}^* = \\mathbf{0}$ (hoặc các $w_j = 0$).",
       "**Câu tủ (GK 20261 Q27):** *Cả Ridge và LASSO đều loại bỏ thuộc tính không quan trọng?* → **SAI**, chỉ **LASSO** giúp loại bỏ tập con thuộc tính không quan trọng.",
       "**Câu tủ (CK 20211 Q13):** $f(\\mathbf{x}) = w_0 + w_1 x_1 + \\dots + w_n x_n$ thuộc lớp nào? → **Mô hình tuyến tính** (và là mô hình **có tham số**, *parametric*).",
-      "**Câu tủ (CK 20211 Q9):** OLS chỉ áp dụng khi hàm hồi quy tuyến tính **theo các tham số** $\\mathbf{w}$ (vẫn dùng được cho đa thức theo $x$!)."
+      "**Câu tủ (CK 20211 Q9):** OLS áp dụng cho **mọi giá trị thực** (âm, dương hoặc $0$) của hệ số góc (slope) và hệ số tự do (bias), miễn hàm hồi quy tuyến tính **theo các tham số** $\\mathbf{w}$ (vẫn dùng được cho đa thức theo $x$!).",
+      "**Câu tủ (GK 20261 Q6):** Khi huấn luyện LASSO ($L_1$) thu được $w_j = 0$, chỉ suy ra thuộc tính $x_j$ không đóng góp vào hàm dự đoán hiện tại (có thể dư thừa/đa cộng tuyến với thuộc tính khác hoặc ít quan trọng) — **KHÔNG** đủ cơ sở kết luận $x_j$ độc lập thống kê với biến đầu ra $y$."
     ],
     "selfCheckQuestionIds": [
       "it3190-q-ck211-013",
@@ -929,7 +930,7 @@
       "topicId": "it3190-tp-ols-regression"
     },
     "estimatedMinutes": 45,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3190-les-05-kmeans-clustering",
@@ -1024,7 +1025,8 @@
             "symbol": "\\kappa \\in (0.5, 1]",
             "meaning": "Tốc độ lãng quên (*forgetting rate*): $\\kappa$ càng lớn thì nhớ quá khứ càng lâu, mẫu mới đóng góp càng ít"
           }
-        ]
+        ],
+        "conditions": "$\\tau, \\kappa > 0$, thường chọn $\\kappa \\in (0.5, 1]$ để thỏa điều kiện hội tụ $\\sum_{t=1}^{\\infty} \\gamma_t = \\infty$ và $\\sum_{t=1}^{\\infty} \\gamma_t^2 < \\infty$ (`L4-5`, tr. 28–29). $\\kappa$ càng lớn thì nhớ quá khứ càng lâu, quan sát mới đóng góp càng ít."
       }
     ],
     "examples": [
@@ -1164,7 +1166,7 @@
       "topicId": "it3190-tp-kmeans"
     },
     "estimatedMinutes": 45,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3190-les-06-model-assessment-metrics",
@@ -1217,7 +1219,8 @@
       "**Kết quả nổi tiếng của Bootstrap (`L6`, tr. 16):** $D_{\\text{train}}$ chứa xấp xỉ **$63.2\\%$** các ví dụ phân biệt của $D$ (có lặp lại), còn $D_{\\text{test}}$ (out-of-bag) chứa xấp xỉ **$36.8\\%$**.",
       "**Precision vs Recall:** Precision đo *trong số các mẫu hệ thống báo Dương, bao nhiêu là Dương thật* (tránh báo động giả $FP$); Recall đo *trong số các mẫu Dương thật, hệ thống tìm ra được bao nhiêu* (tránh bỏ sót $FN$).",
       "**F1-score** là **trung bình điều hòa** (*harmonic mean*) của Precision và Recall: **có xu hướng tiến gần về giá trị nhỏ hơn**, chỉ cao khi **cả $P$ lẫn $R$ đều cao** (`L6`, tr. 26).",
-      "**Dữ liệu mất cân bằng (ví dụ 99.9% spam, 0.1% thư thường):** **Accuracy bị đánh lừa** (một bộ phân loại luôn đoán “spam” vẫn đạt $99.9\\%$ Accuracy nhưng vô dụng với lớp thiểu số!). Phải dùng **Precision, Recall, F1** (hoặc ma trận nhầm lẫn)."
+      "**Dữ liệu mất cân bằng (ví dụ 99.9% spam, 0.1% thư thường):** **Accuracy bị đánh lừa** (một bộ phân loại luôn đoán “spam” vẫn đạt $99.9\\%$ Accuracy nhưng vô dụng với lớp thiểu số!). Phải dùng **Precision, Recall, F1** (hoặc ma trận nhầm lẫn).",
+      "**Precision & Recall đa lớp (`L6`, tr. 25):** **Trung bình vi mô (*Micro-averaging*)** cộng gộp $\\sum_i TP_i, \\sum_i FP_i, \\sum_i FN_i$ trên toàn bộ các lớp rồi mới chia (chịu ảnh hưởng mạnh hơn từ lớp đông mẫu); **Trung bình vĩ mô (*Macro-averaging*)** tính riêng $P(c_i), R(c_i)$ cho từng lớp rồi lấy trung bình cộng $\\frac{1}{C}\\sum_{i=1}^C$ (xem trọng số các lớp ngang nhau)."
     ],
     "formulas": [
       {
@@ -1247,7 +1250,8 @@
             "symbol": "o(x), d(x)",
             "meaning": "Đầu ra dự đoán và đầu ra mong muốn thực tế (`L6`, tr. 22)"
           }
-        ]
+        ],
+        "conditions": "$N = TP + TN + FP + FN > 0$ và $|D_{\\text{test}}| > 0$. Accuracy dùng cho bài toán **phân loại**; MAE dùng cho bài toán **hồi quy** (`L6`, tr. 22)."
       },
       {
         "name": "Precision, Recall và F1-score (trung bình điều hòa)",
@@ -1435,6 +1439,12 @@
         "pdfPage": 26,
         "evidenceType": "SLIDE",
         "section": "L6: F1-score"
+      },
+      {
+        "materialId": "it3190-mat-010",
+        "pdfPage": 25,
+        "evidenceType": "SLIDE",
+        "section": "L6: Micro-averaging và Macro-averaging"
       }
     ],
     "practiceTopicFilter": {
@@ -1442,7 +1452,7 @@
       "topicId": "it3190-tp-validation-methods"
     },
     "estimatedMinutes": 50,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3190-les-07-knn",
@@ -1505,7 +1515,8 @@
             "symbol": "p \\ge 1",
             "meaning": "Bậc chuẩn: $p=1$ là Manhattan, $p=2$ là Euclid, $p \\to \\infty$ là Chebyshev"
           }
-        ]
+        ],
+        "conditions": "Áp dụng cho thuộc tính số với $p \\ge 1$ (thỏa bất đẳng thức tam giác). Trường hợp riêng: $p = 1$ (Manhattan), $p = 2$ (Euclid), $p \\to \\infty$ (Chebyshev) (`L7`, tr. 15)."
       },
       {
         "name": "Khoảng cách Hamming cho thuộc tính định danh (`L7`, tr. 16)",
@@ -1515,7 +1526,8 @@
             "symbol": "\\mathbb{I}(x_i \\neq z_i)",
             "meaning": "Bằng $1$ nếu $x_i \\neq z_i$, bằng $0$ nếu $x_i = z_i$"
           }
-        ]
+        ],
+        "conditions": "Áp dụng cho thuộc tính định danh (*nominal / categorical*); $\\mathbb{I}(x_i \\neq z_i) = 1$ khi $x_i \\neq z_i$ và $0$ khi $x_i = z_i$ (`L7`, tr. 16)."
       },
       {
         "name": "k-NN đánh trọng số nghịch đảo bình phương khoảng cách (`L7`, tr. 19–20)",
@@ -1668,7 +1680,7 @@
       "topicId": "it3190-tp-knn-algorithm"
     },
     "estimatedMinutes": 40,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3190-les-08-decision-trees-id3",
@@ -1700,7 +1712,8 @@
       {
         "term": "Information Gain (Độ lợi thông tin)",
         "symbol": "Gain(S, A)",
-        "definition": "Mức **giảm Entropy kỳ vọng** của tập $S$ sau khi phân hoạch $S$ theo các giá trị của thuộc tính $A$. ID3 chọn thuộc tính có **$\\operatorname{Gain}(S, A)$ lớn nhất** (`L8`, tr. 17)."
+        "definition": "Mức **giảm Entropy kỳ vọng** của tập $S$ sau khi phân hoạch $S$ theo các giá trị của thuộc tính $A$. ID3 chọn thuộc tính có **$\\operatorname{Gain}(S, A)$ lớn nhất** (`L8`, tr. 17).",
+        "note": "Độ lợi thông tin đo **độ phân biệt (*discriminativeness*)** của thuộc tính tại nút kiểm tra: thuộc tính có độ phân biệt càng cao càng làm giảm mạnh độ hỗn tạp (Entropy) khi chia vào các nhánh con."
       },
       {
         "term": "Gain Ratio (Tỷ lệ lợi thông tin — C4.5)",
@@ -1755,7 +1768,7 @@
             "meaning": "Entropy của phân bố kích thước các tập con $S_v$ (lớn khi $A$ nhiều nhánh)"
           }
         ],
-        "conditions": "Dùng trong C4.5 khi thuộc tính có số lượng giá trị chênh lệch lớn (`L8`, tr. 34)."
+        "conditions": "Yêu cầu $\\operatorname{SplitInfo}(S, A) > 0$ (tức $A$ chia $S$ thành ít nhất $2$ nhánh khác rỗng). Dùng trong C4.5 khi thuộc tính có số lượng giá trị chênh lệch lớn (`L8`, tr. 34)."
       }
     ],
     "examples": [
@@ -1921,7 +1934,7 @@
       "topicId": "it3190-tp-decision-tree-id3"
     },
     "estimatedMinutes": 35,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3190-les-09-random-forests-bagging",
@@ -2644,9 +2657,9 @@
       }
     ],
     "keyPoints": [
-      "**Điều kiện hội tụ của Perceptron (`L10`, tr. 24):** Đảm bảo hội tụ sau hữu hạn bước **NẾU VÀ CHỈ NẾU** (1) tập dữ liệu **phân tách tuyến tính** (*linearly separable*) và (2) sử dụng **tốc độ học $\\eta$ đủ nhỏ**. Không hội tụ trên dữ liệu phi tuyến như **XOR**!",
+      "**Điều kiện hội tụ của Perceptron (`L10`, tr. 24):** Được chứng minh hội tụ sau hữu hạn bước **nếu** (1) tập dữ liệu **phân tách tuyến tính** (*linearly separable*) và (2) sử dụng **tốc độ học $\\eta$ đủ nhỏ**. *(Về mặt toán học, với ngưỡng cứng và $\\eta > 0$ cố định, tính phân tách tuyến tính là điều kiện cần và đủ để hội tụ.)* Perceptron đơn tầng không hội tụ trên dữ liệu phi tuyến như **XOR**!",
       "**Lợi ích của ReLU so với Sigmoid (hay thi!):** (1) **Tính toán xuôi & lan truyền ngược gradient nhanh hơn** (không cần tính $e^{-z}$, đạo hàm đơn giản $0$ hoặc $1$); (2) Giảm vấn đề **triệt tiêu gradient** ở vùng $z > 0$. *Lưu ý:* CẢ Sigmoid lẫn ReLU đều giúp mạng học đường quyết định phi tuyến (không phải chỉ riêng ReLU!).",
-      "**Xử lý khi lỗi huấn luyện MLP giảm rất chậm (hay thi CK 20211 Q15!):** Có thể do tốc độ học **$\\eta$ quá nhỏ** (thử tăng $\\eta$ hợp lý, thêm Momentum) — ngược lại nếu **lỗi dao động mạnh / phân kỳ (tăng vọt)** thì do **$\\eta$ quá lớn**!",
+      "**Chẩn đoán lỗi khi huấn luyện MLP (`L10`, tr. 63):** Nếu **lỗi huấn luyện giảm rất chậm**, có thể do tốc độ học **$\\eta$ quá nhỏ** (thử tăng $\\eta$ hợp lý hoặc thêm Momentum); nếu **lỗi dao động mạnh / phân kỳ**, do **$\\eta$ quá lớn**. Nếu **lỗi huấn luyện đã giảm và hội tụ tới cực tiểu cục bộ nhưng lỗi trên dữ liệu mới cao bất thường** (overfitting / cực tiểu cục bộ xấu — `CK 20211 Q15`), cần thu thập thêm dữ liệu, huấn luyện nhiều lần với khởi tạo khác nhau rồi lấy trung bình, bổ sung regularization và thử các giá trị $\\eta$ khác nhau (không thêm tầng ẩn trên cùng tập dữ liệu nhỏ).",
       "**Backpropagation (`L10`, tr. 30–61):** Gồm 4 bước lặp cho mỗi mẫu $\\mathbf{x}$: (1) Lan truyền xuôi tính $\\text{Net}, \\text{Out}$; (2) Tính lỗi đầu ra $E = \\frac{1}{2}\\sum (d_i - \\text{Out}_i)^2$; (3) Tính tín hiệu lỗi $\\delta_i$ ở tầng ra rồi lan truyền ngược tính $\\delta_h$ ở tầng ẩn; (4) Cập nhật trọng số $w \\leftarrow w + \\eta \\delta \\cdot \\text{Out}$.",
       "**Khởi tạo trọng số & cực tiểu địa phương (`L10`, tr. 62, 66):** Trọng số thường khởi tạo **ngẫu nhiên với giá trị nhỏ** (không khởi tạo cùng bằng $0$ để tránh đối xứng). Hàm lỗi của MLP **không lồi** nên Backpropagation chỉ đảm bảo tìm **cực tiểu địa phương**!",
       "**Ưu/nhược điểm ANN (`L10`, tr. 67):** *Ưu:* hỗ trợ tính toán song song, chính xác cao trên ảnh/âm thanh/văn bản, linh hoạt xấp xỉ hàm phi tuyến. *Nhược:* huấn luyện lâu, khó diễn giải (*black-box*), nhiều siêu tham số (số tầng, số nơ-ron ẩn, $\\eta$, $\\alpha$), dễ overfitting nếu mạng quá lớn so với dữ liệu."
@@ -2675,7 +2688,8 @@
             "symbol": "d, o",
             "meaning": "Nhãn mong muốn và đầu ra dự đoán ($\\in \\{-1, +1\\}$); chỉ cập nhật khi $d \\neq o$"
           }
-        ]
+        ],
+        "conditions": "Với tốc độ học $\\eta > 0$, nhãn $d$ và đầu ra $o \\in \\{-1, +1\\}$ (hoặc $\\{0, 1\\}$); $x_0 = 1$ cho trọng số ngưỡng (bias) (`L10`, tr. 22–23)."
       },
       {
         "name": "Hàm lỗi bình phương & Lan truyền ngược (Sigmoid) (`L10`, tr. 35–42)",
@@ -2689,7 +2703,8 @@
             "symbol": "\\delta_h^{\\text{hid}}",
             "meaning": "Tín hiệu lỗi nơ-ron ẩn $h$ (tổng trọng số từ tầng sau truyền ngược lại)"
           }
-        ]
+        ],
+        "conditions": "Áp dụng cho mạng MLP sử dụng hàm kích hoạt **Sigmoid chuẩn** $\\sigma'(z) = o(1 - o)$; khi tính $\\delta_h^{\\text{hid}}$ phải dùng trọng số $w_{hi}$ **trước khi cập nhật** (`L10`, tr. 35–42)."
       },
       {
         "name": "Cập nhật trọng số với Momentum (`L10`, tr. 64)",
@@ -2699,7 +2714,8 @@
             "symbol": "\\alpha \\in [0, 1)",
             "meaning": "Hệ số quán tính (*momentum*, thường $0.5$–$0.9$)"
           }
-        ]
+        ],
+        "conditions": "Hệ số tốc độ học $\\eta > 0$ và hằng số quán tính $\\alpha \\in [0, 1)$ (thường chọn $\\alpha \\in [0.5, 0.9]$) (`L10`, tr. 64)."
       }
     ],
     "examples": [
@@ -2809,7 +2825,7 @@
       "**Câu tủ (CK 20211 Q3, CK 20221 Q32):** *Lợi ích của ReLU so với Sigmoid?* → **ReLU cho phép tính toán lan truyền ngược gradient nhanh hơn** (và tránh bão hòa gradient dương).",
       "**Câu tủ (CK 20221 Q33):** *Thuật toán Perceptron sẽ hội tụ khi nào?* → Khi dữ liệu **phân tách tuyến tính** và **tốc độ học đủ nhỏ**.",
       "**Câu tủ (CK 20211 Q39, CK 20221 Q3/Q21):** *Tất cả các mạng nơ-ron tính toán hàm phi tuyến theo bộ tham số?* → **False** (mạng 1 tầng kích hoạt tuyến tính là tuyến tính!).",
-      "**Câu tủ (CK 20211 Q36):** *Một mạng nơ-ron là hàm phi tuyến; hàm phi tuyến này phụ thuộc vào?* → Kiến trúc mạng, hàm kích hoạt và bộ trọng số."
+      "**Câu tủ (CK 20211 Q36):** *Một mạng nơ-ron nhân tạo (với hàm kích hoạt phi tuyến) có thể coi là một hàm phi tuyến — phi tuyến theo đại lượng nào?* → **Cả tín hiệu đầu vào $\\mathbf{x}$ và bộ trọng số $\\mathbf{w}$** (không chỉ riêng $\\mathbf{x}$ hay riêng $\\mathbf{w}$!)."
     ],
     "selfCheckQuestionIds": [
       "it3190-q-ck211-003",
@@ -2883,7 +2899,7 @@
       "topicId": "it3190-tp-perceptron-activations"
     },
     "estimatedMinutes": 55,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3190-les-13-svm-kernels",
@@ -2931,7 +2947,7 @@
       "**Di chuyển/xóa mẫu không phải SV ($\\alpha_i = 0$):** **KHÔNG làm thay đổi** siêu phẳng tối ưu $(\\mathbf{w}^*, b^*)$ vì $\\mathbf{w}^* = \\sum_{i \\in SV} \\alpha_i y_i \\mathbf{x}_i$! Ngược lại, **xóa/dịch 1 vector hỗ trợ** có thể làm thay đổi ranh giới quyết định.",
       "**3 vùng của biến nới lỏng $\\xi_i$ trong Soft-margin SVM (CỰC HAY THI!):**\n  - **$\\xi_i = 0$**: mẫu phân loại đúng và nằm **trên hoặc ngoài lề** ($y_i(\\mathbf{w}\\cdot\\mathbf{x}_i + b) \\ge 1$).\n  - **$0 < \\xi_i \\le 1$**: mẫu nằm **bên trong vùng lề** nhưng vẫn ở **đúng phía** siêu phẳng (khi $\\xi_i = 1$, nằm đúng trên $H_0$).\n  - **$\\xi_i > 1$**: mẫu bị **phân loại sai** (nằm sai phía $H_0$).",
       "**Vậy những mẫu nào có $\\xi_i > 0$ (khác $0$)?** **TẤT CẢ các mẫu nằm bên trong vùng lề HOẶC bị phân loại sai** (tức $y_i(\\mathbf{w}\\cdot\\mathbf{x}_i + b) < 1$)! *Không* chỉ riêng mẫu bị phân loại sai!",
-      "**Tác động của siêu tham số $C$ trong $\\min \\frac{1}{2}\\|\\mathbf{w}\\|^2 + C \\sum_i \\xi_i$ (CỰC HAY THI!):**\n  - **$C$ rất lớn ($C \\to \\infty$)**: phạt lỗi cực nặng → cố gắng ít vi phạm lề nhất (tiến về **Hard-margin**), **lề hẹp**, độ phức tạp cao, **dễ overfitting**.\n  - **Giảm $C$ ($C$ nhỏ)**: chấp nhận nhiều vi phạm lề hơn để ưu tiên tối thiểu $\\|\\mathbf{w}\\|^2$ → **lề rộng hơn**, **tăng dung sai lỗi / giảm overfitting** (nhưng $C$ quá nhỏ sẽ gây **underfitting**!).",
+      "**Tác động của siêu tham số $C$ trong $\\min \\frac{1}{2}\\|\\mathbf{w}\\|^2 + C \\sum_i \\xi_i$ (CỰC HAY THI!):**\n  - **$C$ rất lớn ($C \\to \\infty$)**: phạt lỗi cực nặng → cố gắng ít vi phạm lề nhất (tiến về **Hard-margin**), **lề hẹp**, độ phức tạp cao, **dễ overfitting**.\n  - **Giảm $C$ ($C$ nhỏ, tương đương tăng hệ số điều chuẩn $\\lambda$)**: chấp nhận nhiều vi phạm lề hơn để ưu tiên tối thiểu $\\|\\mathbf{w}\\|^2$ → **lề rộng hơn**, **giảm overfitting và ít nhạy cảm hơn với ngoại lai** (nhưng $C$ quá nhỏ sẽ gây **underfitting**!).",
       "**Tại sao chuyển sang bài toán đối ngẫu (Dual)? (`L11`, tr. 20, 32):** (1) Các biến $\\xi_i$ và $\\mu_i$ biến mất, chỉ thêm ràng buộc hộp đơn giản **$0 \\le \\alpha_i \\le C$**; (2) Dữ liệu chỉ xuất hiện dưới dạng **tích vô hướng $\\langle \\mathbf{x}_i \\cdot \\mathbf{x}_j \\rangle$** → mở đường thay bằng **Kernel $K(\\mathbf{x}_i, \\mathbf{x}_j)$**; (3) Làm lộ rõ **tính thưa** (chỉ rất ít $\\alpha_i > 0$ — các support vectors).",
       "**Định lý Mercer (`L11`, tr. 47):** Điều kiện để $K(\\mathbf{x}, \\mathbf{z})$ là một hàm nhân hợp lệ (tồn tại $\\phi$ sao cho $K(\\mathbf{x}, \\mathbf{z}) = \\langle \\phi(\\mathbf{x}), \\phi(\\mathbf{z}) \\rangle$): ma trận Gram $K_{ij} = K(\\mathbf{x}_i, \\mathbf{x}_j)$ đối xứng và **nửa xác định dương** (*positive semi-definite*)."
     ],
@@ -2948,11 +2964,12 @@
             "symbol": "y_i",
             "meaning": "Nhãn lớp $\\in \\{-1, +1\\}$ (`L11`, tr. 12)"
           }
-        ]
+        ],
+        "conditions": "Áp dụng khi tập huấn luyện **phân tách tuyến tính hoàn toàn**, nhãn $y_i \\in \\{-1, +1\\}$, $\\mathbf{w} \\neq \\mathbf{0}$ (`L11`, tr. 12)."
       },
       {
         "name": "Soft-margin SVM & Dạng mất mát Hinge (`L11`, tr. 27)",
-        "latex": "\\min_{\\mathbf{w}, b, \\boldsymbol{\\xi}} \\frac{1}{2}\\|\\mathbf{w}\\|_2^2 + C\\sum_{i=1}^{r}\\xi_i \\quad \\text{s.t. } y_i(\\langle \\mathbf{w}, \\mathbf{x}_i\\rangle + b) \\ge 1 - \\xi_i,\\; \\xi_i \\ge 0",
+        "latex": "\\min_{\\mathbf{w}, b, \\boldsymbol{\\xi}} \\frac{1}{2}\\|\\mathbf{w}\\|_2^2 + C\\sum_{i=1}^{r}\\xi_i \\;\\Longleftrightarrow\\; \\min_{\\mathbf{w}, b} \\frac{1}{r}\\sum_{i=1}^{r} \\max\\bigl(0,\\, 1 - y_i(\\langle \\mathbf{w}, \\mathbf{x}_i\\rangle + b)\\bigr) + \\lambda\\|\\mathbf{w}\\|_2^2",
         "variables": [
           {
             "symbol": "C > 0",
@@ -2962,11 +2979,13 @@
             "symbol": "\\xi_i",
             "meaning": "Biến nới lỏng (*slack variable*) của mẫu $i$"
           }
-        ]
+        ],
+        "conditions": "Với ràng buộc $y_i(\\langle \\mathbf{w}, \\mathbf{x}_i\\rangle + b) \\ge 1 - \\xi_i$, $\\xi_i \\ge 0$, $y_i \\in \\{-1, +1\\}$, $C > 0$. Chia vế trái cho $rC$ được **$\\lambda = \\frac{1}{2rC}$** (`L11`, tr. 27); bỏ $\\frac{1}{r}$ thì $\\lambda = \\frac{1}{2C}$; bỏ $\\frac{1}{2}$ ($\\|\\mathbf{w}\\|_2^2 + C\\sum\\xi_i$) thì $\\lambda = \\frac{1}{rC}$, và khi bỏ **cả $\\frac{1}{r}$ lẫn $\\frac{1}{2}$** thì **$\\lambda = \\frac{1}{C}$**.",
+        "note": "Thành phần $\\ell_{\\text{hinge}} = \\max\\bigl(0,\\, 1 - y_i(\\langle \\mathbf{w}, \\mathbf{x}_i\\rangle + b)\\bigr)$ là hàm mất mát **Hinge loss**. Vì $\\lambda \\propto 1/C$, giảm $C$ tương đương tăng mức phạt điều chuẩn $\\lambda$."
       },
       {
         "name": "Bài toán đối ngẫu (Dual) & Nghiệm w* (`L11`, tr. 20–21, 32)",
-        "latex": "\\max_{\\boldsymbol{\\alpha}} \\sum_{i=1}^{r}\\alpha_i - \\frac{1}{2}\\sum_{i=1}^{r}\\sum_{j=1}^{r} y_i y_j \\alpha_i \\alpha_j K(\\mathbf{x}_i, \\mathbf{x}_j) \\quad \\text{s.t. } \\sum_{i=1}^{r} y_i \\alpha_i = 0,\\;\\; 0 \\le \\alpha_i \\le C",
+        "latex": "\\max_{\\boldsymbol{\\alpha}} \\sum_{i=1}^{r}\\alpha_i - \\frac{1}{2}\\sum_{i=1}^{r}\\sum_{j=1}^{r} y_i y_j \\alpha_i \\alpha_j K(\\mathbf{x}_i, \\mathbf{x}_j), \\qquad \\mathbf{w}^* = \\sum_{i \\in SV} \\alpha_i y_i \\mathbf{x}_i",
         "variables": [
           {
             "symbol": "\\alpha_i",
@@ -2976,7 +2995,9 @@
             "symbol": "K(\\mathbf{x}_i, \\mathbf{x}_j)",
             "meaning": "Hàm nhân (với Linear SVM thì $K = \\langle \\mathbf{x}_i, \\mathbf{x}_j \\rangle$ và $\\mathbf{w}^* = \\sum_{i \\in SV} \\alpha_i y_i \\mathbf{x}_i$)"
           }
-        ]
+        ],
+        "conditions": "Ràng buộc $\\sum_{i=1}^{r} y_i \\alpha_i = 0$ và **$0 \\le \\alpha_i \\le C$** (Soft-margin, $C > 0$; với Hard-margin chỉ cần $\\alpha_i \\ge 0$). Biểu thức $\\mathbf{w}^*$ áp dụng trong không gian gốc (trường hợp tuyến tính) (`L11`, tr. 20–21, 32).",
+        "note": "Hàm quyết định tổng quát với hàm nhân: $f(\\mathbf{x}) = \\operatorname{sign}\\!\\left(\\sum_{i \\in SV} \\alpha_i y_i K(\\mathbf{x}_i, \\mathbf{x}) + b^*\\right)$."
       },
       {
         "name": "3 hàm nhân thường dùng (`L11`, tr. 48)",
@@ -2990,7 +3011,8 @@
             "symbol": "\\sigma > 0",
             "meaning": "Độ rộng Gaussian RBF (hoặc $\\gamma = \\frac{1}{2\\sigma^2}$)"
           }
-        ]
+        ],
+        "conditions": "Đa thức: $d \\in \\mathbb{N},\\; \\theta \\in \\mathbb{R}$; Gaussian RBF: $\\sigma > 0$; Sigmoid: $\\beta, \\lambda \\in \\mathbb{R}$ (`L11`, tr. 48). *Lưu ý:* $K_{\\text{sig}}$ chỉ là hàm nhân Mercer hợp lệ (ma trận Gram nửa xác định dương) với một số miền giá trị $(\\beta, \\lambda)$ nhất định."
       }
     ],
     "examples": [
@@ -3147,7 +3169,7 @@
       "topicId": "it3190-tp-hard-soft-svm"
     },
     "estimatedMinutes": 55,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   },
   {
     "id": "it3190-les-14-association-rules-apriori",
@@ -3156,7 +3178,7 @@
     "topicId": "it3190-tp-support-confidence",
     "order": 14,
     "title": "Khai phá luật kết hợp & Giải thuật Apriori",
-    "summary": "Bài toán phân tích giỏ hàng, khái niệm itemset, support count, support, confidence, tính chất đóng ngược Apriori (anti-monotonicity), thuật toán Apriori (sinh ứng viên F_{k-1} × F_{k-1}, cắt tỉa, nút thắt cổ chai 2-itemsets, số vòng lặp) và mở rộng CARs.",
+    "summary": "Bài toán phân tích giỏ hàng, khái niệm itemset, support count, support, confidence, tính chất đóng ngược Apriori (anti-monotonicity), thuật toán Apriori (sinh ứng viên $F_{k-1} \\times F_{k-1}$, cắt tỉa, nút thắt cổ chai 2-itemsets, số vòng lặp) và mở rộng CARs.",
     "examPriority": "CORE",
     "objectives": [
       "Tính chính xác **support count** $\\sigma(X)$, **support** $\\operatorname{sup}(X \\to Y)$ và **confidence** $\\operatorname{conf}(X \\to Y)$ cho dữ liệu giao dịch.",
@@ -3241,7 +3263,8 @@
             "symbol": "m = |F_1|",
             "meaning": "Số 1-itemsets thỏa ngưỡng `minsup`"
           }
-        ]
+        ],
+        "conditions": "Với $m = |F_1| \\ge 2$ là số mục phổ biến kích thước $1$. Tại $k = 2$, bước cắt tỉa không loại được ứng viên nào vì mọi tập con $1$ phần tử đều nằm trong $F_1$ (`L12`, tr. 15–16, 19)."
       }
     ],
     "examples": [
@@ -3383,6 +3406,18 @@
         "pdfPage": 27,
         "evidenceType": "SLIDE",
         "section": "L12: Tổng kết & FP-tree"
+      },
+      {
+        "materialId": "it3190-mat-006",
+        "pdfPage": 10,
+        "evidenceType": "SLIDE",
+        "section": "L12: Các phép đo Support và Confidence"
+      },
+      {
+        "materialId": "it3190-mat-006",
+        "pdfPage": 22,
+        "evidenceType": "SLIDE",
+        "section": "L12: Sinh luật kết hợp từ tập thường xuyên"
       }
     ],
     "practiceTopicFilter": {
@@ -3390,6 +3425,6 @@
       "topicId": "it3190-tp-support-confidence"
     },
     "estimatedMinutes": 40,
-    "contentVersion": "1.0.0"
+    "contentVersion": "1.1.0"
   }
 ]

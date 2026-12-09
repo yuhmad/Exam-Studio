@@ -1,0 +1,73 @@
+# Worker Log — se-verifier (Exam Studio v1.1 Swarm B, Wave B2+B3 IT3180)
+- Generated (UTC): 2026-12-09
+- Worktree: /Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm (branch feature/content-completion, baseline 498a842)
+- Main repo (STRICTLY READ-ONLY): /Users/huy/Documents/Web ôn thi/Exam Web (never modified)
+
+## Exclusive Write Paths Created/Updated
+1. .work/swarm-b/patches/se-verifier/question-updates.json (53 entries: 40/40 assigned non-VERIFIED queue + 13 bonus baseline VERIFIED fixes)
+2. public/figures/it3180/v11-sv-f71-006-p04.png (527x320, 16402 B — native xref=27 from it3180-mat-071 p.4 for it3180-q-f71-006)
+3. public/figures/it3180/v11-sv-f71-009-p06.png (726x332, 23980 B — native xref=32 from it3180-mat-071 p.6 for it3180-q-f71-009)
+4. public/figures/it3180/v11-sv-f71-037-m64-p153.png (423x57, 11135 B — native xref=17581 from it3180-mat-064 p.153 for it3180-q-f71-037 & duplicate baseline it3180-q-lms-218)
+5. logs/workers/se-verifier.log (this file)
+(Note: it3180-q-f71-023 reuses existing clean disk image public/figures/it3180/it3180-fig-m64-p175-01.png [424x168] from exact duplicate it3180-q-lms-249; no duplicate PNG written.)
+
+## Summary of 40 Assigned Non-VERIFIED IT3180 Queue Items
+Baseline: 11 PROVISIONAL, 6 CONFLICTING, 23 UNVERIFIED (total 40).
+Post-patch: 18 VERIFIED (+18), 2 PROVISIONAL, 4 CONFLICTING, 16 UNVERIFIED (total 40).
+
+### Transitions
+- UNVERIFIED -> VERIFIED (4):
+  - it3180-q-f71-006 -> ['opt-d'] (State Machine Diagram; v11-sv-f71-006-p04.png + mat-071 p.4 Correct 1/1)
+  - it3180-q-f71-009 -> ['opt-b'] (Class Diagram; v11-sv-f71-009-p06.png + mat-071 p.6 Correct 1/1)
+  - it3180-q-f71-023 -> ['opt-b'] (Thiếu nhất quán; reused it3180-fig-m64-p175-01.png + mat-071 p.12 1/1 + mat-064 p.175 5/5; dup of lms-249)
+  - it3180-q-f71-037 -> ['opt-a'] (Một giáo viên chỉ dạy hai khóa học; v11-sv-f71-037-m64-p153.png Teacher[2]--teaches|>--Course[0..3] + mat-071 p.17 1/1 + mat-064 p.153 + mat-061 p.135; dup of lms-218)
+- PROVISIONAL -> VERIFIED (11):
+  - 8 mat-082/083 verified verbatim (1/1 Điểm, radio dots visually checked) in it3180-mat-071 Sec B (97/100 graded MS Forms; only 3 wrong items in Sec B are p.76, p.80#2, p.82#2):
+    m82-005 (['opt-d'], p.95 Q85 & p.80 Q55), m82-010 (['opt-d'], p.102 Q99), m82-014 (['opt-a'], p.67 Q34),
+    m82-016 (['opt-c'], p.61 Q21), m82-017 (['opt-a'], p.77 Q49), m82-018 (['opt-d'], p.98 Q91, +disableOptionShuffle),
+    m82-019 (['opt-d'], p.95 Q86), m82-020 (['opt-d'], p.78 Q52).
+  - m67-007 -> ['opt-d'] (Tất cả các mục trên; slide C7.1 mat-032 p.8 + C7.3 mat-034 p.19)
+  - m67-013 -> ['opt-c'] (raw mat-067 p.6 confirmed 3 options only; slide C5.1 mat-019 p.19 falsifies opt-a & opt-b)
+  - m74-002 -> ['opt-a'] (slide C1.1 mat-003 p.9 lists opt-b/c/d among 5 core software characteristics; notes distinction from mat-071 p.88#2 / mat-072 p.2 Q4 variant)
+- CONFLICTING -> VERIFIED (3):
+  - m82-003 -> ['opt-a'] (mat-071 Sec B p.50 Q3 & p.88 Q71 both 1/1 + mat-083 Q7 + slide C7.1 p.5-6; sole dissenter was ungraded student red mark in mat-082 Q3)
+  - m82-015 -> ['opt-d'] (mat-071 Sec B p.100 Q96 1/1 + mat-083 Q15 + m82-016 consistency; prior conflict was only 2 ungraded student marks)
+  - m67-011 -> ['opt-b'] (slide C3.4 mat-014 p.10-13 + Scrum Guide 2020: 3 roles only, no Tester; sole dissenter was ungraded student radio click in mat-067 p.5/12)
+- UNVERIFIED -> CONFLICTING (1):
+  - m67-036 -> [] (mother cooks dinner; exact 0.0 pixel bijection vs mat-064 p.125: opt-a [m67-p15-01] circled [✓] on lecturer annotated slide mat-072 p.33 Q2 + UML 2.x vs opt-d [m67-p15-04, {abstract} both 2] keyed by Moodle LMS 4/4 attempts in mat-064 p.125/135 & mat-061 p.108/118; retains clean mat-067 images without red ink)
+- UNVERIFIED -> PROVISIONAL (2):
+  - m67-023 -> ['opt-d'] (INDEPENDENT_SOLVE; subsumes opt-b & follows analysis -> physical model; no official MOOC key)
+  - m67-040 -> ['opt-c'] (LECTURER_SLIDE_PROOF; verbatim bullet under slide C5.1 §2.2 'Sự cần thiết của quản lý cấu hình phần mềm' p.14 + mat-067 p.17 blue radio; kept PROVISIONAL because opt-b matches §2.1 p.13 and no MOOC key exists)
+- CONFLICTING -> CONFLICTING (3):
+  - m80-043 -> [] (verified verbatim across mat-080 p.7 Q43 ['Thực hiện...', opt-d] vs mat-064 p.234 Q10 & mat-061 p.216 Q18 ['Xác định...', opt-b]; genuine Tier-1 conflict)
+  - lms-188 -> [] (9-source conflict: UML 2.5 + C6.5 p.24 + AMC mat-080 Q8 + mat-076 Q51 + mat-072 p.4 Q12 [opt-b] vs Moodle mat-064 p.133, mat-061 p.116, mat-060 p.4 + mat-071 Sec B p.94 Q83 [opt-c])
+  - m67-005 -> [] (restored raw PDF opt-d text removing erroneously inserted 'có thời hạn' from mat-067 p.3 y=35.5, resolving v1.0 report P1-2; ungraded MOOC 'đúng nhất' with red ink opt-a [PMBOK C4.1 p.5] vs blue radio opt-d [triple constraint C4.1 p.6/10])
+- UNVERIFIED -> UNVERIFIED (16):
+  - 11 mat-071 Sec A items genuinely missing embedded images (f71-012, f71-036, f71-052, f71-054, f71-059, f71-068, f71-079, f71-081, f71-085, f71-090, f71-100): raw PDF stream confirmed imgs=0, Do=False, BI=False, annots=0 (entire p.1-48 only embeds images on p.4, p.6, p.48 essay); p.27 visually confirmed blank 2x2 slots; zero matching diagrams in remaining 82 IT3180 files. (m63-p12-01.png checked and rejected for f71-052 as it shows a WhatsApp deleted-message screen.)
+  - 2 mat-067 multi-true TU Wien UML @ Classroom class diagrams imported as single_choice with no key: m67-006 (opt-a/b/e all true; no composition diamond) and m67-034 (opt-c unconditionally true, opt-b 'may exist' true in original multi-select).
+  - 3 mat-074 blank ungraded MOOC mock items (0 radio dots, no duplicate in repo): m74-010 (opt-a vs opt-d), m74-012 (true_false statement coverage absolute phrasing), m74-014 (opt-b/c/d all accurate UI evaluation facets).
+
+## Bonus Baseline VERIFIED Fixes Included (13 items)
+- 2 VERIFIED -> CONFLICTING downgrades:
+  - it3180-q-m67-017 -> [] (per board #20 HIGH; mat-060 p.6 Q15 LMS erratum opt-b vs Agile Manifesto slide C3.1 p.11 opt-c + bracketed '[đồng]'). NOTE Wave B5: currently in it3180-les-04-agile-principles.selfCheckQuestionIds — replace with VERIFIED it3180-q-m80-030 (ch-03).
+  - it3180-q-lms-185 -> [] (original se-verifier discovery matching m67-036; lecturer annotated slide mat-072 p.33 Q2 opt-b [m64-p125-02] vs Moodle LMS 4/4 key opt-c [m64-p125-03]). Confirmed NOT in lessons.json selfCheckQuestionIds.
+- 1 VERIFIED figure recovery: it3180-q-lms-218 (opt-c unchanged; attached v11-sv-f71-037-m64-p153.png).
+- 10 VERIFIED text/leak cleanups (keys unchanged, per board #20): m80-044, m80-054 (2-col interleaving restored from mat-080 p.7/8), m82-006 (stripped OMR bubble grid in opt-d), lms-172 (restored '$X \land Y$' and '$X \lor (Y \land Y)$' from mat-061 p.99 / dup lms-171), lms-204 & lms-206 (stripped leaked 'Correct Mark 1.00 out of' stem suffix), lms-183 (bracketed '[X]' and '[Z]' in opt-d), lms-168 & lms-196 (bracketed '[B]' in opt-c), lms-356 (backticked '$ git branch dev' in stem).
+
+## Key Verification Command & Output
+- `/opt/anaconda3/bin/python3 .work/swarm-b/scripts/check_patch.py .work/swarm-b/patches/se-verifier/question-updates.json --check-queue .work/swarm-b/queues/non-verified-it3180.json --strict`
+  -> Exit 0: `[PASS] .work/swarm-b/patches/se-verifier/question-updates.json (question-updates) — ERROR=0 WARN=0 INFO=0 | {"subjectId": "it3180", "worker": "se-verifier", "entries": 53, "actions": {"UPDATE": 53}, "transitions": {"CONFLICTING->CONFLICTING": 3, "CONFLICTING->VERIFIED": 3, "PROVISIONAL->VERIFIED": 11, "UNVERIFIED->UNVERIFIED": 16, "UNVERIFIED->PROVISIONAL": 2, "UNVERIFIED->CONFLICTING": 1, "UNVERIFIED->VERIFIED": 4, "VERIFIED->CONFLICTING": 2, "VERIFIED->VERIFIED": 11}, "katexTested": 14}`
+- Deep PII/token/personal-name/merge-simulation check executed on output JSON (see stdout).
+- Generator script stored outside worktree in conversation scratch directory. No edits to public/packs/, src/, schemas, or main repo; no git add/commit executed.
+
+## Follow-up Systemic Leak Sweep (per board #49 — question-updates.json #44 left UNTOUCHED)
+- Output: `.work/swarm-b/patches/se-verifier/baseline-leak-sweep.json` (**4 `UPDATE` entries**, **0 key changes**, **0 status changes**)
+- Scanned all 723 post-patch IT3180 questions (stems, options, explanations, optionExplanations, hints) for Moodle/MOOC/MS Forms UI strings, OMR markers, timers, PUA/zero-width chars, stray decimals (`X.00`), embedded `\n` in options, mid-sentence 2-col interleaving periods, dropped identifier tokens, raw LaTeX braces, unbalanced `$`, literal `\n`, URLs, and PII.
+- Findings cleaned:
+  1. `it3180-q-lms-197` (`VERIFIED`, `opt-d` unchanged, dup of `lms-202`): stripped trailing `' Correct'` from `stem`, trailing `'\n1.00'` from `opt-a`, and echoed `' 1.00'` from `optionExplanations.opt-a` (`it3180-mat-061` p.126 Q1).
+  2. `it3180-q-lms-200` (`VERIFIED`, `opt-d` unchanged, dup of `lms-199`): stripped trailing `' Correct'` from `stem`, trailing `'\n1.00'` from `opt-a`, and echoed `' 1.00'` from `optionExplanations.opt-a` (`it3180-mat-061` p.126 Q2).
+  3. `it3180-q-lms-201` (`VERIFIED`, `opt-a` unchanged, dup of `lms-205`): stripped trailing `' Correct'` from `stem`, inline `'\n1.00 '` from `opt-a`, echoed `' 1.00'` from `explanation`/`optionExplanations.opt-a`, and replaced the off-topic UI `correctReasoning` blurb inside `lms-201` with accurate slide C7.1 (`it3180-mat-032` p.12) rationale (`it3180-mat-061` p.127 Q3).
+  4. `it3180-q-lms-172` (`VERIFIED`, `opt-c` unchanged; strictly disjoint top-level field `optionExplanations` complementing approved `question-updates.json` #44 which only patched `options` and `answerProvenance`): replaced residual garbled `'"X (Y Y)"'` with `'"$X \\lor (Y \\land Y)$"'` in `optionExplanations.opt-d`.
+- `it3180-q-m74-010` (`mat-074` p.4, per #29): visually inspected raw page 4 (`#b14ed4`, ungraded Attempt 1). Student blue radio picked `opt-b`; hand-drawn red Ink circle at `(47.5, 638.9, 62.8, 664.4)` marks `opt-d` (consistent with slide C4.4 p.6 technical/schedule examples; same page red circle corrects `lms-184`). No red Ink annotations touch `m74-012` or `m74-014`. Kept `it3180-q-m74-010` at `UNVERIFIED` (`[]`) inside untouched `question-updates.json` (#44) because an ungraded hand circle alone is not an official key.
+- 0 additional UI/OMR/timer/score leaks remain across all 723 IT3180 questions (7 false positives documented in `verifiedSpotCheckSummary.falsePositivesCleared`).
+- Also documented the 5 `mat-061` Quiz 0701 duplicate pairs (`lms-197==202`, `200==199`, `201==205`, `204==203`, `206==198`) for `DUPLICATE-ALIAS-MAP.json` (preserving all baseline IDs per #49 Option B).

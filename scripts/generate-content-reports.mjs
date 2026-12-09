@@ -565,7 +565,13 @@ function computeSubjectMetrics(subjectId, pack, ledgerRows, pubMaterials, public
     (ctxRec.sourceRefs ?? []).forEach(checkSourceRef);
   }
 
-  // Cheat sheets metrics
+  // Cheat sheets metrics (resolve sheet.chapterId first, else group.topicId -> chapterId)
+  const topicToChapterId = new Map();
+  for (const ch of chapters) {
+    for (const tp of ch.topics ?? []) {
+      topicToChapterId.set(tp.id, ch.id);
+    }
+  }
   const csByKind = {};
   let csGroups = 0;
   let csEntries = 0;
@@ -574,20 +580,24 @@ function computeSubjectMetrics(subjectId, pack, ledgerRows, pubMaterials, public
   const csEntriesByChapter = new Map();
   for (const cs of cheatsheets) {
     csPrintPages += Number(cs.estimatedPrintPages) || 0;
-    let countForSheet = 0;
     for (const g of cs.groups ?? []) {
       csGroups += 1;
-      for (const e of g.entries ?? []) {
+      const groupEntries = g.entries ?? [];
+      const resolvedChapterId =
+        cs.chapterId ?? (g.topicId ? topicToChapterId.get(g.topicId) : undefined);
+      if (resolvedChapterId && groupEntries.length > 0) {
+        csEntriesByChapter.set(
+          resolvedChapterId,
+          (csEntriesByChapter.get(resolvedChapterId) ?? 0) + groupEntries.length,
+        );
+      }
+      for (const e of groupEntries) {
         csEntries += 1;
-        countForSheet += 1;
         inc(csByKind, e.kind);
         if (e.highYield) csHighYield += 1;
         if (e.figureRef) checkFigure(e.figureRef);
         if (e.sourceRef) checkSourceRef(e.sourceRef);
       }
-    }
-    if (cs.chapterId) {
-      csEntriesByChapter.set(cs.chapterId, (csEntriesByChapter.get(cs.chapterId) ?? 0) + countForSheet);
     }
   }
 

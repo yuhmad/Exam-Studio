@@ -158,14 +158,27 @@ export type MaterialAccessResult =
       noteVi: string;
     };
 
+export type MaterialAccessInput = Pick<
+  MaterialRecord,
+  'materialId' | 'publicationStatus' | 'r2ObjectKey' | 'duplicateOf' | 'publicationNote'
+> & {
+  id?: string;
+  subjectId?: SubjectId;
+  piiStatus?: MaterialRecord['piiStatus'] | null;
+};
+
 export interface MaterialAccessEnv {
   isDev?: boolean;
   enableLocalMaterials?: string | boolean;
   materialsBaseUrl?: string;
+  /** Optional subject-scoped catalog lookup enabling `DUPLICATE_ALIAS` canonical resolution in production. */
+  materialsById?:
+    | Readonly<Record<string, MaterialAccessInput>>
+    | ReadonlyMap<string, MaterialAccessInput>;
 }
 
 const SHARD_SCHEMAS: {
-  [K in PackShardName]: z.ZodType<PackShardTypeMap[K], z.ZodTypeDef, unknown>;
+  [K in PackShardName]: z.ZodType<PackShardTypeMap[K]>;
 } = {
   manifest: SubjectManifestSchema,
   chapters: z.array(ChapterSchema),
@@ -519,7 +532,9 @@ export async function loadFullSubjectPack(
   };
 }
 
-function readDefaultEnv(): Required<MaterialAccessEnv> {
+function readDefaultEnv(): Required<
+  Pick<MaterialAccessEnv, 'isDev' | 'enableLocalMaterials' | 'materialsBaseUrl'>
+> {
   const metaEnv = (import.meta as unknown as { env?: Record<string, unknown> }).env ?? {};
   return {
     isDev: Boolean(metaEnv.DEV),
@@ -581,16 +596,31 @@ const RESTRICTED_NOTES: Record<PublicationStatus, string> = {
  *   `APPROVED_PUBLIC` or `APPROVED_OPEN_LICENSE` AND `VITE_MATERIALS_BASE_URL`
  *   is configured. Never links unapproved PDFs to 404 endpoints.
  */
+const ALLOWED_PUBLIC_PII_STATUSES = new Set<string>(['CLEAN', 'REDACTED_VERIFIED']);
+
 export function resolveMaterialAccess(
-  material: Pick<
-    MaterialRecord,
-    'materialId' | 'publicationStatus' | 'r2ObjectKey' | 'duplicateOf' | 'publicationNote'
-  > & { id?: string },
+  material: MaterialAccessInput,
   envOverride?: MaterialAccessEnv,
 ): MaterialAccessResult {
   const materialId = material.materialId || material.id || '';
 
   if (material.publicationStatus === 'LOCAL_ONLY') {
+    if (
+      material.piiStatus !== undefined &&
+      material.piiStatus !== null &&
+      !ALLOWED_PUBLIC_PII_STATUSES.has(material.piiStatus)
+    ) {
+      return {
+        viewable: false,
+        mode: 'RESTRICTED',
+        materialId,
+        url: null,
+        downloadUrl: null,
+        reason: 'LOCAL_ONLY',
+        noteVi:
+          'Tài liệu này chỉ lưu cục bộ và không phát hành trực tuyến để bảo vệ thông tin cá nhân.',
+      };
+    }
     return {
       viewable: true,
       mode: 'LOCAL_CUSTOM_PDF',
@@ -634,6 +664,31 @@ export function resolveMaterialAccess(
   }
 
   if (material.publicationStatus === 'DUPLICATE_ALIAS') {
+    const lookup = envOverride?.materialsById;
+    if (lookup && material.duplicateOf) {
+      const readEntry = (id: string): MaterialAccessInput | undefined =>
+        lookup instanceof Map
+          ? lookup.get(id)
+          : (lookup as Readonly<Record<string, MaterialAccessInput>>)[id];
+      const visited = new Set<string>([materialId]);
+      let current: MaterialAccessInput = material;
+      while (
+        current.publicationStatus === 'DUPLICATE_ALIAS' &&
+        current.duplicateOf &&
+        !visited.has(current.duplicateOf)
+      ) {
+        visited.add(current.duplicateOf);
+        const next = readEntry(current.duplicateOf);
+        if (!next) break;
+        if (material.subjectId && next.subjectId && next.subjectId !== material.subjectId) {
+          break;
+        }
+        current = next;
+      }
+      if (current.publicationStatus !== 'DUPLICATE_ALIAS') {
+        return resolveMaterialAccess(current, envOverride);
+      }
+    }
     return {
       viewable: false,
       mode: 'RESTRICTED',
@@ -659,6 +714,20 @@ export function resolveMaterialAccess(
       downloadUrl: null,
       reason: material.publicationStatus,
       noteVi: material.publicationNote ?? RESTRICTED_NOTES[material.publicationStatus],
+    };
+  }
+
+  if (!material.piiStatus || !ALLOWED_PUBLIC_PII_STATUSES.has(material.piiStatus)) {
+    const piiReason: PublicationStatus =
+      material.piiStatus === 'REDACTION_REQUIRED' ? 'REDACTION_REQUIRED' : 'HOLD_PRIVACY';
+    return {
+      viewable: false,
+      mode: 'RESTRICTED',
+      materialId,
+      url: null,
+      downloadUrl: null,
+      reason: piiReason,
+      noteVi: RESTRICTED_NOTES[piiReason],
     };
   }
 

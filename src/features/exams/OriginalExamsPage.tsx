@@ -19,7 +19,7 @@ import { SectionTabs } from '@/components/SectionTabs';
 import { useApp } from '@/app/AppContext';
 import { parseSubjectId, routes } from '@/app/routes';
 import { useSubjectPack } from '@/app/useSubjectPack';
-import { resolveMaterialAccess } from '@/core/engine';
+import { getEffectiveExamCompleteness, resolveMaterialAccess } from '@/core/engine';
 import {
   SUBJECT_REGISTRY,
   type ExamAnswerKeyStatus,
@@ -295,8 +295,8 @@ export function OriginalExamsPage({
           exam.expectedQuestionCount > totalInOrder
             ? exam.expectedQuestionCount - totalInOrder
             : null;
-        const isIncomplete =
-          exam.completeness !== 'COMPLETE' || (missingCount !== null && missingCount > 0);
+        const effectiveCompleteness = getEffectiveExamCompleteness(exam);
+        const isIncomplete = effectiveCompleteness !== 'COMPLETE';
 
         const material = materialById.get(exam.sourceMaterialId);
         const access = material ? resolveMaterialAccess(material) : null;
@@ -372,7 +372,10 @@ export function OriginalExamsPage({
       if (sourceTypeFilter !== 'ALL' && exam.sourceType !== sourceTypeFilter) {
         return false;
       }
-      if (completenessFilter !== 'ALL' && exam.completeness !== completenessFilter) {
+      if (
+        completenessFilter !== 'ALL' &&
+        getEffectiveExamCompleteness(exam) !== completenessFilter
+      ) {
         return false;
       }
       if (answerKeyFilter !== 'ALL' && exam.answerKeyStatus !== answerKeyFilter) {

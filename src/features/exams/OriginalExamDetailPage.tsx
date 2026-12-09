@@ -37,12 +37,19 @@ import { EmptyState } from '@/components/EmptyState';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import { MathText } from '@/components/MathText';
 import { SourceLinkChip } from '@/components/SourceLinkChip';
+import { SourceTriggerButton } from '@/components/SourceTriggerButton';
+import {
+  SourceViewerSplitLayout,
+  useSourceViewer,
+} from '@/components/SourceViewerSplitLayout';
+import { resolveQuestionSources } from '@/core/engine/sourceViewer';
 import { CompletenessBadge } from '@/components/StatusBadge';
 import { useApp } from '@/app/AppContext';
 import { parseSubjectId, routes } from '@/app/routes';
 import { useSubjectPack } from '@/app/useSubjectPack';
 import {
   detectAnswerContractStaleness,
+  getEffectiveExamCompleteness,
   gradeQuestion,
   resolveMaterialAccess,
   type QuestionGradeResult,
@@ -174,9 +181,9 @@ function verdictToLabel(verdict: QuestionDraftRecord['lastVerdict']): string {
     case 'incorrect':
       return 'Sai';
     case 'provisional_match':
-      return 'Khớp đáp án tạm thời';
+      return 'Khớp đáp án tham khảo';
     case 'provisional_mismatch':
-      return 'Khác đáp án tạm thời';
+      return 'Khác đáp án tham khảo';
     case 'ungraded_conflicting':
       return `${VERIFICATION_LABELS.CONFLICTING} (không chấm)`;
     case 'ungraded_unverified':
@@ -862,15 +869,23 @@ export function OriginalExamDetailPage({
     let answered = 0;
     let checked = 0;
     let verifiedTotal = 0;
+    let verifiedChecked = 0;
     let verifiedCorrect = 0;
+    let provisionalTotal = 0;
+    let ungradedTotal = 0;
     for (const q of orderedQuestions) {
       if (q.verificationStatus === 'VERIFIED') verifiedTotal += 1;
+      else if (q.verificationStatus === 'PROVISIONAL') provisionalTotal += 1;
+      else ungradedTotal += 1;
       const sel = draftsByQid[q.id]?.selectedOptionIds ?? [];
       if (sel.length > 0) answered += 1;
       const g = gradeResultsByQid[q.id];
       if (g) {
         checked += 1;
-        if (g.outcome === 'CORRECT') verifiedCorrect += 1;
+        if (q.verificationStatus === 'VERIFIED') {
+          verifiedChecked += 1;
+          if (g.outcome === 'CORRECT') verifiedCorrect += 1;
+        }
       }
     }
     return {
@@ -879,10 +894,40 @@ export function OriginalExamDetailPage({
       checked,
       uncheckedAnswered: Math.max(0, answered - checked),
       verifiedTotal,
+      verifiedChecked,
       verifiedCorrect,
+      provisionalTotal,
+      ungradedTotal,
+      excludedFromOfficial: provisionalTotal + ungradedTotal,
       bookmarked: bookmarkedIds.size,
     };
   }, [orderedQuestions, draftsByQid, gradeResultsByQid, bookmarkedIds]);
+
+  const activeSingleSources = useMemo(() => {
+    if (!exam || !activeQuestion) return null;
+    const orig = formatOrigQuestionNumber(activeQuestion, exam.id, activeIndex);
+    const pdfPage = getQuestionPdfPage(activeQuestion, exam);
+    const revealed = Boolean(
+      gradeResultsByQid[activeQuestion.id] || revealedSolutionByQid[activeQuestion.id],
+    );
+    return resolveQuestionSources(activeQuestion, materialsById, {
+      includeAnswerProvenance: revealed,
+      fallbackRef: {
+        materialId: exam.sourceMaterialId,
+        pdfPage,
+        originalQuestionNumber: orig.shortNum,
+        section: orig.section,
+        evidenceType: 'EXAM_PAPER',
+      },
+      questionLabel: orig.label,
+    });
+  }, [exam, activeQuestion, activeIndex, gradeResultsByQid, revealedSolutionByQid, materialsById]);
+
+  const sourceViewer = useSourceViewer({
+    subjectId: subjectId ?? 'it3190',
+    activeSources: viewMode === 'single' ? activeSingleSources : undefined,
+    materialsById,
+  });
 
   if (!subjectId) {
     return <Navigate to={routes.home()} replace />;
@@ -1138,11 +1183,6 @@ export function OriginalExamDetailPage({
 
     const qReturnTo = routes.subjectExam(subjectId, exam.id, { q: question.id });
     const qPdfPage = getQuestionPdfPage(question, exam);
-    const qPdfHref = routes.subjectMaterial(subjectId, exam.sourceMaterialId, {
-      page: qPdfPage,
-      returnTo: qReturnTo,
-      returnLabel: `${cleanTitle} · ${orig.label}`,
-    });
 
     const sharedCtx = question.sharedContextId
       ? contextsById.get(question.sharedContextId) ?? null
@@ -1156,6 +1196,18 @@ export function OriginalExamDetailPage({
       showSolution ||
       revealedHints > 0;
 
+    const qSources = resolveQuestionSources(question, materialsById, {
+      includeAnswerProvenance: Boolean(grade || showSolution),
+      fallbackRef: {
+        materialId: exam.sourceMaterialId,
+        pdfPage: qPdfPage,
+        originalQuestionNumber: orig.shortNum,
+        section: orig.section,
+        evidenceType: 'EXAM_PAPER',
+      },
+      questionLabel: orig.label,
+    });
+
     return (
       <div
         key={question.id}
@@ -1165,19 +1217,11 @@ export function OriginalExamDetailPage({
         {showFullBar && (
           <div className="ex-paper-item__bar">
             <span className="ex-q-orig-num">{orig.label}</span>
-            <SourceLinkChip
-              subjectId={subjectId}
-              materialId={exam.sourceMaterialId}
-              title={sourceMaterial?.displayTitle ?? 'PDF đề gốc'}
-              page={qPdfPage}
-              questionNumber={orig.shortNum}
-              section={orig.section}
-              returnTo={qReturnTo}
-              returnLabel={`${cleanTitle} · ${orig.label}`}
-              to={qPdfHref}
-              unavailable={matAccess ? !matAccess.viewable : false}
-              unavailableReason={matAccess && !matAccess.viewable ? matAccess.noteVi : undefined}
-              size="sm"
+            <SourceTriggerButton
+              label={qSources.triggerLabel}
+              active={sourceViewer.isQuestionOpen(question.id)}
+              title={qSources.targets[0]?.optionLabel}
+              onClick={() => sourceViewer.toggleForQuestion(qSources)}
             />
           </div>
         )}
@@ -1198,6 +1242,7 @@ export function OriginalExamDetailPage({
           examsById={examsById}
           returnTo={qReturnTo}
           returnLabel={`${cleanTitle} · ${orig.label}`}
+          onOpenSource={(ref) => sourceViewer.openForQuestion(qSources, ref)}
           isBookmarked={isBm}
           staleContractNote={
             staleness?.isStale && staleness.reasonVi ? cleanExamCopy(staleness.reasonVi) : null
@@ -1210,18 +1255,11 @@ export function OriginalExamDetailPage({
           headerActions={
             <div className="ex-q-header-actions">
               {!showFullBar && (
-                <SourceLinkChip
-                  subjectId={subjectId}
-                  materialId={exam.sourceMaterialId}
-                  title="Trang đề gốc"
-                  page={qPdfPage}
-                  questionNumber={orig.shortNum}
-                  returnTo={qReturnTo}
-                  returnLabel={`${cleanTitle} · ${orig.label}`}
-                  to={qPdfHref}
-                  unavailable={matAccess ? !matAccess.viewable : false}
-                  unavailableReason={matAccess && !matAccess.viewable ? matAccess.noteVi : undefined}
-                  size="sm"
+                <SourceTriggerButton
+                  label={qSources.triggerLabel}
+                  active={sourceViewer.isQuestionOpen(question.id)}
+                  title={qSources.targets[0]?.optionLabel}
+                  onClick={() => sourceViewer.toggleForQuestion(qSources)}
                 />
               )}
               <button
@@ -1422,8 +1460,13 @@ export function OriginalExamDetailPage({
               : `${exam.actualQuestionCount} câu`}
           </span>
           <span>
-            <strong className="ex-mono">{counters.verifiedTotal}</strong>{' '}
+            <strong className="ex-mono">
+              {counters.verifiedTotal}/{counters.total}
+            </strong>{' '}
             {VERIFICATION_LABELS.VERIFIED.toLowerCase()}
+            {counters.excludedFromOfficial > 0
+              ? ` · ${counters.excludedFromOfficial} tách riêng / không chấm`
+              : ''}
           </span>
           {exam.durationMinutes !== undefined && (
             <span className="ex-exam-card__meta-item">
@@ -1434,6 +1477,9 @@ export function OriginalExamDetailPage({
           <span>
             Đã chọn <strong className="ex-mono">{counters.answered}/{counters.total}</strong>
             {counters.checked > 0 ? ` · Đã kiểm tra ${counters.checked}` : ''}
+            {counters.verifiedChecked > 0
+              ? ` · Đúng ${counters.verifiedCorrect}/${counters.verifiedChecked} câu xác minh`
+              : ''}
           </span>
 
           <span className="ex-detail-header__meta-actions">
@@ -1476,8 +1522,19 @@ export function OriginalExamDetailPage({
         {infoOpen && (
           <div id="ex-orig-detail-info" className="ex-detail-info-panel">
             <div className="ex-exam-card__badges">
-              <CompletenessBadge value={exam.completeness} size="sm" compact />
-              <span className={`ex-badge ex-badge--${keyMeta.tone}`}>{keyMeta.label}</span>
+              <CompletenessBadge value={getEffectiveExamCompleteness(exam)} size="sm" compact />
+              <span
+                className={`ex-badge ex-badge--${keyMeta.tone}`}
+                title={
+                  exam.answerKeyStatus === 'NO_KEY' && counters.verifiedTotal > 0
+                    ? `Tài liệu gốc không đính kèm barem; ${counters.verifiedTotal}/${counters.total} câu đã được chứng minh & đối chiếu độc lập từ slide/giáo trình.`
+                    : undefined
+                }
+              >
+                {exam.answerKeyStatus === 'NO_KEY' && counters.verifiedTotal > 0
+                  ? 'Đề gốc không kèm barem'
+                  : keyMeta.label}
+              </span>
               {counters.bookmarked > 0 && (
                 <span className="ex-badge ex-badge--flagged">
                   Đã đánh dấu {counters.bookmarked}
@@ -1488,6 +1545,19 @@ export function OriginalExamDetailPage({
               Đề giữ đúng thứ tự gốc, không chèn câu tự biên soạn để bù số lượng. Bài làm nháp được
               tự động lưu trên trình duyệt của bạn.
             </p>
+            {exam.answerKeyStatus === 'NO_KEY' && counters.verifiedTotal > 0 && (
+              <p className="ex-detail-info-panel__text">
+                Lưu ý về đáp án: tài liệu đề gốc không đính kèm barem chấm sẵn, nhưng{' '}
+                <strong>
+                  {counters.verifiedTotal}/{counters.total}
+                </strong>{' '}
+                câu đã được chứng minh và thẩm định độc lập từ slide/giáo trình gốc
+                {counters.excludedFromOfficial > 0
+                  ? `; ${counters.excludedFromOfficial} câu còn lại được tách riêng khỏi mẫu số điểm chính thức`
+                  : ''}
+                .
+              </p>
+            )}
             {cleanGradingNote && (
               <p className="ex-detail-info-panel__text">{cleanGradingNote}</p>
             )}
@@ -1535,7 +1605,19 @@ export function OriginalExamDetailPage({
             </Link>
           }
         />
-      ) : viewMode === 'single' ? (
+      ) : (
+        <SourceViewerSplitLayout
+          subjectId={subjectId}
+          controller={sourceViewer}
+          showPreCheckAnswerNotice={Boolean(
+            sourceViewer.displayedSources?.questionId &&
+              !(
+                gradeResultsByQid[sourceViewer.displayedSources.questionId] ||
+                revealedSolutionByQid[sourceViewer.displayedSources.questionId]
+              ),
+          )}
+        >
+        {viewMode === 'single' ? (
         <div className="ex-workspace">
           <div className="ex-workspace__main">
             {activeQuestion && renderQuestionBlock(activeQuestion, activeIndex, false)}
@@ -1726,6 +1808,8 @@ export function OriginalExamDetailPage({
             {renderNavGrid()}
           </aside>
         </div>
+        )}
+        </SourceViewerSplitLayout>
       )}
 
       <ConfirmModal

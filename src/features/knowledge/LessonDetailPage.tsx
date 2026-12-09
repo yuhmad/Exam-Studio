@@ -29,7 +29,7 @@ import { CollapsiblePanel } from '@/components/CollapsiblePanel';
 import { EmptyState } from '@/components/EmptyState';
 import { FigureViewer } from '@/components/FigureViewer';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
-import { MathText } from '@/components/MathText';
+import { MathText, wrapDisplayLatex, wrapMathSymbol } from '@/components/MathText';
 import { SourceLinkChip } from '@/components/SourceLinkChip';
 import { StatusBadge } from '@/components/StatusBadge';
 import {
@@ -85,17 +85,6 @@ function dedupeLessonSourceRefs(refs: readonly SourceReference[]): SourceReferen
     out.push(ref);
   }
   return out;
-}
-
-function wrapDisplayLatex(latex: string): string {
-  const trimmed = latex.trim();
-  if (
-    (trimmed.startsWith('$$') && trimmed.endsWith('$$')) ||
-    (trimmed.startsWith('\\[') && trimmed.endsWith('\\]'))
-  ) {
-    return trimmed;
-  }
-  return `$$${trimmed}$$`;
 }
 
 function getVerdictCssClass(result: QuestionGradeResult): string {
@@ -712,10 +701,12 @@ export function LessonDetailPage({
                 {lesson.definitions.map((def, idx) => (
                   <div key={`${def.term}-${idx}`} className="lesson-def-card">
                     <div className="lesson-def-card__term">
-                      <span>{def.term}</span>
+                      <span>
+                        <MathText text={cleanLessonText(def.term)} inline />
+                      </span>
                       {def.symbol && (
                         <span className="lesson-def-card__symbol">
-                          <MathText text={def.symbol} inline />
+                          <MathText text={wrapMathSymbol(def.symbol, 'definition-symbol')} inline />
                         </span>
                       )}
                     </div>
@@ -781,7 +772,9 @@ export function LessonDetailPage({
                 const hasUnits = formula.variables.some((v) => v.unit);
                 return (
                   <div key={`${formula.name}-${idx}`} className="formula-card">
-                    <div className="formula-card__name">{cleanLessonText(formula.name)}</div>
+                    <div className="formula-card__name">
+                      <MathText text={cleanLessonText(formula.name)} inline />
+                    </div>
                     <div className="formula-card__equation math-scroll">
                       <MathText text={wrapDisplayLatex(formula.latex)} />
                     </div>
@@ -799,12 +792,16 @@ export function LessonDetailPage({
                             {formula.variables.map((v, vIdx) => (
                               <tr key={`${v.symbol}-${vIdx}`}>
                                 <td>
-                                  <MathText text={v.symbol} inline />
+                                  <MathText text={wrapMathSymbol(v.symbol, 'formula-variable')} inline />
                                 </td>
                                 <td>
                                   <MathText text={cleanLessonText(v.meaning)} inline />
                                 </td>
-                                {hasUnits && <td>{v.unit ?? '—'}</td>}
+                                {hasUnits && (
+                                  <td>
+                                    {v.unit ? <MathText text={cleanLessonText(v.unit)} inline /> : '—'}
+                                  </td>
+                                )}
                               </tr>
                             ))}
                           </tbody>

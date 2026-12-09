@@ -1,0 +1,1198 @@
+{
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-09T11:38:46Z",
+  "wave": "F0-integrated-post-F1-F3-docs-refresh",
+  "git": {
+    "integrationBranch": "release/v1.1.0-integration",
+    "mergeBase": "498a8423e2ec6121e1603823ba8fa905500a3286",
+    "parent1SwarmA": "4f47293f3feff3d086d8200554879948541c95c8",
+    "parent2SwarmB": "697030d5db9c1d051376d60bccfa9d637619866a",
+    "checkpoints": {
+      "v1.0.0": {
+        "branch": "checkpoint/v1.0.0-pre-ux-redesign",
+        "tag": "checkpoint-v1.0.0-pre-ux-redesign",
+        "commit": "498a8423e2ec6121e1603823ba8fa905500a3286"
+      },
+      "swarmA": {
+        "branch": "checkpoint/v1.1-swarm-a-ux",
+        "tag": "checkpoint-v1.1-swarm-a-ux",
+        "commit": "4f47293f3feff3d086d8200554879948541c95c8"
+      },
+      "swarmB": {
+        "branch": "checkpoint/v1.1-swarm-b-content",
+        "tag": "checkpoint-v1.1-swarm-b-content",
+        "commit": "697030d5db9c1d051376d60bccfa9d637619866a"
+      }
+    },
+    "mergeConflictsCount": 0,
+    "swarmAChangedFilesVsBase": 49,
+    "swarmBChangedFilesVsBase": 101,
+    "overlappingFilesCount": 0,
+    "f0MergeCommit": "05edfb46a977449fb22b3c692ffab804098ab7a9"
+  },
+  "totals": {
+    "subjects": 3,
+    "packShards": 27,
+    "chapters": 31,
+    "topics": 66,
+    "materials": 141,
+    "contexts": 3,
+    "lessons": 44,
+    "selfChecks": {
+      "total": 118,
+      "verified": 118
+    },
+    "exams": {
+      "total": 42,
+      "byCompleteness": {
+        "COMPLETE": 29,
+        "PARTIAL": 11,
+        "EXCERPT": 2
+      },
+      "byAnswerKeyStatus": {
+        "COMMUNITY_KEY": 4,
+        "COMPLETE_OFFICIAL": 18,
+        "MIXED": 10,
+        "NO_KEY": 6,
+        "PARTIAL_KEY": 4
+      }
+    },
+    "questions": {
+      "v10Total": 1185,
+      "v11Total": 1607,
+      "deltaVsV10": 422,
+      "sourceDerived": 1584,
+      "generatedPractice": 23,
+      "byVerification": {
+        "VERIFIED": 1507,
+        "PROVISIONAL": 67,
+        "CONFLICTING": 14,
+        "UNVERIFIED": 19
+      },
+      "nonVerifiedTotal": 100,
+      "verifiedPercent": 93.78,
+      "bySourceType": {
+        "ADAPTED_SOURCE": 5,
+        "GENERATED_PRACTICE": 23,
+        "ORIGINAL_FINAL_EXAM": 381,
+        "ORIGINAL_OTHER_SOURCE": 550,
+        "ORIGINAL_QUIZ": 648
+      },
+      "rawSourceRefEntries": 3342,
+      "uniqueQuestionMaterialPairs": 2870,
+      "swarmBLedgerTotalQuestionLinks": 3069,
+      "questionsWithEmptySourceRefs": 0,
+      "byQuestionType": {
+        "multiple_choice": 125,
+        "single_choice": 1445,
+        "true_false": 37
+      },
+      "rawExamAppearances": 1336,
+      "multiExamUniqueQuestions": 178,
+      "mergedDuplicateAppearances": 222
+    },
+    "flashcards": 245,
+    "cheatsheets": {
+      "sheets": 7,
+      "entries": 131,
+      "aggregationNote": "Aggregated via cs.chapterId ?? topicToChapterId.get(group.topicId) after Wave F2 fix in scripts/generate-content-reports.mjs:574-592. IT3190: 12/12 chapters > 0 (sum 63); IT3180: 9/9 chapters > 0 (sum 39); IT3120: 8/10 chapters > 0 (sum 29; it3120-ch-03 and it3120-ch-08 have 0 dedicated cheat sheet groups across IT3120's 8 groups)."
+    },
+    "figures": {
+      "filesOnDisk": 500,
+      "newV11FilesCount": 40,
+      "referencedFiguresAudit": 326,
+      "unreferencedFiguresOnDisk": 174,
+      "missingReferencedFigures": [],
+      "totalBytes": 28001698,
+      "totalMiB": 26.7
+    },
+    "katex": {
+      "expressionsChecked": 5533,
+      "errors": 0
+    }
+  },
+  "subjects": {
+    "it3190": {
+      "packVersion": "1.1.0",
+      "schemaVersion": "1.0.0",
+      "manifestCountsMatchShards": true,
+      "chapters": 12,
+      "topics": 24,
+      "materials": 20,
+      "contexts": 3,
+      "lessons": 14,
+      "selfChecks": {
+        "total": 42,
+        "verified": 42
+      },
+      "exams": {
+        "total": 5,
+        "byCompleteness": {
+          "COMPLETE": 0,
+          "PARTIAL": 5,
+          "EXCERPT": 0
+        },
+        "byAnswerKeyStatus": {
+          "COMMUNITY_KEY": 3,
+          "NO_KEY": 2
+        }
+      },
+      "questions": {
+        "v10Total": 140,
+        "v11Total": 141,
+        "deltaVsV10": 1,
+        "expectedV11": 141,
+        "deltaVsExpected": 0,
+        "sourceDerived": 123,
+        "generatedPractice": 18,
+        "byVerification": {
+          "VERIFIED": 135,
+          "PROVISIONAL": 3,
+          "CONFLICTING": 2,
+          "UNVERIFIED": 1
+        },
+        "verifiedPercent": 95.74,
+        "expectedVerified": 135,
+        "verifiedDeltaVsExpected": 0,
+        "bySourceType": {
+          "ADAPTED_SOURCE": 5,
+          "GENERATED_PRACTICE": 18,
+          "ORIGINAL_FINAL_EXAM": 103,
+          "ORIGINAL_OTHER_SOURCE": 15
+        },
+        "v10IdsPreserved": 140,
+        "v10IdsMissing": [],
+        "baselineModifiedCount": 36,
+        "newV11Count": 1,
+        "newV11ByVerification": {
+          "PROVISIONAL": 1
+        },
+        "statusTransitions": {
+          "CONFLICTING->VERIFIED": 2,
+          "PROVISIONAL->VERIFIED": 8
+        },
+        "correctOptionIdsChangedCount": 2,
+        "correctOptionIdsChangedByTransition": {
+          "CONFLICTING->VERIFIED": 2
+        },
+        "answerContractVersion2Count": 10,
+        "contentVersion110Count": 37,
+        "rawSourceRefEntries": 469,
+        "uniqueQuestionMaterialPairs": 394,
+        "byQuestionType": {
+          "multiple_choice": 29,
+          "single_choice": 105,
+          "true_false": 7
+        },
+        "canonicalAutoMockVerifiedPool": 135
+      },
+      "flashcards": 77,
+      "cheatsheets": {
+        "sheets": 2,
+        "entries": 63,
+        "sheetsWithChapterId": 0,
+        "groups": 15,
+        "groupsWithTopicId": 15,
+        "byChapter": [
+          {
+            "chapterId": "it3190-ch-01",
+            "order": 1,
+            "title": "Tổng quan Học máy & Khai phá dữ liệu",
+            "cheatSheetEntries": 5
+          },
+          {
+            "chapterId": "it3190-ch-02",
+            "order": 2,
+            "title": "Tiền xử lý & Rời rạc hóa dữ liệu",
+            "cheatSheetEntries": 4
+          },
+          {
+            "chapterId": "it3190-ch-03",
+            "order": 3,
+            "title": "Hồi quy tuyến tính & Điều chuẩn",
+            "cheatSheetEntries": 8
+          },
+          {
+            "chapterId": "it3190-ch-04",
+            "order": 4,
+            "title": "Phân cụm dữ liệu",
+            "cheatSheetEntries": 4
+          },
+          {
+            "chapterId": "it3190-ch-05",
+            "order": 5,
+            "title": "Đánh giá & Lựa chọn mô hình",
+            "cheatSheetEntries": 9
+          },
+          {
+            "chapterId": "it3190-ch-06",
+            "order": 6,
+            "title": "Phân lớp theo láng giềng gần nhất — k-NN",
+            "cheatSheetEntries": 4
+          },
+          {
+            "chapterId": "it3190-ch-07",
+            "order": 7,
+            "title": "Cây quyết định & Rừng ngẫu nhiên",
+            "cheatSheetEntries": 5
+          },
+          {
+            "chapterId": "it3190-ch-08",
+            "order": 8,
+            "title": "Mô hình xác suất & Naive Bayes",
+            "cheatSheetEntries": 9
+          },
+          {
+            "chapterId": "it3190-ch-09",
+            "order": 9,
+            "title": "Thuật toán EM & Hỗn hợp Gaussian — GMM",
+            "cheatSheetEntries": 3
+          },
+          {
+            "chapterId": "it3190-ch-10",
+            "order": 10,
+            "title": "Mạng nơ-ron nhân tạo",
+            "cheatSheetEntries": 4
+          },
+          {
+            "chapterId": "it3190-ch-11",
+            "order": 11,
+            "title": "Máy vector hỗ trợ — SVM",
+            "cheatSheetEntries": 4
+          },
+          {
+            "chapterId": "it3190-ch-12",
+            "order": 12,
+            "title": "Khai phá luật kết hợp",
+            "cheatSheetEntries": 4
+          }
+        ],
+        "chaptersNonZero": 12
+      },
+      "figures": {
+        "filesOnDisk": 11,
+        "newV11FilesCount": 1,
+        "totalBytes": 1502863,
+        "totalMiB": 1.43
+      }
+    },
+    "it3180": {
+      "packVersion": "1.1.0",
+      "schemaVersion": "1.0.0",
+      "manifestCountsMatchShards": true,
+      "chapters": 9,
+      "topics": 23,
+      "materials": 83,
+      "contexts": 0,
+      "lessons": 16,
+      "selfChecks": {
+        "total": 48,
+        "verified": 48
+      },
+      "exams": {
+        "total": 19,
+        "byCompleteness": {
+          "COMPLETE": 15,
+          "PARTIAL": 4,
+          "EXCERPT": 0
+        },
+        "byAnswerKeyStatus": {
+          "COMPLETE_OFFICIAL": 11,
+          "MIXED": 4,
+          "NO_KEY": 1,
+          "PARTIAL_KEY": 3
+        }
+      },
+      "questions": {
+        "v10Total": 723,
+        "v11Total": 1003,
+        "deltaVsV10": 280,
+        "expectedV11": 1003,
+        "deltaVsExpected": 0,
+        "sourceDerived": 1003,
+        "generatedPractice": 0,
+        "byVerification": {
+          "VERIFIED": 943,
+          "PROVISIONAL": 38,
+          "CONFLICTING": 6,
+          "UNVERIFIED": 16
+        },
+        "verifiedPercent": 94.02,
+        "expectedVerified": 943,
+        "verifiedDeltaVsExpected": 0,
+        "bySourceType": {
+          "ORIGINAL_FINAL_EXAM": 67,
+          "ORIGINAL_OTHER_SOURCE": 376,
+          "ORIGINAL_QUIZ": 560
+        },
+        "v10IdsPreserved": 723,
+        "v10IdsMissing": [],
+        "baselineModifiedCount": 145,
+        "newV11Count": 280,
+        "newV11ByVerification": {
+          "PROVISIONAL": 36,
+          "VERIFIED": 244
+        },
+        "statusTransitions": {
+          "CONFLICTING->VERIFIED": 3,
+          "PROVISIONAL->VERIFIED": 11,
+          "UNVERIFIED->CONFLICTING": 1,
+          "UNVERIFIED->PROVISIONAL": 2,
+          "UNVERIFIED->VERIFIED": 4,
+          "VERIFIED->CONFLICTING": 2
+        },
+        "correctOptionIdsChangedCount": 11,
+        "correctOptionIdsChangedByTransition": {
+          "CONFLICTING->VERIFIED": 3,
+          "UNVERIFIED->PROVISIONAL": 2,
+          "UNVERIFIED->VERIFIED": 4,
+          "VERIFIED->CONFLICTING": 2
+        },
+        "answerContractVersion2Count": 23,
+        "contentVersion110Count": 425,
+        "rawSourceRefEntries": 1990,
+        "uniqueQuestionMaterialPairs": 1752,
+        "byQuestionType": {
+          "multiple_choice": 45,
+          "single_choice": 928,
+          "true_false": 30
+        },
+        "canonicalAutoMockVerifiedPool": 937
+      },
+      "flashcards": 84,
+      "cheatsheets": {
+        "sheets": 3,
+        "entries": 39,
+        "sheetsWithChapterId": 0,
+        "groups": 16,
+        "groupsWithTopicId": 16,
+        "byChapter": [
+          {
+            "chapterId": "it3180-ch-01",
+            "order": 1,
+            "title": "Tổng quan về Công nghệ phần mềm",
+            "cheatSheetEntries": 3
+          },
+          {
+            "chapterId": "it3180-ch-02",
+            "order": 2,
+            "title": "Vòng đời & Quy trình phát triển phần mềm",
+            "cheatSheetEntries": 3
+          },
+          {
+            "chapterId": "it3180-ch-03",
+            "order": 3,
+            "title": "Phương pháp Agile & Scrum",
+            "cheatSheetEntries": 3
+          },
+          {
+            "chapterId": "it3180-ch-04",
+            "order": 4,
+            "title": "Quản lý dự án phần mềm",
+            "cheatSheetEntries": 6
+          },
+          {
+            "chapterId": "it3180-ch-05",
+            "order": 5,
+            "title": "Quản lý cấu hình phần mềm",
+            "cheatSheetEntries": 5
+          },
+          {
+            "chapterId": "it3180-ch-06",
+            "order": 6,
+            "title": "Kỹ nghệ yêu cầu phần mềm",
+            "cheatSheetEntries": 6
+          },
+          {
+            "chapterId": "it3180-ch-07",
+            "order": 7,
+            "title": "Thiết kế phần mềm & Giao diện người dùng",
+            "cheatSheetEntries": 3
+          },
+          {
+            "chapterId": "it3180-ch-08",
+            "order": 8,
+            "title": "Xây dựng phần mềm",
+            "cheatSheetEntries": 2
+          },
+          {
+            "chapterId": "it3180-ch-09",
+            "order": 9,
+            "title": "Đảm bảo chất lượng, Kiểm thử & Bảo trì phần mềm",
+            "cheatSheetEntries": 8
+          }
+        ],
+        "chaptersNonZero": 9
+      },
+      "figures": {
+        "filesOnDisk": 168,
+        "newV11FilesCount": 31,
+        "totalBytes": 9706736,
+        "totalMiB": 9.26
+      }
+    },
+    "it3120": {
+      "packVersion": "1.1.0",
+      "schemaVersion": "1.0.0",
+      "manifestCountsMatchShards": true,
+      "chapters": 10,
+      "topics": 19,
+      "materials": 38,
+      "contexts": 0,
+      "lessons": 14,
+      "selfChecks": {
+        "total": 28,
+        "verified": 28
+      },
+      "exams": {
+        "total": 18,
+        "byCompleteness": {
+          "COMPLETE": 14,
+          "PARTIAL": 2,
+          "EXCERPT": 2
+        },
+        "byAnswerKeyStatus": {
+          "COMMUNITY_KEY": 1,
+          "COMPLETE_OFFICIAL": 7,
+          "MIXED": 6,
+          "NO_KEY": 3,
+          "PARTIAL_KEY": 1
+        }
+      },
+      "questions": {
+        "v10Total": 322,
+        "v11Total": 463,
+        "deltaVsV10": 141,
+        "expectedV11": 463,
+        "deltaVsExpected": 0,
+        "sourceDerived": 458,
+        "generatedPractice": 5,
+        "byVerification": {
+          "VERIFIED": 429,
+          "PROVISIONAL": 26,
+          "CONFLICTING": 6,
+          "UNVERIFIED": 2
+        },
+        "verifiedPercent": 92.66,
+        "expectedVerified": 429,
+        "verifiedDeltaVsExpected": 0,
+        "bySourceType": {
+          "GENERATED_PRACTICE": 5,
+          "ORIGINAL_FINAL_EXAM": 211,
+          "ORIGINAL_OTHER_SOURCE": 159,
+          "ORIGINAL_QUIZ": 88
+        },
+        "v10IdsPreserved": 322,
+        "v10IdsMissing": [],
+        "baselineModifiedCount": 228,
+        "newV11Count": 141,
+        "newV11ByVerification": {
+          "CONFLICTING": 4,
+          "PROVISIONAL": 21,
+          "VERIFIED": 116
+        },
+        "statusTransitions": {
+          "CONFLICTING->VERIFIED": 9,
+          "PROVISIONAL->VERIFIED": 133,
+          "UNVERIFIED->PROVISIONAL": 2,
+          "UNVERIFIED->VERIFIED": 41,
+          "VERIFIED->UNVERIFIED": 1
+        },
+        "correctOptionIdsChangedCount": 92,
+        "correctOptionIdsChangedByTransition": {
+          "CONFLICTING->VERIFIED": 9,
+          "PROVISIONAL->VERIFIED": 39,
+          "UNVERIFIED->PROVISIONAL": 2,
+          "UNVERIFIED->VERIFIED": 41,
+          "VERIFIED->UNVERIFIED": 1
+        },
+        "answerContractVersion2Count": 187,
+        "contentVersion110Count": 369,
+        "rawSourceRefEntries": 883,
+        "uniqueQuestionMaterialPairs": 724,
+        "byQuestionType": {
+          "multiple_choice": 51,
+          "single_choice": 412
+        },
+        "canonicalAutoMockVerifiedPool": 419
+      },
+      "flashcards": 84,
+      "cheatsheets": {
+        "sheets": 2,
+        "entries": 29,
+        "sheetsWithChapterId": 0,
+        "groups": 8,
+        "groupsWithTopicId": 8,
+        "byChapter": [
+          {
+            "chapterId": "it3120-ch-01",
+            "order": 1,
+            "title": "Tổng quan hệ thống, SDLC, RUP và UML",
+            "cheatSheetEntries": 2
+          },
+          {
+            "chapterId": "it3120-ch-02",
+            "order": 2,
+            "title": "Phân tích môi trường, khả thi và Lập kế hoạch",
+            "cheatSheetEntries": 6
+          },
+          {
+            "chapterId": "it3120-ch-03",
+            "order": 3,
+            "title": "Phân tích và Kỹ nghệ yêu cầu",
+            "cheatSheetEntries": 0
+          },
+          {
+            "chapterId": "it3120-ch-04",
+            "order": 4,
+            "title": "Phân tích yêu cầu chức năng (Activity & Use Case)",
+            "cheatSheetEntries": 3
+          },
+          {
+            "chapterId": "it3120-ch-05",
+            "order": 5,
+            "title": "Tổng quan PTTK hướng đối tượng và Biểu đồ lớp",
+            "cheatSheetEntries": 4
+          },
+          {
+            "chapterId": "it3120-ch-06",
+            "order": 6,
+            "title": "Phân tích ca sử dụng và Phân tích ứng xử",
+            "cheatSheetEntries": 6
+          },
+          {
+            "chapterId": "it3120-ch-07",
+            "order": 7,
+            "title": "Kiến trúc hệ thống (4+1 Views, Package, Component, Deployment)",
+            "cheatSheetEntries": 3
+          },
+          {
+            "chapterId": "it3120-ch-08",
+            "order": 8,
+            "title": "Thiết kế hệ thống (SOLID, Subsystem và Mẫu thiết kế)",
+            "cheatSheetEntries": 0
+          },
+          {
+            "chapterId": "it3120-ch-09",
+            "order": 9,
+            "title": "Thiết kế giao diện người dùng (UI)",
+            "cheatSheetEntries": 2
+          },
+          {
+            "chapterId": "it3120-ch-10",
+            "order": 10,
+            "title": "Thiết kế chi tiết lớp và Cơ sở dữ liệu (O-R Mapping)",
+            "cheatSheetEntries": 3
+          }
+        ],
+        "chaptersNonZero": 8
+      },
+      "figures": {
+        "filesOnDisk": 321,
+        "newV11FilesCount": 8,
+        "totalBytes": 16792099,
+        "totalMiB": 16.01
+      }
+    }
+  },
+  "v10Compatibility": {
+    "v10QuestionIdsTotal": 1185,
+    "v10QuestionIdsPreserved": 1185,
+    "v10QuestionIdsMissing": [],
+    "newV11QuestionsTotal": 422,
+    "newV11QuestionsByVerification": {
+      "CONFLICTING": 4,
+      "PROVISIONAL": 58,
+      "VERIFIED": 360
+    },
+    "baselineQuestionsModifiedTotal": 409,
+    "statusTransitions": {
+      "CONFLICTING->VERIFIED": 14,
+      "PROVISIONAL->VERIFIED": 152,
+      "UNVERIFIED->CONFLICTING": 1,
+      "UNVERIFIED->PROVISIONAL": 4,
+      "UNVERIFIED->VERIFIED": 45,
+      "VERIFIED->CONFLICTING": 2,
+      "VERIFIED->UNVERIFIED": 1
+    },
+    "correctOptionIdsChangedTotal": 105,
+    "correctOptionIdsChangedVerifiedToVerified": [],
+    "correctOptionIdsChangedByTransition": {
+      "CONFLICTING->VERIFIED": 14,
+      "PROVISIONAL->VERIFIED": 39,
+      "UNVERIFIED->PROVISIONAL": 4,
+      "UNVERIFIED->VERIFIED": 45,
+      "VERIFIED->CONFLICTING": 2,
+      "VERIFIED->UNVERIFIED": 1
+    },
+    "correctOptionIdsChangedWithoutContractBump": [],
+    "answerContractVersion2Total": 220,
+    "contentVersion110Total": 831,
+    "downgradesFromVerified": [
+      {
+        "id": "it3180-q-m67-017",
+        "subjectId": "it3180",
+        "fromStatus": "VERIFIED",
+        "toStatus": "CONFLICTING",
+        "oldCorrectOptionIds": [
+          "opt-b"
+        ],
+        "newCorrectOptionIds": [],
+        "answerContractVersion": 2
+      },
+      {
+        "id": "it3180-q-lms-185",
+        "subjectId": "it3180",
+        "fromStatus": "VERIFIED",
+        "toStatus": "CONFLICTING",
+        "oldCorrectOptionIds": [
+          "opt-c"
+        ],
+        "newCorrectOptionIds": [],
+        "answerContractVersion": 2
+      },
+      {
+        "id": "it3120-q-ck242k5-008",
+        "subjectId": "it3120",
+        "fromStatus": "VERIFIED",
+        "toStatus": "UNVERIFIED",
+        "oldCorrectOptionIds": [
+          "opt-b",
+          "opt-c"
+        ],
+        "newCorrectOptionIds": [],
+        "answerContractVersion": 2
+      }
+    ],
+    "duplicateAliasMapIndexedPairs": 25,
+    "auditWarnExactDuplicatePairs": 16
+  },
+  "gradingSafetyInvariants": {
+    "conflictingWithNonEmptyCorrectOptionIds": 0,
+    "unverifiedWithNonEmptyCorrectOptionIds": 0,
+    "provisionalWithEmptyCorrectOptionIds": 0,
+    "verifiedWithEmptyCorrectOptionIds": 0,
+    "allSelfChecksVerified": true
+  },
+  "packSync": {
+    "runtimePackLocation": "public/packs/{it3190,it3180,it3120}/*.json",
+    "srcDataContents": [
+      "src/data/fixtures/smoke-pack.ts"
+    ],
+    "srcDataDuplicatePacksPresent": false,
+    "allManifestCountsMatchShards": true,
+    "zipBPackShardsCompared": 27,
+    "zipBPackSha256Mismatches": [],
+    "zipAUxSummaryMatchesRepo": true,
+    "contentReportsRegeneratedAt": "2026-12-09T11:37:45.034Z",
+    "zipBPackSha256Note": "At Wave F0 merge commit 05edfb4, 27/27 pack JSON shards matched Exam-Studio-v1.1-Content-Completion-Review.zip SHA-256 byte-for-byte. Subsequent Waves F2/F3 applied targeted non-semantic display/title/math/prose hygiene patches to 9 shards with 0 question-count, status, or correctOptionIds deltas."
+  },
+  "sourceCoverage": {
+    "authoritativeV11SwarmBLedger": {
+      "path": "docs/swarm-b/SOURCE-COVERAGE-LEDGER-FINAL.json",
+      "generatedAt": "2026-12-09T10:09:17Z",
+      "overall": {
+        "totalFiles": 141,
+        "actionableUniqueFiles": 132,
+        "statusCounts": {
+          "EXTRACTED": 113,
+          "PARTIALLY_EXTRACTED": 8,
+          "ESSAY_OR_RUBRIC_REFERENCE": 11,
+          "NEAR_DUPLICATE_SKIPPED": 5,
+          "DUPLICATE_ALIAS": 1,
+          "ADMIN_OR_SYLLABUS": 3,
+          "UNREADABLE_SCANNED": 0,
+          "NOT_YET_EXTRACTED": 0
+        },
+        "notYetExtractedCount": 0,
+        "partiallyExtractedCount": 8,
+        "fullCoveragePercent": 93.9,
+        "touchedCoveragePercent": 100.0,
+        "totalQuestionLinks": 3069,
+        "totalLessonLinks": 106,
+        "totalExamLinks": 42,
+        "totalCheatSheetLinks": 135,
+        "totalFlashcardLinks": 245,
+        "totalOcrPagesDoneInWorkDir": 384
+      },
+      "bySubject": {
+        "it3190": {
+          "totalFiles": 20,
+          "actionableUniqueFiles": 19,
+          "statusCounts": {
+            "EXTRACTED": 14,
+            "PARTIALLY_EXTRACTED": 5,
+            "ESSAY_OR_RUBRIC_REFERENCE": 0,
+            "NEAR_DUPLICATE_SKIPPED": 0,
+            "DUPLICATE_ALIAS": 0,
+            "ADMIN_OR_SYLLABUS": 1,
+            "UNREADABLE_SCANNED": 0,
+            "NOT_YET_EXTRACTED": 0
+          },
+          "notYetExtractedCount": 0,
+          "partiallyExtractedCount": 5,
+          "fullCoveragePercent": 73.7,
+          "touchedCoveragePercent": 100.0,
+          "totalQuestionLinks": 396,
+          "totalLessonLinks": 17,
+          "totalExamLinks": 5,
+          "totalCheatSheetLinks": 63,
+          "totalFlashcardLinks": 77,
+          "totalOcrPagesDoneInWorkDir": 74
+        },
+        "it3180": {
+          "totalFiles": 83,
+          "actionableUniqueFiles": 79,
+          "statusCounts": {
+            "EXTRACTED": 72,
+            "PARTIALLY_EXTRACTED": 1,
+            "ESSAY_OR_RUBRIC_REFERENCE": 6,
+            "NEAR_DUPLICATE_SKIPPED": 3,
+            "DUPLICATE_ALIAS": 1,
+            "ADMIN_OR_SYLLABUS": 0,
+            "UNREADABLE_SCANNED": 0,
+            "NOT_YET_EXTRACTED": 0
+          },
+          "notYetExtractedCount": 0,
+          "partiallyExtractedCount": 1,
+          "fullCoveragePercent": 98.7,
+          "touchedCoveragePercent": 100.0,
+          "totalQuestionLinks": 1798,
+          "totalLessonLinks": 73,
+          "totalExamLinks": 19,
+          "totalCheatSheetLinks": 43,
+          "totalFlashcardLinks": 84,
+          "totalOcrPagesDoneInWorkDir": 248
+        },
+        "it3120": {
+          "totalFiles": 38,
+          "actionableUniqueFiles": 34,
+          "statusCounts": {
+            "EXTRACTED": 27,
+            "PARTIALLY_EXTRACTED": 2,
+            "ESSAY_OR_RUBRIC_REFERENCE": 5,
+            "NEAR_DUPLICATE_SKIPPED": 2,
+            "DUPLICATE_ALIAS": 0,
+            "ADMIN_OR_SYLLABUS": 2,
+            "UNREADABLE_SCANNED": 0,
+            "NOT_YET_EXTRACTED": 0
+          },
+          "notYetExtractedCount": 0,
+          "partiallyExtractedCount": 2,
+          "fullCoveragePercent": 94.1,
+          "touchedCoveragePercent": 100.0,
+          "totalQuestionLinks": 875,
+          "totalLessonLinks": 16,
+          "totalExamLinks": 18,
+          "totalCheatSheetLinks": 29,
+          "totalFlashcardLinks": 84,
+          "totalOcrPagesDoneInWorkDir": 62
+        }
+      }
+    },
+    "legacyV10AuditLedger": {
+      "path": "docs/audit/SOURCE-COVERAGE-LEDGER.json",
+      "generatedAt": "2026-12-08T22:07:34Z",
+      "staleSnapshotNote": "Intentionally untouched by Swarm B to avoid shared-doc conflicts during parallel work; still reflects v1.0.0 baseline (498a842). Do not overwrite blindly via scripts/update_coverage_ledger.py without preserving reviewed materialDispositions.",
+      "overall": {
+        "totalFiles": 141,
+        "actionableUniqueFiles": 132,
+        "statusCounts": {
+          "EXTRACTED": 104,
+          "PARTIALLY_EXTRACTED": 13,
+          "ESSAY_OR_RUBRIC_REFERENCE": 9,
+          "NEAR_DUPLICATE_SKIPPED": 5,
+          "DUPLICATE_ALIAS": 1,
+          "ADMIN_OR_SYLLABUS": 3,
+          "UNREADABLE_SCANNED": 0,
+          "NOT_YET_EXTRACTED": 6
+        },
+        "unprocessedOrPartialCount": 19,
+        "fullCoveragePercent": 85.6,
+        "touchedCoveragePercent": 95.5,
+        "isComplete": false,
+        "totalQuestionLinks": 1856,
+        "totalLessonLinks": 104,
+        "totalExamLinks": 40,
+        "totalCheatSheetLinks": 133,
+        "totalFlashcardLinks": 233,
+        "totalOcrPagesDoneInWorkDir": 354
+      }
+    }
+  },
+  "publicationManifest": {
+    "path": "docs/content/PUBLICATION-MANIFEST.json",
+    "totalEntries": 141,
+    "byPublicationStatus": {
+      "DUPLICATE_ALIAS": 1,
+      "HOLD_PRIVACY": 8,
+      "PENDING_OWNER_REVIEW": 132
+    },
+    "approvedPublicCount": 0,
+    "summary": {
+      "totalFiles": 141,
+      "uniqueFiles": 140,
+      "duplicateAliases": 1,
+      "approvedOpenLicense": 0,
+      "pendingOwnerReview": 132,
+      "pendingOwnerReviewClean": 110,
+      "pendingOwnerReviewNeedsManualPrivacyCheck": 22,
+      "holdPrivacy": 8,
+      "allUniqueUnder25MiB": true
+    },
+    "rawPdfsInGit": false,
+    "sha256": "f3a4e8a9e539b4d86841b293ed1e4c870bc8405d4a1b8802afc2b905f9a30770",
+    "privacyAuditV11Path": "docs/content/PUBLICATION-PRIVACY-AUDIT-V11.md"
+  },
+  "expectedVsActual": {
+    "expected": {
+      "it3190": {
+        "questions": 141,
+        "verified": 135
+      },
+      "it3180": {
+        "questions": 1003,
+        "verified": 943
+      },
+      "it3120": {
+        "questions": 463,
+        "verified": 429
+      },
+      "totalQuestions": 1607,
+      "totalVerified": 1507,
+      "provisional": 67,
+      "conflicting": 14,
+      "unverified": 19,
+      "exams": 42,
+      "completeExams": 29,
+      "lessons": 44,
+      "flashcards": 245,
+      "cheatSheetEntries": 131,
+      "figures": 500,
+      "coverageFullPercent": 93.9,
+      "coverageTouchedPercent": 100.0,
+      "coverageNotYetCount": 0,
+      "v10PreservedQuestionIds": 1185
+    },
+    "deltas": {
+      "it3190Questions": 0,
+      "it3190Verified": 0,
+      "it3180Questions": 0,
+      "it3180Verified": 0,
+      "it3120Questions": 0,
+      "it3120Verified": 0,
+      "totalQuestions": 0,
+      "totalVerified": 0,
+      "provisional": 0,
+      "conflicting": 0,
+      "unverified": 0,
+      "exams": 0,
+      "completeExams": 0,
+      "lessons": 0,
+      "flashcards": 0,
+      "cheatSheetEntries": 0,
+      "figures": 0,
+      "coverageFullPercent_vs_swarmBLedgerFinal": 0.0,
+      "coverageTouchedPercent_vs_swarmBLedgerFinal": 0.0,
+      "coverageNotYetCount_vs_swarmBLedgerFinal": 0,
+      "coverageFullPercent_vs_legacyAuditLedger": -8.3,
+      "coverageTouchedPercent_vs_legacyAuditLedger": -4.5,
+      "coverageNotYetCount_vs_legacyAuditLedger": 6,
+      "v10PreservedQuestionIds": 0
+    },
+    "allRuntimeAndSwarmBTargetsMatched": true
+  },
+  "verificationCommands": [
+    {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "summary": "tsc --noEmit passed (0 errors)"
+    },
+    {
+      "command": "npm run validate:content",
+      "exitCode": 0,
+      "summary": "PASS — 0 errors, 0 warnings, 0 broken source links, 0 exam contaminations"
+    },
+    {
+      "command": "node scripts/audit_content_quality.mjs",
+      "exitCode": 0,
+      "summary": "ERROR=0, WARN=16 (legacy exact duplicate pairs, keyParity=true), INFO=3 (174 unreferenced figures), KaTeX=5533 (err=0)"
+    },
+    {
+      "command": "npm run test",
+      "exitCode": 0,
+      "summary": "7/7 test files, 111/111 tests passed"
+    },
+    {
+      "command": "npm run check:tokens",
+      "exitCode": 0,
+      "summary": "PASS — 4322 refs (135 unique), 0 undefined"
+    },
+    {
+      "command": "/opt/anaconda3/bin/python3 scripts/verify_math_it3190.py --self-test",
+      "exitCode": 0,
+      "summary": "ALL 13 FORMULA SUITES PASSED (0 failures)"
+    },
+    {
+      "command": "/opt/anaconda3/bin/python3 scripts/verify_math_it3190_v11.py",
+      "exitCode": 0,
+      "summary": "30/30 PASS, 0 FAIL"
+    }
+  ],
+  "cheatSheetByChapter": {
+    "it3190": {
+      "chaptersTotal": 12,
+      "chaptersNonZero": 12,
+      "entriesSum": 63,
+      "chapters": [
+        {
+          "chapterId": "it3190-ch-01",
+          "order": 1,
+          "title": "Tổng quan Học máy & Khai phá dữ liệu",
+          "cheatSheetEntries": 5
+        },
+        {
+          "chapterId": "it3190-ch-02",
+          "order": 2,
+          "title": "Tiền xử lý & Rời rạc hóa dữ liệu",
+          "cheatSheetEntries": 4
+        },
+        {
+          "chapterId": "it3190-ch-03",
+          "order": 3,
+          "title": "Hồi quy tuyến tính & Điều chuẩn",
+          "cheatSheetEntries": 8
+        },
+        {
+          "chapterId": "it3190-ch-04",
+          "order": 4,
+          "title": "Phân cụm dữ liệu",
+          "cheatSheetEntries": 4
+        },
+        {
+          "chapterId": "it3190-ch-05",
+          "order": 5,
+          "title": "Đánh giá & Lựa chọn mô hình",
+          "cheatSheetEntries": 9
+        },
+        {
+          "chapterId": "it3190-ch-06",
+          "order": 6,
+          "title": "Phân lớp theo láng giềng gần nhất — k-NN",
+          "cheatSheetEntries": 4
+        },
+        {
+          "chapterId": "it3190-ch-07",
+          "order": 7,
+          "title": "Cây quyết định & Rừng ngẫu nhiên",
+          "cheatSheetEntries": 5
+        },
+        {
+          "chapterId": "it3190-ch-08",
+          "order": 8,
+          "title": "Mô hình xác suất & Naive Bayes",
+          "cheatSheetEntries": 9
+        },
+        {
+          "chapterId": "it3190-ch-09",
+          "order": 9,
+          "title": "Thuật toán EM & Hỗn hợp Gaussian — GMM",
+          "cheatSheetEntries": 3
+        },
+        {
+          "chapterId": "it3190-ch-10",
+          "order": 10,
+          "title": "Mạng nơ-ron nhân tạo",
+          "cheatSheetEntries": 4
+        },
+        {
+          "chapterId": "it3190-ch-11",
+          "order": 11,
+          "title": "Máy vector hỗ trợ — SVM",
+          "cheatSheetEntries": 4
+        },
+        {
+          "chapterId": "it3190-ch-12",
+          "order": 12,
+          "title": "Khai phá luật kết hợp",
+          "cheatSheetEntries": 4
+        }
+      ]
+    },
+    "it3180": {
+      "chaptersTotal": 9,
+      "chaptersNonZero": 9,
+      "entriesSum": 39,
+      "chapters": [
+        {
+          "chapterId": "it3180-ch-01",
+          "order": 1,
+          "title": "Tổng quan về Công nghệ phần mềm",
+          "cheatSheetEntries": 3
+        },
+        {
+          "chapterId": "it3180-ch-02",
+          "order": 2,
+          "title": "Vòng đời & Quy trình phát triển phần mềm",
+          "cheatSheetEntries": 3
+        },
+        {
+          "chapterId": "it3180-ch-03",
+          "order": 3,
+          "title": "Phương pháp Agile & Scrum",
+          "cheatSheetEntries": 3
+        },
+        {
+          "chapterId": "it3180-ch-04",
+          "order": 4,
+          "title": "Quản lý dự án phần mềm",
+          "cheatSheetEntries": 6
+        },
+        {
+          "chapterId": "it3180-ch-05",
+          "order": 5,
+          "title": "Quản lý cấu hình phần mềm",
+          "cheatSheetEntries": 5
+        },
+        {
+          "chapterId": "it3180-ch-06",
+          "order": 6,
+          "title": "Kỹ nghệ yêu cầu phần mềm",
+          "cheatSheetEntries": 6
+        },
+        {
+          "chapterId": "it3180-ch-07",
+          "order": 7,
+          "title": "Thiết kế phần mềm & Giao diện người dùng",
+          "cheatSheetEntries": 3
+        },
+        {
+          "chapterId": "it3180-ch-08",
+          "order": 8,
+          "title": "Xây dựng phần mềm",
+          "cheatSheetEntries": 2
+        },
+        {
+          "chapterId": "it3180-ch-09",
+          "order": 9,
+          "title": "Đảm bảo chất lượng, Kiểm thử & Bảo trì phần mềm",
+          "cheatSheetEntries": 8
+        }
+      ]
+    },
+    "it3120": {
+      "chaptersTotal": 10,
+      "chaptersNonZero": 8,
+      "entriesSum": 29,
+      "chapters": [
+        {
+          "chapterId": "it3120-ch-01",
+          "order": 1,
+          "title": "Tổng quan hệ thống, SDLC, RUP và UML",
+          "cheatSheetEntries": 2
+        },
+        {
+          "chapterId": "it3120-ch-02",
+          "order": 2,
+          "title": "Phân tích môi trường, khả thi và Lập kế hoạch",
+          "cheatSheetEntries": 6
+        },
+        {
+          "chapterId": "it3120-ch-03",
+          "order": 3,
+          "title": "Phân tích và Kỹ nghệ yêu cầu",
+          "cheatSheetEntries": 0
+        },
+        {
+          "chapterId": "it3120-ch-04",
+          "order": 4,
+          "title": "Phân tích yêu cầu chức năng (Activity & Use Case)",
+          "cheatSheetEntries": 3
+        },
+        {
+          "chapterId": "it3120-ch-05",
+          "order": 5,
+          "title": "Tổng quan PTTK hướng đối tượng và Biểu đồ lớp",
+          "cheatSheetEntries": 4
+        },
+        {
+          "chapterId": "it3120-ch-06",
+          "order": 6,
+          "title": "Phân tích ca sử dụng và Phân tích ứng xử",
+          "cheatSheetEntries": 6
+        },
+        {
+          "chapterId": "it3120-ch-07",
+          "order": 7,
+          "title": "Kiến trúc hệ thống (4+1 Views, Package, Component, Deployment)",
+          "cheatSheetEntries": 3
+        },
+        {
+          "chapterId": "it3120-ch-08",
+          "order": 8,
+          "title": "Thiết kế hệ thống (SOLID, Subsystem và Mẫu thiết kế)",
+          "cheatSheetEntries": 0
+        },
+        {
+          "chapterId": "it3120-ch-09",
+          "order": 9,
+          "title": "Thiết kế giao diện người dùng (UI)",
+          "cheatSheetEntries": 2
+        },
+        {
+          "chapterId": "it3120-ch-10",
+          "order": 10,
+          "title": "Thiết kế chi tiết lớp và Cơ sở dữ liệu (O-R Mapping)",
+          "cheatSheetEntries": 3
+        }
+      ]
+    }
+  },
+  "autoMockCanonicalVerifiedPools": {
+    "policy": "Auto Mock selects VERIFIED questions only (includeProvisional removed/locked false) and collapses the 16 exact legacy duplicate pairs (triggersAuditWarn: true in docs/swarm-b/DUPLICATE-ALIAS-MAP.json). Full bank IDs (1,607 Q / 1,507 VERIFIED) remain unchanged in Practice, Overview, Original Exams, and Stats.",
+    "implementation": "src/core/engine/canonicalDuplicates.ts",
+    "it3190": {
+      "fullBankVerified": 135,
+      "exactDuplicatePairsCollapsed": 0,
+      "canonicalAutoMockVerifiedPool": 135
+    },
+    "it3180": {
+      "fullBankVerified": 943,
+      "exactDuplicatePairsCollapsed": 6,
+      "canonicalAutoMockVerifiedPool": 937
+    },
+    "it3120": {
+      "fullBankVerified": 429,
+      "exactDuplicatePairsCollapsed": 10,
+      "canonicalAutoMockVerifiedPool": 419
+    },
+    "total": {
+      "fullBankVerified": 1507,
+      "exactDuplicatePairsCollapsed": 16,
+      "canonicalAutoMockVerifiedPool": 1491
+    }
+  },
+  "postF0PackCleanupEdits": {
+    "comparedAgainstCommit": "05edfb46a977449fb22b3c692ffab804098ab7a9",
+    "modifiedPackFiles": [
+      "public/packs/it3120/exams.json",
+      "public/packs/it3120/questions.json",
+      "public/packs/it3180/exams.json",
+      "public/packs/it3180/lessons.json",
+      "public/packs/it3180/questions.json",
+      "public/packs/it3190/chapters.json",
+      "public/packs/it3190/cheatsheets.json",
+      "public/packs/it3190/lessons.json",
+      "public/packs/it3190/questions.json"
+    ],
+    "questionCountDelta": 0,
+    "verificationStatusChanges": 0,
+    "correctOptionIdsChanges": 0,
+    "summary": [
+      "Wave F2: Removed stale ' — Một phần' title suffix from it3120-exam-20211-final (40/40 COMPLETE, ID preserved) in public/packs/it3120/exams.json.",
+      "Wave F3 (IT3190): Fixed brace escape D = {x_i} -> D = \\{x_i\\} in it3190-les-01-ml-intro-overfitting; wrapped F_{k-1} × F_{k-1} in it3190-les-14-association-rules-apriori and it3190-tp-apriori-cars; wrapped Sinh C_k từ F_{k-1} in it3190-cs-m-50; removed stray ';\\quad ' outside $...$ in 8 calculationSteps[] across 5 questions (it3190-q-ck211-018, gk261-002, gk261-024, gk261-034, gen-009).",
+      "Wave F3 (IT3180): Replaced backticked `\\ge 11` with `$\\ge 11$` in it3180-les-16-blackbox-maintenance; cleaned 28 literal \\uf116 escapes (m72v11-001..009), 1 internal HOLD_PRIVACY label (m72v11-001), 1 internal integrator note (lms-172), and internal jargon in it3180-exam-20211-final gradingNote/missingQuestionNotes[].",
+      "Wave F3 (IT3120): Fixed truncated unbalanced $ in it3120-q-gen-003.explanation.correctReasoning; cleaned raw folder reference and internal agent handles in it3120-q-ck242k5-008.answerProvenance.verificationNotes."
+    ]
+  }
+}

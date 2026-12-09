@@ -6,7 +6,7 @@
     "subtitle": "Bản in 2 cột mật độ cao theo đúng 59 slide BDP-ELearning HUST: định nghĩa chuẩn, bảng so sánh, công thức, quy trình và bẫy trắc nghiệm.",
     "printColumnsDefault": 2,
     "estimatedPrintPages": 4,
-    "updatedAt": "2026-12-09",
+    "updatedAt": "2026-12-09T10:09:01Z",
     "groups": [
       {
         "id": "it3180-csg-c1",
@@ -367,9 +367,9 @@
             "body": "- **FR:** hệ thống **làm gì** (chức năng/dịch vụ). **NFR:** làm **tốt thế nào / ràng buộc** (hiệu năng, bảo mật, bảo trì, khả chuyển, pháp lý — chia 3 nhóm: *Product / Organizational / External*). NFR phải **đo lường được**.\n- **5 bước RE:** Khả thi → Thu thập (*Elicitation*) → Phân tích & thương lượng → Đặc tả (**SRS**) → Thẩm định (*Validation*) + Quản lý yêu cầu.",
             "sourceRef": {
               "materialId": "it3180-mat-023",
-              "pdfPage": 18,
-              "section": "C6.1 RE Classification",
-              "evidenceType": "SLIDE"
+              "pdfPage": 19,
+              "evidenceType": "SLIDE",
+              "section": "C6.1: Phân loại FR vs NFR (tr. 19–22)"
             },
             "tags": [
               "c6",
@@ -696,7 +696,7 @@
     "subtitle": "Tổng hợp toàn bộ công thức tính tay, mẫu mã kiểm thử trên slide và hình minh họa thực tế hay ra thi cuối kỳ IT3180.",
     "printColumnsDefault": 2,
     "estimatedPrintPages": 2,
-    "updatedAt": "2026-12-09",
+    "updatedAt": "2026-12-09T10:09:01Z",
     "groups": [
       {
         "id": "it3180-csg-math-pm",
@@ -727,7 +727,7 @@
               "id": "it3180-fig-m80-p05-01",
               "src": "/figures/it3180/it3180-fig-m80-p05-01.png",
               "alt": "Mạng PERT/CPM đề mẫu 20252",
-              "caption": "Mẫu mạng PERT/CPM trong đề mẫu 20252 (`it3180-mat-080`, tr. 5).",
+              "caption": "Mẫu mạng PERT/CPM trong đề mẫu `20252`.",
               "kind": "CHART",
               "isDerivative": false,
               "hasOriginalAnswerMarkings": false,
@@ -779,7 +779,7 @@
               "id": "it3180-fig-m61-p193-01",
               "src": "/figures/it3180/it3180-fig-m61-p193-01.png",
               "alt": "CFG hàm kq(qt, ck)",
-              "caption": "CFG mẫu hàm xét đạt môn (`it3180-mat-061`, tr. 193).",
+              "caption": "CFG mẫu hàm xét đạt môn `kq(qt, ck)`.",
               "kind": "CHART",
               "isDerivative": false,
               "hasOriginalAnswerMarkings": false,
@@ -877,7 +877,7 @@
               "id": "it3180-fig-m60-p03-01",
               "src": "/figures/it3180/it3180-fig-m60-p03-01.png",
               "alt": "Biểu đồ lớp A và B",
-              "caption": "Đọc đúng vai trò Whole–Part (`it3180-mat-060`, tr. 3).",
+              "caption": "Minh họa đọc đúng vai trò Whole–Part trên biểu đồ lớp UML.",
               "kind": "UML_DIAGRAM",
               "isDerivative": false,
               "hasOriginalAnswerMarkings": false,
@@ -892,9 +892,9 @@
             },
             "sourceRef": {
               "materialId": "it3180-mat-033",
-              "pdfPage": 22,
-              "section": "C7.2 OO Design",
-              "evidenceType": "SLIDE"
+              "pdfPage": 21,
+              "evidenceType": "SLIDE",
+              "section": "C7.2: Thiết kế hướng đối tượng"
             }
           }
         ]
@@ -913,9 +913,9 @@
             "latex": "K = \\frac{n(n - 1)}{2}",
             "sourceRef": {
               "materialId": "it3180-mat-015",
-              "pdfPage": 5,
-              "section": "C4.1 Team Communication",
-              "evidenceType": "SLIDE"
+              "pdfPage": 15,
+              "evidenceType": "SLIDE",
+              "section": "C4.1: Giao tiếp nhóm dự án (tham chiếu Định luật Brooks)"
             }
           },
           {

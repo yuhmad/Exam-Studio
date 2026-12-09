@@ -1,123 +1,71 @@
-# Publication, Privacy & Deployment Sign-Off Checklist — Exam Studio v1.0.0
+# Publication, Privacy & Deployment Sign-Off Checklist — Exam Studio v1.1.0
 
-Bảng kiểm tra phê duyệt dành cho **Chủ dự án (Project Owner)** trước khi phát hành công khai kho mã nguồn lên GitHub, deploy live lên Cloudflare Workers Static Assets, hoặc upload bất kỳ tệp tài liệu gốc nào lên Cloudflare R2.
-
-- **Tài liệu nguồn đối chiếu:** [docs/content/PUBLICATION-REVIEW.md](../content/PUBLICATION-REVIEW.md) & `docs/content/PUBLICATION-MANIFEST.json` (`W0-SRC`, `2026-12-08`)
-- **Chính sách mặc định:** **Default-Deny** — 100% tệp gốc (`141` tệp / `245.39 MiB`) đang nằm ngoài Git (`.gitignore`), ngoài `dist/`, và bị `scripts/upload-r2-materials.mjs` từ chối upload cho tới khi có phê duyệt tường minh.
-- **Bảo mật PII:** Tài liệu này **KHÔNG** chứa raw MSSV, email, số điện thoại hay họ tên sinh viên.
+- **Trạng thái Gate `G-F6` (Publication & Privacy):** **FULFILLED FOR OPTION B+ (`2026-12-09T20:00:00+07:00`)** — Chủ dự án đã phê duyệt tường minh phát hành công khai **`139` PDF duy nhất** (`G1–G6`) + nội dung phái sinh **`Option D1`** nguyên trạng. **Không** có tệp nào được tự động duyệt trước khi có quyết định của Chủ dự án; `0/141` tệp khai báo sai open license.
+- **Tài liệu đối chiếu:** [PUBLICATION-FINAL-REPORT.md](../evidence/PUBLICATION-FINAL-REPORT.md) · [OWNER-AUTHORIZATION-REQUIRED.md](OWNER-AUTHORIZATION-REQUIRED.md) · [MATERIALS-REDACTION-REPORT.md](../evidence/MATERIALS-REDACTION-REPORT.md) · [MATERIAL-SOURCE-MAPPING.md](../evidence/MATERIAL-SOURCE-MAPPING.md) · [FLAGGED-FIGURES-VISUAL-AUDIT.md](../evidence/FLAGGED-FIGURES-VISUAL-AUDIT.md) · `docs/content/PUBLICATION-MANIFEST.json`.
+- **Bảo mật PII:** **`0`** raw MSSV, email, số điện thoại, họ tên sinh viên hay token LMS trong tệp này và trong toàn bộ gói sản phẩm/derivative.
 
 ---
 
-## 1. Tổng quan trạng thái 141 tệp tài liệu gốc
+## 1. Tổng quan trạng thái `141` tệp tài liệu gốc (Post-Wave P3B)
 
-| Học phần | Tổng tệp | Unique | Duplicate alias | `APPROVED_OPEN_LICENSE` | `PENDING_OWNER_REVIEW` (`CLEAN` / `NEEDS_MANUAL_REVIEW`) | `HOLD_PRIVACY` | Dung lượng unique `< 25 MiB`? |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
-| `it3190` (`ML&DM IT3190/`) | 20 | 20 | 0 | 0 | **18** (`14` / `4`) | **2** | Có |
-| `it3180` (`CNPM IT3180/`) | 83 | 82 | 1 *(`mat-069` → `mat-060`)* | 0 | **79** (`67` / `12`) | **3** | Có |
-| `it3120` (`PTTKHT IT3120/`) | 38 | 38 | 0 | 0 | **35** (`29` / `6`) | **3** | Có |
-| **Tổng cộng** | **141** | **140** | **1** | **0** | **132** (`110` / `22`) | **8** | **100% `< 25 MiB`** *(max 18.61 MiB)* |
-
-*Lưu ý bản quyền:* `L3-linear-regression.pdf` (`it3190`) trang 22 có dòng `CC BY 4.0` nhưng chỉ là credit cho **1 hình Wikimedia**, không phải giấy phép mở toàn tài liệu — do đó `APPROVED_OPEN_LICENSE = 0`.
+| Học phần | Tổng | Unique | `APPROVED_PUBLIC` (`CLEAN` / `REDACTED_VERIFIED`) | `APPROVED_OPEN_LICENSE` | `LOCAL_ONLY` | `DUPLICATE_ALIAS` | Staged (MiB) | `< 25 MiB`? |
+| --- | ---: | ---: | :---: | ---: | ---: | ---: | ---: | :---: |
+| `it3190` | 20 | 20 | **20** (`15` / `5`) | 0 | 0 | 0 | 51.77 | Có |
+| `it3180` | 83 | 82 | **82** (`70` / `12`) | 0 | 0 | 1 *(`mat-069` → `mat-060`)* | 148.18 | Có |
+| `it3120` | 38 | 38 | **37** (`29` / `8`) | 0 | 1 *(`mat-019` → `mat-038`)* | 0 | 34.63 | Có |
+| **Tổng cộng** | **141** | **140** | **139** (`114` / `25`) | **0** | **1** | **1** | **234.57** | **100% (max 17.79 MiB)** |
 
 ---
 
-## 2. Bắt buộc xử lý: 8 tệp `HOLD_PRIVACY` (Che mờ / Giữ local)
+## 2. Checklist `8` tệp `HOLD_PRIVACY` ban đầu (`G6` + `G7`)
 
-**TUYỆT ĐỐI KHÔNG** đổi sang `APPROVED_PUBLIC` trước khi đã tạo bản sao **che mờ hoàn toàn PII** (kể cả trong text layer, metadata PDF, và pixel ảnh scan!), kiểm chứng lại bằng OCR, tính lại SHA-256 mới — **hoặc** giữ hẳn ở `LOCAL_ONLY`:
-
-| Duyệt | Material ID | Môn | Tên hiển thị | Phân loại | Loại cờ PII & trang phát hiện *(không chứa raw PII)* | Hành động bắt buộc |
-| :---: | --- | --- | --- | --- | --- | --- |
-| [ ] | `it3190-mat-019` | `it3190` | Đề thi cuối kì 20242 (MOOC timed exam) | `ORIGINAL_FINAL_EXAM` | `student_email_hust_sis` (p.1), `student_id_mssv_8digit` (p.1), `studocu_downloader_footer` & watermark (p.1–8) | [ ] Redact p.1 + footer/watermark · [ ] Giữ `LOCAL_ONLY` |
-| [ ] | `it3190-mat-020` | `it3190` | Đề thi giữa kì 20261 (40 câu MS Forms) | `MIDTERM_EXAM` | `form_user_greeting_name` (p.1) | [ ] Redact dòng chào p.1 · [ ] Giữ `LOCAL_ONLY` |
-| [ ] | `it3180-mat-066` | `it3180` | Đề thi cuối kì 20211 (trắc nghiệm ảnh + tự luận) | `ORIGINAL_FINAL_EXAM` | `scanned_image_student_name_and_mssv` (**ảnh scan p.1**, phát hiện qua Vision OCR) + trang ảnh chưa OCR | [ ] Che pixel p.1 & rà toàn bộ trang ảnh · [ ] Giữ `LOCAL_ONLY` |
-| [ ] | `it3180-mat-072` | `it3180` | Quiz cô Mai Anh (Google Form/Quilgo + 30 câu slide) | `LMS_QUIZ` | `student_email_hust_sis` (p.1), `lecturer_email_hust` (p.31), `metadata_email` (PDF metadata) | [ ] Redact p.1/p.31 + xóa PDF metadata · [ ] Giữ `LOCAL_ONLY` |
-| [ ] | `it3180-mat-078` | `it3180` | IT4082/IT3180 — Đáp án & barem CK 20242 (Kíp 5) | `ANSWER_KEY` | `personal_email` (p.1–3), `studocu_downloader_footer` & watermark (p.1–3) | [ ] Redact p.1–3 + footer · [ ] Giữ `LOCAL_ONLY` |
-| [ ] | `it3120-mat-001` | `it3120` | L00: Tổng quan môn học & thông tin giảng viên | `SYLLABUS_OR_ADMIN` | `vn_mobile_phone` (p.3), `lecturer_email_hust` (p.3) | [ ] Redact SĐT/email p.3 · [ ] Giữ `LOCAL_ONLY` |
-| [ ] | `it3120-mat-019` | `it3120` | Đề thi cuối kì 20202 + ảnh bài làm viết tay SV (14p) | `ORIGINAL_FINAL_EXAM` | `scanned_image_student_name_and_mssv` (**ảnh scan p.3**, bài làm viết tay SV) + trang ảnh chưa OCR | [ ] Che pixel p.3 & kiểm tra cả 14 trang · [ ] Giữ `LOCAL_ONLY` |
-| [ ] | `it3120-mat-035` | `it3120` | Đề thi thử kì 20242 (kíp 3 SEB, 26 trang) | `SAMPLE_EXAM` | `student_email_hust_sis` (20 hits: p.1–6, 8, 10), `student_id_mssv_8digit` (20 hits: p.1–6, 8, 10) + trang ảnh | [ ] Redact header/SEB watermark toàn bộ trang · [ ] Giữ `LOCAL_ONLY` |
-
-*(Ghi nhớ: không bao giờ sửa trực tiếp 3 thư mục tài liệu gốc! Bản đã redact lưu tách biệt ở thư mục staging ngoài Git, tính SHA-256 mới và cập nhật `plannedR2ObjectKey`.)*
+- [x] **`it3120-mat-019` (`G7`, `4.01 MiB`):** **KHÔNG CÔNG BỐ — đã chuyển `LOCAL_ONLY` / `REDACTION_REQUIRED`**, `r2ObjectKey: null`, `replacedBy: "it3120-mat-038"` (`p.1→p.1` & `p.2→p.2` Jaccard `1.000`; `p.3–14` bài viết tay SV bị loại; `0` pack refs).
+- [x] **`it3190-mat-019` (`G6`, `0.37 MiB` staged):** True-redacted p.1–13 (email/MSSV/StuDocu/links) → `APPROVED_PUBLIC` / `REDACTED_VERIFIED` (`d8b41276`, OCR `0`, `VISUAL_PASS`).
+- [x] **`it3190-mat-020` (`G6`, `0.53 MiB` staged):** True-redacted p.1 greeting + links → `APPROVED_PUBLIC` / `REDACTED_VERIFIED` (`6cb3cf40`, OCR `0`, `VISUAL_PASS`).
+- [x] **`it3180-mat-066` (`G6`, `3.02 MiB` staged):** Pixel-redacted p.1, p.9, p.12 (họ tên/MSSV scan) → `APPROVED_PUBLIC` / `REDACTED_VERIFIED` (`4fb67fd4`, OCR `0`, `VISUAL_PASS`).
+- [x] **`it3180-mat-072` (`G6`, `2.98 MiB` staged):** True-redacted p.1, p.30, p.31–61 footer + metadata; slug ASCII trung tính `materials/it3180/it3180-mat-072-2c85ebdf.pdf` → `APPROVED_PUBLIC` / `REDACTED_VERIFIED` (OCR `0`, `VISUAL_PASS`).
+- [x] **`it3180-mat-078` (`G6`, `0.27 MiB` staged):** True-redacted p.1–3 (email + StuDocu/Studeersnel, mở rộng `x=0.23..0.77` vòng 2b) → `APPROVED_PUBLIC` / `REDACTED_VERIFIED` (`1afc198c`, OCR `0`, `VISUAL_PASS`).
+- [x] **`it3120-mat-001` (`G6`, `0.83 MiB` staged):** True-redacted p.3 (SĐT/email/tên GV) + gỡ `StructTreeRoot` → `APPROVED_PUBLIC` / `REDACTED_VERIFIED` (`b4cd941d`, OCR `0`, `VISUAL_PASS`).
+- [x] **`it3120-mat-035` (`G6`, `2.12 MiB` staged):** True-redacted 20 trang SEB overlay + links → `APPROVED_PUBLIC` / `REDACTED_VERIFIED` (`bde44c91`, OCR `0`, `VISUAL_PASS`).
 
 ---
 
-## 3. Rà soát thủ công: 22 tệp `PENDING_OWNER_REVIEW` (`NEEDS_MANUAL_REVIEW`)
+## 3. Checklist `22` tệp unique `NEEDS_MANUAL_REVIEW` + `1` `DUPLICATE_ALIAS` + `110` `CLEAN`
 
-Các tệp này có trang ảnh/scan không có text layer đầy đủ nên quét text tự động chưa thể bảo đảm sạch 100% PII trong ảnh (danh sách ID chi tiết tại `docs/content/PUBLICATION-REVIEW.md`):
-
-- [ ] **`it3190` (4 tệp):** đã mở kiểm tra trực quan từng trang ảnh — không còn họ tên SV / MSSV / email / SĐT / watermark cá nhân.
-- [ ] **`it3180` (12 tệp):** đã mở kiểm tra trực quan từng trang ảnh — xác nhận sạch PII (hoặc chuyển mục phát hiện sang `HOLD_PRIVACY`).
-- [ ] **`it3120` (6 tệp):** đã mở kiểm tra trực quan từng trang ảnh — xác nhận sạch PII (hoặc chuyển mục phát hiện sang `HOLD_PRIVACY`).
-
----
-
-## 4. Phê duyệt quyền phân phối: 110 tệp `CLEAN` (`PENDING_OWNER_REVIEW`)
-
-Chọn một quyết định cho từng nhóm nội dung (chỉ các tệp được đổi sang `APPROVED_PUBLIC` hoặc `APPROVED_OPEN_LICENSE` trong `docs/content/PUBLICATION-MANIFEST.json` mới được upload lên R2):
-
-- [ ] **Slide bài giảng (`SLIDE`):** `it3190` (13), `it3180` (38), `it3120` (12) — tổng **63** unique
-  - [ ] Giữ `LOCAL_ONLY` *(an toàn bản quyền nhất)* · [ ] `APPROVED_PUBLIC` *(chủ dự án có quyền phân phối)* · [ ] Duyệt chọn lọc từng tệp
-- [ ] **Slide bài tập / thực hành (`EXERCISE_OR_LAB`):** `it3180` (**21** unique)
-  - [ ] Giữ `LOCAL_ONLY` · [ ] `APPROVED_PUBLIC` · [ ] Duyệt chọn lọc
-- [ ] **Đề thi cuối kỳ gốc & Đề mẫu (`ORIGINAL_FINAL_EXAM` / `SAMPLE_EXAM`):** `it3190` (5), `it3180` (7+5), `it3120` (15+7) *(trừ các tệp ở §2)*
-  - [ ] Giữ `LOCAL_ONLY` · [ ] `APPROVED_PUBLIC` · [ ] Duyệt chọn lọc
-- [ ] **Quiz LMS & Bộ đáp án (`LMS_QUIZ` / `QUIZ_ANSWER_KEY` / `ANSWER_KEY`):** `it3180` (4+3+2), `it3120` (1) *(trừ các tệp ở §2)*
-  - [ ] Giữ `LOCAL_ONLY` · [ ] `APPROVED_PUBLIC` · [ ] Duyệt chọn lọc
-- [ ] **Đề giữa kỳ tham khảo & Đề cương/Hành chính (`MIDTERM_EXAM` / `SYLLABUS_OR_ADMIN`):** `it3190` (1+1), `it3180` (2 + 1 dup `mat-069`), `it3120` (1+2) *(trừ các tệp ở §2)*
-  - [ ] Giữ `LOCAL_ONLY` · [ ] `APPROVED_PUBLIC` · [ ] Duyệt chọn lọc
-- [ ] **Xác nhận duplicate alias (`1` tệp):** `it3180-mat-069` là bản trùng byte (SHA-256) của `it3180-mat-060` — tự động ánh xạ về cùng 1 R2 key, không upload trùng.
+- [x] **`17` tệp sanitized derivative (`G3`/`G4`):** Đã làm sạch URL/token LMS/MOOC/LAN, tiêu đề in trình duyệt, breadcrumb `it3120-mat-026`/`037` (vòng 2b), watermark StuDocu (`it3190-mat-016`), links & metadata/XMP → `APPROVED_PUBLIC` / `REDACTED_VERIFIED` (`62/62` ảnh PDF kiểm tra độc lập đạt `VISUAL_PASS`, `piiHitsAfter: 0`).
+- [x] **`5` tệp PDF ảnh đã xác minh sạch bằng Apple Vision OCR tuần tự:** `it3190-mat-017`, `it3180-mat-070`, `it3180-mat-075`, `it3180-mat-079`, `it3120-mat-020` (`0` PII/URL/link/author) → `APPROVED_PUBLIC` / `CLEAN` (`raw_clean`).
+- [x] **`109` tệp baseline `CLEAN` PDF:** Đã deep-sweep PyMuPDF (`0` PII/URL/embedded/widgets/titled annots) → `APPROVED_PUBLIC` / `CLEAN` (`raw_clean`).
+- [x] **`1` tệp DOCX (`it3120-mat-013`, `G5`):** Chuyển PDF offline 1 trang UTF-8 NFC A4 (`Be Vietnam Pro`, `45,233 B`, `0821a29a`, `VISUAL_PASS`) → `APPROVED_PUBLIC` / `REDACTED_VERIFIED` (cấm stage `.docx`).
+- [x] **`1` `DUPLICATE_ALIAS` (`it3180-mat-069`, `G8`):** Giữ `DUPLICATE_ALIAS` → ánh xạ chuẩn về `it3180-mat-060` (`materials/it3180/it3180-mat-060-82021218.pdf`), không stage trùng lặp.
 
 ---
 
-## 5. Quyết định Hạ tầng Cloudflare & R2
+## 4. Checklist Nội dung phái sinh (`Option D1`) & Hình ảnh crop
 
-### 5.1 Cloudflare Credentials
-- [ ] Đã xác nhận trạng thái tài khoản Cloudflare mục tiêu (`CLOUDFLARE_ACCOUNT_ID`).
-- [ ] Đã tạo **scoped Account API Token** (`CLOUDFLARE_API_TOKEN`) với quyền tối thiểu (`Workers Scripts: Edit`, `Account Settings: Read`; thêm `Workers R2 Storage: Edit` nếu dùng R2; thêm `Zone/DNS` & `Cache Purge` nếu dùng custom domain).
-- [ ] Token chỉ được nạp qua biến môi trường shell / CI secrets (**KHÔNG** dán vào mã nguồn, `wrangler.jsonc`, chat hay log).
-
-### 5.2 Quyết định Cloudflare R2 & Điều kiện thẻ thanh toán
-> **Lưu ý quan trọng:** Cloudflare R2 miễn phí trong `10 GB-month` / `1M` Class A / `10M` Class B / `$0` egress *(cần kiểm tra lại live trên `developers.cloudflare.com` trước deploy)*, **nhưng BẮT BUỘC gắn thẻ tín dụng/ghi nợ trên tài khoản Cloudflare để kích hoạt**.
-
-- [ ] **Option A — Workers Static Assets + Cloudflare R2** *(đã gắn thẻ kích hoạt R2, cấu hình CORS `Range`/`206` cho PDF.js, gắn custom domain `materials.<domain>`, và chỉ upload tệp `APPROVED_PUBLIC`/`APPROVED_OPEN_LICENSE`)*
-- [ ] **Option B — Pure Workers Static Assets (Zero-Card Fallback)** *(chỉ deploy SPA + JSON subject packs + hình vẽ ML/UML tối ưu; không gắn thẻ R2; sinh viên tự nạp PDF cá nhân cục bộ qua IndexedDB)*
-- [ ] **Domain dự kiến:**
-  - App SPA URL: `______________________________` *(hoặc `*.workers.dev`)*
-  - R2 Materials URL *(nếu Option A)*: `______________________________`
+- [x] **Ngân hàng câu hỏi (`1,607` câu — `1,507 VERIFIED / 67 PROVISIONAL / 14 CONFLICTING / 19 UNVERIFIED`):** Chủ dự án chốt **Option `D1`** giữ nguyên (`it3180-q-m72v11-002` giữ nguyên văn; `6/6` câu hold-only đã xác minh `0` PII cá nhân).
+- [x] **Đề thi (`42` đề — `29 COMPLETE / 11 PARTIAL / 2 EXCERPT`):** Đã giữ nguyên, `0` nhiễm câu `GENERATED_PRACTICE`. *(Đã sửa typo `2 EMPTY` → `2 EXCERPT`.)*
+- [x] **Lý thuyết, Flashcards & Cheat Sheet:** `44` bài học (`118/118` self-check `VERIFIED`), `245` flashcards, `131` mục Cheat Sheet (`7` bảng), `3` shared contexts.
+- [x] **Kiểm tra trực quan `26/26` ảnh crop trên trang gắn cờ (+ `3` bonus):** **`29/29 VISUAL_CLEAN`** (`3/3` `it3180-mat-078` p.1–2, `23/23` `it3120-mat-035` p.2–6, 8, 10, plus `v11-seb-m72-p28-cls-abcde.png` & `2` ảnh unref `it3190-mat-016`) + kiểm tra overlap trên `17` PDF `NEEDS_MANUAL_REVIEW` ([FLAGGED-FIGURES-VISUAL-AUDIT.md](../evidence/FLAGGED-FIGURES-VISUAL-AUDIT.md)).
+- [x] **Chính sách bản quyền trung thực:** `distributionRights` giữ `UNKNOWN_REQUIRES_OWNER_CONFIRMATION` (`0/141` open license); `ownerAuthorization` ghi rõ `2026-12-09T20:00:00+07:00` trên mọi mục; raw dirs & `.sanitized-materials/` nằm ngoài Git.
 
 ---
 
-## 6. Quyết định GitHub Repository Visibility
+## 5. Checklist Đồng bộ & Tiền triển khai (Wave P3B → Wave P7–P8)
 
-Trạng thái kiểm kê hiện tại: `gh` CLI đã đăng nhập tài khoản **`StayCooI`**, **chưa** tạo remote repository và **chưa** push commit nào.
+- [x] `PiiStatusSchema` & `scripts/validate-content.mjs` bổ sung `'REDACTED_VERIFIED'` (Wave P3A, `#86`).
+- [x] `docs/content/PUBLICATION-MANIFEST.json` & `public/packs/{it3190,it3180,it3120}/materials.json` đồng bộ `141/141` (`139 APPROVED_PUBLIC` / `1 LOCAL_ONLY` / `1 DUPLICATE_ALIAS`).
+- [x] `node scripts/stage-static-materials.mjs --remediation-index .sanitized-materials/remediation-index.json --dry-run` → **PASS** (`eligible=139`, `234.57 MiB`, max `17.79 MiB`, `duplicateAliases=1`, `refused=1`, `errors=0`).
+- [x] `npm run validate:content` → **PASS** (`0` errors, `0` warnings, `0` broken source links).
+- [ ] **Wave P5 (Cloudflare auth):** Hoàn tất xác thực `wrangler` cho Worker **`exam-studio`** (Free Tier, Option B+).
+- [ ] **Wave P7 (Build, Stage `--execute --confirm-rights`, Hygiene & Deploy):**
+  - [ ] Cập nhật `tests/unit/swarm-b-content-regression.test.ts` test `(h)` phản ánh trạng thái đã được Chủ dự án duyệt (`139 APPROVED_PUBLIC / 1 LOCAL_ONLY / 1 DUPLICATE_ALIAS`).
+  - [ ] `VITE_MATERIALS_BASE_URL="/" VITE_ENABLE_LOCAL_MATERIALS=false npm run build`
+  - [ ] `node scripts/stage-static-materials.mjs --out-dir dist --remediation-index .sanitized-materials/remediation-index.json --clean --execute --confirm-rights`
+  - [ ] `node scripts/check-dist-hygiene.mjs --allow-approved-materials`
+  - [ ] Deploy live lên Worker `exam-studio` & chạy smoke test live (Wave P8).
 
-- [ ] **Không push lên GitHub lúc này** (chỉ giữ Git cục bộ + gói bàn giao `Exam-Studio-v1.0.0-Final-Review.zip`).
-- [ ] **`private` repository *(Khuyến nghị mặc định)*** — an toàn khi đang hoàn thiện duyệt bản quyền học liệu/câu hỏi trích xuất, vẫn bật được CI/backup mã nguồn.
-- [ ] **`public` repository** — chỉ chọn sau khi xác nhận:
-  - [ ] 3 thư mục PDF thô bị ignore hoàn toàn (`git ls-files "CNPM IT3180" "ML&DM IT3190" "PTTKHT IT3120"` trả về rỗng).
-  - [ ] Không có tệp `.env*`, token, email cá nhân hay danh sách MSSV trong lịch sử Git (`npm run validate:content` pass 0 lỗi PII/secret).
-  - [ ] Chủ dự án đồng ý công khai nội dung JSON subject packs & hình vẽ đã crop (`public/figures/`).
-
----
-
-## 7. Xác nhận Phê duyệt & Lệnh thực thi sau khi ký
-
-- **Người phê duyệt (Project Owner):** `______________________________`
-- **Ngày phê duyệt:** `____-__-__`
-- **Phương án deploy đã chọn:** `[ ] Option A (Workers + R2)` · `[ ] Option B (Pure Static Assets)` · `[ ] Hold`
-- **GitHub visibility:** `[ ] Local only` · `[ ] Private` · `[ ] Public`
-- **Ghi chú điều kiện / giới hạn:** `____________________________________________________________`
-
-### Lệnh thực thi mẫu sau khi ký duyệt *(chi tiết tại [CLOUDFLARE-DEPLOY.md](CLOUDFLARE-DEPLOY.md))*
-```bash
-# 1. Xem trước kế hoạch upload R2 (DRY-RUN an toàn — kiểm tra số lượng approved khớp ký duyệt)
-node scripts/upload-r2-materials.mjs --bucket exam-studio-materials
-
-# 2. Chỉ chạy upload thật khi đã có xác nhận quyền công bố
-node scripts/upload-r2-materials.mjs --bucket exam-studio-materials --execute --confirm-rights
-
-# 3. Validate & Dry-run deploy Workers Static Assets
-npm run validate:content && npm run build && npm run cf:deploy:dry-run
-
-# 4. Deploy live (chỉ sau khi chủ dự án cho phép)
-npx wrangler deploy
-```
+| Trường | Xác nhận của Chủ dự án |
+| --- | --- |
+| Người phê duyệt | **Product Owner** |
+| Thời điểm phê duyệt | **`2026-12-09T20:00:00+07:00`** |
+| Phạm vi phê duyệt | **Option B+ Free Tier (`exam-studio`) · `139` PDF (`G1–G6`: `114` `raw_clean` + `25` derivatives vòng `2b`) · `it3120-mat-019` `LOCAL_ONLY` · `it3180-mat-069` `DUPLICATE_ALIAS` · Derived `Option D1` unchanged** |

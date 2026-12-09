@@ -1646,5 +1646,90 @@
       "or-mapping"
     ],
     "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-02-007",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-02",
+    "topicId": "it3120-tp-feasibility-planning",
+    "kind": "FORMULA",
+    "front": "Trong ước lượng **UCP (Use Case Points)**, công thức tổng quát là gì và vì sao **tăng nhân sự bán thời gian** làm tăng thời gian phát triển?",
+    "back": "$$\\text{UCP} = (\\text{UAW} + \\text{UUCW}) \\times \\text{TCF} \\times \\text{EF}, \\qquad \\text{EF} = 1.4 - 0.03\\sum w_i r_i$$\nVì yếu tố *nhân sự bán thời gian* có **trọng số âm ($w_7 = -1$)**, tăng tỷ lệ bán thời gian làm **tăng $\\text{EF}$** (và tăng rủi ro đẩy $\\text{PH/UCP}$ từ $20 \\to 28$), khiến tổng giờ công/thời gian phát triển **tăng**.",
+    "hint": "Trái với kinh nghiệm, động lực làm việc và độ ổn định yêu cầu (đều giúp giảm nỗ lực).",
+    "sourceRef": {
+      "materialId": "it3120-mat-003",
+      "pdfPage": 13,
+      "evidenceType": "SLIDE",
+      "section": "l02: Dự đoán thời gian dự án (tham chiếu UCP)"
+    },
+    "tags": [
+      "ucp",
+      "planning",
+      "estimation"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3120-fc-05-011",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-05",
+    "topicId": "it3120-tp-oo-fundamentals",
+    "kind": "CONCEPT",
+    "front": "Khi **giản lược sơ đồ lớp** ở bước mô hình hóa lĩnh vực (phân tích cấu trúc), thành phần nào được ưu tiên giữ lại và phần nào có thể tạm lược bỏ?",
+    "back": "- **Ưu tiên giữ:** tên lớp, **tên thuộc tính có giá trị nghiệp vụ** và các quan hệ chính.\n- **Có thể tạm lược bỏ:** mã định danh kỹ thuật (`id`), kiểu dữ liệu chi tiết, tầm nhìn (`+`, `-`, `#`), getter/setter và phương thức tạo/hủy.",
+    "hint": "Pha phân tích tập trung vào *nghiệp vụ (What)*, chưa đi sâu chi tiết cài đặt.",
+    "sourceRef": {
+      "materialId": "it3120-mat-006",
+      "pdfPage": 8,
+      "evidenceType": "SLIDE",
+      "section": "l05: Biểu diễn lớp ở mức rút gọn"
+    },
+    "tags": [
+      "domain-model",
+      "class-diagram"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-06-013",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-06",
+    "topicId": "it3120-tp-interaction-diagrams",
+    "kind": "CONCEPT",
+    "front": "**Sơ đồ tuần tự mức hệ thống (SSD)** biểu diễn hệ thống như thế nào và gồm những đối tượng nào?",
+    "back": "Coi toàn bộ hệ thống như **một hộp đen** (1 đối tượng duy nhất **`:Hệ Thống`**) để ghi nhận các hoạt động/sự kiện hệ thống do tác nhân thực hiện.\nChỉ gồm **Tác nhân**, **`:Hệ Thống`** và **hệ thống ngoài hợp tác** — **KHÔNG** vẽ lớp UI, lớp miền hay bảng CSDL nội bộ.",
+    "hint": "SSD là bước trung gian giữa đặc tả ca sử dụng và Sequence Diagram chi tiết.",
+    "sourceRef": {
+      "materialId": "it3120-mat-007",
+      "pdfPage": 21,
+      "evidenceType": "SLIDE",
+      "section": "l06: Phân tích sự tương tác — Biểu đồ trình tự (System sequence diagram)"
+    },
+    "tags": [
+      "ssd",
+      "sequence-diagram"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3120-fc-10-011",
+    "subjectId": "it3120",
+    "chapterId": "it3120-ch-10",
+    "topicId": "it3120-tp-detailed-class-tiers",
+    "kind": "CONCEPT",
+    "front": "Vai trò chính của **tầng truy cập & quản lý dữ liệu (`DAM`)** đối với tầng lĩnh vực ứng dụng và CSDL là gì?",
+    "back": "1. **Nới lỏng phụ thuộc** (*low coupling*) giữa tầng lĩnh vực ứng dụng và cơ sở dữ liệu.\n2. Cho phép **thay đổi CSDL mà không phải sửa các lớp lĩnh vực**.\n*(Lưu ý: KHÔNG có tác dụng rút ngắn thời gian thực thi truy vấn nội tại của DBMS.)*",
+    "hint": "Tách biệt logic nghiệp vụ khỏi chi tiết lưu trữ.",
+    "sourceRef": {
+      "materialId": "it3120-mat-012",
+      "pdfPage": 21,
+      "evidenceType": "SLIDE",
+      "section": "l10: Thiết kế chi tiết 4 tầng (lưu trữ dữ liệu)"
+    },
+    "tags": [
+      "dam",
+      "layered-architecture"
+    ],
+    "difficulty": "FOUNDATION"
   }
 ]

@@ -59,3 +59,18 @@ export {
   type SourceLinkChipProps,
   type SourceLinkRouteState,
 } from './SourceLinkChip';
+export {
+  SourceTriggerButton,
+  type SourceTriggerButtonProps,
+} from './SourceTriggerButton';
+export {
+  InlineSourceViewer,
+  type InlineSourceViewerProps,
+} from './InlineSourceViewer';
+export {
+  SourceViewerSplitLayout,
+  useSourceViewer,
+  type SourceViewerController,
+  type SourceViewerSplitLayoutProps,
+  type UseSourceViewerOptions,
+} from './SourceViewerSplitLayout';

@@ -365,6 +365,12 @@
         "pdfPage": 13,
         "evidenceType": "SLIDE",
         "section": "ID3 algorithm"
+      },
+      {
+        "materialId": "it3190-mat-017",
+        "pdfPage": 29,
+        "originalQuestionNumber": "Câu 27 (repeat, dup p.30)",
+        "evidenceType": "EXAM_PAPER"
       }
     ],
     "relatedLessonIds": [
@@ -390,7 +396,7 @@
       "supervised-learning",
       "multi-exam"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   },
   {
@@ -498,6 +504,12 @@
         "pdfPage": 33,
         "evidenceType": "SLIDE",
         "section": "Observed vs latent variables"
+      },
+      {
+        "materialId": "it3190-mat-017",
+        "pdfPage": 19,
+        "originalQuestionNumber": "Câu 13 (repeat)",
+        "evidenceType": "EXAM_PAPER"
       }
     ],
     "relatedLessonIds": [
@@ -523,7 +535,7 @@
       "observed-variable",
       "multi-exam"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   },
   {
@@ -1028,74 +1040,63 @@
         "text": "Số lượng vector hỗ trợ độc lập với $m$"
       }
     ],
-    "correctOptionIds": [],
-    "verificationStatus": "CONFLICTING",
+    "correctOptionIds": [
+      "opt-a",
+      "opt-d",
+      "opt-e"
+    ],
+    "verificationStatus": "VERIFIED",
     "answerProvenance": {
-      "basis": "CONFLICTING_SOURCES",
-      "verifiedBy": "it3190-questions",
+      "basis": "TEXTBOOK_OR_MATH_PROOF",
+      "verifiedBy": "ml-verifier",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Đánh dấu CONFLICTING (không auto-grade): hai phương án 'phụ thuộc vào m' và 'độc lập với m' phủ định nhau, trong khi không có đáp án chính thức từ giảng viên. Hai câu 'không có SV' và 'sai toàn bộ tập học' chắc chắn SAI; còn giữa 'phụ thuộc m' và 'độc lập m' phụ thuộc cách hiểu hard-margin (thêm mẫu ngoài lề không đổi SV) vs soft-margin (số SV tỉ lệ thuận với m khi có nhiễu, bị chặn trên bởi m). Lặp lại ở CK 20221 p.20.",
+      "verificationNotes": "Thăng cấp CONFLICTING -> VERIFIED (['opt-a', 'opt-d', 'opt-e'] là 3 phát biểu SAI): xung đột nền v1.0 chỉ đến từ dấu tick tay CHƯA CHẤM ('Not yet answered') trong ảnh chụp sinh viên CK 20211 tr. 2 và CK 20221 tr. 20, không có nguồn học thuật nào khẳng định số SV độc lập với m. Chứng minh chặt chẽ (đồng thời kiểm chứng bằng bộ giải SMO đối ngẫu trong scripts/verify_math_it3190_v11.py::verify_ck211_010_svm_sv_properties): (1) Với bài toán 2 lớp (m_+, m_- >= 1, C > 0), không thể mọi alpha_i = 0 (KKT suy ra w*=0, xi_i*=0 và b* >= 1 đồng thời b* <= -1, mâu thuẫn), nên luôn có >= 2 SV (opt-a SAI). (2) Điểm khả thi (w=0, b=sign(m_+-m_-)) cho hàm mục tiêu 2C*min(m_+,m_-) <= Cm, trong khi đoán sai hoàn toàn m mẫu buộc mọi xi_i > 1 => J > Cm, mâu thuẫn tính tối ưu (opt-d SAI). (3) Trong soft-margin SVM, mọi điểm vi phạm/nằm trong lề đều có alpha_i = C > 0 (L11 tr. 34), tổng số SV luôn thỏa 2 <= |SV| <= m và tăng theo m khi dữ liệu chồng lấn/nhiễu (Steinwart 2003, JMLR 4:1071-1105; Bishop PRML §7.1-7.2); ngay cả ở hard-margin 2D phân biệt, m=2 cho 2 SV còn m=3 tam giác cân {(0,-1,+1),(0,1,+1),(2,0,-1)} cho 3 SV (alpha=[0.25,0.25,0.5]). Do đó 'độc lập với m' là SAI (opt-e SAI), còn opt-b và opt-c ĐÚNG.",
       "primarySource": {
         "materialId": "it3190-mat-005",
         "pdfPage": 34,
         "evidenceType": "SLIDE",
-        "section": "Sparsity of support vectors"
+        "section": "Sparsity & margin-interior support vectors",
+        "quote": "SV là tập con của tập r ví dụ huấn luyện (tr. 21); các ví dụ nằm trên lề có 0 < alpha_i < C và các ví dụ nằm trong khoảng lề có alpha_i = C (tr. 34)."
       },
-      "competingAnswers": [
-        {
-          "optionIds": [
-            "opt-a",
-            "opt-d",
-            "opt-e"
-          ],
-          "sourceLabel": "Phân tích toán học Soft-margin SVM & lý thuyết thống kê",
-          "materialId": "it3190-mat-005",
-          "pdfPage": 34,
-          "rationale": "Số SV luôn <= m và trên dữ liệu có nhiễu/chồng lấn (tỷ lệ lỗi Bayes > 0), số SV tăng tuyến tính theo m nên 'độc lập với m' là phát biểu SAI (cùng với 'không có SV' và 'sai tất cả tập học')."
-        },
-        {
-          "optionIds": [
-            "opt-a",
-            "opt-c",
-            "opt-d"
-          ],
-          "sourceLabel": "Dấu chọn bài làm sinh viên CK 20221 (tr. 20, chưa chấm)",
-          "materialId": "it3190-mat-017",
-          "pdfPage": 20,
-          "rationale": "Nhấn mạnh tính thưa của SVM: siêu phẳng chỉ phụ thuộc các mẫu biên (SV), thêm mẫu ngoài lề vào m không thay đổi số SV, nên đánh dấu 'phụ thuộc vào m' là SAI."
-        }
-      ]
+      "scriptVerified": true
     },
     "explanation": {
-      "summary": "Câu hỏi có hai phương án đối lập về việc số vector hỗ trợ có phụ thuộc kích thước tập học $m$ hay không; không chấm điểm tự động.",
-      "correctReasoning": "Phân tích đối chiếu: (1) Hai phát biểu *'Có thể không có vector hỗ trợ'* và *'Dự đoán sai toàn bộ tập huấn luyện'* đều chắc chắn **SAI** theo bài toán đối ngẫu `L11` tr. 20–21, 32–34. (2) Phát biểu *'Số lượng SV phụ thuộc $C$'* chắc chắn **ĐÚNG**. (3) Giữa *'phụ thuộc vào $m$'* và *'độc lập với $m$'*: nếu hiểu chặt chẽ theo lý thuyết học (Steinwart 2003 / soft-margin với dữ liệu nhiễu), số SV tăng theo $m$ nên *'độc lập với $m$'* là SAI; ngược lại một số ghi chú sinh viên (CK 20221 p.20) dựa vào tính thưa (sparsity) của hard-margin nên chọn *'phụ thuộc vào $m$'* là SAI.",
+      "summary": "Ba phát biểu **SAI** là: *'Có thể không có vector hỗ trợ'*, *'Dự đoán sai tất cả tập huấn luyện'*, và *'Số lượng vector hỗ trợ độc lập với $m$'*. Số SV luôn phụ thuộc cả hằng số phạt $C$ lẫn kích thước tập huấn luyện $m$.",
+      "correctReasoning": "Với bài toán phân lớp SVM tuyến tính 2 lớp không tầm thường ($m_+, m_- \\ge 1$, $C > 0$, theo `L11` tr. 21, 26, 32, 34): (1) Nếu mọi $\\alpha_i^* = 0$ thì theo KKT ta có $\\mathbf{w}^* = \\mathbf{0}$, $\\mu_i^* = C > 0 \\Rightarrow \\xi_i^* = 0$, kéo theo $b^* \\ge 1$ và $b^* \\le -1$ (vô lý); kết hợp $\\sum \\alpha_i^* y_i = 0$ suy ra luôn có ít nhất $1$ SV mỗi lớp ($|\\text{SV}| \\ge 2$). (2) Xét nghiệm khả thi tầm thường $\\mathbf{w}=\\mathbf{0}, b=+1$ (giả sử $m_+ \\ge m_-$) đạt hàm mục tiêu $J_0 = 2Cm_- \\le Cm$; nếu siêu phẳng đoán sai nghiêm ngặt mọi mẫu thì mọi $\\xi_i > 1 \\Rightarrow J > Cm \\ge J_0$, trái với tính tối ưu. (3) Số vector hỗ trợ thỏa $2 \\le |\\text{SV}| \\le m$, phụ thuộc $C$ (do ràng buộc hộp $0 \\le \\alpha_i \\le C$) và **phụ thuộc $m$**: theo `L11` tr. 34, mọi mẫu nằm trong khoảng lề/nhiễu đều có $\\alpha_i^* = C > 0$, nên khi $m$ tăng trên dữ liệu chồng lấn, $|\\text{SV}|$ tăng tuyến tính theo $m$ (Steinwart 2003; Bishop PRML §7.1–7.2); ngay cả với hard-margin 2D, tăng từ $m=2$ lên $m=3$ điểm đối xứng trên lề cũng làm $|\\text{SV}|$ tăng từ $2$ lên $3$.",
       "commonPitfalls": [
-        "Đọc sót từ khóa **SAI** trong câu hỏi chọn nhiều đáp án."
+        "Đọc sót từ khóa **SAI** trong câu hỏi chọn nhiều đáp án.",
+        "Nhầm tính **thưa (sparsity)** của SVM (bỏ bớt các điểm nằm hẳn *ngoài* lề có $\\alpha_i = 0$ không đổi siêu phẳng) với khẳng định sai rằng số lượng SV *độc lập* với kích thước tập học $m$ — đây là lỗi phổ biến trong một số bản ghi chú sinh viên chưa chấm (CK 20211 tr. 2, CK 20221 tr. 20).",
+        "Nhầm giữa 'độ phức tạp không phụ thuộc **số chiều đặc trưng** $d$' (nhờ kernel trick / cận tổng quát theo lề) với 'độc lập **số mẫu huấn luyện** $m$'."
       ],
-      "keyTakeaway": "SVM tuyến tính không tầm thường luôn có $\\ge 2$ vector hỗ trợ và số SV phụ thuộc vào $C$; quan hệ với $m$ phụ thuộc chế độ hard- vs soft-margin."
+      "keyTakeaway": "SVM tuyến tính 2 lớp ($C>0$) luôn có $|\\text{SV}| \\ge 2$, không thể đoán sai toàn bộ tập học, và số SV phụ thuộc cả $C$ lẫn kích thước tập học $m$.",
+      "calculationSteps": [
+        "Kiểm chứng KKT cho $|\\text{SV}| \\ge 2$: $\\mathbf{w}^* = \\sum_i \\alpha_i^* y_i \\mathbf{x}_i$, $\\sum_i \\alpha_i^* y_i = 0$, $\\alpha_i^* + \\mu_i^* = C$.",
+        "Chặn trên hàm mục tiêu tối ưu: $J(\\mathbf{w}^*, b^*, \\boldsymbol{\\xi}^*) \\le 2C\\min(m_+, m_-) \\le Cm$, bác bỏ khả năng mọi $\\xi_i > 1$.",
+        "Phản ví dụ sự phụ thuộc vào $m$ (SMO đối ngẫu): hard-margin 2D có $m=2 \\Rightarrow |\\text{SV}|=2$, thêm điểm thứ $3$ đối xứng $(0,1,+1)$ với $(0,-1,+1), (2,0,-1)$ cho $\\boldsymbol{\\alpha}^* = (0.25, 0.25, 0.5) \\Rightarrow |\\text{SV}|=3$; soft-margin chồng lấn với $C=1$ cho $m \\in \\{4, 10, 20\\} \\Rightarrow |\\text{SV}| = m$."
+      ]
     },
     "optionExplanations": {
-      "opt-a": "SAI (chắc chắn chọn): Với bài toán 2 lớp không tầm thường, $\\mathbf{w}^* = \\sum_i \\alpha_i y_i \\mathbf{x}_i \\ne \\mathbf{0}$ và $\\sum_i \\alpha_i y_i = 0$ nên luôn tồn tại ít nhất $1$ vector hỗ trợ dương và $1$ vector hỗ trợ âm (tối thiểu $2$ SV).",
-      "opt-b": "ĐÚNG (không chọn): Trong soft-margin SVM, $C$ nhỏ cho lề rộng hơn và thường nhiều điểm nằm trong/trên lề hơn (nhiều SV hơn); $C$ lớn giảm số điểm vi phạm lề.",
-      "opt-c": "Gây tranh cãi: Về mặt thống kê / soft-margin có nhiễu, số SV tăng theo $m$ (bị chặn trên bởi $m$, $O(m)$). Tuy nhiên theo góc nhìn hard-margin hình học (thêm điểm nằm ngoài lề không đổi SV), đáp án cộng đồng CK 20221 p.20 lại đánh dấu câu này là SAI.",
-      "opt-d": "SAI (chắc chắn chọn): Không thể phân loại sai 100% tập học (với 2 lớp, nếu mọi mẫu bị sai thì đảo dấu siêu phẳng hoặc đặt $\\mathbf{w}=\\mathbf{0}$ chọn lớp đa số luôn cho lỗi nhỏ hơn hoặc bằng $50\\%$).",
-      "opt-e": "Gây tranh cãi: Trực tiếp phủ định phát biểu *'phụ thuộc vào $m$'*. Trong soft-margin có nhiễu/chồng lấn, số SV phụ thuộc vào $m$ (nên câu này SAI); trong tài liệu cộng đồng CK 20221 p.20, sinh viên không chọn câu này."
+      "opt-a": "SAI (chọn): Với bài toán 2 lớp không tầm thường ($m_+, m_- \\ge 1, C > 0$), điều kiện KKT bác bỏ trường hợp mọi $\\alpha_i^* = 0$ và ràng buộc $\\sum \\alpha_i^* y_i = 0$ buộc tồn tại ít nhất $1$ vector hỗ trợ dương và $1$ vector hỗ trợ âm ($|\\text{SV}| \\ge 2$).",
+      "opt-b": "ĐÚNG (không chọn): Trong soft-margin SVM (`L11` tr. 26, 32, 34), hằng số phạt $C$ quyết định ràng buộc $0 \\le \\alpha_i \\le C$ và độ rộng lề; thay đổi $C$ trực tiếp làm thay đổi số điểm nằm trên/trong lề (tức số SV).",
+      "opt-c": "ĐÚNG (không chọn): Tập SV là tập con của $m$ mẫu học ($2 \\le |\\text{SV}| \\le m$, `L11` tr. 21). Trong soft-margin có nhiễu/chồng lấn, mọi mẫu nằm trong lề đều có $\\alpha_i^* = C > 0$ (`L11` tr. 34) nên $|\\text{SV}|$ tăng theo $m$ (Bishop PRML §7.1–7.2; Steinwart 2003).",
+      "opt-d": "SAI (chọn): Phương án tầm thường $\\mathbf{w} = \\mathbf{0}, b = +1$ (nếu $m_+ \\ge m_-$) luôn cho hàm mục tiêu $J_0 = 2Cm_- \\le Cm$. Nếu dự đoán sai nghiêm ngặt tất cả $m$ mẫu thì mọi $\\xi_i > 1 \\Rightarrow J > Cm \\ge J_0$, mâu thuẫn tính tối ưu.",
+      "opt-e": "SAI (chọn): Trực tiếp phủ định tính phụ thuộc vào $m$. Dù lời giải SVM thưa (các điểm xa ngoài lề có $\\alpha_i = 0$), số lượng SV vẫn thay đổi theo kích thước tập học $m$ (bị chặn trên bởi $m$ và tăng tuyến tính $\\Theta(m)$ khi hai lớp chồng lấn)."
     },
     "hints": [
       {
         "level": 1,
-        "title": "Tìm hai câu chắc chắn sai trước",
-        "content": "Kiểm tra công thức $\\mathbf{w}^* = \\sum_i \\alpha_i y_i \\mathbf{x}_i$ và điều kiện $\\sum_i \\alpha_i y_i = 0$: có thể mọi $\\alpha_i = 0$ không?"
+        "title": "Ôn điều kiện KKT của SVM đối ngẫu",
+        "content": "Xem `L11` tr. 21, 32–34: $\\mathbf{w}^* = \\sum_i \\alpha_i^* y_i \\mathbf{x}_i$, $\\sum_i \\alpha_i^* y_i = 0$ và $0 \\le \\alpha_i^* \\le C$."
       },
       {
         "level": 2,
-        "title": "Kiểm tra vai trò của C",
-        "content": "Trong soft-margin SVM, $0 \\le \\alpha_i \\le C$ ảnh hưởng thế nào đến độ rộng lề và số điểm nằm trong lề?"
+        "title": "Kiểm tra biên cực đoan của lỗi và số SV",
+        "content": "Thử giả sử mọi $\\alpha_i^* = 0$, hoặc so sánh nghiệm đoán sai toàn bộ tập học với nghiệm hằng $\\mathbf{w} = \\mathbf{0}, b = \\pm 1$."
       },
       {
         "level": 3,
-        "title": "So sánh cặp mệnh đề đối lập",
-        "content": "Chú ý hai phát biểu về $m$ mâu thuẫn nhau — thử xét trường hợp dữ liệu nhiễu chồng lấn (soft-margin) khi tăng gấp đôi $m$."
+        "title": "Phân biệt tính thưa (sparsity) với độc lập hoàn toàn",
+        "content": "Trong cặp mệnh đề đối lập về $m$, hãy xét soft-margin SVM khi hai lớp có nhiễu chồng lấn và nhân đôi kích thước tập học $m$: số điểm có $\\xi_i > 0$ ($\\alpha_i^* = C$) thay đổi thế nào?"
       }
     ],
     "difficulty": "ADVANCED",
@@ -1118,6 +1119,24 @@
         "pdfPage": 34,
         "evidenceType": "SLIDE",
         "section": "Sparsity of support vectors"
+      },
+      {
+        "materialId": "it3190-mat-005",
+        "pdfPage": 21,
+        "evidenceType": "SLIDE",
+        "section": "Support vectors subset of r training instances"
+      },
+      {
+        "materialId": "it3190-mat-005",
+        "pdfPage": 26,
+        "evidenceType": "SLIDE",
+        "section": "Soft-margin penalty parameter C"
+      },
+      {
+        "materialId": "it3190-mat-005",
+        "pdfPage": 32,
+        "evidenceType": "SLIDE",
+        "section": "Dual problem box constraint 0 <= alpha_i <= C"
       }
     ],
     "relatedLessonIds": [
@@ -1140,8 +1159,8 @@
       "conflicting",
       "multi-exam"
     ],
-    "contentVersion": "1.0.0",
-    "answerContractVersion": 1
+    "contentVersion": "1.1.0",
+    "answerContractVersion": 2
   },
   {
     "id": "it3190-q-ck211-011",
@@ -1316,9 +1335,9 @@
     "verificationStatus": "PROVISIONAL",
     "answerProvenance": {
       "basis": "INDEPENDENT_SOLVE",
-      "verifiedBy": "it3190-questions",
+      "verifiedBy": "ml-verifier",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Đánh dấu PROVISIONAL vì slide `L3` tr. 9–11 chỉ ký hiệu không gian hàm $H$ và vector tham số $w$, không ghi nguyên văn câu khẳng định về quan hệ giao nhau. Tuy nhiên đối chiếu bản tiếng Anh gốc IT3191E 20222 Q18 (`#4193c1`: 'It is inappropriate to say that they are overlapping or disjoint') và dấu X trên 'Chúng là một' ở CK 20212 Q9 xác nhận mạnh phương án này. Lặp lại 4 học kỳ (20211 Q12, 20212 Q9, 20222 Q18, 20242 Q35).",
+      "verificationNotes": "Giữ trung thực PROVISIONAL (['opt-d']): kiểm tra lại slide L3 (`it3190-mat-008`) tr. 5, 9–11 chỉ ký hiệu không gian hàm H và viết việc học hàm f tương đương học vector tham số w, KHÔNG có câu nguyên văn bàn về quan hệ 'giao nhau' hay 'không giao nhau'. Bản tiếng Anh gốc IT3191E CK 20222 Q18 (`it3190-mat-018` tr. 6, `#4193c1`) dùng câu diễn đạt rất đặc trưng 'It is inappropriate to say that they are overlapping or disjoint' (ủng hộ mạnh opt-d thay vì 'Chúng là một' hay 'Chúng có thể giao nhau'), tuy nhiên dưới góc nhìn lý thuyết tập hợp thuần túy hai tập khác kiểu đối tượng (hàm số vs bộ số thực) cũng có thể bị tranh luận là rời nhau (disjoint, opt-b). Cần đáp án chính thức của giảng viên để chốt VERIFIED.",
       "primarySource": {
         "materialId": "it3190-mat-008",
         "pdfPage": 11,
@@ -1330,31 +1349,32 @@
       "summary": "$F$ (không gian hàm) và $W$ (không gian tham số) là hai loại đối tượng khác nhau (tuy tương ứng 1-1), nên không thích hợp để nói chúng giao nhau hay không giao nhau.",
       "correctReasoning": "Mỗi vector $\\mathbf{w} \\in W = \\mathbb{R}^{n+1}$ xác định duy nhất một hàm tuyến tính $f(\\cdot;\\mathbf{w}) \\in F$ (song ánh/đẳng cấu), giúp chuyển bài toán tìm hàm $f^* \\in F$ thành bài toán tìm vector $\\mathbf{w}^* \\in W$ (`L3` tr. 11). Tuy nhiên về bản chất tập hợp, một bên là hàm số và một bên là vector tham số — khác kiểu đối tượng nên câu trả lời phù hợp nhất là không thể nói chúng giao nhau hay không giao nhau.",
       "commonPitfalls": [
-        "Nhầm chọn 'Chúng là một' vì thấy công thức OLS viết tương đương $\\arg\\min_{f\\in H} \\iff \\arg\\min_{\\mathbf{w}}$."
+        "Nhầm chọn *'Chúng là một'* vì thấy công thức OLS viết dấu tương đương $\\arg\\min_{f \\in H} \\iff \\arg\\min_{\\mathbf{w}}$ (`L3` tr. 11) — đẳng cấu 1-1 không đồng nghĩa đồng nhất về tập hợp.",
+        "Dưới lý thuyết tập hợp hình thức, hai tập chứa phần tử khác kiểu có giao rỗng; tuy nhiên cần chú ý cách diễn đạt gốc tiếng Anh của đề thi HUST (*'It is inappropriate to say that they are overlapping or disjoint'*)."
       ],
       "keyTakeaway": "Bài toán học tìm hàm $f^* \\in F$ được tham số hóa thành tìm vector $\\mathbf{w}^* \\in W$, nhưng $F$ và $W$ khác bản chất đối tượng."
     },
     "optionExplanations": {
       "opt-a": "Sai: Một tập gồm các ánh xạ $\\mathbb{R}^n \\to \\mathbb{R}$, tập kia gồm các vector số thực trong $\\mathbb{R}^{n+1}$ — khác loại đối tượng nên không xét giao nhau như hai tập con cùng không gian.",
-      "opt-b": "Chưa chuẩn theo ngữ cảnh câu hỏi gốc (bản tiếng Anh IT3191E 20222 diễn đạt đáp án chuẩn là *'It is inappropriate to say that they are overlapping or disjoint'*).",
-      "opt-c": "Sai: Tuy có song ánh $\\mathbf{w} \\mapsto f(\\cdot; \\mathbf{w})$ (đẳng cấu không gian vector), không gian hàm $F$ và không gian tham số $W = \\mathbb{R}^{n+1}$ không phải là cùng một tập hợp. (Trong CK 20212 Q9, sinh viên chọn đáp án này và bị đánh dấu X).",
+      "opt-b": "Cần lưu ý: Xét thuần túy theo lý thuyết tập hợp hình thức, hai tập khác kiểu đối tượng có giao rỗng (rời nhau); nhưng theo ngữ cảnh bản tiếng Anh gốc IT3191E 20222 (`#4193c1`), giảng viên đưa phương án chuyên biệt hơn là *'It is inappropriate to say that they are overlapping or disjoint'*.",
+      "opt-c": "Sai: Tuy có song ánh $\\mathbf{w} \\mapsto f(\\cdot; \\mathbf{w})$ (đẳng cấu không gian vector), không gian hàm $F$ và không gian tham số $W = \\mathbb{R}^{n+1}$ là hai loại đối tượng khác nhau, không phải cùng một tập hợp.",
       "opt-d": "Hợp lý nhất (tạm tính): $F$ là tập các hàm số còn $W = \\mathbb{R}^{n+1}$ là tập các bộ tham số số thực; bản tiếng Anh IT3191E CK 20222 (`#4193c1`) viết rõ *'It is inappropriate to say that they are overlapping or disjoint'*."
     },
     "hints": [
       {
         "level": 1,
-        "title": "Phân biệt kiểu phần tử",
-        "content": "Một phần tử của $F$ là gì (hàm số hay vector)? Một phần tử của $W$ là gì?"
+        "title": "Xác định kiểu phần tử của mỗi tập",
+        "content": "Trong hồi quy tuyến tính (`L3` tr. 5, 9–11), một phần tử của $F$ thuộc loại đối tượng nào, còn một phần tử của $W$ thuộc loại đối tượng nào?"
       },
       {
         "level": 2,
-        "title": "Song ánh ≠ đồng nhất",
-        "content": "Hai tập có tương ứng 1-1 (mỗi $\\mathbf{w}$ ứng với 1 hàm $f_{\\mathbf{w}}$) có đồng nghĩa chúng là một tập duy nhất không?"
+        "title": "Phân biệt tương ứng 1-1 với đồng nhất",
+        "content": "Mỗi vector $\\mathbf{w} \\in \\mathbb{R}^{n+1}$ xác định duy nhất một hàm $f_{\\mathbf{w}} \\in F$, nhưng tương ứng song ánh có biến hàm số thành bộ số thực không?"
       },
       {
         "level": 3,
-        "title": "So sánh hai đối tượng khác kiểu",
-        "content": "Có hợp lý không khi hỏi một tập hợp các *hàm số* và một tập hợp các *bộ số thực* có 'giao nhau' hay không?"
+        "title": "Đánh giá tính hợp lệ của phép xét giao nhau",
+        "content": "Khi hai tập chứa hai kiểu thực thể khác bản chất (ánh xạ $\\mathbb{R}^n \\to \\mathbb{R}$ vs vector trong $\\mathbb{R}^{n+1}$), việc khẳng định chúng giao nhau hay không giao nhau có thích hợp trong ngữ cảnh câu hỏi gốc không?"
       }
     ],
     "difficulty": "ADVANCED",
@@ -1419,7 +1439,7 @@
       "parameter-space",
       "multi-exam"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   },
   {
@@ -1711,48 +1731,49 @@
       "opt-c",
       "opt-d"
     ],
-    "verificationStatus": "PROVISIONAL",
+    "verificationStatus": "VERIFIED",
     "answerProvenance": {
-      "basis": "INDEPENDENT_SOLVE",
-      "verifiedBy": "it3190-questions",
+      "basis": "TEXTBOOK_OR_MATH_PROOF",
+      "verifiedBy": "ml-verifier",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Đánh dấu PROVISIONAL: chắc chắn loại phương án 'thêm nhiều tầng ẩn' và chọn 'thêm dữ liệu' (`L1` tr. 33) + 'điều chỉnh learning rate & regularization' (`L1` tr. 36, `L10` tr. 63); phương án 'ensemble lấy trung bình nhiều lần khởi tạo' hoàn toàn hợp lý về mặt lý thuyết MLP giảm phương sai/cực tiểu cục bộ nhưng không ghi nguyên văn trong slide `L10`.",
+      "verificationNotes": "Thăng cấp PROVISIONAL -> VERIFIED (['opt-b', 'opt-c', 'opt-d']): cả 4 phương án đều rõ ràng, không mâu thuẫn. Triệu chứng lỗi train giảm về cực tiểu cục bộ nhưng lỗi dữ liệu mới cao bất thường là overfitting (kèm kẹt điểm cực tiểu cục bộ kém tổng quát, L1 tr. 33–34). (opt-a) SAI: thêm tầng ẩn trên cùng tập dữ liệu làm tăng độ phức tạp mô hình và làm overfitting nặng hơn. (opt-b) ĐÚNG: L1 tr. 33 nêu trực tiếp thiếu dữ liệu huấn luyện là nguyên nhân gây overfitting (và L10 tr. 68 nhấn mạnh ANN cần lượng lớn nhãn). (opt-c) ĐÚNG: L10 tr. 62 chỉ ra hội tụ phụ thuộc khởi tạo trọng số ngẫu nhiên; cả hai giáo trình tham khảo chính thức tại L0 tr. 10 — Mitchell (1997, §4.6.5, tr. 106) và Goodfellow, Bengio & Courville (2016, §7.11, tr. 253) — đều khuyến nghị huấn luyện nhiều mạng với các khởi tạo ngẫu nhiên khác nhau và lấy trung bình dự đoán (ensemble/model averaging) để vượt qua cực tiểu cục bộ xấu và giảm phương sai/lỗi kiểm thử. (opt-d) ĐÚNG: L10 tr. 63 nêu learning rate ảnh hưởng trực tiếp tới điểm hội tụ của BP và L1 tr. 36 nêu regularization hạn chế không gian hàm để chống overfitting.",
       "primarySource": {
         "materialId": "it3190-mat-004",
-        "pdfPage": 63,
+        "pdfPage": 62,
         "evidenceType": "SLIDE",
-        "section": "BP learning rate"
+        "section": "BP weight initialization & learning rate (tr. 62–63)"
       }
     },
     "explanation": {
       "summary": "Hiện tượng là **overfitting** (kèm hội tụ cực tiểu cục bộ xấu); cả 3 giải pháp thu thập thêm dữ liệu, ensemble nhiều khởi tạo, và tinh chỉnh learning rate + regularization đều giúp cải thiện.",
-      "correctReasoning": "Khi lỗi huấn luyện giảm nhỏ nhưng lỗi trên dữ liệu mới cao bất thường, mô hình đã bị quá khớp (hoặc kẹt ở cực tiểu cục bộ kém tổng quát). Do đó ta cần *giảm* độ phức tạp hiệu dụng / giảm phương sai (regularization, ensemble nhiều khởi tạo) hoặc *tăng* dữ liệu huấn luyện — tuyệt đối không tăng thêm tầng ẩn trên cùng tập dữ liệu cũ.",
+      "correctReasoning": "Khi lỗi huấn luyện giảm nhỏ về cực tiểu cục bộ nhưng lỗi trên dữ liệu mới cao bất thường, mạng MLP đang gặp **overfitting** (và có thể kẹt ở cực tiểu cục bộ tổng quát hóa kém, `L1` tr. 33–34). Do đó cả ba biện pháp chuẩn đều hợp lý: (1) tăng kích thước tập huấn luyện (`L1` tr. 33, `L10` tr. 68); (2) khởi tạo ngẫu nhiên khác nhau, huấn luyện nhiều mạng và lấy trung bình dự đoán (*ensemble / model averaging*) để xử lý sự phụ thuộc cực tiểu cục bộ và giảm phương sai (`L10` tr. 62; Mitchell 1997 §4.6.5; Goodfellow et al. 2016 §7.11 — tài liệu tham khảo `L0` tr. 10); (3) thử nhiều tốc độ học $\\eta$ (`L10` tr. 63) kết hợp thêm điều chuẩn (*regularization*, `L1` tr. 36). Ngược lại, giữ nguyên dữ liệu cũ mà tăng thêm tầng ẩn làm tăng dung lượng mô hình và khiến overfitting nghiêm trọng hơn.",
       "commonPitfalls": [
-        "Bỏ sót phương án lấy trung bình nhiều mạng (ensemble) — đây là cách chuẩn giảm variance và khắc phục cực tiểu cục bộ."
+        "Bỏ sót phương án huấn luyện lại với nhiều khởi tạo và lấy trung bình dự đoán (ensemble) — đề bài chủ đích nhắc cụm *'hội tụ tới một cực tiểu cục bộ'* để kiểm tra đúng kỹ thuật này (Mitchell 1997 §4.6.5; Goodfellow et al. 2016 §7.11).",
+        "Nhầm lỗi test cao do overfitting với underfitting nên chọn thêm tầng ẩn."
       ],
       "keyTakeaway": "Chống overfitting ở MLP: thêm dữ liệu, thêm regularization, tinh chỉnh learning rate, và/hoặc ensemble nhiều lần khởi tạo."
     },
     "optionExplanations": {
       "opt-a": "Sai: Lỗi train thấp nhưng lỗi test cao là dấu hiệu quá khớp (overfitting); thêm tầng ẩn làm tăng độ phức tạp mô hình và làm overfitting nghiêm trọng hơn.",
       "opt-b": "Đúng: Thiếu dữ liệu huấn luyện là nguyên nhân kinh điển gây overfitting (`L1` tr. 33); tăng dữ liệu giúp cải thiện khả năng tổng quát hóa.",
-      "opt-c": "Đúng: Vì mạng hội tụ vào cực tiểu cục bộ phụ thuộc khởi tạo (`L10` tr. 62), huấn luyện lại với nhiều khởi tạo và lấy trung bình dự đoán (ensemble) giúp giảm phương sai và cải thiện lỗi kiểm thử.",
+      "opt-c": "Đúng: Do hàm lỗi MLP không lồi và điểm hội tụ phụ thuộc khởi tạo trọng số ngẫu nhiên (`L10` tr. 62), huấn luyện nhiều mạng từ các khởi tạo khác nhau rồi lấy trung bình dự đoán giúp tránh phụ thuộc vào một cực tiểu cục bộ xấu và giảm phương sai kiểm thử (Mitchell 1997 §4.6.5; Goodfellow et al. 2016 §7.11).",
       "opt-d": "Đúng: Tốc độ học ảnh hưởng trực tiếp tới điểm hội tụ của BP (`L10` tr. 63), còn regularization hạn chế không gian hàm để giảm overfitting (`L1` tr. 36)."
     },
     "hints": [
       {
         "level": 1,
-        "title": "Chẩn đoán triệu chứng",
-        "content": "Train error thấp nhưng test error cao bất thường là hiện tượng gì?"
+        "title": "Chẩn đoán hiện tượng từ 2 tín hiệu",
+        "content": "Lỗi huấn luyện giảm nhỏ nhưng lỗi trên dữ liệu mới cao bất thường — đó là hiện tượng nào trong `L1` tr. 33–34?"
       },
       {
         "level": 2,
-        "title": "Loại phương án phản tác dụng",
-        "content": "Thêm nhiều tầng ẩn làm tăng hay giảm độ phức tạp mô hình?"
+        "title": "Loại tác động làm tăng dung lượng mô hình",
+        "content": "Khi mạng đang quá khớp trên tập dữ liệu cố định, việc thêm nhiều tầng ẩn sẽ cải thiện hay làm nặng thêm vấn đề?"
       },
       {
         "level": 3,
-        "title": "Xử lý đồng thời cực tiểu cục bộ & overfitting",
-        "content": "Cân nhắc: thêm dữ liệu, regularization + learning rate, và khởi tạo lại/lấy trung bình nhiều mạng."
+        "title": "Đối phó đồng thời overfitting và cực tiểu cục bộ",
+        "content": "Đánh giá từng hướng còn lại theo 3 trục: bổ sung dữ liệu, tối ưu tốc độ học + điều chuẩn, và giảm phương sai do khởi tạo ngẫu nhiên bằng trung bình nhiều mạng."
       }
     ],
     "difficulty": "STANDARD",
@@ -1775,6 +1796,30 @@
         "pdfPage": 63,
         "evidenceType": "SLIDE",
         "section": "BP learning rate"
+      },
+      {
+        "materialId": "it3190-mat-001",
+        "pdfPage": 10,
+        "evidenceType": "SLIDE",
+        "section": "Course textbooks: Mitchell (1997) & Goodfellow et al. (2016)"
+      },
+      {
+        "materialId": "it3190-mat-002",
+        "pdfPage": 36,
+        "evidenceType": "SLIDE",
+        "section": "Overfitting: Regularization"
+      },
+      {
+        "materialId": "it3190-mat-004",
+        "pdfPage": 62,
+        "evidenceType": "SLIDE",
+        "section": "BP weight initialization"
+      },
+      {
+        "materialId": "it3190-mat-004",
+        "pdfPage": 68,
+        "evidenceType": "SLIDE",
+        "section": "ANN requires large labeled dataset"
       }
     ],
     "relatedLessonIds": [
@@ -1793,8 +1838,8 @@
       "regularization",
       "ensemble"
     ],
-    "contentVersion": "1.0.0",
-    "answerContractVersion": 1
+    "contentVersion": "1.1.0",
+    "answerContractVersion": 2
   },
   {
     "id": "it3190-q-ck211-016",
@@ -2106,9 +2151,9 @@
       "correctReasoning": "Mẹo tính nhanh: tập có đúng $8$ mẫu ($4$ mẫu $c_1$, $4$ mẫu $c_2$) và đề hỏi $k = 7$, nên chỉ cần tìm **1 điểm xa $(1,1)$ nhất** rồi loại nó đi! Điểm xa nhất là $(2,3)$ có $d^2 = (2-1)^2 + (3-1)^2 = 5$ mang nhãn $c_1$, suy ra $7$ điểm còn lại gồm $3$ nhãn $c_1$ và $4$ nhãn $c_2$.",
       "calculationSteps": [
         "Tính $d^2(\\mathbf{x}, (1,1)) = (x_1 - 1)^2 + (x_2 - 1)^2$ cho cả $8$ mẫu:",
-        "$(0,1): d^2 = 1\\ (c_1)$;\\quad $(1,0): d^2 = 1\\ (c_1)$;\\quad $(1,2): d^2 = 1\\ (c_1)$.",
-        "$(0,2): d^2 = 2\\ (c_2)$;\\quad $(2,2): d^2 = 2\\ (c_2)$.",
-        "$(-1,1): d^2 = 4\\ (c_2)$;\\quad $(1,-1): d^2 = 4\\ (c_2)$.",
+        "$(0,1): d^2 = 1\\ (c_1)$; $(1,0): d^2 = 1\\ (c_1)$; $(1,2): d^2 = 1\\ (c_1)$.",
+        "$(0,2): d^2 = 2\\ (c_2)$; $(2,2): d^2 = 2\\ (c_2)$.",
+        "$(-1,1): d^2 = 4\\ (c_2)$; $(1,-1): d^2 = 4\\ (c_2)$.",
         "$(2,3): d^2 = 1^2 + 2^2 = 5\\ (c_1)$ — **xa nhất** ($d_8 = \\sqrt{5} > d_7 = 2$, không hòa).",
         "Lấy $7$ điểm gần nhất: $c_1$ có $3$ phiếu, $c_2$ có $4$ phiếu $\\Rightarrow \\hat{y} = c_2$."
       ],
@@ -2125,18 +2170,18 @@
     "hints": [
       {
         "level": 1,
-        "title": "Mẹo đếm phần bù",
-        "content": "Tập có tổng cộng $8$ mẫu, đề hỏi $k = 7$ láng giềng gần nhất $\\Rightarrow$ chỉ cần loại đúng $1$ điểm xa nhất!"
+        "title": "Áp dụng mẹo phần bù với k = N - 1",
+        "content": "Tập huấn luyện có $N = 8$ mẫu và đề yêu cầu $k = 7$ láng giềng gần nhất — thay vì xếp hạng tất cả, chỉ cần tìm đúng $1$ điểm xa $(1, 1)$ nhất để loại bỏ."
       },
       {
         "level": 2,
-        "title": "Tính bình phương khoảng cách",
-        "content": "Tính $d^2 = (x_1 - 1)^2 + (x_2 - 1)^2$ cho 3 điểm có vẻ xa $(1,1)$ nhất: $(-1,1)$, $(1,-1)$ và $(2,3)$."
+        "title": "So sánh bình phương khoảng cách Euclid",
+        "content": "Để khỏi lấy căn bậc hai, tính $d^2 = (x_1 - 1)^2 + (x_2 - 1)^2$ cho các điểm nằm ở rìa xa $(1, 1)$ nhất như $(-1, 1)$, $(1, -1)$ và $(2, 3)$."
       },
       {
         "level": 3,
-        "title": "Đếm nhãn còn lại",
-        "content": "Ban đầu có $4$ mẫu $c_1$ và $4$ mẫu $c_2$. Loại bỏ điểm $(2,3)$ ($d^2=5$, nhãn $c_1$) thì lớp nào chiếm đa số $4/7$?"
+        "title": "Đếm lại số phiếu của 7 điểm còn lại",
+        "content": "Đếm tổng số mẫu $c_1$ và $c_2$ trong toàn bảng ban đầu, sau đó trừ $1$ khỏi lớp của điểm có $d^2$ lớn nhất để xác định lớp thắng đa số."
       }
     ],
     "difficulty": "STANDARD",
@@ -2209,7 +2254,7 @@
       "hand-calculation",
       "multi-exam"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1,
     "sharedContextId": "it3190-ctx-knn-8rows"
   },
@@ -2410,8 +2455,8 @@
       },
       {
         "level": 3,
-        "title": "Kiểm tra hai câu đối lập",
-        "content": "Chú ý hai câu đầu và ba về 'tri thức (siêu) tham số' trái ngược nhau; một trong hai chắc chắn SAI."
+        "title": "Kiểm tra cặp phát biểu trái ngược",
+        "content": "Trong các lựa chọn có một cặp mâu thuẫn nhau trực tiếp về việc MAP có *'cần biết tri thức về các (siêu) tham số'* hay không; một trong hai chắc chắn SAI."
       }
     ],
     "difficulty": "STANDARD",
@@ -2463,7 +2508,7 @@
       "point-estimation",
       "multi-exam"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   },
   {
@@ -2996,23 +3041,28 @@
       "opt-a",
       "opt-d"
     ],
-    "verificationStatus": "PROVISIONAL",
+    "verificationStatus": "VERIFIED",
     "answerProvenance": {
-      "basis": "INDEPENDENT_SOLVE",
-      "verifiedBy": "it3190-questions",
+      "basis": "LECTURER_SLIDE_PROOF",
+      "verifiedBy": "ml-verifier",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Đánh dấu PROVISIONAL: chắc chắn đúng ý 'học một mô hình từ tập huấn luyện' (`L9` tr. 37–38) và ý 'suy diễn/phán đoán cho một quan sát' (`L9` tr. 35 đặt giả thuyết $h$ là tham số hoặc biến ẩn; khớp với CK 20242 `#eb37f3` là checkbox nhiều lựa chọn). Tuy nhiên cần lưu ý cách dịch 'ước lượng khả năng cực đại của một mô hình' đôi khi gây phân vân ở nguồn sinh viên. Lặp lại ở IT3191E CK 20222 Q25 (`#fc7a08`) và CK 20242 Q20 (`#eb37f3`).",
+      "verificationNotes": "Thăng cấp PROVISIONAL -> VERIFIED (['opt-a', 'opt-d']): khớp trực tiếp slide L9 (`it3190-mat-013`) tr. 33, 35, 37–38 VÀ song song nguyên văn với câu anh em đã VERIFIED về MAP trong cùng ngân hàng đề (`it3190-q-ck211-020`). Slide L9 tr. 33 nêu 2 bài toán chính của mô hình xác suất là Suy diễn (inference cho một quan sát x_i) và Học/ước lượng (từ tập dữ liệu); tr. 35 định nghĩa MLE cho giả thuyết h gồm cả tham số chưa biết lẫn biến ẩn (tối đa hóa likelihood của *dữ liệu* P(D|h), không phải 'ước lượng khả năng cực đại của một mô hình' — bẫy chơi chữ ở opt-b); tr. 37–38 minh họa học tham số Gaussian (mu, sigma) bằng MLE. Bản tiếng Anh gốc `mat-018` tr. 8 (`#fc7a08`) cho thấy rõ opt-b ('estimate the maximum likelihood of a model'), opt-c ('infer the correctness of a given model' = model assessment) và opt-e ('explore the knowledge in a learned model') đều là phương án nhiễu.",
       "primarySource": {
         "materialId": "it3190-mat-013",
-        "pdfPage": 37,
+        "pdfPage": 35,
         "evidenceType": "SLIDE",
-        "section": "MLE Gaussian learning"
+        "section": "Một số cách suy diễn — Maximum Likelihood Estimation",
+        "quote": "Giả thuyết h: tham số chưa biết, biến ẩn,... MLE: h* = argmax_{h in H} P(D|h) — tối đa hóa khả năng xảy ra của dữ liệu."
       }
     },
     "explanation": {
       "summary": "MLE dùng để học bộ tham số của mô hình từ tập huấn luyện và có thể dùng cho suy diễn/phán đoán biến ẩn hoặc nhãn của quan sát mới.",
-      "correctReasoning": "Theo slide `L9` tr. 35: $h^*_{\\text{MLE}} = \\arg\\max_{h \\in H} P(D|h)$, với giả thuyết $h$ đại diện cho tham số chưa biết (bài toán học mô hình, ví dụ ước lượng $\\mu, \\sigma$ của Gaussian ở tr. 37) hoặc biến ẩn/nhãn lớp (bài toán suy diễn/phán đoán, ví dụ chọn lớp cực đại hóa likelihood $P(\\mathbf{x}|c)$).",
-      "keyTakeaway": "MLE = $\\arg\\max_h P(D|h)$ (trường hợp đặc biệt của MAP khi prior đều), phục vụ cả học tham số lẫn suy diễn."
+      "correctReasoning": "Slide `L9` tr. 33 chia bài toán trên mô hình xác suất thành hai nhánh chính: **suy diễn** (cho một quan sát cụ thể) và **học / ước lượng** (từ tập dữ liệu). Ngay sau đó, `L9` tr. 35 định nghĩa MLE: $h^*_{\\text{MLE}} = \\arg\\max_{h \\in H} P(D \\mid h)$, trong đó giả thuyết $h$ có thể là **tham số chưa biết** (dùng để học mô hình từ tập huấn luyện, như ước lượng $\\mu, \\sigma$ ở `L9` tr. 37–38) hoặc **biến ẩn / nhãn lớp** (dùng để suy diễn/phán đoán cho một quan sát). Cụm *'ước lượng khả năng cực đại của một mô hình'* (`estimate the maximum likelihood of a model`) là bẫy lặp chữ: MLE tìm *tham số/giả thuyết* $h^*$ làm cực đại khả năng xảy ra của **dữ liệu** $P(D \\mid h)$, không phải ước lượng một đại lượng mơ hồ gọi là 'khả năng cực đại của mô hình'. Hai ý còn lại thuộc về đánh giá mô hình (*model assessment*) và diễn giải tri thức, nên đều sai.",
+      "keyTakeaway": "MLE = $\\arg\\max_h P(D|h)$ (trường hợp đặc biệt của MAP khi prior đều), phục vụ cả học tham số lẫn suy diễn.",
+      "commonPitfalls": [
+        "Mắc bẫy lặp từ *'ước lượng khả năng cực đại của một mô hình'*: hãy đọc đúng công thức $\\arg\\max_h P(D \\mid h)$ — hàm khả năng (likelihood) là xác suất sinh ra **dữ liệu $D$** khi biết $h$, còn kết quả đầu ra là $h^*$ (tham số hoặc biến ẩn).",
+        "Chỉ chọn *'học một mô hình'* mà bỏ sót *'thực hiện suy diễn hoặc phán đoán cho một ví dụ'* (song song với câu MAP trong `L9` tr. 35–36)."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Đúng: Slide `L9` tr. 35 xếp MLE trong nhóm *'Một số cách suy diễn'*, trong đó giả thuyết $h$ có thể là tham số chưa biết hoặc biến ẩn/nhãn của một quan sát.",
@@ -3024,18 +3074,18 @@
     "hints": [
       {
         "level": 1,
-        "title": "Nhớ công thức MLE",
-        "content": "$h^* = \\arg\\max_{h \\in H} P(D|h)$ — $h$ có thể đóng vai trò gì trong slide `L9` tr. 33–35?"
+        "title": "Nhớ hai bài toán chính của mô hình xác suất",
+        "content": "Xem slide `L9` tr. 33: mô hình xác suất phục vụ hai tác vụ cốt lõi nào trên dữ liệu và quan sát mới?"
       },
       {
         "level": 2,
-        "title": "Hai bài toán của mô hình xác suất",
-        "content": "Slide `L9` tr. 33 nêu hai bài toán chính: **Học (ước lượng tham số)** và **Suy diễn (inference)**."
+        "title": "Đọc đúng ý nghĩa của giả thuyết h trong MLE",
+        "content": "Trong $h^* = \\arg\\max_{h \\in H} P(D \\mid h)$ (`L9` tr. 35), $h$ có thể đại diện cho những loại ẩn số nào?"
       },
       {
         "level": 3,
-        "title": "Cẩn thận câu bẫy từ ngữ",
-        "content": "Phân biệt mục đích tìm $h^*$ tối đa hóa $P(D|h)$ với cụm từ lặp chữ 'ước lượng khả năng cực đại của một mô hình'."
+        "title": "Tránh bẫy diễn đạt lặp từ",
+        "content": "Phân biệt giữa việc *tìm giả thuyết $h^*$ tối đa hóa likelihood của dữ liệu $D$* với cụm lặp chữ mơ hồ nói về mô hình, đánh giá độ chính xác hay khám phá tri thức."
       }
     ],
     "difficulty": "STANDARD",
@@ -3070,6 +3120,18 @@
         "pdfPage": 37,
         "evidenceType": "SLIDE",
         "section": "MLE Gaussian learning"
+      },
+      {
+        "materialId": "it3190-mat-013",
+        "pdfPage": 33,
+        "evidenceType": "SLIDE",
+        "section": "Two tasks of probabilistic models: inference and learning"
+      },
+      {
+        "materialId": "it3190-mat-013",
+        "pdfPage": 38,
+        "evidenceType": "SLIDE",
+        "section": "MLE Gaussian parameter derivation"
       }
     ],
     "relatedLessonIds": [
@@ -3096,8 +3158,8 @@
       "inference",
       "multi-exam"
     ],
-    "contentVersion": "1.0.0",
-    "answerContractVersion": 1
+    "contentVersion": "1.1.0",
+    "answerContractVersion": 2
   },
   {
     "id": "it3190-q-ck211-026",
@@ -3627,47 +3689,53 @@
     "correctOptionIds": [
       "opt-b"
     ],
-    "verificationStatus": "PROVISIONAL",
+    "verificationStatus": "VERIFIED",
     "answerProvenance": {
-      "basis": "INDEPENDENT_SOLVE",
-      "verifiedBy": "it3190-questions",
+      "basis": "TEXTBOOK_OR_MATH_PROOF",
+      "verifiedBy": "ml-verifier",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Đánh dấu PROVISIONAL vì slide `L12` không viết nguyên văn câu này. Căn cứ giáo trình chuẩn Leskovec–Rajaraman–Ullman (MMDS Ch. 6, §6.2 'Market-Basket Model & A-Priori'): bước tìm frequent pairs (k=2) khó nhất do số lượng cặp ứng viên C_2 = |F_1|*(|F_1|-1)/2 thường chiếm bộ nhớ chính lớn nhất. Lưu ý: bài làm sinh viên CK 20221 p.39 (Q9, chưa chấm) tick phương án 'thời gian tính toán lớn'.",
+      "verificationNotes": "Thăng cấp PROVISIONAL -> VERIFIED (['opt-b']): theo giả mã `candidate-gen(F_{k-1})` trên slide `L12` (`it3190-mat-006`) tr. 19–20, tại k=2 mọi tập con 1 phần tử của cặp {i, j} (với i, j thuộc F_1) đều mặc nhiên nằm trong F_1 nên bước xén (prune) không loại được ứng viên nào (tỷ lệ xén = 0%): |C_2| = C(|F_1|, 2) = |F_1|(|F_1|-1)/2 (kiểm chứng trong verify_math_it3190_v11.py: |F_1|=10^4 => |C_2|=49,995,000 ~ 200 MB ở 4 B/bộ đếm; |F_1|=10^5 => ~20 GB). Giáo trình tham khảo chính thức Han, Kamber & Pei (3rd Ed., 2011, Ch. 6 §6.2.1 & §6.2.3, `L0` tr. 10) và giáo trình Leskovec–Rajaraman–Ullman (MMDS, Ch. 6 §6.2.2–6.2.3 'Main-Memory Bottleneck') khẳng định thống nhất rằng ở bước tìm frequent pairs (k=2), yêu cầu **bộ nhớ chính (main memory)** để lưu toàn bộ C(|F_1|, 2) bộ đếm cặp thường đạt đỉnh lớn nhất (động lực trực tiếp cho thuật toán PCY / hashing). Dấu tick đơn lẻ vào 'thời gian tính toán lớn' ở `mat-017` tr. 39 là bài làm sinh viên chưa chấm ('Answer saved').",
       "primarySource": {
         "materialId": "it3190-mat-006",
-        "pdfPage": 19,
+        "pdfPage": 20,
         "evidenceType": "SLIDE",
-        "section": "Apriori candidate C_k counting"
-      }
+        "section": "candidate-gen(F_{k-1}) — zero pruning at k=2"
+      },
+      "scriptVerified": true
     },
     "explanation": {
       "summary": "Bước tìm $2$-itemsets thường khó nhất vì số cặp ứng viên $|C_2| = \\binom{|F_1|}{2}$ (không cắt tỉa được) thường đạt đỉnh tiêu thụ **bộ nhớ** lớn nhất.",
       "correctReasoning": "Ở $k=2$, từ tập $F_1$ gồm $m$ mục phổ biến, mọi cặp $\\{i, j\\} \\subseteq F_1$ đều có cả hai tập con kích thước $1$ là phổ biến nên phép xén (prune) của Apriori không loại được cặp nào: $|C_2| = \\frac{m(m-1)}{2}$ tăng bậc hai. Với $k \\ge 3$, phần lớn cặp đã bị lọc khỏi $F_2$ nên $|C_k|$ thường giảm mạnh. Vì vậy lưu trữ bộ đếm cho $C_2$ trong RAM thường là đỉnh điểm tiêu tốn bộ nhớ.",
       "commonPitfalls": [
-        "Chọn 'thời gian tính toán lớn' (như dấu chọn sinh viên trong CK 20221 p.39) thay vì **bộ nhớ lớn nhất** để lưu $\\binom{|F_1|}{2}$ bộ đếm cặp."
+        "Chọn *'Lý do chính là thời gian tính toán lớn'* (lỗi phổ biến trong bản chụp bài làm sinh viên chưa chấm CK 20221 tr. 39) — theo MMDS Ch. 6 §6.2 và Han–Kamber–Pei Ch. 6, nút thắt cốt lõi làm $k=2$ đặc biệt khó trên dữ liệu lớn là **đỉnh bộ nhớ chính** chứa $\\binom{|F_1|}{2}$ bộ đếm cặp."
       ],
-      "keyTakeaway": "$|C_2| = \\binom{|F_1|}{2}$ không được cắt tỉa nên thường tạo đỉnh bộ nhớ lớn nhất trong Apriori."
+      "keyTakeaway": "$|C_2| = \\binom{|F_1|}{2}$ không được cắt tỉa nên thường tạo đỉnh bộ nhớ lớn nhất trong Apriori.",
+      "calculationSteps": [
+        "Từ $F_1$ gồm $m = |F_1|$ mục phổ biến đơn lẻ, bước nối `candidate-gen(F_1)` (`L12` tr. 20) sinh $\\binom{m}{2} = \\frac{m(m-1)}{2}$ cặp.",
+        "Mọi $1$-subset của $\\{i, j\\}$ đều đã thuộc $F_1 \\Rightarrow$ bước xén loại **$0$** ứng viên (tỷ lệ cắt tỉa $= 0\\%$).",
+        "Ví dụ Han–Kamber–Pei Ch. 6: với $m = 10^4$, $|C_2| = 49{,}995{,}000$ (~$200\\text{ MB}$ nếu $4\\text{ byte}$/bộ đếm); với $m = 10^5$, $|C_2| \\approx 5 \\times 10^9$ (~$20\\text{ GB}$ RAM)."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Sai: Đúng là bắt buộc, nhưng $1$-itemsets cũng bắt buộc — lý do này không giải thích vì sao bước $k=2$ đặc biệt nặng nhất.",
-      "opt-b": "Đúng (tạm tính theo giáo trình MMDS Ch. 6): Từ $|F_1|$ mục phổ biến đơn lẻ, bước nối tạo ra toàn bộ $\\binom{|F_1|}{2} = O(|F_1|^2)$ cặp ứng viên $C_2$ mà **chưa có** cắt tỉa tập con nào loại bớt được (vì mọi $1$-subset đã thuộc $F_1$), khiến bộ nhớ lưu bộ đếm cặp thường đạt đỉnh lớn nhất!",
-      "opt-c": "Không phải lý do cốt lõi nhất theo MMDS (dù sinh viên CK 20221 p.39 chọn phương án này): nếu đủ RAM thì đếm cặp nhanh, nút thắt lớn nhất ở bước $k=2$ là **bộ nhớ chính (main memory)** để chứa $\\binom{|F_1|}{2}$ bộ đếm cặp (từ đó sinh ra thuật toán PCY)."
+      "opt-b": "Đúng: Theo `candidate-gen` (`L12` tr. 20), tại $k=2$ không có cặp nào bị cắt tỉa nên $|C_2| = \\binom{|F_1|}{2} = O(|F_1|^2)$ đạt đỉnh rất lớn; sang $k \\ge 3$, phần lớn cặp hiếm đã bị loại nên $|C_k|$ giảm mạnh. Vì vậy, theo Han–Kamber–Pei (Ch. 6 §6.2.1, §6.2.3) và MMDS (Ch. 6 §6.2), bước $k=2$ với xác suất cao đòi hỏi **bộ nhớ lớn nhất**.",
+      "opt-c": "Sai (chưa trúng nút thắt đặc thù): Khi đủ RAM giữ bảng đếm thì việc cộng dồn theo lượt quét diễn ra tuyến tính; tài nguyên cạn kiệt trước tiên ở đúng bước $k=2$ (tạo động lực ra đời kỹ thuật băm PCY trong Han–Kamber–Pei §6.2.3 & MMDS §6.3) chính là **bộ nhớ chính**."
     },
     "hints": [
       {
         "level": 1,
-        "title": "Tính kích thước C_2",
-        "content": "Nếu có $m = |F_1| = 10^5$ mặt hàng phổ biến, số cặp ứng viên $|C_2| = \\binom{m}{2}$ xấp xỉ bao nhiêu?"
+        "title": "Nhớ cách sinh ứng viên C_2 trong Apriori",
+        "content": "Xem `candidate-gen(F_{k-1})` (`L12` tr. 20): từ $m = |F_1|$ mục phổ biến, có bao nhiêu cặp $2$-itemset được tạo ra ở bước nối?"
       },
       {
         "level": 2,
-        "title": "Kiểm tra bước cắt tỉa ở k=2",
-        "content": "Ở $k=2$, mọi tập con $1$-itemset của $\\{i, j\\}$ ($i, j \\in F_1$) đều đã phổ biến — bước prune có loại được ứng viên nào không?"
+        "title": "Kiểm tra hiệu quả bước cắt tỉa tại k = 2",
+        "content": "Mọi tập con $1$ phần tử của $\\{i, j\\}$ ($i, j \\in F_1$) đều đã phổ biến — bước xén có loại bỏ được ứng viên nào trước khi quét CSDL không?"
       },
       {
         "level": 3,
-        "title": "Tài nguyên cạn trước",
-        "content": "Để lưu $\\sim 5 \\times 10^9$ biến đếm (4 byte/biến $\\approx 20\\text{ GB}$), tài nguyên nào bị quá tải đầu tiên?"
+        "title": "Xác định tài nguyên đạt đỉnh tại k = 2",
+        "content": "Thử ước lượng kích thước bảng đếm khi $|F_1| = 10^4$–$10^5$: so sánh chi phí lưu trữ $\\binom{|F_1|}{2}$ biến đếm với các bước $k = 1$ và $k \\ge 3$."
       }
     ],
     "difficulty": "ADVANCED",
@@ -3690,6 +3758,18 @@
         "pdfPage": 19,
         "evidenceType": "SLIDE",
         "section": "Apriori candidate C_k counting"
+      },
+      {
+        "materialId": "it3190-mat-001",
+        "pdfPage": 10,
+        "evidenceType": "SLIDE",
+        "section": "Course textbook: Han, Kamber & Pei (3rd Ed., 2011)"
+      },
+      {
+        "materialId": "it3190-mat-006",
+        "pdfPage": 20,
+        "evidenceType": "SLIDE",
+        "section": "candidate-gen(F_{k-1}) join & prune step"
       }
     ],
     "relatedLessonIds": [
@@ -3712,8 +3792,8 @@
       "memory-bottleneck",
       "multi-exam"
     ],
-    "contentVersion": "1.0.0",
-    "answerContractVersion": 1
+    "contentVersion": "1.1.0",
+    "answerContractVersion": 2
   },
   {
     "id": "it3190-q-ck211-031",
@@ -4032,18 +4112,18 @@
     "hints": [
       {
         "level": 1,
-        "title": "Lọc F_2 trước",
-        "content": "Với ngưỡng `min_sup_count = 6`, những $2$-itemset nào trong bảng có `Count < 6`?"
+        "title": "Lọc các 2-itemset dưới ngưỡng",
+        "content": "Với ngưỡng `min_sup_count = 6`, hãy duyệt cột `Count` trong bảng để tìm $2$-itemset nào **không** đạt ngưỡng."
       },
       {
         "level": 2,
-        "title": "Nhớ thuộc tính Apriori",
-        "content": "Nếu tập con $\\{i_1, i_4\\}$ chỉ xuất hiện $4$ lần, thì một tập lớn hơn chứa nó có thể xuất hiện $\\ge 6$ lần không?"
+        "title": "Áp dụng thuộc tính Apriori (phản đơn điệu)",
+        "content": "Theo `L12` tr. 14 & 20, nếu một tập con $2$ phần tử có `Count < 6`, liệu một tập $3$ phần tử chứa nó có thể có `Count >= 6` không?"
       },
       {
         "level": 3,
-        "title": "Kiểm tra từng 3-itemset",
-        "content": "Tập $3$-itemset nào trong các phương án có chứa cặp $\\{i_1, i_4\\}$?"
+        "title": "Kiểm tra từng 3-itemset ứng viên",
+        "content": "Liệt kê đủ ba $2$-subset của mỗi $3$-itemset trong các lựa chọn để xác định tập nào chứa cặp bị loại."
       }
     ],
     "difficulty": "STANDARD",
@@ -4073,12 +4153,12 @@
     ],
     "figureRefs": [
       {
-        "id": "it3190-fig-ck211-p06-01",
-        "src": "/figures/it3190/it3190-fig-ck211-p06-01.png",
+        "id": "it3190-fig-v11-mv-ck211-033-table",
+        "src": "/figures/it3190/v11-mv-ck211-033-table.png",
         "alt": "Bảng 6 tập mục kích thước 2 (2-itemsets) và support count trong câu 33 đề CK 20211",
-        "caption": "Ảnh Moodle gốc chưa có dấu đánh dấu của câu 33 đề CK 20211: các 2-itemsets {i1,i2}=6, {i1,i3}=7, {i1,i4}=4, {i2,i3}=6, {i2,i4}=9, {i3,i4}=6.",
+        "caption": "Ảnh cắt riêng bảng 6 tập mục 2-itemsets từ đề CK 20211 (tr. 6, Câu 33): {i1,i2}=6, {i1,i3}=7, {i1,i4}=4, {i2,i3}=6, {i2,i4}=9, {i3,i4}=6.",
         "kind": "TABLE_IMAGE",
-        "isDerivative": false,
+        "isDerivative": true,
         "sourceRef": {
           "materialId": "it3190-mat-015",
           "pdfPage": 6,
@@ -4086,8 +4166,8 @@
           "evidenceType": "EXAM_PAPER"
         },
         "hasOriginalAnswerMarkings": false,
-        "width": 1100,
-        "height": 388
+        "width": 292,
+        "height": 296
       }
     ],
     "originalExamRefs": [
@@ -4102,7 +4182,7 @@
       "hand-calculation",
       "frequent-itemset"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1,
     "tableData": {
       "title": "Bảng support count của các 2-itemsets (CK 20211 — Câu 33)",
@@ -4182,7 +4262,11 @@
     "explanation": {
       "summary": "OLS tìm $\\mathbf{w}^*$ cực tiểu hóa tổng bình phương sai số (RSS) không điều chuẩn.",
       "correctReasoning": "Ba biểu thức đại diện cho ba dạng khác nhau: (1) tổng phần dư có dấu (không bình phương — sai), (2) tổng bình phương phần dư $\\text{RSS}$ (**OLS** — đúng), và (3) $\\text{RSS} + \\lambda \\|\\mathbf{w}\\|_2^2$ (**Ridge regression**).",
-      "keyTakeaway": "OLS = $\\min \\text{RSS}$; Ridge = $\\min (\\text{RSS} + \\lambda \\|\\mathbf{w}\\|_2^2)$; LASSO = $\\min (\\text{RSS} + \\lambda \\|\\mathbf{w}\\|_1)$."
+      "keyTakeaway": "OLS = $\\min \\text{RSS}$; Ridge = $\\min (\\text{RSS} + \\lambda \\|\\mathbf{w}\\|_2^2)$; LASSO = $\\min (\\text{RSS} + \\lambda \\|\\mathbf{w}\\|_1)$.",
+      "commonPitfalls": [
+        "Nhầm công thức **OLS** với **Ridge regression** (có thêm số hạng phạt $\\lambda \\|\\mathbf{w}\\|_2^2$).",
+        "Quên dấu bình phương trên phần dư $(y_i - f(\\mathbf{x}_i))$ — nếu không bình phương, sai số âm và dương sẽ triệt tiêu nhau."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Sai: Đây là hàm mục tiêu của **Hồi quy Ridge** (có thêm số hạng điều chuẩn $L_2$: $\\lambda \\|\\mathbf{w}\\|_2^2$, `L3` tr. 15).",
@@ -4197,13 +4281,13 @@
       },
       {
         "level": 2,
-        "title": "Phân biệt OLS với Ridge",
-        "content": "OLS **không** có thành phần phạt $\\lambda \\|\\mathbf{w}\\|_2^2$."
+        "title": "Phân biệt OLS với hồi quy có điều chuẩn",
+        "content": "Hồi quy nào cộng thêm số hạng phạt $\\lambda \\|\\mathbf{w}\\|_2^2$ vào hàm lỗi thực nghiệm — OLS hay Ridge?"
       },
       {
         "level": 3,
-        "title": "Kiểm tra mũ 2",
-        "content": "Chọn biểu thức có dấu ngoặc bình phương $(\\dots)^2$ và không có $\\lambda$."
+        "title": "Đối chiếu hai tiêu chí trên công thức",
+        "content": "So sánh từng hàm mục tiêu xem biểu thức nào vừa bình phương phần dư để tránh triệt tiêu dấu, vừa không chứa hệ số phạt $\\lambda$."
       }
     ],
     "difficulty": "FOUNDATION",
@@ -4259,7 +4343,7 @@
       "formula",
       "multi-exam"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   },
   {
@@ -4539,9 +4623,9 @@
     "verificationStatus": "CONFLICTING",
     "answerProvenance": {
       "basis": "CONFLICTING_SOURCES",
-      "verifiedBy": "it3190-questions",
+      "verifiedBy": "ml-verifier",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Đánh dấu CONFLICTING (không auto-grade): đã kiểm tra trực tiếp ảnh gốc `ck-20211` Q37 (xref=51) và `ck-20221` p.38 (Q15) — CẢ HAI đều để radio `Select one:`, nhưng cả 'giảm khả năng overfitting' VÀ 'ít nhạy cảm với ngoại lai (outliers)' đều ĐÚNG về mặt toán học (theo `L11` tr. 27, 32, khi $C$ giảm: $\\|\\mathbf{w}\\|$ giảm -> lề rộng hơn -> giảm overfitting, đồng thời phạt $C\\xi_i$ nhỏ hơn & chặn trên $\\alpha_i \\le C$ nhỏ hơn -> ít nhạy cảm ngoại lai hơn). Không chọn bừa 1 đáp án làm chân lý duy nhất.",
+      "verificationNotes": "Giữ nguyên CONFLICTING (`correctOptionIds: []`, KHÔNG auto-grade): đã kiểm tra trực quan lại ảnh gốc `it3190-mat-015` tr. 6 (CK 20211 Q37) và `it3190-mat-017` tr. 38 (CK 20221 Q15) — CẢ HAI đều cấu hình nút tròn **chọn một** (`Select one:`), ngay trên bản CK 20211 người ghi chú cũng tick dấu `✓` vào cả hai mục kèm dấu `?`. Kiểm chứng đại số (`L11` tr. 27, 32) và mô phỏng giải SMO đối ngẫu trong `scripts/verify_math_it3190_v11.py::verify_ck211_037_svm_decreasing_c_dual_effects` (dữ liệu 2D có ngoại lai, giảm $C$ từ $50$ xuống $0.2$): (1) lề $2/\\|\\mathbf{w}^*\\|$ mở rộng từ $1.131 \\to 3.828$ (tương đương tăng $\\lambda \\propto 1/C$ $\\Rightarrow$ **giảm overfitting**, `opt-b` ĐÚNG); (2) nhân tử Lagrange của điểm ngoại lai giảm từ $1.562 \\to 0.200$ (bị chặn bởi $\\alpha_i \\le C$) và góc lệch pháp tuyến so với siêu phẳng sạch giảm từ $45.0^\\circ \\to 7.8^\\circ$ ($\\Rightarrow$ **ít nhạy cảm với ngoại lai**, `opt-c` ĐÚNG). Do đề gốc lỗi thiết kế `Select one` cho 2 hệ quả cùng đúng và thiếu đáp án chính thức của giảng viên, bắt buộc giữ `CONFLICTING`.",
       "primarySource": {
         "materialId": "it3190-mat-005",
         "pdfPage": 32,
@@ -4567,7 +4651,8 @@
           "pdfPage": 38,
           "rationale": "Giảm C hạ thấp phạt C*xi_i và chặn trên alpha_i <= C nên các điểm nhiễu/ngoại lai ít kéo lệch siêu phẳng; sinh viên CK 20221 chọn phương án này."
         }
-      ]
+      ],
+      "scriptVerified": true
     },
     "explanation": {
       "summary": "Cả *'giảm khả năng overfitting'* và *'ít nhạy cảm với ngoại lai'* đều đúng khi giảm $C$; đề gốc Moodle lại cấu hình chọn $1$ nên không chấm tự động.",
@@ -4575,7 +4660,12 @@
       "commonPitfalls": [
         "Tin rằng chỉ có một trong hai hệ quả đúng — thực chất khi gặp câu nhiều lựa chọn (`Select one or more`), hãy chọn **cả hai**!"
       ],
-      "keyTakeaway": "Soft-margin SVM: $C \\downarrow \\implies$ lề rộng hơn, lỗi train tăng, giảm overfitting, và ít nhạy cảm với ngoại lai hơn."
+      "keyTakeaway": "Soft-margin SVM: $C \\downarrow \\implies$ lề rộng hơn, lỗi train tăng, giảm overfitting, và ít nhạy cảm với ngoại lai hơn.",
+      "calculationSteps": [
+        "Viết lại mục tiêu tương đương `L11` tr. 27: $\\min \\frac{1}{C}\\|\\mathbf{w}\\|^2 + \\sum_i \\xi_i \\implies \\lambda \\propto \\frac{1}{C}$. Khi $C \\downarrow$, $\\lambda \\uparrow$, $\\|\\mathbf{w}^*\\| \\downarrow$, lề $\\frac{2}{\\|\\mathbf{w}^*\\|} \\uparrow$ (**giảm overfitting**).",
+        "Ràng buộc hộp đối ngẫu `L11` tr. 32: $0 \\le \\alpha_i^* \\le C$. Khi $C \\downarrow$, đóng góp tối đa $\\alpha_i^* y_i \\mathbf{x}_i$ của từng điểm ngoại lai vào $\\mathbf{w}^*$ giảm mạnh (**ít nhạy cảm với ngoại lai**).",
+        "Kiểm chứng số bằng SMO (dữ liệu 2D có 1 ngoại lai bất đối xứng, giảm $C: 50 \\to 0.2$): độ rộng lề tăng $1.131 \\to 3.828$, đồng thời $\\alpha_{\\text{outlier}}$ giảm $1.562 \\to 0.200$ và góc lệch pháp tuyến giảm từ $45.0^\\circ$ xuống $7.8^\\circ$."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Sai: Giảm $C$ tăng cường hiệu chỉnh (ưu tiên tối thiểu hóa $\\|\\mathbf{w}\\|^2$, mở rộng lề), nên **giảm** overfitting chứ không tăng.",
@@ -4586,18 +4676,18 @@
     "hints": [
       {
         "level": 1,
-        "title": "Chuyển về dạng regularization",
-        "content": "Chia hai vế mục tiêu cho $C$: $\\frac{1}{C}\\|\\mathbf{w}\\|^2 + \\sum_i \\xi_i$. Giảm $C$ làm $\\frac{1}{C}$ tăng hay giảm?"
+        "title": "Liên hệ C với hệ số điều chuẩn",
+        "content": "Chia mục tiêu soft-margin SVM cho $C > 0$: $\\frac{1}{C}\\|\\mathbf{w}\\|^2 + \\sum_i \\xi_i$ (`L11` tr. 27). Giảm $C$ tương đương tăng hay giảm mức phạt trên $\\|\\mathbf{w}\\|^2$?"
       },
       {
         "level": 2,
-        "title": "Kiểm tra độ rộng lề",
-        "content": "$\\|\\mathbf{w}\\|$ nhỏ đi thì độ rộng lề $\\frac{2}{\\|\\mathbf{w}\\|}$ rộng ra hay hẹp lại?"
+        "title": "Xét đồng thời bài toán gốc và đối ngẫu",
+        "content": "Khi $C$ giảm, điều gì xảy ra với độ rộng lề $\\frac{2}{\\|\\mathbf{w}\\|}$ (ảnh hưởng overfitting) và với trần $0 \\le \\alpha_i \\le C$ (`L11` tr. 32, ảnh hưởng điểm ngoại lai)?"
       },
       {
         "level": 3,
-        "title": "Phát hiện hai hệ quả đúng",
-        "content": "Lề rộng và phạt $C\\xi_i$ nhẹ vừa giảm overfitting vừa giảm ảnh hưởng của điểm ngoại lai (nhiễu)."
+        "title": "Đối chiếu số phương án thỏa mãn",
+        "content": "Kiểm tra xem có phải chỉ một hay tới hai hệ quả đều xảy ra đồng thời khi giảm $C$ (đây là lý do câu `Select one` gốc bị gắn trạng thái đối chiếu)."
       }
     ],
     "difficulty": "STANDARD",
@@ -4649,7 +4739,7 @@
       "conflicting",
       "multi-exam"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   },
   {
@@ -4807,8 +4897,8 @@
       }
     },
     "explanation": {
-      "summary": "**Sai** — vì mạng nơ-ron đơn tầng với hàm kích hoạt tuyến tính (linear unit, `L10` tr. 26) tính một hàm **tuyến tính** theo bộ tham số $\\mathbf{w}$.",
-      "correctReasoning": "Trong chính slide `L10-neural-network.pdf` tr. 26, phần Gradient Descent xét nơ-ron tuyến tính $Out(\\mathbf{x}) = \\mathbf{w}^T \\mathbf{x}$ (không hàm kích hoạt phi tuyến). Ngoài ra ngay cả mạng 2 tầng tuyến tính $y = \\mathbf{w}_2^T \\mathbf{W}_1 \\mathbf{x}$ thì phi tuyến (song tuyến) theo $(\\mathbf{W}_1, \\mathbf{w}_2)$ nhưng tuyến tính theo $\\mathbf{x}$; còn mạng 1 tầng tuyến tính thì tuyến tính theo **cả** $\\mathbf{w}$ và $\\mathbf{x}$ — đủ bác bỏ mệnh đề lượng từ toàn称 *'Tất cả'*.",
+      "summary": "**Sai** — vì mạng nơ-ron đơn tầng với hàm kích hoạt tuyến tính / đồng nhất ($g(\\text{Net}) = \\text{Net}$, *linear unit*) tính một hàm **tuyến tính** theo bộ tham số $\\mathbf{w}$.",
+      "correctReasoning": "Từ cấu trúc tổng quát của một nơ-ron trên `L10-neural-network.pdf` tr. 7–8 ($\\text{Net} = w_0 + \\mathbf{w}^T\\mathbf{x}$, $\\text{Out} = f(\\text{Net})$), nếu chọn hàm kích hoạt đồng nhất $f(\\text{Net}) = \\text{Net}$ cho mạng đơn tầng (*linear unit* / Adaline trong Mitchell 1997 Ch. 4, `L0` tr. 10), ta thu được $\\text{Out}(\\mathbf{x}; \\mathbf{w}) = w_0 + \\mathbf{w}^T\\mathbf{x}$ tuyến tính theo **cả** $\\mathbf{w}$ và $\\mathbf{x}$. (Lưu ý thêm: mạng $2$ tầng tuyến tính $y = \\mathbf{w}_2^T \\mathbf{W}_1 \\mathbf{x}$ thì phi tuyến/song tuyến theo $(\\mathbf{W}_1, \\mathbf{w}_2)$ nhưng tuyến tính theo $\\mathbf{x}$.) Chỉ cần phản ví dụ mạng $1$ tầng tuyến tính đã đủ bác bỏ mệnh đề lượng từ **toàn thể** *'Tất cả'*.",
       "commonPitfalls": [
         "Chọn nhầm True như bài làm sinh viên CK 20221 do mặc định mọi mạng nơ-ron đều là MLP có Sigmoid/ReLU."
       ],
@@ -4861,6 +4951,18 @@
         "pdfPage": 26,
         "evidenceType": "SLIDE",
         "section": "Linear unit Gradient Descent"
+      },
+      {
+        "materialId": "it3190-mat-004",
+        "pdfPage": 7,
+        "evidenceType": "SLIDE",
+        "section": "General neuron structure Net(w, x) & activation f(Net)"
+      },
+      {
+        "materialId": "it3190-mat-017",
+        "pdfPage": 32,
+        "originalQuestionNumber": "Câu 21 (repeat)",
+        "evidenceType": "EXAM_PAPER"
       }
     ],
     "relatedLessonIds": [
@@ -4884,7 +4986,7 @@
       "trap",
       "multi-exam"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1,
     "disableOptionShuffle": true
   },
@@ -5550,9 +5652,9 @@
     "verificationStatus": "PROVISIONAL",
     "answerProvenance": {
       "basis": "INDEPENDENT_SOLVE",
-      "verifiedBy": "it3190-questions",
+      "verifiedBy": "ml-verifier",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Đánh dấu PROVISIONAL: hai phát biểu 'dùng cho cả đánh giá & chọn tham số' và 'có thể tốn thời gian' chắc chắn ĐÚNG (`L6` tr. 13–14, 17–19). Phát biểu thứ tư ('chia ngẫu nhiên không làm ảnh hưởng nhiều đến kết quả') đúng theo nghĩa tương đối so với Hold-out 1 lần (vì lấy trung bình $k$ fold, mọi điểm đều vào test 1 lần), nhưng nếu hiểu tuyệt đối thì k-fold vẫn phụ thuộc nhẹ vào phép chia fold ngẫu nhiên (so với LOOCV tất định).",
+      "verificationNotes": "Giữ trung thực PROVISIONAL (['opt-a', 'opt-c', 'opt-d']): đã kiểm tra trực tiếp `L6-model-assessment.pdf` (`it3190-mat-010`) tr. 10–14 và 17–19. Chắc chắn opt-a (dùng cho đánh giá & chọn tham số) và opt-c (có thể tốn thời gian) ĐÚNG; opt-b và opt-e SAI. Với opt-d (*'không bị ảnh hưởng xấu từ sự ngẫu nhiên, nghĩa là việc chia tập dữ liệu một cách ngẫu nhiên không làm ảnh hưởng nhiều đến kết quả đánh giá'*): hoàn toàn đúng với LOOCV (`L6` tr. 14: *'no random sub-sampling'*) và đúng theo nghĩa tương đối so với Hold-out 1 lần (`L6` tr. 10, 13; đối xứng với câu `ck211-017` opt-c), nhưng `L6` tr. 13 không phát biểu nguyên văn điều này cho $k$-fold nói chung và về mặt thống kê $k$-fold vẫn còn phương sai nhỏ theo phép chia ngẫu nhiên trên tập dữ liệu bé (ESL §7.10). Thiếu key chính thức để xác nhận 100% giữa `{a,c,d}` và `{a,c}` nên giữ `PROVISIONAL`.",
       "primarySource": {
         "materialId": "it3190-mat-010",
         "pdfPage": 14,
@@ -5563,7 +5665,11 @@
     "explanation": {
       "summary": "Cross-validation dùng được cho cả đánh giá và chọn tham số, có thể tốn thời gian ($k$ lần train), và giảm đáng kể ảnh hưởng của việc chia ngẫu nhiên nhờ lấy trung bình trên $k$ fold.",
       "correctReasoning": "Trong $k$-fold CV (`L6` tr. 13), tập $D$ được chia thành $k$ fold không giao nhau; lặp $k$ lần (mỗi lần 1 fold test, $k-1$ fold train) rồi lấy trung bình cộng $k$ giá trị lỗi. Nhờ vậy mỗi mẫu xuất hiện đúng $1$ lần trong tập kiểm thử (ít lệ thuộc ngẫu nhiên hơn Hold-out), nhưng đổi lại chi phí huấn luyện tăng gấp $k$ lần.",
-      "keyTakeaway": "k-fold CV: tin cậy hơn Hold-out (giảm phương sai chia ngẫu nhiên), dùng cho cả assessment & tuning, nhưng tốn thời gian gấp $k$ lần."
+      "keyTakeaway": "k-fold CV: tin cậy hơn Hold-out (giảm phương sai chia ngẫu nhiên), dùng cho cả assessment & tuning, nhưng tốn thời gian gấp $k$ lần.",
+      "commonPitfalls": [
+        "Đọc sót từ khóa **'chỉ'** trong phát biểu *'chỉ được sử dụng để đánh giá hiệu quả'* — Cross-validation được dùng rất phổ biến để tối ưu siêu tham số (*model selection*, `L6` tr. 17–19).",
+        "Lưu ý sắc thái tương đối của *'không làm ảnh hưởng nhiều'*: LOOCV hoàn toàn tất định (`L6` tr. 14), còn $k$-fold giảm mạnh phương sai so với Hold-out 1 lần nhưng vẫn có thể dao động nhẹ trên tập dữ liệu rất nhỏ."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Đúng: k-fold CV vừa ước lượng lỗi tổng quát hóa (model assessment) vừa chọn siêu tham số $\\lambda$ (model selection, `L6` tr. 13, 17–19).",
@@ -5575,18 +5681,18 @@
     "hints": [
       {
         "level": 1,
-        "title": "Loại ngay 2 cặp phủ định",
-        "content": "So sánh cặp *'tốn thời gian'* vs *'không tốn'* và cặp *'chỉ đánh giá'* vs *'đánh giá + chọn tham số'*."
+        "title": "Tìm hai cặp mệnh đề phủ định nhau",
+        "content": "So sánh cặp nói về *chi phí thời gian* và cặp nói về *phạm vi sử dụng* (chỉ đánh giá vs đánh giá và chọn tham số)."
       },
       {
         "level": 2,
-        "title": "Tính chi phí huấn luyện",
-        "content": "Chạy $10$-fold CV hay LOOCV cần huấn luyện mô hình bao nhiêu lần?"
+        "title": "Kiểm tra số lần huấn luyện của CV",
+        "content": "Chạy $10$-fold CV hoặc Leave-one-out CV (`L6` tr. 13–14) đòi hỏi huấn luyện mô hình bao nhiêu lần so với Hold-out?"
       },
       {
         "level": 3,
-        "title": "Đọc kỹ sắc thái 'không ảnh hưởng nhiều'",
-        "content": "Nhờ trung bình hóa trên $k$ fold (mọi mẫu đều được test đúng 1 lần), CV giảm mạnh phương sai do chia ngẫu nhiên."
+        "title": "Cân nhắc sắc thái của yếu tố ngẫu nhiên",
+        "content": "So sánh cách lấy trung bình trên $k$ fold không giao nhau (mỗi mẫu vào test đúng $1$ lần) và LOOCV (*no random sub-sampling*) với việc chia Hold-out ngẫu nhiên một lần duy nhất."
       }
     ],
     "difficulty": "STANDARD",
@@ -5626,7 +5732,7 @@
       "model-assessment",
       "model-selection"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   },
   {
@@ -6323,7 +6429,7 @@
     "chapterId": "it3190-ch-03",
     "topicId": "it3190-tp-ols-regression",
     "questionType": "single_choice",
-    "stem": "Cho các phát biểu về hồi quy tuyến tính:\n- **A.** Một mô hình hồi quy tuyến tính được học bằng cách lấy trung bình sai khác giữa hàm hồi quy và dữ liệu huấn luyện.\n- **B.** Một mô hình hồi quy tuyến tính có thể được học bằng cách cực tiểu hóa sự sai khác giữa hàm hồi quy và dữ liệu huấn luyện.\n- **C.** Hồi quy tuyến tính có thể được dùng cho các bài toán hồi quy và phân loại.\n- **D.** Hồi quy tuyến tính chỉ được dùng cho bài toán phân loại.\n- **E.** Hồi quy tuyến tính chỉ được dùng cho bài toán hồi quy.\n\\nPhát biểu nào là **ĐÚNG**?",
+    "stem": "Cho các phát biểu về hồi quy tuyến tính:\n- **A.** Một mô hình hồi quy tuyến tính được học bằng cách lấy trung bình sai khác giữa hàm hồi quy và dữ liệu huấn luyện.\n- **B.** Một mô hình hồi quy tuyến tính có thể được học bằng cách cực tiểu hóa sự sai khác giữa hàm hồi quy và dữ liệu huấn luyện.\n- **C.** Hồi quy tuyến tính có thể được dùng cho các bài toán hồi quy và phân loại.\n- **D.** Hồi quy tuyến tính chỉ được dùng cho bài toán phân loại.\n- **E.** Hồi quy tuyến tính chỉ được dùng cho bài toán hồi quy.\n\nPhát biểu nào là **ĐÚNG**?",
     "options": [
       {
         "id": "opt-a",
@@ -6360,9 +6466,9 @@
     "verificationStatus": "CONFLICTING",
     "answerProvenance": {
       "basis": "CONFLICTING_SOURCES",
-      "verifiedBy": "it3190-questions",
+      "verifiedBy": "ml-verifier",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Đánh dấu CONFLICTING (không auto-grade): mệnh đề B chắc chắn ĐÚNG và A, D chắc chắn SAI. Tuy nhiên giữa C ('dùng cho cả hồi quy và phân loại') và E ('chỉ dùng cho hồi quy'): giáo trình ESL/Bishop dùng OLS với nhãn {+1,-1}/one-hot (indicator matrix) cho phân loại nên C đúng; trong khi slide `L1` tr. 22 & `L3` tr. 5 chỉ định nghĩa hồi quy tuyến tính cho đầu ra số thực (và ghi chú SV CK 20212 23/40 chọn 'B và C' nhưng lại viện dẫn nhầm Logistic Regression!). Lặp lại ở GK 20261 Q20.",
+      "verificationNotes": "Giữ nguyên CONFLICTING (`correctOptionIds: []`, KHÔNG auto-grade): đã kiểm tra trực tiếp `L1` tr. 20, 22, `L3` tr. 4–5, `mat-016` tr. 4 (CK 20212 Q10) và `mat-020` tr. 7–8 (GK 20261 Q20). Xung đột này mang tính thực chất giữa phạm vi giáo trình nhập môn (`L1`/`L3`: định nghĩa linear regression riêng cho hồi quy $y \\in \\mathbb{R} \\Rightarrow$ `B và E`, `opt-e`) và giáo trình tham khảo nâng cao trên `L0` tr. 10 (`ESL` 2009 Ch. 4 §4.2: *Linear Regression of an Indicator Matrix*, phân loại bằng OLS với nhãn mã hóa $\\{-1, +1\\}$ / one-hot $\\Rightarrow$ `B và C`, `opt-c`). Đồng thời sửa lỗi ký tự xuống dòng thô literal `\\\\n` trước dòng 'Phát biểu nào là **ĐÚNG**?' trong `stem` (cũng được reviewer-ml-se phát hiện ở #20).",
       "primarySource": {
         "materialId": "it3190-mat-008",
         "pdfPage": 11,
@@ -6374,26 +6480,30 @@
           "optionIds": [
             "opt-c"
           ],
-          "sourceLabel": "Ghi chú sinh viên CK 20212 (tr. 4) & giáo trình ESL Ch. 4 (Least-squares classification)",
-          "materialId": "it3190-mat-016",
-          "pdfPage": 4,
-          "rationale": "OLS có thể phân loại bằng cách mã hóa nhãn thành {-1, +1} (hoặc ma trận chỉ thị one-hot) và gán nhãn theo dấu/argmax của f(x). (Lưu ý: không nên nhầm sang Logistic Regression như ghi chú SV)."
+          "sourceLabel": "Giáo trình tham khảo ESL (2009, Ch. 4 §4.2, L0 tr. 10) & ghi chú SV CK 20212 tr. 4",
+          "materialId": "it3190-mat-001",
+          "pdfPage": 10,
+          "rationale": "Theo Hastie–Tibshirani–Friedman (ESL Ch. 4 §4.2, 'Linear Regression of an Indicator Matrix') và Bishop (PRML §4.1.3), OLS có thể dùng cho phân loại bằng cách mã hóa nhãn thành {-1,+1} hoặc one-hot rồi lấy dấu/argmax của f(x). (Lưu ý: không nhầm sang Logistic Regression như ghi chú tay ở mat-016 tr. 4)."
         },
         {
           "optionIds": [
             "opt-e"
           ],
-          "sourceLabel": "Slide bài giảng L1 tr. 22–24 & L3 tr. 5",
+          "sourceLabel": "Slide bài giảng nhập môn L1 tr. 22 & L3 tr. 4–5",
           "materialId": "it3190-mat-008",
           "pdfPage": 5,
-          "rationale": "Slide định nghĩa bài toán hồi quy tuyến tính riêng cho dự đoán đầu ra số thực liên tục, phân biệt với bài toán phân loại rời rạc."
+          "rationale": "Slide bài giảng phân tách rõ hồi quy (y là số thực liên tục) với phân loại (y thuộc tập nhãn rời rạc) và chỉ giới thiệu hồi quy tuyến tính cho bài toán hồi quy."
         }
       ]
     },
     "explanation": {
       "summary": "Mệnh đề **B** chắc chắn đúng; còn **C** (dùng cho cả hồi quy & phân loại) và **E** (chỉ cho hồi quy) khác nhau theo phạm vi giáo trình vs slide nên không chấm tự động.",
       "correctReasoning": "Ta loại ngay A (sai vì phải *cực tiểu hóa* RSS, không phải lấy trung bình sai khác) và D (sai vì chắc chắn dùng cho hồi quy). Điểm tranh cãi duy nhất là C vs E: (1) Theo ESL Ch. 4 / Bishop §4.1.3, OLS hoàn toàn áp dụng được cho phân loại nhị phân/đa lớp bằng cách mã hóa nhãn số rồi đặt ngưỡng (Least-squares classification); (2) Theo định nghĩa nhập môn trong slide `L1` tr. 22 & `L3` tr. 5, hồi quy tuyến tính được giới thiệu riêng cho bài toán hồi quy ($y \\in \\mathbb{R}$).",
-      "keyTakeaway": "OLS chắc chắn học bằng cực tiểu hóa sai số (RSS); có thể mã hóa nhãn để phân loại theo ESL/Bishop (nhưng nhạy cảm với outliers hơn SVM/Logistic)."
+      "keyTakeaway": "OLS chắc chắn học bằng cực tiểu hóa sai số (RSS); có thể mã hóa nhãn để phân loại theo ESL/Bishop (nhưng nhạy cảm với outliers hơn SVM/Logistic).",
+      "commonPitfalls": [
+        "Nhầm **hồi quy tuyến tính (Linear Regression)** với **hồi quy logistic (Logistic Regression)** — Logistic Regression là mô hình phân loại tuyến tính riêng có hàm sigmoid/cross-entropy, không phải OLS.",
+        "Không kiểm tra kỹ phạm vi câu hỏi nhập môn (chỉ dùng cho hồi quy $y \\in \\mathbb{R}$) so với cách mở rộng theo ESL Ch. 4 §4.2 (mã hóa nhãn $\\{-1, +1\\}$ / one-hot để phân loại bằng OLS)."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Sai: A sai — hồi quy tuyến tính *cực tiểu hóa* tổng bình phương sai khác (RSS), không phải lấy trung bình sai khác có dấu.",
@@ -6406,18 +6516,18 @@
     "hints": [
       {
         "level": 1,
-        "title": "Loại A và D trước",
-        "content": "OLS *lấy trung bình* sai khác hay *cực tiểu hóa* tổng bình phương sai khác?"
+        "title": "Kiểm tra cách học OLS và loại câu vô lý",
+        "content": "Trong phát biểu A và B của đề, hồi quy tuyến tính *lấy trung bình* sai khác hay *cực tiểu hóa* tổng bình phương sai khác? Phát biểu D có đúng không?"
       },
       {
         "level": 2,
-        "title": "Phân biệt hai ứng viên còn lại",
-        "content": "Chỉ còn cặp `(B, C)` và `(B, E)` — điểm khác biệt duy nhất là hồi quy tuyến tính có dùng được cho *phân loại* không."
+        "title": "Khoanh vùng điểm tranh cãi giữa C và E",
+        "content": "Sau khi giữ phát biểu B và loại A, D, khác biệt duy nhất còn lại là hồi quy tuyến tính có áp dụng được cho bài toán *phân loại* hay không."
       },
       {
         "level": 3,
-        "title": "Cẩn thận nhầm Logistic Regression",
-        "content": "Chú ý: Logistic Regression là mô hình phân loại riêng, nhưng chính hàm tuyến tính $\\mathbf{w}^T\\mathbf{x} + w_0$ kết hợp ngưỡng $\\text{sign}(\\cdot)$ vẫn phân loại được."
+        "title": "Đối chiếu slide nhập môn với giáo trình ESL",
+        "content": "Slide `L3` tr. 5 chỉ dạy hồi quy tuyến tính cho $y \\in \\mathbb{R}$, trong khi ESL Ch. 4 §4.2 dùng OLS trên nhãn mã hóa $\\{-1,+1\\}$/one-hot (đừng nhầm với Logistic Regression)."
       }
     ],
     "difficulty": "STANDARD",
@@ -6446,6 +6556,24 @@
         "pdfPage": 11,
         "evidenceType": "SLIDE",
         "section": "OLS minimization"
+      },
+      {
+        "materialId": "it3190-mat-001",
+        "pdfPage": 10,
+        "evidenceType": "SLIDE",
+        "section": "Course textbook: Hastie, Tibshirani & Friedman (ESL, 2009)"
+      },
+      {
+        "materialId": "it3190-mat-002",
+        "pdfPage": 22,
+        "evidenceType": "SLIDE",
+        "section": "Supervised learning: classification vs regression"
+      },
+      {
+        "materialId": "it3190-mat-020",
+        "pdfPage": 8,
+        "originalQuestionNumber": "Câu 20",
+        "evidenceType": "EXAM_PAPER"
       }
     ],
     "relatedLessonIds": [
@@ -6464,7 +6592,7 @@
       "conflicting",
       "multi-exam"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1,
     "disableOptionShuffle": true
   },
@@ -7265,7 +7393,10 @@
     "explanation": {
       "summary": "Sự không chắc chắn xuất hiện ở **cả ba** nơi: dữ liệu $D$, bộ tham số $\\theta$, và lớp mô hình $H$.",
       "correctReasoning": "Vì dữ liệu thực tế luôn có nhiễu đo đạc ($D$), dữ liệu hữu hạn nên tham số ước lượng không tuyệt đối chính xác ($\\theta$), và ta không biết chắc lớp hàm giả thuyết có chứa hàm thật hay không ($H$), lý thuyết xác suất được dùng để mô hình hóa cả ba (`L9` tr. 6).",
-      "keyTakeaway": "3 nguồn bất định (L9 tr. 6): dữ liệu/đo đạc ($D$), tham số ($\\theta$), và lớp mô hình ($H$)."
+      "keyTakeaway": "3 nguồn bất định (L9 tr. 6): dữ liệu/đo đạc ($D$), tham số ($\\theta$), và lớp mô hình ($H$).",
+      "commonPitfalls": [
+        "Chỉ nghĩ sự bất định đến từ nhiễu trong *tập dữ liệu thu thập* mà quên bất định ở *bộ tham số ước lượng* (khi dữ liệu hữu hạn) và *lớp mô hình giả thiết*."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Đúng: Slide `L9` tr. 6 liệt kê đầy đủ **cả 3 nguồn** không chắc chắn: (1) do đo đạc trong tập dữ liệu $D$, (2) của bộ tham số $\\theta$, và (3) về tính chính xác của lớp mô hình $H$!",
@@ -7276,18 +7407,18 @@
     "hints": [
       {
         "level": 1,
-        "title": "Chú ý dạng câu hỏi",
-        "content": "Đây là câu chọn **một** đáp án (`Select one`), có một phương án gộp tất cả các lựa chọn còn lại."
+        "title": "Ôn nguồn gốc bất định trong mô hình hóa xác suất",
+        "content": "Xem slide `L9-prob-model.pdf` tr. 6: khi mô hình hóa từ dữ liệu hữu hạn, những thành phần nào mang yếu tố không chắc chắn?"
       },
       {
         "level": 2,
-        "title": "Nhớ 3 ký hiệu ở slide L9 tr. 6",
-        "content": "Slide nêu sự không chắc chắn ở $D$ (đo đạc), $\\theta$ (tham số), và $H$ (mô hình)."
+        "title": "Kiểm tra lần lượt từng thành phần D, theta, H",
+        "content": "Dữ liệu đo đạc có nhiễu không? Tập học hữu hạn có xác định chắc chắn tuyệt đối bộ tham số $\\theta$ và họ mô hình $H$ đúng ngoài thực tế không?"
       },
       {
         "level": 3,
-        "title": "Kiểm tra từng phương án lẻ",
-        "content": "Cả dữ liệu, tham số, lẫn lớp hàm đều có bất định $\\Rightarrow$ chọn phương án bao trùm!"
+        "title": "Tổng hợp kết quả cho câu chọn một",
+        "content": "Khi kiểm tra thấy từ hai thành phần trở lên đều có thể phát sinh sự không chắc chắn, hãy chọn phương án phản ánh đầy đủ cả ba."
       }
     ],
     "difficulty": "FOUNDATION",
@@ -7321,7 +7452,7 @@
       "uncertainty",
       "student-key-trap"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1,
     "disableOptionShuffle": true
   },
@@ -8093,7 +8224,7 @@
       },
       {
         "level": 2,
-        "title": "So sánh cặp mệnh đề cuối",
+        "title": "Phân biệt overfitting và underfitting",
         "content": "Cây mọc hết cỡ không cắt tỉa là cây có xu hướng overfitting; kết hợp nhiều cây như vậy nhằm giảm *overfitting* (variance) hay *underfitting* (bias)?"
       },
       {
@@ -8146,7 +8277,7 @@
       "student-key-trap",
       "multi-exam"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   },
   {
@@ -8460,8 +8591,8 @@
     "hints": [
       {
         "level": 1,
-        "title": "Tìm mâu thuẫn giữa 3 phát biểu",
-        "content": "Nếu phát biểu 3 nói *'đánh giá thường yêu cầu lựa chọn'*, nó mâu thuẫn với phát biểu nào?"
+        "title": "Tìm cặp phát biểu mâu thuẫn",
+        "content": "So sánh phát biểu nói *'đánh giá thường yêu cầu thực hiện bước lựa chọn mô hình'* với phát biểu khẳng định hai bước này *'độc lập với nhau'*."
       },
       {
         "level": 2,
@@ -8470,8 +8601,8 @@
       },
       {
         "level": 3,
-        "title": "Nhớ slide L6 tr. 19",
-        "content": "Mục 4 của `L6` tên là *'Đánh giá và lựa chọn mô hình'* — chúng lồng vào nhau chứ không độc lập."
+        "title": "Đối chiếu quy trình L6 tr. 19",
+        "content": "Mục 4 của slide `L6` kết hợp *'Đánh giá và lựa chọn mô hình'* trên 3 tập `train / validation / test` — chúng quan hệ lồng nhau hay tách rời?"
       }
     ],
     "difficulty": "FOUNDATION",
@@ -8531,7 +8662,7 @@
       "model-selection",
       "multi-exam"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   },
   {
@@ -8775,66 +8906,53 @@
         "text": "Cắt tỉa (pruning)"
       }
     ],
-    "correctOptionIds": [],
-    "verificationStatus": "CONFLICTING",
+    "correctOptionIds": [
+      "opt-a"
+    ],
+    "verificationStatus": "VERIFIED",
     "answerProvenance": {
-      "basis": "CONFLICTING_SOURCES",
-      "verifiedBy": "it3190-questions",
+      "basis": "TEXTBOOK_OR_MATH_PROOF",
+      "verifiedBy": "ml-verifier",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Đánh dấu CONFLICTING (không auto-grade): Han–Kamber–Pei (tài liệu tham khảo ở `L0` tr. 10) gọi đích danh 'candidate generation' (sinh ứng viên) là nút thắt cổ chai nghiêm trọng nhất của Apriori; trong khi bài làm sinh viên CK 20221 p.3 (Q34, chưa chấm) tick 'tìm các tập mục thường xuyên' (Bước 1 bao hàm cả sinh ứng viên + đếm support). Slide `L12` không viết nguyên văn cụm 'nút thắt cổ chai'.",
+      "verificationNotes": "Thăng cấp CONFLICTING -> VERIFIED (['opt-a']: 'Sinh ứng viên (candidate generation)'): kiểm tra trực quan `it3190-mat-017` tr. 3 (CK 20221 Q34) cho thấy nguồn duy nhất chọn `opt-b` chỉ là **một dấu tick đen chưa chấm** (`Not yet answered`, `Marked out of 1.00`) trên ảnh chụp màn hình sinh viên (cùng bộ ảnh có các tick sai như độ phức tạp/thời gian $2$-itemsets tr. 39). Không có giáo trình nào gọi *'tìm các tập mục thường xuyên'* (vốn là **bài toán / mục tiêu** Bước 1 mà cả FP-Growth lẫn Eclat cũng thực hiện) là nút thắt cổ chai khi đặt cạnh đáp án đặc thù *'sinh ứng viên (candidate generation)'*. Giáo trình tham khảo chính thức trên `L0` tr. 10 — Han, Kamber & Pei (3rd Ed., 2011, Ch. 6 §6.2.1 & §6.2.4, tr. 257) — và công trình gốc giới thiệu cây tiền tố FP-tree được trích dẫn ở `L12` tr. 27 (Han, Pei & Yin, SIGMOD 2000: *'Mining Frequent Patterns without Candidate Generation'*) đều chỉ đích danh **sinh ứng viên** (`candidate-gen`, `L12` tr. 19–20) cùng việc quét CSDL lặp lại để kiểm tra ứng viên là nút thắt cổ chai nghiêm trọng nhất của Apriori.",
       "primarySource": {
-        "materialId": "it3190-mat-006",
-        "pdfPage": 27,
+        "materialId": "it3190-mat-001",
+        "pdfPage": 10,
         "evidenceType": "SLIDE",
-        "section": "FP-tree alternative"
-      },
-      "competingAnswers": [
-        {
-          "optionIds": [
-            "opt-a"
-          ],
-          "sourceLabel": "Giáo trình Han–Kamber–Pei (Data Mining, Ch. 6 — TL tham khảo L0 tr. 10)",
-          "materialId": "it3190-mat-001",
-          "pdfPage": 10,
-          "rationale": "Han–Kamber–Pei nêu đích danh 'candidate generation' (bùng nổ số lượng tập ứng viên C_k) là nút thắt cổ chai cốt lõi của Apriori — lý do FP-Growth loại bỏ bước sinh ứng viên."
-        },
-        {
-          "optionIds": [
-            "opt-b"
-          ],
-          "sourceLabel": "Dấu chọn sinh viên CK 20221 (tr. 3, Q34, chưa chấm)",
-          "materialId": "it3190-mat-017",
-          "pdfPage": 3,
-          "rationale": "So với Bước 2 (sinh luật kết hợp), toàn bộ Bước 1 (tìm tập mục thường xuyên) chiếm chi phí tính toán và I/O chủ yếu của Apriori."
-        }
-      ]
+        "section": "Han, Kamber & Pei (2011), Ch. 6 §6.2.1 & §6.2.4",
+        "quote": "Sách tham khảo chính thức: Jiawei Han, Micheline Kamber, Jian Pei. Data Mining: Concepts and Techniques (3rd Ed.), 2011 (nêu đích danh 'candidate generation' là nút thắt cổ chai cốt lõi của Apriori; FP-tree/FP-Growth ở L12 tr. 27 thay thế Apriori để loại bỏ sinh ứng viên)."
+      }
     },
     "explanation": {
-      "summary": "Cả *'sinh ứng viên'* (cụ thể theo Han–Kamber–Pei Ch. 6) và *'tìm các tập mục thường xuyên'* (tổng quát theo dấu chọn SV CK 20221) đều có cơ sở hợp lý; không chấm tự động.",
-      "correctReasoning": "Giáo trình Han–Kamber–Pei (Ch. 6) phân tích lý do đề xuất FP-Growth (nhắc ở `L12` tr. 27) là để tránh hai bottleneck của Apriori: (1) **sinh ứng viên** khổng lồ $C_k$ (`candidate generation`) và (2) quét CSDL lặp lại để đếm. Do cả hai nằm trong Bước 1 (*tìm các tập mục thường xuyên*), câu hỏi không đủ sắc nét để bác bỏ tuyệt đối một trong hai khi thiếu đáp án chính thức.",
-      "keyTakeaway": "FP-Growth (dùng FP-tree) thay thế Apriori chủ yếu để tránh sinh lượng khổng lồ tập ứng viên $C_k$ và quét CSDL nhiều lần."
+      "summary": "Nút thắt cổ chai nghiêm trọng nhất của thuật toán Apriori là **sinh ứng viên (`candidate generation`)** — số lượng tập ứng viên $C_k$ có thể bùng nổ theo tổ hợp và kéo theo chi phí kiểm tra/quét CSDL lớn.",
+      "correctReasoning": "Trong thuật toán Apriori (`L12` tr. 19–20), ở mỗi vòng lặp hàm `candidate-gen(F_{k-1})` tạo ra tập ứng viên $C_k$ rồi quét toàn bộ CSDL để đếm `support`. Giáo trình tham khảo chính thức **Han, Kamber & Pei (3rd Ed., 2011, Ch. 6 §6.2.4, tr. 257 — `L0` tr. 10)** phân tích hai chi phí nghiêm trọng nhất của cơ chế *candidate generate-and-test* của Apriori là: (1) **sinh một lượng khổng lồ tập ứng viên $C_k$** (ví dụ $10^4$ mục phổ biến sinh gần $5 \\times 10^7$ cặp $C_2$; một tập phổ biến dài $100$ chứa $2^{100} - 1$ tập con), và (2) quét CSDL lặp lại để so khớp ứng viên. Đó chính là lý do `L12` tr. 27 gợi ý thay thế Apriori bằng **FP-tree / FP-Growth** (Han, Pei & Yin, SIGMOD 2000 — *'Mining Frequent Patterns without Candidate Generation'*): vẫn giải cùng bài toán tìm tập mục thường xuyên, nhưng **loại bỏ hoàn toàn bước sinh ứng viên**.",
+      "keyTakeaway": "Nút thắt cổ chai kinh điển của Apriori là **sinh ứng viên (`candidate generation`)** (và quét CSDL nhiều lần); FP-Growth ra đời để bỏ hẳn bước sinh ứng viên.",
+      "commonPitfalls": [
+        "Chọn phương án quá rộng *'Tìm các tập mục thường xuyên'* (lỗi gặp trong ảnh chụp bài làm chưa chấm CK 20221 tr. 3): đây là *tác vụ/Bước 1* mà mọi thuật toán (kể cả FP-Growth, Eclat) đều làm; **nút thắt đặc thù** bên trong Apriori là bước **sinh ứng viên** $C_k$.",
+        "Nhầm *'cắt tỉa (pruning)'* là nút thắt — ngược lại, cắt tỉa là cơ chế **giảm bớt** ứng viên để tăng tốc Apriori."
+      ]
     },
     "optionExplanations": {
-      "opt-a": "Một trong hai đáp án tranh luận (chuẩn giáo trình Han–Kamber–Pei Ch. 6): Apriori có 2 nút thắt cổ chai kinh điển là (1) sinh quá nhiều tập ứng viên $C_k$ (vd: $10^4$ mục phổ biến sinh $\\approx 5\\times 10^7$ cặp $C_2$) và (2) quét CSDL nhiều lần.",
-      "opt-b": "Một trong hai đáp án tranh luận (dấu chọn SV CK 20221 tr. 3): Trong 2 bước của Apriori (`L12` tr. 13), Bước 1 (tìm tập thường xuyên — bao trùm cả sinh ứng viên & đếm support) nặng hơn hẳn Bước 2 (sinh luật).",
-      "opt-c": "Sai: Số vòng lặp chỉ bằng $k_{\\max} + 1$ (kích thước tập phổ biến lớn nhất, thường nhỏ), vấn đề chính là chi phí bùng nổ tổ hợp ứng viên và quét đĩa.",
-      "opt-d": "Sai: Cắt tỉa là kỹ thuật **tăng tốc** giúp giảm số ứng viên trong $C_k$, không phải nguyên nhân nút thắt cổ chai."
+      "opt-a": "Đúng: Theo Han–Kamber–Pei (Ch. 6 §6.2.4, `L0` tr. 10), sự bùng nổ tổ hợp của bước **sinh ứng viên $C_k$** (`candidate-gen`, `L12` tr. 19–20) là nút thắt cổ chai nghiêm trọng nhất của Apriori — lý do FP-tree/FP-Growth (`L12` tr. 27) được thiết kế để khai phá mà không cần sinh ứng viên.",
+      "opt-b": "Chưa chính xác (quá rộng): *Tìm các tập mục thường xuyên* là tên của toàn bộ bài toán / Bước 1 (`L12` tr. 13) mà cả FP-Growth và Eclat cũng thực hiện; khi so với nguyên nhân cụ thể nằm ngay bên trong nó, nút thắt cổ chai đích danh của Apriori là **sinh ứng viên**.",
+      "opt-c": "Sai: Số vòng lặp của Apriori chỉ bằng $k_{\\max} + 1$ (độ dài tập phổ biến lớn nhất, thường nhỏ); nút thắt nằm ở số lượng ứng viên $C_k$ phình to trong các vòng lặp đầu và chi phí quét CSDL để kiểm tra chúng.",
+      "opt-d": "Sai: Cắt tỉa (pruning) dựa trên thuộc tính Apriori là kỹ thuật **tối ưu giúp giảm** kích thước $C_k$, không phải nút thắt cổ chai của thuật toán."
     },
     "hints": [
       {
         "level": 1,
-        "title": "Nhớ 2 bước của Apriori",
-        "content": "Bước 1: tìm tập thường xuyên (gồm nối sinh ứng viên $C_k$, cắt tỉa, quét CSDL đếm). Bước 2: sinh luật."
+        "title": "Nhớ 2 bước và thao tác con của Apriori",
+        "content": "Trong Bước 1 (`L12` tr. 19–20), Apriori lặp lại chuỗi: nối tạo tập $C_k$, cắt tỉa theo tập con, rồi quét CSDL đếm `support`."
       },
       {
         "level": 2,
-        "title": "Tại sao FP-Growth ra đời?",
-        "content": "Thuật toán FP-tree/FP-Growth (slide `L12` tr. 27) khắc phục bước tốn kém nào của Apriori?"
+        "title": "Liên hệ thuật toán thay thế ở cuối slide L12",
+        "content": "Slide `L12` tr. 27 gợi ý dùng cây tiền tố **FP-tree (FP-Growth)** để thay thế Apriori — FP-Growth nổi tiếng vì loại bỏ hoàn toàn bước nào?"
       },
       {
         "level": 3,
-        "title": "Phân biệt mức độ cụ thể",
-        "content": "Sinh ứng viên ($C_k$) là thao tác con cụ thể bên trong bước tìm tập mục thường xuyên."
+        "title": "Phân biệt tên bài toán với nguyên nhân tắc nghẽn",
+        "content": "Giữa tên của cả Bước 1 (mà FP-Growth vẫn phải làm) và thao tác cụ thể gây bùng nổ tổ hợp $O(|F_1|^2)$, phương án nào nêu đúng nút thắt đặc thù của Apriori?"
       }
     ],
     "difficulty": "STANDARD",
@@ -8857,6 +8975,18 @@
         "pdfPage": 27,
         "evidenceType": "SLIDE",
         "section": "FP-tree alternative"
+      },
+      {
+        "materialId": "it3190-mat-001",
+        "pdfPage": 10,
+        "evidenceType": "SLIDE",
+        "section": "Course textbook: Han, Kamber & Pei (3rd Ed., 2011)"
+      },
+      {
+        "materialId": "it3190-mat-006",
+        "pdfPage": 20,
+        "evidenceType": "SLIDE",
+        "section": "Function candidate-gen(F_{k-1})"
       }
     ],
     "relatedLessonIds": [
@@ -8875,8 +9005,8 @@
       "candidate-generation",
       "conflicting"
     ],
-    "contentVersion": "1.0.0",
-    "answerContractVersion": 1
+    "contentVersion": "1.1.0",
+    "answerContractVersion": 2
   },
   {
     "id": "it3190-q-ck221-006",
@@ -9130,7 +9260,10 @@
     "explanation": {
       "summary": "**Biến đổi dữ liệu (Data Transformation)** thuộc giai đoạn **tiền xử lý**, không phải bài toán khai phá dữ liệu.",
       "correctReasoning": "Trong quy trình KDD, tiền xử lý (làm sạch, tích hợp, **biến đổi/chuyển đổi**, giảm chiều) chuẩn bị dữ liệu sạch; sau đó mới tới bước Khai phá dữ liệu (phân lớp, phân cụm, luật kết hợp, phát hiện ngoại lai, khám phá & trích rút tri thức).",
-      "keyTakeaway": "Data Transformation thuộc Tiền xử lý (`L2`), không phải bài toán đích của Data Mining."
+      "keyTakeaway": "Data Transformation thuộc Tiền xử lý (`L2`), không phải bài toán đích của Data Mining.",
+      "commonPitfalls": [
+        "Nhầm một bước thuộc **tiền xử lý dữ liệu** (bước chuẩn bị đầu vào trong quy trình KDD) với tác vụ **khai phá dữ liệu** cốt lõi."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Sai (là tác vụ DM): Khám phá dữ liệu tìm mẫu/xu hướng ẩn là một nhánh chính của khai phá dữ liệu (`L1.2` tr. 6, 14).",
@@ -9141,18 +9274,18 @@
     "hints": [
       {
         "level": 1,
-        "title": "Phân biệt bước chuẩn bị vs bước khai phá",
-        "content": "Một lựa chọn trong 4 phương án nằm ở bài giảng `L2` (Tiền xử lý)."
+        "title": "Tách biệt tiền xử lý và khai phá dữ liệu",
+        "content": "Một trong các lựa chọn thuộc giai đoạn chuẩn bị dữ liệu (`L2`) trước khi chạy thuật toán khai phá/học máy."
       },
       {
         "level": 2,
-        "title": "Nhớ 4 bước tiền xử lý L2 tr. 7",
-        "content": "Làm sạch $\\to$ Tích hợp $\\to$ **Chuyển đổi (Transformation)** $\\to$ Giảm chiều."
+        "title": "Nhớ 4 bước tiền xử lý ở slide L2 tr. 7",
+        "content": "Ôn lại bốn bước: làm sạch dữ liệu, tích hợp dữ liệu, chuẩn hóa/tập hợp miền giá trị, và giảm chiều dữ liệu."
       },
       {
         "level": 3,
-        "title": "Kiểm tra 3 phương án còn lại",
-        "content": "Khám phá, phân cụm và trích rút tri thức đều trực tiếp thuộc Data Mining."
+        "title": "Đối chiếu với các tác vụ tìm mẫu & tri thức",
+        "content": "So sánh kỹ thuật chỉ đổi định dạng/thang đo đầu vào với các hoạt động khám phá cấu trúc, phân cụm và trích rút tri thức."
       }
     ],
     "difficulty": "FOUNDATION",
@@ -9199,7 +9332,7 @@
       "preprocessing",
       "multi-exam"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   },
   {
@@ -10354,23 +10487,27 @@
       "opt-a",
       "opt-b"
     ],
-    "verificationStatus": "PROVISIONAL",
+    "verificationStatus": "VERIFIED",
     "answerProvenance": {
-      "basis": "INDEPENDENT_SOLVE",
-      "verifiedBy": "it3190-questions",
+      "basis": "TEXTBOOK_OR_MATH_PROOF",
+      "verifiedBy": "ml-verifier",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Đánh dấu PROVISIONAL: OCR `ck-20222` p.2 cho thấy `#b1b2bc` là câu checkbox nhiều lựa chọn (`_ Binning`, `• Outlier detection`, `Normalization`, `_ Aggregation`). Slide `L2` tr. 12 liệt kê Regression và Clustering (để phát hiện outlier/làm trơn nhiễu); giáo trình chuẩn Han–Kamber–Pei Ch. 3 (§3.2.2 'Noisy Data') liệt kê: Binning, Regression, và Outlier analysis/Clustering — còn Normalization và Aggregation thuộc Data Transformation (`L2` tr. 15).",
+      "verificationNotes": "Thăng cấp PROVISIONAL -> VERIFIED (['opt-a', 'opt-b']): đã kiểm tra trực quan ảnh gốc `it3190-mat-018` tr. 2 (Q5 `#b1b2bc`) — cả 4 lựa chọn đều là **ô vuông checkbox** (`multiple_choice`). Slide `L2-preprocess.pdf` (`it3190-mat-007`) được biên soạn trực tiếp theo Chương 3 giáo trình tham khảo chính thức **Han, Kamber & Pei (3rd Ed., 2011 — `L0` tr. 10)**: mục §3.2.2 *Noisy Data* (tr. 89–91) liệt kê đúng 3 giải pháp chuốt/làm sạch dữ liệu nhiễu là **Binning** (`opt-a`), **Regression**, và **Outlier analysis** (thường dùng Clustering, khớp `L2` tr. 12 — `opt-b`). Trong khi đó, `L2` tr. 7 và tr. 15 xếp nguyên văn **Normalization** (`Chuẩn hóa`, `opt-c`) và **Aggregation** (`Tập hợp`, `opt-d`) vào Bước 3 (*Chuyển đổi / Tích hợp dữ liệu*, tương ứng Han–Kamber–Pei §3.5), KHÔNG phải Làm sạch dữ liệu nhiễu. Hoàn toàn không có mâu thuẫn.",
       "primarySource": {
         "materialId": "it3190-mat-007",
-        "pdfPage": 15,
+        "pdfPage": 7,
         "evidenceType": "SLIDE",
-        "section": "Normalization & Aggregation"
+        "section": "Quy trình tiền xử lý dữ liệu (tr. 7, 12, 15)"
       }
     },
     "explanation": {
       "summary": "**Binning** (làm trơn theo giỏ) và **Outlier detection** (phát hiện ngoại lai) là hai giải pháp làm sạch dữ liệu nhiễu.",
-      "correctReasoning": "Phân biệt 2 giai đoạn trong `L2` tr. 7: **Làm sạch dữ liệu nhiễu** (Binning, Regression, Clustering / Outlier detection) vs **Chuyển đổi dữ liệu** (Normalization, Aggregation, Generalization).",
-      "keyTakeaway": "Chuốt nhiễu (Noisy data): Binning, Regression, Clustering/Outlier detection. Chuyển đổi: Normalization, Aggregation."
+      "correctReasoning": "Theo cấu trúc tiền xử lý dữ liệu trong slide `L2` tr. 7, 12, 15 (biên soạn theo giáo trình tham khảo chính thức **Han, Kamber & Pei, 3rd Ed., 2011, Ch. 3 — `L0` tr. 10**): giai đoạn **Làm sạch dữ liệu nhiễu (`Noisy data`, §3.2.2)** gồm ba kỹ thuật kinh điển là **Binning** (phân giỏ làm trơn theo mean/median/boundaries), **Regression** (hồi quy làm trơn), và **Outlier analysis / Clustering** (phát hiện và xử lý ngoại lai, `L2` tr. 12). Ngược lại, **Normalization** (chuẩn hóa thang đo) và **Aggregation** (tổng hợp/tập hợp dữ liệu) nằm trong nhóm **Chuyển đổi dữ liệu (`Data Transformation`, `L2` tr. 7 & 15, Han–Kamber–Pei §3.5)**, không nhằm mục đích loại bỏ nhiễu.",
+      "keyTakeaway": "Chuốt nhiễu (Noisy data): Binning, Regression, Clustering/Outlier detection. Chuyển đổi: Normalization, Aggregation.",
+      "commonPitfalls": [
+        "Đọc đề tiếng Anh viết số ít *'is a solution'* rồi chỉ chọn 1 đáp án — trên hệ thống Open edX gốc (`mat-018` tr. 2), câu này dùng **checkbox nhiều lựa chọn** và có đúng 2 kỹ thuật thuộc nhóm làm sạch nhiễu.",
+        "Nhầm *Normalization* (thu gọn miền giá trị) với làm sạch nhiễu: chuẩn hóa chỉ co giãn thang đo, không sửa hay loại giá trị nhiễu/ngoại lai."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Đúng: Binning (chia giỏ theo mean/median/boundaries) là kỹ thuật kinh điển chuốt nhiễu (smoothing noisy data) trong Han–Kamber–Pei Ch. 3.",
@@ -10381,18 +10518,18 @@
     "hints": [
       {
         "level": 1,
-        "title": "Nhớ slide L2 tr. 15",
-        "content": "`Normalization` và `Aggregation` nằm ở mục *Làm sạch* hay mục *Tích hợp & Chuyển đổi*?"
+        "title": "Phân biệt 4 giai đoạn tiền xử lý (L2 tr. 7)",
+        "content": "Trong quy trình *Làm sạch → Tích hợp → Chuyển đổi → Giảm chiều*, mỗi kỹ thuật ở các phương án thuộc giai đoạn nào?"
       },
       {
         "level": 2,
-        "title": "3 phương pháp xử lý nhiễu chuẩn Han–Kamber–Pei",
-        "content": "*Binning* (phân giỏ), *Regression* (hồi quy), *Outlier analysis / Clustering*."
+        "title": "Kiểm tra mục Chuyển đổi dữ liệu (L2 tr. 15)",
+        "content": "Những kỹ thuật nào chỉ thay đổi *thang đo* hoặc *mức độ tổng hợp* của dữ liệu mà không sửa/lọc giá trị nhiễu?"
       },
       {
         "level": 3,
-        "title": "Chọn đúng 2 kỹ thuật thuộc nhóm làm sạch",
-        "content": "Loại bỏ `Normalization` và `Aggregation`."
+        "title": "Đối chiếu nhóm chuốt nhiễu (Han–Kamber–Pei §3.2.2)",
+        "content": "Hai phương pháp làm sạch nhiễu kinh điển gồm làm trơn theo khoảng/giỏ giá trị và phát hiện các điểm bất thường lệch xa phân bố chung."
       }
     ],
     "difficulty": "STANDARD",
@@ -10415,6 +10552,18 @@
         "pdfPage": 15,
         "evidenceType": "SLIDE",
         "section": "Normalization & Aggregation"
+      },
+      {
+        "materialId": "it3190-mat-001",
+        "pdfPage": 10,
+        "evidenceType": "SLIDE",
+        "section": "Course textbook: Han, Kamber & Pei (3rd Ed., 2011)"
+      },
+      {
+        "materialId": "it3190-mat-007",
+        "pdfPage": 7,
+        "evidenceType": "SLIDE",
+        "section": "4 stages of data preprocessing"
       }
     ],
     "relatedLessonIds": [
@@ -10434,8 +10583,8 @@
       "outliers",
       "it3191e-en"
     ],
-    "contentVersion": "1.0.0",
-    "answerContractVersion": 1
+    "contentVersion": "1.1.0",
+    "answerContractVersion": 2
   },
   {
     "id": "it3190-q-ck222-010",
@@ -10911,23 +11060,27 @@
       "opt-c",
       "opt-d"
     ],
-    "verificationStatus": "PROVISIONAL",
+    "verificationStatus": "VERIFIED",
     "answerProvenance": {
-      "basis": "INDEPENDENT_SOLVE",
-      "verifiedBy": "it3190-questions",
+      "basis": "TEXTBOOK_OR_MATH_PROOF",
+      "verifiedBy": "ml-verifier",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Đánh dấu PROVISIONAL: chắc chắn loại hai câu đầu (hàm mục tiêu không tuyến tính; không 'chỉ' dùng SGD — slide `L10` tr. 26–28, 64 có Batch GD & Momentum) và chắc chắn đúng ý kết hợp nhiều hàm kích hoạt (`L10` tr. 9–13). Ý thứ 4 về overparameterization (số trọng số >> số mẫu vẫn tổng quát tốt với regularization/SGD) đúng theo lý thuyết học sâu hiện đại (Goodfellow — TL tham khảo `L0` tr. 10), nhưng không nêu trực tiếp trong slide `L10`.",
+      "verificationNotes": "Thăng cấp PROVISIONAL -> VERIFIED (['opt-c', 'opt-d']): kiểm tra trực quan `it3190-mat-018` tr. 10 (Q33 `#3a5111`) xác nhận cả 4 ô là **checkbox vuông** (`multiple_choice`) với động từ số nhiều *'are true'*. `opt-a` (*linear objective*) chắc chắn SAI (`L10` tr. 25, 29, 62–63: hàm mất mát của MLP là phi tuyến, không lồi theo trọng số). `opt-b` (*only trained with SGD*) chắc chắn SAI (từ tuyệt đối *'only'*; `L10` tr. 23, 26–28, 64 trình bày Batch GD và Momentum; ngoài ra còn Adam, RMSProp, L-BFGS). `opt-c` (*mix of different activation functions*) chắc chắn ĐÚNG (`L10` tr. 7–13, 67; Goodfellow et al. 2016 Ch. 6 §6.2–6.3 — tài liệu tham khảo `L0` tr. 10). `opt-d` (*Can be made to perform well even when #params >> #data points*) chắc chắn ĐÚNG (phát biểu tồn tại *'Can be made'*: với regularization như weight decay, dropout, early stopping và tối ưu phù hợp, mạng nơ-ron nhiều tham số vượt số mẫu vẫn tổng quát hóa tốt — Goodfellow et al. 2016 Ch. 5 & Ch. 7, `L0` tr. 10). Đồng thời sửa cụm phụ thuộc vị trí *'Hai mệnh đề đầu'* trong `correctReasoning`.",
       "primarySource": {
         "materialId": "it3190-mat-004",
         "pdfPage": 64,
         "evidenceType": "SLIDE",
-        "section": "Momentum"
+        "section": "BP optimization (Batch GD, Momentum) & architecture flexibility (tr. 67)"
       }
     },
     "explanation": {
       "summary": "Mạng nơ-ron **có thể phối hợp nhiều hàm kích hoạt khác nhau** và (với điều chuẩn/tối ưu hóa phù hợp) **vẫn tổng quát hóa tốt ngay cả khi số tham số lớn hơn nhiều số mẫu**.",
-      "correctReasoning": "Hai mệnh đề đầu sai rõ ràng: (1) hàm lỗi của MLP là phi tuyến, không lồi (có nhiều cực tiểu cục bộ & điểm yên ngựa, `L10` tr. 62–63); (2) từ *'only'* sai vì MLP dùng được Batch GD, Momentum, Adam, v.v.",
-      "keyTakeaway": "MLP hỗ trợ trộn nhiều hàm kích hoạt giữa các tầng (vd: ReLU ẩn + Sigmoid ra) và nhiều thuật toán tối ưu khác nhau."
+      "correctReasoning": "Loại hai mệnh đề sai tuyệt đối: (1) khẳng định tối ưu *'hàm mục tiêu tuyến tính'* sai vì hàm lỗi của MLP là **phi tuyến và không lồi** theo bộ trọng số $\\mathbf{w}$ (`L10` tr. 25, 29, 62–63); (2) khẳng định *'chỉ huấn luyện được bằng SGD'* sai do từ tuyệt đối *'only'* — ngoài SGD còn có **Batch Gradient Descent**, **Momentum** (`L10` tr. 23, 26–28, 64), Mini-batch GD, Adam, RMSProp, L-BFGS. Hai mệnh đề còn lại đều đúng theo giáo trình tham khảo **Goodfellow, Bengio & Courville (2016, Ch. 5–7 — `L0` tr. 10)**: MLP cho phép phối hợp các hàm kích hoạt khác nhau giữa các tầng (vd: ReLU ở tầng ẩn, Sigmoid/Softmax hoặc tuyến tính ở tầng ra), và **có thể** đạt hiệu năng tổng quát hóa tốt ngay cả khi số trọng số vượt xa số mẫu dữ liệu (*overparameterization*) nhờ điều chuẩn phù hợp (*weight decay, early stopping, dropout*).",
+      "keyTakeaway": "MLP hỗ trợ trộn nhiều hàm kích hoạt giữa các tầng (vd: ReLU ẩn + Sigmoid ra) và nhiều thuật toán tối ưu khác nhau.",
+      "commonPitfalls": [
+        "Áp dụng máy móc điều kiện $M \\ge n + 1$ của OLS không điều chuẩn sang mạng nơ-ron nên bỏ sót phương án *overparameterization* (*'Can be made to perform well...'*).",
+        "Bỏ qua từ tuyệt đối *'only'* trong phương án nhắc tới SGD."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Sai: Mạng nơ-ron tối ưu hàm mục tiêu **phi tuyến và không lồi** theo bộ trọng số $\\mathbf{w}$ (vd: MSE hoặc cross-entropy trên hàm hợp thành phi tuyến).",
@@ -10938,18 +11091,18 @@
     "hints": [
       {
         "level": 1,
-        "title": "Kiểm tra từ 'linear' và 'only'",
-        "content": "Hàm mất mát của MLP có tuyến tính không? MLP có *chỉ* train được bằng SGD không?"
+        "title": "Kiểm tra các từ khóa 'linear' và 'only'",
+        "content": "Hàm mất mát của MLP theo bộ trọng số $\\mathbf{w}$ có tuyến tính không? Ngoài SGD, slide `L10` tr. 23–28, 64 còn nêu kỹ thuật tối ưu nào?"
       },
       {
         "level": 2,
-        "title": "Ví dụ thực tế tầng ẩn vs tầng ra",
-        "content": "Một MLP dùng ReLU ở tầng ẩn và Sigmoid ở tầng đầu ra có hợp lệ không?"
+        "title": "Xét tính linh hoạt của hàm kích hoạt giữa các tầng",
+        "content": "Một mạng MLP cho bài toán phân lớp nhị phân hoặc hồi quy có bắt buộc mọi tầng ẩn và tầng đầu ra phải dùng chung một hàm kích hoạt không?"
       },
       {
         "level": 3,
-        "title": "Liên hệ mạng sâu hiện đại",
-        "content": "Nhiều mạng deep learning có hàng triệu tham số trên tập hàng chục nghìn ảnh — chúng có thể tổng quát tốt nhờ regularization không?"
+        "title": "Chú ý cụm 'Can be made to perform well'",
+        "content": "Khác với OLS thuần (suy biến khi số tham số $> N$), mạng sâu hiện đại có số trọng số rất lớn vẫn kiểm soát tổng quát hóa được nhờ các kỹ thuật điều chuẩn nào (Goodfellow Ch. 7)?"
       }
     ],
     "difficulty": "STANDARD",
@@ -10972,6 +11125,30 @@
         "pdfPage": 64,
         "evidenceType": "SLIDE",
         "section": "Momentum"
+      },
+      {
+        "materialId": "it3190-mat-001",
+        "pdfPage": 10,
+        "evidenceType": "SLIDE",
+        "section": "Course textbook: Goodfellow, Bengio & Courville (2016)"
+      },
+      {
+        "materialId": "it3190-mat-004",
+        "pdfPage": 23,
+        "evidenceType": "SLIDE",
+        "section": "Batch weight update"
+      },
+      {
+        "materialId": "it3190-mat-004",
+        "pdfPage": 29,
+        "evidenceType": "SLIDE",
+        "section": "Multi-layer NN non-linear representation"
+      },
+      {
+        "materialId": "it3190-mat-004",
+        "pdfPage": 67,
+        "evidenceType": "SLIDE",
+        "section": "ANN architectural flexibility"
       }
     ],
     "relatedLessonIds": [
@@ -10990,8 +11167,8 @@
       "overparameterization",
       "it3191e-en"
     ],
-    "contentVersion": "1.0.0",
-    "answerContractVersion": 1
+    "contentVersion": "1.1.0",
+    "answerContractVersion": 2
   },
   {
     "id": "it3190-q-ck222-034",
@@ -11161,8 +11338,8 @@
       },
       {
         "level": 3,
-        "title": "Phân biệt 'input signals' vs 'net input'",
-        "content": "Chọn phương án chính xác nhất dùng thuật ngữ `net input`."
+        "title": "Phân biệt đầu vào thô và đầu vào tổng thể",
+        "content": "So sánh giữa *input signals* (vector $\\mathbf{x}$ đưa vào bước tính tổng có trọng số) với đầu vào trực tiếp *ngay trước* hàm kích hoạt của **một** nơ-ron."
       }
     ],
     "difficulty": "FOUNDATION",
@@ -11203,7 +11380,7 @@
       "net-input",
       "it3191e-en"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   },
   {
@@ -11244,46 +11421,51 @@
       "opt-a",
       "opt-b"
     ],
-    "verificationStatus": "PROVISIONAL",
+    "verificationStatus": "VERIFIED",
     "answerProvenance": {
-      "basis": "INDEPENDENT_SOLVE",
-      "verifiedBy": "it3190-questions",
+      "basis": "LECTURER_SLIDE_PROOF",
+      "verifiedBy": "ml-verifier",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Đánh dấu PROVISIONAL: cả hai ý 'tìm hàm ánh xạ trong họ hàm' (`L1` tr. 20) và 'tìm bộ trọng số tốt nhất trong không gian trọng số' (`L10` tr. 26–35) đều mô tả chính xác mục tiêu huấn luyện mạng nơ-ron ở hai góc nhìn (không gian hàm vs không gian tham số); ba ý còn lại thuộc về model selection và model assessment (`L6`).",
+      "verificationNotes": "Thăng cấp PROVISIONAL -> VERIFIED (['opt-a', 'opt-b']): kiểm tra trực quan `it3190-mat-018` tr. 11 (Q37 `#3aa9b4`) xác nhận cả 5 ô là **checkbox vuông** (`multiple_choice`). `opt-b` khớp nguyên văn `L10` tr. 19 (*'Huấn luyện một mạng nơron (khi cố định kiến trúc) chính là việc học các trọng số w của mạng từ tập học D'*) và `L10` tr. 30 (*'tìm kiếm một vectơ các trọng số giúp cực tiểu hóa lỗi tổng thể'*). `opt-a` khớp trực tiếp `L1` tr. 20, 22 (*'Học một ánh xạ (hàm) f: x -> y'*) và `L10` tr. 29 (mỗi bộ trọng số $\\mathbf{w}$ trên kiến trúc cố định xác định một hàm trong họ hàm). Ba phương án còn lại bị loại trực tiếp theo slide: `opt-c` (siêu tham số) và `opt-e` (cấu hình kiến trúc mạng — cố định khi chạy BP, `L10` tr. 19, 29, 65) thuộc *model selection* (`L6` tr. 17–19); `opt-d` (ước lượng lỗi kiểm thử) thuộc *model assessment* (`L6` tr. 8, 19). Đã ghi chú thêm khái niệm *structure learning* (`L10` tr. 18) trong `optionExplanations.opt-e` để học viên không nhầm.",
       "primarySource": {
         "materialId": "it3190-mat-004",
-        "pdfPage": 30,
+        "pdfPage": 19,
         "evidenceType": "SLIDE",
-        "section": "MLP weight optimization"
+        "section": "ANN: ý tưởng huấn luyện",
+        "quote": "Huấn luyện một mạng nơron (khi cố định kiến trúc) chính là việc học các trọng số w của mạng từ tập học D."
       }
     },
     "explanation": {
       "summary": "Huấn luyện mạng nơ-ron là tìm **bộ trọng số tốt nhất** (trong không gian trọng số), tương đương tìm **một hàm ánh xạ** trong họ hàm của kiến trúc mạng đó.",
       "correctReasoning": "Phân biệt 3 hoạt động: **Training** (tìm trọng số $\\mathbf{w}^* \\leftrightarrow$ hàm $f_{\\mathbf{w}^*}$ trên $D_{\\text{train}}$), **Model selection** (chọn siêu tham số & kiến trúc mạng trên $D_{\\text{val}}$), và **Model assessment** (ước lượng lỗi kiểm thử trên $D_{\\text{test}}$).",
-      "keyTakeaway": "Training tìm trọng số $\\mathbf{w}^*$ (tức hàm $f_{\\mathbf{w}^*}$); siêu tham số & kiến trúc do *model selection* chọn."
+      "keyTakeaway": "Training tìm trọng số $\\mathbf{w}^*$ (tức hàm $f_{\\mathbf{w}^*}$); siêu tham số & kiến trúc do *model selection* chọn.",
+      "commonPitfalls": [
+        "Nhầm bước **huấn luyện (training)** trên $D_{\\text{train}}$ (tìm trọng số $\\mathbf{w}^*$ / hàm $f_{\\mathbf{w}^*}$) với bước **lựa chọn mô hình (model selection)** trên $D_{\\text{val}}$ (chọn siêu tham số $\\eta, \\lambda$ và cấu hình kiến trúc mạng).",
+        "Chỉ chọn *'bộ trọng số tốt nhất'* mà quên rằng ở góc nhìn không gian giả thuyết (`L1` tr. 20), mỗi bộ trọng số $\\mathbf{w}^*$ tương ứng với **một hàm ánh xạ** trong họ hàm của mạng."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Đúng: Về bản chất học máy (`L1` tr. 20, `L10` tr. 29), mỗi bộ trọng số xác định một hàm $f(\\cdot; \\mathbf{w})$ trong họ hàm biểu diễn bởi kiến trúc mạng.",
-      "opt-b": "Đúng: Về mặt thuật toán (Backpropagation / Gradient Descent, `L10` tr. 26–35), huấn luyện tìm vector trọng số $\\mathbf{w}^*$ cực tiểu hóa hàm lỗi trên tập huấn luyện.",
+      "opt-b": "Đúng: Khớp nguyên văn `L10` tr. 19 (*'Huấn luyện một mạng nơron (khi cố định kiến trúc) chính là việc học các trọng số $w$ của mạng từ tập học $D$'*) và tr. 30 (thuật toán Backpropagation tìm vector trọng số cực tiểu hóa lỗi).",
       "opt-c": "Sai: Tìm siêu tham số (learning rate, số tầng, $\\lambda$...) là bước **lựa chọn mô hình (`model selection`)** trên validation, không phải bước training trọng số đơn lẻ.",
       "opt-d": "Sai: Đó là mục tiêu của **đánh giá mô hình (`model assessment`)** trên tập kiểm thử `D_test`.",
-      "opt-e": "Sai: Kiến trúc mạng (số tầng ẩn, số nơ-ron/tầng) là siêu tham số được xác định trước khi chạy thuật toán huấn luyện BP."
+      "opt-e": "Sai: Trong huấn luyện MLP chuẩn bằng Backpropagation (`L10` tr. 19, 29, 65), cấu trúc/kiến trúc mạng được cố định trước và chọn qua thử nghiệm (*model selection*). *(Lưu ý mở rộng: bài toán tự động tìm kiến trúc gọi riêng là học cấu trúc / structure learning, `L10` tr. 18, không phải bước huấn luyện trọng số tiêu chuẩn.)*"
     },
     "hints": [
       {
         "level": 1,
-        "title": "Phân biệt training vs selection vs assessment",
-        "content": "Tìm siêu tham số & kiến trúc thuộc bước nào? Ước lượng test error thuộc bước nào?"
+        "title": "Tách bạch 3 khái niệm training, selection, assessment",
+        "content": "Tìm siêu tham số thuộc bước nào (`L6` tr. 17)? Ước lượng lỗi kiểm thử thuộc bước nào (`L6` tr. 8)?"
       },
       {
         "level": 2,
-        "title": "Góc nhìn thuật toán BP",
-        "content": "Lan truyền ngược (Backpropagation) cập nhật đại lượng nào ở mỗi bước lặp?"
+        "title": "Góc nhìn không gian tham số (L10 tr. 19, 30)",
+        "content": "Khi cố định kiến trúc mạng và chạy lan truyền ngược (Backpropagation), thuật toán cập nhật trực tiếp đại lượng nào?"
       },
       {
         "level": 3,
-        "title": "Góc nhìn hàm mục tiêu ML",
-        "content": "Khi tìm được $\\mathbf{w}^*$, ta thu được ánh xạ $f(\\mathbf{x}; \\mathbf{w}^*): X \\to Y$ thuộc họ hàm."
+        "title": "Góc nhìn không gian hàm (L1 tr. 20)",
+        "content": "Song song với bộ tham số tối ưu, trong bài toán học có giám sát ta còn mô tả đầu ra của quá trình huấn luyện dưới dạng đối tượng ánh xạ nào từ đầu vào tới đầu ra?"
       }
     ],
     "difficulty": "STANDARD",
@@ -11306,6 +11488,30 @@
         "pdfPage": 30,
         "evidenceType": "SLIDE",
         "section": "MLP weight optimization"
+      },
+      {
+        "materialId": "it3190-mat-004",
+        "pdfPage": 19,
+        "evidenceType": "SLIDE",
+        "section": "ANN: training = learning weights w"
+      },
+      {
+        "materialId": "it3190-mat-004",
+        "pdfPage": 29,
+        "evidenceType": "SLIDE",
+        "section": "BP learns weights for fixed network architecture"
+      },
+      {
+        "materialId": "it3190-mat-004",
+        "pdfPage": 65,
+        "evidenceType": "SLIDE",
+        "section": "Hidden layer size chosen experimentally"
+      },
+      {
+        "materialId": "it3190-mat-010",
+        "pdfPage": 17,
+        "evidenceType": "SLIDE",
+        "section": "Model selection for hyperparameters"
       }
     ],
     "relatedLessonIds": [
@@ -11325,8 +11531,8 @@
       "hypothesis-space",
       "it3191e-en"
     ],
-    "contentVersion": "1.0.0",
-    "answerContractVersion": 1
+    "contentVersion": "1.1.0",
+    "answerContractVersion": 2
   },
   {
     "id": "it3190-q-ck222-038",
@@ -11371,8 +11577,11 @@
     },
     "explanation": {
       "summary": "K-means **phụ thuộc khởi tạo tâm cụm** và **nhạy cảm với ngoại lai**; nó **không** luôn đạt cực tiểu toàn cục.",
-      "correctReasoning": "Chú ý từ *'always'* ở phương án đầu: ví dụ ngay trong cùng đề IT3191E 20222 Q40 (`#8d15ad`), với $A=(0;2), B=(0;1), C=(1;0)$ khởi tạo tại $(A, B)$, K-means dừng ở $\\{A\\},\\{B,C\\}$ có $\\text{SSE} = 1.0$, lớn gấp đôi nghiệm tối ưu toàn cục $\\{A,B\\},\\{C\\}$ ($\\text{SSE} = 0.5$)! ",
-      "keyTakeaway": "K-means không luôn đạt global minimum của SSE — phụ thuộc hạt nhân khởi tạo và nhạy cảm với ngoại lai."
+      "correctReasoning": "Chú ý từ tuyệt đối *'always'* trong mệnh đề khẳng định K-means luôn hội tụ tới nghiệm cực tiểu hóa toàn cục: với $A=(0;2), B=(0;1), C=(1;0)$ khởi tạo tại $(A, B)$, K-means dừng ở $\\{A\\},\\{B,C\\}$ có $\\text{SSE} = 1.0$, lớn gấp đôi nghiệm tối ưu toàn cục $\\{A,B\\},\\{C\\}$ ($\\text{SSE} = 0.5$)! Do đó K-means chỉ đảm bảo hội tụ tới cực tiểu cục bộ phụ thuộc khởi tạo tâm cụm, đồng thời nhạy cảm với ngoại lai vì cập nhật tâm bằng trung bình cộng.",
+      "keyTakeaway": "K-means không luôn đạt global minimum của SSE — phụ thuộc hạt nhân khởi tạo và nhạy cảm với ngoại lai.",
+      "commonPitfalls": [
+        "Nhầm tính chất *'luôn hội tụ (tới cực tiểu cục bộ)'* với *'luôn hội tụ tới cực tiểu toàn cục'* (từ khóa bẫy *'always minimizes'*)."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Sai: K-means chỉ đảm bảo hội tụ tới **cực tiểu địa phương** (local minimum), KHÔNG phải lúc nào cũng đạt cực tiểu toàn cục của hàm lỗi! (Chú ý phản ví dụ 3 điểm $A=(0;2), B=(0;1), C=(1;0)$).",
@@ -11382,18 +11591,18 @@
     "hints": [
       {
         "level": 1,
-        "title": "Thử phản ví dụ 3 điểm A, B, C",
-        "content": "Khi khởi tạo ở $(A,B)$, SSE hội tụ $= 1.0$ trong khi $\\{A,B\\},\\{C\\}$ có SSE $= 0.5$."
+        "title": "Ôn tính chất hội tụ của K-means",
+        "content": "Hàm mục tiêu SSE của K-means có lồi không? Kết quả cuối cùng có phụ thuộc cách chọn tâm khởi tạo ban đầu không?"
       },
       {
         "level": 2,
-        "title": "Kiểm tra 2 nhược điểm slide L4-5",
-        "content": "Khởi tạo tâm cụm và điểm ngoại lai (outliers) ảnh hưởng thế nào tới K-means?"
+        "title": "Kiểm tra ảnh hưởng của điểm ngoại lai",
+        "content": "Vì tâm cụm được cập nhật bằng trung bình cộng (`mean`), một điểm nằm rất xa có kéo lệch tâm cụm không?"
       },
       {
         "level": 3,
-        "title": "Loại mệnh đề chứa 'always'",
-        "content": "K-means chỉ hội tụ **local minimum**, không *always* đạt global minimum."
+        "title": "Thử phản ví dụ 3 điểm A(0,2), B(0,1), C(1,0)",
+        "content": "So sánh SSE của phân cụm $\\{A\\},\\{B,C\\}$ (khi khởi tạo tại $A, B$) với $\\{A,B\\},\\{C\\}$ để kiểm tra từ tuyệt đối *'always'*."
       }
     ],
     "difficulty": "STANDARD",
@@ -11434,7 +11643,7 @@
       "outliers",
       "it3191e-en"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   },
   {
@@ -12184,7 +12393,10 @@
     "explanation": {
       "summary": "**Điền thủ công** và **điền bằng mean/median cùng lớp** đều là giải pháp xử lý missing values; Normalization thì không.",
       "correctReasoning": "Ngoài 2 cách trên, slide `L2` tr. 11 còn nêu: bỏ mẫu thiếu, gán giá trị/nhãn đặc biệt (`Unknown`), dùng trung bình toàn cục, hoặc dùng giá trị có xác suất cao nhất (suy luận bằng hồi quy/cây quyết định/Bayes).",
-      "keyTakeaway": "Xử lý missing values: bỏ mẫu, điền tay, hằng số toàn cục, mean/median/mode (toàn tập hoặc cùng lớp), hoặc dự đoán."
+      "keyTakeaway": "Xử lý missing values: bỏ mẫu, điền tay, hằng số toàn cục, mean/median/mode (toàn tập hoặc cùng lớp), hoặc dự đoán.",
+      "commonPitfalls": [
+        "Bỏ qua *'điền thủ công'* vì nghĩ chậm — với tập nhỏ hoặc chuyên gia miền, `L2` tr. 11 vẫn liệt kê đây là một giải pháp xử lý giá trị thiếu hợp lệ."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Đúng: Slide `L2` tr. 11 liệt kê trực tiếp *'Điền lại giá trị bằng tay'* (khả thi khi dữ liệu nhỏ/thiếu ít).",
@@ -12194,18 +12406,18 @@
     "hints": [
       {
         "level": 1,
-        "title": "Nhớ slide L2 tr. 11",
-        "content": "Các cách điền ô bị thiếu thuộc Bước 1 của *Làm sạch dữ liệu*."
+        "title": "Ôn Bước 1 của Làm sạch dữ liệu (L2 tr. 11)",
+        "content": "Slide `L2` tr. 11 liệt kê các chiến lược xử lý giá trị bị mất (*missing values*): bỏ mẫu, điền tay, dùng hằng số, dùng thống kê mẫu/cùng lớp, hoặc dự đoán."
       },
       {
         "level": 2,
-        "title": "Kiểm tra Normalization",
-        "content": "Nếu ô `Tuổi` đang là `NaN` (rỗng), công thức $\\frac{x-\\min}{\\max-\\min}$ có điền được giá trị cho `NaN` không?"
+        "title": "Kiểm tra vai trò của Normalization",
+        "content": "Nếu một ô `Tuổi` đang rỗng (`NaN`), phép chuẩn hóa thang đo $\\frac{x - \\min}{\\max - \\min}$ có tạo ra giá trị điền vào ô rỗng đó không?"
       },
       {
         "level": 3,
-        "title": "Chọn đủ 2 đáp án",
-        "content": "Cả điền tay lẫn điền theo mean/median cùng lớp đều hợp lệ."
+        "title": "Đánh giá tính hợp lệ lý thuyết, không chỉ tốc độ",
+        "content": "Câu hỏi dùng từ *'được xem là giải pháp'* ở dạng chọn nhiều — hãy giữ mọi cách thực sự điền được giá trị cho ô khuyết."
       }
     ],
     "difficulty": "FOUNDATION",
@@ -12239,7 +12451,7 @@
       "missing-values",
       "imputation"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   },
   {
@@ -12248,7 +12460,7 @@
     "chapterId": "it3190-ch-06",
     "topicId": "it3190-tp-knn-algorithm",
     "questionType": "single_choice",
-    "stem": "Cho hai phát biểu về giải thuật học láng giềng gần nhất (k-NN):\n1. Nếu số lượng các láng giềng gần nhất ($k$) là rất lớn, k-NN rất dễ đưa các ví dụ có nhãn lớp khác nhau vào trong tập láng giềng gần nhất.\n2. Nếu số lượng các láng giềng gần nhất ($k$) là rất nhỏ, k-NN rất dễ mắc lỗi dự đoán vì các ví dụ nhiễu (lỗi).\n\\nNhững phát biểu nào là **đúng**?",
+    "stem": "Cho hai phát biểu về giải thuật học láng giềng gần nhất (k-NN):\n1. Nếu số lượng các láng giềng gần nhất ($k$) là rất lớn, k-NN rất dễ đưa các ví dụ có nhãn lớp khác nhau vào trong tập láng giềng gần nhất.\n2. Nếu số lượng các láng giềng gần nhất ($k$) là rất nhỏ, k-NN rất dễ mắc lỗi dự đoán vì các ví dụ nhiễu (lỗi).\n\nNhững phát biểu nào là **đúng**?",
     "options": [
       {
         "id": "opt-a",
@@ -12290,7 +12502,10 @@
     "explanation": {
       "summary": "**Cả 1 và 2** đều đúng — mô tả sự đánh đổi bias–variance khi chọn $k$ trong k-NN.",
       "correctReasoning": "Do đó $k$ tối ưu thường được chọn bằng Cross-validation (`L6` tr. 13, 17): không quá nhỏ (tránh nhiễu/overfit) và không quá lớn (tránh lấn sang lớp khác/underfit); với phân lớp nhị phân thường ưu tiên $k$ **lẻ** để tránh hòa phiếu.",
-      "keyTakeaway": "k-NN: $k$ quá nhỏ $\\to$ nhạy nhiễu; $k$ quá lớn $\\to$ lấn lớp khác $\\to$ chọn $k$ qua validation/CV."
+      "keyTakeaway": "k-NN: $k$ quá nhỏ $\\to$ nhạy nhiễu; $k$ quá lớn $\\to$ lấn lớp khác $\\to$ chọn $k$ qua validation/CV.",
+      "commonPitfalls": [
+        "Đảo ngược chiều ảnh hưởng của $k$: trong k-NN, $k$ **nhỏ** ($k=1$) nhạy cảm với nhiễu (variance cao, overfitting), còn $k$ **lớn** kéo thêm điểm khác lớp vào lân cận (bias cao, underfitting)."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Sai: Phát biểu 1 cũng đúng — khi $k$ lớn, bán kính lân cận mở rộng vượt ranh giới lớp nên kéo cả điểm lớp khác vào.",
@@ -12363,7 +12578,7 @@
       "noise",
       "multi-exam"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1,
     "disableOptionShuffle": true
   },
@@ -12406,23 +12621,28 @@
       "opt-b",
       "opt-c"
     ],
-    "verificationStatus": "PROVISIONAL",
+    "verificationStatus": "VERIFIED",
     "answerProvenance": {
-      "basis": "INDEPENDENT_SOLVE",
-      "verifiedBy": "it3190-questions",
+      "basis": "LECTURER_SLIDE_PROOF",
+      "verifiedBy": "ml-verifier",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Đánh dấu PROVISIONAL: hai nguyên nhân đầu ('Nhiễu trong dữ liệu' và 'Mô hình quá phức tạp') khớp nguyên văn `L1-introduction.pdf` (`it3190-mat-002`) tr. 33 (nguyên nhân thứ 3 trong slide là 'số lượng ví dụ học quá ít'). Phương án 'Lựa chọn mô hình không phù hợp' khớp `CHK=3` (3 ô chọn) trong `ck-20242` `#e7f735` và hợp lý về mặt hyperparameter/model selection (`L6` tr. 17), tuy không viết nguyên văn từng chữ trên `L1` tr. 33.",
+      "verificationNotes": "Thăng cấp PROVISIONAL -> VERIFIED (['opt-a', 'opt-b', 'opt-c']): kiểm tra trực quan `it3190-mat-019` tr. 8 (Q22 `#e7f735`) xác nhận 5 ô **checkbox vuông** (`multiple_choice`) với động từ tình thái **'có thể do'**. `opt-a` ('Nhiễu trong dữ liệu') và `opt-b` ('Mô hình đang dùng quá phức tạp') khớp nguyên văn `L1` tr. 33 (slide mở đầu bằng *'Vài nguyên nhân...'*, không phải danh sách đóng chỉ 3 mục). `opt-c` ('Lựa chọn mô hình không phù hợp') chắc chắn có thể gây overfitting theo `L6` tr. 17 & `L1` tr. 33, 36: chọn sai siêu tham số điều chuẩn (như Ridge $\\lambda \\to 0$ trong `ck211-016`, SVM $C = 100$ trong `ck212-028`, $k = 1$ trong k-NN, hay họ mô hình quá phức tạp) trực tiếp dẫn đến overfitting (cũng khớp 3 dấu tick đỏ trên `mat-019` tr. 8). `opt-d` ('Một lỗi nào đó trong quá trình huấn luyện') cản trở việc khớp tập học (lỗi train cao) thay vì định nghĩa nguyên nhân overfitting; `opt-e` ('Độ phức tạp của bài toán học') tự thân không gây overfitting — nếu mô hình đơn giản hơn bài toán thì gây underfitting (`L1` tr. 34). Đồng thời viết lại Hint 1 để loại bỏ rò rỉ đáp án trực tiếp.",
       "primarySource": {
         "materialId": "it3190-mat-002",
         "pdfPage": 33,
         "evidenceType": "SLIDE",
-        "section": "Causes of overfitting"
+        "section": "Overfitting — Vài nguyên nhân gây ra Overfitting",
+        "quote": "Vài nguyên nhân gây ra Overfitting: Hàm h quá phức tạp; Lỗi (nhiễu) trong tập huấn luyện; Số lượng các ví dụ học quá nhỏ."
       }
     },
     "explanation": {
       "summary": "Overfitting có thể do **nhiễu trong dữ liệu**, **mô hình quá phức tạp**, và **lựa chọn mô hình/siêu tham số không phù hợp** (ngoài ra còn do tập học quá nhỏ).",
       "correctReasoning": "Slide `L1` tr. 33 nêu 3 nguyên nhân kinh điển của overfitting: (1) hàm $h$ quá phức tạp; (2) lỗi/nhiễu trong tập huấn luyện; (3) số lượng ví dụ huấn luyện quá nhỏ. Việc chọn sai siêu tham số điều chuẩn (model selection không phù hợp) rơi trực tiếp vào nguyên nhân (1).",
-      "keyTakeaway": "3 nguyên nhân gốc của overfitting (`L1` tr. 33): mô hình quá phức tạp, nhiễu dữ liệu, và thiếu dữ liệu huấn luyện."
+      "keyTakeaway": "3 nguyên nhân gốc của overfitting (`L1` tr. 33): mô hình quá phức tạp, nhiễu dữ liệu, và thiếu dữ liệu huấn luyện.",
+      "commonPitfalls": [
+        "Chỉ nhớ đúng 2 gạch đầu dòng nguyên văn trên `L1` tr. 33 mà bỏ sót *'Lựa chọn mô hình không phù hợp'* — chọn sai siêu tham số (vd: $\\lambda = 0$, $C$ quá lớn, $k = 1$) chính là con đường trực tiếp dẫn đến mô hình quá phức tạp.",
+        "Nhầm *'độ phức tạp của **mô hình**'* (gây overfitting) với *'độ phức tạp của **bài toán**'* (khi mô hình không đủ năng lực biểu diễn thì gây underfitting)."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Đúng: Slide `L1` tr. 33 liệt kê trực tiếp *'Lỗi (nhiễu) trong tập huấn luyện'* — mô hình cố khớp cả điểm nhiễu.",
@@ -12434,18 +12654,18 @@
     "hints": [
       {
         "level": 1,
-        "title": "Nhớ 3 nguyên nhân ở slide L1 tr. 33",
-        "content": "Hàm $h$ quá phức tạp, nhiễu trong tập học, và số lượng mẫu học quá ít."
+        "title": "Ôn mục nguyên nhân overfitting (L1 tr. 33)",
+        "content": "Slide `L1` tr. 33 liệt kê ba nhóm nguyên nhân kinh điển xoay quanh dữ liệu huấn luyện (chất lượng, kích thước) và năng lực biểu diễn của hàm giả thuyết $h$."
       },
       {
         "level": 2,
-        "title": "Liên hệ model selection",
-        "content": "Chọn siêu tham số $\\lambda = 0$ hoặc $k = 1$ (lựa chọn mô hình không phù hợp) có thể dẫn tới gì?"
+        "title": "Liên hệ với bước lựa chọn mô hình (L6 tr. 17)",
+        "content": "Điều gì xảy ra nếu bước *model selection* chọn siêu tham số điều chuẩn quá yếu (vd: $\\lambda = 0$ ở Ridge hoặc $C = 100$ ở SVM)?"
       },
       {
         "level": 3,
-        "title": "Loại 'độ phức tạp của bài toán'",
-        "content": "Nếu bài toán thật rất phức tạp còn mô hình đơn giản thì gây underfitting chứ không phải overfitting."
+        "title": "Phân biệt lỗi quá trình chạy và độ phức tạp bài toán",
+        "content": "So sánh lỗi lập trình/tối ưu (làm lỗi train cao) và độ khó vốn có của bài toán thật (khi gặp mô hình đơn giản) với bản chất học vẹt của overfitting."
       }
     ],
     "difficulty": "STANDARD",
@@ -12462,6 +12682,24 @@
         "pdfPage": 33,
         "evidenceType": "SLIDE",
         "section": "Causes of overfitting"
+      },
+      {
+        "materialId": "it3190-mat-002",
+        "pdfPage": 34,
+        "evidenceType": "SLIDE",
+        "section": "Underfitting vs overfitting diagram"
+      },
+      {
+        "materialId": "it3190-mat-002",
+        "pdfPage": 36,
+        "evidenceType": "SLIDE",
+        "section": "Regularization restricts hypothesis space"
+      },
+      {
+        "materialId": "it3190-mat-010",
+        "pdfPage": 17,
+        "evidenceType": "SLIDE",
+        "section": "Model selection for hyperparameters (lambda, C)"
       }
     ],
     "relatedLessonIds": [
@@ -12479,8 +12717,8 @@
       "noise",
       "model-complexity"
     ],
-    "contentVersion": "1.0.0",
-    "answerContractVersion": 1
+    "contentVersion": "1.1.0",
+    "answerContractVersion": 2
   },
   {
     "id": "it3190-q-ck242-027",
@@ -12529,8 +12767,11 @@
     },
     "explanation": {
       "summary": "Độ phức tạp tính toán của k-NN **phụ thuộc vào số lượng các ví dụ học $M$**; k-NN không học mô hình tường minh.",
-      "correctReasoning": "Đừng để dạng ô checkbox (`multiple_choice`) đánh lừa: hai câu đầu đều sai vì k-NN là *lazy / instance-based learning* (chỉ lưu mẫu, không xây mô hình), câu 3 và 4 mâu thuẫn nhau nên chỉ có duy nhất câu 4 đúng.",
-      "keyTakeaway": "k-NN là *memory-based / non-parametric*: không xây mô hình tham số, độ phức tạp tăng theo $M$."
+      "correctReasoning": "Vì k-NN thuộc nhóm *học lười / dựa trên ví dụ* (*lazy / instance-based learning*, `L7` tr. 5, 21) — chỉ lưu lại toàn bộ tập huấn luyện $D$ gồm $M$ mẫu mà không xây dựng bộ tham số tường minh — nên cả hai phát biểu khẳng định k-NN *'học một mô hình'* và *'học nhiều mô hình'* đều **sai**. Trong cặp phát biểu đối lập về độ phức tạp tính toán, mỗi lần dự đoán k-NN phải đo khoảng cách tới $M$ mẫu (chi phí $O(Md)$ khi tìm kiếm vét cạn), do đó độ phức tạp **phụ thuộc trực tiếp vào số lượng ví dụ học**.",
+      "keyTakeaway": "k-NN là *memory-based / non-parametric*: không xây mô hình tham số, độ phức tạp tăng theo $M$.",
+      "commonPitfalls": [
+        "Tưởng rằng đề thi gốc Open edX dùng ô checkbox nên bắt buộc phải có từ 2 đáp án đúng trở lên — thực tế chỉ duy nhất phát biểu về sự phụ thuộc số mẫu học là đúng."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Sai: k-NN là phương pháp *phi tham số / học dựa trên ví dụ (instance-based, lazy learning)* — nó **không** xây dựng mô hình tham số tường minh mà chỉ lưu tập huấn luyện (`L7` tr. 8, 21).",
@@ -12541,18 +12782,18 @@
     "hints": [
       {
         "level": 1,
-        "title": "Tìm cặp mệnh đề phủ định",
-        "content": "So sánh hai câu về *'độ phức tạp tính toán có phụ thuộc số ví dụ học không'*."
+        "title": "Nhận diện bản chất lazy learning của k-NN",
+        "content": "Trong giai đoạn huấn luyện, k-NN có tối ưu hóa một hay nhiều mô hình tham số $\\mathbf{w}^*$ không, hay chỉ làm gì với tập $D$?"
       },
       {
         "level": 2,
-        "title": "k-NN có tạo ra mô hình w* không?",
-        "content": "Khi train k-NN, ta chỉ làm đúng 1 việc là lưu tập dữ liệu `D`."
+        "title": "Xét cặp mệnh đề đối lập về độ phức tạp",
+        "content": "So sánh hai phát biểu trái ngược nhau liên quan đến việc độ phức tạp tính toán có phụ thuộc số lượng ví dụ học $M$ hay không."
       },
       {
         "level": 3,
-        "title": "Chú ý bẫy checkbox",
-        "content": "Câu hỏi Open edX dạng checkbox vẫn có thể chỉ có **1** đáp án đúng!"
+        "title": "Ước lượng chi phí khi dự đoán mẫu mới",
+        "content": "Khi tăng tập huấn luyện từ $100$ lên $1{,}000{,}000$ điểm, số phép tính khoảng cách của k-NN vét cạn thay đổi thế nào?"
       }
     ],
     "difficulty": "FOUNDATION",
@@ -12586,7 +12827,7 @@
       "complexity",
       "lazy-learning"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   },
   {
@@ -12637,8 +12878,11 @@
     },
     "explanation": {
       "summary": "Máy học có thể **học từ dữ liệu để dự đoán tương lai** và **học hàm ánh xạ $f: \\mathbf{x} \\mapsto y$** (không thể học mà thiếu dữ liệu).",
-      "correctReasoning": "Cả hai phương án cuối đều phủ nhận vai trò bắt buộc của dữ liệu (kinh nghiệm) trong định nghĩa của Tom Mitchell (`L1` tr. 16–17) nên bị loại ngay.",
-      "keyTakeaway": "Cốt lõi ML: học hàm ánh xạ $f: \\mathbf{x} \\mapsto y$ từ **dữ liệu** để tổng quát hóa cho tương lai."
+      "correctReasoning": "Cả hai phát biểu phủ nhận vai trò bắt buộc của dữ liệu (*'học mà không cần dữ liệu'* và *'phán đoán mà không cần học từ dữ liệu'*) đều trái trực tiếp với định nghĩa của Tom Mitchell (`L1` tr. 16–17: cải thiện hiệu năng $P$ ở tác vụ $T$ nhờ **kinh nghiệm $E$**). Hai phát biểu đúng mô tả chính xác mục tiêu của Học máy (`L1` tr. 11, 20): học một hàm ánh xạ $f: \\mathbf{x} \\mapsto y$ từ tập dữ liệu cho trước để dự đoán cho các quan sát tương lai.",
+      "keyTakeaway": "Cốt lõi ML: học hàm ánh xạ $f: \\mathbf{x} \\mapsto y$ từ **dữ liệu** để tổng quát hóa cho tương lai.",
+      "commonPitfalls": [
+        "Chỉ chọn một trong hai phát biểu đúng mà quên câu hỏi cho phép chọn nhiều đáp án."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Đúng: Khớp trực tiếp slide `L1` tr. 11, 16, 20–21.",
@@ -12693,7 +12937,7 @@
       "ml-overview",
       "definition"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   },
   {
@@ -12751,13 +12995,17 @@
       "summary": "Nghiệm OLS là $w_0^* \\approx -0.971$ và $w_1^* \\approx 0.751$, thuộc khoảng $w_0 \\in [-1, -0.5];\\ w_1 \\in [0.7, 0.8]$.",
       "correctReasoning": "Giải hệ phương trình chuẩn (normal equations) $A^T A \\mathbf{w} = A^T \\mathbf{y}$ cho $M = 6$: $w_1^* = \\frac{M\\sum x_i y_i - (\\sum x_i)(\\sum y_i)}{M\\sum x_i^2 - (\\sum x_i)^2}$ và $w_0^* = \\bar{y} - w_1^* \\bar{x}$.",
       "calculationSteps": [
-        "$M = 6$;\\quad $\\sum x_i = 8.96$ ($\\bar{x} \\approx 1.4933$);\\quad $\\sum y_i = 0.90$ ($\\bar{y} = 0.15$).",
+        "$M = 6$; $\\sum x_i = 8.96$ ($\\bar{x} \\approx 1.4933$); $\\sum y_i = 0.90$ ($\\bar{y} = 0.15$).",
         "$\\sum x_i^2 = 1 + 1.0404 + 9 + 6.25 + 2.0736 + 25 = 44.364$.",
         "$\\sum x_i y_i = -2 - 0.1734 + 4.83 + 5 + 0.144 + 16.8 = 24.6006$.",
         "$w_1^* = \\frac{6(24.6006) - 8.96(0.90)}{6(44.364) - 8.96^2} = \\frac{139.5396}{185.9024} \\approx 0.7506$.",
         "$w_0^* = \\bar{y} - w_1^* \\bar{x} = 0.15 - 0.7506(1.4933) \\approx -0.9709$."
       ],
-      "keyTakeaway": "Mẹo thi nhanh OLS 1 biến: đường hồi quy **luôn đi qua $(\\bar{x}, \\bar{y})$** $\\implies w_0^* = \\bar{y} - w_1^* \\bar{x}$."
+      "keyTakeaway": "Mẹo thi nhanh OLS 1 biến: đường hồi quy **luôn đi qua $(\\bar{x}, \\bar{y})$** $\\implies w_0^* = \\bar{y} - w_1^* \\bar{x}$.",
+      "commonPitfalls": [
+        "Đảo ngược vai trò $w_0$ (hệ số chặn, intercept) và $w_1$ (hệ số góc, slope) khi đối chiếu vào các khoảng giá trị.",
+        "Quên lấy trung bình $\\bar{x}, \\bar{y}$ hoặc tính nhầm dấu của điểm âm $(-2.5, -2)$ và $(1, -2)$."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Sai: Khi $x=0$, đường thẳng đi qua gần $-1$ (nhìn điểm $(1,-2)$ và $(1.44, 0.1)$), không thể $w_0 \\ge 3$.",
@@ -12769,18 +13017,18 @@
     "hints": [
       {
         "level": 1,
-        "title": "Loại nhanh theo dấu",
-        "content": "Khi $x$ tăng ($-2.5 \\to 5$), $y$ tăng ($-2 \\to 3.36$) nên $w_1 > 0$. Ước lượng độ dốc thô $\\frac{3.36 - (-2)}{5 - (-2.5)} \\approx 0.71$."
+        "title": "Ước lượng nhanh dấu và độ lớn hệ số góc",
+        "content": "Quan sát xu hướng chung khi $x$ tăng từ $-2.5$ lên $5$ thì $y$ tăng từ $-2$ lên $3.36$ để suy ra dấu của $w_1$ và loại ngay khoảng trái dấu."
       },
       {
         "level": 2,
-        "title": "Tính tổng cơ bản",
-        "content": "$\\sum x_i = 8.96$, $\\sum y_i = 0.90$, $\\bar{x} \\approx 1.4933$, $\\bar{y} = 0.15$."
+        "title": "Tính giá trị trung bình của x và y",
+        "content": "Với $M = 6$, tính $\\sum x_i = 8.96 \\Rightarrow \\bar{x} \\approx 1.4933$ và $\\sum y_i = 0.90 \\Rightarrow \\bar{y} = 0.15$."
       },
       {
         "level": 3,
-        "title": "Suy ra w_0 từ (x_bar, y_bar)",
-        "content": "Đường OLS luôn đi qua $(\\bar{x}, \\bar{y})$: $w_0^* = 0.15 - 0.7506 \\times 1.4933 \\approx -0.971$!"
+        "title": "Áp dụng công thức OLS 1 chiều",
+        "content": "Tính $S_{xx} = \\sum (x_i - \\bar{x})^2$ và $S_{xy} = \\sum (x_i - \\bar{x})(y_i - \\bar{y})$, suy ra $w_1^* = S_{xy} / S_{xx}$, rồi thế vào $w_0^* = \\bar{y} - w_1^* \\bar{x}$."
       }
     ],
     "difficulty": "STANDARD",
@@ -12810,7 +13058,7 @@
       "hand-calculation",
       "midterm-supplementary"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   },
   {
@@ -13038,7 +13286,7 @@
     "chapterId": "it3190-ch-07",
     "topicId": "it3190-tp-pruning-random-forest",
     "questionType": "single_choice",
-    "stem": "*(Bổ trợ từ GK 20261)* Cho các khẳng định về **Random Forest** và **Cây quyết định**:\n1. Cả $2$ phương pháp có thể được sử dụng cho nhiệm vụ phân loại.\n2. Random Forest dùng cho phân loại, còn cây quyết định dùng cho hồi quy.\n3. Random Forest dùng cho hồi quy, còn cây quyết định dùng cho phân loại.\n4. Cả $2$ phương pháp có thể được sử dụng cho nhiệm vụ hồi quy.\n\\nKhẳng định nào là **ĐÚNG**?",
+    "stem": "*(Bổ trợ từ GK 20261)* Cho các khẳng định về **Random Forest** và **Cây quyết định**:\n1. Cả $2$ phương pháp có thể được sử dụng cho nhiệm vụ phân loại.\n2. Random Forest dùng cho phân loại, còn cây quyết định dùng cho hồi quy.\n3. Random Forest dùng cho hồi quy, còn cây quyết định dùng cho phân loại.\n4. Cả $2$ phương pháp có thể được sử dụng cho nhiệm vụ hồi quy.\n\nKhẳng định nào là **ĐÚNG**?",
     "options": [
       {
         "id": "opt-a",
@@ -13090,7 +13338,10 @@
     "explanation": {
       "summary": "**Cả 1 và 4** đều đúng: cả Decision Tree và Random Forest đều giải được cả phân loại lẫn hồi quy.",
       "correctReasoning": "So sánh tránh nhầm lẫn: **ID3** chỉ cho phân loại, nhưng **Decision Tree** nói chung và **Random Forest** đều làm được cả hai (ở hồi quy, lá trả trung bình cộng $y_i$ và RF lấy trung bình dự đoán $K$ cây).",
-      "keyTakeaway": "Decision Tree & Random Forest: **cả** phân loại và hồi quy. (Riêng ID3: chỉ phân loại)."
+      "keyTakeaway": "Decision Tree & Random Forest: **cả** phân loại và hồi quy. (Riêng ID3: chỉ phân loại).",
+      "commonPitfalls": [
+        "Nhầm giới hạn của **ID3 nguyên bản** (chỉ phân loại vì dùng Entropy/Information Gain) với **Cây quyết định nói chung** (giải được cả phân loại lẫn hồi quy, `L8` tr. 36)."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Sai: Mệnh đề 4 ĐÚNG — cả hai đều dùng được cho hồi quy (`L8` tr. 36–37).",
@@ -13151,7 +13402,7 @@
       "regression",
       "midterm-supplementary"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1,
     "disableOptionShuffle": true
   },
@@ -13316,7 +13567,10 @@
     "explanation": {
       "summary": "**Tất cả các lựa chọn khác** đều là ứng dụng/lợi ích của khai phá dữ liệu và quy trình KDD.",
       "correctReasoning": "Trong thực tế doanh nghiệp, Data Mining ứng dụng rộng rãi từ phân tích thị trường, quản lý rủi ro tín dụng, phát hiện gian lận (`L1.2` tr. 16) cho tới trích rút tri thức hỗ trợ ra quyết định (`L1.2` tr. 8–13).",
-      "keyTakeaway": "Ứng dụng điển hình của DM: thị trường (market basket/segmentation), rủi ro, gian lận (anomaly detection), tri thức."
+      "keyTakeaway": "Ứng dụng điển hình của DM: thị trường (market basket/segmentation), rủi ro, gian lận (anomaly detection), tri thức.",
+      "commonPitfalls": [
+        "Thấy một ứng dụng quen thuộc (như *phát hiện gian lận*) đúng rồi vội chọn ngay mà không kiểm tra các ứng dụng còn lại."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Chưa đủ: Là một ứng dụng đúng của DM, nhưng các lựa chọn khác cũng đúng.",
@@ -13329,18 +13583,18 @@
     "hints": [
       {
         "level": 1,
-        "title": "Kiểm tra từng ngành kinh điển",
-        "content": "Phát hiện gian lận, quản lý rủi ro và phân tích thị trường có dùng Data Mining không?"
+        "title": "Kiểm tra các bài toán doanh nghiệp điển hình",
+        "content": "Phát hiện gian lận, quản lý rủi ro và phân tích thị trường có phải là các miền ứng dụng kinh điển của Data Mining không (`L1.2`)?"
       },
       {
         "level": 2,
-        "title": "Kiểm tra số phương án đúng",
-        "content": "Nếu đã thấy ít nhất 3 lựa chọn đúng trong câu `Select one`, hãy chú ý lựa chọn bao trùm."
+        "title": "Kiểm tra khía cạnh chuyển hóa dữ liệu thành tri thức",
+        "content": "Trong quy trình KDD (`L1.2` tr. 8–13), khai phá dữ liệu có góp phần kiện toàn dữ liệu thu thập và biến đổi dữ liệu thành tri thức dễ khai thác không?"
       },
       {
         "level": 3,
-        "title": "Chọn phương án tổng hợp",
-        "content": "`Tất cả các lựa chọn khác`."
+        "title": "Tổng hợp cho câu chọn một đáp án",
+        "content": "Khi nhiều ứng dụng cụ thể cùng đúng trong một câu hỏi chỉ được chọn **một** phương án, hãy chọn lựa chọn bao hàm đầy đủ nhất."
       }
     ],
     "difficulty": "FOUNDATION",
@@ -13369,7 +13623,7 @@
       "applications",
       "midterm-supplementary"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1,
     "disableOptionShuffle": true
   },
@@ -13529,7 +13783,10 @@
     "explanation": {
       "summary": "**K-means** thuộc **học không giám sát** (phân cụm); cả 4 thuật toán còn lại đều là học có giám sát.",
       "correctReasoning": "Trong toàn bộ giáo trình IT3190 (`L1`–`L12`), các thuật toán **không giám sát** gồm: **K-means / Online K-means** (`L4-5`), **GMM / EM** (`L9.1`), và **Apriori** (`L12`). Còn lại (OLS/Ridge/LASSO, k-NN, ID3/C4.5/RF, Naïve Bayes, Perceptron/MLP, SVM) đều là **có giám sát**.",
-      "keyTakeaway": "IT3190 Unsupervised: **K-means**, **EM/GMM**, **Apriori**. Supervised: **OLS/Ridge/LASSO, k-NN, DT/RF, NB, MLP, SVM**."
+      "keyTakeaway": "IT3190 Unsupervised: **K-means**, **EM/GMM**, **Apriori**. Supervised: **OLS/Ridge/LASSO, k-NN, DT/RF, NB, MLP, SVM**.",
+      "commonPitfalls": [
+        "Nhầm lẫn giữa **k-NN** (học **có giám sát**, phân loại/hồi quy dùng nhãn $y_i$) và **K-means** (học **không giám sát**, phân cụm không dùng nhãn) vì cùng bắt đầu bằng chữ `K`."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Sai: Là học có giám sát (phân lớp, `L9` tr. 39–43).",
@@ -13541,18 +13798,18 @@
     "hints": [
       {
         "level": 1,
-        "title": "Lọc các thuật toán cần nhãn y",
-        "content": "Naïve Bayes, k-NN, Decision Tree và Ridge đều cần nhãn/giá trị đầu ra $y_i$ khi học."
+        "title": "Nhớ tiêu chí phân loại Supervised vs Unsupervised",
+        "content": "Học có giám sát yêu cầu dữ liệu huấn luyện có nhãn/đầu ra $y_i$; học không giám sát chỉ dùng đầu vào $\\mathbf{x}_i$ (`L1` tr. 22)."
       },
       {
         "level": 2,
-        "title": "Nhận diện thuật toán phân cụm",
-        "content": "Thuật toán nào trong danh sách dùng để gom nhóm dữ liệu *không có nhãn*?"
+        "title": "Xác định bài toán gom nhóm không nhãn",
+        "content": "Trong danh sách các phương pháp, phương pháp nào giải bài toán **phân cụm (clustering)** thay vì phân lớp hay hồi quy?"
       },
       {
         "level": 3,
-        "title": "Tránh nhầm K-means với k-NN",
-        "content": "Cả hai đều có chữ `K`, nhưng chỉ một cái là không giám sát!"
+        "title": "Cẩn thận hai thuật toán cùng có chữ K",
+        "content": "So sánh dữ liệu đầu vào của hai phương pháp chứa chữ `K`: một cái cần nhãn lớp láng giềng, cái kia chỉ cập nhật tâm cụm từ tọa độ $\\mathbf{x}_i$."
       }
     ],
     "difficulty": "FOUNDATION",
@@ -13582,7 +13839,7 @@
       "taxonomy",
       "midterm-supplementary"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   },
   {
@@ -13617,45 +13874,48 @@
     "correctOptionIds": [
       "opt-c"
     ],
-    "verificationStatus": "PROVISIONAL",
+    "verificationStatus": "VERIFIED",
     "answerProvenance": {
-      "basis": "INDEPENDENT_SOLVE",
-      "verifiedBy": "it3190-questions",
+      "basis": "LECTURER_SLIDE_PROOF",
+      "verifiedBy": "ml-verifier",
       "verifiedAt": "2026-12-09",
-      "verificationNotes": "Đánh dấu PROVISIONAL: slide `L8` minh họa cả dữ liệu ít thuộc tính (Play Tennis 4 thuộc tính, tr. 5) và dữ liệu văn bản/tin tức nhiều thuộc tính (tr. 6, 41), không ghi câu nguyên văn về thấp/trung bình/cao, nhưng về thuật toán cây quyết định xử lý được cả ba mức (có cắt tỉa/chọn thuộc tính).",
+      "verificationNotes": "Thăng cấp PROVISIONAL -> VERIFIED (['opt-c']: 'Tất cả các lựa chọn khác'): đây là câu chọn một (`single_choice`) gồm 4 mức {thấp, trung bình, cao, Tất cả các lựa chọn khác}. Slide `L8-random-forests.pdf` (`it3190-mat-012`) đưa ví dụ trực tiếp cho cả hai cực: số thuộc tính **thấp** (Play Tennis, 4 thuộc tính, tr. 5) và số thuộc tính **cao** (phân loại tin tức theo sự xuất hiện từ vựng văn bản, tr. 6), đồng thời thuật toán ID3 không đặt giới hạn cứng nào lên số chiều `n` vì đánh giá độc lập từng thuộc tính ứng viên tại mỗi nút (không nghịch đảo ma trận $A^T A$ như OLS). Giáo trình tham khảo chính thức **Han, Kamber & Pei (3rd Ed., 2011, Ch. 8 §8.1.1, tr. 331 — `L0` tr. 10)** cũng khẳng định nguyên văn: *'Decision trees can handle multidimensional (high-dimensional) data.'* Do đó mọi phương án chỉ chọn 1 mức riêng lẻ đều thiếu, và `opt-c` là đáp án hợp lệ duy nhất.",
       "primarySource": {
         "materialId": "it3190-mat-012",
         "pdfPage": 6,
         "evidenceType": "SLIDE",
-        "section": "News classification (high-dim)"
+        "section": "Ví dụ DT phân loại tin tức (nhiều thuộc tính) & Play Tennis (tr. 5, 4 thuộc tính)"
       }
     },
     "explanation": {
       "summary": "Cây quyết định có thể xử lý dữ liệu với số thuộc tính **thấp, trung bình và cao** (`Tất cả các lựa chọn khác`).",
-      "correctReasoning": "Tại mỗi nút, ID3/C4.5 đánh giá từng thuộc tính ứng viên và chỉ chọn thuộc tính phân biệt tốt nhất, nên không gặp vấn đề ma trận suy biến $A^T A$ khi $n > M$ như OLS (tuy với số chiều rất cao nên dùng cắt tỉa hoặc Random Forest để giảm overfitting và thời gian duyệt).",
-      "keyTakeaway": "Cây quyết định tự chọn thuộc tính tốt nhất tại mỗi nút nên xử lý được số chiều thấp, trung bình và cao (chú ý chống overfitting khi chiều rất cao)."
+      "correctReasoning": "Tại mỗi nút trong, giải thuật học cây quyết định (ID3/C4.5/CART) duyệt và tính độ đo phân tách độc lập cho từng thuộc tính ứng viên để chọn thuộc tính tốt nhất, nên **không** có giới hạn cứng theo số chiều (khác với OLS suy biến $A^T A$ khi $n + 1 > M$). Chính slide `L8` minh họa cả dữ liệu ít thuộc tính (**Play Tennis**, $4$ thuộc tính, tr. 5) lẫn dữ liệu nhiều thuộc tính (**phân loại tin tức** theo từ vựng, tr. 6), và giáo trình tham khảo chính thức **Han, Kamber & Pei (3rd Ed., 2011, Ch. 8 §8.1.1 — `L0` tr. 10)** nêu rõ cây quyết định xử lý tốt dữ liệu nhiều chiều (*high-dimensional data*). Vì vậy cả ba mức thấp, trung bình và cao đều xử lý được (khi số chiều rất cao nên kết hợp cắt tỉa hoặc Random Forest để tránh overfitting).",
+      "keyTakeaway": "Cây quyết định tự chọn thuộc tính tốt nhất tại mỗi nút nên xử lý được số chiều thấp, trung bình và cao (chú ý chống overfitting khi chiều rất cao).",
+      "commonPitfalls": [
+        "Nghĩ rằng cây quyết định không chạy được trên dữ liệu có số thuộc tính cao — thực tế cây quyết định vẫn xử lý được và tự thực hiện chọn thuộc tính ngầm tại mỗi nút (tuy dễ overfitting nếu không cắt tỉa hoặc không dùng Random Forest)."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Chưa đủ: Đúng, nhưng không bị giới hạn chỉ ở mức trung bình.",
       "opt-b": "Chưa đủ: Đúng (cây quyết định còn tự chọn thuộc tính quan trọng nhất để chia nút như trong ví dụ phân loại tin tức ở `L8` tr. 6, và kết hợp với Random Forest cho dữ liệu nhiều chiều).",
-      "opt-c": "Đúng (tạm tính): Về mặt thuật toán, cây quyết định không đặt giới hạn cứng về số chiều — hoạt động trên dữ liệu có số thuộc tính thấp (vd: 2–4 cột như Play Tennis), trung bình, lẫn cao (vd: túi từ văn bản, cần chú ý pruning/RF để tránh overfitting).",
+      "opt-c": "Đúng: Cây quyết định không bị ràng buộc cứng bởi số chiều — hoạt động trên dữ liệu có số thuộc tính thấp (vd: Play Tennis $4$ thuộc tính, `L8` tr. 5), trung bình, lẫn cao (vd: phân loại tin tức theo từ vựng, `L8` tr. 6; Han–Kamber–Pei Ch. 8 §8.1.1).",
       "opt-d": "Chưa đủ: Đúng (vd: Play Tennis chỉ có 4 thuộc tính, `L8` tr. 5)."
     },
     "hints": [
       {
         "level": 1,
-        "title": "Kiểm tra dữ liệu ít thuộc tính",
-        "content": "Ví dụ `Buy a computer` (2 thuộc tính) và `Play Tennis` (4 thuộc tính) dùng cây quyết định được không?"
+        "title": "Đối chiếu ví dụ ít thuộc tính trên slide L8",
+        "content": "Kiểm tra các ví dụ kinh điển `Buy a computer` ($2$ thuộc tính) và `Play Tennis` ($4$ thuộc tính, `L8` tr. 5)."
       },
       {
         "level": 2,
-        "title": "Kiểm tra dữ liệu nhiều thuộc tính",
-        "content": "Slide `L8` tr. 6 dùng cây quyết định cho bài toán *phân loại tin tức* (rất nhiều từ vựng/thuộc tính)."
+        "title": "Đối chiếu ví dụ nhiều thuộc tính trên slide L8",
+        "content": "Slide `L8` tr. 6 áp dụng cây quyết định cho bài toán phân loại tin tức dựa trên tập từ vựng — số chiều của bài toán này thấp hay cao?"
       },
       {
         "level": 3,
-        "title": "Chọn phương án bao hàm",
-        "content": "Nếu cả 3 mức thấp, trung bình, cao đều chạy được..."
+        "title": "Kiểm tra giới hạn thuật toán ID3",
+        "content": "Khi đánh giá từng thuộc tính bằng Information Gain tại mỗi nút, ID3 có đặt ngưỡng chặn cứng nào phân biệt dữ liệu ít, trung bình hay nhiều thuộc tính không?"
       }
     ],
     "difficulty": "FOUNDATION",
@@ -13678,6 +13938,18 @@
         "pdfPage": 6,
         "evidenceType": "SLIDE",
         "section": "News classification (high-dim)"
+      },
+      {
+        "materialId": "it3190-mat-001",
+        "pdfPage": 10,
+        "evidenceType": "SLIDE",
+        "section": "Course textbook: Han, Kamber & Pei (3rd Ed., 2011)"
+      },
+      {
+        "materialId": "it3190-mat-012",
+        "pdfPage": 14,
+        "evidenceType": "SLIDE",
+        "section": "ID3 algorithm accepts arbitrary finite attribute set"
       }
     ],
     "relatedLessonIds": [
@@ -13690,8 +13962,8 @@
       "dimensionality",
       "midterm-supplementary"
     ],
-    "contentVersion": "1.0.0",
-    "answerContractVersion": 1,
+    "contentVersion": "1.1.0",
+    "answerContractVersion": 2,
     "disableOptionShuffle": true
   },
   {
@@ -14643,9 +14915,9 @@
       "summary": "Theo quy ước slide `L3` tr. 15 (phạt cả $w_0, w_1$ với $\\lambda=0.4$), $J(\\mathbf{w}^*) \\approx \\mathbf{7.110}$.",
       "correctReasoning": "Đây là lưu ý **cực kỳ quan trọng** cho kỳ thi IT3190 HUST: công thức Ridge ở slide `L3` tr. 15–17 dùng ma trận đơn vị đầy đủ $I_{n+1}$: $\\mathbf{w}^* = (A^T A + \\lambda I_{n+1})^{-1} A^T \\mathbf{y}$ (phạt **cả $w_0$**). Khi $J(\\mathbf{w}^*)$ hỏi 'có gồm cả đại lượng hiệu chỉnh', nhớ cộng $\\lambda (w_0^2 + w_1^2)$!",
       "calculationSteps": [
-        "$\\sum x_i = 3+4+1+5 = 13$;\\quad $\\sum x_i^2 = 9+16+1+25 = 51$;\\quad $\\sum y_i = 4+3+2+1 = 10$;\\quad $\\sum x_i y_i = 12+12+2+5 = 31$.",
+        "$\\sum x_i = 3+4+1+5 = 13$; $\\sum x_i^2 = 9+16+1+25 = 51$; $\\sum y_i = 4+3+2+1 = 10$; $\\sum x_i y_i = 12+12+2+5 = 31$.",
         "$A^T A + 0.4 I_2 = \\begin{pmatrix} 4.4 & 13 \\\\ 13 & 51.4 \\end{pmatrix}$, định thức $\\det = 4.4(51.4) - 169 = 57.16$.",
-        "$w_0^* = \\frac{51.4(10) - 13(31)}{57.16} = \\frac{111}{57.16} \\approx 1.9419$;\\quad $w_1^* = \\frac{4.4(31) - 13(10)}{57.16} = \\frac{6.4}{57.16} \\approx 0.1120$.",
+        "$w_0^* = \\frac{51.4(10) - 13(31)}{57.16} = \\frac{111}{57.16} \\approx 1.9419$; $w_1^* = \\frac{4.4(31) - 13(10)}{57.16} = \\frac{6.4}{57.16} \\approx 0.1120$.",
         "Mẹo đại số nhanh: $J(\\mathbf{w}^*) = \\mathbf{y}^T\\mathbf{y} - \\mathbf{y}^T A \\mathbf{w}^* = 30 - (10 \\times 1.941917 + 31 \\times 0.111966) = 30 - 22.890133 \\approx \\mathbf{7.110}$!"
       ],
       "commonPitfalls": [
@@ -14765,7 +15037,7 @@
       "calculationSteps": [
         "$M=4$, $\\sum x_i = 13$, $\\sum x_i^2 = 51$, $\\sum y_i = 10$, $\\sum x_i y_i = 31$, $\\sum y_i^2 = 1+16+9+4 = 30$.",
         "$\\det(A^T A) = 4\\times 51 - 13^2 = 204 - 169 = 35$.",
-        "$w_1^* = \\frac{4(31) - 13(10)}{35} = -\\frac{6}{35} \\approx -0.1714$;\\quad $w_0^* = \\frac{51(10) - 13(31)}{35} = \\frac{107}{35} \\approx 3.0571$.",
+        "$w_1^* = \\frac{4(31) - 13(10)}{35} = -\\frac{6}{35} \\approx -0.1714$; $w_0^* = \\frac{51(10) - 13(31)}{35} = \\frac{107}{35} \\approx 3.0571$.",
         "$\\text{RSS}(\\mathbf{w}^*) = 30 - \\frac{107}{35}(10) - \\left(-\\frac{6}{35}\\right)(31) = \\frac{1050 - 1070 + 186}{35} = \\frac{166}{35} \\approx \\mathbf{4.743}$."
       ],
       "commonPitfalls": [
@@ -15717,7 +15989,7 @@
       "summary": "Tại $x_i = 0$: $\\gamma(z_{i1}) = \\frac{1}{1 + e^{-2}} \\approx \\mathbf{0.881}$ (và $\\gamma(z_{i2}) \\approx 0.119$).",
       "correctReasoning": "Vì hai thành phần có cùng trọng số $\\pi_1 = \\pi_2 = 0.5$ và cùng phương sai $\\sigma^2 = 1$, thừa số $0.5 / \\sqrt{2\\pi}$ triệt tiêu sạch ở cả tử và mẫu, chỉ còn lại tỷ số hàm mũ $e^{-\\frac{1}{2}(x-\\mu_k)^2}$!",
       "calculationSteps": [
-        "$\\mathcal{N}(0 \\mid 0, 1) \\propto e^{-\\frac{(0-0)^2}{2}} = 1$;\\quad $\\mathcal{N}(0 \\mid 2, 1) \\propto e^{-\\frac{(0-2)^2}{2}} = e^{-2} \\approx 0.135335$.",
+        "$\\mathcal{N}(0 \\mid 0, 1) \\propto e^{-\\frac{(0-0)^2}{2}} = 1$; $\\mathcal{N}(0 \\mid 2, 1) \\propto e^{-\\frac{(0-2)^2}{2}} = e^{-2} \\approx 0.135335$.",
         "Do $\\pi_1 = \\pi_2 = 0.5$: $\\gamma(z_{i1}) = \\frac{1}{1 + e^{-2}} \\approx \\frac{1}{1.135335} \\approx \\mathbf{0.8808}$.",
         "Kiểm tra: $\\gamma(z_{i2}) = 1 - 0.8808 = 0.1192$ ($\\gamma_1 + \\gamma_2 = 1$)."
       ],
@@ -15831,7 +16103,11 @@
         "$\\mu_1^{\\text{new}} = \\frac{0.8(0) + 0.2(2) + 0.0(4)}{1.0} = \\frac{0.4}{1.0} = 0.4$.",
         "$\\pi_1^{\\text{new}} = \\frac{N_1}{N} = \\frac{1.0}{3} = \\frac{1}{3}$."
       ],
-      "keyTakeaway": "M-step GMM: $\\mu_k$ chia $N_k = \\sum_i \\gamma_{ik}$, còn $\\pi_k = N_k / N$."
+      "keyTakeaway": "M-step GMM: $\\mu_k$ chia $N_k = \\sum_i \\gamma_{ik}$, còn $\\pi_k = N_k / N$.",
+      "commonPitfalls": [
+        "Chia tử số $\\sum_{i=1}^N \\gamma_{i1} x_i$ cho tổng số mẫu $N = 3$ thay vì tổng trách nhiệm $N_1 = \\sum_{i=1}^N \\gamma_{i1} = 1.0$.",
+        "Nhầm trọng số trộn $\\pi_1^{\\text{new}}$ là $N_1$ mà quên chuẩn hóa bằng cách chia cho $N = 3$."
+      ]
     },
     "optionExplanations": {
       "opt-a": "Sai: $2.0 = \\frac{0+2+4}{3}$ là trung bình không trọng số của cả 3 điểm, không nhân trọng số $\\gamma_{i1}$!",
@@ -15842,18 +16118,18 @@
     "hints": [
       {
         "level": 1,
-        "title": "Tính N_1 trước",
-        "content": "$N_1 = \\gamma_{11} + \\gamma_{21} + \\gamma_{31} = 0.8 + 0.2 + 0.0 = ?$"
+        "title": "Tính số điểm hiệu dụng N_1",
+        "content": "Ở bước M của EM cho GMM (`L9.1`), đại lượng $N_1 = \\sum_{i=1}^3 \\gamma_{i1}$ bằng bao nhiêu?"
       },
       {
         "level": 2,
-        "title": "Mẫu số của mu_1 vs pi_1",
-        "content": "$\\mu_1^{\\text{new}} = \\frac{1}{N_1}\\sum \\gamma_{i1} x_i$ (chia $N_1$); còn $\\pi_1^{\\text{new}} = \\frac{N_1}{N}$ (chia $N=3$)!"
+        "title": "Phân biệt mẫu số của mu_1 và pi_1",
+        "content": "Nhớ công thức cập nhật: $\\mu_1^{\\text{new}} = \\frac{1}{N_1}\\sum_{i=1}^3 \\gamma_{i1} x_i$ (chia $N_1$), còn $\\pi_1^{\\text{new}} = \\frac{N_1}{N}$ (chia $N = 3$)."
       },
       {
         "level": 3,
-        "title": "Tính tử số có trọng số",
-        "content": "$0 \\times 0.8 + 2 \\times 0.2 + 4 \\times 0.0 = 0.4$."
+        "title": "Thế số vào tổng có trọng số",
+        "content": "Tính tổng $\\gamma_{11} x_1 + \\gamma_{21} x_2 + \\gamma_{31} x_3$ rồi chia đúng cho hai mẫu số ở bước trên."
       }
     ],
     "difficulty": "STANDARD",
@@ -15878,7 +16154,7 @@
       "hand-calculation",
       "generated-practice"
     ],
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   },
   {
@@ -16725,6 +17001,130 @@
       "generated-practice"
     ],
     "contentVersion": "1.0.0",
+    "answerContractVersion": 1
+  },
+  {
+    "id": "it3190-q-gk261-011",
+    "subjectId": "it3190",
+    "chapterId": "it3190-ch-02",
+    "topicId": "it3190-tp-dim-reduction-discretization",
+    "questionType": "single_choice",
+    "stem": "*(Chuyển đổi từ câu điền số GK 20261 — Q11)* Cho tập dữ liệu học máy có giám sát gồm các cặp giá trị thuộc tính số thực và nhãn $(\\text{att}, \\text{label})$ như sau: $D = \\{(1.75, Y);\\, (1.71, Y);\\, (1.68, Y);\\, (1.72, Y);\\, (1.77, Y);\\, (1.74, N);\\, (1.80, N);\\, (1.85, N);\\, (1.65, N);\\, (1.91, N)\\}$. Hãy cho biết có **bao nhiêu giá trị định danh** sau khi rời rạc hóa thuộc tính trên? Biết rằng tập nhãn $\\text{label} = \\{Y, N\\}$. *(Lưu ý: đề gốc không nêu rõ tiêu chuẩn dừng gộp khoảng; xét rời rạc hóa có giám sát cơ bản tách tại mọi điểm biên đổi nhãn liền kề để tạo các khoảng liên tiếp thuần nhất cực đại.)*",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "text": "$2$ giá trị định danh"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "text": "$4$ giá trị định danh"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "text": "$5$ giá trị định danh"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "text": "$10$ giá trị định danh"
+      }
+    ],
+    "correctOptionIds": [
+      "opt-c"
+    ],
+    "verificationStatus": "PROVISIONAL",
+    "answerProvenance": {
+      "basis": "INDEPENDENT_SOLVE",
+      "primarySource": {
+        "materialId": "it3190-mat-012",
+        "pdfPage": 33,
+        "evidenceType": "SLIDE",
+        "section": "Các thuộc tính có giá trị liên tục"
+      },
+      "verifiedBy": "ml-extractor",
+      "verifiedAt": "2026-12-09",
+      "verificationNotes": "Chuyển đổi từ câu điền số GK 20261 Câu 11 (`it3190-mat-020` p.4, đề Microsoft Forms không có bảng chấm chính thức — ô trả lời của sinh viên điền số `5`). Sắp xếp $10$ mẫu phân biệt tăng dần theo $\\text{att}$ cho chuỗi nhãn $[N, Y, Y, Y, N, Y, Y, N, N, N]$, gồm $4$ điểm biên đổi nhãn liền kề ($1.665, 1.730, 1.745, 1.785$) chia miền liên tục thành **$5$ khoảng liên tiếp thuần nhất** cực đại. Giữ trạng thái `PROVISIONAL` (không nâng `VERIFIED`) vì thiếu đáp án chính thức của giảng viên và đề gốc không ghi tường minh tiêu chuẩn dừng: nếu rời rạc hóa nhị phân theo $1$ ngưỡng Information Gain tốt nhất như minh họa ID3/C4.5 (`it3190-mat-012` p.33) tại $v = 1.785$ ($\\text{IG} = 0.3958$ bit) sẽ cho $2$ giá trị; nếu áp dụng tiêu chuẩn dừng Fayyad–Irani MDLP trên $N = 10$, ngưỡng chấp nhận là $0.5704 > 0.3958$ nên không tách khoảng nào.",
+      "scriptVerified": true
+    },
+    "explanation": {
+      "summary": "Khi sắp xếp $10$ mẫu tăng dần theo $\\text{att}$, nhãn lớp đổi chiều **$4$ lần**, chia trục số thành **$5$ đoạn liên tiếp thuần nhất** ($[N]$, $[Y, Y, Y]$, $[N]$, $[Y, Y]$, $[N, N, N]$) tương ứng **$5$ giá trị định danh**.",
+      "correctReasoning": "Với dữ liệu có giám sát kèm nhãn $\\text{label} = \\{Y, N\\}$ và không cho trước số khoảng $k$ (nên không dùng được equal-width/equal-frequency binning), bước nền tảng của rời rạc hóa dựa trên điểm biên lớp (theo slide xử lý thuộc tính liên tục `L8` tr. 33 và khái niệm rời rạc hóa `L2` tr. 18) là sắp xếp tăng dần thuộc tính số thực rồi xác định mọi cặp mẫu liền kề khác nhãn lớp. Mỗi trung điểm giữa hai mẫu liền kề khác nhãn là một điểm cắt ứng viên $v_i$; với $m = 4$ điểm cắt phân biệt ta thu được $m + 1 = 5$ khoảng rời nhau thuần nhất.",
+      "calculationSteps": [
+        "Sắp xếp $10$ cặp $(\\text{att}, \\text{label})$ tăng dần theo $\\text{att}$ (tất cả $10$ giá trị đều phân biệt): $(1.65, N),\\ (1.68, Y),\\ (1.71, Y),\\ (1.72, Y),\\ (1.74, N),\\ (1.75, Y),\\ (1.77, Y),\\ (1.80, N),\\ (1.85, N),\\ (1.91, N)$.",
+        "Gom nhóm các phần tử liền kề có cùng nhãn lớp: $\\{1.65\\}\\,(N) \\mid \\{1.68, 1.71, 1.72\\}\\,(Y) \\mid \\{1.74\\}\\,(N) \\mid \\{1.75, 1.77\\}\\,(Y) \\mid \\{1.80, 1.85, 1.91\\}\\,(N)$.",
+        "Xác định $4$ điểm biên đổi nhãn liền kề (trung điểm): $v_1 = \\frac{1.65+1.68}{2} = 1.665$, $v_2 = \\frac{1.72+1.74}{2} = 1.730$, $v_3 = \\frac{1.74+1.75}{2} = 1.745$, $v_4 = \\frac{1.77+1.80}{2} = 1.785$.",
+        "Số khoảng không giao nhau (giá trị định danh) sinh ra là $4 + 1 = 5$: $(-\\infty, 1.665]$, $(1.665, 1.730]$, $(1.730, 1.745]$, $(1.745, 1.785]$, $(1.785, +\\infty)$.",
+        "Kiểm tra bổ sung (tham khảo độ nhạy phương pháp): với $H(D) = 1.0000$ bit ($5Y, 5N$), Information Gain tại $4$ ngưỡng lần lượt là $\\text{IG}(1.665) = 0.1080$, $\\text{IG}(1.730) = 0.1245$, $\\text{IG}(1.745) = 0.0290$, và $\\text{IG}(1.785) = 0.3958$ bit. Do đề không yêu cầu nhị phân hóa một ngưỡng hay đặt tiêu chuẩn dừng MDLP, $5$ khoảng thuần nhất là kết quả dự kiến (`PROVISIONAL`)."
+      ],
+      "commonPitfalls": [
+        "Nhầm lẫn giữa **số điểm ngưỡng đổi nhãn** ($4$ điểm cắt) với **số khoảng / giá trị định danh** ($4 + 1 = 5$ khoảng).",
+        "Quên sắp xếp tập $D$ tăng dần theo $\\text{att}$ trước khi đếm số lần đổi nhãn (nếu đếm trực tiếp theo thứ tự liệt kê $[Y,Y,Y,Y,Y,N,N,N,N,N]$ sẽ ra sai chỉ $1$ lần đổi nhãn / $2$ khoảng!)."
+      ],
+      "keyTakeaway": "Trong rời rạc hóa có giám sát dựa trên biên lớp, luôn sắp xếp mẫu tăng dần trước; $m$ vị trí đổi nhãn liền kề chia trục số thành $m + 1$ khoảng thuần nhất cực đại."
+    },
+    "optionExplanations": {
+      "opt-a": "Không phải đáp án dự kiến ở quy ước đa khoảng thuần nhất: $2$ là số nhãn lớp phân biệt $\\{Y, N\\}$ (hoặc kết quả nếu chỉ cắt **nhị phân đúng một ngưỡng** tối ưu Information Gain $v = 1.785$, hoặc lỗi quên sắp xếp dãy $D$ trước khi đếm điểm đổi nhãn).",
+      "opt-b": "Sai do lệch một đơn vị: $4$ là **số điểm cắt (ngưỡng biên đổi nhãn)** $v \\in \\{1.665, 1.730, 1.745, 1.785\\}$, chưa cộng $1$ để ra số khoảng ($4 + 1 = 5$).",
+      "opt-c": "Đáp án dự kiến (`PROVISIONAL`): sau khi sắp xếp tăng dần theo $\\text{att}$, có đúng $4$ lần chuyển nhãn liền kề ($N\\to Y\\to N\\to Y\\to N$), tạo thành $5$ khoảng rời nhau thuần nhất tương ứng $5$ giá trị định danh. (Trùng với giá trị ghi nhận trên bản in GK 20261 tr. 4.)",
+      "opt-d": "Sai: $10$ là tổng số giá trị số thực phân biệt ban đầu trước khi rời rạc hóa (chưa gom các mẫu liền kề cùng nhãn lớp như $\\{1.68, 1.71, 1.72\\}$ hay $\\{1.80, 1.85, 1.91\\}$)."
+    },
+    "hints": [
+      {
+        "level": 1,
+        "title": "Bước bắt buộc đầu tiên",
+        "content": "Đừng đếm theo thứ tự cho sẵn trong ngoặc nhọn! Hãy sắp xếp toàn bộ $10$ cặp $(\\text{att}, \\text{label})$ theo giá trị số thực $\\text{att}$ tăng dần từ $1.65$ đến $1.91$."
+      },
+      {
+        "level": 2,
+        "title": "Tìm các cặp liền kề đổi nhãn",
+        "content": "Sau khi sắp xếp, viết ra dãy nhãn $Y/N$ độ dài $10$ rồi đánh dấu mọi vị trí ranh giới nơi nhãn chuyển từ $N$ sang $Y$ hoặc từ $Y$ sang $N$."
+      },
+      {
+        "level": 3,
+        "title": "Quan hệ giữa điểm cắt và số khoảng",
+        "content": "Nhớ rằng $m$ điểm cắt phân biệt trên trục số thực luôn chia trục số thành đúng $m + 1$ khoảng rời nhau (tương ứng $m + 1$ cụm nhãn thuần nhất liên tiếp)."
+      }
+    ],
+    "difficulty": "STANDARD",
+    "sourceType": "ADAPTED_SOURCE",
+    "sourceRefs": [
+      {
+        "materialId": "it3190-mat-020",
+        "pdfPage": 4,
+        "originalQuestionNumber": "Câu 11 (fill-in adapted)",
+        "evidenceType": "EXAM_PAPER",
+        "quote": "Cho tập dữ liệu học máy có giám sát gồm các cặp giá trị thuộc tính số thực và nhãn (att, label) như sau D = {(1.75,Y); (1.71,Y); (1.68,Y); (1.72,Y); (1.77,Y);(1.74,N); (1.80,N); (1.85,N); (1.65,N); (1.91,N)} Hãy cho biết có bao nhiêu giá trị định danh sau khi rời rạc hóa thuộc tính trên ? Biết rằng tập nhãn label={Y, N}."
+      },
+      {
+        "materialId": "it3190-mat-007",
+        "pdfPage": 18,
+        "evidenceType": "SLIDE",
+        "section": "Rời rạc hóa và trừu tượng khái niệm"
+      },
+      {
+        "materialId": "it3190-mat-012",
+        "pdfPage": 33,
+        "evidenceType": "SLIDE",
+        "section": "Các thuộc tính có giá trị liên tục"
+      }
+    ],
+    "relatedLessonIds": [
+      "it3190-les-03-data-preprocessing",
+      "it3190-les-08-decision-trees-id3"
+    ],
+    "figureRefs": [],
+    "originalExamRefs": [],
+    "tags": [
+      "preprocessing",
+      "discretization",
+      "continuous-attribute",
+      "hand-calculation",
+      "midterm-supplementary"
+    ],
+    "contentVersion": "1.1.0",
     "answerContractVersion": 1
   }
 ]

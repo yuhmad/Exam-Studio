@@ -6,7 +6,7 @@
     "subtitle": "Tổng hợp cô đọng mọi mũi tên, khuôn dập, bội số, khung kết hợp và quy tắc đọc biểu đồ cho kỳ thi cuối kỳ IT3120",
     "printColumnsDefault": 2,
     "estimatedPrintPages": 3,
-    "updatedAt": "2026-12-08",
+    "updatedAt": "2026-12-09T10:09:01Z",
     "groups": [
       {
         "id": "it3120-csg-uml-map",
@@ -388,6 +388,24 @@
               "evidenceType": "SLIDE"
             },
             "highYield": true
+          },
+          {
+            "id": "it3120-cse-ssd",
+            "kind": "DEFINITION",
+            "title": "Sơ đồ tuần tự mức hệ thống (SSD)",
+            "body": "Coi toàn bộ hệ thống là **1 hộp đen** (đối tượng **`:Hệ Thống`**) để ghi nhận các hoạt động/sự kiện do tác nhân thực hiện. Chỉ gồm **Tác nhân**, **`:Hệ Thống`** và hệ thống ngoài hợp tác — **KHÔNG** vẽ lớp UI, lớp nghiệp vụ hay bảng CSDL nội bộ.",
+            "sourceRef": {
+              "materialId": "it3120-mat-007",
+              "pdfPage": 21,
+              "evidenceType": "SLIDE",
+              "section": "l06: Phân tích sự tương tác — Biểu đồ trình tự (System sequence diagram)"
+            },
+            "tags": [
+              "ssd",
+              "sequence",
+              "analysis"
+            ],
+            "highYield": true
           }
         ]
       }
@@ -400,7 +418,7 @@
     "subtitle": "Công thức tài chính, khung BABOK 3.0, 4+1 Views, 5 nguyên lý SOLID, 8 nguyên tắc vàng UI và bảng quy tắc ánh xạ CSDL",
     "printColumnsDefault": 2,
     "estimatedPrintPages": 3,
-    "updatedAt": "2026-12-08",
+    "updatedAt": "2026-12-09T10:09:01Z",
     "groups": [
       {
         "id": "it3120-csg-planning-req",
@@ -493,6 +511,25 @@
               "pdfPage": 27,
               "evidenceType": "SLIDE"
             }
+          },
+          {
+            "id": "it3120-cse-ucp",
+            "kind": "FORMULA",
+            "title": "UCP — Use Case Points (Ước lượng nỗ lực)",
+            "latex": "\\text{UCP} = (\\text{UAW} + \\text{UUCW}) \\times \\text{TCF} \\times \\text{EF}, \\qquad \\text{EF} = 1.4 - 0.03\\sum w_i r_i",
+            "body": "Tăng **nhân sự bán thời gian** ($w_7 = -1$) làm **tăng $\\text{EF}$** (và có thể tăng giờ công $\\text{PH/UCP}$), từ đó **tăng thời gian phát triển**. Kinh nghiệm cao, động lực tốt và yêu cầu ổn định giúp giảm nỗ lực.",
+            "sourceRef": {
+              "materialId": "it3120-mat-003",
+              "pdfPage": 13,
+              "evidenceType": "SLIDE",
+              "section": "l02: Dự đoán thời gian thực hiện dự án (tham chiếu UCP)"
+            },
+            "tags": [
+              "ucp",
+              "estimation",
+              "planning"
+            ],
+            "highYield": false
           }
         ]
       },

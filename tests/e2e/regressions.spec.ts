@@ -196,6 +196,7 @@ test.describe('Anti-Regression Layout, Scroll & State Guards (REG-001..REG-021)'
       await page.goto('/subject/it3190/practice', { waitUntil: 'domcontentloaded' });
       await waitForAppReady(page);
 
+      await expect(page.locator('.es-qc-stem')).toBeVisible();
       const stage = page.locator('.es-pr-stage');
       await expect(stage).toBeVisible();
       const widthBefore = await stage.evaluate((el) => el.getBoundingClientRect().width);

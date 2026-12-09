@@ -1,0 +1,22 @@
+# Cloudflare Workers Static Assets upload ignore list (copied from public/.assetsignore -> dist/.assetsignore).
+# Belt-and-suspenders defense against uploading OS junk, source maps, Office docs, secrets, or local symlinks.
+.DS_Store
+Thumbs.db
+*.map
+*.docx
+*.doc
+*.pptx
+*.ppt
+*.xlsx
+*.xls
+*.zip
+*.rar
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.sqlite
+*.db
+local-materials/
+materials-local/

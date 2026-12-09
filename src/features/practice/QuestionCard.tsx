@@ -220,7 +220,11 @@ function formatFigureSourceText(
 function StructuredTable({ tableData }: { tableData: TableData }) {
   return (
     <div className="es-qc-table-card">
-      {tableData.title ? <div className="es-qc-table-title">{tableData.title}</div> : null}
+      {tableData.title ? (
+        <div className="es-qc-table-title">
+          <MathText text={tableData.title} inline />
+        </div>
+      ) : null}
       <div className="es-qc-table-wrap table-scroll" role="region" aria-label={tableData.title ?? 'Bảng dữ liệu'}>
         <table className="es-qc-table">
           <thead>
@@ -375,7 +379,7 @@ function buildVerdictDisplay(
       if (gradeResult.outcome === 'PROVISIONAL_MATCH') {
         return {
           tone: 'provisional',
-          title: 'Khớp đáp án tạm thời',
+          title: 'Khớp đáp án tham khảo',
           detail:
             'Đây là đáp án tham khảo chưa xác minh chính thức — nên đối chiếu thêm với slide hoặc giáo trình gốc.',
         };
@@ -395,16 +399,16 @@ function buildVerdictDisplay(
           provParts.push(`Chọn thừa/sai: ${extraLetters}.`);
         }
       }
-      provParts.push('Câu tạm thời không tính điểm trừ chính thức.');
+      provParts.push('Câu đáp án tham khảo không tính điểm trừ chính thức.');
       return {
         tone: 'provisional',
-        title: `Khác đáp án tạm thời — gợi ý tham khảo là ${refLetters || '—'}.`,
+        title: `Khác đáp án tham khảo — gợi ý tham khảo là ${refLetters || '—'}.`,
         detail: provParts.join(' '),
       };
     }
     return {
       tone: 'provisional',
-      title: `Đáp án tạm thời: ${refLetters || '—'}`,
+      title: `Đáp án tham khảo: ${refLetters || '—'}`,
       detail:
         'Nguồn cộng đồng hoặc giải độc lập — nên kiểm chứng lại với slide hoặc giáo trình gốc trước khi học thuộc.',
     };
@@ -860,7 +864,9 @@ export function QuestionCard({
           >
             <span className="es-qc-context-heading">
               <BookOpen size={14} aria-hidden="true" />
-              <span>Ngữ cảnh chung · {sharedContext.title}</span>
+              <span>
+                Ngữ cảnh chung · <MathText text={sharedContext.title} inline />
+              </span>
             </span>
             {contextExpanded ? (
               <ChevronUp size={15} aria-hidden="true" />

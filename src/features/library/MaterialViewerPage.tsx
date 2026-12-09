@@ -45,6 +45,7 @@ import { PdfViewer } from '@/components/PdfViewer';
 import type { SourceLinkRouteState } from '@/components/SourceLinkChip';
 import { PublicationBadge, VerificationBadge } from '@/components/StatusBadge';
 import { resolveMaterialAccess, type MaterialAccessResult } from '@/core/engine/packLoader';
+import { isPdfMaterial, resolveCanonicalMaterial } from '@/core/engine/sourceViewer';
 import {
   SUBJECT_REGISTRY,
   type CustomPdfRecord,
@@ -99,6 +100,11 @@ const TEXT_LAYER_LABELS: Record<TextLayerStatus, string> = {
 
 const PII_LABELS: Record<PiiStatus, { label: string; chipClass: string; alert: boolean }> = {
   CLEAN: { label: 'Sạch PII', chipClass: 'ln-chip--success', alert: false },
+  REDACTED_VERIFIED: {
+    label: 'Đã che PII & kiểm duyệt',
+    chipClass: 'ln-chip--success',
+    alert: false,
+  },
   NEEDS_MANUAL_REVIEW: {
     label: 'Cần rà soát PII',
     chipClass: 'ln-chip--warning',
@@ -304,6 +310,12 @@ function getCalmRestrictedMessage(
     return {
       title: 'Tài liệu đang tạm ẩn trực tuyến',
       body: 'Tệp này tạm thời không hiển thị trực tuyến để bảo vệ thông tin cá nhân. Bạn vẫn có thể ôn qua bài học và câu hỏi đã số hóa.',
+    };
+  }
+  if (reason === 'LOCAL_ONLY') {
+    return {
+      title: 'Tài liệu không phát hành trực tuyến',
+      body: 'Tệp này chỉ lưu cục bộ và không mở trực tuyến để bảo vệ thông tin cá nhân. Bạn có thể ôn qua bản đề thi sạch thay thế hoặc câu hỏi đã số hóa.',
     };
   }
   if (reason === 'DUPLICATE_ALIAS') {
@@ -569,13 +581,25 @@ export function MaterialViewerPage({
 
   const canonicalMaterial = useMemo<MaterialRecord | null>(() => {
     if (!pack || !subjectId || !officialMaterial?.duplicateOf) return null;
-    return (
-      pack.materials.find(
-        (m) =>
-          m.subjectId === subjectId &&
-          m.materialId === officialMaterial.duplicateOf,
-      ) ?? null
+    const byId = new Map(
+      pack.materials
+        .filter((m) => m.subjectId === subjectId)
+        .map((m) => [m.materialId, m]),
     );
+    const resolved = resolveCanonicalMaterial(byId, officialMaterial.materialId);
+    return resolved && resolved.materialId !== officialMaterial.materialId ? resolved : null;
+  }, [pack, subjectId, officialMaterial]);
+
+  const replacementMaterial = useMemo<MaterialRecord | null>(() => {
+    if (!pack || !subjectId || !officialMaterial || officialMaterial.publicationStatus !== 'LOCAL_ONLY') {
+      return null;
+    }
+    const repId =
+      (officialMaterial as MaterialRecord & { replacementMaterialId?: string | null })
+        .replacementMaterialId ??
+      (officialMaterial.materialId === 'it3120-mat-019' ? 'it3120-mat-038' : null);
+    if (!repId || repId === officialMaterial.materialId) return null;
+    return pack.materials.find((m) => m.subjectId === subjectId && m.materialId === repId) ?? null;
   }, [pack, subjectId, officialMaterial]);
 
   // Linked questions, lessons, exams referencing this material (or its canonical/alias IDs)
@@ -1077,19 +1101,33 @@ export function MaterialViewerPage({
   const resolvedFilename = customPdf
     ? normalizeNfc(customPdf.fileName)
     : normalizeNfc(officialMaterial!.originalFilename);
+  // Strictly obey publication gate resolved by packLoader (canonicalizing DUPLICATE_ALIAS within subject)
+  const effectiveMaterial =
+    officialMaterial?.publicationStatus === 'DUPLICATE_ALIAS' && canonicalMaterial
+      ? canonicalMaterial
+      : officialMaterial;
+  const access = effectiveMaterial
+    ? resolveMaterialAccess(effectiveMaterial)
+    : null;
   const isPdf = customPdf
     ? true
-    : officialMaterial!.extension.toLowerCase() === 'pdf';
+    : effectiveMaterial
+      ? isPdfMaterial(effectiveMaterial, access)
+      : false;
+  const isPublicPdfDerivative = Boolean(
+    !customPdf &&
+      effectiveMaterial &&
+      effectiveMaterial.extension.toLowerCase() !== 'pdf' &&
+      isPdf,
+  );
+  const downloadFilename = isPublicPdfDerivative
+    ? `${resolvedFilename.replace(/\.[^.]+$/, '')}.pdf`
+    : resolvedFilename;
   const extUpper = customPdf
     ? 'PDF'
     : officialMaterial!.extension.toUpperCase();
-
-  // Strictly obey publication gate resolved by packLoader
-  const access = officialMaterial
-    ? resolveMaterialAccess(officialMaterial)
-    : null;
   const isViewableOfficialPdf = Boolean(
-    !customPdf && isPdf && officialMaterial && access?.viewable && access.url,
+    !customPdf && isPdf && effectiveMaterial && access?.viewable && access.url,
   );
   const isActivePdfView = Boolean(customPdf || isViewableOfficialPdf);
 
@@ -1211,7 +1249,8 @@ export function MaterialViewerPage({
   if (!isActivePdfView && officialMaterial) {
     const isPrivacyRestricted =
       officialMaterial.publicationStatus === 'HOLD_PRIVACY' ||
-      officialMaterial.publicationStatus === 'REDACTION_REQUIRED';
+      officialMaterial.publicationStatus === 'REDACTION_REQUIRED' ||
+      officialMaterial.piiStatus === 'REDACTION_REQUIRED';
     const restrictedCopy = getCalmRestrictedMessage(access?.reason ?? null);
     const metaSummary = [
       CLASSIFICATION_LABELS[officialMaterial.contentClassification],
@@ -1276,7 +1315,17 @@ export function MaterialViewerPage({
           )}
 
           <div className="ln-viewer-centered__actions">
-            {!isPdf && access?.viewable && access.downloadUrl ? (
+            {replacementMaterial ? (
+              <Link
+                to={routes.subjectMaterial(subjectId, replacementMaterial.materialId, {
+                  returnTo: queryMeta.returnTo ?? undefined,
+                  returnLabel: queryMeta.returnLabel ?? undefined,
+                })}
+                className="ln-btn ln-btn--primary"
+              >
+                <span>Xem bản đề thi sạch thay thế</span>
+              </Link>
+            ) : !isPdf && access?.viewable && access.downloadUrl ? (
               <a
                 href={access.downloadUrl}
                 download={resolvedFilename}
@@ -1285,7 +1334,7 @@ export function MaterialViewerPage({
                 <Download size={15} aria-hidden="true" />
                 <span>Tải {extUpper} về máy</span>
               </a>
-            ) : isPdf ? (
+            ) : isPdf && !(officialMaterial.publicationStatus === 'LOCAL_ONLY' && isPrivacyRestricted) ? (
               <Link to={localUploadHref} className="ln-btn ln-btn--primary">
                 <Upload size={15} aria-hidden="true" />
                 <span>Thêm PDF cá nhân</span>
@@ -1451,13 +1500,13 @@ export function MaterialViewerPage({
             />
           ) : officialMaterial && access?.viewable && access.url ? (
             <PdfViewer
-              key={`${subjectId}:${officialMaterial.materialId}:${queryMeta.explicitPage ?? 'resume'}`}
+              key={`${subjectId}:${effectiveMaterial?.materialId ?? officialMaterial.materialId}:${queryMeta.explicitPage ?? 'resume'}`}
               source={access.url}
               title={resolvedTitle}
               titleAs="h1"
               initialPage={viewerTargetPage}
               onPageChange={handlePageChange}
-              filename={resolvedFilename}
+              filename={downloadFilename}
               allowDownload={false}
               returnLabel="Quay lại"
               returnAriaLabel={returnAriaLabel}
@@ -1553,7 +1602,7 @@ export function MaterialViewerPage({
                     {downloadHref && (
                       <a
                         href={downloadHref}
-                        download={resolvedFilename}
+                        download={downloadFilename}
                         className="ln-btn ln-btn--sm"
                       >
                         <Download size={14} aria-hidden="true" />

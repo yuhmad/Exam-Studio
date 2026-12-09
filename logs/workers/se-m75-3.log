@@ -1,0 +1,60 @@
+# Worker Log: se-m75-3
+- Date: 2026-12-09T10:15:00Z
+- Branch / Worktree: feature/content-completion @ /Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm
+- Assignment: Board #25 — Slice 3 of 3 for `it3180-mat-075` (`ôn tập cuối kì 20252.pdf`, 88p blank unkeyed MS Forms, 0 PII): items `#134–#198` -> `it3180-q-m75v11-133..197` (65 Qs).
+- Shared metadata left empty as instructed: `materialDispositions: []`, `examUpdates: []` (`se-m75-1` owns those records).
+
+## Exclusive Files Written
+1. `.work/swarm-b/patches/se-m75-3/source-extraction.json` (507,477 bytes, UTF-8 NFC, 65 `newQuestions` + 65 `newQuestionEvidence` entries)
+2. `logs/workers/se-m75-3.log` (this file)
+- Scratch scripts/renders saved strictly outside repos in `/Users/huy/.gemini/antigravity/brain/64416fe2-3f1f-4430-a989-d95542645ddf/scratch/` (read-only on main repo & `public/packs/`). No `git add` / `git commit` run.
+
+## Verification & Status Breakdown (65 Qs: 55V / 10P / 0C / 0U)
+- `VERIFIED`: **55**
+  - `LECTURER_SLIDE_PROOF`: **47** (all cited `it3180-mat-001..059` slides verified page-by-page against `main_repo/.work/it3180/texts/` with `1 <= pdfPage <= pageCount`)
+  - `TEXTBOOK_OR_MATH_PROOF`: **8** (`#144` UML Aggregation, `#149` branch coverage [Python-verified], `#161` EP `age=12` [Python-verified], `#167` CPM critical path [Python-verified], `#171` DFD Context Diagram, `#173` PMBOK Finish-to-Start, `#185` CPM crashing, `#186` PMBOK Risk Acceptance)
+- `PROVISIONAL` (`INDEPENDENT_SOLVE`): **10**
+  - `#134` (`it3180-q-m75v11-133`, `opt-b`): hotfix on Release 5.0 baseline (`mat-019 p.19,25` define baseline/revision, not literal 'hotfix' branch term).
+  - `#148` (`it3180-q-m75v11-147`, `opt-c`): "toàn diện nhất" SDLC docs question (`mat-007 p.8` lists SDLC process benefits rather than SRS alone; other options partially true).
+  - `#160` (`it3180-q-m75v11-159`, `opt-d`): car rental guarded state transition (domain-specific business rule beyond Door example on `mat-026 p.16`).
+  - `#162` (`it3180-q-m75v11-161`, `opt-b`): visual overload (`mat-038 p.10,22` cap text at 3 colors / 3 fonts; exact phrase 'quá tải thị giác' synthesized).
+  - `#172` (`it3180-q-m75v11-171`, `opt-a`): PoC & risk assessment for unproven AI module (best practice supported by `mat-007 p.7`, `mat-018 p.12`; 'PoC' not literal on slide).
+  - `#177` (`it3180-q-m75v11-176`, `opt-c`, `scriptVerified: true`): source PDF p.77 literally prints `"3 câu lệnh if lồng nhau độc lập (không lồng nhau)"` (kept verbatim); under `(không lồng nhau)`, 2^3 = 8 path TCs & min 2 branch TCs (`TTT`/`FFF`), generalizing `mat-046 p.17–20`.
+  - `#190` (`it3180-q-m75v11-189`, `opt-e`): unhelpful error message `Error #1047` (Nielsen Heuristic #9; `mat-039 p.15` covers input label guidance).
+  - `#191` (`it3180-q-m75v11-190`, `opt-c`): merging overdue-debt precondition into ordering functional requirement (standard BA practice).
+  - `#192` (`it3180-q-m75v11-191`, `opt-c`): 15 devs across 3 buildings using email/tickets (`mat-012 p.12` lists 'Giao tiếp trực tiếp' under Đặc trưng; `mat-013 p.13` lists 'Kích thước nhỏ, các thành viên làm việc cùng một địa điểm' under Điều kiện áp dụng).
+  - `#193` (`it3180-q-m75v11-192`, `opt-b`, `scriptVerified: true`): visually verified `return false;` IS present on raw PDF p.85. `login("admin","password1",true)` exits at `return true;`, skipping `return false;` → Statement = 4/5 (80% < 100%), Branch = 3/6 (50%), Path = 1/4 (25%). Because the two `return` statements are mutually exclusive, 1 TC cannot reach 100% under any criterion (`opt-b`); kept `PROVISIONAL` due to terse phrasing `'vì chỉ có 1 test case'` and unkeyed source (added warning against misreading/omitting `return false;` toward `opt-a`).
+- `CONFLICTING`: **0**, `UNVERIFIED`: **0**
+
+## By Chapter / Difficulty
+- Chapters: `ch-02`: 6, `ch-03`: 10, `ch-04`: 5, `ch-05`: 5, `ch-06`: 11, `ch-07`: 19, `ch-08`: 4, `ch-09`: 5 (sum = 65).
+- Difficulty: `FOUNDATION`: 52, `STANDARD`: 12, `ADVANCED`: 1 (`#193`).
+- `sourceType`: `"ORIGINAL_OTHER_SOURCE"` (matching `it3180-mat-074/076/080` `SAMPLE_EXAM` items in `public/packs/it3180/questions.json`).
+- `originalExamRefs`: `[{"examId": "it3180-exam-20252-review197", "questionNumber": "<n-1>"}]` (`"133"`..`"197"`, uniform with `se-m75-1` `"1".."66"` & `se-m75-2` `"67".."132"`, matching `OriginalExamRefSchema`).
+
+## Key Raw-PDF Inspections & OCR Fixes (pages 61, 65, 74, 77, 78, 80, 85 rendered & visually checked)
+- **4 dropped 1-word wrapped option tails restored visually from raw PDF:**
+  - `#169 opt-c` (p.74): `...không phải trang tài` → `...không phải trang tài liệu`
+  - `#176 opt-d` (p.77, correct option!): `...sẵn sàng chi` → `...sẵn sàng chi trả`
+  - `#181 opt-b` (p.80): `...không đáp ứng yêu` → `...không đáp ứng yêu cầu`
+  - `#181 opt-d` (p.80): `...chi phí vượt` → `...chi phí vượt mức`
+- **Code snippets verified on raw PDF & formatted as markdown fenced blocks:** `#140` (`p.61`, `{ ... };` and `Map<String,Object>`), `#149` (`p.65`, `{` brace & indentation, confirmed distinct from `#53` statement coverage), `#193` (`p.85`, `{` brace, `pass.length()`, `return false;` confirmed).
+- **MS Forms radio-button OCR glyphs stripped:** `#139 opt-d` (`O `), `#142 opt-b/e` (`O `), `#146 opt-e` (`O `), `#159 opt-b` (`O `), `#170 opt-e` (`© `), `#186 opt-b/d` (`O `), `#188 opt-c` (`O `), `#194 opt-d` (`| `).
+- **Clean Vietnamese diacritic/OCR typo fixes:** `#134 opt-d`, `#137 opt-e` (`Bản đơn sắc`), `#143`, `#146 opt-e`, `#147 opt-b`, `#148`, `#149`, `#150 opt-d`, `#151` (`sendReminderEmail()`, `backupDatabase()`), `#163 opt-d`, `#164 opt-a`, `#166 opt-c`, `#167` (`đường găng`), `#168 opt-e`, `#169 opt-b`, `#170` (`Lọc nhiễu`), `#172` (`AI`), `#174` (`AI`, `IoT`, `vì`), `#178` (missing bullet on `Feature branches`), `#179` (stray `". `), `#181`, `#182`, `#184`, `#187 opt-d`, `#192`, `#193`, `#194 opt-e`, `#196`, `#198` (`Bản đồ`). Kept `#177` source typo verbatim (`"3 câu lệnh if lồng nhau độc lập (không lồng nhau)"`).
+
+## Validation Commands & Outputs
+1. Python coverage/interval proofs (`#149`, `#161`, `#177`, `#193`): exit 0
+   - `#149`: min branch coverage = 3 TCs, e.g. `((1,1), (1,0), (0,1))` (2 decision nodes, 4 branches)
+   - `#161`: `age=12 -> adult (12-60)`
+   - `#177`: 3 independent `if`s -> 8 feasible paths, min branch coverage = 2 TCs (`(F,F,F)`, `(T,T,T)`)
+   - `#193`: `('admin','password1',True) -> True`, stmts 4/5 (`S5: return false` missed), branches 3/6, paths 1/4
+2. `/opt/anaconda3/bin/python3 .../scratch/build_patch.py`: exit 0 (65 Qs, 0 custom pre-check errors incl. broad letter regex, Hint-1 28-char substring leak check, `pdfPage` bounds, option token similarity, >=60-char explanation fields, duplicate `correctReasoning`).
+3. `/opt/anaconda3/bin/python3 .work/swarm-b/scripts/check_patch.py .work/swarm-b/patches/se-m75-3/source-extraction.json --strict`:
+   - `ERROR=65 WARN=0 INFO=0`, `katexTested=42` — ALL 65 errors are the expected cross-slice `BROKEN_EXAM_REF: Unknown examId 'it3180-exam-20252-review197'.` because `se-m75-1` owns `examUpdates` and `se-m75-3` leaves `examUpdates: []`.
+4. `/opt/anaconda3/bin/python3 .work/swarm-b/scripts/check_patch.py .../scratch/tmp_with_exam_stub.json --strict` (same file + stub `examUpdates: [{"examId": "it3180-exam-20252-review197"}]`):
+   - `[PASS] ... ERROR=0 WARN=0 INFO=0 | {"newQuestions": 65, "newByVerification": {"PROVISIONAL": 10, "VERIFIED": 55}, "katexTested": 42}`
+5. `npx --no-install tsx` validating all 65 entries against `src/core/schemas/content.schema.ts` `QuestionSchema`:
+   - `Zod QuestionSchema: 65/65 PASS, 0 FAIL`
+
+## Blockers
+- None. Handed off to `@reviewer-se-m75` for independent review.

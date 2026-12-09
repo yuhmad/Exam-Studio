@@ -330,6 +330,11 @@
   flex-shrink: 0;
 }
 
+.es-qc--compact .es-qc-header-actions {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
 /* Inline Notices (stale contract REG-013, previous check REG-008) */
 .es-qc-notice {
   display: flex;
@@ -1910,6 +1915,19 @@
 .es-pr-stage > * {
   flex-shrink: 0;
   min-width: 0;
+}
+
+/* Expand reading column inside left split pane when desktop source PDF viewer is open */
+.es-sv-shell--split .es-pr-column,
+.es-sv-shell--split .es-pr-column--wide {
+  max-width: none;
+  margin: 0;
+}
+
+.es-pr-page--split-open .es-pr-topbar,
+.es-pr-page--split-open .es-pr-active-filters,
+.es-pr-page--split-open .es-pr-banner {
+  max-width: none;
 }
 
 /* Hints List inside CollapsiblePanel */

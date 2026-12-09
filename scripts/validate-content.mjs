@@ -101,6 +101,12 @@ const VALID_PUBLICATION_STATUSES = new Set([
   'DUPLICATE_ALIAS',
   'LOCAL_ONLY',
 ]);
+const VALID_PII_STATUSES = new Set([
+  'CLEAN',
+  'REDACTED_VERIFIED',
+  'NEEDS_MANUAL_REVIEW',
+  'REDACTION_REQUIRED',
+]);
 const VALID_FLASHCARD_KINDS = new Set([
   'FORMULA',
   'CONCEPT',
@@ -154,6 +160,246 @@ const EMAIL_REGEX = /\b[A-Za-z0-9._%+-]{1,64}@([A-Za-z0-9-]+\.)+[A-Za-z]{2,24}\b
 // 3+ consecutive 8-digit HUST-style student IDs (20xxxxxx) separated by common delimiters
 const STUDENT_ID_RUN_REGEX =
   /(?<!\d)(20[0-2]\d{5})(?:[\s,;|/\-\n\r\t]+(20[0-2]\d{5})){2,}(?!\d)/g;
+// Single non-YYYYMMDD 8-digit HUST-style student ID (2000xxxx–2026xxxx)
+const SINGLE_MSSV_REGEX = /(?<!\d)(20(?:0\d|1\d|2[0-6])\d{4})(?!\d)/g;
+// Vietnamese mobile/subscriber phone numbers (03x/05x/07x/08x/09x or +84 prefix)
+const VN_PHONE_REGEX =
+  /(?<!\d)(?:\+?84|0)(?:3[2-9]|5[25689]|7[06-9]|8[1-9]|9\d)(?:[\s.-]?\d){7}(?!\d)/g;
+// StuDocu downloader watermark token or Moodle attempt/sesskey URL parameters
+const LMS_WATERMARK_TOKEN_REGEX =
+  /\blOMoARcPSD\b|[?&]attempt=\d{4,}&cmid=\d+|[?&]sesskey=[A-Za-z0-9]{6,}/gi;
+// Local filesystem paths or raw source directory leaks (exempt `materials.json*.relativePath`)
+const LOCAL_PATH_LEAK_REGEX =
+  /(?:\/Users\/|\/home\/[a-z0-9_-]+\/|[A-Za-z]:\\Users\\|(?:CNPM IT3180|ML&DM IT3190|PTTKHT IT3120)\/)/g;
+
+// Known LaTeX math commands checked outside `$...$`, `$$...$$`, and fenced/inline code spans
+const RAW_LATEX_CMD_REGEX =
+  /\\(?:operatorname|mathcal|mathbb|mathrm|mathbf|mathit|mathsf|mathtt|boldsymbol|bm|text|textbf|textit|texttt|frac|dfrac|tfrac|sqrt|sum|prod|int|iint|oint|lim|argmin|argmax|log|ln|exp|sin|cos|tan|sinh|cosh|tanh|ge|geq|le|leq|ne|neq|approx|equiv|sim|simeq|cong|propto|in|notin|subset|subseteq|supset|supseteq|cup|cap|setminus|emptyset|varnothing|forall|exists|neg|lnot|land|lor|wedge|vee|implies|iff|rightarrow|leftarrow|leftrightarrow|Rightarrow|Leftarrow|Leftrightarrow|longrightarrow|alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|iota|kappa|lambda|mu|nu|xi|pi|rho|sigma|tau|upsilon|phi|varphi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega|hat|widehat|bar|overline|tilde|widetilde|vec|left|right|mid|langle|rangle|cdot|cdots|ldots|times|div|pm|mp|oplus|otimes|nabla|partial|infty|quad|qquad|binom|underbrace|overbrace)(?![A-Za-z])|\\\|/;
+const INLINE_CODE_PURE_LATEX_REGEX =
+  /`\\(?:ge|geq|le|leq|ne|neq|approx|equiv|in|notin|subset|subseteq|frac|sqrt|sum|prod|operatorname|mathcal|mathbb|alpha|beta|gamma|lambda|theta|sigma|Omega|Delta|times|cdot|pm|infty|to|rightarrow|Rightarrow)\b[^`\n]*`/g;
+const LITERAL_PUA_ESCAPE_REGEX = /\\u[ef][0-9a-f]{3}\b/i;
+function hasDisallowedControlChar(str) {
+  for (let i = 0; i < str.length; i += 1) {
+    const code = str.charCodeAt(i);
+    if (code <= 0x08 || code === 0x0b || code === 0x0c || (code >= 0x0e && code <= 0x1f)) {
+      return true;
+    }
+  }
+  return false;
+}
+const UML_NON_MATH_DEF_SYMBOL_REGEX =
+  /<<|>>|«|»|[─━│┃┌┐└┘├┤┬┴┼═║▷◁▶◀◇◆▬●○→←↔⇒⇐]|-\s+-|^[+\-#~]\s+\S|^:[\p{L}]|`|\bevent\b.*\[.*\].*\//u;
+const UNESCAPED_MATH_SET_BRACE_REGEX = /(?<![\\_^A-Za-z])\{/;
+
+function isPlausibleYyyymmdd(digits) {
+  const mm = Number.parseInt(digits.slice(4, 6), 10);
+  const dd = Number.parseInt(digits.slice(6, 8), 10);
+  return mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31;
+}
+
+function isEscapedChar(src, idx) {
+  let bs = 0;
+  for (let i = idx - 1; i >= 0 && src[i] === '\\'; i -= 1) bs += 1;
+  return bs % 2 === 1;
+}
+
+/**
+ * Strips fenced code blocks, inline backtick spans, `$$...$$`, and Pandoc-valid
+ * `$...$` inline math spans while counting unbalanced non-currency / non-shell `$`.
+ */
+function stripCodeAndMathForLint(raw) {
+  const lines = raw.replace(/\r\n?/g, '\n').split('\n');
+  const kept = [];
+  let inFence = false;
+  let fenceChar = '';
+  let fenceLen = 0;
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!inFence) {
+      const m = /^(`{3,}|~{3,})/.exec(trimmed);
+      if (m) {
+        inFence = true;
+        fenceChar = m[1][0];
+        fenceLen = m[1].length;
+        kept.push('');
+        continue;
+      }
+      kept.push(line);
+    } else {
+      if (trimmed.length >= fenceLen && [...trimmed].every((c) => c === fenceChar)) {
+        inFence = false;
+      }
+      kept.push('');
+    }
+  }
+  const s = kept.join('\n');
+  let out = '';
+  let unbalancedDollar = 0;
+  let unbalancedDoubleDollar = 0;
+  let i = 0;
+  while (i < s.length) {
+    const ch = s[i];
+    if (ch === '`') {
+      let ticks = 1;
+      while (s[i + ticks] === '`') ticks += 1;
+      const fence = '`'.repeat(ticks);
+      const close = s.indexOf(fence, i + ticks);
+      if (close !== -1) {
+        out += ' ';
+        i = close + ticks;
+        continue;
+      }
+    }
+    if (ch === '\\' && i + 1 < s.length && s[i + 1] === '$') {
+      out += ' ';
+      i += 2;
+      continue;
+    }
+    if (ch === '$') {
+      if (s[i + 1] === '$') {
+        let close = s.indexOf('$$', i + 2);
+        while (close !== -1 && isEscapedChar(s, close)) {
+          close = s.indexOf('$$', close + 2);
+        }
+        if (close !== -1) {
+          out += ' ';
+          i = close + 2;
+          continue;
+        }
+        unbalancedDoubleDollar += 1;
+        out += '$';
+        i += 2;
+        continue;
+      }
+      const after = s[i + 1];
+      if (after !== undefined && after !== '$' && !/\s/.test(after)) {
+        let found = -1;
+        for (let j = i + 1; j < s.length; j += 1) {
+          if (s[j] === '\n' && s[j + 1] === '\n') break;
+          if (s[j] === '$' && !isEscapedChar(s, j)) {
+            if (s[j + 1] === '$') break;
+            if (!/\s/.test(s[j - 1]) && !(s[j + 1] && /[0-9]/.test(s[j + 1]))) {
+              found = j;
+            }
+            break;
+          }
+        }
+        if (found !== -1) {
+          out += ' ';
+          i = found + 1;
+          continue;
+        }
+        // Ignore currency values like `$10`, `$50k`
+        if (!/[0-9]/.test(after)) {
+          unbalancedDollar += 1;
+        }
+      }
+      // Note: `$ ` followed by whitespace (e.g. shell prompts `$ git status`) is intentionally exempt.
+    }
+    out += ch;
+    i += 1;
+  }
+  return { outside: out, unbalancedDollar, unbalancedDoubleDollar };
+}
+
+function scanStringForMathHygiene(value, loc, subjectId, addError) {
+  if (typeof value !== 'string' || value.length === 0) return;
+  if (loc.startsWith('materials.json') || loc.startsWith('manifest.json')) return;
+
+  if (hasDisallowedControlChar(value)) {
+    addError(
+      subjectId,
+      'MATH_CONTROL_CHAR',
+      loc,
+      'Control character detected (possible unescaped single-backslash LaTeX command such as \\frac or \\beta).',
+    );
+    return;
+  }
+
+  if (LITERAL_PUA_ESCAPE_REGEX.test(value)) {
+    addError(
+      subjectId,
+      'LITERAL_GLYPH_ESCAPE',
+      loc,
+      'Literal private-use Unicode escape (e.g. \\uf116) detected in pack text; replace with readable Vietnamese.',
+    );
+  }
+
+  // Structured display equation field (wrapped via wrapDisplayLatex)
+  if (loc.endsWith('.latex')) {
+    return;
+  }
+
+  // Structured formula variable symbol (wrapped via wrapMathSymbol(..., 'formula-variable'))
+  if (/\.formulas\[\d+\]\.variables\[\d+\]\.symbol$/.test(loc)) {
+    if (UML_NON_MATH_DEF_SYMBOL_REGEX.test(value)) {
+      addError(
+        subjectId,
+        'NON_MATH_FORMULA_SYMBOL',
+        loc,
+        `Formula variable symbol "${value.slice(0, 60)}" contains non-math UML/code markers.`,
+      );
+    }
+    if (UNESCAPED_MATH_SET_BRACE_REGEX.test(value)) {
+      addError(
+        subjectId,
+        'UNESCAPED_SYMBOL_BRACE',
+        loc,
+        `Formula variable symbol "${value.slice(0, 60)}" contains unescaped "{" (use "\\{" for literal set braces).`,
+      );
+    }
+    return;
+  }
+
+  // Structured definition symbol (IT3120 UML notations are preserved verbatim by design)
+  if (/\.definitions\[\d+\]\.symbol$/.test(loc)) {
+    if (!UML_NON_MATH_DEF_SYMBOL_REGEX.test(value)) {
+      const withoutText = value.replace(/\\(?:text|textbf|textit|mathrm|operatorname|mathbf)\{[^{}]*\}/g, '');
+      if (!/[À-ỹĐđ]/u.test(withoutText) && UNESCAPED_MATH_SET_BRACE_REGEX.test(value)) {
+        addError(
+          subjectId,
+          'UNESCAPED_SYMBOL_BRACE',
+          loc,
+          `Math definition symbol "${value.slice(0, 60)}" contains unescaped "{" (use "\\{" for literal set braces).`,
+        );
+      }
+    }
+    return;
+  }
+
+  const { outside, unbalancedDollar, unbalancedDoubleDollar } = stripCodeAndMathForLint(value);
+  if (unbalancedDollar > 0 || unbalancedDoubleDollar > 0) {
+    addError(
+      subjectId,
+      'UNBALANCED_MATH_DELIMITER',
+      loc,
+      `Unbalanced math delimiter detected ($=${unbalancedDollar}, $$=${unbalancedDoubleDollar}).`,
+    );
+  }
+
+  const rawCmdMatch = RAW_LATEX_CMD_REGEX.exec(outside);
+  if (rawCmdMatch) {
+    addError(
+      subjectId,
+      'RAW_LATEX_OUTSIDE_MATH',
+      loc,
+      `Raw LaTeX command "${rawCmdMatch[0]}" appears outside $...$ / $$...$$ delimiters.`,
+    );
+  }
+
+  if (!loc.endsWith('.verificationNotes') && !loc.endsWith('.quote')) {
+    INLINE_CODE_PURE_LATEX_REGEX.lastIndex = 0;
+    const codeLatexMatch = INLINE_CODE_PURE_LATEX_REGEX.exec(value);
+    if (codeLatexMatch) {
+      addError(
+        subjectId,
+        'LATEX_WRAPPED_IN_BACKTICKS',
+        loc,
+        `LaTeX snippet ${codeLatexMatch[0]} is wrapped in inline code backticks instead of $...$.`,
+      );
+    }
+  }
+}
 
 const SECRET_PATTERNS = [
   { name: 'github-classic-token', regex: /\bgh[pousr]_[A-Za-z0-9]{30,}\b/g },
@@ -315,6 +561,53 @@ function scanStringForPiiAndSecrets(value, loc, subjectId, addError, addWarning)
     );
   }
 
+  // Standalone non-date 8-digit HUST student ID (2000xxxx–2026xxxx)
+  SINGLE_MSSV_REGEX.lastIndex = 0;
+  while ((match = SINGLE_MSSV_REGEX.exec(value)) !== null) {
+    if (isPlausibleYyyymmdd(match[1])) continue;
+    addError(
+      subjectId,
+      'PII_STUDENT_ID',
+      loc,
+      `Possible 8-digit student ID detected (${redactPreview(match[1])}); verify and redact if personal data.`,
+    );
+  }
+
+  // Vietnamese phone numbers
+  VN_PHONE_REGEX.lastIndex = 0;
+  if ((match = VN_PHONE_REGEX.exec(value)) !== null) {
+    addError(
+      subjectId,
+      'PII_PHONE_VN',
+      loc,
+      `Possible Vietnamese phone number detected (${redactPreview(match[0])}); redact or use fictional range.`,
+    );
+  }
+
+  // StuDocu downloader watermark token or Moodle attempt/sesskey parameter
+  LMS_WATERMARK_TOKEN_REGEX.lastIndex = 0;
+  if ((match = LMS_WATERMARK_TOKEN_REGEX.exec(value)) !== null) {
+    addError(
+      subjectId,
+      'PII_LMS_TOKEN',
+      loc,
+      `Possible LMS attempt/watermark token detected (${redactPreview(match[0])}); remove before publishing.`,
+    );
+  }
+
+  // Local filesystem paths or raw source directory names (exempt materials.json relativePath inventory field)
+  if (!(loc.startsWith('materials.json') && loc.endsWith('.relativePath'))) {
+    LOCAL_PATH_LEAK_REGEX.lastIndex = 0;
+    if ((match = LOCAL_PATH_LEAK_REGEX.exec(value)) !== null) {
+      addError(
+        subjectId,
+        'LOCAL_PATH_LEAK',
+        loc,
+        `Local filesystem or raw source folder path reference ("${match[0]}") detected in published pack content.`,
+      );
+    }
+  }
+
   // API keys / tokens / private keys
   for (const pat of SECRET_PATTERNS) {
     pat.regex.lastIndex = 0;
@@ -343,6 +636,7 @@ function scanStringForPiiAndSecrets(value, loc, subjectId, addError, addWarning)
 function walkStrings(node, pathPrefix, subjectId, addError, addWarning) {
   if (typeof node === 'string') {
     scanStringForPiiAndSecrets(node, pathPrefix, subjectId, addError, addWarning);
+    scanStringForMathHygiene(node, pathPrefix, subjectId, addError);
     return;
   }
   if (Array.isArray(node)) {
@@ -568,6 +862,9 @@ function main() {
               if (!VALID_PUBLICATION_STATUSES.has(mat.publicationStatus)) {
                 addError(subjectId, 'INVALID_ENUM', `${loc}.publicationStatus`, `Invalid publicationStatus "${String(mat.publicationStatus)}".`);
               }
+              if (!VALID_PII_STATUSES.has(mat.piiStatus)) {
+                addError(subjectId, 'INVALID_ENUM', `${loc}.piiStatus`, `Invalid piiStatus "${String(mat.piiStatus)}".`);
+              }
             });
             parsedMats.forEach((mat, idx) => {
               if (isPlainObject(mat) && mat.duplicateOf && !matMap.has(mat.duplicateOf)) {
@@ -748,6 +1045,14 @@ function main() {
           'INVALID_ENUM',
           `${loc}.publicationStatus`,
           `Invalid publicationStatus "${String(mat.publicationStatus)}".`,
+        );
+      }
+      if (!VALID_PII_STATUSES.has(mat.piiStatus)) {
+        addError(
+          subjectId,
+          'INVALID_ENUM',
+          `${loc}.piiStatus`,
+          `Invalid piiStatus "${String(mat.piiStatus)}".`,
         );
       }
       if (mat.pageCount !== null && mat.pageCount !== undefined && !isNonNegInt(mat.pageCount)) {

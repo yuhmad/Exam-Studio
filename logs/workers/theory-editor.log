@@ -1,0 +1,52 @@
+[2026-12-09] Worker: theory-editor (Wave B4 — Theory, Cheat Sheets, Flashcards & Self-Checks)
+Branch: feature/content-completion @ 498a842 (isolated worktree)
+
+Scope audited:
+- 44 lessons (14 it3190, 16 it3180, 14 it3120)
+- 7 cheatsheets / 129 entries (it3190: 2/63, it3180: 3/39, it3120: 2/27)
+- 233 flashcards (72 it3190, 81 it3180, 80 it3120)
+- 118 selfCheckQuestionIds (42 it3190, 48 it3180, 28 it3120) — 100% VERIFIED, 0 broken, 0 duplicates
+- 682 sourceRef/sourceRefs citations verified programmatically via PyMuPDF across 92 cached raw PDFs (read-only main repo)
+- Cross-checked against all 1,185 baseline questions (140 it3190, 723 it3180, 322 it3120)
+- Directly inspected PNG public/figures/it3120/it3120-fig-m24-p02-02.png for it3120-les-07 replacement it3120-q-ck232-013
+
+Exclusive files written:
+- .work/swarm-b/patches/theory-editor/theory-updates.json (222,242 bytes)
+- .work/swarm-b/patches/theory-editor/theory-audit-report.md
+- logs/workers/theory-editor.log
+(Helper analysis & dry-run merge scripts kept outside worktree in conversation scratch dir.)
+
+Patch summary (auditSummary):
+- lessonsModified: 29 / 44 (it3190: 8, it3180: 13, it3120: 8)
+- cheatsheetEntriesAddedOrFixed: 15 (it3190: 8 updated, it3180: 5 updated, it3120: 2 added -> 131 total)
+- flashcardsFixed: 25 (it3190: 4, it3180: 21, it3120: 0)
+- flashcardsAdded: 12 (it3190: 5, it3180: 3, it3120: 4 -> 245 total)
+- flashcardsRemoved: 0
+- selfChecksChanged: 2 (it3180-les-04-agile-principles: it3180-q-m67-017 -> it3180-q-m76-014 per #20 baseline downgrade; it3120-les-07-class-relationships-ad: it3120-q-ck242k4-008 -> it3120-q-ck232-013)
+- slideCitationsSpotChecked: 682 (full sweep of all lesson/cheatsheet/flashcard refs)
+- slideCitationFixes: 23 (it3190: 7, it3180: 16 incl. 5 divider slides, it3120: 0) + 8 new lesson sourceRefs (incl. it3180-mat-035 p.5,11 and it3180-mat-043 p.5,13)
+- Other key fixes:
+  * Root-caused CONTENT-SUMMARY.json cheatSheetEntries=0 across all 3 subjects (multi-chapter cheatsheets omit top-level chapterId and use group.topicId; scripts/generate-content-reports.mjs:589 only aggregates cs.chapterId).
+  * it3190: fixed les-04 commonMistakes[0] typo ("OLS cả hai"), added LASSO w_j=0 note (GK 20261 Q6), added Online K-means/Minkowski/Hamming/GainRatio/Accuracy/MAE/Perceptron/BP/Momentum/SVM/Apriori conditions, fixed Perceptron convergence "nếu và chỉ nếu" -> "nếu" (L10 p.24), fixed les-12 keyPoints[2] CK 20211 Q15 reference & mcqTraps[3] CK 20211 Q36 answer ("cả x và w"), added SVM Hinge loss duality lambda=1/(2rC) (and 1/2C, 1/C) + w* + Sigmoid Mercer note (L11 p.27,32,48), added Micro/Macro-averaging (L6 p.25), fixed fc-04-005 topicId, split fc-11-005.
+  * it3180: cited C7.4-Ex (it3180-mat-035) in les-12 and C8.4-Ex (it3180-mat-043 + Null Object / Replace Conditional with Polymorphism) in les-14, added C4.3 p.23-24 Bảng 4.1 H=5 vs Hình 4.1 label 6 note in les-06, added git checkout/switch row in les-08, scrubbed 51+ internal ID/QA leaks from student-facing captions/prose (keeping structured sourceRefs intact), split 3 multi-topic flashcards (fc-05-009, fc-07-006, fc-07-009).
+  * it3120: wrapped 2 unwrapped LaTeX strings in it3120-les-02 formulas[1..2].conditions (LessonDetailPage.tsx:748 uses <MathText inline />), added exam-tested missing concepts: UCP with exact EF = 1.4 - 0.03*sum(w_i*r_i) sign (les-02, cse-ucp, fc-02-007), UC naming rule (les-05), domain model class simplification (les-06, fc-05-011), SSD System Sequence Diagram (les-09, cse-ssd, fc-06-013), external/internal/temporal events (les-10), Client-Server & Web row (les-11), DAM layer (les-14, fc-10-011).
+
+Verification commands & results:
+1. /opt/anaconda3/bin/python3 .../scratch/build_theory_patch.py
+   -> Wrote theory-updates.json (222,242 bytes); dry-run merged preview check: leaks=0, unwrapped_tex=0, divider_slides=0.
+2. /opt/anaconda3/bin/python3 .work/swarm-b/scripts/check_patch.py .work/swarm-b/patches/theory-editor/theory-updates.json --strict
+   -> PASS — ERROR=0 WARN=0 INFO=0 | katexTested=517.
+3. Inline Python citations bounds check against baseline materials.json
+   -> checked=98, errors=0.
+4. Node --experimental-strip-types Zod parse (LessonSchema, CheatSheetSchema, FlashcardSchema) on dry-run merged packs:
+   -> ZOD PASS it3190: lessons=14, cheatsheets=2 (entries=63), flashcards=77
+   -> ZOD PASS it3180: lessons=16, cheatsheets=3 (entries=39), flashcards=84
+   -> ZOD PASS it3120: lessons=14, cheatsheets=2 (entries=29), flashcards=84
+5. Kerning check excluding inline code/math spans + git status isolation check: confirmed clean (0 protected-path edits).
+
+Deferred / outside-scope notes:
+- it3120-les-04-business-activity-diagram (0 VERIFIED activity-diagram Qs in baseline) and it3120-les-08-uc-structural-bce (0 BCE Qs in baseline) retain 2 same-chapter VERIFIED self-checks each (see deferredSelfCheckNotes in theory-updates.json).
+- Incidental finding outside theory-editor write scope: baseline VERIFIED question it3120-q-ck242k5-008 references "Vị trí X/Y/Z" but has figureRefs=[] and no sharedContextId (already flagged in #21 and assigned to sad-verifier-b in #27).
+- Confirmed #29 citation note from se-extractor-a matches verbatim (it3180-mat-035 p.5,11 [tr. 5–9, 11–17] in les-12; it3180-mat-043 p.5,13 [tr. 5–11, 13–15] in les-14).
+- Addressed #36 review fix from reviewer-ml-se: qualified SVM Hinge loss scaling across it3190-cs-m-44, it3190-fc-11-007, and it3190-les-13-svm-kernels formulas[1].conditions (1/(2rC), 1/(2C) without 1/r, 1/(rC) without 1/2, 1/C only when omitting both 1/r and 1/2; kept <=500 chars for Zod); updated it3120-cse-ssd and it3120-fc-06-013 sourceRef/citation on it3120-mat-007 from p.34 to p.21 ("System sequence diagram"). Re-ran build_theory_patch.py, check_patch.py --strict (0/0/0, katexTested=517), and Zod merged-pack validation (all 3 subjects PASS).
+- Blockers: none. Resubmitted to @reviewer-ml-se for final approval.

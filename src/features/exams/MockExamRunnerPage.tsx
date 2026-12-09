@@ -39,15 +39,23 @@ import {
 import { ConfirmModal } from '@/components/ConfirmModal';
 import { EmptyState } from '@/components/EmptyState';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
+import { SourceTriggerButton } from '@/components/SourceTriggerButton';
+import {
+  SourceViewerSplitLayout,
+  useSourceViewer,
+} from '@/components/SourceViewerSplitLayout';
 import { SubjectBadge } from '@/components/SubjectBadge';
+import { resolveQuestionSources } from '@/core/engine/sourceViewer';
 import { useApp } from '@/app/AppContext';
 import { parseSubjectId, routes } from '@/app/routes';
 import { useSubjectPack } from '@/app/useSubjectPack';
 import {
   buildMockExamFromOriginal,
+  buildReportFromSnapshot,
   compareExamAttempts,
   createExamAttemptRecord,
   evaluateExamAttempt,
+  formatOriginalExamQuestionLabel,
   getExamCountdownState,
   type BuiltMockExam,
   type EvaluatedExamReport,
@@ -286,6 +294,7 @@ export function MockExamRunnerPage({
     resolveResultTabFromSearch(searchParams),
   );
   const [reviewFilter, setReviewFilter] = useState<ReviewFilter>('all');
+  const [compareLatestKeys, setCompareLatestKeys] = useState(false);
 
   // Refs for serialized Dexie revision queue (REG-012), quick-jump focus (FP-038), & scroll stability (REG-005)
   const attemptRef = useRef<ExamAttemptRecord | null>(null);
@@ -309,6 +318,10 @@ export function MockExamRunnerPage({
       setResultTab('review');
     }
   }, [attemptId, queryTabParam, queryModeParam]);
+
+  useEffect(() => {
+    setCompareLatestKeys(false);
+  }, [attemptId]);
 
   const handleSwitchResultTab = useCallback(
     (nextTab: ResultTab) => {
@@ -993,10 +1006,21 @@ export function MockExamRunnerPage({
   ]);
 
   // Evaluated report & comparison when closed (submitted | expired).
-  const report = useMemo<EvaluatedExamReport | null>(() => {
+  // Preserves frozen historical `attempt.snapshot` by default; optional read-only compare mode
+  // previews grading against the latest pack keys without mutating Dexie history.
+  const frozenReport = useMemo<EvaluatedExamReport | null>(() => {
     if (!pack || !attempt || attempt.status === 'in_progress') return null;
-    return evaluateExamAttempt(attempt, pack.questions, pack.chapters, attempt.submittedAt);
+    return buildReportFromSnapshot(attempt, pack.questions, pack.chapters);
   }, [pack, attempt]);
+
+  const liveCompareReport = useMemo<EvaluatedExamReport | null>(() => {
+    if (!compareLatestKeys || !pack || !attempt || attempt.status === 'in_progress' || !attempt.snapshot) {
+      return null;
+    }
+    return evaluateExamAttempt(attempt, pack.questions, pack.chapters, attempt.submittedAt);
+  }, [compareLatestKeys, pack, attempt]);
+
+  const report = liveCompareReport ?? frozenReport;
 
   const comparison = useMemo(() => {
     if (!pack || !report || !previousAttempt) return null;
@@ -1023,6 +1047,13 @@ export function MockExamRunnerPage({
     }
     return map;
   }, [comparison]);
+
+  // Strictly locked during active closed-book mock exam and outside post-submit review (REG-009).
+  const sourceViewer = useSourceViewer({
+    subjectId: subjectId ?? 'it3190',
+    locked: Boolean(!attempt || isInProgress || resultTab !== 'review'),
+    materialsById,
+  });
 
   // Preserve outer scrollTop on review filter change (REG-005).
   const handleSelectReviewFilter = (next: ReviewFilter) => {
@@ -1422,7 +1453,12 @@ export function MockExamRunnerPage({
                 showSolution={false}
                 displayOptions={activeDisp.options}
                 optionsShuffled={activeDisp.isShuffled}
-                questionNumberLabel={`Câu ${activeIndex + 1}/${orderedQuestions.length}`}
+                questionNumberLabel={formatOriginalExamQuestionLabel(
+                  activeQuestion,
+                  attempt.mode === 'original_exam' ? attempt.examId : null,
+                  activeIndex,
+                  orderedQuestions.length,
+                )}
                 isFlagged={activeFlagged}
                 headerActions={
                   <button
@@ -1825,10 +1861,33 @@ export function MockExamRunnerPage({
           <div className="ex-banner__body">
             <span className="ex-banner__title">Phiên bản đáp án đã được cập nhật</span>
             <span>
-              Có <strong>{report.staleContractQuestionIds.length}</strong> câu hỏi trong lượt thi
-              này đã được cập nhật đáp án kể từ lúc nộp. Báo cáo bên dưới được đối chiếu theo phiên
-              bản mới nhất.
+              {compareLatestKeys ? (
+                <>
+                  Đang xem <strong>đối chiếu chỉ đọc</strong> theo đáp án mới nhất cho{' '}
+                  <strong>{report.staleContractQuestionIds.length}</strong> câu đã cập nhật. Điểm
+                  lịch sử đã lưu trong trình duyệt không bị thay đổi.
+                </>
+              ) : (
+                <>
+                  Có <strong>{report.staleContractQuestionIds.length}</strong> câu hỏi trong lượt
+                  thi này đã được cập nhật đáp án kể từ lúc nộp. Điểm lịch sử bên dưới được{' '}
+                  <strong>giữ nguyên</strong> theo phiên bản tại thời điểm nộp bài.
+                </>
+              )}
             </span>
+            {attempt.snapshot && (
+              <div style={{ marginTop: '0.5rem' }}>
+                <button
+                  type="button"
+                  className="ex-btn ex-btn--sm"
+                  onClick={() => setCompareLatestKeys((prev) => !prev)}
+                >
+                  {compareLatestKeys
+                    ? 'Quay lại điểm lịch sử đã lưu'
+                    : 'So sánh với đáp án mới nhất'}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -2157,6 +2216,11 @@ export function MockExamRunnerPage({
             </div>
           </div>
 
+          <SourceViewerSplitLayout
+            subjectId={subjectId}
+            controller={sourceViewer}
+            showPreCheckAnswerNotice={false}
+          >
           <div ref={reviewPaneRef} className="ex-review-pane">
             {filteredReviewItems.length === 0 ? (
               <EmptyState
@@ -2183,6 +2247,16 @@ export function MockExamRunnerPage({
                 const sharedCtx = question.sharedContextId
                   ? contextsById.get(question.sharedContextId) ?? null
                   : null;
+                const qNumLabel = formatOriginalExamQuestionLabel(
+                  question,
+                  attempt.mode === 'original_exam' ? attempt.examId : null,
+                  index,
+                  orderedQuestions.length,
+                );
+                const qSources = resolveQuestionSources(question, materialsById, {
+                  includeAnswerProvenance: true,
+                  questionLabel: qNumLabel,
+                });
                 return (
                   <QuestionCard
                     key={question.id}
@@ -2195,7 +2269,7 @@ export function MockExamRunnerPage({
                     showSolution
                     displayOptions={disp.options}
                     optionsShuffled={disp.isShuffled}
-                    questionNumberLabel={`Câu ${index + 1}/${orderedQuestions.length}`}
+                    questionNumberLabel={qNumLabel}
                     chapterLabel={chapterLabels.chapters.get(question.chapterId)}
                     topicLabel={chapterLabels.topics.get(question.topicId)}
                     materialsById={materialsById}
@@ -2203,12 +2277,22 @@ export function MockExamRunnerPage({
                     examsById={examsById}
                     returnTo={reviewReturnTo}
                     returnLabel={`Xem lại: ${displayTitle}`}
+                    onOpenSource={(ref) => sourceViewer.openForQuestion(qSources, ref)}
+                    headerActions={
+                      <SourceTriggerButton
+                        label={qSources.triggerLabel}
+                        active={sourceViewer.isQuestionOpen(question.id)}
+                        title={qSources.targets[0]?.optionLabel}
+                        onClick={() => sourceViewer.toggleForQuestion(qSources)}
+                      />
+                    }
                     isFlagged={isFlagged}
                   />
                 );
               })
             )}
           </div>
+          </SourceViewerSplitLayout>
         </section>
       )}
     </div>

@@ -1,0 +1,49 @@
+# Worker Log: sad-extractor (Wave B1 — IT3120 Source Completion & Figure Recovery)
+Date: 2026-12-09
+Worktree: /Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm (branch feature/content-completion @ 498a842)
+Main Repo: strictly read-only (untouched)
+Helpers spawned & retired: sad-m29-p1 (57 Qs, killed after copy & strict check), sad-m29-p2 (56 Qs, killed after copy & strict check)
+
+## Deliverables Written
+- .work/swarm-b/patches/sad-extractor/source-extraction.json (~970 KB)
+- .work/swarm-b/patches/sad-extractor/candidate-audit.json (~110 KB)
+- .work/swarm-b/patches/sad-extractor/extraction-report.md (~15 KB)
+- public/figures/it3120/v11-ext-m20-p02-01.png (1011x225, 73 KB)
+- public/figures/it3120/v11-ext-m20-p08-01.png (1232x1260, 459 KB, stitched p08+p09)
+- public/figures/it3120/v11-ext-m20-p14-01.png (974x239, 61 KB)
+- public/figures/it3120/v11-ext-m20-p15-01.png (1105x245, 76 KB)
+- public/figures/it3120/v11-ext-m20-p27-01.png (1307x683, masked handwritten check beside C.)
+- public/figures/it3120/v11-ext-m20-p42-01.png (1311x305, 224 KB)
+- public/figures/it3120/v11-ext-m20-p43-01.png (558x872, 99 KB)
+- public/figures/it3120/v11-ext-m20-p46-01.png (1030x252, 84 KB)
+- logs/workers/sad-extractor.log
+
+## Summary Counts
+- Source materials audited: 38/38 (1 extra OS file .DS_Store ignored).
+- Dispositions: 26 FULLY_PROCESSED, 3 PARTIAL_WITH_SOURCE_LIMITATION (mat-027, mat-031, mat-035), 2 DUPLICATE (mat-016, mat-019), 5 ESSAY_OR_RUBRIC_ONLY (mat-018, mat-021, mat-028, mat-030, mat-038), 2 NOT_APPLICABLE_FINAL (mat-001, mat-013).
+- Recommended ledger upgrades (5/6 baseline PARTIALLY_EXTRACTED -> EXTRACTED): mat-015, mat-017, mat-020, mat-023, mat-029. Remaining PARTIALLY_EXTRACTED: mat-027 (5/16 drag-drop/fill-in-diagram), mat-035 (3/20 Open edX Dropdown/Numerical Input).
+- New unique MCQs: 141 total = 116 VERIFIED / 21 PROVISIONAL / 4 CONFLICTING / 0 UNVERIFIED
+  - it3120-mat-020 (ORIGINAL_FINAL_EXAM): 28 (it3120-q-m20v11-001..028) = 21V / 7P / 0C / 0U
+  - it3120-mat-029 (ORIGINAL_OTHER_SOURCE, no standalone midterm exam): 113 (it3120-q-m29v11-001..113) = 95V / 14P / 4C / 0U
+    - 4 CONFLICTING (correctOptionIds=[]): m29v11-010 (D1-Q14, hl=B vs Inspector Entity opt-d), m29v11-072 (D3-Q21, hl=None/red, simplified metamodel vs UML 2.x optional NamedElement.name), m29v11-086 (D4-Q1, hl=F vs Seat diagram proof opt-a), m29v11-112 (D4-Q39, hl=F vs mat-007 p25 verbatim Entity-only rule opt-c).
+- existingQuestionRefAdditions: 49 unique baseline questions (+58 sourceRefs, +9 originalExamRefs) covering mat-015 (24), mat-017 (24), mat-020 (7 cross-exam + 1 full-frame p24 on ck211-002), mat-023 (2 missing Q24 slots: ck222b-015 & ck222a-001).
+- examUpdates: 4 (3 upgraded PARTIAL -> COMPLETE: it3120-exam-20211-final 5->40/40, it3120-exam-20222-kip3-a 23->24/24, it3120-exam-20222-kip3-b 23->24/24; 1 clarified notes: it3120-exam-20242-mock Q4/Q5 Dropdown, Q10 Numerical Input).
+- Reused existing mat-029 disk figures: it3120-fig-m29-p10-02.png, it3120-fig-m29-p11-01.png, it3120-fig-m29-p14-01.png.
+- Peer tip posted (#14) to @sad-verifier-a and @sad-verifier-b re: mat-029 163 yellow highlights (#ffff00) covering 157/160 Qs & ck211-002 full frame p24 / ck222a-003 diagram match.
+- Reported 8 unmerged baseline intra-mat-023 duplicate pairs in candidate-audit.json & extraction-report.md without deleting any released v1.0.0 stable IDs.
+
+## Verification Results
+- /opt/anaconda3/bin/python3 .work/swarm-b/scripts/check_patch.py .work/swarm-b/patches/sad-extractor/source-extraction.json --strict -> PASS (ERROR=0, WARN=0, INFO=0, katexTested=0).
+- Node --experimental-strip-types Zod QuestionSchema.safeParse across all 141 newQuestions -> ok=141, fail=0.
+- Node --experimental-strip-types Zod OriginalExamSchema.safeParse across all 4 patched exams -> ok=4, fail=0.
+- PNG magic-byte verification across public/figures/it3120/v11-ext-m20-*.png -> 8/8 clean.
+- Cross-dedup check across 322 baseline + 141 new = 463 IT3120 Qs -> 0 duplicate hits.
+- Slide-citation overlap check across 114 SLIDE-backed VERIFIED Qs -> all pages verified in-bounds and topic-grounded (mat-007 p25 verbatim confirmed for D4-Q39).
+- Secondary PII regex sweep (email, VN phone, 8-digit MSSV, LMS tokens) across source-extraction.json, candidate-audit.json, extraction-report.md -> 0 hits on all 3 files.
+- Visual inspection completed for all 6 mat-020 contact sheets (p02-05, p08-09, p12, p14-15, p17, p24, p27-30, p33-34, p36, p39, p42-46), zoomed p33/p21/p40/p27, cropped v11-ext-m20-*.png sheets, m23-p02-01.png, and 3 mat-029 diagrams (p10-02, p11-01, p14-01).
+- git status confirms public/packs/ and src/ untouched; zero git add/commit run.
+
+## Round 2 Fix (per reviewer-sad #66)
+- Embedded verbatim fenced `java` snippet directly inside `it3120-q-m20v11-018.stem` (keeping existing `codeBlock` intact; `m29v11-001..113` byte-identical untouched; atomic replace).
+- Cleanly replaced left-margin checkmark strip `x=0..35, y=40%..72%` on `public/figures/it3120/v11-ext-m20-p27-01.png` (1307x683) using per-row local clean RGB median (min luma 196; `'C.'` untouched and crisp).
+- Re-verified: `check_patch.py --strict` PASS (`ERROR=0 WARN=0 INFO=0`), Zod `QuestionSchema.parse` PASS on `it3120-q-m20v11-018`.

@@ -16,7 +16,7 @@ import { useSubjectPack } from '@/app/useSubjectPack';
 import { EmptyState } from '@/components/EmptyState';
 import { FigureViewer } from '@/components/FigureViewer';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
-import { MathText } from '@/components/MathText';
+import { MathText, wrapDisplayLatex } from '@/components/MathText';
 import { SectionTabs, type SectionTabItem } from '@/components/SectionTabs';
 import { SourceLinkChip } from '@/components/SourceLinkChip';
 import { resolveMaterialAccess } from '@/core/engine/packLoader';
@@ -67,6 +67,7 @@ const ENTRY_KIND_META: Record<
 };
 
 const CHAPTER_PREFIX_RE = /^(?:chương|chuong|ch|c)\s*\.?\s*(\d+)\s*(?:[.:—–-]\s*)?(.*)$/i;
+const MULTI_CHAPTER_SPAN_RE = /(?:chương|chuong|ch|c)\s*\d+\s*[–-]\s*(?:chương|chuong|ch|c)?\s*\d+/i;
 
 function cleanText(raw: string): string {
   return sanitizeStudentText(raw)
@@ -97,17 +98,6 @@ function formatGroupHeading(
     return `Chương ${chapterMeta.order} — ${cleaned}`;
   }
   return cleaned;
-}
-
-function wrapDisplayLatex(latex: string): string {
-  const trimmed = latex.trim();
-  if (
-    (trimmed.startsWith('$$') && trimmed.endsWith('$$')) ||
-    (trimmed.startsWith('\\[') && trimmed.endsWith('\\]'))
-  ) {
-    return trimmed;
-  }
-  return `$$${trimmed}$$`;
 }
 
 function buildEntrySearchHaystack(
@@ -230,6 +220,8 @@ export function CheatSheetPage({
                 ? (chOrder.get(resolvedChapterId) ?? Number.MAX_SAFE_INTEGER)
                 : Number.MAX_SAFE_INTEGER,
               entries: group.entries,
+              isCrossChapter:
+                !sheet.chapterId && MULTI_CHAPTER_SPAN_RE.test(group.title),
             };
           }),
       )
@@ -244,6 +236,21 @@ export function CheatSheetPage({
     () => normalizedGroups.reduce((sum, g) => sum + g.entries.length, 0),
     [normalizedGroups],
   );
+
+  // Synced per-chapter entry counts (matching `cs.chapterId ?? topicToChapterId.get(group.topicId)`).
+  const chapterEntryCounts = useMemo(() => {
+    const counts = new Map<string, { primary: number; crossChapter: number; total: number }>();
+    for (const g of normalizedGroups) {
+      if (!g.chapterId) continue;
+      const cur = counts.get(g.chapterId) ?? { primary: 0, crossChapter: 0, total: 0 };
+      const len = g.entries.length;
+      if (g.isCrossChapter) cur.crossChapter += len;
+      else cur.primary += len;
+      cur.total += len;
+      counts.set(g.chapterId, cur);
+    }
+    return counts;
+  }, [normalizedGroups]);
 
   // Live entry-kind counts respecting search, chapter, and high-yield filters
   const kindCounts = useMemo(() => {
@@ -534,12 +541,20 @@ export function CheatSheetPage({
             value={chapterFilter}
             onChange={(e) => setChapterFilter(e.target.value)}
           >
-            <option value="">Tất cả chương</option>
-            {sortedChapters.map((ch) => (
-              <option key={ch.id} value={ch.id}>
-                Chương {ch.order}: {stripSubjectPrefix(ch.title, subjectId)}
-              </option>
-            ))}
+            <option value="">Tất cả chương ({totalEntriesCount} mục)</option>
+            {sortedChapters.map((ch) => {
+              const stat = chapterEntryCounts.get(ch.id);
+              const countLabel = stat
+                ? stat.crossChapter > 0
+                  ? `${stat.total} mục, gồm ${stat.crossChapter} liên chương`
+                  : `${stat.total} mục`
+                : '0 mục';
+              return (
+                <option key={ch.id} value={ch.id}>
+                  Chương {ch.order}: {stripSubjectPrefix(ch.title, subjectId)} ({countLabel})
+                </option>
+              );
+            })}
           </select>
 
           <button
@@ -704,7 +719,7 @@ export function CheatSheetPage({
                               {entry.highYield ? `Trọng tâm · ${kMeta.label}` : kMeta.label}
                             </span>
                             <h3 className="cheatsheet-card__title prose-safe">
-                              {cleanText(entry.title)}
+                              <MathText text={cleanText(entry.title)} inline />
                             </h3>
                           </div>
 
@@ -725,7 +740,7 @@ export function CheatSheetPage({
                               <table>
                                 {entry.tableData.caption && (
                                   <caption className="cheatsheet-table-caption">
-                                    {cleanText(entry.tableData.caption)}
+                                    <MathText text={cleanText(entry.tableData.caption)} inline />
                                   </caption>
                                 )}
                                 <thead>

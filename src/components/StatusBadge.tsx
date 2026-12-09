@@ -71,15 +71,15 @@ export const VERIFICATION_BADGE_META: Record<VerificationStatus, StatusBadgeMeta
     Icon: CircleCheck,
   },
   PROVISIONAL: {
-    label: 'Tạm thời',
-    shortLabel: 'Tạm thời',
+    label: 'Đáp án tham khảo',
+    shortLabel: 'Tham khảo',
     tooltip:
       'Đáp án tham khảo từ tài liệu học tập hoặc lời giải độc lập, chưa có đáp án chính thức; được hiển thị tách riêng khi thi thử.',
     tone: 'verify-provisional',
     Icon: CircleAlert,
   },
   CONFLICTING: {
-    label: 'Nguồn mâu thuẫn',
+    label: 'Đáp án còn mâu thuẫn',
     shortLabel: 'Mâu thuẫn',
     tooltip:
       'Nhiều nguồn đáp án khác nhau hoặc chưa thống nhất với slide gốc. Không chấm trừ điểm tự động.',
@@ -87,10 +87,10 @@ export const VERIFICATION_BADGE_META: Record<VerificationStatus, StatusBadgeMeta
     Icon: GitCompareArrows,
   },
   UNVERIFIED: {
-    label: 'Chưa xác minh',
-    shortLabel: 'Chưa rõ',
+    label: 'Chưa đủ dữ kiện',
+    shortLabel: 'Thiếu dữ kiện',
     tooltip:
-      'Chưa có đáp án xác nhận đáng tin cậy hoặc đề gốc bị thiếu dữ kiện. Không chấm trừ điểm tự động.',
+      'Chưa đủ dữ kiện hoặc chưa có đáp án xác nhận đáng tin cậy từ tài liệu gốc. Không chấm trừ điểm tự động.',
     tone: 'verify-unverified',
     Icon: CircleHelp,
   },

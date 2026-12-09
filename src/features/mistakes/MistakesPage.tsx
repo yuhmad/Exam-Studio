@@ -34,7 +34,13 @@ import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import { MathText } from '@/components/MathText';
 import { SectionTabs, type SectionTabItem } from '@/components/SectionTabs';
 import { SourceLinkChip } from '@/components/SourceLinkChip';
+import { SourceTriggerButton } from '@/components/SourceTriggerButton';
+import {
+  SourceViewerSplitLayout,
+  useSourceViewer,
+} from '@/components/SourceViewerSplitLayout';
 import { resolveMaterialAccess } from '@/core/engine/packLoader';
+import { resolveQuestionSources } from '@/core/engine/sourceViewer';
 import type {
   Chapter,
   MaterialRecord,
@@ -448,6 +454,11 @@ export function MistakesPage({
     [bumpDataVersion, pushToast],
   );
 
+  const sourceViewer = useSourceViewer({
+    subjectId: subjectId ?? 'it3190',
+    materialsById: lookups.materialsById,
+  });
+
   const sectionTabItems = useMemo<readonly SectionTabItem[]>(() => {
     if (!subjectId) return [];
     const savedCount =
@@ -731,9 +742,19 @@ export function MistakesPage({
             }
           />
         ) : (
+          <SourceViewerSplitLayout
+            subjectId={subjectId}
+            controller={sourceViewer}
+            showPreCheckAnswerNotice={false}
+          >
           <div className="ln-q-list">
             {filteredRecords.map((rec) => {
               const question = lookups.questionsById.get(rec.questionId);
+              const qSources = question
+                ? resolveQuestionSources(question, lookups.materialsById, {
+                    includeAnswerProvenance: true,
+                  })
+                : null;
               const chapter = lookups.chaptersById.get(
                 question?.chapterId ?? rec.chapterId,
               );
@@ -817,6 +838,14 @@ export function MistakesPage({
                     </div>
 
                     <div className="rv-card__meta-right">
+                      {qSources && (
+                        <SourceTriggerButton
+                          label={qSources.triggerLabel}
+                          active={sourceViewer.isQuestionOpen(qSources.questionId)}
+                          title={qSources.targets[0]?.optionLabel}
+                          onClick={() => sourceViewer.toggleForQuestion(qSources)}
+                        />
+                      )}
                       <Clock size={12} aria-hidden="true" />
                       <span>{formatTimestampVi(rec.lastWrongAt)}</span>
                     </div>
@@ -883,7 +912,7 @@ export function MistakesPage({
                           <div className="ln-option-box ln-option-box--provisional">
                             <span className="ln-option-box__title">
                               <CircleAlert size={14} aria-hidden="true" />
-                              <span>Đáp án tạm thời (tham khảo)</span>
+                              <span>{VERIFICATION_LABELS.PROVISIONAL}</span>
                             </span>
                             <ul className="ln-option-list">
                               {(correctResolved?.found ?? []).map((opt) => (
@@ -900,7 +929,7 @@ export function MistakesPage({
                           <div className="ln-option-box ln-option-box--conflicting">
                             <span className="ln-option-box__title">
                               <GitCompareArrows size={14} aria-hidden="true" />
-                              <span>Nguồn mâu thuẫn</span>
+                              <span>{VERIFICATION_LABELS.CONFLICTING}</span>
                             </span>
                             <span className="ln-muted">
                               Các nguồn tài liệu hiện có đáp án khác nhau. Mở câu hỏi để đối chiếu chi tiết.
@@ -910,7 +939,7 @@ export function MistakesPage({
                           <div className="ln-option-box ln-option-box--unverified">
                             <span className="ln-option-box__title">
                               <CircleHelp size={14} aria-hidden="true" />
-                              <span>Chưa xác minh</span>
+                              <span>{VERIFICATION_LABELS.UNVERIFIED}</span>
                             </span>
                             <span className="ln-muted">
                               Chưa có đáp án xác nhận. Vui lòng đối chiếu trực tiếp với tài liệu gốc.
@@ -966,6 +995,14 @@ export function MistakesPage({
                                 to={href}
                                 returnTo={currentReturnTo}
                                 returnLabel="Sổ tay lỗi sai"
+                                onClick={
+                                  qSources && qSources.targets.length > 0
+                                    ? (e) => {
+                                        e.preventDefault();
+                                        sourceViewer.openForQuestion(qSources, ref);
+                                      }
+                                    : undefined
+                                }
                                 unavailable={access ? !access.viewable : false}
                                 unavailableReason={access?.noteVi}
                               />
@@ -1141,6 +1178,7 @@ export function MistakesPage({
               );
             })}
           </div>
+          </SourceViewerSplitLayout>
         )}
       </section>
     </div>

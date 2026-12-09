@@ -1,0 +1,508 @@
+/* ==========================================================================
+   Exam Studio v1.1 — Inline Original Exam / Source PDF Split Viewer (Wave F1)
+   - Zero undefined CSS tokens (uses strictly tokens from src/styles/tokens.css)
+   - Fixed single-tree wrapper so toggling closed/split/overlay never unmounts
+     question UI or drops draft/answer/hint/bookmark/note/scroll state
+   - Anti-regression: REG-001 (> * flex-shrink: 0), REG-004/007 (min-width: 0),
+     REG-006 (overscroll-behavior-y: auto on desktop split, contain on overlay)
+   ========================================================================== */
+
+/* Compact single-line trigger button (no "badge"/"pill" in class name — AC-12) */
+.es-src-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 9px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.es-src-trigger:hover {
+  background-color: var(--accent-tint);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+
+.es-src-trigger:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.es-src-trigger.is-open {
+  background-color: var(--accent-tint);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.es-src-trigger__icon {
+  flex-shrink: 0;
+}
+
+.es-src-trigger__label {
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .es-src-trigger {
+    padding: 0 7px;
+    gap: 4px;
+    font-size: 0.72rem;
+  }
+
+  /* Expand touch target softly without altering compact row height */
+  .es-src-trigger::after {
+    content: '';
+    position: absolute;
+    inset: -7px -2px;
+  }
+}
+
+/* Shell wrapper — flat passthrough when closed (0px layout offset) */
+.es-sv-shell {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.es-sv-main {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Desktop side-by-side resizable split mode */
+.es-sv-shell--split {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+  gap: 0;
+}
+
+.es-sv-shell--split > .es-sv-main {
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 0;
+  overscroll-behavior-y: auto;
+  padding-right: var(--space-2);
+}
+
+.es-sv-handle {
+  position: sticky;
+  top: var(--space-3);
+  height: calc(100dvh - 24px);
+  width: 10px;
+  flex: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.es-sv-handle::before {
+  content: '';
+  display: block;
+  width: 2px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  background-color: var(--border-strong);
+  transition:
+    background-color var(--transition-fast),
+    height var(--transition-fast),
+    width var(--transition-fast);
+}
+
+.es-sv-handle:hover::before,
+.es-sv-handle:focus-visible::before,
+.es-sv-handle--dragging::before {
+  width: 3px;
+  height: 84px;
+  background-color: var(--accent);
+}
+
+.es-sv-handle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -1px;
+  border-radius: var(--radius-sm);
+}
+
+.es-sv-pane {
+  position: sticky;
+  top: var(--space-3);
+  height: calc(100dvh - 24px);
+  min-height: 360px;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding-left: var(--space-2);
+  overscroll-behavior-y: auto;
+}
+
+@media (max-height: 620px) {
+  .es-sv-handle,
+  .es-sv-pane {
+    position: static;
+    height: min(82dvh, 560px);
+  }
+}
+
+/* Mobile & narrow-viewport fullscreen overlay reader (above --z-mobile-nav: 50 & --z-modal: 100) */
+.es-sv-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-modal) + 10);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-width: 0;
+  min-height: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  background-color: var(--bg-canvas);
+  overscroll-behavior: contain;
+}
+
+.es-sv-overlay:focus {
+  outline: none;
+}
+
+/* Inline Source Viewer container */
+.es-sv-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.es-sv-overlay .es-sv-card {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Pinned desktop split header row keeping source selector + close (`×`) always visible */
+.es-sv-pane-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 6px var(--space-2) 6px var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-subtle);
+  flex-shrink: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.es-sv-pane-bar > .es-sv-selector-row {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.es-sv-pane-bar__label {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.es-sv-pane-bar__close {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* Secondary strip for mobile overlay selector & calm pre-check / local notices */
+.es-sv-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-subtle);
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.es-sv-selector-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.es-sv-selector-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.es-sv-selector {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+}
+
+.es-sv-selector:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.es-sv-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  color: var(--text-secondary);
+  min-width: 0;
+}
+
+.es-sv-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.es-sv-notice--warning {
+  color: var(--warning-fg);
+}
+
+.es-sv-notice--info {
+  color: var(--info-fg);
+}
+
+.es-sv-notice--success {
+  color: var(--success-fg);
+}
+
+/* Empty / No-source viewer header & body */
+.es-sv-empty-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.es-sv-empty-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.es-sv-empty-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.es-sv-empty-body > * {
+  flex-shrink: 0;
+  max-width: 38ch;
+}
+
+.es-sv-empty-body p {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.es-sv-empty-heading {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Restricted-state inline local-only IndexedDB PDF upload flow */
+.es-sv-upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  width: 100%;
+  max-width: 400px;
+}
+
+.es-sv-upload-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.es-sv-file-input {
+  display: none;
+}
+
+.es-sv-upload-feedback {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-subtle);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  text-align: left;
+  color: var(--text-secondary);
+}
+
+.es-sv-upload-feedback--error {
+  background-color: var(--error-bg);
+  border-color: var(--error-border);
+  color: var(--error-fg);
+}
+
+.es-sv-upload-feedback--warning {
+  background-color: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning-fg);
+}
+
+.es-sv-mismatch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* Embedded PdfViewer compact adjustments (kept outside components.css) */
+.es-sv-pdf {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+}
+
+.es-pdf--compact .es-pdf__toolbar {
+  padding: 6px var(--space-2);
+  gap: 6px var(--space-2);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.es-pdf--compact .es-pdf__toolbar-left {
+  flex: 1 1 140px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.es-pdf--compact .es-pdf__toolbar-controls {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 4px 2px;
+}
+
+.es-pdf--compact .es-pdf__group {
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+
+.es-pdf--compact .es-pdf__dim-label {
+  display: none;
+}
+
+.es-pdf--compact .es-pdf__stage {
+  padding: var(--space-3);
+}
+
+.es-sv-jump-btn {
+  white-space: nowrap;
+  font-size: var(--text-xs);
+  gap: 4px;
+}
+
+/* Conditional question bounding-box overlay — rendered ONLY when trustworthy NormalizedBBox exists */
+.es-pdf__bbox-highlight {
+  position: absolute;
+  pointer-events: none;
+  border: 2px solid var(--accent);
+  background-color: var(--accent-tint);
+  opacity: 0.36;
+  border-radius: var(--radius-sm);
+  z-index: 3;
+}
+
+@media print {
+  .es-src-trigger,
+  .es-sv-handle,
+  .es-sv-pane,
+  .es-sv-overlay {
+    display: none !important;
+  }
+}

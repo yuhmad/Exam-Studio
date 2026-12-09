@@ -1,0 +1,43 @@
+# Worker Log: se-m75-2
+- Timestamp: 2026-12-09
+- Branch/Worktree: `feature/content-completion` @ `/Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm`
+- Assignment (#25): Slice 2 of 3 of `it3180-mat-075` (items `#68–#133` -> `it3180-q-m75v11-067`..`132`, 66 single-choice 5-option MCQs, raw PDF p.30–58; `materialDispositions: []`, `examUpdates: []`).
+
+## Files Written (Exclusive Ownership)
+1. `.work/swarm-b/patches/se-m75-2/source-extraction.json` (66 `newQuestions`, 66 `newQuestionEvidence` entries, 507,348 bytes, UTF-8 NFC)
+2. `logs/workers/se-m75-2.log`
+- Scratch generator scripts stored outside worktree under conversation brain scratch dir (`data_part1.py`, `data_part2.py`, `data_part3.py`, `build_slice2.py`, `check_with_exam_stub.json`, `pdf_check/*.png`).
+- Main repo (`/Users/huy/Documents/Web ôn thi/Exam Web`) untouched (strictly read-only).
+
+## Summary of Extraction & Verification
+- Total questions: **66** (`it3180-q-m75v11-067`..`132`, raw MS Forms `#68–#133`, `p.30–58`, 0 PII, all 5 options preserved).
+- Verification status split: **54 `VERIFIED` / 12 `PROVISIONAL` / 0 `CONFLICTING` / 0 `UNVERIFIED`**.
+  - `VERIFIED` (`LECTURER_SLIDE_PROOF`): **43**
+  - `VERIFIED` (`TEXTBOOK_OR_MATH_PROOF`): **11** (`#72, #78, #79, #83, #97, #100, #102, #116, #121, #122, #128`)
+  - `PROVISIONAL` (`INDEPENDENT_SOLVE`): **12**
+    - Source MS Forms literal `"Option 5"` placeholder distractor (verified visually on raw PDF p.42 & p.44; preserved verbatim): `#95` (`094`, `opt-b`), `#99` (`098`, `opt-d`).
+    - Weak Robust EP (`opt-d`, 4 TCs cover 5/5 classes) vs Strong Robust EP Cartesian product (`opt-b`) unstated in stem/slide: `#92` (`091`).
+    - Situational SE judgment / terminology extending beyond verbatim slide text without official key: `#81` (`080`), `#93` (`092`), `#101` (`100` — strict Sprint Backlog wording vs Scrum Guide 2020 nuance), `#104` (`103`), `#109` (`108` — rework-now `opt-c` vs defer-to-maintenance `opt-d` in pure Waterfall), `#112` (`111`), `#114` (`113`), `#130` (`129` — AWS Cloud `Transfer` under shared responsibility), `#132` (`131` — Strategy Pattern).
+- Notable reviewer attention items:
+  - `#70` (`it3180-q-m75v11-069`, p.31): Marked `VERIFIED` with `opt-e` (`Coding → Unit Test và Detailed Design → Integration Test`) citing HUST IT3180 official slide `it3180-mat-044` p.9 `Hình 2.1: Mô hình chữ V` (visually verified render: 4 symmetric horizontal pairs `Requirements ↔ Acceptance`, `High-level design ↔ System`, `Detailed design ↔ Integration`, `Coding ↔ Unit`; distractor `opt-d` copies the top two pairs directly). Explicitly notes external 5-tier ISTQB/Pressman contrast (`opt-a`) in `optionExplanations["opt-a"]`, `commonPitfalls`, and `verificationNotes`.
+  - `#113` (`it3180-q-m75v11-112`, p.49): Marked `VERIFIED` with `opt-c` (`it3180-mat-046` p.15) with explicit Python counterexample & note that statement coverage misses an implicit/empty `else` branch.
+  - `#95` (`094`, p.42) & `#99` (`098`, p.44): Raw MS Forms PDF literally prints `Option 5` (`opt-b` in `#95`, `opt-d` in `#99`); kept verbatim and held at `PROVISIONAL` per strict Rule 4 ("all 5 options complete/unambiguous").
+  - `disableOptionShuffle: true` set on `#72` (`071` — `"Tất cả như nhau"`), `#73` (`072` — `"Bạn A/B/C"`, `"Cả ba đều sai"`), `#127` (`126` — `"Bạn A/B"`, `"Cả hai đều sai"`).
+  - `originalExamRefs`: `[{"examId": "it3180-exam-20252-review197", "questionNumber": "<num-1>"}]` (string, matching `OriginalExamRefSchema` in `src/core/schemas/content.schema.ts`; note `originalLabel` omitted as it is not in `OriginalExamRefSchema`, and `"Câu #<num>"` is stored in `sourceRefs[0].originalQuestionNumber`).
+- Chapter distribution: `ch-02`: 5, `ch-03`: 7, `ch-04`: 4, `ch-05`: 8, `ch-06`: 11, `ch-07`: 18, `ch-08`: 9, `ch-09`: 4 (sum = 66).
+- Raw PDF pages visually inspected: `mat-075` p.31, 32, 33, 36, 41, 42, 44, 46, 49, 51, 57, 58; `mat-044` p.9.
+- Key OCR fixes: stripped MS Forms radio-button artifacts (`O `, `. `, `/ `, `0 .  ` in `#74, #94, #99, #105, #122, #130`); `#83` `(*)` → `(◆)` (U+25C6); `#116` `git add.` → `git add .`; `#72` `V3.3.0` → `v3.3.0`; `#70` & `#92` restored `→` arrows; `#90/#98/#114` `Al`/`Ai` → `AI`; `#118` `(Cl)` → `(CI)`; minor Vietnamese diacritics (`#68, #71, #73, #75, #77, #79, #81, #85, #87, #89, #91, #92, #101, #102, #103, #106, #109, #112, #113, #115, #117, #119, #123, #125, #129, #132, #133`).
+
+## Verification Results
+- `python3 .../scratch/build_slice2.py`: PASS
+  - Formal Python proofs (`#72` SemVer, `#97` 5 EP classes `3+2`, `#92` 4 TCs cover 5/5 single-invalid / 6 Cartesian strong robust, `#113` 100% stmt vs 50% branch implicit `else`): PASS.
+  - Strict letter-reference hits: `0`
+  - Explanation fields (`summary`/`correctReasoning`/`keyTakeaway`) `< 60` chars: `0`
+  - Hint-1 leaks (`>= 20` norm chars): `0`
+  - Max duplicate `summary` / `correctReasoning` / `keyTakeaway`: `1` / `1` / `1`
+- Direct `check_patch.py .work/swarm-b/patches/se-m75-2/source-extraction.json --strict`: `ERROR=66 WARN=0 INFO=0` — **all 66 errors** are solely `ERROR:BROKEN_EXAM_REF` for `it3180-exam-20252-review197` (expected when validating standalone because `se-m75-1` owns that `examUpdates` record and `se-m75-2` leaves `examUpdates: []`).
+- With temporary stub `examUpdates: [{"examId": "it3180-exam-20252-review197"}]` (`check_with_exam_stub.json --strict`): **`[PASS] ERROR=0 WARN=0 INFO=0 | katexTested=44`**.
+- Pure UTF-8 NFC check (`raw == NFC`), no literal `\\n` leak, 108 slide page citations bounds & page-existence verified: PASS.
+- `git status --short`: 0 tracked files modified.
+- Zod `QuestionSchema` (`src/core/schemas/content.schema.ts`, bundled via `esbuild`): **66/66 PASS, 0 stripped keys**.
+- Post-#58 proactive wrapped-tail OCR sweep (`mat-075` p.30–58, 29p at zoom=2.0, horizontal ink-band continuation detector calibrated to flag `p.13` `#29a` `4>2` & `p.27` `#61b` `2>1`): **0/29 pages** with dropped continuation lines (`cw < 0.35`, `11 <= gap <= 26px`); case-insensitive short OCR line retention check into `source-extraction.json`: **0 missing** (`[]`). No file mutation needed.

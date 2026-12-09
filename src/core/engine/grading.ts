@@ -253,7 +253,7 @@ export function gradeQuestion(
       },
       answerContractVersion: question.answerContractVersion,
       messageVi:
-        'Không chấm điểm tự động: câu hỏi chưa có đáp án xác minh. Chỉ dùng để tự luyện và tra cứu tài liệu gốc.',
+        'Không chấm điểm tự động: câu hỏi chưa đủ dữ kiện hoặc chưa có đáp án xác minh. Chỉ dùng để tự luyện và tra cứu tài liệu gốc.',
     };
   }
 
@@ -353,7 +353,7 @@ export function gradeQuestion(
       shouldRecordMistake: false,
       diagnostic,
       answerContractVersion: question.answerContractVersion,
-      messageVi: 'Chưa chọn đáp án (câu tạm tính, không tính vào điểm xác minh).',
+      messageVi: 'Chưa chọn đáp án (đáp án tham khảo, không tính vào điểm đã xác minh).',
     };
   }
 
@@ -376,7 +376,7 @@ export function gradeQuestion(
       diagnostic,
       answerContractVersion: question.answerContractVersion,
       messageVi:
-        'Khớp đáp án tạm tính (tham khảo; tách riêng khỏi điểm đã xác minh).',
+        'Khớp đáp án tham khảo (tách riêng khỏi điểm đã xác minh).',
     };
   }
 
@@ -401,7 +401,7 @@ export function gradeQuestion(
     shouldRecordMistake: false,
     diagnostic,
     answerContractVersion: question.answerContractVersion,
-    messageVi: `Khác đáp án tạm tính (chỉ mang tính tham khảo; nên kiểm tra lại slide nguồn).${partialSuffix}`,
+    messageVi: `Khác đáp án tham khảo (không tính vào điểm đã xác minh; nên kiểm tra lại slide nguồn).${partialSuffix}`,
   };
 }
 
@@ -492,7 +492,7 @@ export function computeScorecard(
           maxScore: 10,
           isSimulatedScale: true,
           basis: 'VERIFIED_PLUS_PROVISIONAL',
-          noteVi: `Thang 10 mô phỏng mở rộng (gồm ${verifiedTotal} câu xác minh + ${provisionalTotal} câu tạm tính, chỉ để tham khảo).`,
+          noteVi: `Thang 10 mô phỏng mở rộng (gồm ${verifiedTotal} câu đã xác minh + ${provisionalTotal} câu đáp án tham khảo, chỉ để tham khảo).`,
         }
       : null;
 

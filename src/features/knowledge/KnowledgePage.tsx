@@ -632,7 +632,7 @@ export function KnowledgePage({
             <span className="knowledge-lesson-link__title prose-safe">{cleanTitle}</span>
             {lesson.summary && (
               <span className="knowledge-lesson-link__summary prose-safe">
-                {cleanDisplayText(lesson.summary)}
+                <MathText text={cleanDisplayText(lesson.summary)} inline />
               </span>
             )}
             <span className="knowledge-lesson-link__meta study-tabular">{metaLine}</span>
@@ -643,7 +643,9 @@ export function KnowledgePage({
                 {matchedDefs.slice(0, 2).map((def, dIdx) => (
                   <span key={`${def.term}-${dIdx}`}>
                     {dIdx > 0 ? ' · ' : ''}
-                    <em>{def.term}</em>:{' '}
+                    <em>
+                      <MathText text={cleanDisplayText(def.term)} inline />
+                    </em>:{' '}
                     <MathText text={cleanDisplayText(def.definition)} inline />
                   </span>
                 ))}
