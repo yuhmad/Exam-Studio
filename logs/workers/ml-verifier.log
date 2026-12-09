@@ -1,0 +1,53 @@
+# Worker Log — ml-verifier (Exam Studio v1.1 Swarm B, Wave B2+B3 IT3190)
+- Date (UTC): 2026-12-09
+- Worktree: `/Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm` (`feature/content-completion`, baseline `498a842`)
+- Main repo: read-only, strictly untouched (verified no writes outside exclusive paths).
+
+## Exclusive Outputs Created
+1. `.work/swarm-b/patches/ml-verifier/question-updates.json` (185,054 bytes, **35 entries**: 15/15 non-`VERIFIED` queue + 20 `VERIFIED` non-key defect/pedagogy upgrades; `actions`: `34 UPDATE`, `1 KEEP`).
+2. `scripts/verify_math_it3190_v11.py` (extends/imports untouched `scripts/verify_math_it3190.py` with dual-method cross-checks for all 23/23 `scriptVerified` numeric items + 6 new theoretical/quantitative checks incl. deterministic simplified SMO dual linear soft-margin SVM solver = **29 checks**).
+3. `public/figures/it3190/v11-mv-ck211-033-table.png` (292x296 PNG, clean 2x Lanczos crop of only the 6-row 2-itemset table from `it3190-mat-015` p.6 `xref=47`, replacing uncropped Moodle card `it3190-fig-ck211-p06-01.png` containing static unshuffled `a–d` labels).
+4. `logs/workers/ml-verifier.log` (this file).
+
+## Non-VERIFIED Queue Summary (15/15 Covered)
+- `PROVISIONAL -> VERIFIED` (**8**, keys unchanged):
+  - `it3190-q-ck211-015` (`["opt-b","opt-c","opt-d"]`): `L1` p.33/36, `L10` p.62–63/68, Mitchell (1997) §4.6.5, Goodfellow et al. (2016) §7.11.
+  - `it3190-q-ck211-025` (`["opt-a","opt-d"]`): `L9` p.33, 35, 37–38 (parallel to `VERIFIED` `it3190-q-ck211-020`).
+  - `it3190-q-ck211-030` (`["opt-b"]`): `L12` p.19–20 (0% prune rate at `k=2`, `|C_2|=C(|F_1|,2)`, script-verified), Han–Kamber–Pei (3rd Ed.) Ch. 6 §6.2.1/§6.2.3, MMDS Ch. 6 §6.2.2–6.2.3.
+  - `it3190-q-ck222-005` (`["opt-a","opt-b"]`): visually verified checkboxes (`mat-018` p.2 `#b1b2bc`), `L2` p.7/12/15, Han–Kamber–Pei Ch. 3 §3.2.2 & §3.5.
+  - `it3190-q-ck222-033` (`["opt-c","opt-d"]`): visually verified checkboxes + plural `are true` (`mat-018` p.10 `#3a5111`), `L10` p.7–13/23/25–29/62–64/67, Goodfellow et al. (2016) Ch. 5–7; also fixed shuffle-unsafe phrase in `correctReasoning`.
+  - `it3190-q-ck222-037` (`["opt-a","opt-b"]`): visually verified checkboxes (`mat-018` p.11 `#3aa9b4`), verbatim `L10` p.19 & p.30, `L1` p.20/22, `L6` p.8/17–19, `L10` p.29/65.
+  - `it3190-q-ck242-022` (`["opt-a","opt-b","opt-c"]`): visually verified checkboxes (`mat-019` p.8 `#e7f735`), `L1` p.33–34/36, `L6` p.17; rewrote Hint 1 to remove leakage.
+  - `it3190-q-gk261-021` (`["opt-c"]`): `L8` p.5 (low-dim Play Tennis) + p.6 (high-dim news vocabulary) + p.14 ID3 + Han–Kamber–Pei Ch. 8 §8.1.1.
+- `CONFLICTING -> VERIFIED` (**2**, `answerChanged: true`, resolved from `[]` where prior conflict was solely ungraded `Not yet answered` student ticks; stale `competingAnswers` cleared to `[]`):
+  - `it3190-q-ck211-010` (`[] -> ["opt-a","opt-d","opt-e"]`): KKT (`|SV|>=2`), primal optimality upper bound (`<= 2C*min(m_+,m_-) <= Cm`), SMO dual SVM script check (`verify_ck211_010_svm_sv_properties`: hard-margin `m=2->2, m=3->3`, `C`-dep `4>2`, soft-margin `m=4/10/20 -> SV=4/10/20`), `L11` p.21/26/32/34, Steinwart (2003), Bishop PRML §7.1–7.2.
+  - `it3190-q-ck221-003` (`[] -> ["opt-a"]`): Han–Kamber–Pei Ch. 6 §6.2.4, Han–Pei–Yin (SIGMOD 2000, origin of FP-tree on `L12` p.27), `L12` p.19–20; sole contrary mark was 1 ungraded `Not yet answered` hand tick on `mat-017` p.3.
+- Kept honestly (**5**):
+  - `PROVISIONAL` (**2** `UPDATE` w/ notes/pitfalls/hints): `it3190-q-ck211-012` (`["opt-d"]`, no verbatim `L3` proof for `opt-d` vs strict set-theory `opt-b`), `it3190-q-ck211-045` (`["opt-a","opt-c","opt-d"]`, relative claim in `opt-d` exact for LOOCV `L6` p.14 but unstated verbatim for general `k`-fold on `L6` p.13).
+  - `CONFLICTING` (**2** `UPDATE`, `correctOptionIds: []`): `it3190-q-ck211-037` (visually verified radio `Select one:` in both `mat-015` p.6 and `mat-017` p.38 while SMO + `L11` p.27/32 confirm both `opt-b` and `opt-c` are true: `C=50->0.2` widens margin `1.131->3.828` and cuts outlier alpha `1.562->0.200`, deflection `45.0°->7.8°`), `it3190-q-ck212-010` (genuine textbook `ESL` Ch. 4 §4.2 `opt-c` vs intro slide `L1` p.22 / `L3` p.5 `opt-e` conflict; fixed literal `\n` in stem).
+  - `UNVERIFIED` (**1** `KEEP`, `correctOptionIds: []`): `it3190-q-ck222-045` (rendered `mat-018` p.14/14 and extracted JPEG `xref=195` `227x147`; confirmed clipped after `T1`, `max y1=220.1/792`, absent across all 20 PDFs and `.work/ocr/it3190-*.json`; verified `tx6` study-note support counts via script).
+
+## Baseline `VERIFIED` Full Audit (125/125 Inspected, 0 Wrong Keys)
+- Visually verified all 4 digitized exam data tables (`knn-8rows`, `ck211-033`, `ck242-028`, `ck221-022`) + raw `mat-020` numeric Qs (`0.074`, `Q2`, `+1`, `7.11`, `4.743`).
+- Note: v1.0 report `P1-1` (duplicate `tableData` on `SharedContext` Qs) and `P1-2` (`opt-a` bias on gen/adapted Qs) were already resolved in baseline `498a842`.
+- 20 non-key `VERIFIED -> VERIFIED` `UPDATE` fixes applied (0 answer changes):
+  - Stray CJK typo `U+79F0` (`toàn称` -> `toàn thể`) + refined slide ref: `it3190-q-ck211-039` *(note: `ml-extractor` #28 also has `existingQuestionRefAdditions` `+mat-017 p.32` for this ID; integrator appends additions cleanly)*.
+  - Literal `\n` stem escape fix (matching #20/#27): `it3190-q-ck242-021`, `it3190-q-gk261-012` (plus `it3190-q-ck212-010` above).
+  - Clean table-only crop (`v11-mv-ck211-033-table.png`, matching #20) + hint spoiler fix: `it3190-q-ck211-033`.
+  - Shuffle-unsafe positional / meta-UI checkbox refs: `it3190-q-ck211-020`, `it3190-q-ck212-035`, `it3190-q-ck212-039`, `it3190-q-ck222-038`, `it3190-q-ck242-027`, `it3190-q-ck242-032`.
+  - Progressive non-spoiler hints + `commonPitfalls`: `it3190-q-ck211-018`, `it3190-q-ck211-034`, `it3190-q-ck212-024`, `it3190-q-ck221-009`, `it3190-q-ck222-035`, `it3190-q-ck242-018`, `it3190-q-gk261-002`, `it3190-q-gk261-016`, `it3190-q-gk261-019`, `it3190-q-gen-010`.
+
+## Simulated Post-Merge IT3190 Status (140 Baseline Qs, excl. `ml-extractor` +1 new Q)
+- `125V / 10P / 4C / 1U` -> **`135V (96.4%) / 2P / 2C / 1U`** (`+10 VERIFIED`).
+
+## Verification Commands Run
+1. `/opt/anaconda3/bin/python3 -B .work/swarm-b/scripts/check_patch.py .work/swarm-b/patches/ml-verifier/question-updates.json --check-queue .work/swarm-b/queues/non-verified-it3190.json --strict`
+   - Exit `0`: `[PASS] ... ERROR=0 WARN=0 INFO=0 | entries=35 | katexTested=826`.
+2. `/opt/anaconda3/bin/python3 -B scripts/verify_math_it3190_v11.py`
+   - Exit `0`: `SUMMARY: 29/29 PASS, 0 FAIL (all 23 scriptVerified covered)`.
+3. In-memory post-merge regression scan (`scriptRef` resolution, CJK/Cyrillic, literal `\n`, positional references, auto-grade safety on `CONFLICTING`/`UNVERIFIED`):
+   - Exit `0`: `bad_uni=0, bad_nl=0, bad_pos=0, unsafe_autograde=[], bad_conf=[]`.
+4. `git status --short public/ src/ scripts/ logs/`: confirmed only `public/figures/it3190/v11-mv-ck211-033-table.png`, `scripts/verify_math_it3190_v11.py`, and `logs/workers/ml-verifier.log` touched by `ml-verifier` (plus `.work/swarm-b/patches/ml-verifier/question-updates.json`).
+
+## Blockers
+- None. Handed off to `@reviewer-ml-se` for independent audit.

@@ -1,0 +1,716 @@
+{
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-09T11:27:23Z",
+  "wave": "F0-preflight-and-safe-integration",
+  "git": {
+    "integrationBranch": "release/v1.1.0-integration",
+    "mergeBase": "498a8423e2ec6121e1603823ba8fa905500a3286",
+    "parent1SwarmA": "4f47293f3feff3d086d8200554879948541c95c8",
+    "parent2SwarmB": "697030d5db9c1d051376d60bccfa9d637619866a",
+    "checkpoints": {
+      "v1.0.0": {
+        "branch": "checkpoint/v1.0.0-pre-ux-redesign",
+        "tag": "checkpoint-v1.0.0-pre-ux-redesign",
+        "commit": "498a8423e2ec6121e1603823ba8fa905500a3286"
+      },
+      "swarmA": {
+        "branch": "checkpoint/v1.1-swarm-a-ux",
+        "tag": "checkpoint-v1.1-swarm-a-ux",
+        "commit": "4f47293f3feff3d086d8200554879948541c95c8"
+      },
+      "swarmB": {
+        "branch": "checkpoint/v1.1-swarm-b-content",
+        "tag": "checkpoint-v1.1-swarm-b-content",
+        "commit": "697030d5db9c1d051376d60bccfa9d637619866a"
+      }
+    },
+    "mergeConflictsCount": 0,
+    "swarmAChangedFilesVsBase": 49,
+    "swarmBChangedFilesVsBase": 101,
+    "overlappingFilesCount": 0
+  },
+  "totals": {
+    "subjects": 3,
+    "packShards": 27,
+    "chapters": 31,
+    "topics": 66,
+    "materials": 141,
+    "contexts": 3,
+    "lessons": 44,
+    "selfChecks": {
+      "total": 118,
+      "verified": 118
+    },
+    "exams": {
+      "total": 42,
+      "byCompleteness": {
+        "COMPLETE": 29,
+        "PARTIAL": 11,
+        "EXCERPT": 2
+      },
+      "byAnswerKeyStatus": {
+        "COMMUNITY_KEY": 4,
+        "COMPLETE_OFFICIAL": 18,
+        "MIXED": 10,
+        "NO_KEY": 6,
+        "PARTIAL_KEY": 4
+      }
+    },
+    "questions": {
+      "v10Total": 1185,
+      "v11Total": 1607,
+      "deltaVsV10": 422,
+      "sourceDerived": 1584,
+      "generatedPractice": 23,
+      "byVerification": {
+        "VERIFIED": 1507,
+        "PROVISIONAL": 67,
+        "CONFLICTING": 14,
+        "UNVERIFIED": 19
+      },
+      "nonVerifiedTotal": 100,
+      "verifiedPercent": 93.78,
+      "bySourceType": {
+        "ADAPTED_SOURCE": 5,
+        "GENERATED_PRACTICE": 23,
+        "ORIGINAL_FINAL_EXAM": 381,
+        "ORIGINAL_OTHER_SOURCE": 550,
+        "ORIGINAL_QUIZ": 648
+      },
+      "rawSourceRefEntries": 3342,
+      "uniqueQuestionMaterialPairs": 2870,
+      "swarmBLedgerTotalQuestionLinks": 3069,
+      "questionsWithEmptySourceRefs": 0
+    },
+    "flashcards": 245,
+    "cheatsheets": {
+      "sheets": 7,
+      "entries": 131
+    },
+    "figures": {
+      "filesOnDisk": 500,
+      "newV11FilesCount": 40,
+      "referencedFiguresAudit": 326,
+      "unreferencedFiguresOnDisk": 174,
+      "missingReferencedFigures": [],
+      "totalBytes": 28001698,
+      "totalMiB": 26.7
+    },
+    "katex": {
+      "expressionsChecked": 5533,
+      "errors": 0
+    }
+  },
+  "subjects": {
+    "it3190": {
+      "packVersion": "1.1.0",
+      "schemaVersion": "1.0.0",
+      "manifestCountsMatchShards": true,
+      "chapters": 12,
+      "topics": 24,
+      "materials": 20,
+      "contexts": 3,
+      "lessons": 14,
+      "selfChecks": {
+        "total": 42,
+        "verified": 42
+      },
+      "exams": {
+        "total": 5,
+        "byCompleteness": {
+          "COMPLETE": 0,
+          "PARTIAL": 5,
+          "EXCERPT": 0
+        },
+        "byAnswerKeyStatus": {
+          "COMMUNITY_KEY": 3,
+          "NO_KEY": 2
+        }
+      },
+      "questions": {
+        "v10Total": 140,
+        "v11Total": 141,
+        "deltaVsV10": 1,
+        "expectedV11": 141,
+        "deltaVsExpected": 0,
+        "sourceDerived": 123,
+        "generatedPractice": 18,
+        "byVerification": {
+          "VERIFIED": 135,
+          "PROVISIONAL": 3,
+          "CONFLICTING": 2,
+          "UNVERIFIED": 1
+        },
+        "verifiedPercent": 95.74,
+        "expectedVerified": 135,
+        "verifiedDeltaVsExpected": 0,
+        "bySourceType": {
+          "ADAPTED_SOURCE": 5,
+          "GENERATED_PRACTICE": 18,
+          "ORIGINAL_FINAL_EXAM": 103,
+          "ORIGINAL_OTHER_SOURCE": 15
+        },
+        "v10IdsPreserved": 140,
+        "v10IdsMissing": [],
+        "baselineModifiedCount": 36,
+        "newV11Count": 1,
+        "newV11ByVerification": {
+          "PROVISIONAL": 1
+        },
+        "statusTransitions": {
+          "CONFLICTING->VERIFIED": 2,
+          "PROVISIONAL->VERIFIED": 8
+        },
+        "correctOptionIdsChangedCount": 2,
+        "correctOptionIdsChangedByTransition": {
+          "CONFLICTING->VERIFIED": 2
+        },
+        "answerContractVersion2Count": 10,
+        "contentVersion110Count": 37,
+        "rawSourceRefEntries": 469,
+        "uniqueQuestionMaterialPairs": 394
+      },
+      "flashcards": 77,
+      "cheatsheets": {
+        "sheets": 2,
+        "entries": 63,
+        "sheetsWithChapterId": 0,
+        "groups": 15,
+        "groupsWithTopicId": 15
+      },
+      "figures": {
+        "filesOnDisk": 11,
+        "newV11FilesCount": 1,
+        "totalBytes": 1502863,
+        "totalMiB": 1.43
+      }
+    },
+    "it3180": {
+      "packVersion": "1.1.0",
+      "schemaVersion": "1.0.0",
+      "manifestCountsMatchShards": true,
+      "chapters": 9,
+      "topics": 23,
+      "materials": 83,
+      "contexts": 0,
+      "lessons": 16,
+      "selfChecks": {
+        "total": 48,
+        "verified": 48
+      },
+      "exams": {
+        "total": 19,
+        "byCompleteness": {
+          "COMPLETE": 15,
+          "PARTIAL": 4,
+          "EXCERPT": 0
+        },
+        "byAnswerKeyStatus": {
+          "COMPLETE_OFFICIAL": 11,
+          "MIXED": 4,
+          "NO_KEY": 1,
+          "PARTIAL_KEY": 3
+        }
+      },
+      "questions": {
+        "v10Total": 723,
+        "v11Total": 1003,
+        "deltaVsV10": 280,
+        "expectedV11": 1003,
+        "deltaVsExpected": 0,
+        "sourceDerived": 1003,
+        "generatedPractice": 0,
+        "byVerification": {
+          "VERIFIED": 943,
+          "PROVISIONAL": 38,
+          "CONFLICTING": 6,
+          "UNVERIFIED": 16
+        },
+        "verifiedPercent": 94.02,
+        "expectedVerified": 943,
+        "verifiedDeltaVsExpected": 0,
+        "bySourceType": {
+          "ORIGINAL_FINAL_EXAM": 67,
+          "ORIGINAL_OTHER_SOURCE": 376,
+          "ORIGINAL_QUIZ": 560
+        },
+        "v10IdsPreserved": 723,
+        "v10IdsMissing": [],
+        "baselineModifiedCount": 145,
+        "newV11Count": 280,
+        "newV11ByVerification": {
+          "PROVISIONAL": 36,
+          "VERIFIED": 244
+        },
+        "statusTransitions": {
+          "CONFLICTING->VERIFIED": 3,
+          "PROVISIONAL->VERIFIED": 11,
+          "UNVERIFIED->CONFLICTING": 1,
+          "UNVERIFIED->PROVISIONAL": 2,
+          "UNVERIFIED->VERIFIED": 4,
+          "VERIFIED->CONFLICTING": 2
+        },
+        "correctOptionIdsChangedCount": 11,
+        "correctOptionIdsChangedByTransition": {
+          "CONFLICTING->VERIFIED": 3,
+          "UNVERIFIED->PROVISIONAL": 2,
+          "UNVERIFIED->VERIFIED": 4,
+          "VERIFIED->CONFLICTING": 2
+        },
+        "answerContractVersion2Count": 23,
+        "contentVersion110Count": 425,
+        "rawSourceRefEntries": 1990,
+        "uniqueQuestionMaterialPairs": 1752
+      },
+      "flashcards": 84,
+      "cheatsheets": {
+        "sheets": 3,
+        "entries": 39,
+        "sheetsWithChapterId": 0,
+        "groups": 16,
+        "groupsWithTopicId": 16
+      },
+      "figures": {
+        "filesOnDisk": 168,
+        "newV11FilesCount": 31,
+        "totalBytes": 9706736,
+        "totalMiB": 9.26
+      }
+    },
+    "it3120": {
+      "packVersion": "1.1.0",
+      "schemaVersion": "1.0.0",
+      "manifestCountsMatchShards": true,
+      "chapters": 10,
+      "topics": 19,
+      "materials": 38,
+      "contexts": 0,
+      "lessons": 14,
+      "selfChecks": {
+        "total": 28,
+        "verified": 28
+      },
+      "exams": {
+        "total": 18,
+        "byCompleteness": {
+          "COMPLETE": 14,
+          "PARTIAL": 2,
+          "EXCERPT": 2
+        },
+        "byAnswerKeyStatus": {
+          "COMMUNITY_KEY": 1,
+          "COMPLETE_OFFICIAL": 7,
+          "MIXED": 6,
+          "NO_KEY": 3,
+          "PARTIAL_KEY": 1
+        }
+      },
+      "questions": {
+        "v10Total": 322,
+        "v11Total": 463,
+        "deltaVsV10": 141,
+        "expectedV11": 463,
+        "deltaVsExpected": 0,
+        "sourceDerived": 458,
+        "generatedPractice": 5,
+        "byVerification": {
+          "VERIFIED": 429,
+          "PROVISIONAL": 26,
+          "CONFLICTING": 6,
+          "UNVERIFIED": 2
+        },
+        "verifiedPercent": 92.66,
+        "expectedVerified": 429,
+        "verifiedDeltaVsExpected": 0,
+        "bySourceType": {
+          "GENERATED_PRACTICE": 5,
+          "ORIGINAL_FINAL_EXAM": 211,
+          "ORIGINAL_OTHER_SOURCE": 159,
+          "ORIGINAL_QUIZ": 88
+        },
+        "v10IdsPreserved": 322,
+        "v10IdsMissing": [],
+        "baselineModifiedCount": 228,
+        "newV11Count": 141,
+        "newV11ByVerification": {
+          "CONFLICTING": 4,
+          "PROVISIONAL": 21,
+          "VERIFIED": 116
+        },
+        "statusTransitions": {
+          "CONFLICTING->VERIFIED": 9,
+          "PROVISIONAL->VERIFIED": 133,
+          "UNVERIFIED->PROVISIONAL": 2,
+          "UNVERIFIED->VERIFIED": 41,
+          "VERIFIED->UNVERIFIED": 1
+        },
+        "correctOptionIdsChangedCount": 92,
+        "correctOptionIdsChangedByTransition": {
+          "CONFLICTING->VERIFIED": 9,
+          "PROVISIONAL->VERIFIED": 39,
+          "UNVERIFIED->PROVISIONAL": 2,
+          "UNVERIFIED->VERIFIED": 41,
+          "VERIFIED->UNVERIFIED": 1
+        },
+        "answerContractVersion2Count": 187,
+        "contentVersion110Count": 369,
+        "rawSourceRefEntries": 883,
+        "uniqueQuestionMaterialPairs": 724
+      },
+      "flashcards": 84,
+      "cheatsheets": {
+        "sheets": 2,
+        "entries": 29,
+        "sheetsWithChapterId": 0,
+        "groups": 8,
+        "groupsWithTopicId": 8
+      },
+      "figures": {
+        "filesOnDisk": 321,
+        "newV11FilesCount": 8,
+        "totalBytes": 16792099,
+        "totalMiB": 16.01
+      }
+    }
+  },
+  "v10Compatibility": {
+    "v10QuestionIdsTotal": 1185,
+    "v10QuestionIdsPreserved": 1185,
+    "v10QuestionIdsMissing": [],
+    "newV11QuestionsTotal": 422,
+    "newV11QuestionsByVerification": {
+      "CONFLICTING": 4,
+      "PROVISIONAL": 58,
+      "VERIFIED": 360
+    },
+    "baselineQuestionsModifiedTotal": 409,
+    "statusTransitions": {
+      "CONFLICTING->VERIFIED": 14,
+      "PROVISIONAL->VERIFIED": 152,
+      "UNVERIFIED->CONFLICTING": 1,
+      "UNVERIFIED->PROVISIONAL": 4,
+      "UNVERIFIED->VERIFIED": 45,
+      "VERIFIED->CONFLICTING": 2,
+      "VERIFIED->UNVERIFIED": 1
+    },
+    "correctOptionIdsChangedTotal": 105,
+    "correctOptionIdsChangedVerifiedToVerified": [],
+    "correctOptionIdsChangedByTransition": {
+      "CONFLICTING->VERIFIED": 14,
+      "PROVISIONAL->VERIFIED": 39,
+      "UNVERIFIED->PROVISIONAL": 4,
+      "UNVERIFIED->VERIFIED": 45,
+      "VERIFIED->CONFLICTING": 2,
+      "VERIFIED->UNVERIFIED": 1
+    },
+    "correctOptionIdsChangedWithoutContractBump": [],
+    "answerContractVersion2Total": 220,
+    "contentVersion110Total": 831,
+    "downgradesFromVerified": [
+      {
+        "id": "it3180-q-m67-017",
+        "subjectId": "it3180",
+        "fromStatus": "VERIFIED",
+        "toStatus": "CONFLICTING",
+        "oldCorrectOptionIds": [
+          "opt-b"
+        ],
+        "newCorrectOptionIds": [],
+        "answerContractVersion": 2
+      },
+      {
+        "id": "it3180-q-lms-185",
+        "subjectId": "it3180",
+        "fromStatus": "VERIFIED",
+        "toStatus": "CONFLICTING",
+        "oldCorrectOptionIds": [
+          "opt-c"
+        ],
+        "newCorrectOptionIds": [],
+        "answerContractVersion": 2
+      },
+      {
+        "id": "it3120-q-ck242k5-008",
+        "subjectId": "it3120",
+        "fromStatus": "VERIFIED",
+        "toStatus": "UNVERIFIED",
+        "oldCorrectOptionIds": [
+          "opt-b",
+          "opt-c"
+        ],
+        "newCorrectOptionIds": [],
+        "answerContractVersion": 2
+      }
+    ],
+    "duplicateAliasMapIndexedPairs": 25,
+    "auditWarnExactDuplicatePairs": 16
+  },
+  "gradingSafetyInvariants": {
+    "conflictingWithNonEmptyCorrectOptionIds": 0,
+    "unverifiedWithNonEmptyCorrectOptionIds": 0,
+    "provisionalWithEmptyCorrectOptionIds": 0,
+    "verifiedWithEmptyCorrectOptionIds": 0,
+    "allSelfChecksVerified": true
+  },
+  "packSync": {
+    "runtimePackLocation": "public/packs/{it3190,it3180,it3120}/*.json",
+    "srcDataContents": [
+      "src/data/fixtures/smoke-pack.ts"
+    ],
+    "srcDataDuplicatePacksPresent": false,
+    "allManifestCountsMatchShards": true,
+    "zipBPackShardsCompared": 27,
+    "zipBPackSha256Mismatches": [],
+    "zipAUxSummaryMatchesRepo": true
+  },
+  "sourceCoverage": {
+    "authoritativeV11SwarmBLedger": {
+      "path": "docs/swarm-b/SOURCE-COVERAGE-LEDGER-FINAL.json",
+      "generatedAt": "2026-12-09T10:09:17Z",
+      "overall": {
+        "totalFiles": 141,
+        "actionableUniqueFiles": 132,
+        "statusCounts": {
+          "EXTRACTED": 113,
+          "PARTIALLY_EXTRACTED": 8,
+          "ESSAY_OR_RUBRIC_REFERENCE": 11,
+          "NEAR_DUPLICATE_SKIPPED": 5,
+          "DUPLICATE_ALIAS": 1,
+          "ADMIN_OR_SYLLABUS": 3,
+          "UNREADABLE_SCANNED": 0,
+          "NOT_YET_EXTRACTED": 0
+        },
+        "notYetExtractedCount": 0,
+        "partiallyExtractedCount": 8,
+        "fullCoveragePercent": 93.9,
+        "touchedCoveragePercent": 100.0,
+        "totalQuestionLinks": 3069,
+        "totalLessonLinks": 106,
+        "totalExamLinks": 42,
+        "totalCheatSheetLinks": 135,
+        "totalFlashcardLinks": 245,
+        "totalOcrPagesDoneInWorkDir": 384
+      },
+      "bySubject": {
+        "it3190": {
+          "totalFiles": 20,
+          "actionableUniqueFiles": 19,
+          "statusCounts": {
+            "EXTRACTED": 14,
+            "PARTIALLY_EXTRACTED": 5,
+            "ESSAY_OR_RUBRIC_REFERENCE": 0,
+            "NEAR_DUPLICATE_SKIPPED": 0,
+            "DUPLICATE_ALIAS": 0,
+            "ADMIN_OR_SYLLABUS": 1,
+            "UNREADABLE_SCANNED": 0,
+            "NOT_YET_EXTRACTED": 0
+          },
+          "notYetExtractedCount": 0,
+          "partiallyExtractedCount": 5,
+          "fullCoveragePercent": 73.7,
+          "touchedCoveragePercent": 100.0,
+          "totalQuestionLinks": 396,
+          "totalLessonLinks": 17,
+          "totalExamLinks": 5,
+          "totalCheatSheetLinks": 63,
+          "totalFlashcardLinks": 77,
+          "totalOcrPagesDoneInWorkDir": 74
+        },
+        "it3180": {
+          "totalFiles": 83,
+          "actionableUniqueFiles": 79,
+          "statusCounts": {
+            "EXTRACTED": 72,
+            "PARTIALLY_EXTRACTED": 1,
+            "ESSAY_OR_RUBRIC_REFERENCE": 6,
+            "NEAR_DUPLICATE_SKIPPED": 3,
+            "DUPLICATE_ALIAS": 1,
+            "ADMIN_OR_SYLLABUS": 0,
+            "UNREADABLE_SCANNED": 0,
+            "NOT_YET_EXTRACTED": 0
+          },
+          "notYetExtractedCount": 0,
+          "partiallyExtractedCount": 1,
+          "fullCoveragePercent": 98.7,
+          "touchedCoveragePercent": 100.0,
+          "totalQuestionLinks": 1798,
+          "totalLessonLinks": 73,
+          "totalExamLinks": 19,
+          "totalCheatSheetLinks": 43,
+          "totalFlashcardLinks": 84,
+          "totalOcrPagesDoneInWorkDir": 248
+        },
+        "it3120": {
+          "totalFiles": 38,
+          "actionableUniqueFiles": 34,
+          "statusCounts": {
+            "EXTRACTED": 27,
+            "PARTIALLY_EXTRACTED": 2,
+            "ESSAY_OR_RUBRIC_REFERENCE": 5,
+            "NEAR_DUPLICATE_SKIPPED": 2,
+            "DUPLICATE_ALIAS": 0,
+            "ADMIN_OR_SYLLABUS": 2,
+            "UNREADABLE_SCANNED": 0,
+            "NOT_YET_EXTRACTED": 0
+          },
+          "notYetExtractedCount": 0,
+          "partiallyExtractedCount": 2,
+          "fullCoveragePercent": 94.1,
+          "touchedCoveragePercent": 100.0,
+          "totalQuestionLinks": 875,
+          "totalLessonLinks": 16,
+          "totalExamLinks": 18,
+          "totalCheatSheetLinks": 29,
+          "totalFlashcardLinks": 84,
+          "totalOcrPagesDoneInWorkDir": 62
+        }
+      }
+    },
+    "legacyV10AuditLedger": {
+      "path": "docs/audit/SOURCE-COVERAGE-LEDGER.json",
+      "generatedAt": "2026-12-08T22:07:34Z",
+      "staleSnapshotNote": "Intentionally untouched by Swarm B to avoid shared-doc conflicts during parallel work; still reflects v1.0.0 baseline (498a842). Do not overwrite blindly via scripts/update_coverage_ledger.py without preserving reviewed materialDispositions.",
+      "overall": {
+        "totalFiles": 141,
+        "actionableUniqueFiles": 132,
+        "statusCounts": {
+          "EXTRACTED": 104,
+          "PARTIALLY_EXTRACTED": 13,
+          "ESSAY_OR_RUBRIC_REFERENCE": 9,
+          "NEAR_DUPLICATE_SKIPPED": 5,
+          "DUPLICATE_ALIAS": 1,
+          "ADMIN_OR_SYLLABUS": 3,
+          "UNREADABLE_SCANNED": 0,
+          "NOT_YET_EXTRACTED": 6
+        },
+        "unprocessedOrPartialCount": 19,
+        "fullCoveragePercent": 85.6,
+        "touchedCoveragePercent": 95.5,
+        "isComplete": false,
+        "totalQuestionLinks": 1856,
+        "totalLessonLinks": 104,
+        "totalExamLinks": 40,
+        "totalCheatSheetLinks": 133,
+        "totalFlashcardLinks": 233,
+        "totalOcrPagesDoneInWorkDir": 354
+      }
+    }
+  },
+  "publicationManifest": {
+    "path": "docs/content/PUBLICATION-MANIFEST.json",
+    "totalEntries": 141,
+    "byPublicationStatus": {
+      "DUPLICATE_ALIAS": 1,
+      "HOLD_PRIVACY": 8,
+      "PENDING_OWNER_REVIEW": 132
+    },
+    "approvedPublicCount": 0,
+    "summary": {
+      "totalFiles": 141,
+      "uniqueFiles": 140,
+      "duplicateAliases": 1,
+      "approvedOpenLicense": 0,
+      "pendingOwnerReview": 132,
+      "pendingOwnerReviewClean": 110,
+      "pendingOwnerReviewNeedsManualPrivacyCheck": 22,
+      "holdPrivacy": 8,
+      "allUniqueUnder25MiB": true
+    },
+    "rawPdfsInGit": false
+  },
+  "expectedVsActual": {
+    "expected": {
+      "it3190": {
+        "questions": 141,
+        "verified": 135
+      },
+      "it3180": {
+        "questions": 1003,
+        "verified": 943
+      },
+      "it3120": {
+        "questions": 463,
+        "verified": 429
+      },
+      "totalQuestions": 1607,
+      "totalVerified": 1507,
+      "provisional": 67,
+      "conflicting": 14,
+      "unverified": 19,
+      "exams": 42,
+      "completeExams": 29,
+      "lessons": 44,
+      "flashcards": 245,
+      "cheatSheetEntries": 131,
+      "figures": 500,
+      "coverageFullPercent": 93.9,
+      "coverageTouchedPercent": 100.0,
+      "coverageNotYetCount": 0,
+      "v10PreservedQuestionIds": 1185
+    },
+    "deltas": {
+      "it3190Questions": 0,
+      "it3190Verified": 0,
+      "it3180Questions": 0,
+      "it3180Verified": 0,
+      "it3120Questions": 0,
+      "it3120Verified": 0,
+      "totalQuestions": 0,
+      "totalVerified": 0,
+      "provisional": 0,
+      "conflicting": 0,
+      "unverified": 0,
+      "exams": 0,
+      "completeExams": 0,
+      "lessons": 0,
+      "flashcards": 0,
+      "cheatSheetEntries": 0,
+      "figures": 0,
+      "coverageFullPercent_vs_swarmBLedgerFinal": 0.0,
+      "coverageTouchedPercent_vs_swarmBLedgerFinal": 0.0,
+      "coverageNotYetCount_vs_swarmBLedgerFinal": 0,
+      "coverageFullPercent_vs_legacyAuditLedger": -8.3,
+      "coverageTouchedPercent_vs_legacyAuditLedger": -4.5,
+      "coverageNotYetCount_vs_legacyAuditLedger": 6,
+      "v10PreservedQuestionIds": 0
+    },
+    "allRuntimeAndSwarmBTargetsMatched": true
+  },
+  "verificationCommands": [
+    {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "summary": "tsc --noEmit passed (0 errors)"
+    },
+    {
+      "command": "npm run validate:content",
+      "exitCode": 0,
+      "summary": "PASS — 0 errors, 0 warnings, 0 broken source links, 0 exam contaminations"
+    },
+    {
+      "command": "node scripts/audit_content_quality.mjs",
+      "exitCode": 0,
+      "summary": "ERROR=0, WARN=16 (legacy exact duplicate pairs, keyParity=true), INFO=3 (174 unreferenced figures), KaTeX=5533 (err=0)"
+    },
+    {
+      "command": "npm run test",
+      "exitCode": 0,
+      "summary": "7/7 test files, 111/111 tests passed"
+    },
+    {
+      "command": "npm run check:tokens",
+      "exitCode": 0,
+      "summary": "PASS — 4322 refs (135 unique), 0 undefined"
+    },
+    {
+      "command": "/opt/anaconda3/bin/python3 scripts/verify_math_it3190.py --self-test",
+      "exitCode": 0,
+      "summary": "ALL 13 FORMULA SUITES PASSED (0 failures)"
+    },
+    {
+      "command": "/opt/anaconda3/bin/python3 scripts/verify_math_it3190_v11.py",
+      "exitCode": 0,
+      "summary": "30/30 PASS, 0 FAIL"
+    }
+  ]
+}

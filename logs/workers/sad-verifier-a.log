@@ -1,0 +1,68 @@
+# Worker Log — sad-verifier-a
+- Date: 2026-12-09
+- Role: Wave B2+B3 IT3120 Answer Verification — Partition A (`ch-01, 03, 04, 07, 08, 09, 10`, 96/96 non-VERIFIED questions)
+- Worktree: `/Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm` (`feature/content-completion` @ `498a842`)
+- Baseline partition split (matching `.work/swarm-b/queues/non-verified-it3120-a.json` and board #15):
+  - 74 PROVISIONAL / 5 CONFLICTING / 17 UNVERIFIED = 96 total
+  - ch-01: 16 (7P/4C/5U), ch-03: 5 (3P/2U), ch-04: 34 (27P/7U), ch-07: 9 (9P), ch-08: 12 (10P/1C/1U), ch-09: 12 (12P), ch-10: 8 (6P/2U)
+
+## Summary of Status Transitions (96/96 `UPDATE`)
+- `PROVISIONAL -> VERIFIED`: **73**
+- `UNVERIFIED -> VERIFIED`: **16**
+- `CONFLICTING -> VERIFIED`: **4** (`it3120-q-ck221l-003`, `it3120-q-ck221l-021`, `it3120-q-ck221l-024`, `it3120-q-ck221c-001`)
+- `CONFLICTING -> CONFLICTING`: **1** (`it3120-q-ck221c-015`, `[]` — missing Dennis table in `mat-002` + Dennis 3e-4e/UML vs 6e tie + conflicting SV ink `opt-b` vs `opt-a`)
+- `UNVERIFIED -> UNVERIFIED`: **1** (`it3120-q-tt232-002`, `[]` — unkeyed `mat-033` p.1, FURPS not in `mat-004`, ambiguous between `Vận hành` and `Thẩm mĩ`)
+- `PROVISIONAL -> PROVISIONAL`: **1** (`it3120-q-gk242-025`, `['opt-c']` — `mat-029` p.9 yellow highlight `<<global>>` vs strict `<<self>>` definition on `mat-007` p.50)
+- Total promoted to `VERIFIED`: **93 / 96** (96.9%); kept non-`VERIFIED`: **3 / 96** (1P/1C/1U).
+- `answerChanged`: **37** (26 in `chunk-1`, 11 in `chunk-2`).
+- `newFigures`: **0** (all existing 20 diagram-dependent `figureRefs` across Partition A visually verified crisp, clean, zero PII, zero answer ink markings).
+
+## Substantive Key & Structural Fixes
+### 8 Wrong Baseline `PROVISIONAL` Student Keys Reversed
+1. `it3120-q-ck221l-022`: `['opt-b']` (`<<import>>`) -> `['opt-a']` (`<<deploy>>`), `it3120-fig-m22-p03-03.png`
+2. `it3120-q-ck221l-023`: `['opt-c']` (`LSP`) -> `['opt-d']` (`DIP`), `it3120-fig-m22-p03-04.png`
+3. `it3120-q-ck221c-012`: `['opt-c']` (`Hỗn hợp lĩnh vực`) -> `['opt-d']` (`Hỗn hợp đối tượng` / Mixed-Instance), `it3120-fig-m22-p07-01.png`
+4. `it3120-q-ck221c-013`: `['opt-c']` (`<<manifest>>`) -> `['opt-b']` (`<<deploy>>`), `it3120-fig-m22-p07-02.png`
+5. `it3120-q-ck221c-014`: `['opt-c']` (`OCP`) -> `['opt-b']` (`DIP`), `it3120-fig-m22-p07-03.png`
+6. `it3120-q-ck222a-005`: `['opt-d']` (`Sơ đồ hoạt động`) -> `['opt-b']` (`Sơ đồ cộng tác` / Collaboration Diagram), `it3120-mat-007` p.23/47
+7. `it3120-q-ck221l-008`: `['opt-a']` (`Trong ngăn 1`) -> `['opt-c']` (`Trong ngăn 3`), `it3120-fig-m22-p01-01.png`
+8. `it3120-q-tt242-002`: `['opt-a']` (diamond `p02-01`) -> `['opt-c']` (oval/ellipse `p02-03`), `mat-035` p.2 (student radio dot clicked diamond)
+
+### 3 `single_choice -> multiple_choice` Fixes (Square Checkboxes Verified on Raw `mat-023`)
+- `it3120-q-ck222a-012` (`mat-023` p.7): `['opt-b']` -> `['opt-b', 'opt-d']`
+- `it3120-q-ck222b-014` (`mat-023` p.16, previously `UNVERIFIED` due to 2 highlights on misparsed single_choice): `[]` -> `['opt-b', 'opt-d']`
+- `it3120-q-ck222b-006` (`mat-023` p.18): `['opt-e']` -> `['opt-a', 'opt-e']`
+
+### 14 Merged-Option `gk242-*` Lists Split Verbatim from Raw `it3120-mat-029`
+- Chunk 1 (11): `gk242-010, 016, 018, 021, 032, 033, 034, 035, 041, 042, 045` (ID shifts on `032` b->c, `033` d->e, `034` c->d, `041` c->d, `042` b->c, `045` b->d [old `opt-b` merged wrong C + right D!])
+- Chunk 2 (3): `gk242-005, 008` (ID shift b->c), `gk242-027`
+
+### Placeholder, OCR, Kerning & Shuffle Fixes
+- Replaced `"Hình A/B/C/D trong sơ đồ câu hỏi"` with verbatim image text or neutral geometric/arrow descriptions (`disableOptionShuffle: true`) on `ck221l-021/022/023`, `ck221c-012/013/014`, `tt221-021`, `ck221l-008`, `ck221c-003`, `tt241-004`, `tt221-006`, `tt221-008`, and added neutral descriptions preserving `figureId` on `tt242-002`, `tt242-003`.
+- Cleaned OCR noise/timers: `ck222a-012` (`1:07:10`), `tt212-003` (`(........)`), `ck211-001` (`mat-020` p.11 diacritics/`saved`), `ck211-003` (`mat-020` p.25 diacritics + stripped overlaid margin student explanation from `opt-c`/`opt-d`), `ck222a-002` (`1:07:10`), `ck222a-006` (`1:07:10`), `ck222a-008` (`Gửi 1:07:10`).
+- Fixed both baseline `PDFTEX_KERNING_CANDIDATE` INFOs: `ck221l-021` & `ck221c-012` (`HọTên` -> `Họ tên`, `SốThuế` -> `Số thuế`).
+- Enabled `disableOptionShuffle: true` on `ck221l-003`, `tt221-022`, `tt221-005` (letter-referencing meta-options).
+- Deleted `.work/swarm-b/patches/sad-verifier-a/tmp_inspect/` temporary page renders after verification (no raw PDF PII left in workspace).
+
+## Output Artifacts
+- `.work/swarm-b/patches/sad-verifier-a/question-updates.json` (96/96 merged, final deliverable)
+- `.work/swarm-b/patches/sad-verifier-a/chunk-1.json` (62 Qs: `ch-01, 03, 07, 08, 09, 10` — **62/62 APPROVED** by `@reviewer-sad` in #35; frozen verbatim in `question-updates.json`)
+- `.work/swarm-b/patches/sad-verifier-a/chunk-2.json` (34 Qs: `ch-04`)
+- `.work/swarm-b/patches/sad-verifier-a/batch-1-ch01-03.json` (21 Qs), `batch-2-ch04.json` (34 Qs), `batch-3-ch07-10.json` (41 Qs)
+- `.work/swarm-b/patches/sad-verifier-a/slide_index.txt` (514 slide pages from `it3120-mat-001..014`, read-only main repo untouched)
+
+## Verification Commands & Results
+1. `python3 .work/swarm-b/patches/sad-verifier-a/build_patches.py chunk1` + `check_patch.py .../chunk-1.json --strict` -> `PASS (ERROR=0 WARN=0 INFO=0)` (62 entries; reviewed & 62/62 APPROVED by `@reviewer-sad` in board #35).
+2. `python3 .work/swarm-b/patches/sad-verifier-a/build_patches.py all`
+3. `check_patch.py .../chunk-2.json --strict` -> `PASS (ERROR=0 WARN=0 INFO=0)` (34 entries: `27 P->V, 7 U->V`).
+4. `check_patch.py .../question-updates.json --check-queue .work/swarm-b/queues/non-verified-it3120-a.json --strict` -> `PASS (ERROR=0 WARN=0 INFO=0)` (96/96 queue coverage, 0 warnings, 0 info).
+5. Integrity assertion script: verified 62 `chunk-1` + 34 `chunk-2` disjoint exact equality with `question-updates.json`, 0 `chapterId` mutations, 96/96 unique `correctReasoning`, 0 `competingAnswers` left on promoted `VERIFIED` entries, 0 emails/URLs/MSSVs, `figureId` integrity, 3 ascending hints `[1,2,3]`.
+
+## Follow-up Task (#49) — Baseline `VERIFIED` Off-Topic Explanations Polish
+- Output: `.work/swarm-b/patches/sad-verifier-a/baseline-explanations-polish.json` (`worker: "sad-verifier-a-polish"`, matching `integrate_swarm_b.py` registry -> review path `.work/swarm-b/reviews/review-sad-verifier-a-polish.json`).
+- Approved `question-updates.json` (96/96, 617,949 bytes) **completely untouched**.
+- Scope: **36/36** baseline `VERIFIED` IT3120 questions from `.work/swarm-b/reviews/review-baseline-sad.json` (`nonKeyQualityFindings.offTopicTemplateCorrectReasoning.affectedItems`, excluding `it3120-q-ck242k5-008`, 0 overlap with `question-updates.json` and `sad-verifier-b`).
+- Mutations: `patch.explanation` (`summary`, `correctReasoning`, `commonPitfalls`, `keyTakeaway`) on all 36 (grounded in HUST slides `mat-001/002/004/005/006/007/009/010/011/012/014` & visual inspection of all 13 diagram Qs / 28 PNGs) + `patch.stem` raw PDF typo fix (`"đùng"` -> `"đúng"`) on `it3120-q-to242a-015`. **0 key changes, 0 status changes, 0 `chapterId` moves.**
+- Deleted `tmp_polish/` temporary montage images.
+- Verify: `check_patch.py .work/swarm-b/patches/sad-verifier-a/baseline-explanations-polish.json --strict` -> **`PASS` (`ERROR=0 WARN=0 INFO=0`, `katexTested=1`)**; 36/36 unique `correctReasoning`, 0 residual `Shneiderman`/`Fork/Join`/`combined fragment` blurbs, 0 PII/URLs/MSSVs.
+- Round 2 fix (#69): corrected `it3120-q-ck242k4-018` `patch.explanation.correctReasoning` attribute types from `- x: double`, `- y: double` to `- x: int`, `- y: int` matching `public/figures/it3120/it3120-fig-m26-p29-01.png` (35 other entries and `question-updates.json` unchanged). Re-validated with `check_patch.py --strict`.

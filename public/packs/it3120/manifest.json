@@ -6,8 +6,8 @@
   "nameEn": "Systems Analysis & Design",
   "shortName": "PTTKHT",
   "description": "Gói ôn thi cuối kỳ học phần IT3120 (HUST SoICT): lý thuyết OOSAD & UML 2.0 theo slide l00–l10, 18 bộ đề thi thật/thi thử/tổng ôn (20211–20251) giữ nguyên sơ đồ UML gốc và phân tầng xác minh đáp án minh bạch.",
-  "packVersion": "1.0.0",
-  "updatedAt": "2026-12-08T21:40:40Z",
+  "packVersion": "1.1.0",
+  "updatedAt": "2026-12-09T10:09:01Z",
   "examDate": null,
   "defaultMockBlueprint": {
     "questionCount": 20,
@@ -29,23 +29,23 @@
     "chapters": 10,
     "topics": 19,
     "lessons": 14,
-    "questions": 322,
+    "questions": 463,
     "questionsByVerification": {
-      "VERIFIED": 131,
-      "PROVISIONAL": 136,
-      "CONFLICTING": 11,
-      "UNVERIFIED": 44
+      "VERIFIED": 429,
+      "PROVISIONAL": 26,
+      "CONFLICTING": 6,
+      "UNVERIFIED": 2
     },
     "questionsBySourceType": {
-      "ORIGINAL_FINAL_EXAM": 183,
+      "ORIGINAL_FINAL_EXAM": 211,
       "ORIGINAL_QUIZ": 88,
-      "ORIGINAL_OTHER_SOURCE": 46,
+      "ORIGINAL_OTHER_SOURCE": 159,
       "ADAPTED_SOURCE": 0,
       "GENERATED_PRACTICE": 5
     },
     "exams": 18,
     "cheatsheets": 2,
-    "flashcards": 80,
+    "flashcards": 84,
     "materials": 38,
     "contexts": 0
   },

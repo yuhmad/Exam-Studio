@@ -1,0 +1,632 @@
+{
+  "schemaVersion": "1.0.0",
+  "swarm": "swarm-b-content-completion",
+  "baselineCommit": "498a842",
+  "branch": "feature/content-completion",
+  "updatedAt": "2026-12-09T10:10:39Z",
+  "currentWave": "DONE",
+  "waves": {
+    "B0": {
+      "name": "Baseline, Isolation & Queues",
+      "owner": "integrator",
+      "status": "DONE",
+      "completedAt": "2026-12-09T09:36:17Z"
+    },
+    "B1": {
+      "name": "Source Completion & Figure Extraction",
+      "owners": [
+        "ml-extractor",
+        "se-extractor-a",
+        "se-extractor-b",
+        "sad-extractor"
+      ],
+      "status": "DONE",
+      "completedAt": "2026-12-09T10:10:39Z"
+    },
+    "B2_B3": {
+      "name": "Answer Verification & Pedagogy Upgrade (246 non-VER + high-risk VER)",
+      "owners": [
+        "ml-verifier",
+        "se-verifier",
+        "sad-verifier-a",
+        "sad-verifier-b"
+      ],
+      "status": "DONE",
+      "completedAt": "2026-12-09T10:10:39Z"
+    },
+    "B4": {
+      "name": "Theory, Cheat Sheets, Flashcards & Self-Checks QA",
+      "owners": [
+        "theory-editor"
+      ],
+      "status": "DONE",
+      "completedAt": "2026-12-09T10:10:39Z"
+    },
+    "B5": {
+      "name": "Dedup, Patch Merge & Exam Integration",
+      "owner": "integrator",
+      "status": "DONE",
+      "completedAt": "2026-12-09T10:09:01Z"
+    },
+    "B6": {
+      "name": "Independent Content Review",
+      "owners": [
+        "reviewer-ml-se",
+        "reviewer-sad"
+      ],
+      "status": "DONE",
+      "completedAt": "2026-12-09T10:10:39Z"
+    },
+    "B7": {
+      "name": "Full Validation, Reports & Handover",
+      "owner": "integrator",
+      "status": "DONE",
+      "completedAt": "2026-12-09T10:10:39Z"
+    }
+  },
+  "workers": {
+    "integrator": {
+      "wave": "B0/B5/B7",
+      "status": "DONE",
+      "patchPath": null,
+      "reviewStatus": "N/A",
+      "integrated": true
+    },
+    "ml-verifier": {
+      "wave": "B2_B3",
+      "subjectId": "it3190",
+      "queueCount": 15,
+      "status": "DONE",
+      "patchPath": ".work/swarm-b/patches/ml-verifier/question-updates.json",
+      "reviewer": "reviewer-ml-se",
+      "reviewPath": ".work/swarm-b/reviews/review-ml-verifier.json",
+      "reviewStatus": "APPROVED",
+      "integrated": true
+    },
+    "ml-extractor": {
+      "wave": "B1",
+      "subjectId": "it3190",
+      "materialsScope": "all 20 IT3190 files (deep audit mat-015..020)",
+      "status": "DONE",
+      "patchPath": ".work/swarm-b/patches/ml-extractor/source-extraction.json",
+      "reviewer": "reviewer-ml-se",
+      "reviewPath": ".work/swarm-b/reviews/review-ml-extractor.json",
+      "reviewStatus": "APPROVED",
+      "integrated": true
+    },
+    "se-verifier": {
+      "wave": "B2_B3",
+      "subjectId": "it3180",
+      "queueCount": 40,
+      "status": "DONE",
+      "patchPath": ".work/swarm-b/patches/se-verifier/question-updates.json",
+      "reviewer": "reviewer-ml-se",
+      "reviewPath": ".work/swarm-b/reviews/review-se-verifier.json",
+      "reviewStatus": "APPROVED",
+      "integrated": true
+    },
+    "se-extractor-a": {
+      "wave": "B1",
+      "subjectId": "it3180",
+      "materialsScope": [
+        "it3180-mat-061",
+        "it3180-mat-035",
+        "it3180-mat-043",
+        "it3180-mat-068",
+        "it3180-mat-074"
+      ],
+      "status": "DONE",
+      "patchPath": ".work/swarm-b/patches/se-extractor-a/source-extraction.json",
+      "reviewer": "reviewer-ml-se",
+      "reviewPath": ".work/swarm-b/reviews/review-se-extractor-a.json",
+      "reviewStatus": "APPROVED",
+      "integrated": true
+    },
+    "se-extractor-b": {
+      "wave": "B1",
+      "subjectId": "it3180",
+      "materialsScope": [
+        "it3180-mat-062",
+        "it3180-mat-066",
+        "it3180-mat-072"
+      ],
+      "status": "DONE",
+      "patchPath": ".work/swarm-b/patches/se-extractor-b/source-extraction.json",
+      "reviewer": "reviewer-ml-se",
+      "reviewPath": ".work/swarm-b/reviews/review-se-extractor-b.json",
+      "reviewStatus": "APPROVED",
+      "integrated": true
+    },
+    "se-m75-1": {
+      "wave": "B1",
+      "subjectId": "it3180",
+      "materialsScope": [
+        "it3180-mat-075 (#2-#67, disposition + exam CREATE)"
+      ],
+      "status": "DONE",
+      "patchPath": ".work/swarm-b/patches/se-m75-1/source-extraction.json",
+      "reviewer": "reviewer-se-m75",
+      "reviewPath": ".work/swarm-b/reviews/review-se-m75-1.json",
+      "reviewStatus": "APPROVED",
+      "integrated": true
+    },
+    "se-m75-2": {
+      "wave": "B1",
+      "subjectId": "it3180",
+      "materialsScope": [
+        "it3180-mat-075 (#68-#133)"
+      ],
+      "status": "DONE",
+      "patchPath": ".work/swarm-b/patches/se-m75-2/source-extraction.json",
+      "reviewer": "reviewer-se-m75",
+      "reviewPath": ".work/swarm-b/reviews/review-se-m75-2.json",
+      "reviewStatus": "APPROVED",
+      "integrated": true
+    },
+    "se-m75-3": {
+      "wave": "B1",
+      "subjectId": "it3180",
+      "materialsScope": [
+        "it3180-mat-075 (#134-#198)"
+      ],
+      "status": "DONE",
+      "patchPath": ".work/swarm-b/patches/se-m75-3/source-extraction.json",
+      "reviewer": "reviewer-se-m75",
+      "reviewPath": ".work/swarm-b/reviews/review-se-m75-3.json",
+      "reviewStatus": "APPROVED",
+      "integrated": true
+    },
+    "sad-verifier-a": {
+      "wave": "B2_B3",
+      "subjectId": "it3120",
+      "queueCount": 96,
+      "partitionChapters": [
+        "it3120-ch-01",
+        "it3120-ch-03",
+        "it3120-ch-04",
+        "it3120-ch-07",
+        "it3120-ch-08",
+        "it3120-ch-09",
+        "it3120-ch-10"
+      ],
+      "status": "DONE",
+      "patchPath": ".work/swarm-b/patches/sad-verifier-a/question-updates.json",
+      "reviewer": "reviewer-sad",
+      "reviewPath": ".work/swarm-b/reviews/review-sad-verifier-a.json",
+      "reviewStatus": "APPROVED",
+      "integrated": true
+    },
+    "sad-verifier-b": {
+      "wave": "B2_B3",
+      "subjectId": "it3120",
+      "queueCount": 95,
+      "partitionChapters": [
+        "it3120-ch-05",
+        "it3120-ch-06"
+      ],
+      "status": "DONE",
+      "patchPath": ".work/swarm-b/patches/sad-verifier-b/question-updates.json",
+      "reviewer": "reviewer-sad",
+      "reviewPath": ".work/swarm-b/reviews/review-sad-verifier-b.json",
+      "reviewStatus": "APPROVED",
+      "integrated": true
+    },
+    "sad-extractor": {
+      "wave": "B1",
+      "subjectId": "it3120",
+      "materialsScope": "all 38 IT3120 files (deep audit mat-015,017,020,023,027,029)",
+      "status": "DONE",
+      "patchPath": ".work/swarm-b/patches/sad-extractor/source-extraction.json",
+      "reviewer": "reviewer-sad + reviewer-sad-ext",
+      "reviewPath": ".work/swarm-b/reviews/review-sad-extractor.json",
+      "secondaryReviewPath": ".work/swarm-b/reviews/review-sad-extractor-m29.json",
+      "reviewStatus": "APPROVED",
+      "integrated": true
+    },
+    "sad-verifier-a-polish": {
+      "wave": "B3_POLISH",
+      "optional": true,
+      "subjectId": "it3120",
+      "scope": "36 baseline VERIFIED off-topic explanation blurbs + to242a-015 typo",
+      "status": "DONE",
+      "patchPath": ".work/swarm-b/patches/sad-verifier-a/baseline-explanations-polish.json",
+      "reviewer": "reviewer-sad",
+      "reviewPath": ".work/swarm-b/reviews/review-sad-verifier-a-polish.json",
+      "reviewStatus": "APPROVED",
+      "integrated": true
+    },
+    "se-verifier-polish": {
+      "wave": "B3_POLISH",
+      "optional": true,
+      "subjectId": "it3180",
+      "scope": "4 remaining baseline Moodle UI leaks (lms-197/200/201/172)",
+      "status": "DONE",
+      "patchPath": ".work/swarm-b/patches/se-verifier/baseline-leak-sweep.json",
+      "reviewer": "reviewer-ml-se",
+      "reviewPath": ".work/swarm-b/reviews/review-se-verifier-polish.json",
+      "reviewStatus": "APPROVED",
+      "integrated": true
+    },
+    "theory-editor": {
+      "wave": "B4",
+      "subjectId": "all",
+      "scope": "44 lessons, 7 cheatsheets (129 entries), 233 flashcards, 118 self-checks",
+      "status": "DONE",
+      "patchPath": ".work/swarm-b/patches/theory-editor/theory-updates.json",
+      "reviewer": "reviewer-ml-se",
+      "reviewPath": ".work/swarm-b/reviews/review-theory-editor.json",
+      "reviewStatus": "APPROVED",
+      "integrated": true
+    },
+    "reviewer-ml-se": {
+      "wave": "B6",
+      "subjectId": "it3190+it3180+theory",
+      "status": "DONE",
+      "baselineAuditPath": ".work/swarm-b/reviews/review-baseline-ml-se.json",
+      "assignedReviews": 7,
+      "approvedReviews": 7
+    },
+    "reviewer-sad": {
+      "wave": "B6",
+      "subjectId": "it3120",
+      "status": "DONE",
+      "baselineAuditPath": ".work/swarm-b/reviews/review-baseline-sad.json",
+      "assignedReviews": 4,
+      "approvedReviews": 4
+    },
+    "reviewer-sad-ext": {
+      "wave": "B6",
+      "subjectId": "it3120-mat-029",
+      "status": "DONE",
+      "assignedReviews": 1,
+      "approvedReviews": 1
+    },
+    "reviewer-se-m75": {
+      "wave": "B6",
+      "subjectId": "it3180-mat-075",
+      "status": "DONE",
+      "assignedReviews": 3,
+      "approvedReviews": 3
+    }
+  },
+  "metricsSnapshot": {
+    "baseline": {
+      "questions": 1185,
+      "VERIFIED": 939,
+      "PROVISIONAL": 157,
+      "CONFLICTING": 21,
+      "UNVERIFIED": 68,
+      "nonVerified": 246,
+      "exams": 40,
+      "lessons": 44,
+      "selfChecks": 118,
+      "flashcards": 233,
+      "cheatsheets": 7,
+      "cheatSheetEntries": 129,
+      "totalFiles": 141,
+      "uniqueFiles": 140,
+      "uniquePages": 4000,
+      "fullCoveragePercent": 85.6,
+      "touchedCoveragePercent": 95.5,
+      "partiallyExtracted": 13,
+      "notYetExtracted": 6
+    },
+    "current": {
+      "questions": 1607,
+      "VERIFIED": 1507,
+      "PROVISIONAL": 67,
+      "CONFLICTING": 14,
+      "UNVERIFIED": 19,
+      "nonVerified": 100,
+      "exams": 42,
+      "lessons": 44,
+      "selfChecks": 118,
+      "flashcards": 245,
+      "cheatsheets": 7,
+      "cheatSheetEntries": 131,
+      "totalFiles": 141,
+      "uniqueFiles": 140,
+      "uniquePages": 4000,
+      "fullCoveragePercent": 93.9,
+      "touchedCoveragePercent": 100.0,
+      "partiallyExtracted": 8,
+      "notYetExtracted": 0
+    }
+  },
+  "integrationQueue": [],
+  "integratedBatches": [
+    {
+      "worker": "ml-verifier",
+      "state": "INTEGRATED",
+      "review": "review-ml-verifier.json",
+      "stats": {
+        "updated": 34,
+        "kept": 1,
+        "answerChanged": 2,
+        "contractVersionBumps": 10,
+        "transitions": {
+          "CONFLICTING->VERIFIED": 2,
+          "PROVISIONAL->PROVISIONAL": 2,
+          "PROVISIONAL->VERIFIED": 8,
+          "CONFLICTING->CONFLICTING": 2,
+          "UNVERIFIED->UNVERIFIED": 1,
+          "VERIFIED->VERIFIED": 20
+        }
+      }
+    },
+    {
+      "worker": "se-verifier",
+      "state": "INTEGRATED",
+      "review": "review-se-verifier.json",
+      "stats": {
+        "updated": 53,
+        "kept": 0,
+        "answerChanged": 11,
+        "contractVersionBumps": 23,
+        "transitions": {
+          "CONFLICTING->CONFLICTING": 3,
+          "CONFLICTING->VERIFIED": 3,
+          "PROVISIONAL->VERIFIED": 11,
+          "UNVERIFIED->UNVERIFIED": 16,
+          "UNVERIFIED->PROVISIONAL": 2,
+          "UNVERIFIED->CONFLICTING": 1,
+          "UNVERIFIED->VERIFIED": 4,
+          "VERIFIED->CONFLICTING": 2,
+          "VERIFIED->VERIFIED": 11
+        }
+      }
+    },
+    {
+      "worker": "sad-verifier-a",
+      "state": "INTEGRATED",
+      "review": "review-sad-verifier-a.json",
+      "stats": {
+        "updated": 96,
+        "kept": 0,
+        "answerChanged": 37,
+        "contractVersionBumps": 93,
+        "transitions": {
+          "PROVISIONAL->VERIFIED": 73,
+          "UNVERIFIED->VERIFIED": 16,
+          "CONFLICTING->VERIFIED": 4,
+          "CONFLICTING->CONFLICTING": 1,
+          "UNVERIFIED->UNVERIFIED": 1,
+          "PROVISIONAL->PROVISIONAL": 1
+        }
+      }
+    },
+    {
+      "worker": "sad-verifier-b",
+      "state": "INTEGRATED",
+      "review": "review-sad-verifier-b.json",
+      "stats": {
+        "updated": 96,
+        "kept": 0,
+        "answerChanged": 55,
+        "contractVersionBumps": 94,
+        "transitions": {
+          "PROVISIONAL->VERIFIED": 60,
+          "UNVERIFIED->VERIFIED": 25,
+          "CONFLICTING->VERIFIED": 5,
+          "UNVERIFIED->PROVISIONAL": 2,
+          "PROVISIONAL->PROVISIONAL": 2,
+          "CONFLICTING->CONFLICTING": 1,
+          "VERIFIED->UNVERIFIED": 1
+        }
+      }
+    },
+    {
+      "worker": "sad-verifier-a-polish",
+      "state": "INTEGRATED",
+      "review": "review-sad-verifier-a-polish.json",
+      "stats": {
+        "updated": 36,
+        "kept": 0,
+        "answerChanged": 0,
+        "contractVersionBumps": 0,
+        "transitions": {
+          "VERIFIED->VERIFIED": 36
+        }
+      }
+    },
+    {
+      "worker": "se-verifier-polish",
+      "state": "INTEGRATED",
+      "review": "review-se-verifier-polish.json",
+      "stats": {
+        "updated": 4,
+        "kept": 0,
+        "answerChanged": 0,
+        "contractVersionBumps": 0,
+        "transitions": {
+          "VERIFIED->VERIFIED": 4
+        }
+      }
+    },
+    {
+      "worker": "ml-extractor",
+      "state": "INTEGRATED",
+      "review": "review-ml-extractor.json",
+      "stats": {
+        "newContexts": 0,
+        "refAdditionTargets": 3,
+        "sourceRefsAdded": 3,
+        "examRefsAdded": 0,
+        "figureRefsAdded": 0,
+        "newQuestionsAdded": 1,
+        "newQuestionsDeduped": 0,
+        "newByVerification": {
+          "PROVISIONAL": 1
+        },
+        "examsUpdated": 0,
+        "examsCreated": 0,
+        "examsDeferredCrossSlice": 0,
+        "backlinksAutoAdded": 0,
+        "materialDispositions": 20
+      }
+    },
+    {
+      "worker": "se-extractor-a",
+      "state": "INTEGRATED",
+      "review": "review-se-extractor-a.json",
+      "stats": {
+        "newContexts": 0,
+        "refAdditionTargets": 60,
+        "sourceRefsAdded": 65,
+        "examRefsAdded": 2,
+        "figureRefsAdded": 0,
+        "newQuestionsAdded": 8,
+        "newQuestionsDeduped": 0,
+        "newByVerification": {
+          "VERIFIED": 7,
+          "PROVISIONAL": 1
+        },
+        "examsUpdated": 1,
+        "examsCreated": 0,
+        "examsDeferredCrossSlice": 0,
+        "backlinksAutoAdded": 0,
+        "materialDispositions": 18
+      }
+    },
+    {
+      "worker": "se-extractor-b",
+      "state": "INTEGRATED",
+      "review": "review-se-extractor-b.json",
+      "stats": {
+        "newContexts": 0,
+        "refAdditionTargets": 42,
+        "sourceRefsAdded": 51,
+        "examRefsAdded": 17,
+        "figureRefsAdded": 0,
+        "newQuestionsAdded": 75,
+        "newQuestionsDeduped": 0,
+        "newByVerification": {
+          "VERIFIED": 67,
+          "PROVISIONAL": 8
+        },
+        "examsUpdated": 0,
+        "examsCreated": 1,
+        "examsDeferredCrossSlice": 0,
+        "backlinksAutoAdded": 0,
+        "materialDispositions": 3
+      }
+    },
+    {
+      "worker": "se-m75-1",
+      "state": "INTEGRATED",
+      "review": "review-se-m75-1.json",
+      "stats": {
+        "newContexts": 0,
+        "refAdditionTargets": 0,
+        "sourceRefsAdded": 0,
+        "examRefsAdded": 0,
+        "figureRefsAdded": 0,
+        "newQuestionsAdded": 66,
+        "newQuestionsDeduped": 0,
+        "newByVerification": {
+          "VERIFIED": 61,
+          "PROVISIONAL": 5
+        },
+        "examsUpdated": 0,
+        "examsCreated": 1,
+        "examsDeferredCrossSlice": 0,
+        "backlinksAutoAdded": 0,
+        "materialDispositions": 1
+      }
+    },
+    {
+      "worker": "se-m75-2",
+      "state": "INTEGRATED",
+      "review": "review-se-m75-2.json",
+      "stats": {
+        "newContexts": 0,
+        "refAdditionTargets": 0,
+        "sourceRefsAdded": 0,
+        "examRefsAdded": 0,
+        "figureRefsAdded": 0,
+        "newQuestionsAdded": 66,
+        "newQuestionsDeduped": 0,
+        "newByVerification": {
+          "VERIFIED": 54,
+          "PROVISIONAL": 12
+        },
+        "examsUpdated": 0,
+        "examsCreated": 0,
+        "examsDeferredCrossSlice": 0,
+        "backlinksAutoAdded": 0,
+        "materialDispositions": 0
+      }
+    },
+    {
+      "worker": "se-m75-3",
+      "state": "INTEGRATED",
+      "review": "review-se-m75-3.json",
+      "stats": {
+        "newContexts": 0,
+        "refAdditionTargets": 0,
+        "sourceRefsAdded": 0,
+        "examRefsAdded": 0,
+        "figureRefsAdded": 0,
+        "newQuestionsAdded": 65,
+        "newQuestionsDeduped": 0,
+        "newByVerification": {
+          "PROVISIONAL": 10,
+          "VERIFIED": 55
+        },
+        "examsUpdated": 0,
+        "examsCreated": 0,
+        "examsDeferredCrossSlice": 0,
+        "backlinksAutoAdded": 0,
+        "materialDispositions": 0
+      }
+    },
+    {
+      "worker": "sad-extractor",
+      "state": "INTEGRATED",
+      "review": "review-sad-extractor.json",
+      "stats": {
+        "newContexts": 0,
+        "refAdditionTargets": 48,
+        "sourceRefsAdded": 57,
+        "examRefsAdded": 9,
+        "figureRefsAdded": 0,
+        "newQuestionsAdded": 141,
+        "newQuestionsDeduped": 0,
+        "newByVerification": {
+          "VERIFIED": 116,
+          "PROVISIONAL": 21,
+          "CONFLICTING": 4
+        },
+        "examsUpdated": 4,
+        "examsCreated": 0,
+        "examsDeferredCrossSlice": 0,
+        "backlinksAutoAdded": 0,
+        "materialDispositions": 38
+      }
+    },
+    {
+      "worker": "theory-editor",
+      "state": "INTEGRATED",
+      "review": "review-theory-editor.json",
+      "stats": {
+        "it3190": {
+          "lessonsModified": 8,
+          "cheatsheetEntriesUpdated": 8,
+          "flashcardsUpdated": 4,
+          "flashcardsAdded": 5
+        },
+        "it3180": {
+          "lessonsModified": 13,
+          "cheatsheetEntriesUpdated": 5,
+          "flashcardsUpdated": 21,
+          "flashcardsAdded": 3
+        },
+        "it3120": {
+          "lessonsModified": 8,
+          "cheatsheetEntriesAdded": 2,
+          "flashcardsAdded": 4
+        }
+      }
+    }
+  ]
+}

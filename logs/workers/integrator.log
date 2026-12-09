@@ -1,0 +1,195 @@
+[2026-12-09T09:35Z] integrator — Wave B0 Baseline Complete
+======================================================
+Branch: feature/content-completion @ 498a842
+Worktree: /Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm
+Main repo (read-only): /Users/huy/Documents/Web ôn thi/Exam Web
+Raw source folders verified (read-only):
+  - ML&DM IT3190: 20 files, 55.13 MiB
+  - CNPM IT3180: 83 files, 150.05 MiB
+  - PTTKHT IT3120: 38 files, 40.21 MiB
+  - Main repo .work/: 273 files, 65.77 MiB (indexed at .work/swarm-b/source-cache-index.json)
+Isolated node_modules: provisioned via macOS APFS CoW clone (`cp -cR`).
+
+Commands run:
+  1. git status -sb / rev-parse / worktree list -> clean isolation on feature/content-completion @ 498a842
+  2. cp -cR "$MAIN_REPO/node_modules" ./node_modules -> OK
+  3. node scripts/validate-content.mjs -> EXIT 0 (PASS — 0 errors, 0 warnings, 0 broken source links, 0 exam contaminations)
+  4. node scripts/audit_content_quality.mjs -> EXIT 0 (ERROR=0, WARN=0, INFO=5 [2 PDFTEX_KERNING_CANDIDATE, 3 UNUSED_FIGURES], KaTeX=4954 err=0, Figures=460 / 23.84 MiB)
+  5. Baseline generator + queue exporter (/opt/anaconda3/bin/python3) -> OK
+  6. /opt/anaconda3/bin/python3 .work/swarm-b/scripts/check_patch.py smoke tests (bad fixture, real 15-Q IT3190 KEEP + 223 KaTeX checks + --check-queue, partition violation, source-extraction & theory-updates fixtures) + PII scan on docs/swarm-b/* -> ALL PASSED (exit 0 on valid, exit 1 with expected redacted codes on invalid)
+
+Files created:
+  - docs/swarm-b/CONTENT-BASELINE.json (full counts, exams, 141 materials, 246 non-VER IDs by owner, schema/engine summary, SHA-256 of 27 baseline pack shards, baseline comparisons)
+  - docs/swarm-b/CONTENT-COMPLETION-PLAN.md (12-agent ownership map, patch contracts, schema invariants, Wave B0->B7 milestones)
+  - docs/swarm-b/CONTENT-PROGRESS.json (machine-readable wave/worker tracker)
+  - .work/swarm-b/source-cache-index.json (273 read-only cached files in main repo .work/)
+  - .work/swarm-b/baseline-packs/{it3190,it3180,it3120}/*.json (27 clean v1.0.0 pack JSON shards)
+  - .work/swarm-b/queues/non-verified-it3190.json (15: 10P/4C/1U)
+  - .work/swarm-b/queues/non-verified-it3180.json (40: 11P/6C/23U)
+  - .work/swarm-b/queues/non-verified-it3120-a.json (96: 74P/5C/17U — ch-01,03,04,07,08,09,10)
+  - .work/swarm-b/queues/non-verified-it3120-b.json (95: 62P/6C/27U — ch-05,06)
+  - .work/swarm-b/scripts/check_patch.py (standalone schema/key/pdfPage/partition/queue/anti-shuffle/hint/figure/ID-collision/dup/anti-contamination/PII/KaTeX validator)
+  - logs/workers/integrator.log (this log)
+
+Verified baseline metrics vs Lead Reviewer report:
+  - All 19 top-level metrics match exactly: 1185 Q (1162 src / 23 gen) = 939V / 157P / 21C / 68U (246 non-VER); 40 exams (24C/14P/2E); 44 lessons (118 self-checks, all VER); 233 flashcards; 7 cheatsheets / 129 entries; 141 files / 140 unique / 4000 unique pages (4012 gross excl. 12p DUPLICATE_ALIAS it3180-mat-069); 85.6% full / 95.5% touched (denom 132 actionable unique); 13 PARTIALLY_EXTRACTED; 6 NOT_YET_EXTRACTED.
+  - PUBLICATION-MANIFEST.json: 132 PENDING_OWNER_REVIEW, 8 HOLD_PRIVACY, 1 DUPLICATE_ALIAS, 0 APPROVED_PUBLIC.
+
+Discrepancies / nuances recorded:
+  1. sad-verifier-a brief (#8) sub-count typo: total IS 96, exact split is 74P/5C/17U (not 16U) because it3120-ch-08 includes 1 UNVERIFIED item (it3120-q-tt232-005).
+  2. All 5 IT3190 OriginalExams are PARTIAL, while ledger reports 4 PARTIALLY_EXTRACTED because it3190-mat-019 has expectedCandidateQuestions=39 (39/39 >= 0.80 -> EXTRACTED).
+  3. CONTENT-SUMMARY.json chapter cheatSheetEntries=0 across ALL 3 subjects because all 7 cheatsheets omit top-level chapterId (topicId is on groups) and generate-content-reports.mjs:589 only aggregates cs.chapterId.
+  4. Non-positional option IDs exist: it3120-q-ck242k5-016 ([opt-a,opt-c,opt-b,opt-d]), 7 IT3180 true_false ([opt-false,opt-true]), 2 IT3190 items with 7 options (opt-a..opt-g).
+  5. SharedContext uses `body` + `sourceRefs[]` (read-only script quirk: audit_content_quality.mjs:534,536 checks ctx.passage/ctx.sourceRef; update_coverage_ledger.py:212 checks ctx.sourceRef).
+  6. update_coverage_ledger.py reads .work/ocr/summary.json and .work/parsed/parse-summary.json relative to worktree root — copy those two read-only summaries from main repo before running ledger update in Wave B5/B7.
+  7. grading.ts tracks answerContractVersion — bump (+1 -> 2) on answer/status/type/option changes during Wave B5 integration.
+
+Note: Untracked public/figures/it3180/v11-sv-*.png observed in git status belong to active parallel worker se-verifier (untouched). No git add/commit executed.
+Blockers: None. Entering swarm_wait for reviewed/approved batches.
+
+[2026-12-09T09:40Z] integrator — Prep for Wave B5 Complete (#16)
+----------------------------------------------------------------
+- Copied read-only summaries from main repo:
+  - .work/ocr/summary.json (13,236 bytes)
+  - .work/parsed/parse-summary.json (8,891 bytes)
+- Created executable .work/swarm-b/scripts/integrate_swarm_b.py (review-gated, dry-run default, idempotent rebuild from .work/swarm-b/baseline-packs/, enforces 0 unapproved promotions/answer-flips/new-VERIFIED + blocking verdict veto, cross-dedup incl. se-extractor-a vs se-extractor-b with exam order remapping & reciprocal originalExamRefs backlinks, theory-updates merge, answerContractVersion +1 on answer/status/type/option mutations, contentVersion -> 1.1.0, manifest recount, draft/final report emission).
+- Verification:
+  - integrate_swarm_b.py --dry-run --staging-dir .work/swarm-b/staged-packs --write-reports -> EXIT 0 (delta +0, 0 changed shards, 5 draft reports generated in .work/swarm-b/draft-reports/)
+  - node scripts/validate-content.mjs --packs-dir .work/swarm-b/staged-packs -> EXIT 0 (PASS, 0 err / 0 warn); removed temporary staged-packs dir
+  - /opt/anaconda3/bin/python3 scripts/update_coverage_ledger.py --dry-run -> EXIT 0 (exact match: 141 files / 132 actionable, full=85.6%, touched=95.5%, ocrWorkPages=74/218/62=354)
+  - In-memory unit tests (review gate, merge_question_patch + answerContractVersion bump + competingAnswers cleanup + CONFLICTING key veto, cross-dedup + append_unique_refs idempotency, apply_theory_subject) -> ALL PASSED
+  - git diff --stat public/packs/ -> empty (untouched).
+- Per #16: waiting silently for reviewer-approved handoffs (no unnecessary coordinator ping).
+
+[2026-12-09T09:45Z] integrator — Staged approved ml-extractor (#30)
+------------------------------------------------------------------
+- Review gate PASS: .work/swarm-b/reviews/review-ml-extractor.json (overallStatus=APPROVED).
+- Staged to .work/swarm-b/staged-packs (holding live public/packs/it3190/ write until ml-verifier is also approved so active workers see an invariant baseline).
+- Delta: IT3190 140 -> 141 Q (+1 PROVISIONAL it3190-q-gk261-011), +3 sourceRefs on 3 baseline Qs, 20 materialDispositions.
+- validate-content.mjs --packs-dir .work/swarm-b/staged-packs -> EXIT 0 (PASS, 0 errors, 0 warnings).
+- CONTENT-PROGRESS.json updated (ml-extractor reviewStatus=APPROVED, in integrationQueue).
+
+[2026-12-09T09:47Z] integrator — Staged approved se-extractor-a (#34)
+--------------------------------------------------------------------
+- Review gate PASS: .work/swarm-b/reviews/review-se-extractor-a.json (overallStatus=APPROVED, 7/7 new VERIFIED explicitly approved).
+- Staged delta (cumulative: ml-extractor + se-extractor-a):
+  - IT3190: 141 Q (125V/11P/4C/1U), exams 0/5/0
+  - IT3180: 731 Q (690V/12P/6C/23U), +8 new (7V/1P), +65 sourceRefs / +2 originalExamRefs across 60 Qs, it3180-exam-20221-mock -> 26/26 COMPLETE (exams 14/3/0)
+  - Total: 1185 -> 1194 Q (+9), 939 -> 946 VERIFIED (+7), 25C/13P/2E exams.
+- validate-content.mjs --packs-dir .work/swarm-b/staged-packs -> EXIT 0 (PASS, 0 err, 0 warn).
+- Holding live public/packs/ write to keep baseline stable for active authors until subject batches finish.
+
+[2026-12-09T09:51Z] integrator — Staged approved ml-verifier (#38); IT3190 Qs 100% reviewed
+------------------------------------------------------------------------------------------
+- Review gate PASS: .work/swarm-b/reviews/review-ml-verifier.json (overallStatus=APPROVED).
+- Verified ck211-039 merge order: both ml-verifier slide ref (it3190-mat-004 p.7) AND ml-extractor ref addition (it3190-mat-017 p.32) preserved (6 sourceRefs total, contentVersion=1.1.0, answerContractVersion=1).
+- Verified ck211-010 transition: CONFLICTING->VERIFIED, ['opt-a','opt-d','opt-e'], answerContractVersion=2, competingAnswers dropped cleanly.
+- Cumulative staged (.work/swarm-b/staged-packs, 3/12 batches: ml-verifier, ml-extractor, se-extractor-a):
+  - IT3190: 141 Q (135V/3P/2C/1U), 0/5/0 exams, 10 answerContractVersion bumps
+  - IT3180: 731 Q (690V/12P/6C/23U), 14/3/0 exams
+  - IT3120: 322 Q (131V/136P/11C/44U), 11/5/2 exams
+  - TOTAL: 1185 -> 1194 Q (+9), 939 -> 956 VERIFIED (+17), 25C/13P/2E exams.
+- validate-content.mjs --packs-dir .work/swarm-b/staged-packs -> EXIT 0 (PASS, 0 err, 0 warn).
+- CONTENT-PROGRESS.json updated. Holding live public/packs/ write until remaining subject/review batches clear so baseline stays invariant for active reviewers/authors.
+
+[2026-12-09T09:53Z] integrator — Staged approved theory-editor (#42) — 4/12 batches staged
+------------------------------------------------------------------------------------------
+- Updated integrate_swarm_b.py to accept ADD_ENTRY/ADD_GROUP/CREATE and REMOVE_ENTRY/DELETE_ENTRY in cheatsheetUpdates.
+- Review gate PASS: .work/swarm-b/reviews/review-theory-editor.json (overallStatus=APPROVED).
+  (sad-verifier-a properly held at PARTIAL_CHUNK1_APPROVED until chunk-2 clears.)
+- Theory merge stats: it3190 (8 les, 8 cs upd, 4 fc upd, +5 fc), it3180 (13 les, 5 cs upd, 21 fc upd, +3 fc), it3120 (8 les, +2 cs add, +4 fc).
+- Cumulative staged (4/12: ml-verifier, ml-extractor, se-extractor-a, theory-editor):
+  - IT3190 (100% of subject batches approved!): 141 Q (135V/3P/2C/1U), 0/5/0 exams, 14 les, 77 fc, 2/63 cs
+  - IT3180: 731 Q (690V/12P/6C/23U), 14/3/0 exams, 16 les, 84 fc, 3/39 cs
+  - IT3120: 322 Q (131V/136P/11C/44U), 11/5/2 exams, 14 les, 84 fc, 2/29 cs
+  - TOTAL: 1185->1194 Q (+9), 939->956 V (+17), 246->238 non-VER (-8), 233->245 fc (+12), 129->131 cs entries (+2), nonVerifiedSelfChecks=0.
+- validate-content.mjs --packs-dir .work/swarm-b/staged-packs -> EXIT 0 (PASS, 0 err, 0 warn).
+
+[2026-12-09T09:54Z] integrator — Staged approved se-verifier (#44) — 5/12 batches staged
+---------------------------------------------------------------------------------------
+- Review gate PASS: .work/swarm-b/reviews/review-se-verifier.json (overallStatus=APPROVED).
+- se-verifier stats: 53 updated, 11 answerChanged, 23 answerContractVersion bumps (11 P->V, 4 U->V, 3 C->V, 1 U->C, 2 U->P, 3 C->C, 16 U->U, 2 V->C [m67-017, lms-185], 11 V->V).
+- Cumulative staged (.work/swarm-b/staged-packs, 5/12):
+  - IT3190: 141 Q (135V [95.7%] / 3P / 2C / 1U), 0/5/0 exams, 14 les, 77 fc, 2/63 cs
+  - IT3180: 731 Q (706V [96.6%] / 3P / 6C / 16U), 14/3/0 exams, 16 les, 84 fc, 3/39 cs
+  - IT3120: 322 Q (131V [40.7%] / 136P / 11C / 44U), 11/5/2 exams, 14 les, 84 fc, 2/29 cs
+  - TOTAL: 1185->1194 Q (+9), 939->972 V (+33), 246->222 non-VER (-24), nonVerifiedSelfChecks=0.
+- validate-content.mjs --packs-dir .work/swarm-b/staged-packs -> EXIT 0 (PASS, 0 err, 0 warn).
+
+[2026-12-09T09:56Z] integrator — Staged approved sad-verifier-a (#46) — 6/12 batches staged (50%)
+---------------------------------------------------------------------------------------------------
+- Review gate PASS: .work/swarm-b/reviews/review-sad-verifier-a.json (overallStatus=APPROVED).
+- sad-verifier-a stats: 96 updated, 37 answerChanged, 93 answerContractVersion bumps (73 P->V, 16 U->V, 4 C->V, 1 P->P, 1 C->C, 1 U->U).
+- Cumulative staged (.work/swarm-b/staged-packs, 6/12: ml-verifier, ml-extractor, se-verifier, se-extractor-a, sad-verifier-a, theory-editor):
+  - IT3190 (100% approved): 141 Q (135V [95.7%] / 3P / 2C / 1U), 0/5/0 exams, 14 les, 77 fc, 2/63 cs
+  - IT3180: 731 Q (706V [96.6%] / 3P / 6C / 16U), 14/3/0 exams, 16 les, 84 fc, 3/39 cs
+  - IT3120: 322 Q (224V [69.6%] / 63P / 7C / 28U), 11/5/2 exams, 14 les, 84 fc, 2/29 cs
+  - TOTAL: 1185->1194 Q (+9), 939->1065 V (+126, 89.2%), 246->129 non-VER (-117), 25C/13P/2E exams, 245 fc (+12), 131 cs entries (+2), nonVerifiedSelfChecks=0.
+- validate-content.mjs --packs-dir .work/swarm-b/staged-packs -> EXIT 0 (PASS, 0 err, 0 warn).
+- Newly exposed jaccard=1.0 exact-dup baseline pairs after text/timer/figure cleanup (8/8 VERIFIED <-> VERIFIED, keysMatch=True):
+  - it3180 (3): lms-198==lms-206, lms-203==lms-204, lms-249==f71-023
+  - it3120 (5): ck222a-002==ck222b-013, ck222a-006==ck222b-009, ck222a-008==ck222b-010, ck222a-012==ck222b-014, ck222b-007==ck211-001
+  - Checked with @coordinator before collapsing published baseline IDs in Wave B5.
+- Remaining 6/12 batches: se-extractor-b, se-m75-1, se-m75-2 (AWAITING_REVIEW), se-m75-3, sad-verifier-b (chunk-2 in progress), sad-extractor.
+
+[2026-12-09T09:58Z] integrator — Option (B) alias map implemented (#49) + se-m75-2 approved (#51, 7/12)
+------------------------------------------------------------------------------------------------------
+- Implemented coordinator #49 Option (B) in integrate_swarm_b.py: keep ALL 1,185 published v1.0.0 IDs intact; auto-emit DUPLICATE-ALIAS-MAP.json + duplicateAliasOf in QUESTION-VERIFICATION-LEDGER.json; added cross-extractor new-question figure byte SHA-256 overlap detector; registered optional bonus polish patches (sad-verifier-a-polish, se-verifier-polish) with same-owner layering.
+- Verified audit_content_quality.mjs exit code: exits 0 when ERROR=0 (WARN only fails with --fail-on-warn).
+- Dry-run with 7/12 approved (+se-m75-2: +66 Qs = 54V/12P): 1185->1260 Q (+75), 939->1119 V (+180), DUPLICATE-ALIAS-MAP = 16 total (8 auditWarn, 0 newFigOverlaps). Waiting for se-m75-1/se-m75-3, se-extractor-b, sad-verifier-b, sad-extractor approvals.
+
+[2026-12-09T10:02Z] integrator — Staged se-verifier-polish + se-m75-1/2/3 (9/12 core + 1/2 polish)
+-------------------------------------------------------------------------------------------------
+- se-verifier-polish (#61): 4 updated (lms-197/200/201/172, 0 key/status changes); verified disjoint layering on lms-172 ($X \lor (Y \land Y)$ in both options & optionExplanations.opt-d).
+- se-m75-1/2/3 atomic group cleared review gate: 66 (61V/5P) + 66 (54V/12P) + 65 (55V/10P) = 197 new IT3180 mat-075 MCQs (170V/27P), +1 COMPLETE exam it3180-exam-20252-review197, 0 cross-dedups, 0 auto-backlinks needed.
+- Cumulative staged (10/14 batches): 1185->1391 Q (+206), 939->1235 V (+296), 26C/13P/2E exams.
+- validate-content.mjs --packs-dir .work/swarm-b/staged-packs -> EXIT 0 (PASS, 0 err, 0 warn).
+- it3180 auditWarn dup pairs auto-recorded in DUPLICATE-ALIAS-MAP.json (6/6 keyParity=True): lms-197==202, 198==206, 199==200, 201==205, 203==204, 249==f71-023.
+
+[2026-12-09T10:05Z] integrator — Staged se-extractor-b (#67); IT3190 & IT3180 & Theory 100% APPROVED (11/14)
+------------------------------------------------------------------------------------------------------------
+- Review gate PASS: .work/swarm-b/reviews/review-se-extractor-b.json (75 new Qs: 67V/8P, +51 sourceRefs / +17 originalExamRefs across 42 Qs, +1 exam it3180-exam-20211-final [20/20 PARTIAL], 3 materialDispositions).
+- Cross-dedup m68v11 (8) vs m72v11 (21): 0 pairs with token Jaccard >= 0.35; 0 distinct-src figure SHA-256 overlaps.
+- Cumulative staged (11/14 = 10/12 core + 1/2 polish):
+  - IT3190 (100%): 141 Q (135V [95.7%] / 3P / 2C / 1U), 0/5/0 exams, 14 les, 77 fc, 2/63 cs
+  - IT3180 (100%): 1003 Q (943V [94.0%] / 38P / 6C / 16U), 15/4/0 exams, 16 les, 84 fc, 3/39 cs
+  - IT3120 (partial): 322 Q (224V [69.6%] / 63P / 7C / 28U), 11/5/2 exams, 14 les, 84 fc, 2/29 cs
+  - TOTAL: 1185->1466 Q (+281), 939->1302 V (+363, 88.8%), 26C/14P/2E exams, nonVerifiedSelfChecks=0.
+- validate-content.mjs --packs-dir .work/swarm-b/staged-packs -> EXIT 0 (PASS, 0 err, 0 warn).
+- Added sad-verifier-b #65 semantic alias pairs & Quiz 0701 fallback pairs to DUPLICATE-ALIAS-MAP.json generator; narrowed newQuestionFigureOverlapCandidates to distinct src paths.
+- Remaining 3/14 (all IT3120): sad-verifier-b (final review), sad-extractor (R2 fix + dual review), sad-verifier-a-polish (R2 fix).
+
+[2026-12-09T10:12Z] integrator — Wave B5→B7 Integration, Validation, Commit & Review ZIP
+-----------------------------------------------------------------------------------------
+- All 14/14 batches (12/12 core + 2/2 bonus polish) & 17/17 independent review files passed strict review gate (0 unapproved promotions/answer-flips/new-VERIFIED).
+- Verified SHA-256 of post-R2 patches:
+  - sad-extractor/source-extraction.json: abd416b80d18...
+  - sad-verifier-b/question-updates.json: ab125a8e55b0...
+  - sad-verifier-a/baseline-explanations-polish.json: 24939232d927...
+- Applied integrate_swarm_b.py --apply --write-reports --reports-dir docs/swarm-b --update-progress --fail-on-blocked -> EXIT 0 (17 changed pack shards, 0 cross-dedup drops, 220 answerContractVersion bumps, 409 baseline Qs modified, 1185/1185 baseline IDs preserved per Option B #49).
+- Final metrics:
+  - Total Q: 1185 -> 1607 (+422: 360V/58P/4C/0U; IT3190 +1, IT3180 +280, IT3120 +141)
+  - VERIFIED: 939 (79.2%) -> 1507 (93.8%, +568; +211 baseline promoted, -3 baseline downgraded [m67-017, lms-185 -> C; ck242k5-008 -> U], +360 new)
+  - Remaining non-VER: 246 -> 100 (67P / 14C / 19U; 100% C/U have correctOptionIds=[])
+  - Answer changes (baseline): 105 (IT3190 2, IT3180 11, IT3120 92)
+  - Exams: 40 (24C/14P/2E) -> 42 (29C/11P/2E; +it3180-exam-20211-final, +it3180-exam-20252-review197; 3 IT3120 + 1 IT3180 upgraded PARTIAL->COMPLETE)
+  - Lessons/Self-checks: 44/118 (100% VERIFIED; 29 lessons modified, 2 swaps kept: it3180-les-04 m67-017->m76-014, it3120-les-07 ck242k4-008->ck232-013)
+  - Flashcards: 233 -> 245 (+12, 25 updated); Cheat sheets: 7/129 -> 7/131 (+2, 13 updated)
+  - Source coverage (132 actionable / 141 total): 85.6% full / 95.5% touched (6 NOT_YET, 13 PARTIAL) -> 93.9% full / 100.0% touched (0 NOT_YET, 8 PARTIAL; 1856->3069 Q links; 354->384 OCR pages)
+  - New figures: 40 PNGs v11-* (1 it3190, 31 it3180, 8 it3120; disk 460 -> 500, 26.7 MiB)
+  - DUPLICATE-ALIAS-MAP.json: 25 total pairs (16 exact auditWarn jaccard=1.0, 16/16 baseline V<->V, keyParity=True)
+- Added verify_gk261_011_supervised_discretization to scripts/verify_math_it3190_v11.py after first run exited 1 on ml-extractor's newly added scriptVerified item it3190-q-gk261-011.
+- Added tests/unit/swarm-b-content-regression.test.ts (8/8 checks passing).
+- Generated all 25 files under docs/swarm-b/ + 5 handover diff JSONs under .work/swarm-b/handover-diffs/.
+- Wave B7 verification results (all EXIT 0):
+  - node scripts/validate-content.mjs -> PASS (0 err, 0 warn, 0 broken refs, 0 contaminations)
+  - node scripts/audit_content_quality.mjs -> PASS (exit 0; ERROR=0, WARN=16 intentional Option-B UNMERGED_DUPLICATE_QUESTION on baseline v1.0.0 IDs, INFO=3 UNUSED_FIGURES, PDFTEX_KERNING 2->0, KaTeX=5533 err=0)
+  - python3 scripts/verify_math_it3190.py --self-test -> PASS (13/13 formula suites)
+  - python3 scripts/verify_math_it3190_v11.py -> PASS (30/30 checks, all 27 scriptVerified covered; saved to docs/swarm-b/evidence/verify-math-it3190-v11.txt)
+  - npm run test -> PASS (7/7 files, 111/111 tests, 2.00s)
+  - npm run typecheck -> PASS (0 errors)
+  - npm run build -> PASS (built in 2.95s)
+  - PII/Secret scan across docs/swarm-b (24), scripts+test (2), logs/workers (32), reviews (17), handover-diffs (5) -> ALL CLEAN (0 hits)
+  - PUBLICATION-MANIFEST.json untouched (132 PENDING_OWNER_REVIEW, 8 HOLD_PRIVACY, 1 DUPLICATE_ALIAS, 0 APPROVED_PUBLIC)
+  - .work/ tracked files: 0; PDF/DOCX/ZIP tracked: 0.
+- Proceeding to local git commit on feature/content-completion and building /Users/huy/Desktop/Exam-Studio-v1.1-Content-Completion-Review.zip.

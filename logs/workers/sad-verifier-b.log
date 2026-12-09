@@ -1,0 +1,66 @@
+# Worker Log: sad-verifier-b (Exam Studio v1.1 Swarm B — IT3120 Partition B)
+- Date: 2026-12-09
+- Worktree: `/Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm` (branch `feature/content-completion`, base `498a842`)
+- Main repo (strictly read-only): `PTTKHT IT3120/` (`it3120-mat-001..038`), `.work/it3120/texts/`
+- Scope: 95 baseline non-`VERIFIED` IT3120 questions (`it3120-ch-05`: 54 [40P/13U/1C]; `it3120-ch-06`: 41 [22P/14U/5C]) + 1 baseline `VERIFIED` downgrade directed in board #27 (`it3120-q-ck242k5-008`, ref `reviewer-sad` #21) = 96 updates total.
+
+## Files Written (Exclusive Ownership)
+- `.work/swarm-b/patches/sad-verifier-b/chunk-1-ch05.json` — 54 updates (`350,807` bytes), regenerated after fixing `it3120-q-gk242-044` per `reviewer-sad` Round 1 (#43); remaining 53 approved entries byte-identical.
+- `.work/swarm-b/patches/sad-verifier-b/chunk-2-ch06.json` — 41 updates (`281,704` bytes).
+- `.work/swarm-b/patches/sad-verifier-b/question-updates.json` — 96 merged updates (`639,522` bytes; `chunk-1` + `chunk-2` + `it3120-q-ck242k5-008`).
+- `public/figures/it3120/v11-vb-*` — none created (`newFigures: []`); all referenced existing figures visually inspected clean, zero baked-in marks, zero PII, all paths verified on disk.
+- `logs/workers/sad-verifier-b.log` — this log.
+
+## Summary of Status Transitions
+- **Chunk 1 (`it3120-ch-05`, 54 Qs — `40P / 13U / 1C` -> `51V / 3P / 0C / 0U`, `answerChanged=27`):**
+  - `PROVISIONAL -> VERIFIED`: 39
+  - `UNVERIFIED -> VERIFIED`: 11
+  - `CONFLICTING -> VERIFIED`: 1 (`it3120-q-ck221c-006` -> `['opt-d']`)
+  - `UNVERIFIED -> PROVISIONAL`: 2 (`it3120-q-to242b-004` `['opt-c']`, `it3120-q-tt241-012` `['opt-d']`)
+  - `PROVISIONAL -> PROVISIONAL`: 1 (`it3120-q-gk242-026` `['opt-a']`)
+  - Round-1 fix (#43): `it3120-q-gk242-044` (kept `VERIFIED` `['opt-b']`) — corrected swapped role labels on bottom edge of `Instructor` in `it3120-fig-m29-p16-01.png` (`Class 0..* -> 1 instructor`, `Course 0..* -> 1 tutor`, `Question 0..* -> 1 author`; horizontal `Test 0..* -> 1 author`; kept `TestAssessment 0..* -> 1 author Student`).
+  - Baseline `PROVISIONAL` answer changes (13): `ck222a-007` (`b->c`), `ck222b-016` (`a->b`), `ck221l-011` (`a->c`), `ck221l-012` (`c->d`), `ck221c-004` (`c->b`), `ck221c-007` (`a->c`), `tt242-005` (`d->b`), `tt242-007` (`a->c`), `tt221-012` (`a->c`), `tt221-014` (`a->c`), `gk242-017` (`b->c`, split re-index same text), `gk242-022` (`d->f`, split 6 opts), `gk242-044` (`d->b`).
+  - Multi-select upgrades (`single_choice -> multiple_choice`): `ck222a-014`, `ck222a-015`, `ck222b-012`.
+- **Chunk 2 (`it3120-ch-06`, 41 Qs — `22P / 14U / 5C` -> `39V / 1P / 1C / 0U`, `answerChanged=27`):**
+  - `PROVISIONAL -> VERIFIED`: 21
+  - `UNVERIFIED -> VERIFIED`: 14
+  - `CONFLICTING -> VERIFIED`: 4 (`ck222a-003` -> `['opt-b']`, `ck222a-009` -> `['opt-b']`, `ck221l-018` -> `['opt-c']`, `ck221c-009` -> `['opt-c']`)
+  - `PROVISIONAL -> PROVISIONAL`: 1 (`it3120-q-gk242-028` `['opt-c']` — loose wording + duplicate negative meta-options)
+  - `CONFLICTING -> CONFLICTING`: 1 (`it3120-q-ck221l-020` `[]` — `TimKiem` Functional vs Logical cohesion; conflicting student keys without HUST slide rubric/official key)
+  - Baseline `PROVISIONAL` reversals (9): `ck221l-014` (`c->b`), `ck221l-015` (`d->b`), `ck221c-008` (`c->a`), `ck221c-011` (`d->b`), `tt242-008` (`[b,c]->[c,d]`), `tt242-011` (`b->d`), `tt221-016` (`b->c`), `tt221-017` (`b->d`), `gk242-031` (`e->a`).
+  - Multi-select upgrades (`single_choice -> multiple_choice`): `to242b-002` (`[opt-a, opt-c]`, typo `đùng->đúng`), `to242b-005` (`[opt-b, opt-d]`).
+  - Recovery/cleanup: `ck211-002` full stem from `it3120-mat-020` p.24 Q20 + reused clean `it3120-fig-m23-p02-02.png`; `ck211-004` OCR cleanup from `mat-020` p.31 Q26; `gk242-029` split into 8 options `opt-a..opt-h` per `mat-029` p.11 D3-Q27.
+  - All 31 `LECTURER_SLIDE_PROOF` entries in `chunk-2-ch06.json` set `answerProvenance.primarySource.evidenceType = "SLIDE"`.
+- **Bonus Baseline Downgrade (#27 / #21):**
+  - `it3120-q-ck242k5-008` (`it3120-ch-05`, `it3120-mat-026` p.41 Q8): `VERIFIED -> UNVERIFIED`, `correctOptionIds: []`, `basis: "NO_KEY_AVAILABLE"`, `hierarchyTier: "INSUFFICIENT"`. Independently verified 0 embedded images in Q8 region (`y=31..259pt`, 14.7pt stem-to-option gap; all 5 images on p.41 belong to Q9 at `y=397..557pt`) and no alternate copy across all 38 files in `PTTKHT IT3120/`. Not in `lessons.json` `selfCheckQuestionIds`.
+- **Merged Total (96 Qs, `answerChanged=55`):** `90V / 4P / 1C / 1U` (Queue 95: `90V / 4P / 1C / 0U`).
+  - Provenance basis counts: `LECTURER_SLIDE_PROOF: 77`, `TEXTBOOK_OR_MATH_PROOF: 8`, `EMBEDDED_LMS_KEY: 3`, `OFFICIAL_KEY: 2`, `INDEPENDENT_SOLVE: 2`, `COMMUNITY_OR_STUDENT_KEY: 2`, `CONFLICTING_SOURCES: 1`, `NO_KEY_AVAILABLE: 1`.
+
+## Verification Evidence
+1. `/opt/anaconda3/bin/python3 .work/swarm-b/scripts/check_patch.py .work/swarm-b/patches/sad-verifier-b/chunk-1-ch05.json --strict`
+   - `[PASS] ... ERROR=0 WARN=0 INFO=0 | entries=54, UPDATE=54, katexTested=7`
+2. `/opt/anaconda3/bin/python3 .work/swarm-b/scripts/check_patch.py .work/swarm-b/patches/sad-verifier-b/chunk-2-ch06.json --strict`
+   - `[PASS] ... ERROR=0 WARN=0 INFO=0 | entries=41, UPDATE=41, katexTested=2`
+3. `/opt/anaconda3/bin/python3 .work/swarm-b/scripts/check_patch.py .work/swarm-b/patches/sad-verifier-b/question-updates.json --check-queue .work/swarm-b/queues/non-verified-it3120-b.json --strict`
+   - `[PASS] ... ERROR=0 WARN=0 INFO=0 | entries=96, UPDATE=96, katexTested=9`
+4. Integrity & hygiene script (Python 3.12.4):
+   - Round-1 diff on `chunk-1-ch05.json`: `['it3120-q-gk242-044']` (53/54 unchanged).
+   - `gk242-044` inverted role regex check: PASS (0 bad hits).
+   - `chapterId` mutations: 0; `answerContractVersion` fields: 0; missing figure paths: 0.
+   - Unique `explanation.correctReasoning`: 96 / 96.
+   - Pure Unicode NFC: `True`.
+   - PII & LMS token scan (emails, 8-digit student IDs, VN phone numbers, LMS attempt query params): 0 hits.
+5. `git status --short`: 0 tracked files modified; no writes outside exclusive paths.
+
+## Optional Wave B5 Duplicate Alias Notes (Per Coordinator #49 Option B — Keep All Published v1.0.0 IDs)
+- `ck222a-007 == ck222b-018`
+- `ck222a-010 == ck222b-016`
+- `ck222a-014 == ck222b-012`
+- `ck222a-004 == ck222b-017`
+- `ck222a-003 == ck211-002`
+- `to242b-002 ≈ to242a-015`
+- `to242b-003 == to242a-007`
+- `to242b-004 == tt241-012`
+
+## Blockers
+- None. Awaiting `@reviewer-sad` final verification of `gk242-044` fix, `chunk-2-ch06.json`, `it3120-q-ck242k5-008`, and merged `question-updates.json`.

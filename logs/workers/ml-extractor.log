@@ -1,0 +1,32 @@
+[ml-extractor] Exam Studio v1.1 Swarm B — Wave B1 (IT3190 Source Completion & Exam Audit)
+Timestamp: 2026-12-09T10:00:00Z
+Branch: feature/content-completion (baseline 498a842)
+Worktree: /Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm
+Main repo (strictly read-only): /Users/huy/Documents/Web ôn thi/Exam Web (untouched)
+
+Files created (exclusive write paths only):
+- .work/swarm-b/patches/ml-extractor/source-extraction.json (79,029 bytes)
+- .work/swarm-b/patches/ml-extractor/exam-audit.md (22,738 bytes)
+- logs/workers/ml-extractor.log (this file)
+- public/figures/it3190/v11-ext-*: none created (all 10 genuine exam diagrams/tables already exist in public/figures/it3190/)
+
+Heavy OCR jobs launched: 0 (reused cached Vision OCR in main repo .work/ocr/it3190-mat-015..018.json & .work/it3190/ plus targeted PyMuPDF renders in scratch dir).
+
+Key audit results (20/20 materials, 573/573 pages: 12p syllabus + 458p slides + 87p final exams + 16p midterm):
+- Dispositions: 14 FULLY_PROCESSED (mat-002..014 slides + mat-020 midterm post-merge), 5 PARTIAL_WITH_SOURCE_LIMITATION (mat-015..019 final exams), 1 NOT_APPLICABLE_FINAL (mat-001 syllabus).
+- Recommended ledger statuses: 14 EXTRACTED, 5 PARTIALLY_EXTRACTED (flags mat-019 baseline EXTRACTED artifact from expectedCandidateQuestions=39 when p.1 index has 40 slots), 1 ADMIN_OR_SYLLABUS.
+- mat-015 (CK 20211, 7p): 44/44 embedded Q images = Q2–Q45; p.1 visually begins at Q2 (y=72pt); 72 non-page image xrefs (<=13,140 B) are ink-annot color+SMask bitmaps. Q1 genuinely absent -> PARTIAL (44/45).
+- mat-016 (CK 20212, 13p): 47 page images = 39 Qs (Q1–Q29, Q31–Q40) + 8 student-pasted slide/table study notes (visually verified). Orphan Stamp xref 421 (835x638 PNG, p.10) visually verified as student explanation note on soft-margin SVM parameter C pasted beside Q28. p.10 jumps directly from Q29 to Q31. Q30 genuinely absent -> PARTIAL (39/40).
+- mat-017 (CK 20221, 40p): 40 single-image pages (0 orphans, 0 unreadable) mapped 1-to-1 across 3 Moodle attempt clusters (A: 9p, B: 8p, C: 23p): 7 exact MD5 duplicate pairs ([12,13], [14,15], [23,24], [26,27], [29,30], [33,34], [36,37]) -> 33 byte-unique images, minus 4 cross-attempt duplicates (p.19->p.12, p.29->p.2, p.32->p.21, p.35->p.6) -> 29 unique Qs (all 29 linked in exam-20221). Added 3 missing cross-attempt sourceRefs (p.19, p.29, p.32), lifting coveredPdfPageCount 30/40 -> 33/40 (100% of byte-unique images). Visually verified all 10 low-OCR-conf (<0.85) pages + p.11 tight crop + p.19 + all 17 full-frame header strips (0 PII). -> PARTIAL (29/45).
+- mat-018 (CK 20222 IT3191E EN, 14p): vector-outlined Chrome print (0 orphans); 42 images = 40 Open edX Submit buttons + 2 content JPEGs (p.8 k-NN 8-row table, p.14 T1..T6 xref 195). p.14/14 visually clips box after T1, raw JPEG xref 195 holds all 6 rows T1..T6 (already in it3190-ctx-tx6-apriori). Content-stream glyph ty histogram has 0 vectors between ty=150 and footer ty=1000. 0 matches for T1..T6 table in L12 or mat-015..020. Q45 (#352277 / it3190-q-ck222-045) is genuinely unrecoverable (@ml-verifier 15-Q queue NOT affected). -> PARTIAL (44 full + 1 truncated / 45).
+- mat-019 (CK 20242, 13p, HOLD_PRIVACY): FULL_TEXT, p.1 nav has 40 slots; p.1–13 have exactly 39 'point(s) possible' blocks (38x1pt + Q4 #4d49c0 3pt = 41pt) and 38 'Answer submitted.' banners. INFINITE_RECT clip check = 0 extra chars. p.13 terminates mid-Submit-button of Q39 (#f03cfa) at y=896.2..909.5pt. Q40 genuinely absent -> PARTIAL (39/40).
+- mat-020 (GK 20261 Midterm, 16p — p.16 footer only, HOLD_PRIVACY): 2 page images (p.11 confusion matrix already cropped; p.15 Microsoft 365 logo). 39/40 linked baseline (20 canonical final-exam + 15 ORIGINAL_OTHER_SOURCE + 4 ADAPTED_SOURCE). Recovered the 1 unextracted item: Câu 11 (p.4, supervised discretization fill-in, ch-02, final-exam scope) adapted as it3190-q-gk261-011 (sourceType=ADAPTED_SOURCE, verificationStatus=PROVISIONAL, originalExamRefs=[] — no standalone midterm exam mode created). Math verified: 10 distinct sorted pairs, 4 class-change boundary midpoints (1.665 [IG 0.1080], 1.730 [IG 0.1245], 1.745 [IG 0.0290], 1.785 [IG 0.3958]) -> 5 maximal pure contiguous intervals (matching ungraded form input '5'); kept PROVISIONAL due to no official key & omitted stopping criterion (binary IG split=2; Fayyad-Irani MDLP thresh 0.5704>0.3958 -> no split). No Apriori/T1..T6 counterpart in mat-020.
+- mat-001..014 (syllabus + 13 lecture slides, 470p): 14/14 PDF page counts match, 0 quiz/MCQ/exercise bank hits, 0 A./B./C. option slides, 0 emails.
+
+Verification commands & results:
+- /opt/anaconda3/bin/python3 .../scratch/build_ml_extraction.py -> exit 0 (all internal mat-017 & Q11 math assertions passed)
+- /opt/anaconda3/bin/python3 .work/swarm-b/scripts/check_patch.py .work/swarm-b/patches/ml-extractor/source-extraction.json --strict -> [PASS] ERROR=0 WARN=0 INFO=0 | materialDispositions=20, newQuestions=1 (PROVISIONAL=1), refAdditions=3, examUpdates=0, katexTested=98
+- Secondary PII regex sweep (email, MSSV, VN phone, Studocu ID, downloaded_by, LMS token/courseware hash, annotation author handle, greeting first name) on both source-extraction.json and exam-audit.md -> CLEAN
+- Math arithmetic typo fixed in exam-audit.md (468p->458p slides, 480->470 syllabus+slides; 12+458+87+16=573 verified).
+
+Blockers: None. Ready for @reviewer-ml-se independent review.

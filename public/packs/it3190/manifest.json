@@ -6,8 +6,8 @@
   "nameEn": "Machine Learning & Data Mining",
   "shortName": "ML & DM",
   "description": "Gói ôn thi cuối kỳ môn IT3190 (HUST SoICT), gồm 12 chương (L0–L12), 14 bài giảng trọng tâm, 5 đề thi cuối kỳ gốc đã khử trùng đa học kỳ (20211–20242, gồm IT3191E 20222), ngân hàng bổ trợ GK 20261 và câu luyện tập có chủ đích.",
-  "packVersion": "1.0.0",
-  "updatedAt": "2026-12-09T05:05:00+07:00",
+  "packVersion": "1.1.0",
+  "updatedAt": "2026-12-09T10:09:01Z",
   "examDate": null,
   "defaultMockBlueprint": {
     "questionCount": 40,
@@ -31,23 +31,23 @@
     "chapters": 12,
     "topics": 24,
     "lessons": 14,
-    "questions": 140,
+    "questions": 141,
     "questionsByVerification": {
-      "VERIFIED": 125,
-      "PROVISIONAL": 10,
-      "CONFLICTING": 4,
+      "VERIFIED": 135,
+      "PROVISIONAL": 3,
+      "CONFLICTING": 2,
       "UNVERIFIED": 1
     },
     "questionsBySourceType": {
       "ORIGINAL_FINAL_EXAM": 103,
       "ORIGINAL_QUIZ": 0,
       "ORIGINAL_OTHER_SOURCE": 15,
-      "ADAPTED_SOURCE": 4,
+      "ADAPTED_SOURCE": 5,
       "GENERATED_PRACTICE": 18
     },
     "exams": 5,
     "cheatsheets": 2,
-    "flashcards": 72,
+    "flashcards": 77,
     "materials": 20,
     "contexts": 3
   },
