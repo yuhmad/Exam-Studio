@@ -1,0 +1,34 @@
+{
+  // Dedicated Cloudflare Workers + D1 PREVIEW configuration for Exam Studio v1.2.0 Cloud Sync.
+  // Isolated completely from production Worker `exam-studio` (`wrangler.jsonc`).
+  // Never store secrets, OAuth credentials, or account IDs in this file.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "exam-studio-sync-preview",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "exam-studio-sync-preview-db",
+      "database_id": "9f838e39-e361-4998-be92-dbe06b1febbe",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APP_ENV": "preview",
+    "SESSION_TTL_DAYS": "14",
+    "SESSION_IDLE_DAYS": "7",
+    "TOMBSTONE_RETENTION_DAYS": "180"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

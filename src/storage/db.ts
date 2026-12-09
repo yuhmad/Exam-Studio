@@ -17,22 +17,76 @@ import type {
   SubjectId,
   ThemePreference,
 } from '../core/types';
+import {
+  createOutboxMiddleware,
+  runWithSuppressedOutbox,
+  setRegisteredOutboxListener,
+  type OutboxMutationListener,
+} from './outboxMiddleware';
+import {
+  getAccountDbNameFromNamespace,
+  getAccountNamespace,
+  getDeviceShort8,
+  hashUserIdPrefix,
+  writeStoredNamespaceHint,
+} from './syncDevice';
+import type {
+  MigrationJournalEntry,
+  PracticeAttemptRecord,
+  StorageNamespace,
+  SyncConflictEntry,
+  SyncEntityMetaEntry,
+  SyncMetaEntry,
+  SyncOutboxEntry,
+  SyncTombstoneEntry,
+} from './syncTypes';
 
 /**
- * Exam Studio v1.0.0 — Local IndexedDB Persistence (Dexie 4)
+ * Exam Studio v1.2.0 — Local IndexedDB Persistence (Dexie 4, Namespaced v2)
  *
  * Design guarantees:
+ * - Guest mode uses `exam_studio_v1` with outbox middleware disabled (100% passthrough).
+ * - Signed-in accounts isolate data in `exam_studio_acct_<sha256_24(userId)>` with atomic
+ *   DBCore outbox capture across the 13 synced entities.
+ * - `version(2)` is strictly additive over verbatim `version(1)` (zero bulk rewrite).
  * - Every subject-scoped table indexes `subjectId` for strict isolation across
  *   `it3190`, `it3180`, and `it3120`.
  * - Single-subject reset (`resetSubjectData`) never touches other subjects.
- * - `customPdfs` stores binary Blobs locally ONLY (`localOnly: true`); never uploaded.
+ * - `customPdfs` stores binary Blobs locally ONLY (`localOnly: true`); never synced.
  * - Mock exam attempts enforce monotonic `revision` optimistic concurrency (`REG-012`).
  */
 
 export const DB_NAME = 'exam_studio_v1' as const;
-export const DB_SCHEMA_VERSION = 1 as const;
+export const DB_SCHEMA_VERSION = 2 as const;
+export const GUEST_NAMESPACE = 'guest' as const;
 export const THEME_STORAGE_KEY = 'exam-studio-theme' as const;
 export const LOW_QUOTA_WARNING_THRESHOLD = 0.85;
+
+const UNWRAP_DB_SYM = Symbol('examStudioUnwrapDb');
+
+const V1_STORES = {
+  appSettings: 'id',
+  questionProgress: 'id, subjectId, [subjectId+questionId], questionId, lastAttemptAt, updatedAt',
+  questionDrafts: 'id, subjectId, [subjectId+questionId], questionId, updatedAt',
+  practiceSessions: 'sessionId, subjectId, updatedAt, startedAt',
+  examAttempts: 'attemptId, subjectId, [subjectId+status], examId, status, startedAt, updatedAt',
+  mistakes:
+    'id, subjectId, [subjectId+reviewStatus], [subjectId+chapterId], questionId, reviewStatus, lastWrongAt, updatedAt',
+  bookmarks: 'id, subjectId, [subjectId+chapterId], questionId, createdAt, updatedAt',
+  lessonProgress: 'id, subjectId, [subjectId+lessonId], lessonId, completedAt, updatedAt',
+  flashcardProgress:
+    'id, subjectId, [subjectId+nextDueAt], [subjectId+chapterId], flashcardId, nextDueAt, updatedAt',
+  roadmapPlans: 'id, subjectId, updatedAt',
+  readingProgress: 'id, subjectId, [subjectId+materialId], materialId, isCustomPdf, updatedAt',
+  issueReports: 'reportId, subjectId, [subjectId+status], questionId, status, createdAt, updatedAt',
+  customPdfs: 'pdfId, subjectId, sha256, fileName, importedAt, updatedAt',
+} as const;
+
+export interface ExamStudioDatabaseOptions {
+  enableSyncOutbox?: boolean;
+  getDeviceShort?: () => string;
+  onOutboxMutated?: OutboxMutationListener;
+}
 
 export function makeScopedId(subjectId: SubjectId, entityId: string): string {
   return `${subjectId}:${entityId}`;
@@ -76,30 +130,208 @@ export class ExamStudioDatabase extends Dexie {
   issueReports!: Table<IssueReportRecord, string>;
   customPdfs!: Table<CustomPdfRecord, string>;
 
-  constructor(dbName: string = DB_NAME) {
-    super(dbName);
+  // Additive v2 stores
+  practiceAttempts!: Table<PracticeAttemptRecord, string>;
+  _syncOutbox!: Table<SyncOutboxEntry, string>;
+  _syncMeta!: Table<SyncMetaEntry, string>;
+  _syncEntityMeta!: Table<SyncEntityMetaEntry, string>;
+  _syncTombstones!: Table<SyncTombstoneEntry, string>;
+  _syncConflicts!: Table<SyncConflictEntry, string>;
+  _migrationJournal!: Table<MigrationJournalEntry, string>;
 
-    this.version(DB_SCHEMA_VERSION).stores({
-      appSettings: 'id',
-      questionProgress: 'id, subjectId, [subjectId+questionId], questionId, lastAttemptAt, updatedAt',
-      questionDrafts: 'id, subjectId, [subjectId+questionId], questionId, updatedAt',
-      practiceSessions: 'sessionId, subjectId, updatedAt, startedAt',
-      examAttempts: 'attemptId, subjectId, [subjectId+status], examId, status, startedAt, updatedAt',
-      mistakes:
-        'id, subjectId, [subjectId+reviewStatus], [subjectId+chapterId], questionId, reviewStatus, lastWrongAt, updatedAt',
-      bookmarks: 'id, subjectId, [subjectId+chapterId], questionId, createdAt, updatedAt',
-      lessonProgress: 'id, subjectId, [subjectId+lessonId], lessonId, completedAt, updatedAt',
-      flashcardProgress:
-        'id, subjectId, [subjectId+nextDueAt], [subjectId+chapterId], flashcardId, nextDueAt, updatedAt',
-      roadmapPlans: 'id, subjectId, updatedAt',
-      readingProgress: 'id, subjectId, [subjectId+materialId], materialId, isCustomPdf, updatedAt',
-      issueReports: 'reportId, subjectId, [subjectId+status], questionId, status, createdAt, updatedAt',
-      customPdfs: 'pdfId, subjectId, sha256, fileName, importedAt, updatedAt',
+  readonly syncOutboxEnabled: boolean;
+
+  constructor(dbName: string = DB_NAME, options: ExamStudioDatabaseOptions = {}) {
+    super(dbName);
+    this.syncOutboxEnabled = options.enableSyncOutbox === true;
+
+    // Preserve v1.1.0 schema definition verbatim (13 stores & indexes untouched).
+    this.version(1).stores({ ...V1_STORES });
+
+    // Strictly additive v1.2.0 schema upgrade (zero bulk rewrite on open).
+    this.version(2).stores({
+      ...V1_STORES,
+      practiceAttempts: 'attemptEventId, subjectId, [subjectId+questionId], questionId, attemptedAt',
+      _syncOutbox:
+        'outboxId, &[entityType+entityKey], entityType, subjectId, hlc, priority, createdAt, nextRetryAt',
+      _syncMeta: 'key',
+      _syncEntityMeta: 'id, &[entityType+entityKey], entityType',
+      _syncTombstones: 'id, &[entityType+entityKey], entityType, subjectId, hlc, deletedAt',
+      _syncConflicts: 'conflictId, [entityType+entityKey], entityType, subjectId, status, createdAt',
+      _migrationJournal: 'id, userIdHash, state, updatedAt',
     });
+
+    if (options.onOutboxMutated) {
+      setRegisteredOutboxListener(this, options.onOutboxMutated);
+    }
+
+    if (this.syncOutboxEnabled) {
+      this.use(
+        createOutboxMiddleware({
+          database: this,
+          getDeviceShort: options.getDeviceShort ?? getDeviceShort8,
+        }),
+      );
+    }
   }
 }
 
-export const db = new ExamStudioDatabase();
+function unwrapDatabase(database: ExamStudioDatabase): ExamStudioDatabase {
+  const maybeWrapped = database as unknown as Record<symbol, ExamStudioDatabase | undefined>;
+  return maybeWrapped[UNWRAP_DB_SYM] ?? database;
+}
+
+let guestDbInstance: ExamStudioDatabase | null = null;
+const accountDbInstances = new Map<StorageNamespace, ExamStudioDatabase>();
+let activeNamespace: StorageNamespace = GUEST_NAMESPACE;
+
+export function getGuestDatabase(): ExamStudioDatabase {
+  if (!guestDbInstance) {
+    guestDbInstance = new ExamStudioDatabase(DB_NAME, { enableSyncOutbox: false });
+  }
+  return guestDbInstance;
+}
+
+let activeDbInstance: ExamStudioDatabase = getGuestDatabase();
+
+export function getActiveDatabase(): ExamStudioDatabase {
+  return activeDbInstance;
+}
+
+export function getActiveNamespace(): StorageNamespace {
+  return activeNamespace;
+}
+
+export function setOutboxMutationListener(
+  database: ExamStudioDatabase,
+  listener: ((info: { priority: number }) => void) | null,
+): void {
+  setRegisteredOutboxListener(unwrapDatabase(database), listener);
+}
+
+export async function runWithoutSyncOutbox<T>(
+  database: ExamStudioDatabase,
+  fn: () => Promise<T>,
+): Promise<T> {
+  return runWithSuppressedOutbox(unwrapDatabase(database), fn);
+}
+
+export async function openAccountDatabase(
+  userId: string,
+  onOutboxMutated?: (info: { priority: number }) => void,
+): Promise<{ namespace: StorageNamespace; userIdHash: string; database: ExamStudioDatabase }> {
+  const userIdHash = await hashUserIdPrefix(userId);
+  const namespace = await getAccountNamespace(userId);
+  const dbName = getAccountDbNameFromNamespace(namespace);
+
+  let database = accountDbInstances.get(namespace);
+  if (!database) {
+    database = new ExamStudioDatabase(dbName, {
+      enableSyncOutbox: true,
+      getDeviceShort: getDeviceShort8,
+      onOutboxMutated,
+    });
+    accountDbInstances.set(namespace, database);
+  } else if (onOutboxMutated !== undefined) {
+    setRegisteredOutboxListener(database, onOutboxMutated);
+  }
+
+  if (!database.isOpen()) {
+    await database.open();
+  }
+  return { namespace, userIdHash, database };
+}
+
+export async function switchToAccountDatabase(
+  userId: string,
+  onOutboxMutated?: (info: { priority: number }) => void,
+): Promise<{ namespace: StorageNamespace; userIdHash: string; database: ExamStudioDatabase }> {
+  const prevNamespace = activeNamespace;
+  const prevDb = activeDbInstance;
+  const opened = await openAccountDatabase(userId, onOutboxMutated);
+
+  if (prevNamespace !== GUEST_NAMESPACE && prevNamespace !== opened.namespace) {
+    setRegisteredOutboxListener(prevDb, null);
+    prevDb.close();
+    accountDbInstances.delete(prevNamespace);
+  }
+
+  activeNamespace = opened.namespace;
+  activeDbInstance = opened.database;
+  writeStoredNamespaceHint(opened.namespace);
+  return opened;
+}
+
+export async function switchToGuestDatabase(): Promise<ExamStudioDatabase> {
+  const prevNamespace = activeNamespace;
+  const prevDb = activeDbInstance;
+  const guestDb = getGuestDatabase();
+
+  activeNamespace = GUEST_NAMESPACE;
+  activeDbInstance = guestDb;
+  writeStoredNamespaceHint(GUEST_NAMESPACE);
+
+  if (prevNamespace !== GUEST_NAMESPACE) {
+    setRegisteredOutboxListener(prevDb, null);
+    prevDb.close();
+    accountDbInstances.delete(prevNamespace);
+  }
+
+  return guestDb;
+}
+
+export async function deleteAccountDatabaseByUserId(userId: string): Promise<void> {
+  const namespace = await getAccountNamespace(userId);
+  const dbName = getAccountDbNameFromNamespace(namespace);
+
+  if (activeNamespace === namespace) {
+    activeNamespace = GUEST_NAMESPACE;
+    activeDbInstance = getGuestDatabase();
+    writeStoredNamespaceHint(GUEST_NAMESPACE);
+  }
+
+  const cached = accountDbInstances.get(namespace);
+  if (cached) {
+    setRegisteredOutboxListener(cached, null);
+    cached.close();
+    accountDbInstances.delete(namespace);
+  }
+
+  await Dexie.delete(dbName);
+}
+
+/**
+ * Transparent Proxy delegating all table references and method calls to whichever
+ * namespaced `ExamStudioDatabase` (`guest` or `acct:<hash24>`) is currently active.
+ */
+export const db: ExamStudioDatabase = new Proxy(activeDbInstance, {
+  get(_target, prop) {
+    if (prop === UNWRAP_DB_SYM) {
+      return activeDbInstance;
+    }
+    const value: unknown = Reflect.get(activeDbInstance, prop, activeDbInstance);
+    if (typeof value === 'function') {
+      return (value as (...args: unknown[]) => unknown).bind(activeDbInstance);
+    }
+    return value;
+  },
+  set(_target, prop, value) {
+    return Reflect.set(activeDbInstance, prop, value, activeDbInstance);
+  },
+  has(_target, prop) {
+    if (prop === UNWRAP_DB_SYM) return true;
+    return Reflect.has(activeDbInstance, prop);
+  },
+  ownKeys() {
+    return Reflect.ownKeys(activeDbInstance);
+  },
+  getOwnPropertyDescriptor(_target, prop) {
+    return Reflect.getOwnPropertyDescriptor(activeDbInstance, prop);
+  },
+  getPrototypeOf() {
+    return Reflect.getPrototypeOf(activeDbInstance);
+  },
+});
 
 /**
  * Thrown when a concurrent tab mutates or closes an exam attempt first (`REG-012`).
@@ -156,7 +388,8 @@ export function toCustomPdfMetadata(record: CustomPdfRecord): CustomPdfMetadata 
 export async function getAppSettings(
   database: ExamStudioDatabase = db,
 ): Promise<AppSettingsRecord> {
-  const existing = await database.appSettings.get('singleton');
+  const target = unwrapDatabase(database);
+  const existing = await target.appSettings.get('singleton');
   if (existing) return existing;
   return createDefaultAppSettings();
 }
@@ -165,7 +398,8 @@ export async function updateAppSettings(
   patch: Partial<Omit<AppSettingsRecord, 'id'>>,
   database: ExamStudioDatabase = db,
 ): Promise<AppSettingsRecord> {
-  const current = await getAppSettings(database);
+  const target = unwrapDatabase(database);
+  const current = await getAppSettings(target);
   const next: AppSettingsRecord = {
     ...current,
     ...patch,
@@ -176,7 +410,7 @@ export async function updateAppSettings(
       : current.dailyMinutes,
     updatedAt: patch.updatedAt ?? Date.now(),
   };
-  await database.appSettings.put(next);
+  await target.appSettings.put(next);
   if (patch.theme !== undefined) {
     syncThemeToLocalStorage(next.theme);
   }
@@ -193,8 +427,9 @@ export async function saveExamAttemptAtomic(
   newMistakes: MistakeRecord[] = [],
   database: ExamStudioDatabase = db,
 ): Promise<ExamAttemptRecord> {
-  return database.transaction('rw', database.examAttempts, database.mistakes, async () => {
-    const stored = await database.examAttempts.get(attempt.attemptId);
+  const target = unwrapDatabase(database);
+  return target.transaction('rw', target.examAttempts, target.mistakes, async () => {
+    const stored = await target.examAttempts.get(attempt.attemptId);
     const storedRevision = stored ? stored.revision : null;
 
     if (
@@ -211,9 +446,9 @@ export async function saveExamAttemptAtomic(
     let attemptToSave = attempt;
     if (attempt.status !== 'in_progress' && !attempt.mistakesSynced && newMistakes.length > 0) {
       for (const incoming of newMistakes) {
-        const existing = await database.mistakes.get(incoming.id);
+        const existing = await target.mistakes.get(incoming.id);
         if (!existing) {
-          await database.mistakes.put(incoming);
+          await target.mistakes.put(incoming);
           continue;
         }
         const seenKeys = new Set(existing.history.map((h) => h.attemptKey));
@@ -222,10 +457,14 @@ export async function saveExamAttemptAtomic(
           continue;
         }
         const mergedHistory = [...freshEntries, ...existing.history]
-          .sort((a, b) => b.timestamp - a.timestamp)
+          .sort(
+            (a, b) =>
+              b.timestamp - a.timestamp ||
+              (a.attemptKey < b.attemptKey ? -1 : a.attemptKey > b.attemptKey ? 1 : 0),
+          )
           .slice(0, 30);
         const latestWrongAt = Math.max(existing.lastWrongAt, incoming.lastWrongAt);
-        await database.mistakes.put({
+        await target.mistakes.put({
           ...existing,
           wrongCount: existing.wrongCount + freshEntries.length,
           lastWrongAt: latestWrongAt,
@@ -241,7 +480,7 @@ export async function saveExamAttemptAtomic(
       attemptToSave = { ...attempt, mistakesSynced: true };
     }
 
-    await database.examAttempts.put(attemptToSave);
+    await target.examAttempts.put(attemptToSave);
     return attemptToSave;
   });
 }
@@ -251,8 +490,9 @@ export function observeClosedExamAttempts(
   onChange: (attempts: ExamAttemptRecord[]) => void,
   database: ExamStudioDatabase = db,
 ): () => void {
+  const target = unwrapDatabase(database);
   const subscription = liveQuery(() =>
-    database.examAttempts
+    target.examAttempts
       .where('subjectId')
       .equals(subjectId)
       .filter((a) => a.status === 'submitted' || a.status === 'expired')
@@ -270,12 +510,13 @@ export async function saveCustomPdf(
   record: Omit<CustomPdfRecord, 'localOnly'>,
   database: ExamStudioDatabase = db,
 ): Promise<CustomPdfRecord> {
+  const target = unwrapDatabase(database);
   const safeRecord: CustomPdfRecord = {
     ...record,
     localOnly: true,
     sizeBytes: record.sizeBytes || record.blob.size,
   };
-  await database.customPdfs.put(safeRecord);
+  await target.customPdfs.put(safeRecord);
   return safeRecord;
 }
 
@@ -283,11 +524,12 @@ export async function deleteCustomPdf(
   pdfId: string,
   database: ExamStudioDatabase = db,
 ): Promise<void> {
-  await database.transaction('rw', database.customPdfs, database.readingProgress, async () => {
-    const existing = await database.customPdfs.get(pdfId);
-    await database.customPdfs.delete(pdfId);
+  const target = unwrapDatabase(database);
+  await target.transaction('rw', target.customPdfs, target.readingProgress, async () => {
+    const existing = await target.customPdfs.get(pdfId);
+    await target.customPdfs.delete(pdfId);
     if (existing) {
-      await database.readingProgress.delete(makeScopedId(existing.subjectId, pdfId));
+      await target.readingProgress.delete(makeScopedId(existing.subjectId, pdfId));
     }
   });
 }
@@ -296,9 +538,10 @@ export async function getCustomPdfUsage(
   subjectId?: SubjectId,
   database: ExamStudioDatabase = db,
 ): Promise<{ count: number; totalBytes: number }> {
+  const target = unwrapDatabase(database);
   const rows = subjectId
-    ? await database.customPdfs.where('subjectId').equals(subjectId).toArray()
-    : await database.customPdfs.toArray();
+    ? await target.customPdfs.where('subjectId').equals(subjectId).toArray()
+    : await target.customPdfs.toArray();
   let totalBytes = 0;
   for (const row of rows) {
     totalBytes += row.sizeBytes;
@@ -315,58 +558,63 @@ export interface ResetSubjectResult {
 /**
  * Deletes ALL local learning data for a single subject (`subjectId`) inside one
  * atomic transaction without modifying any other subject's data.
+ * For account databases, the DBCore middleware records delete tombstones and bumps
+ * only `subjectId`'s `appSettings` field clocks inside the same transaction.
  */
 export async function resetSubjectData(
   subjectId: SubjectId,
   options: { includeCustomPdfs?: boolean; database?: ExamStudioDatabase } = {},
 ): Promise<ResetSubjectResult> {
-  const database = options.database ?? db;
+  const target = unwrapDatabase(options.database ?? db);
   const includeCustomPdfs = options.includeCustomPdfs ?? false;
 
   const tables = [
-    database.appSettings,
-    database.questionProgress,
-    database.questionDrafts,
-    database.practiceSessions,
-    database.examAttempts,
-    database.mistakes,
-    database.bookmarks,
-    database.lessonProgress,
-    database.flashcardProgress,
-    database.roadmapPlans,
-    database.readingProgress,
-    database.issueReports,
-    database.customPdfs,
+    target.appSettings,
+    target.questionProgress,
+    target.practiceAttempts,
+    target.questionDrafts,
+    target.practiceSessions,
+    target.examAttempts,
+    target.mistakes,
+    target.bookmarks,
+    target.lessonProgress,
+    target.flashcardProgress,
+    target.roadmapPlans,
+    target.readingProgress,
+    target.issueReports,
+    target.customPdfs,
   ];
 
-  return database.transaction('rw', tables, async () => {
+  return target.transaction('rw', tables, async () => {
     const counts = await Promise.all([
-      database.questionProgress.where('subjectId').equals(subjectId).delete(),
-      database.questionDrafts.where('subjectId').equals(subjectId).delete(),
-      database.practiceSessions.where('subjectId').equals(subjectId).delete(),
-      database.examAttempts.where('subjectId').equals(subjectId).delete(),
-      database.mistakes.where('subjectId').equals(subjectId).delete(),
-      database.bookmarks.where('subjectId').equals(subjectId).delete(),
-      database.lessonProgress.where('subjectId').equals(subjectId).delete(),
-      database.flashcardProgress.where('subjectId').equals(subjectId).delete(),
-      database.roadmapPlans.where('subjectId').equals(subjectId).delete(),
+      target.questionProgress.where('subjectId').equals(subjectId).delete(),
+      target.questionDrafts.where('subjectId').equals(subjectId).delete(),
+      target.practiceSessions.where('subjectId').equals(subjectId).delete(),
+      target.examAttempts.where('subjectId').equals(subjectId).delete(),
+      target.mistakes.where('subjectId').equals(subjectId).delete(),
+      target.bookmarks.where('subjectId').equals(subjectId).delete(),
+      target.lessonProgress.where('subjectId').equals(subjectId).delete(),
+      target.flashcardProgress.where('subjectId').equals(subjectId).delete(),
+      target.roadmapPlans.where('subjectId').equals(subjectId).delete(),
       includeCustomPdfs
-        ? database.readingProgress.where('subjectId').equals(subjectId).delete()
-        : database.readingProgress
+        ? target.readingProgress.where('subjectId').equals(subjectId).delete()
+        : target.readingProgress
             .where('subjectId')
             .equals(subjectId)
             .filter((r) => !r.isCustomPdf)
             .delete(),
-      database.issueReports.where('subjectId').equals(subjectId).delete(),
+      target.issueReports.where('subjectId').equals(subjectId).delete(),
     ]);
 
+    await target.practiceAttempts.where('subjectId').equals(subjectId).delete();
+
     const customPdfsDeleted = includeCustomPdfs
-      ? await database.customPdfs.where('subjectId').equals(subjectId).delete()
+      ? await target.customPdfs.where('subjectId').equals(subjectId).delete()
       : 0;
 
-    const settings = await database.appSettings.get('singleton');
+    const settings = await target.appSettings.get('singleton');
     if (settings) {
-      await database.appSettings.put({
+      await target.appSettings.put({
         ...settings,
         examDates: { ...settings.examDates, [subjectId]: null },
         dailyMinutes: { ...settings.dailyMinutes, [subjectId]: 60 },
@@ -381,47 +629,50 @@ export async function resetSubjectData(
 }
 
 /**
- * Wipes every table in Exam Studio's local IndexedDB database atomically.
+ * Wipes every learning table in Exam Studio's local IndexedDB database atomically.
+ * Preserves device identity (`exam-studio:device-id`) and active namespace hint keys.
  */
 export async function resetAllData(
   options: { includeCustomPdfs?: boolean; database?: ExamStudioDatabase } = {},
 ): Promise<void> {
-  const database = options.database ?? db;
+  const target = unwrapDatabase(options.database ?? db);
   const includeCustomPdfs = options.includeCustomPdfs ?? true;
 
   const tables = [
-    database.appSettings,
-    database.questionProgress,
-    database.questionDrafts,
-    database.practiceSessions,
-    database.examAttempts,
-    database.mistakes,
-    database.bookmarks,
-    database.lessonProgress,
-    database.flashcardProgress,
-    database.roadmapPlans,
-    database.readingProgress,
-    database.issueReports,
-    database.customPdfs,
+    target.appSettings,
+    target.questionProgress,
+    target.practiceAttempts,
+    target.questionDrafts,
+    target.practiceSessions,
+    target.examAttempts,
+    target.mistakes,
+    target.bookmarks,
+    target.lessonProgress,
+    target.flashcardProgress,
+    target.roadmapPlans,
+    target.readingProgress,
+    target.issueReports,
+    target.customPdfs,
   ];
 
-  await database.transaction('rw', tables, async () => {
+  await target.transaction('rw', tables, async () => {
     await Promise.all([
-      database.appSettings.clear(),
-      database.questionProgress.clear(),
-      database.questionDrafts.clear(),
-      database.practiceSessions.clear(),
-      database.examAttempts.clear(),
-      database.mistakes.clear(),
-      database.bookmarks.clear(),
-      database.lessonProgress.clear(),
-      database.flashcardProgress.clear(),
-      database.roadmapPlans.clear(),
-      database.issueReports.clear(),
+      target.appSettings.clear(),
+      target.questionProgress.clear(),
+      target.practiceAttempts.clear(),
+      target.questionDrafts.clear(),
+      target.practiceSessions.clear(),
+      target.examAttempts.clear(),
+      target.mistakes.clear(),
+      target.bookmarks.clear(),
+      target.lessonProgress.clear(),
+      target.flashcardProgress.clear(),
+      target.roadmapPlans.clear(),
+      target.issueReports.clear(),
       includeCustomPdfs
-        ? database.readingProgress.clear()
-        : database.readingProgress.filter((r) => !r.isCustomPdf).delete(),
-      ...(includeCustomPdfs ? [database.customPdfs.clear()] : []),
+        ? target.readingProgress.clear()
+        : target.readingProgress.filter((r) => !r.isCustomPdf).delete(),
+      ...(includeCustomPdfs ? [target.customPdfs.clear()] : []),
     ]);
   });
 
@@ -438,35 +689,36 @@ export async function countTotalLearningRecords(
   subjectId?: SubjectId,
   database: ExamStudioDatabase = db,
 ): Promise<number> {
+  const target = unwrapDatabase(database);
   if (subjectId) {
     const counts = await Promise.all([
-      database.questionProgress.where('subjectId').equals(subjectId).count(),
-      database.questionDrafts.where('subjectId').equals(subjectId).count(),
-      database.practiceSessions.where('subjectId').equals(subjectId).count(),
-      database.examAttempts.where('subjectId').equals(subjectId).count(),
-      database.mistakes.where('subjectId').equals(subjectId).count(),
-      database.bookmarks.where('subjectId').equals(subjectId).count(),
-      database.lessonProgress.where('subjectId').equals(subjectId).count(),
-      database.flashcardProgress.where('subjectId').equals(subjectId).count(),
-      database.roadmapPlans.where('subjectId').equals(subjectId).count(),
-      database.readingProgress.where('subjectId').equals(subjectId).count(),
-      database.issueReports.where('subjectId').equals(subjectId).count(),
+      target.questionProgress.where('subjectId').equals(subjectId).count(),
+      target.questionDrafts.where('subjectId').equals(subjectId).count(),
+      target.practiceSessions.where('subjectId').equals(subjectId).count(),
+      target.examAttempts.where('subjectId').equals(subjectId).count(),
+      target.mistakes.where('subjectId').equals(subjectId).count(),
+      target.bookmarks.where('subjectId').equals(subjectId).count(),
+      target.lessonProgress.where('subjectId').equals(subjectId).count(),
+      target.flashcardProgress.where('subjectId').equals(subjectId).count(),
+      target.roadmapPlans.where('subjectId').equals(subjectId).count(),
+      target.readingProgress.where('subjectId').equals(subjectId).count(),
+      target.issueReports.where('subjectId').equals(subjectId).count(),
     ]);
     return counts.reduce((sum, n) => sum + n, 0);
   }
 
   const counts = await Promise.all([
-    database.questionProgress.count(),
-    database.questionDrafts.count(),
-    database.practiceSessions.count(),
-    database.examAttempts.count(),
-    database.mistakes.count(),
-    database.bookmarks.count(),
-    database.lessonProgress.count(),
-    database.flashcardProgress.count(),
-    database.roadmapPlans.count(),
-    database.readingProgress.count(),
-    database.issueReports.count(),
+    target.questionProgress.count(),
+    target.questionDrafts.count(),
+    target.practiceSessions.count(),
+    target.examAttempts.count(),
+    target.mistakes.count(),
+    target.bookmarks.count(),
+    target.lessonProgress.count(),
+    target.flashcardProgress.count(),
+    target.roadmapPlans.count(),
+    target.readingProgress.count(),
+    target.issueReports.count(),
   ]);
   return counts.reduce((sum, n) => sum + n, 0);
 }
@@ -491,6 +743,7 @@ export interface StorageHealthReport {
 export async function checkStorageHealth(
   database: ExamStudioDatabase = db,
 ): Promise<StorageHealthReport> {
+  const target = unwrapDatabase(database);
   if (typeof indexedDB === 'undefined') {
     return {
       available: false,
@@ -501,14 +754,15 @@ export async function checkStorageHealth(
       persisted: null,
       customPdfCount: 0,
       customPdfBytes: 0,
-      warningMessage: 'Trình duyệt hiện không hỗ trợ hoặc đang chặn IndexedDB. Tiến độ sẽ không được lưu lâu dài.',
+      warningMessage:
+        'Trình duyệt hiện không hỗ trợ hoặc đang chặn IndexedDB. Tiến độ sẽ không được lưu lâu dài.',
       error: 'INDEXEDDB_UNAVAILABLE',
     };
   }
 
   try {
-    await database.open();
-    const pdfUsage = await getCustomPdfUsage(undefined, database);
+    await target.open();
+    const pdfUsage = await getCustomPdfUsage(undefined, target);
 
     let usageBytes: number | null = null;
     let quotaBytes: number | null = null;

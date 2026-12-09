@@ -1,0 +1,7 @@
+# Local Cloudflare Wrangler Worker secrets template (copy to .dev.vars — NEVER commit .dev.vars)
+# For preview/production deployment, use official `npx wrangler secret put <NAME> --config wrangler.preview.jsonc`.
+GOOGLE_CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-google-oauth-client-secret
+# Optional comma-separated lowercase email allowlist for preview environment sign-in restriction.
+# Leave unset to permit any Google account allowed by the Google OAuth consent screen (Testing mode test users).
+# PREVIEW_ALLOWED_EMAILS=student1@example.com,student2@example.com

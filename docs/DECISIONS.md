@@ -208,3 +208,44 @@ Tập hợp các quyết định kiến trúc nền tảng được chốt từ 
   - (-) Yêu cầu bundle Worker cực nhẹ (`worker/index.ts`, ~3 KiB uncompressed, không thêm dependency runtime).
 - **Revisit Trigger:** Nếu Cloudflare cung cấp cơ chế `exclude_patterns` native cho `single-page-application` đáp ứng tương đương header `nosniff`/`no-store` mà không cần entry Worker.
 
+---
+
+## ADR-014: Same-Origin Cloudflare Workers + D1 Free Tier cho Cloud Sync (v1.2.0)
+
+- **Status:** Accepted
+- **Date:** `2026-12-09`
+- **Decision:** Mở rộng `worker/index.ts` định tuyến `/api/*` tới Cloudflare D1 (binding `DB`, region `APAC`) trên cùng origin với Workers Static Assets (`not_found_handling: "none"`). Mọi static asset khớp trong `./dist` vẫn bypass Worker (`0` invocation, miễn phí). Không bổ sung KV, Durable Objects, Queues hay R2; môi trường preview cô lập qua `wrangler.preview.jsonc` (`exam-studio-sync-preview` + `exam-studio-sync-preview-db`). Chi tiết: `docs/v1.2/CLOUD-SYNC-ARCHITECTURE.md` và `docs/v1.2/FREE-TIER-COST-ANALYSIS.md`.
+
+---
+
+## ADR-015: Google OIDC (`oauth4webapi@3.8.9` + `jose@6.3.1`) & Opaque SHA-256 Cookie Sessions (v1.2.0)
+
+- **Status:** Accepted
+- **Date:** `2026-12-09`
+- **Decision:** Thay thế `arctic@3.7.0` (đã deprecated) bằng `oauth4webapi@3.8.9` (OpenID Certified) + `jose@6.3.1` (`RS256` pinned, JWKS remote cached) thực thi Authorization Code Flow + PKCE `S256`, ràng buộc `state` với cookie `HttpOnly` chống Login CSRF (`oauth_states` single-use `DELETE ... RETURNING`, TTL 10 phút), scope tối giản `openid email profile`, khóa định danh nội bộ UUID ánh xạ từ `(provider='google', provider_sub)` (không lưu Google access/refresh token), phiên opaque 32-byte lưu `SHA-256(token)` trong D1 `sessions.token_hash` qua cookie `__Host-es_session` (HTTPS) / `es_session` (localhost), TTL tuyệt đối 14 ngày / nhàn rỗi 7 ngày, xoay token tại 50% idle window. Fail-closed (`503 AUTH_NOT_CONFIGURED`) khi thiếu secrets.
+
+---
+
+## ADR-016: Per-Namespace IndexedDB Isolation, Transparent `db` Proxy & Dexie 4 DBCore Atomic Outbox (v1.2.0)
+
+- **Status:** Accepted
+- **Date:** `2026-12-09`
+- **Decision:** Giữ nguyên tên DB khách `exam_studio_v1` (nâng cấp additive Dexie `version(1) -> version(2)`, giữ nguyên 13 bảng v1.1.0, bổ sung `practiceAttempts`, `_syncOutbox`, `_syncMeta`, `_syncEntityMeta`, `_syncTombstones`, `_syncConflicts`, `_migrationJournal`). Mỗi tài khoản đã đăng nhập dùng IndexedDB tách biệt vật lý `exam_studio_acct_<sha256_24(userId)>`. Export `db` dưới dạng `Proxy` trỏ tới instance đang hoạt động kết hợp `<Routes key={storageNamespace}>` để re-bind sạch mọi `liveQuery`. Middleware Dexie 4 DBCore tự mở rộng `readwrite` transaction để ghi outbox/causality nguyên tử (dùng `WeakSet` bỏ qua ghi remote pull chống echo loop, lọc tuyệt đối `customPdfs`, `readingProgress.isCustomPdf === true`, `zoomPercent`, và các trường UI cục bộ trong `appSettings`).
+
+---
+
+## ADR-017: Server-Issued Monotonic Cursor (`current_rev`), HLC & 180-Day Tombstones (v1.2.0)
+
+- **Status:** Accepted
+- **Date:** `2026-12-09`
+- **Decision:** Incremental pull dựa trên `server_rev` đơn điệu do server cấp (`user_sync_state.current_rev`, `nextCursor` không nhảy quá `lastReturned.serverRev` khi có push đồng thời) kết hợp Hybrid Logical Clock (HLC 27 ký tự cố định neo theo `serverTimeMs`), idempotency ledger (`sync_idempotency`, dọn lười sau 7 ngày), tombstone giữ 180 ngày kèm nâng `min_valid_rev` trước khi purge (`HTTP 410 CURSOR_EXPIRED` kích hoạt forced merge-bootstrap không xóa dữ liệu local), và hợp nhất tất định theo từng loại bản ghi (đóng băng bất biến `exam_attempt` đã nộp; clone `--conflict-<deviceShort8>` khi nộp phân kỳ offline trên 2 thiết bị; không ghi đè im lặng `question_draft` đang có sửa cục bộ).
+
+---
+
+## ADR-018: Upgrade Dev Toolchain to `vitest@5.1.2` / `@vitest/ui@5.1.2` (Supersedes Deferred Clause of ADR-011)
+
+- **Status:** Accepted
+- **Date:** `2026-12-09`
+- **Decision:** Nâng cấp `vitest` và `@vitest/ui` từ `3.2.7` lên `5.1.2` (tương thích trực tiếp `vite@6.4.6` qua peerDep `^6.4.0 || ^7.0.0 || ^8.0.0`; thay `test.poolOptions.forks.maxForks` bằng top-level `maxWorkers: 2` trong `vitest.config.ts`). Loại bỏ hoàn toàn 4 advisory dev-only tồn đọng từ v1.1.0 (`GHSA-82fw-gwwq-j7x9`, `GHSA-qxg6-89mg-rqv8`, `GHSA-5gmw-xhrv-c9v3`, `GHSA-85c8-ppgw-ccpr`); `npm audit` và `npm audit --omit=dev` cùng đạt `0` lỗ hổng.
+
+

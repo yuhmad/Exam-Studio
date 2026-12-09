@@ -33,6 +33,7 @@ import {
   X,
 } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { AccountMenu } from '@/features/account';
 import { SUBJECT_REGISTRY, type SubjectId } from '@/core/types';
 import { isEditableTarget } from '@/core/utils/shortcuts';
 import { useApp } from './AppContext';
@@ -666,6 +667,12 @@ export function Layout({ children }: LayoutProps) {
             </nav>
 
             <div className="es-sidebar__footer">
+              <AccountMenu
+                variant="sidebar"
+                align="left"
+                placement="top"
+                onNavigate={handleGuardedNavigate}
+              />
               <ThemeToggle
                 value={theme}
                 onChange={(next) => {
@@ -745,6 +752,12 @@ export function Layout({ children }: LayoutProps) {
                   includeSystem={false}
                   size="sm"
                 />
+                <AccountMenu
+                  variant="icon"
+                  align="right"
+                  placement="bottom"
+                  onNavigate={handleGuardedNavigate}
+                />
               </nav>
             </div>
           </header>
@@ -817,16 +830,24 @@ export function Layout({ children }: LayoutProps) {
                   <span>Thoát</span>
                 </button>
               ) : (
-                <ThemeToggle
-                  value={theme}
-                  onChange={(next) => {
-                    void setTheme(next);
-                  }}
-                  mode="cycle"
-                  includeSystem={false}
-                  size="sm"
-                  className="es-topbar__theme-btn"
-                />
+                <>
+                  <AccountMenu
+                    variant="icon"
+                    align="right"
+                    placement="bottom"
+                    onNavigate={handleGuardedNavigate}
+                  />
+                  <ThemeToggle
+                    value={theme}
+                    onChange={(next) => {
+                      void setTheme(next);
+                    }}
+                    mode="cycle"
+                    includeSystem={false}
+                    size="sm"
+                    className="es-topbar__theme-btn"
+                  />
+                </>
               )}
             </div>
           </header>

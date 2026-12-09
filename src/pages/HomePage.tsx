@@ -12,6 +12,7 @@ import { useApp } from '@/app/AppContext';
 import { ExamStudioMonogram } from '@/app/Layout';
 import { SUBJECT_IDS, routes } from '@/app/routes';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { AccountMenu } from '@/features/account';
 import {
   SUBJECT_REGISTRY,
   type ExamAttemptRecord,
@@ -269,6 +270,12 @@ export function HomePage() {
               mode="cycle"
               includeSystem={false}
               size="sm"
+            />
+            <AccountMenu
+              variant="icon"
+              align="right"
+              placement="bottom"
+              onNavigate={handleNavigate}
             />
           </nav>
         </div>

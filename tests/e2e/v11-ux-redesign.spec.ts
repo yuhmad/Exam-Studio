@@ -118,8 +118,16 @@ async function measurePracticeFold(page: Page) {
     const sourceTriggerAboveFold = interactiveAboveFold.filter((el) =>
       el.hasAttribute('data-source-trigger'),
     );
+    const accountTriggerAboveFold = interactiveAboveFold.filter(
+      (el) => el.getAttribute('data-account-trigger') === 'true',
+    );
     const nonSourceInteractiveAboveFold = interactiveAboveFold.filter(
       (el) => !el.hasAttribute('data-source-trigger'),
+    );
+    const nonSourceNonAccountInteractiveAboveFold = interactiveAboveFold.filter(
+      (el) =>
+        !el.hasAttribute('data-source-trigger') &&
+        el.getAttribute('data-account-trigger') !== 'true',
     );
 
     const badgesAboveFold = Array.from(document.querySelectorAll('[class], [data-badge-kind]'))
@@ -137,7 +145,9 @@ async function measurePracticeFold(page: Page) {
       stickyOverlapsOption,
       interactiveAboveFoldCount: interactiveAboveFold.length,
       nonSourceInteractiveAboveFoldCount: nonSourceInteractiveAboveFold.length,
+      nonSourceNonAccountInteractiveAboveFoldCount: nonSourceNonAccountInteractiveAboveFold.length,
       sourceTriggerAboveFoldCount: sourceTriggerAboveFold.length,
+      accountTriggerAboveFoldCount: accountTriggerAboveFold.length,
       mainInteractiveAboveFoldCount: mainInteractiveAboveFold.length,
       sidebarInteractiveAboveFoldCount: sidebarInteractiveAboveFold.length,
       badgesAboveFoldCount: badgesAboveFold.length,
@@ -329,19 +339,24 @@ test.describe('Exam Studio v1.1 Learning-First UX Redesign Suite', () => {
         expect(fold.stickyOverlapsOption, `sticky overlap on ${vp.width}x${vp.height}`).toBe(false);
 
         if (vp.width === 1440) {
-          // AC-11 Option B (#16): preserve <=22 non-source controls strictly; permit +1 for compact [data-source-trigger].
+          // AC-11 Option B + v1.2.0 Account trigger: preserve <=22 baseline controls strictly;
+          // permit +1 for compact [data-source-trigger] and +1 for sidebar footer [data-account-trigger="true"].
           expect(
-            fold.nonSourceInteractiveAboveFoldCount,
-            `non-source interactive above fold <= 22 (sidebar=${fold.sidebarInteractiveAboveFoldCount}, main=${fold.mainInteractiveAboveFoldCount}, sourceTrigger=${fold.sourceTriggerAboveFoldCount})`,
+            fold.nonSourceNonAccountInteractiveAboveFoldCount,
+            `non-source non-account interactive above fold <= 22 (sidebar=${fold.sidebarInteractiveAboveFoldCount}, main=${fold.mainInteractiveAboveFoldCount}, sourceTrigger=${fold.sourceTriggerAboveFoldCount}, accountTrigger=${fold.accountTriggerAboveFoldCount})`,
           ).toBeLessThanOrEqual(22);
+          expect(
+            fold.accountTriggerAboveFoldCount,
+            'exactly 1 visible compact [data-account-trigger="true"] above fold in sidebar footer',
+          ).toBe(1);
           expect(
             fold.sourceTriggerAboveFoldCount,
             'at most 1 visible compact [data-source-trigger] above fold when closed',
           ).toBeLessThanOrEqual(1);
           expect(
             fold.interactiveAboveFoldCount,
-            `total interactive above fold <= 23 with source trigger (sidebar=${fold.sidebarInteractiveAboveFoldCount}, main=${fold.mainInteractiveAboveFoldCount}, sourceTrigger=${fold.sourceTriggerAboveFoldCount})`,
-          ).toBeLessThanOrEqual(23);
+            `total interactive above fold <= 24 with source + account triggers (sidebar=${fold.sidebarInteractiveAboveFoldCount}, main=${fold.mainInteractiveAboveFoldCount}, sourceTrigger=${fold.sourceTriggerAboveFoldCount}, accountTrigger=${fold.accountTriggerAboveFoldCount})`,
+          ).toBeLessThanOrEqual(24);
           expect(
             fold.badgesAboveFoldCount,
             'visible badges/pills above fold <= 4',

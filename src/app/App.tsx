@@ -10,6 +10,7 @@ import {
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import { ToastProvider } from '@/components/Toast';
+import { AccountSyncProvider, useAccountSync } from './AccountSyncContext';
 import { AppProvider } from './AppContext';
 import { Layout } from './Layout';
 import { parseSubjectId } from './routes';
@@ -144,9 +145,10 @@ function SubjectRouteGuard() {
 
 function AppRoutes() {
   const location = useLocation();
+  const { storageNamespace } = useAccountSync();
 
   return (
-    <Routes>
+    <Routes key={storageNamespace}>
       <Route element={<Layout />}>
         <Route
           index
@@ -222,7 +224,9 @@ export function App() {
       <BrowserRouter>
         <ToastProvider>
           <AppProvider>
-            <AppRoutes />
+            <AccountSyncProvider>
+              <AppRoutes />
+            </AccountSyncProvider>
           </AppProvider>
         </ToastProvider>
       </BrowserRouter>

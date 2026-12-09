@@ -15,6 +15,7 @@ build/
 .wrangler/
 .dev.vars
 .dev.vars.*
+!.dev.vars.example
 
 # Python virtual environments & caches
 .venv/
