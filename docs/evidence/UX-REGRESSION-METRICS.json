@@ -1,0 +1,212 @@
+{
+  "generatedAt": "2026-12-09T11:43:03.305Z",
+  "gitBaseHead": "05edfb4",
+  "baselineReference": "Exam-Studio-v1.1-UX-Redesign-Review/BEFORE-AFTER-METRICS.json (Swarm A 4f47293)",
+  "samplePracticeUrl": "/subject/it3190/practice?q=it3190-q-ck211-002",
+  "interactiveSelector": "a, button, input:not([type=\"hidden\"]), select, textarea, [role=\"button\"], [role=\"radio\"], [role=\"checkbox\"]",
+  "ac11Policy": "Option B (#16): preserve <=22 non-source controls strictly; permit +1 for PO-requested compact [data-source-trigger] (total <=23, main <=12).",
+  "home": {
+    "desktop1440": {
+      "sidebarHidden": true,
+      "sidebarVisibleCount": 0,
+      "cardsCount": 3,
+      "allCardsAboveFold": true,
+      "overflowPx": 0
+    },
+    "laptop1280AllCardsAboveFold": true
+  },
+  "sidebar1280": {
+    "primaryNavLinks": 6,
+    "maxBottomPx": 372.5,
+    "fitsAbove720": true
+  },
+  "practiceClosed": {
+    "desktop1440": {
+      "viewport": "1440x900",
+      "stemTopPx": 124,
+      "optionsCount": 4,
+      "stickyOverlapsOption": false,
+      "totalInteractiveAboveFold": 23,
+      "nonSourceInteractiveAboveFold": 22,
+      "sourceTriggerAboveFold": 1,
+      "sidebarInteractiveAboveFold": 11,
+      "mainInteractiveAboveFold": 12,
+      "badgesAboveFold": 0,
+      "overflowPx": 0
+    },
+    "laptop1280": {
+      "viewport": "1280x720",
+      "stemTopPx": 124,
+      "optionsCount": 4,
+      "stickyOverlapsOption": false,
+      "totalInteractiveAboveFold": 23,
+      "nonSourceInteractiveAboveFold": 22,
+      "sourceTriggerAboveFold": 1,
+      "sidebarInteractiveAboveFold": 11,
+      "mainInteractiveAboveFold": 12,
+      "badgesAboveFold": 0,
+      "overflowPx": 0
+    },
+    "mobile390": {
+      "viewport": "390x844",
+      "stemTopPx": 148,
+      "optionsCount": 4,
+      "stickyOverlapsOption": false,
+      "totalInteractiveAboveFold": 20,
+      "nonSourceInteractiveAboveFold": 19,
+      "sourceTriggerAboveFold": 1,
+      "sidebarInteractiveAboveFold": 0,
+      "mainInteractiveAboveFold": 12,
+      "badgesAboveFold": 0,
+      "overflowPx": 0
+    },
+    "mobile375": {
+      "viewport": "375x667",
+      "stemTopPx": 148,
+      "optionsCount": 4,
+      "stickyOverlapsOption": false,
+      "totalInteractiveAboveFold": 20,
+      "nonSourceInteractiveAboveFold": 19,
+      "sourceTriggerAboveFold": 1,
+      "sidebarInteractiveAboveFold": 0,
+      "mainInteractiveAboveFold": 12,
+      "badgesAboveFold": 0,
+      "overflowPx": 0
+    }
+  },
+  "sourceViewerOpen": {
+    "desktop1440": {
+      "mode": "open",
+      "mainWidthPx": 602,
+      "paneWidthPx": 556,
+      "overflowPx": 0
+    },
+    "laptop1280": {
+      "mode": "open",
+      "mainWidthPx": 519,
+      "paneWidthPx": 479,
+      "overflowPx": 0
+    },
+    "mobile390Overlay": {
+      "mode": "overlay",
+      "backButtons": 1,
+      "dataSourceCloseCount": 0,
+      "ariaCloseCount": 0,
+      "bodyScrollLocks": "1",
+      "overflowPx": 0
+    },
+    "splitToolbarBoundsPostP2": {
+      "desktop1440Default": { "mainWidthPx": 602, "paneWidthPx": 556, "paneRight": 1416, "closeCount": 1, "closeRight": 1407, "closeInside": true, "totalControls": 12, "hasFullscreen": true, "clippedCount": 0, "pageOverflowPx": 0 },
+      "desktop1440MinPdfPane": { "mainWidthPx": 778, "paneWidthPx": 380, "paneRight": 1416, "closeCount": 1, "closeRight": 1407, "closeInside": true, "totalControls": 12, "hasFullscreen": true, "clippedCount": 0, "pageOverflowPx": 0 },
+      "desktop1440WidePdfPane": { "mainWidthPx": 380, "paneWidthPx": 778, "paneRight": 1416, "closeCount": 1, "closeRight": 1407, "closeInside": true, "totalControls": 12, "hasFullscreen": true, "clippedCount": 0, "pageOverflowPx": 0 },
+      "laptop1280Default": { "mainWidthPx": 479, "paneWidthPx": 519, "paneRight": 1256, "closeCount": 1, "closeRight": 1247, "closeInside": true, "totalControls": 12, "hasFullscreen": true, "clippedCount": 0, "pageOverflowPx": 0 }
+    }
+  },
+  "themeToggleFromSystemLight": {
+    "initial": "light",
+    "click1": "dark",
+    "click2": "light",
+    "pass": true
+  },
+  "darkTokens": {
+    "bgCanvas": "#101211",
+    "bgSurface": "#1A1E1C",
+    "bgSubtle": "#242A26",
+    "bgElevated": "#282F2B"
+  },
+  "singleControlParity": {
+    "flashcardFlipButtons": 1,
+    "pdfViewer": {
+      "backButtons": 1,
+      "titleText": "L0: Giới thiệu và cấu trúc môn học",
+      "titleWidthPx": 347
+    },
+    "mockSubmitButtons": 1,
+    "mockActiveSourceTriggers": 0
+  },
+  "baselineDelta": {
+    "practiceStem1440Px": {
+      "swarmA": 124,
+      "v11": 124,
+      "target": "<= 150",
+      "pass": true
+    },
+    "practiceStem1280Px": {
+      "swarmA": 124,
+      "v11": 124,
+      "target": "<= 150",
+      "pass": true
+    },
+    "practiceStem390Px": {
+      "swarmA": 146,
+      "v11": 148,
+      "target": "<= 160",
+      "pass": true
+    },
+    "practiceStem375Px": {
+      "swarmA": 146,
+      "v11": 148,
+      "target": "<= 160",
+      "pass": true
+    },
+    "practiceNonSourceInteractive1440": {
+      "swarmA": 22,
+      "v11": 22,
+      "target": "<= 22",
+      "pass": true
+    },
+    "practiceTotalInteractive1440": {
+      "swarmA": 22,
+      "v11": 23,
+      "target": "<= 23 (Option B: +1 [data-source-trigger])",
+      "pass": true
+    },
+    "practiceBadges1440": {
+      "swarmA": 0,
+      "v11": 0,
+      "target": "<= 4",
+      "pass": true
+    },
+    "sidebarNavLinks": {
+      "swarmA": 6,
+      "v11": 6,
+      "target": "6",
+      "pass": true
+    },
+    "sidebarMaxBottom1280Px": {
+      "swarmA": 372.5,
+      "v11": 372.5,
+      "target": "<= 720",
+      "pass": true
+    }
+  },
+  "strictStaticHttpProbes": [
+    {
+      "path": "/local-materials/it3190-mat-001",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/materials/missing.pdf",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/packs/missing.json",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/figures/missing.png",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/subject/it3190/practice",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    }
+  ],
+  "runtimeErrorsCount": 0,
+  "runtimeErrors": []
+}

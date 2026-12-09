@@ -115,6 +115,12 @@ async function measurePracticeFold(page: Page) {
     const sidebarInteractiveAboveFold = interactiveAboveFold.filter((el) =>
       Boolean(el.closest('.es-sidebar')),
     );
+    const sourceTriggerAboveFold = interactiveAboveFold.filter((el) =>
+      el.hasAttribute('data-source-trigger'),
+    );
+    const nonSourceInteractiveAboveFold = interactiveAboveFold.filter(
+      (el) => !el.hasAttribute('data-source-trigger'),
+    );
 
     const badgesAboveFold = Array.from(document.querySelectorAll('[class], [data-badge-kind]'))
       .filter(isVisible)
@@ -130,6 +136,8 @@ async function measurePracticeFold(page: Page) {
       optionsCount: optionRects.length,
       stickyOverlapsOption,
       interactiveAboveFoldCount: interactiveAboveFold.length,
+      nonSourceInteractiveAboveFoldCount: nonSourceInteractiveAboveFold.length,
+      sourceTriggerAboveFoldCount: sourceTriggerAboveFold.length,
       mainInteractiveAboveFoldCount: mainInteractiveAboveFold.length,
       sidebarInteractiveAboveFoldCount: sidebarInteractiveAboveFold.length,
       badgesAboveFoldCount: badgesAboveFold.length,
@@ -321,10 +329,19 @@ test.describe('Exam Studio v1.1 Learning-First UX Redesign Suite', () => {
         expect(fold.stickyOverlapsOption, `sticky overlap on ${vp.width}x${vp.height}`).toBe(false);
 
         if (vp.width === 1440) {
+          // AC-11 Option B (#16): preserve <=22 non-source controls strictly; permit +1 for compact [data-source-trigger].
+          expect(
+            fold.nonSourceInteractiveAboveFoldCount,
+            `non-source interactive above fold <= 22 (sidebar=${fold.sidebarInteractiveAboveFoldCount}, main=${fold.mainInteractiveAboveFoldCount}, sourceTrigger=${fold.sourceTriggerAboveFoldCount})`,
+          ).toBeLessThanOrEqual(22);
+          expect(
+            fold.sourceTriggerAboveFoldCount,
+            'at most 1 visible compact [data-source-trigger] above fold when closed',
+          ).toBeLessThanOrEqual(1);
           expect(
             fold.interactiveAboveFoldCount,
-            `interactive above fold <= 22 (sidebar=${fold.sidebarInteractiveAboveFoldCount}, main=${fold.mainInteractiveAboveFoldCount})`,
-          ).toBeLessThanOrEqual(22);
+            `total interactive above fold <= 23 with source trigger (sidebar=${fold.sidebarInteractiveAboveFoldCount}, main=${fold.mainInteractiveAboveFoldCount}, sourceTrigger=${fold.sourceTriggerAboveFoldCount})`,
+          ).toBeLessThanOrEqual(23);
           expect(
             fold.badgesAboveFoldCount,
             'visible badges/pills above fold <= 4',

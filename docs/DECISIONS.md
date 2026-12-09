@@ -118,3 +118,93 @@ Tập hợp các quyết định kiến trúc nền tảng được chốt từ 
   - (+) Các tác vụ extraction, schema, utils, UI components và ops pipeline có thể tiến hành đồng thời ngay sau khi `G0` hoàn tất.
   - (-) Yêu cầu kỷ luật board messaging ngắn gọn, disjoint file ownership chặt chẽ, và phối hợp khóa cục bộ trước khi chạy Playwright / `vite build` / Vision OCR.
 - **Revisit Trigger:** Nếu gặp cảnh báo quota/rate-limit cloud hoặc host RAM swap cao (`memory_pressure`), coordinator tự điều chỉnh hạ số active workers hoặc tuần tự hóa thêm tác vụ cục bộ.
+
+---
+
+## ADR-008: Practice Header `AC-11` Option B Budget for Inline Source Trigger (v1.1 / F1)
+
+- **Status:** Accepted
+- **Date:** `2026-12-09`
+- **Context:** Swarm A UX redesign thiết lập ngưỡng gọn trên Practice (`AC-11`: `<= 22` phần tử tương tác above-the-fold, `AC-12`: không thêm pill/badge rác). Trong Wave F1, chủ dự án yêu cầu nút mở nguồn gốc gọn gàng (`Xem đề gốc` / `Xem tài liệu gốc` / `Xem tài liệu tham khảo`, ẩn khi không có PDF khả dụng) ngay cạnh metadata/hành động của câu hỏi, giữ bảng PDF **đóng mặc định** (`isOpen = false`).
+- **Decision:** Áp dụng **Option B** — giữ nguyên nút `Đánh dấu` hiển thị trực tiếp và thêm đúng **1** nút gọn `nowrap` (`SourceTriggerButton`, gắn `data-source-trigger=""`, không dùng substring class `badge`/`pill`). Ngưỡng kiểm chứng hồi quy UX là **`<= 22` phần tử tương tác phi-nguồn** VÀ **`<= 23` tổng cộng** khi câu hỏi có `[data-source-trigger]`. Split-view ratio được lưu theo viewport bucket (`exam-studio.sourceViewerSplit.v1`) nhưng **không bao giờ** lưu `isOpen` để đảm bảo mỗi phiên mới đều khởi đầu gọn nhẹ.
+- **Consequences:**
+  - (+) Bảo toàn thao tác đánh dấu 1-click đồng thời đáp ứng truy cập đề/tài liệu gốc trực tiếp trên Practice, Original Exam Reader, Mistakes và post-submit Mock Review.
+  - (+) Tránh nhồi menu phụ ẩn chức năng cốt lõi do PO yêu cầu.
+  - (-) Các test E2E `AC-11` cần đo cả bộ đếm phi-nguồn (`<= 22`) và tổng (`<= 23`).
+- **Revisit Trigger:** Nếu bổ sung thêm nút hành động cấp header Practice trong các bản sau (bắt buộc gom vào menu overflow thay vì tiếp tục nới trần).
+
+---
+
+## ADR-009: Auto Mock Strict `VERIFIED`-Only Policy Without `includeProvisional` (v1.1 / F2)
+
+- **Status:** Accepted *(Refines `ADR-003` for auto-generated mock exams)*
+- **Date:** `2026-12-09`
+- **Context:** Sau Wave Swarm B, ngân hàng đạt **`1.507 / 1.607` (`93.78%`) câu `VERIFIED`**, đủ phủ toàn bộ 31 chương ma trận đề thi. Việc giữ công tắc `includeProvisional` trong Auto Mock có nguy cơ khiến người học nhận điểm thi thử pha lẫn đáp án chưa chính thức.
+- **Decision:**
+  - **Auto Mock (`MockExamPage` / `mockExam.ts`):** khóa cứng `includeProvisional: false` và bỏ công tắc UI chọn trộn `PROVISIONAL`. Chỉ lấy câu `VERIFIED`. Nếu bộ lọc của người dùng không đủ số câu `VERIFIED` yêu cầu, **không** tự động bù bằng câu chưa xác minh — vô hiệu hóa nút bắt đầu và hiện banner thiếu hụt (`mock-shortfall-banner`) với nút hành động tường minh (*dùng đúng X câu đã xác minh* hoặc *xóa bộ lọc để mở rộng quỹ câu*).
+  - **Practice (`PracticePage`):** mặc định lọc `verificationStatus = 'VERIFIED'` (`countActiveFilters = 0`), cho phép người học chủ động mở bộ lọc nâng cao để xem câu `PROVISIONAL` / `CONFLICTING` / `UNVERIFIED`, và tự mở rộng sang `ALL` khi mở deep-link `?q=<non-verified-id>`, `BOOKMARKED` hoặc `IN_MISTAKES`.
+  - **Original Exam:** giữ nguyên toàn bộ câu hỏi, đúng thứ tự và số câu gốc; loại câu chưa xác minh khỏi mẫu số điểm chính thức (không phạt điểm); không bao giờ gán nhãn `Đủ đề` khi `actualQuestionCount < expectedQuestionCount` (`getEffectiveExamCompleteness()`).
+  - **Chuẩn 4 nhãn tiếng Việt toàn app:** `Đã xác minh`, `Đáp án tham khảo`, `Đáp án còn mâu thuẫn`, `Chưa đủ dữ kiện`.
+  - **Đóng băng lịch sử thi thử:** `buildReportFromSnapshot()` giữ nguyên `attempt.snapshot` khi mở lại bài thi cũ qua các lần tăng `answerContractVersion` (`1 → 2` trên 220 câu v1.1), kèm tùy chọn chỉ-đọc đối chiếu đáp án mới nhất mà không ghi đè Dexie.
+- **Consequences:**
+  - (+) Điểm thi thử tự động phản ánh trung thực 100% câu đã thẩm định độc lập; bảo toàn toàn vẹn lịch sử thi thử cũ.
+  - (-) Các bộ lọc quá hẹp trong Auto Mock có thể yêu cầu người dùng xác nhận giảm số câu hoặc nới bộ lọc.
+- **Revisit Trigger:** Không hạ chuẩn; có thể cân nhắc chế độ "Luyện đề mở rộng" tách biệt rõ tên ở v1.2+ nếu PO yêu cầu.
+
+---
+
+## ADR-010: Canonical Deduplication of 16 Legacy Duplicate Pairs Scoped to Auto Mock Only (v1.1 / F2)
+
+- **Status:** Accepted *(Preserves `ADR-004` immutable IDs)*
+- **Date:** `2026-12-09`
+- **Context:** Swarm B giữ nguyên toàn bộ `1.185 / 1.185` ID câu hỏi v1.0.0 theo Option B để không làm gãy bookmark, sổ lỗi và lịch sử Dexie của người dùng cũ. Trong số đó có **16 cặp trùng chính xác** (`triggersAuditWarn: true` trong `docs/swarm-b/DUPLICATE-ALIAS-MAP.json`: `6` cặp `IT3180`, `10` cặp `IT3120`; `16/16 VERIFIED`, `keyParity: true`). Nếu không khử trùng khi bốc đề ngẫu nhiên, một bài Auto Mock có thể xuất hiện 2 câu giống hệt nhau.
+- **Decision:** Tập trung bảng ánh xạ 16 cặp tại `src/core/engine/canonicalDuplicates.ts` (`getCanonicalQuestionId`, `dedupeCanonicalQuestions`; loại trừ 9 cặp biến thể ngữ nghĩa / không phải trùng). Chỉ áp dụng khử trùng khi sinh đề **Auto Mock** (`buildCustomMockExam()`), tạo quỹ `VERIFIED` chuẩn hóa: **`135` IT3190, `937` IT3180, `419` IT3120** (tổng **`1.491`** câu distinct; `0` chương thiếu câu trong cả 31 chương ma trận). Toàn bộ **`1.607` ID** (`141 / 1.003 / 463`) vẫn giữ nguyên trong Practice, Overview, Original Exams, Stats và deep-link.
+- **Consequences:**
+  - (+) Zero breaking changes cho IndexedDB/backup/deep-link v1.0.0 và zero câu lặp trong một đề thi thử tự động.
+  - (+) `MockExamPage` hiển thị minh bạch số câu trùng đã gộp (`gộp 6 trùng` / `gộp 10 trùng`).
+  - (-) Số liệu quỹ Auto Mock (`1.491`) nhỏ hơn 16 đơn vị so với tổng ngân hàng `VERIFIED` (`1.507`), cần chú thích nhất quán trong UI & báo cáo.
+- **Revisit Trigger:** Khi phát hành schema migration `aliasIds` ở v1.2+.
+
+---
+
+## ADR-011: Runtime Upgrade to `zod@^4.6.7`; Defer Semver-Major `vitest@5` Dev Upgrade (v1.1 / F3)
+
+- **Status:** Accepted
+- **Date:** `2026-12-09`
+- **Context:** Ở v1.0.0, `npm audit --omit=dev` báo 1 lỗ hổng mức `high` trên `zod@3.x` (`GHSA-mrhx-c7xc-m3w5`, CVSS 7.5, CWE-770, ảnh hưởng `<4.6.6`). Ngoài ra, `vitest@3.2.7` / `@vitest/ui@3.2.7` (chỉ nằm trong `devDependencies`, không bundle vào `dist/`) có 4 advisory dev-only (2 critical, 2 moderate) yêu cầu nâng semver-major lên `vitest@5.1.2`.
+- **Decision:**
+  - Nâng cấp runtime dependency lên **`zod@^4.6.7`** (không dùng `--force`), cập nhật 2 điểm tương thích tối thiểu: `z.iso.datetime({ offset: true })` tại `src/core/schemas/content.schema.ts:31` và bỏ tham số generic `z.ZodTypeDef` đã gỡ trong Zod v4 tại `src/core/engine/packLoader.ts:168`. Kết quả `npm audit --omit=dev` đạt **`0` lỗ hổng**.
+  - **Giữ nguyên `vitest@3.2.7` / `@vitest/ui@3.2.7`** trong phạm vi v1.1 để tránh rủi ro nâng major test runner/Vite ngoài phạm vi, và công bố minh bạch trong `docs/evidence/SECURITY-DEPENDENCY-REPORT.md`.
+- **Consequences:**
+  - (+) Loại bỏ triệt để advisory production thay vì chỉ dựa vào giới hạn `10 MiB` trong `src/storage/backup.ts` (vẫn giữ lớp chặn `10 MiB` làm defense-in-depth).
+  - (-) Cần theo dõi nâng cấp `vitest@5` trong đợt bảo trì tooling riêng sau v1.1.
+- **Revisit Trigger:** Khi có đợt nâng cấp Vite/Vitest hoặc yêu cầu CI audit bao gồm cả `devDependencies`.
+
+---
+
+## ADR-012: Shared `wrapMathSymbol()` Helper with Strict IT3120 UML Guard (v1.1 / F3)
+
+- **Status:** Accepted
+- **Date:** `2026-12-09`
+- **Context:** Nhiều ô ký hiệu biến công thức (`v.symbol`) và ký hiệu định nghĩa (`def.symbol`) trong bài học `IT3190` chứa cú pháp LaTeX trần (như `w_i`, `\lambda`, `D = {x_i}`), nhưng nếu tự động bọc `$...$` toàn cục trên cả 3 môn sẽ làm hỏng ký pháp UML của `IT3120` (`<<stereotype>>`, `[guard]`, `{nhãn = giá trị}`, ký tự vẽ khung, tiền tố visibility, từ viết tắt thường).
+- **Decision:** Dùng duy nhất bộ renderer `src/components/MathText.tsx` và export `wrapDisplayLatex()`, `isMathDefinitionSymbol()`, `wrapMathSymbol(symbol, 'formula-variable' | 'definition-symbol')` (cùng hỗ trợ block `\[...\]` một dòng và bảo vệ math/fence `maskProtectedMathAndFences()` trong `studentText.ts`). Quy tắc phân loại chặn tường minh ký pháp UML `IT3120`, code escape và đường dẫn cục bộ; đồng thời bổ sung các kiểm tra vệ sinh LaTeX vào `scripts/validate-content.mjs`.
+- **Consequences:**
+  - (+) 100% ký hiệu công thức/định nghĩa toán `IT3190` render qua KaTeX mà giữ nguyên vẹn 32/32 chip ký hiệu UML `IT3120`.
+  - (+) Ngăn chặn hồi quy LaTeX trần trực tiếp ở gate `npm run validate:content`.
+  - (-) Khi bổ sung định nghĩa môn mới có ký pháp đặc thù, cần thêm case regression vào `tests/unit/math-rendering.test.tsx`.
+- **Revisit Trigger:** Nếu bổ sung môn học thứ 4 có ký pháp toán/ký hiệu chuyên ngành khác.
+
+---
+
+## ADR-013: Explicit `worker/index.ts` with `not_found_handling: "none"` for Guaranteed Non-HTML 404s (v1.1 / F5)
+
+- **Status:** Accepted *(Supersedes `not_found_handling: "single-page-application"` detail in `ADR-001`)*
+- **Date:** `2026-12-09`
+- **Context:** Cấu hình `assets.not_found_handling: "single-page-application"` ở v1.0.0 khiến các truy cập trực tiếp (`Sec-Fetch-Mode: navigate`) hoặc request tới đường dẫn tài nguyên bị thiếu (`/materials/*.pdf`, `/packs/*.json`, `/figures/*.png`, `/assets/*`, `/local-materials/*`) có thể nhận fallback `200 text/html` (`/index.html`), gây khó chẩn đoán lỗi tải PDF/pack và dễ tạo ảo giác tài liệu tồn tại.
+- **Decision:** Chuyển `wrangler.jsonc` sang `"main": "./worker/index.ts"` với `assets: { directory: "./dist", binding: "ASSETS", not_found_handling: "none" }`. Asset tĩnh khớp file trên đĩa tiếp tục đi thẳng qua Cloudflare Static Assets (**0 Worker invocation, miễn phí**). Chỉ các đường dẫn miss mới đi qua `worker/index.ts`: trả **`404 text/plain; charset=utf-8`** (`X-Content-Type-Options: nosniff`, `Cache-Control: no-store`) cho mọi đường dẫn dưới `/materials/*`, `/packs/*`, `/figures/*`, `/assets/*`, `/local-materials/*`, file metadata, đuôi nhị phân/dữ liệu và request non-navigate non-HTML; trả **`405`** cho non-`GET`/`HEAD`; chỉ fallback `/index.html` (kèm security headers và `max-age=0, must-revalidate`) cho route điều hướng SPA hợp lệ. Song song siết fail-closed allowlist PII (`['CLEAN', 'REDACTED_VERIFIED']`) trong `resolveMaterialAccess()`, `scripts/upload-r2-materials.mjs`, và thêm `scripts/stage-static-materials.mjs` (Option B+, dry-run mặc định) + `scripts/check-dist-hygiene.mjs`.
+- **Consequences:**
+  - (+) Không bao giờ trả HTML 200 cho PDF/JSON/PNG/JS bị thiếu hoặc bị khóa quyền, kể cả khi mở trực tiếp trên thanh địa chỉ.
+  - (+) Giữ nguyên chi phí 0 đồng cho toàn bộ traffic tĩnh hợp lệ và giữ nguyên trạng thái default-deny (`0/141` tài liệu gốc được duyệt).
+  - (-) Yêu cầu bundle Worker cực nhẹ (`worker/index.ts`, ~3 KiB uncompressed, không thêm dependency runtime).
+- **Revisit Trigger:** Nếu Cloudflare cung cấp cơ chế `exclude_patterns` native cho `single-page-application` đáp ứng tương đương header `nosniff`/`no-store` mà không cần entry Worker.
+

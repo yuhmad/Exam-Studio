@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-08T22:10:10.557Z",
+  "generatedAt": "2026-12-09T11:37:45.034Z",
   "inputs": {
     "packsDir": "public/packs",
     "ledgerPath": "docs/audit/SOURCE-COVERAGE-LEDGER.json",
@@ -20,25 +20,25 @@
     "sourceLedgerFilesTotal": 141,
     "sourceLedgerFilesUnique": 140,
     "sourceLedgerPagesUnique": 4000,
-    "uniqueQuestions": 1185,
-    "sourceBackedQuestions": 1162,
+    "uniqueQuestions": 1607,
+    "sourceBackedQuestions": 1584,
     "generatedPracticeQuestions": 23,
     "byVerification": {
-      "VERIFIED": 939,
-      "PROVISIONAL": 157,
-      "CONFLICTING": 21,
-      "UNVERIFIED": 68
+      "VERIFIED": 1507,
+      "PROVISIONAL": 67,
+      "CONFLICTING": 14,
+      "UNVERIFIED": 19
     },
-    "rawExamAppearances": 1080,
-    "multiExamUniqueQuestions": 159,
-    "mergedDuplicateAppearances": 198,
-    "examsTotal": 40,
+    "rawExamAppearances": 1336,
+    "multiExamUniqueQuestions": 178,
+    "mergedDuplicateAppearances": 222,
+    "examsTotal": 42,
     "chaptersTotal": 31,
     "topicsTotal": 66,
     "lessonsTotal": 44,
     "cheatsheetsTotal": 7,
-    "cheatSheetEntriesTotal": 129,
-    "flashcardsTotal": 233,
+    "cheatSheetEntriesTotal": 131,
+    "flashcardsTotal": 245,
     "contextsTotal": 3,
     "materialsTotal": 141,
     "brokenSourceRefsTotal": 0,
@@ -55,8 +55,8 @@
       "nameVi": "Nhập môn Học máy & Khai phá dữ liệu",
       "nameEn": "Machine Learning & Data Mining",
       "packPresent": true,
-      "packVersion": "1.0.0",
-      "updatedAt": "2026-12-09T05:05:00+07:00",
+      "packVersion": "1.1.0",
+      "updatedAt": "2026-12-09T10:09:01Z",
       "ledger": {
         "present": true,
         "totalFiles": 20,
@@ -109,62 +109,62 @@
         "pendingCount": 18
       },
       "questions": {
-        "uniqueTotal": 140,
-        "sourceBacked": 122,
+        "uniqueTotal": 141,
+        "sourceBacked": 123,
         "generatedPractice": 18,
-        "sourceBackedRatioPct": 87.14,
-        "verifiedRatioPct": 89.29,
-        "autoGradableVerified": 125,
-        "provisionalSeparate": 10,
-        "nonAutoGradable": 5,
+        "sourceBackedRatioPct": 87.23,
+        "verifiedRatioPct": 95.74,
+        "autoGradableVerified": 135,
+        "provisionalSeparate": 3,
+        "nonAutoGradable": 3,
         "byVerification": {
-          "VERIFIED": 125,
-          "PROVISIONAL": 10,
-          "CONFLICTING": 4,
+          "VERIFIED": 135,
+          "PROVISIONAL": 3,
+          "CONFLICTING": 2,
           "UNVERIFIED": 1
         },
         "bySourceType": {
           "ORIGINAL_FINAL_EXAM": 103,
           "ORIGINAL_QUIZ": 0,
           "ORIGINAL_OTHER_SOURCE": 15,
-          "ADAPTED_SOURCE": 4,
+          "ADAPTED_SOURCE": 5,
           "GENERATED_PRACTICE": 18
         },
         "byQuestionType": {
-          "single_choice": 104,
+          "single_choice": 105,
           "multiple_choice": 29,
           "true_false": 7
         },
         "byDifficulty": {
           "FOUNDATION": 92,
-          "STANDARD": 41,
+          "STANDARD": 42,
           "ADVANCED": 6,
           "UNCLASSIFIED": 1
         },
         "byAnswerBasis": {
-          "TEXTBOOK_OR_MATH_PROOF": 26,
-          "LECTURER_SLIDE_PROOF": 99,
-          "CONFLICTING_SOURCES": 4,
-          "INDEPENDENT_SOLVE": 10,
+          "TEXTBOOK_OR_MATH_PROOF": 32,
+          "LECTURER_SLIDE_PROOF": 103,
+          "INDEPENDENT_SOLVE": 3,
+          "CONFLICTING_SOURCES": 2,
           "NO_KEY_AVAILABLE": 1
         },
-        "scriptVerifiedCount": 23,
+        "scriptVerifiedCount": 27,
         "pedagogy": {
-          "withFullOptionExplanations": 140,
-          "withCalculationSteps": 23,
-          "withCommonPitfalls": 38,
-          "withKeyTakeaway": 140,
+          "withFullOptionExplanations": 141,
+          "withCalculationSteps": 27,
+          "withCommonPitfalls": 61,
+          "withKeyTakeaway": 141,
           "byHintCount": {
             "0": 0,
             "1": 0,
             "2": 0,
-            "3": 140
+            "3": 141
           },
-          "withRelatedLessons": 140,
+          "withRelatedLessons": 141,
           "withFigures": 7,
           "withTableData": 3,
           "withCodeBlock": 0,
-          "withKatex": 114,
+          "withKatex": 118,
           "withSharedContext": 6
         },
         "deduplication": {
@@ -201,9 +201,9 @@
             "answerKeyStatus": "COMMUNITY_KEY",
             "sourceMaterialId": "it3190-mat-015",
             "verification": {
-              "VERIFIED": 37,
-              "PROVISIONAL": 5,
-              "CONFLICTING": 2,
+              "VERIFIED": 41,
+              "PROVISIONAL": 2,
+              "CONFLICTING": 1,
               "UNVERIFIED": 0
             },
             "generatedInExam": 0
@@ -237,9 +237,9 @@
             "answerKeyStatus": "COMMUNITY_KEY",
             "sourceMaterialId": "it3190-mat-017",
             "verification": {
-              "VERIFIED": 25,
-              "PROVISIONAL": 1,
-              "CONFLICTING": 3,
+              "VERIFIED": 28,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 1,
               "UNVERIFIED": 0
             },
             "generatedInExam": 0
@@ -255,8 +255,8 @@
             "answerKeyStatus": "NO_KEY",
             "sourceMaterialId": "it3190-mat-018",
             "verification": {
-              "VERIFIED": 39,
-              "PROVISIONAL": 5,
+              "VERIFIED": 43,
+              "PROVISIONAL": 1,
               "CONFLICTING": 0,
               "UNVERIFIED": 1
             },
@@ -273,8 +273,8 @@
             "answerKeyStatus": "NO_KEY",
             "sourceMaterialId": "it3190-mat-019",
             "verification": {
-              "VERIFIED": 36,
-              "PROVISIONAL": 3,
+              "VERIFIED": 38,
+              "PROVISIONAL": 1,
               "CONFLICTING": 0,
               "UNVERIFIED": 0
             },
@@ -301,12 +301,12 @@
             "questions": 16,
             "sourceQuestions": 16,
             "generatedQuestions": 0,
-            "VERIFIED": 15,
-            "PROVISIONAL": 1,
+            "VERIFIED": 16,
+            "PROVISIONAL": 0,
             "CONFLICTING": 0,
             "UNVERIFIED": 0,
             "flashcards": 6,
-            "cheatSheetEntries": 0
+            "cheatSheetEntries": 5
           },
           {
             "id": "it3190-ch-02",
@@ -315,15 +315,15 @@
             "examWeightPercent": 6,
             "topics": 2,
             "lessons": 1,
-            "questions": 9,
-            "sourceQuestions": 8,
+            "questions": 10,
+            "sourceQuestions": 9,
             "generatedQuestions": 1,
-            "VERIFIED": 8,
+            "VERIFIED": 9,
             "PROVISIONAL": 1,
             "CONFLICTING": 0,
             "UNVERIFIED": 0,
             "flashcards": 6,
-            "cheatSheetEntries": 0
+            "cheatSheetEntries": 4
           },
           {
             "id": "it3190-ch-03",
@@ -339,8 +339,8 @@
             "PROVISIONAL": 1,
             "CONFLICTING": 1,
             "UNVERIFIED": 0,
-            "flashcards": 6,
-            "cheatSheetEntries": 0
+            "flashcards": 7,
+            "cheatSheetEntries": 8
           },
           {
             "id": "it3190-ch-04",
@@ -357,7 +357,7 @@
             "CONFLICTING": 0,
             "UNVERIFIED": 0,
             "flashcards": 6,
-            "cheatSheetEntries": 0
+            "cheatSheetEntries": 4
           },
           {
             "id": "it3190-ch-05",
@@ -373,8 +373,8 @@
             "PROVISIONAL": 1,
             "CONFLICTING": 0,
             "UNVERIFIED": 0,
-            "flashcards": 6,
-            "cheatSheetEntries": 0
+            "flashcards": 7,
+            "cheatSheetEntries": 9
           },
           {
             "id": "it3190-ch-06",
@@ -391,7 +391,7 @@
             "CONFLICTING": 0,
             "UNVERIFIED": 0,
             "flashcards": 6,
-            "cheatSheetEntries": 0
+            "cheatSheetEntries": 4
           },
           {
             "id": "it3190-ch-07",
@@ -403,12 +403,12 @@
             "questions": 13,
             "sourceQuestions": 13,
             "generatedQuestions": 0,
-            "VERIFIED": 12,
-            "PROVISIONAL": 1,
+            "VERIFIED": 13,
+            "PROVISIONAL": 0,
             "CONFLICTING": 0,
             "UNVERIFIED": 0,
             "flashcards": 6,
-            "cheatSheetEntries": 0
+            "cheatSheetEntries": 5
           },
           {
             "id": "it3190-ch-08",
@@ -420,12 +420,12 @@
             "questions": 9,
             "sourceQuestions": 7,
             "generatedQuestions": 2,
-            "VERIFIED": 8,
-            "PROVISIONAL": 1,
+            "VERIFIED": 9,
+            "PROVISIONAL": 0,
             "CONFLICTING": 0,
             "UNVERIFIED": 0,
             "flashcards": 6,
-            "cheatSheetEntries": 0
+            "cheatSheetEntries": 9
           },
           {
             "id": "it3190-ch-09",
@@ -442,7 +442,7 @@
             "CONFLICTING": 0,
             "UNVERIFIED": 0,
             "flashcards": 6,
-            "cheatSheetEntries": 0
+            "cheatSheetEntries": 3
           },
           {
             "id": "it3190-ch-10",
@@ -454,12 +454,12 @@
             "questions": 10,
             "sourceQuestions": 9,
             "generatedQuestions": 1,
-            "VERIFIED": 7,
-            "PROVISIONAL": 3,
+            "VERIFIED": 10,
+            "PROVISIONAL": 0,
             "CONFLICTING": 0,
             "UNVERIFIED": 0,
-            "flashcards": 6,
-            "cheatSheetEntries": 0
+            "flashcards": 7,
+            "cheatSheetEntries": 4
           },
           {
             "id": "it3190-ch-11",
@@ -471,12 +471,12 @@
             "questions": 10,
             "sourceQuestions": 8,
             "generatedQuestions": 2,
-            "VERIFIED": 8,
+            "VERIFIED": 9,
             "PROVISIONAL": 0,
-            "CONFLICTING": 2,
+            "CONFLICTING": 1,
             "UNVERIFIED": 0,
-            "flashcards": 6,
-            "cheatSheetEntries": 0
+            "flashcards": 7,
+            "cheatSheetEntries": 4
           },
           {
             "id": "it3190-ch-12",
@@ -488,12 +488,12 @@
             "questions": 10,
             "sourceQuestions": 8,
             "generatedQuestions": 2,
-            "VERIFIED": 7,
-            "PROVISIONAL": 1,
-            "CONFLICTING": 1,
+            "VERIFIED": 9,
+            "PROVISIONAL": 0,
+            "CONFLICTING": 0,
             "UNVERIFIED": 1,
-            "flashcards": 6,
-            "cheatSheetEntries": 0
+            "flashcards": 7,
+            "cheatSheetEntries": 4
           }
         ],
         "gaps": {
@@ -507,14 +507,14 @@
         "totalEstimatedMinutes": 560,
         "objectives": 56,
         "definitions": 62,
-        "keyPoints": 72,
+        "keyPoints": 73,
         "formulas": 44,
         "examples": 15,
         "workedCalculations": 19,
         "comparisonTables": 17,
         "diagrams": 2,
         "commonMistakes": 42,
-        "mcqTraps": 52,
+        "mcqTraps": 53,
         "selfCheckLinks": 42
       },
       "cheatsheets": {
@@ -534,36 +534,29 @@
         }
       },
       "flashcards": {
-        "count": 72,
+        "count": 77,
         "byKind": {
-          "CONCEPT": 25,
-          "CONFUSABLE": 19,
+          "CONCEPT": 27,
+          "CONFUSABLE": 21,
           "TERM": 8,
-          "FORMULA": 20
+          "FORMULA": 21
         }
       },
       "contextsCount": 3,
       "materialsCount": 20,
       "materialsReferencedCount": 20,
       "integrity": {
-        "totalSourceRefs": 834,
+        "totalSourceRefs": 881,
         "brokenSourceRefs": 0,
         "withoutSourceRefNonGenerated": 0,
         "examContaminations": 0,
         "uniqueFiguresReferenced": 5,
-        "originalCropRefs": 11,
-        "derivativeFigureRefs": 0,
+        "originalCropRefs": 10,
+        "derivativeFigureRefs": 1,
         "missingFiguresCount": 0,
         "missingFigures": []
       },
       "conflictingItems": [
-        {
-          "id": "it3190-q-ck211-010",
-          "chapterId": "it3190-ch-11",
-          "stemPreview": "Những phát biểu nào sau đây là **SAI** khi huấn luyện bộ phân loại SVM tuyến tính từ một tập h…",
-          "competingCount": 2,
-          "competingSummary": "Phân tích toán học Soft-margin SVM & lý thuyết thống kê → [opt-a,opt-d,opt-e] vs Dấu chọn bài làm sinh viên CK 20221 (tr. 20, chưa chấm) → [opt-a,opt-c,opt-d]"
-        },
         {
           "id": "it3190-q-ck211-037",
           "chapterId": "it3190-ch-11",
@@ -576,14 +569,7 @@
           "chapterId": "it3190-ch-03",
           "stemPreview": "Cho các phát biểu về hồi quy tuyến tính: - **A.** Một mô hình hồi quy tuyến tính được học bằng…",
           "competingCount": 2,
-          "competingSummary": "Ghi chú sinh viên CK 20212 (tr. 4) & giáo trình ESL Ch. 4 (Least-squares classification) → [opt-c] vs Slide bài giảng L1 tr. 22–24 & L3 tr. 5 → [opt-e]"
-        },
-        {
-          "id": "it3190-q-ck221-003",
-          "chapterId": "it3190-ch-12",
-          "stemPreview": "Một nút thắt cổ chai (bottleneck) nghiêm trọng của thuật toán Apriori là gì?",
-          "competingCount": 2,
-          "competingSummary": "Giáo trình Han–Kamber–Pei (Data Mining, Ch. 6 — TL tham khảo L0 tr. 10) → [opt-a] vs Dấu chọn sinh viên CK 20221 (tr. 3, Q34, chưa chấm) → [opt-b]"
+          "competingSummary": "Giáo trình tham khảo ESL (2009, Ch. 4 §4.2, L0 tr. 10) & ghi chú SV CK 20212 tr. 4 → [opt-c] vs Slide bài giảng nhập môn L1 tr. 22 & L3 tr. 4–5 → [opt-e]"
         }
       ],
       "unverifiedItems": [
@@ -888,7 +874,7 @@
           "extractionStatus": "ADMIN_OR_SYLLABUS",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 7,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -902,7 +888,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 16,
+          "referencedByQuestions": 17,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -972,7 +958,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 10,
+          "referencedByQuestions": 11,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -1014,7 +1000,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 13,
+          "referencedByQuestions": 15,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -1042,7 +1028,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 14,
+          "referencedByQuestions": 15,
           "referencedByLessons": 2,
           "referencedByExams": 0
         },
@@ -1154,7 +1140,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "HOLD_PRIVACY",
           "piiStatus": "REDACTION_REQUIRED",
-          "referencedByQuestions": 39,
+          "referencedByQuestions": 40,
           "referencedByLessons": 0,
           "referencedByExams": 0
         }
@@ -1166,8 +1152,8 @@
       "nameVi": "Nhập môn Công nghệ phần mềm",
       "nameEn": "Software Engineering",
       "packPresent": true,
-      "packVersion": "1.0.0",
-      "updatedAt": "2026-12-08T21:54:48Z",
+      "packVersion": "1.1.0",
+      "updatedAt": "2026-12-09T10:09:01Z",
       "ledger": {
         "present": true,
         "totalFiles": 83,
@@ -1228,89 +1214,90 @@
         "pendingCount": 79
       },
       "questions": {
-        "uniqueTotal": 723,
-        "sourceBacked": 723,
+        "uniqueTotal": 1003,
+        "sourceBacked": 1003,
         "generatedPractice": 0,
         "sourceBackedRatioPct": 100,
-        "verifiedRatioPct": 94.47,
-        "autoGradableVerified": 683,
-        "provisionalSeparate": 11,
-        "nonAutoGradable": 29,
+        "verifiedRatioPct": 94.02,
+        "autoGradableVerified": 943,
+        "provisionalSeparate": 38,
+        "nonAutoGradable": 22,
         "byVerification": {
-          "VERIFIED": 683,
-          "PROVISIONAL": 11,
+          "VERIFIED": 943,
+          "PROVISIONAL": 38,
           "CONFLICTING": 6,
-          "UNVERIFIED": 23
+          "UNVERIFIED": 16
         },
         "bySourceType": {
-          "ORIGINAL_FINAL_EXAM": 64,
-          "ORIGINAL_QUIZ": 488,
-          "ORIGINAL_OTHER_SOURCE": 171,
+          "ORIGINAL_FINAL_EXAM": 67,
+          "ORIGINAL_QUIZ": 560,
+          "ORIGINAL_OTHER_SOURCE": 376,
           "ADAPTED_SOURCE": 0,
           "GENERATED_PRACTICE": 0
         },
         "byQuestionType": {
-          "single_choice": 658,
-          "multiple_choice": 37,
-          "true_false": 28
+          "single_choice": 928,
+          "multiple_choice": 45,
+          "true_false": 30
         },
         "byDifficulty": {
-          "FOUNDATION": 284,
-          "STANDARD": 396,
-          "ADVANCED": 43,
+          "FOUNDATION": 490,
+          "STANDARD": 462,
+          "ADVANCED": 51,
           "UNCLASSIFIED": 0
         },
         "byAnswerBasis": {
           "OFFICIAL_KEY": 146,
           "CONFLICTING_SOURCES": 6,
-          "EMBEDDED_LMS_KEY": 516,
-          "LECTURER_SLIDE_PROOF": 15,
-          "COMMUNITY_OR_STUDENT_KEY": 10,
-          "TEXTBOOK_OR_MATH_PROOF": 6,
-          "NO_KEY_AVAILABLE": 23,
-          "INDEPENDENT_SOLVE": 1
+          "EMBEDDED_LMS_KEY": 591,
+          "LECTURER_SLIDE_PROOF": 168,
+          "TEXTBOOK_OR_MATH_PROOF": 42,
+          "NO_KEY_AVAILABLE": 16,
+          "INDEPENDENT_SOLVE": 33,
+          "COMMUNITY_OR_STUDENT_KEY": 1
         },
-        "scriptVerifiedCount": 207,
+        "scriptVerifiedCount": 233,
         "pedagogy": {
-          "withFullOptionExplanations": 723,
-          "withCalculationSteps": 4,
-          "withCommonPitfalls": 723,
-          "withKeyTakeaway": 723,
+          "withFullOptionExplanations": 1003,
+          "withCalculationSteps": 19,
+          "withCommonPitfalls": 1003,
+          "withKeyTakeaway": 1003,
           "byHintCount": {
             "0": 0,
             "1": 0,
             "2": 0,
-            "3": 723
+            "3": 1003
           },
-          "withRelatedLessons": 723,
-          "withFigures": 65,
+          "withRelatedLessons": 1003,
+          "withFigures": 114,
           "withTableData": 0,
           "withCodeBlock": 0,
-          "withKatex": 29,
+          "withKatex": 41,
           "withSharedContext": 0
         },
         "deduplication": {
-          "rawExamAppearances": 577,
-          "multiExamUniqueQuestions": 62,
-          "mergedDuplicateAppearances": 69
+          "rawExamAppearances": 796,
+          "multiExamUniqueQuestions": 74,
+          "mergedDuplicateAppearances": 84
         }
       },
       "exams": {
-        "total": 17,
+        "total": 19,
         "byCompleteness": {
-          "COMPLETE": 13,
+          "COMPLETE": 15,
           "PARTIAL": 4,
           "EXCERPT": 0
         },
         "bySourceType": {
-          "ORIGINAL_FINAL_EXAM": 3,
-          "SAMPLE_EXAM": 3,
+          "ORIGINAL_FINAL_EXAM": 4,
+          "SAMPLE_EXAM": 4,
           "ORIGINAL_QUIZ": 11
         },
         "byKeyStatus": {
           "COMPLETE_OFFICIAL": 11,
-          "MIXED": 3,
-          "PARTIAL_KEY": 3
+          "MIXED": 4,
+          "PARTIAL_KEY": 3,
+          "NO_KEY": 1
         },
         "items": [
           {
@@ -1378,9 +1365,9 @@
             "answerKeyStatus": "MIXED",
             "sourceMaterialId": "it3180-mat-082",
             "verification": {
-              "VERIFIED": 10,
-              "PROVISIONAL": 8,
-              "CONFLICTING": 2,
+              "VERIFIED": 20,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
               "UNVERIFIED": 0
             },
             "generatedInExam": 0
@@ -1396,9 +1383,9 @@
             "answerKeyStatus": "MIXED",
             "sourceMaterialId": "it3180-mat-083",
             "verification": {
-              "VERIFIED": 10,
-              "PROVISIONAL": 8,
-              "CONFLICTING": 2,
+              "VERIFIED": 20,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
               "UNVERIFIED": 0
             },
             "generatedInExam": 0
@@ -1414,10 +1401,10 @@
             "answerKeyStatus": "PARTIAL_KEY",
             "sourceMaterialId": "it3180-mat-067",
             "verification": {
-              "VERIFIED": 35,
+              "VERIFIED": 37,
               "PROVISIONAL": 2,
-              "CONFLICTING": 2,
-              "UNVERIFIED": 5
+              "CONFLICTING": 3,
+              "UNVERIFIED": 2
             },
             "generatedInExam": 0
           },
@@ -1426,14 +1413,14 @@
             "title": "Đề thi thử cuối kỳ IT3180 — Kỳ 20221 (MOOC daotao.ai)",
             "semester": "20221",
             "sourceType": "SAMPLE_EXAM",
-            "completeness": "PARTIAL",
-            "expectedQuestionCount": 25,
-            "actualQuestionCount": 24,
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 26,
+            "actualQuestionCount": 26,
             "answerKeyStatus": "PARTIAL_KEY",
             "sourceMaterialId": "it3180-mat-074",
             "verification": {
-              "VERIFIED": 20,
-              "PROVISIONAL": 1,
+              "VERIFIED": 23,
+              "PROVISIONAL": 0,
               "CONFLICTING": 0,
               "UNVERIFIED": 3
             },
@@ -1450,10 +1437,10 @@
             "answerKeyStatus": "PARTIAL_KEY",
             "sourceMaterialId": "it3180-mat-071",
             "verification": {
-              "VERIFIED": 85,
+              "VERIFIED": 89,
               "PROVISIONAL": 0,
               "CONFLICTING": 0,
-              "UNVERIFIED": 15
+              "UNVERIFIED": 11
             },
             "generatedInExam": 0
           },
@@ -1558,9 +1545,9 @@
             "answerKeyStatus": "MIXED",
             "sourceMaterialId": "it3180-mat-064",
             "verification": {
-              "VERIFIED": 19,
+              "VERIFIED": 18,
               "PROVISIONAL": 0,
-              "CONFLICTING": 1,
+              "CONFLICTING": 2,
               "UNVERIFIED": 0
             },
             "generatedInExam": 0
@@ -1618,6 +1605,42 @@
               "UNVERIFIED": 0
             },
             "generatedInExam": 0
+          },
+          {
+            "id": "it3180-exam-20211-final",
+            "title": "Đề thi cuối kỳ IT3180 — Kỳ 20211 (Phần trắc nghiệm Moodle)",
+            "semester": "20211",
+            "sourceType": "ORIGINAL_FINAL_EXAM",
+            "completeness": "PARTIAL",
+            "expectedQuestionCount": 20,
+            "actualQuestionCount": 20,
+            "answerKeyStatus": "MIXED",
+            "sourceMaterialId": "it3180-mat-066",
+            "verification": {
+              "VERIFIED": 18,
+              "PROVISIONAL": 1,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 1
+            },
+            "generatedInExam": 0
+          },
+          {
+            "id": "it3180-exam-20252-review197",
+            "title": "Bộ câu hỏi ôn tập cuối kỳ IT3180 — Kỳ 20252 (197 câu trắc nghiệm MS Forms)",
+            "semester": "20252",
+            "sourceType": "SAMPLE_EXAM",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 197,
+            "actualQuestionCount": 197,
+            "answerKeyStatus": "NO_KEY",
+            "sourceMaterialId": "it3180-mat-075",
+            "verification": {
+              "VERIFIED": 170,
+              "PROVISIONAL": 27,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
+            },
+            "generatedInExam": 0
           }
         ]
       },
@@ -1637,15 +1660,15 @@
             "examWeightPercent": 5,
             "topics": 2,
             "lessons": 1,
-            "questions": 36,
-            "sourceQuestions": 36,
+            "questions": 38,
+            "sourceQuestions": 38,
             "generatedQuestions": 0,
-            "VERIFIED": 35,
+            "VERIFIED": 37,
             "PROVISIONAL": 1,
             "CONFLICTING": 0,
             "UNVERIFIED": 0,
             "flashcards": 9,
-            "cheatSheetEntries": 0
+            "cheatSheetEntries": 3
           },
           {
             "id": "it3180-ch-02",
@@ -1654,15 +1677,15 @@
             "examWeightPercent": 10,
             "topics": 2,
             "lessons": 2,
-            "questions": 71,
-            "sourceQuestions": 71,
+            "questions": 93,
+            "sourceQuestions": 93,
             "generatedQuestions": 0,
-            "VERIFIED": 70,
-            "PROVISIONAL": 1,
+            "VERIFIED": 87,
+            "PROVISIONAL": 6,
             "CONFLICTING": 0,
             "UNVERIFIED": 0,
             "flashcards": 9,
-            "cheatSheetEntries": 0
+            "cheatSheetEntries": 3
           },
           {
             "id": "it3180-ch-03",
@@ -1671,15 +1694,15 @@
             "examWeightPercent": 11,
             "topics": 2,
             "lessons": 2,
-            "questions": 66,
-            "sourceQuestions": 66,
+            "questions": 88,
+            "sourceQuestions": 88,
             "generatedQuestions": 0,
-            "VERIFIED": 65,
-            "PROVISIONAL": 0,
+            "VERIFIED": 85,
+            "PROVISIONAL": 2,
             "CONFLICTING": 1,
             "UNVERIFIED": 0,
             "flashcards": 9,
-            "cheatSheetEntries": 0
+            "cheatSheetEntries": 3
           },
           {
             "id": "it3180-ch-04",
@@ -1688,15 +1711,15 @@
             "examWeightPercent": 10,
             "topics": 3,
             "lessons": 2,
-            "questions": 50,
-            "sourceQuestions": 50,
+            "questions": 65,
+            "sourceQuestions": 65,
             "generatedQuestions": 0,
-            "VERIFIED": 48,
-            "PROVISIONAL": 0,
+            "VERIFIED": 62,
+            "PROVISIONAL": 1,
             "CONFLICTING": 1,
             "UNVERIFIED": 1,
             "flashcards": 9,
-            "cheatSheetEntries": 0
+            "cheatSheetEntries": 6
           },
           {
             "id": "it3180-ch-05",
@@ -1705,15 +1728,15 @@
             "examWeightPercent": 9,
             "topics": 2,
             "lessons": 1,
-            "questions": 84,
-            "sourceQuestions": 84,
+            "questions": 104,
+            "sourceQuestions": 104,
             "generatedQuestions": 0,
-            "VERIFIED": 81,
-            "PROVISIONAL": 2,
+            "VERIFIED": 99,
+            "PROVISIONAL": 5,
             "CONFLICTING": 0,
-            "UNVERIFIED": 1,
-            "flashcards": 9,
-            "cheatSheetEntries": 0
+            "UNVERIFIED": 0,
+            "flashcards": 10,
+            "cheatSheetEntries": 5
           },
           {
             "id": "it3180-ch-06",
@@ -1722,15 +1745,15 @@
             "examWeightPercent": 17,
             "topics": 3,
             "lessons": 3,
-            "questions": 129,
-            "sourceQuestions": 129,
+            "questions": 192,
+            "sourceQuestions": 192,
             "generatedQuestions": 0,
-            "VERIFIED": 112,
-            "PROVISIONAL": 2,
-            "CONFLICTING": 1,
-            "UNVERIFIED": 14,
+            "VERIFIED": 172,
+            "PROVISIONAL": 7,
+            "CONFLICTING": 3,
+            "UNVERIFIED": 10,
             "flashcards": 9,
-            "cheatSheetEntries": 0
+            "cheatSheetEntries": 6
           },
           {
             "id": "it3180-ch-07",
@@ -1739,15 +1762,15 @@
             "examWeightPercent": 16,
             "topics": 3,
             "lessons": 2,
-            "questions": 125,
-            "sourceQuestions": 125,
+            "questions": 226,
+            "sourceQuestions": 226,
             "generatedQuestions": 0,
-            "VERIFIED": 112,
-            "PROVISIONAL": 5,
-            "CONFLICTING": 2,
-            "UNVERIFIED": 6,
-            "flashcards": 9,
-            "cheatSheetEntries": 0
+            "VERIFIED": 210,
+            "PROVISIONAL": 12,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 4,
+            "flashcards": 11,
+            "cheatSheetEntries": 3
           },
           {
             "id": "it3180-ch-08",
@@ -1756,15 +1779,15 @@
             "examWeightPercent": 8,
             "topics": 2,
             "lessons": 1,
-            "questions": 54,
-            "sourceQuestions": 54,
+            "questions": 76,
+            "sourceQuestions": 76,
             "generatedQuestions": 0,
-            "VERIFIED": 54,
+            "VERIFIED": 76,
             "PROVISIONAL": 0,
             "CONFLICTING": 0,
             "UNVERIFIED": 0,
             "flashcards": 9,
-            "cheatSheetEntries": 0
+            "cheatSheetEntries": 2
           },
           {
             "id": "it3180-ch-09",
@@ -1773,15 +1796,15 @@
             "examWeightPercent": 14,
             "topics": 4,
             "lessons": 2,
-            "questions": 108,
-            "sourceQuestions": 108,
+            "questions": 121,
+            "sourceQuestions": 121,
             "generatedQuestions": 0,
-            "VERIFIED": 106,
-            "PROVISIONAL": 0,
+            "VERIFIED": 115,
+            "PROVISIONAL": 4,
             "CONFLICTING": 1,
             "UNVERIFIED": 1,
             "flashcards": 9,
-            "cheatSheetEntries": 0
+            "cheatSheetEntries": 8
           }
         ],
         "gaps": {
@@ -1823,26 +1846,26 @@
         }
       },
       "flashcards": {
-        "count": 81,
+        "count": 84,
         "byKind": {
-          "CONCEPT": 23,
-          "CONFUSABLE": 25,
-          "TERM": 16,
+          "CONCEPT": 24,
+          "CONFUSABLE": 26,
+          "TERM": 17,
           "DIAGRAM": 10,
           "FORMULA": 7
         }
       },
       "contextsCount": 0,
       "materialsCount": 83,
-      "materialsReferencedCount": 68,
+      "materialsReferencedCount": 75,
       "integrity": {
-        "totalSourceRefs": 2335,
+        "totalSourceRefs": 3392,
         "brokenSourceRefs": 0,
         "withoutSourceRefNonGenerated": 0,
         "examContaminations": 0,
-        "uniqueFiguresReferenced": 72,
-        "originalCropRefs": 112,
-        "derivativeFigureRefs": 0,
+        "uniqueFiguresReferenced": 103,
+        "originalCropRefs": 161,
+        "derivativeFigureRefs": 4,
         "missingFiguresCount": 0,
         "missingFigures": []
       },
@@ -1852,42 +1875,42 @@
           "chapterId": "it3180-ch-09",
           "stemPreview": "Thứ tự các bước để giải quyết bài toán kiểm thử hộp trắng với luồng điều khiển là",
           "competingCount": 2,
-          "competingSummary": "it3180-mat-080 p.7 QCâu 43 (OFFICIAL_KEY) → [opt-d] vs it3180-mat-064 p.234 QCâu 10 (EMBEDDED_LMS_KEY) → [opt-b]"
-        },
-        {
-          "id": "it3180-q-m82-003",
-          "chapterId": "it3180-ch-07",
-          "stemPreview": "Trong quá trình phát triển phần mềm, giai đoạn thiết kế phần mềm có nghĩa là?",
-          "competingCount": 2,
-          "competingSummary": "Đề 2 20201 (it3180-mat-083, Câu 7, tô đỏ) + Slide C7.1 (it3180-mat-032, tr. 5) → [opt-a] vs Đề 1 20191 (it3180-mat-082, Câu 3, tô đỏ sinh viên) → [opt-d]"
-        },
-        {
-          "id": "it3180-q-m82-015",
-          "chapterId": "it3180-ch-07",
-          "stemPreview": "Điều gì trong các điều sau là phát biểu không đúng về thiết kế cấu trúc?",
-          "competingCount": 2,
-          "competingSummary": "Đề 1 20191 (it3180-mat-082, Câu 15, tô đỏ sinh viên) → [opt-b] vs Đề 2 20201 (it3180-mat-083, Câu 15, tô đỏ sinh viên) → [opt-d]"
+          "competingSummary": "Đề mẫu CK 20252 chính thức — khóa AMC (it3180-mat-080, tr. 7, Câu 43) → [opt-d] vs Khóa nhúng Moodle LMS 20242 — Quiz Chương 9 (it3180-mat-064, tr. 234; it3180-mat-061, tr. 216) → [opt-b]"
         },
         {
           "id": "it3180-q-m67-005",
           "chapterId": "it3180-ch-04",
           "stemPreview": "Chọn phát biểu đúng nhất về dự án:",
           "competingCount": 2,
-          "competingSummary": "Khoanh mực đỏ trên đề + Slide C4.1 (it3180-mat-015, tr. 5) → [opt-a] vs Nút chọn xanh chưa chấm của sinh viên (it3180-mat-067, tr. 3) → [opt-d]"
+          "competingSummary": "Slide C4.1 §1.1 Dự án — chuẩn PMBOK (it3180-mat-015, tr. 5) & nét khoanh đỏ tay (mat-067, tr. 2) → [opt-a] vs Nút chọn xanh chưa chấm (it3180-mat-067, tr. 3) & tinh thần ràng buộc §1.2/§2.2 (it3180-mat-015, tr. 6, 10) → [opt-d]"
         },
         {
-          "id": "it3180-q-m67-011",
+          "id": "it3180-q-m67-017",
           "chapterId": "it3180-ch-03",
-          "stemPreview": "Trong mô hình Agile Scrum, đâu là vai trò của kĩ sư kiểm thử phần mềm?",
+          "stemPreview": "Lựa chọn nào sau đây đúng là một giá trị trong những Tuyên ngôn về Agile?",
           "competingCount": 2,
-          "competingSummary": "Scrum Guide & Slide C3.4 (it3180-mat-014, tr. 7) → [opt-b] vs Lựa chọn chưa chấm của sinh viên (it3180-mat-067, tr. 5) → [opt-d]"
+          "competingSummary": "Slide C3.1 §3.2 Bản tuyên ngôn Agile (it3180-mat-011, tr. 11) & Agile Manifesto (2001) → [opt-c] vs Khóa nhúng Moodle LMS GK 20242 (it3180-mat-060, tr. 6, Câu 15 — nghi lỗi ngân hàng câu hỏi) → [opt-b]"
+        },
+        {
+          "id": "it3180-q-m67-036",
+          "chapterId": "it3180-ch-06",
+          "stemPreview": "Hãy mô hình hoá tình huống sau đây bằng biểu đồ UML usecase (2.0): *A mother cooks dinner toge…",
+          "competingCount": 2,
+          "competingSummary": "Slide chữa bài của giảng viên IT3180 (it3180-mat-072, tr. 33, Question 2) & chuẩn UML 2.x (UML @ Classroom) → [opt-a] vs Khóa nhúng Moodle LMS 20242 — 4/4 lượt (it3180-mat-064 tr. 125 & 135; it3180-mat-061 tr. 108 & 118) → [opt-d]"
+        },
+        {
+          "id": "it3180-q-lms-185",
+          "chapterId": "it3180-ch-06",
+          "stemPreview": "Hãy mô hình hoá tình huống sau đây bằng biểu đồ UML usecase (2.0): *A mother cooks dinner toge…",
+          "competingCount": 2,
+          "competingSummary": "Slide chữa bài của giảng viên IT3180 (it3180-mat-072, tr. 33, Question 2) & chuẩn UML 2.x (UML @ Classroom) → [opt-b] vs Khóa nhúng Moodle LMS 20242 — 4/4 lượt (it3180-mat-064 tr. 125 & 135; it3180-mat-061 tr. 108 & 118) → [opt-c]"
         },
         {
           "id": "it3180-q-lms-188",
           "chapterId": "it3180-ch-06",
           "stemPreview": "Trong sơ đồ use-case của UML, một usecase A bao gồm (includes) một usecase B có nghĩa là:",
           "competingCount": 2,
-          "competingSummary": "Đề mẫu CK 20252 chính thức (Câu 8, AMC), IT4082E (Câu 51) & Slide C6.5 (tr.24) — Chuẩn UML 2.x → [opt-b] vs Khóa nhúng Moodle LMS 20242 (BL-IT3180 mat-064, BL-IT4082 mat-061 & GK mat-060) → [opt-c]"
+          "competingSummary": "Chuẩn UML 2.x, Slide C6.5 (tr. 24), AMC 20252 (mat-080 Câu 8), mat-076 (Câu 51) & mat-072 (tr. 4, Câu 12) → [opt-b] vs Moodle LMS 20242 (mat-064 tr. 133, mat-061 tr. 116, mat-060 tr. 4) & MS Forms mat-071 (tr. 94, Câu 83, 1/1 Điểm) → [opt-c]"
         }
       ],
       "unverifiedItems": [
@@ -1896,161 +1919,112 @@
           "chapterId": "it3180-ch-06",
           "stemPreview": "Phát biểu nào sau đây là đúng với biểu đồ lớp sau đây?",
           "basis": "NO_KEY_AVAILABLE",
-          "note": "Câu sơ đồ lớp Tenant/Flat/Leasing Contract trong đề MOOC 20221 chưa công bố đáp án chính …"
-        },
-        {
-          "id": "it3180-q-m67-023",
-          "chapterId": "it3180-ch-07",
-          "stemPreview": "Khái niệm về thiết kế phần mềm:",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề MOOC 20221 không công bố đáp án chính thức; giữa 'Thiết kế chương trình, dữ liệu và gi…"
+          "note": "Đã kiểm tra trực quan biểu đồ it3180-fig-m67-p03-01.png (`Flat [1] --- [*] Leasing Contra…"
         },
         {
           "id": "it3180-q-m67-034",
           "chapterId": "it3180-ch-06",
           "stemPreview": "Phát biểu nào sau đây là đúng với biểu đồ lớp sau đây",
           "basis": "NO_KEY_AVAILABLE",
-          "note": "Câu sơ đồ lớp A/A1/A2/B trong đề MOOC 20221 chưa công bố đáp án chính thức và không có bả…"
-        },
-        {
-          "id": "it3180-q-m67-036",
-          "chapterId": "it3180-ch-06",
-          "stemPreview": "Hãy mô hình hoá tình huống sau đây bằng biểu đồ UML usecase (2.0): *A mother cooks dinner toge…",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Câu 4 phương án ảnh UML Use Case ('mother cooks dinner'): cả hai bản xuất LMS (mat-064 tr…"
-        },
-        {
-          "id": "it3180-q-m67-040",
-          "chapterId": "it3180-ch-05",
-          "stemPreview": "Sự cần thiết của QL cấu hình phần mềm:",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề MOOC 20221 ẩn kết quả chấm; chưa có khóa LMS/slide khớp nguyên văn giữa kiểm soát mọi …"
+          "note": "Đã kiểm tra trực quan biểu đồ it3180-fig-m67-p14-01.png (`A` có `{abstract}` và tự liên k…"
         },
         {
           "id": "it3180-q-m74-010",
           "chapterId": "it3180-ch-04",
           "stemPreview": "Rủi ro của quá trình phát triển phần mềm đến từ việc.......",
           "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề thi thử MOOC 20221 ẩn kết quả chấm và chưa có bản khớp nguyên văn trong ngân hàng LMS …"
+          "note": "Đề thi thử MOOC 20221 (it3180-mat-074, tr. 19) là bản trắng chưa chọn (0 chấm radio) và k…"
         },
         {
           "id": "it3180-q-m74-012",
           "chapterId": "it3180-ch-09",
           "stemPreview": "Kỹ thuật kiểm thử dựa trên bao phủ các câu lệnh mã nguồn cho phép kiểm chứng được tất cả mọi c…",
           "basis": "NO_KEY_AVAILABLE",
-          "note": "Câu Đúng/Sai trên đề thi thử MOOC không công bố khóa gốc; cần phân biệt giữa định nghĩa b…"
+          "note": "Câu Đúng/Sai trên đề thi thử MOOC 20221 (it3180-mat-074, tr. 20 & lượt OCR tr. 10) là bản…"
         },
         {
           "id": "it3180-q-m74-014",
           "chapterId": "it3180-ch-07",
           "stemPreview": "Đâu là mô tả đúng về qui trình đánh giá giao diện người dùng?",
           "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề thi thử MOOC 20221 không công bố khóa chấm; các phương án về đánh giá UI lặp/theo giai…"
-        },
-        {
-          "id": "it3180-q-f71-006",
-          "chapterId": "it3180-ch-06",
-          "stemPreview": "Hình sau thuộc loại biểu đồ nào trong UML?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Ảnh biểu đồ UML có trong PDF gốc (mat-071 tr.4, 527x320) nhưng chưa được crop sang public…"
-        },
-        {
-          "id": "it3180-q-f71-009",
-          "chapterId": "it3180-ch-06",
-          "stemPreview": "Hình sau thuộc loại biểu đồ nào trong UML?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Ảnh biểu đồ UML có trong PDF gốc (mat-071 tr.6, 726x332) nhưng chưa được crop sang public…"
+          "note": "Đề thi thử MOOC 20221 (it3180-mat-074, tr. 20) là bản trắng chưa chọn (0 chấm radio) và k…"
         },
         {
           "id": "it3180-q-f71-012",
           "chapterId": "it3180-ch-06",
           "stemPreview": "Hình sau thuộc loại biểu đồ nào trong UML?",
           "basis": "NO_KEY_AVAILABLE",
-          "note": "Ảnh biểu đồ UML không được tải/nhúng trong bản in PDF gốc (mat-071 tr.7, 0 ảnh). Dù bản n…"
-        },
-        {
-          "id": "it3180-q-f71-023",
-          "chapterId": "it3180-ch-07",
-          "stemPreview": "Các minh họa (mockup) của 3 màn hình trong một ứng dụng sau mắc phải lỗi thiết kế giao diện nà…",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Ảnh 3 mockup màn hình giao diện không được tải/nhúng trong bản in PDF gốc (mat-071 tr.12,…"
+          "note": "Đã kiểm tra chuyên sâu PDF stream gốc `it3180-mat-071` tr. 7: `imgs=0`, `Do=False`, `BI=F…"
         },
         {
           "id": "it3180-q-f71-036",
           "chapterId": "it3180-ch-07",
           "stemPreview": "Kiểu liên kết nào được thể hiện trong sơ đồ lớp sau?",
           "basis": "NO_KEY_AVAILABLE",
-          "note": "Ảnh sơ đồ lớp UML không được tải/nhúng trong bản in PDF gốc (mat-071 tr.17, 0 ảnh). Dù bả…"
-        },
-        {
-          "id": "it3180-q-f71-037",
-          "chapterId": "it3180-ch-06",
-          "stemPreview": "Lựa chọn nào sau đây KHÔNG được ngụ ý bởi sơ đồ lớp được đưa ra dưới đây?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Ảnh sơ đồ lớp UML không được tải/nhúng trong bản in PDF gốc (mat-071 tr.17, 0 ảnh). Dù bả…"
+          "note": "Đã kiểm tra chuyên sâu PDF stream gốc `it3180-mat-071` tr. 17: `imgs=0`, `Do=False`, `BI=…"
         },
         {
           "id": "it3180-q-f71-052",
           "chapterId": "it3180-ch-07",
           "stemPreview": "Minh họa thiết kế nhập dữ liệu trên màn hình trong một ứng dụng di động sau mắc phải lỗi thiết…",
           "basis": "NO_KEY_AVAILABLE",
-          "note": "Ảnh minh họa màn hình di động không được tải/nhúng trong bản in PDF gốc (mat-071 tr.24, 0…"
+          "note": "Đã kiểm tra chuyên sâu PDF stream gốc `it3180-mat-071` tr. 24: `imgs=0`, `Do=False`, `BI=…"
         },
         {
           "id": "it3180-q-f71-054",
           "chapterId": "it3180-ch-06",
           "stemPreview": "Cho biết ký hiệu trong hình biểu diễn cho quan hệ nào?",
           "basis": "NO_KEY_AVAILABLE",
-          "note": "Ảnh ký hiệu quan hệ UML không được tải/nhúng trong bản in PDF gốc (mat-071 tr.25, 0 ảnh).…"
+          "note": "Đã kiểm tra chuyên sâu PDF stream gốc `it3180-mat-071` tr. 25: `imgs=0`, `Do=False`, `BI=…"
         },
         {
           "id": "it3180-q-f71-059",
           "chapterId": "it3180-ch-06",
           "stemPreview": "Biểu đồ Lớp UML nào sau đây mô hình hóa chính xác nhất cho phát biểu: \"A Person keeps animals …",
           "basis": "NO_KEY_AVAILABLE",
-          "note": "Lưới 4 ảnh biểu đồ lớp UML (Option 1–4) không được tải/nhúng trong bản in PDF gốc (mat-07…"
+          "note": "Đã kiểm tra chuyên sâu PDF stream gốc `it3180-mat-071` tr. 27: `imgs=0`, `Do=False`, `BI=…"
         },
         {
           "id": "it3180-q-f71-068",
           "chapterId": "it3180-ch-06",
           "stemPreview": "Hình sau thuộc loại biểu đồ nào trong UML?",
           "basis": "NO_KEY_AVAILABLE",
-          "note": "Ảnh biểu đồ UML không được tải/nhúng trong bản in PDF gốc (mat-071 tr.31, 0 ảnh). Dù bản …"
+          "note": "Đã kiểm tra chuyên sâu PDF stream gốc `it3180-mat-071` tr. 31: `imgs=0`, `Do=False`, `BI=…"
         },
         {
           "id": "it3180-q-f71-079",
           "chapterId": "it3180-ch-06",
           "stemPreview": "Hình sau thuộc loại biểu đồ nào trong UML?",
           "basis": "NO_KEY_AVAILABLE",
-          "note": "Ảnh biểu đồ UML không được tải/nhúng trong bản in PDF gốc (mat-071 tr.36, 0 ảnh). Dù bản …"
+          "note": "Đã kiểm tra chuyên sâu PDF stream gốc `it3180-mat-071` tr. 36: `imgs=0`, `Do=False`, `BI=…"
         },
         {
           "id": "it3180-q-f71-081",
           "chapterId": "it3180-ch-06",
           "stemPreview": "Ký hiệu sau được sử dụng trong biểu đồ UML nào?",
           "basis": "NO_KEY_AVAILABLE",
-          "note": "Ảnh ký hiệu UML không được tải/nhúng trong bản in PDF gốc (mat-071 tr.37, 0 ảnh). Dù bản …"
+          "note": "Đã kiểm tra chuyên sâu PDF stream gốc `it3180-mat-071` tr. 37: `imgs=0`, `Do=False`, `BI=…"
         },
         {
           "id": "it3180-q-f71-085",
           "chapterId": "it3180-ch-06",
           "stemPreview": "Hình sau thuộc loại biểu đồ nào trong UML?",
           "basis": "NO_KEY_AVAILABLE",
-          "note": "Ảnh biểu đồ UML không được tải/nhúng trong bản in PDF gốc (mat-071 tr.39, 0 ảnh). Dù bản …"
+          "note": "Đã kiểm tra chuyên sâu PDF stream gốc `it3180-mat-071` tr. 39: `imgs=0`, `Do=False`, `BI=…"
         },
         {
           "id": "it3180-q-f71-090",
           "chapterId": "it3180-ch-07",
           "stemPreview": "Minh họa màn hình trong một ứng dụng sau mắc phải lỗi thiết kế giao diện nào?",
           "basis": "NO_KEY_AVAILABLE",
-          "note": "Ảnh minh họa màn hình giao diện không được tải/nhúng trong bản in PDF gốc (mat-071 tr.41,…"
+          "note": "Đã kiểm tra chuyên sâu PDF stream gốc `it3180-mat-071` tr. 41: `imgs=0`, `Do=False`, `BI=…"
         },
         {
           "id": "it3180-q-f71-100",
           "chapterId": "it3180-ch-06",
           "stemPreview": "Hình sau thuộc loại biểu đồ nào trong UML?",
           "basis": "NO_KEY_AVAILABLE",
-          "note": "Ảnh biểu đồ UML không được tải/nhúng trong bản in PDF gốc (mat-071 tr.45, 0 ảnh). Dù bản …"
+          "note": "Đã kiểm tra chuyên sâu PDF stream gốc `it3180-mat-071` tr. 45: `imgs=0`, `Do=False`, `BI=…"
         }
       ],
       "multiExamTopItems": [
@@ -2065,6 +2039,28 @@
             "it3180-exam-lms-final"
           ],
           "stemPreview": "Lựa chọn nào sau đây không phải là một quy tắc cơ bản của phong cách lập trình tốt?"
+        },
+        {
+          "id": "it3180-q-lms-083",
+          "chapterId": "it3180-ch-03",
+          "examCount": 3,
+          "examIds": [
+            "it3180-exam-20211-final",
+            "it3180-exam-20242-lms-ch03",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Thế nào là một mẫu thử?"
+        },
+        {
+          "id": "it3180-q-lms-163",
+          "chapterId": "it3180-ch-06",
+          "examCount": 3,
+          "examIds": [
+            "it3180-exam-20211-final",
+            "it3180-exam-20221-mock",
+            "it3180-exam-20242-lms-ch06"
+          ],
+          "stemPreview": "Trong lược đồ DFDs, các tương tác giữa người dùng với hệ thống được biểu thị bằng:"
         },
         {
           "id": "it3180-q-m63-013",
@@ -2087,6 +2083,17 @@
             "it3180-exam-lms-final"
           ],
           "stemPreview": "Trong các liệt kê sau, liệt kê nào chỉ chứa các ứng dụng hệ thống?"
+        },
+        {
+          "id": "it3180-q-m63-029",
+          "chapterId": "it3180-ch-09",
+          "examCount": 3,
+          "examIds": [
+            "it3180-exam-20211-final",
+            "it3180-exam-20221-mock",
+            "it3180-exam-lms-final"
+          ],
+          "stemPreview": "Kiểm thử chấp nhận được thực hiện ở phía khách hàng, tại môi trường làm việc của khá…"
         },
         {
           "id": "it3180-q-m63-048",
@@ -2152,6 +2159,26 @@
           "stemPreview": "Phát biểu nào sau đây đúng về Scrum Master trong mô hình Agile Scrum khi phát triển …"
         },
         {
+          "id": "it3180-q-lms-072",
+          "chapterId": "it3180-ch-03",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20211-final",
+            "it3180-exam-20242-lms-ch03"
+          ],
+          "stemPreview": "Product Backlog là gì?"
+        },
+        {
+          "id": "it3180-q-lms-080",
+          "chapterId": "it3180-ch-03",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20211-final",
+            "it3180-exam-20242-lms-ch03"
+          ],
+          "stemPreview": "Định nghĩa về mô hình chế thử nhanh (rapid/throwable prototype)."
+        },
+        {
           "id": "it3180-q-lms-082",
           "chapterId": "it3180-ch-03",
           "examCount": 2,
@@ -2162,14 +2189,14 @@
           "stemPreview": "Hình vẽ sau mô tả loại mô hình chế thử nào?"
         },
         {
-          "id": "it3180-q-lms-083",
-          "chapterId": "it3180-ch-03",
+          "id": "it3180-q-lms-148",
+          "chapterId": "it3180-ch-06",
           "examCount": 2,
           "examIds": [
-            "it3180-exam-20242-lms-ch03",
-            "it3180-exam-lms-final"
+            "it3180-exam-20211-final",
+            "it3180-exam-20242-lms-ch06"
           ],
-          "stemPreview": "Thế nào là một mẫu thử?"
+          "stemPreview": "Yêu cầu phi chức năng nào phù hợp với quan điểm của đội phát triển về một sản phẩm p…"
         },
         {
           "id": "it3180-q-lms-155",
@@ -2182,14 +2209,24 @@
           "stemPreview": "Một trong các đầu ra của bước phát hiện yêu cầu phần mềm?"
         },
         {
-          "id": "it3180-q-lms-163",
+          "id": "it3180-q-lms-162",
+          "chapterId": "it3180-ch-06",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20211-final",
+            "it3180-exam-20242-lms-ch06"
+          ],
+          "stemPreview": "Trong các lựa chọn dưới đây, đâu là các phần trong báo cáo khả thi?"
+        },
+        {
+          "id": "it3180-q-lms-184",
           "chapterId": "it3180-ch-06",
           "examCount": 2,
           "examIds": [
             "it3180-exam-20221-mock",
             "it3180-exam-20242-lms-ch06"
           ],
-          "stemPreview": "Trong lược đồ DFDs, các tương tác giữa người dùng với hệ thống được biểu thị bằng:"
+          "stemPreview": "Hãy lựa chọn phát biểu đúng cho biểu đồ sau đây."
         },
         {
           "id": "it3180-q-lms-187",
@@ -2200,6 +2237,26 @@
             "it3180-exam-20242-lms-ch06"
           ],
           "stemPreview": "Đâu là bước đầu tiên trong quá trình phân tích yêu cầu phần mềm?"
+        },
+        {
+          "id": "it3180-q-lms-189",
+          "chapterId": "it3180-ch-06",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20211-final",
+            "it3180-exam-20242-lms-ch06"
+          ],
+          "stemPreview": "Trong sơ đồ use-case của UML, mối quan hệ tổng quát hoá (generalization relationship…"
+        },
+        {
+          "id": "it3180-q-lms-190",
+          "chapterId": "it3180-ch-06",
+          "examCount": 2,
+          "examIds": [
+            "it3180-exam-20211-final",
+            "it3180-exam-20242-lms-ch06"
+          ],
+          "stemPreview": "Hãy mô hình hoá tình huống sau đây bằng biểu đồ UML usecase (2.0): *A teacher is con…"
         },
         {
           "id": "it3180-q-lms-248",
@@ -2222,94 +2279,14 @@
           "stemPreview": "Việc đo “độ mạnh” của sự kết nối giữa hai thành phần hệ thống được biết như là?"
         },
         {
-          "id": "it3180-q-m63-001",
-          "chapterId": "it3180-ch-09",
-          "examCount": 2,
-          "examIds": [
-            "it3180-exam-20221-mock",
-            "it3180-exam-lms-final"
-          ],
-          "stemPreview": "Một hoạt động cho phép kiểm tra xem liệu chúng ta đã phát triển một sản phẩm đúng ha…"
-        },
-        {
-          "id": "it3180-q-m63-005",
-          "chapterId": "it3180-ch-03",
-          "examCount": 2,
-          "examIds": [
-            "it3180-exam-20221-kip31-final",
-            "it3180-exam-lms-final"
-          ],
-          "stemPreview": "Mục đích của lược đồ Burndown Chart là gì?"
-        },
-        {
-          "id": "it3180-q-m63-007",
+          "id": "it3180-q-m60-019",
           "chapterId": "it3180-ch-04",
           "examCount": 2,
           "examIds": [
-            "it3180-exam-20221-kip31-final",
-            "it3180-exam-lms-final"
+            "it3180-exam-20211-final",
+            "it3180-exam-20221-mock"
           ],
-          "stemPreview": "Trong những vấn đề sau, vấn đề nào không thuộc phạm vi quản trị dự án?"
-        },
-        {
-          "id": "it3180-q-m63-009",
-          "chapterId": "it3180-ch-08",
-          "examCount": 2,
-          "examIds": [
-            "it3180-exam-20221-kip31-final",
-            "it3180-exam-lms-final"
-          ],
-          "stemPreview": "Lựa chọn nào là quá trình cải thiện mã nguồn mà không cần viết thêm các chức năng mớ…"
-        },
-        {
-          "id": "it3180-q-m63-010",
-          "chapterId": "it3180-ch-09",
-          "examCount": 2,
-          "examIds": [
-            "it3180-exam-20221-kip31-final",
-            "it3180-exam-lms-final"
-          ],
-          "stemPreview": "Kiểm thử được thực hiện bằng cách xác thực mã nguồn được gọi là gì?."
-        },
-        {
-          "id": "it3180-q-m63-014",
-          "chapterId": "it3180-ch-09",
-          "examCount": 2,
-          "examIds": [
-            "it3180-exam-20221-kip31-final",
-            "it3180-exam-lms-final"
-          ],
-          "stemPreview": "Thực hiện kiểm thử lại toàn bộ hệ thống phần mềm sau khi một thay đổi được tạo ra đư…"
-        },
-        {
-          "id": "it3180-q-m63-019",
-          "chapterId": "it3180-ch-07",
-          "examCount": 2,
-          "examIds": [
-            "it3180-exam-20221-kip31-final",
-            "it3180-exam-lms-final"
-          ],
-          "stemPreview": "Hình ảnh sau đây mô tả kiến trúc đơn giản của một hệ điều hành, hãy cho biết hình ản…"
-        },
-        {
-          "id": "it3180-q-m63-021",
-          "chapterId": "it3180-ch-08",
-          "examCount": 2,
-          "examIds": [
-            "it3180-exam-20242-lms-ch08",
-            "it3180-exam-lms-final"
-          ],
-          "stemPreview": "Lợi ích của việc rà soát mã nguồn?"
-        },
-        {
-          "id": "it3180-q-m63-026",
-          "chapterId": "it3180-ch-07",
-          "examCount": 2,
-          "examIds": [
-            "it3180-exam-20221-mock",
-            "it3180-exam-lms-final"
-          ],
-          "stemPreview": "Các kết quả trong giai đoạn thiết kế biểu diễn một bức tranh hoàn chỉnh của phần mềm…"
+          "stemPreview": "Lựa chọn đáp án không phải là ràng buộc của một dự án."
         }
       ],
       "materialUsage": [
@@ -2323,7 +2300,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 1,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2365,7 +2342,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 1,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2407,7 +2384,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 7,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2421,7 +2398,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 2,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2435,7 +2412,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 10,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2449,7 +2426,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 3,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2463,7 +2440,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 5,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2477,7 +2454,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 5,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2491,7 +2468,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 7,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2505,7 +2482,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 6,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2519,7 +2496,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 2,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2547,7 +2524,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 6,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2561,7 +2538,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 7,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2575,7 +2552,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 8,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2589,7 +2566,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 4,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2603,7 +2580,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 3,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2617,7 +2594,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 4,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2631,7 +2608,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 10,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2645,7 +2622,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 5,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2659,7 +2636,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 3,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2673,7 +2650,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 11,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2687,7 +2664,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 24,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2701,7 +2678,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 4,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2715,7 +2692,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 6,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2757,7 +2734,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 7,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2771,7 +2748,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 17,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2785,7 +2762,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 34,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2799,8 +2776,8 @@
           "extractionStatus": "NOT_YET_EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
-          "referencedByLessons": 0,
+          "referencedByQuestions": 3,
+          "referencedByLessons": 1,
           "referencedByExams": 0
         },
         {
@@ -2813,7 +2790,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 3,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2827,7 +2804,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 2,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2841,7 +2818,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 7,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2855,7 +2832,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 8,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2883,7 +2860,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 2,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2897,7 +2874,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 1,
+          "referencedByQuestions": 17,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2911,8 +2888,8 @@
           "extractionStatus": "NOT_YET_EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
-          "referencedByLessons": 0,
+          "referencedByQuestions": 3,
+          "referencedByLessons": 1,
           "referencedByExams": 0
         },
         {
@@ -2925,7 +2902,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 3,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2939,7 +2916,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 1,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2953,7 +2930,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 4,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -2981,7 +2958,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 2,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -3009,7 +2986,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 1,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -3023,7 +3000,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 1,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -3093,7 +3070,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 8,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -3107,7 +3084,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 2,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -3163,7 +3140,7 @@
           "extractionStatus": "PARTIALLY_EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "NEEDS_MANUAL_REVIEW",
-          "referencedByQuestions": 320,
+          "referencedByQuestions": 359,
           "referencedByLessons": 0,
           "referencedByExams": 0
         },
@@ -3177,7 +3154,7 @@
           "extractionStatus": "NOT_YET_EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "NEEDS_MANUAL_REVIEW",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 56,
           "referencedByLessons": 0,
           "referencedByExams": 0
         },
@@ -3205,7 +3182,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "NEEDS_MANUAL_REVIEW",
-          "referencedByQuestions": 348,
+          "referencedByQuestions": 350,
           "referencedByLessons": 0,
           "referencedByExams": 9
         },
@@ -3233,9 +3210,9 @@
           "extractionStatus": "NOT_YET_EXTRACTED",
           "publicationStatus": "HOLD_PRIVACY",
           "piiStatus": "REDACTION_REQUIRED",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 20,
           "referencedByLessons": 0,
-          "referencedByExams": 0
+          "referencedByExams": 1
         },
         {
           "materialId": "it3180-mat-067",
@@ -3261,7 +3238,7 @@
           "extractionStatus": "PARTIALLY_EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 9,
           "referencedByLessons": 0,
           "referencedByExams": 0
         },
@@ -3303,7 +3280,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "NEEDS_MANUAL_REVIEW",
-          "referencedByQuestions": 100,
+          "referencedByQuestions": 111,
           "referencedByLessons": 0,
           "referencedByExams": 1
         },
@@ -3317,7 +3294,7 @@
           "extractionStatus": "NOT_YET_EXTRACTED",
           "publicationStatus": "HOLD_PRIVACY",
           "piiStatus": "REDACTION_REQUIRED",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 52,
           "referencedByLessons": 0,
           "referencedByExams": 0
         },
@@ -3345,7 +3322,7 @@
           "extractionStatus": "PARTIALLY_EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "NEEDS_MANUAL_REVIEW",
-          "referencedByQuestions": 24,
+          "referencedByQuestions": 26,
           "referencedByLessons": 0,
           "referencedByExams": 1
         },
@@ -3359,9 +3336,9 @@
           "extractionStatus": "NOT_YET_EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "NEEDS_MANUAL_REVIEW",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 197,
           "referencedByLessons": 0,
-          "referencedByExams": 0
+          "referencedByExams": 1
         },
         {
           "materialId": "it3180-mat-076",
@@ -3483,8 +3460,8 @@
       "nameVi": "Phân tích & Thiết kế Hệ thống",
       "nameEn": "Systems Analysis & Design",
       "packPresent": true,
-      "packVersion": "1.0.0",
-      "updatedAt": "2026-12-08T21:40:40Z",
+      "packVersion": "1.1.0",
+      "updatedAt": "2026-12-09T10:09:01Z",
       "ledger": {
         "present": true,
         "totalFiles": 38,
@@ -3543,76 +3520,78 @@
         "pendingCount": 35
       },
       "questions": {
-        "uniqueTotal": 322,
-        "sourceBacked": 317,
+        "uniqueTotal": 463,
+        "sourceBacked": 458,
         "generatedPractice": 5,
-        "sourceBackedRatioPct": 98.45,
-        "verifiedRatioPct": 40.68,
-        "autoGradableVerified": 131,
-        "provisionalSeparate": 136,
-        "nonAutoGradable": 55,
+        "sourceBackedRatioPct": 98.92,
+        "verifiedRatioPct": 92.66,
+        "autoGradableVerified": 429,
+        "provisionalSeparate": 26,
+        "nonAutoGradable": 8,
         "byVerification": {
-          "VERIFIED": 131,
-          "PROVISIONAL": 136,
-          "CONFLICTING": 11,
-          "UNVERIFIED": 44
+          "VERIFIED": 429,
+          "PROVISIONAL": 26,
+          "CONFLICTING": 6,
+          "UNVERIFIED": 2
         },
         "bySourceType": {
-          "ORIGINAL_FINAL_EXAM": 183,
+          "ORIGINAL_FINAL_EXAM": 211,
           "ORIGINAL_QUIZ": 88,
-          "ORIGINAL_OTHER_SOURCE": 46,
+          "ORIGINAL_OTHER_SOURCE": 159,
           "ADAPTED_SOURCE": 0,
           "GENERATED_PRACTICE": 5
         },
         "byQuestionType": {
-          "single_choice": 280,
-          "multiple_choice": 42,
+          "single_choice": 412,
+          "multiple_choice": 51,
           "true_false": 0
         },
         "byDifficulty": {
-          "FOUNDATION": 46,
-          "STANDARD": 260,
-          "ADVANCED": 16,
+          "FOUNDATION": 158,
+          "STANDARD": 286,
+          "ADVANCED": 19,
           "UNCLASSIFIED": 0
         },
         "byAnswerBasis": {
-          "EMBEDDED_LMS_KEY": 90,
-          "OFFICIAL_KEY": 36,
-          "COMMUNITY_OR_STUDENT_KEY": 136,
-          "NO_KEY_AVAILABLE": 44,
-          "CONFLICTING_SOURCES": 11,
-          "LECTURER_SLIDE_PROOF": 5
+          "EMBEDDED_LMS_KEY": 92,
+          "NO_KEY_AVAILABLE": 2,
+          "OFFICIAL_KEY": 38,
+          "LECTURER_SLIDE_PROOF": 280,
+          "TEXTBOOK_OR_MATH_PROOF": 22,
+          "CONFLICTING_SOURCES": 6,
+          "INDEPENDENT_SOLVE": 4,
+          "COMMUNITY_OR_STUDENT_KEY": 19
         },
         "scriptVerifiedCount": 0,
         "pedagogy": {
-          "withFullOptionExplanations": 322,
-          "withCalculationSteps": 0,
-          "withCommonPitfalls": 322,
-          "withKeyTakeaway": 322,
+          "withFullOptionExplanations": 463,
+          "withCalculationSteps": 32,
+          "withCommonPitfalls": 463,
+          "withKeyTakeaway": 463,
           "byHintCount": {
             "0": 0,
             "1": 0,
             "2": 0,
-            "3": 322
+            "3": 463
           },
-          "withRelatedLessons": 322,
-          "withFigures": 115,
+          "withRelatedLessons": 463,
+          "withFigures": 127,
           "withTableData": 0,
-          "withCodeBlock": 0,
-          "withKatex": 2,
+          "withCodeBlock": 1,
+          "withKatex": 7,
           "withSharedContext": 0
         },
         "deduplication": {
-          "rawExamAppearances": 307,
-          "multiExamUniqueQuestions": 34,
-          "mergedDuplicateAppearances": 36
+          "rawExamAppearances": 344,
+          "multiExamUniqueQuestions": 41,
+          "mergedDuplicateAppearances": 45
         }
       },
       "exams": {
         "total": 18,
         "byCompleteness": {
-          "COMPLETE": 11,
-          "PARTIAL": 5,
+          "COMPLETE": 14,
+          "PARTIAL": 2,
           "EXCERPT": 2
         },
         "bySourceType": {
@@ -3622,9 +3601,9 @@
         },
         "byKeyStatus": {
           "COMPLETE_OFFICIAL": 7,
-          "MIXED": 5,
+          "MIXED": 6,
           "PARTIAL_KEY": 1,
-          "NO_KEY": 4,
+          "NO_KEY": 3,
           "COMMUNITY_KEY": 1
         },
         "items": [
@@ -3693,10 +3672,10 @@
             "answerKeyStatus": "COMPLETE_OFFICIAL",
             "sourceMaterialId": "it3120-mat-026",
             "verification": {
-              "VERIFIED": 20,
+              "VERIFIED": 19,
               "PROVISIONAL": 0,
               "CONFLICTING": 0,
-              "UNVERIFIED": 0
+              "UNVERIFIED": 1
             },
             "generatedInExam": 0
           },
@@ -3711,8 +3690,8 @@
             "answerKeyStatus": "MIXED",
             "sourceMaterialId": "it3120-mat-035",
             "verification": {
-              "VERIFIED": 1,
-              "PROVISIONAL": 16,
+              "VERIFIED": 17,
+              "PROVISIONAL": 0,
               "CONFLICTING": 0,
               "UNVERIFIED": 0
             },
@@ -3747,10 +3726,10 @@
             "answerKeyStatus": "PARTIAL_KEY",
             "sourceMaterialId": "it3120-mat-037",
             "verification": {
-              "VERIFIED": 11,
-              "PROVISIONAL": 0,
+              "VERIFIED": 15,
+              "PROVISIONAL": 1,
               "CONFLICTING": 0,
-              "UNVERIFIED": 5
+              "UNVERIFIED": 0
             },
             "generatedInExam": 0
           },
@@ -3783,10 +3762,10 @@
             "answerKeyStatus": "NO_KEY",
             "sourceMaterialId": "it3120-mat-034",
             "verification": {
-              "VERIFIED": 0,
-              "PROVISIONAL": 0,
+              "VERIFIED": 15,
+              "PROVISIONAL": 1,
               "CONFLICTING": 0,
-              "UNVERIFIED": 16
+              "UNVERIFIED": 0
             },
             "generatedInExam": 0
           },
@@ -3819,10 +3798,10 @@
             "answerKeyStatus": "NO_KEY",
             "sourceMaterialId": "it3120-mat-033",
             "verification": {
-              "VERIFIED": 0,
+              "VERIFIED": 4,
               "PROVISIONAL": 0,
               "CONFLICTING": 0,
-              "UNVERIFIED": 5
+              "UNVERIFIED": 1
             },
             "generatedInExam": 0
           },
@@ -3831,16 +3810,16 @@
             "title": "Đề thi cuối kỳ IT3120 — Kỳ 20222 (Kíp 3 — Bản A)",
             "semester": "20222",
             "sourceType": "ORIGINAL_FINAL_EXAM",
-            "completeness": "PARTIAL",
+            "completeness": "COMPLETE",
             "expectedQuestionCount": 24,
-            "actualQuestionCount": 23,
+            "actualQuestionCount": 24,
             "answerKeyStatus": "MIXED",
             "sourceMaterialId": "it3120-mat-023",
             "verification": {
-              "VERIFIED": 0,
-              "PROVISIONAL": 13,
-              "CONFLICTING": 2,
-              "UNVERIFIED": 8
+              "VERIFIED": 24,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
             },
             "generatedInExam": 0
           },
@@ -3849,16 +3828,16 @@
             "title": "Đề thi cuối kỳ IT3120 — Kỳ 20222 (Kíp 3 — Bản B)",
             "semester": "20222",
             "sourceType": "ORIGINAL_FINAL_EXAM",
-            "completeness": "PARTIAL",
+            "completeness": "COMPLETE",
             "expectedQuestionCount": 24,
-            "actualQuestionCount": 23,
+            "actualQuestionCount": 24,
             "answerKeyStatus": "MIXED",
             "sourceMaterialId": "it3120-mat-023",
             "verification": {
-              "VERIFIED": 0,
-              "PROVISIONAL": 17,
-              "CONFLICTING": 2,
-              "UNVERIFIED": 4
+              "VERIFIED": 24,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 0,
+              "UNVERIFIED": 0
             },
             "generatedInExam": 0
           },
@@ -3873,9 +3852,9 @@
             "answerKeyStatus": "MIXED",
             "sourceMaterialId": "it3120-mat-022",
             "verification": {
-              "VERIFIED": 0,
-              "PROVISIONAL": 17,
-              "CONFLICTING": 7,
+              "VERIFIED": 22,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 2,
               "UNVERIFIED": 0
             },
             "generatedInExam": 0
@@ -3891,9 +3870,9 @@
             "answerKeyStatus": "MIXED",
             "sourceMaterialId": "it3120-mat-022",
             "verification": {
-              "VERIFIED": 0,
-              "PROVISIONAL": 19,
-              "CONFLICTING": 5,
+              "VERIFIED": 23,
+              "PROVISIONAL": 0,
+              "CONFLICTING": 1,
               "UNVERIFIED": 0
             },
             "generatedInExam": 0
@@ -3909,8 +3888,8 @@
             "answerKeyStatus": "COMMUNITY_KEY",
             "sourceMaterialId": "it3120-mat-032",
             "verification": {
-              "VERIFIED": 0,
-              "PROVISIONAL": 24,
+              "VERIFIED": 24,
+              "PROVISIONAL": 0,
               "CONFLICTING": 0,
               "UNVERIFIED": 0
             },
@@ -3927,28 +3906,28 @@
             "answerKeyStatus": "NO_KEY",
             "sourceMaterialId": "it3120-mat-031",
             "verification": {
-              "VERIFIED": 0,
+              "VERIFIED": 3,
               "PROVISIONAL": 0,
               "CONFLICTING": 0,
-              "UNVERIFIED": 3
+              "UNVERIFIED": 0
             },
             "generatedInExam": 0
           },
           {
             "id": "it3120-exam-20211-final",
-            "title": "Đề thi cuối kỳ IT3120 — Kỳ 20211 (OCR ảnh chụp Moodle — Một phần)",
+            "title": "Đề thi cuối kỳ IT3120 — Kỳ 20211 (OCR ảnh chụp Moodle)",
             "semester": "20211",
             "sourceType": "ORIGINAL_FINAL_EXAM",
-            "completeness": "PARTIAL",
-            "expectedQuestionCount": 46,
-            "actualQuestionCount": 5,
-            "answerKeyStatus": "NO_KEY",
+            "completeness": "COMPLETE",
+            "expectedQuestionCount": 40,
+            "actualQuestionCount": 40,
+            "answerKeyStatus": "MIXED",
             "sourceMaterialId": "it3120-mat-020",
             "verification": {
-              "VERIFIED": 0,
-              "PROVISIONAL": 0,
+              "VERIFIED": 33,
+              "PROVISIONAL": 7,
               "CONFLICTING": 0,
-              "UNVERIFIED": 5
+              "UNVERIFIED": 0
             },
             "generatedInExam": 0
           }
@@ -3970,15 +3949,15 @@
             "examWeightPercent": 8,
             "topics": 2,
             "lessons": 1,
-            "questions": 27,
-            "sourceQuestions": 27,
+            "questions": 35,
+            "sourceQuestions": 35,
             "generatedQuestions": 0,
-            "VERIFIED": 11,
-            "PROVISIONAL": 7,
-            "CONFLICTING": 4,
-            "UNVERIFIED": 5,
+            "VERIFIED": 32,
+            "PROVISIONAL": 2,
+            "CONFLICTING": 1,
+            "UNVERIFIED": 0,
             "flashcards": 7,
-            "cheatSheetEntries": 0
+            "cheatSheetEntries": 2
           },
           {
             "id": "it3120-ch-02",
@@ -3994,8 +3973,8 @@
             "PROVISIONAL": 0,
             "CONFLICTING": 0,
             "UNVERIFIED": 0,
-            "flashcards": 6,
-            "cheatSheetEntries": 0
+            "flashcards": 7,
+            "cheatSheetEntries": 6
           },
           {
             "id": "it3120-ch-03",
@@ -4004,13 +3983,13 @@
             "examWeightPercent": 8,
             "topics": 2,
             "lessons": 1,
-            "questions": 10,
-            "sourceQuestions": 10,
+            "questions": 13,
+            "sourceQuestions": 13,
             "generatedQuestions": 0,
-            "VERIFIED": 5,
-            "PROVISIONAL": 3,
+            "VERIFIED": 12,
+            "PROVISIONAL": 0,
             "CONFLICTING": 0,
-            "UNVERIFIED": 2,
+            "UNVERIFIED": 1,
             "flashcards": 6,
             "cheatSheetEntries": 0
           },
@@ -4021,15 +4000,15 @@
             "examWeightPercent": 14,
             "topics": 2,
             "lessons": 2,
-            "questions": 51,
-            "sourceQuestions": 51,
+            "questions": 100,
+            "sourceQuestions": 100,
             "generatedQuestions": 0,
-            "VERIFIED": 17,
-            "PROVISIONAL": 27,
+            "VERIFIED": 95,
+            "PROVISIONAL": 5,
             "CONFLICTING": 0,
-            "UNVERIFIED": 7,
+            "UNVERIFIED": 0,
             "flashcards": 9,
-            "cheatSheetEntries": 0
+            "cheatSheetEntries": 3
           },
           {
             "id": "it3120-ch-05",
@@ -4038,15 +4017,15 @@
             "examWeightPercent": 14,
             "topics": 2,
             "lessons": 2,
-            "questions": 83,
-            "sourceQuestions": 83,
+            "questions": 111,
+            "sourceQuestions": 111,
             "generatedQuestions": 0,
-            "VERIFIED": 29,
-            "PROVISIONAL": 40,
-            "CONFLICTING": 1,
-            "UNVERIFIED": 13,
-            "flashcards": 10,
-            "cheatSheetEntries": 0
+            "VERIFIED": 101,
+            "PROVISIONAL": 7,
+            "CONFLICTING": 2,
+            "UNVERIFIED": 1,
+            "flashcards": 11,
+            "cheatSheetEntries": 4
           },
           {
             "id": "it3120-ch-06",
@@ -4055,15 +4034,15 @@
             "examWeightPercent": 18,
             "topics": 3,
             "lessons": 3,
-            "questions": 68,
-            "sourceQuestions": 68,
+            "questions": 79,
+            "sourceQuestions": 79,
             "generatedQuestions": 0,
-            "VERIFIED": 27,
-            "PROVISIONAL": 22,
-            "CONFLICTING": 5,
-            "UNVERIFIED": 14,
-            "flashcards": 12,
-            "cheatSheetEntries": 0
+            "VERIFIED": 75,
+            "PROVISIONAL": 1,
+            "CONFLICTING": 3,
+            "UNVERIFIED": 0,
+            "flashcards": 13,
+            "cheatSheetEntries": 6
           },
           {
             "id": "it3120-ch-07",
@@ -4072,15 +4051,15 @@
             "examWeightPercent": 10,
             "topics": 2,
             "lessons": 1,
-            "questions": 20,
-            "sourceQuestions": 20,
+            "questions": 31,
+            "sourceQuestions": 31,
             "generatedQuestions": 0,
-            "VERIFIED": 11,
-            "PROVISIONAL": 9,
+            "VERIFIED": 27,
+            "PROVISIONAL": 4,
             "CONFLICTING": 0,
             "UNVERIFIED": 0,
             "flashcards": 7,
-            "cheatSheetEntries": 0
+            "cheatSheetEntries": 3
           },
           {
             "id": "it3120-ch-08",
@@ -4089,13 +4068,13 @@
             "examWeightPercent": 8,
             "topics": 2,
             "lessons": 1,
-            "questions": 17,
-            "sourceQuestions": 16,
+            "questions": 42,
+            "sourceQuestions": 41,
             "generatedQuestions": 1,
-            "VERIFIED": 5,
-            "PROVISIONAL": 10,
-            "CONFLICTING": 1,
-            "UNVERIFIED": 1,
+            "VERIFIED": 38,
+            "PROVISIONAL": 4,
+            "CONFLICTING": 0,
+            "UNVERIFIED": 0,
             "flashcards": 7,
             "cheatSheetEntries": 0
           },
@@ -4109,12 +4088,12 @@
             "questions": 23,
             "sourceQuestions": 23,
             "generatedQuestions": 0,
-            "VERIFIED": 11,
-            "PROVISIONAL": 12,
+            "VERIFIED": 23,
+            "PROVISIONAL": 0,
             "CONFLICTING": 0,
             "UNVERIFIED": 0,
             "flashcards": 6,
-            "cheatSheetEntries": 0
+            "cheatSheetEntries": 2
           },
           {
             "id": "it3120-ch-10",
@@ -4123,32 +4102,29 @@
             "examWeightPercent": 8,
             "topics": 2,
             "lessons": 1,
-            "questions": 18,
-            "sourceQuestions": 18,
+            "questions": 24,
+            "sourceQuestions": 24,
             "generatedQuestions": 0,
-            "VERIFIED": 10,
-            "PROVISIONAL": 6,
+            "VERIFIED": 21,
+            "PROVISIONAL": 3,
             "CONFLICTING": 0,
-            "UNVERIFIED": 2,
-            "flashcards": 10,
-            "cheatSheetEntries": 0
+            "UNVERIFIED": 0,
+            "flashcards": 11,
+            "cheatSheetEntries": 3
           }
         ],
         "gaps": {
           "chaptersWithoutQuestions": [],
           "chaptersWithoutLessons": [],
-          "topicsWithoutQuestions": [
-            "it3120-tp-req-engineering",
-            "it3120-tp-bce-analysis"
-          ]
+          "topicsWithoutQuestions": []
         }
       },
       "lessons": {
         "count": 14,
         "totalEstimatedMinutes": 420,
         "objectives": 56,
-        "definitions": 64,
-        "keyPoints": 64,
+        "definitions": 67,
+        "keyPoints": 70,
         "formulas": 3,
         "examples": 14,
         "workedCalculations": 1,
@@ -4161,434 +4137,127 @@
       "cheatsheets": {
         "count": 2,
         "groups": 8,
-        "entries": 27,
-        "highYieldEntries": 22,
+        "entries": 29,
+        "highYieldEntries": 23,
         "estimatedPrintPages": 6,
         "byKind": {
           "COMPARISON": 10,
           "TERM": 5,
           "PITFALL": 1,
-          "DEFINITION": 3,
+          "DEFINITION": 4,
           "DIAGRAM": 1,
           "TIP": 2,
-          "FORMULA": 3,
+          "FORMULA": 4,
           "ALGORITHM": 2
         }
       },
       "flashcards": {
-        "count": 80,
+        "count": 84,
         "byKind": {
-          "CONCEPT": 27,
+          "CONCEPT": 30,
           "TERM": 14,
           "CONFUSABLE": 32,
-          "FORMULA": 3,
+          "FORMULA": 4,
           "DIAGRAM": 4
         }
       },
       "contextsCount": 0,
       "materialsCount": 38,
-      "materialsReferencedCount": 28,
+      "materialsReferencedCount": 30,
       "integrity": {
-        "totalSourceRefs": 1228,
+        "totalSourceRefs": 1797,
         "brokenSourceRefs": 0,
         "withoutSourceRefNonGenerated": 0,
         "examContaminations": 0,
-        "uniqueFiguresReferenced": 207,
-        "originalCropRefs": 223,
-        "derivativeFigureRefs": 0,
+        "uniqueFiguresReferenced": 218,
+        "originalCropRefs": 233,
+        "derivativeFigureRefs": 2,
         "missingFiguresCount": 0,
         "missingFigures": []
       },
       "conflictingItems": [
         {
-          "id": "it3120-q-ck222a-003",
-          "chapterId": "it3120-ch-06",
-          "stemPreview": "Các thông điệp messageB và messageC được gửi ...",
-          "competingCount": 2,
-          "competingSummary": "it3120-mat-023 (Câu 16, tr. 17) → [opt-a] vs it3120-mat-023 (Câu 4, tr. 2) → [opt-b]"
-        },
-        {
-          "id": "it3120-q-ck222a-009",
-          "chapterId": "it3120-ch-06",
-          "stemPreview": "Thông điệp messageA được gửi ...",
-          "competingCount": 2,
-          "competingSummary": "it3120-mat-023 (Câu 14, tr. 6) → [opt-a] vs it3120-mat-023 (Câu 5, tr. 13) → [opt-b]"
-        },
-        {
-          "id": "it3120-q-ck221l-003",
-          "chapterId": "it3120-ch-01",
-          "stemPreview": "Chọn nhận xét đúng nhất về khái niệm Hệ thống thông tin?",
-          "competingCount": 2,
-          "competingSummary": "Khoanh mực xanh/đen SV (oosad-pp2-1 (1).pdf) → [opt-b] vs Khoanh mực đỏ SV (cuối kì 20221.pdf) & Khoanh mực xanh SV (oosad-pp2-1.pdf) → [opt-d]"
-        },
-        {
-          "id": "it3120-q-ck221l-018",
-          "chapterId": "it3120-ch-06",
-          "stemPreview": "Chọn nhận xét đúng nhất về vấn đề cân bằng biểu đồ tuần tự và ma trận CRUD?",
-          "competingCount": 2,
-          "competingSummary": "Khoanh mực đỏ SV (cuối kì 20221.pdf) & Khoanh mực xanh SV (oosad-pp2-1.pdf) → [opt-c] vs Khoanh mực xanh/đen SV (oosad-pp2-1 (1).pdf) → [opt-d]"
-        },
-        {
           "id": "it3120-q-ck221l-020",
           "chapterId": "it3120-ch-06",
           "stemPreview": "Xét 1 phương thức tìm kiếm (TimKiem) của 1 lớp được thiết kế để lưu 1 danh sách người dùng. Gi…",
           "competingCount": 2,
-          "competingSummary": "Khoanh mực đỏ SV (cuối kì 20221.pdf) → [opt-a] vs Khoanh mực xanh/đen SV (oosad-pp2-1 (1).pdf) → [opt-c]"
-        },
-        {
-          "id": "it3120-q-ck221l-021",
-          "chapterId": "it3120-ch-08",
-          "stemPreview": "Giả sử trong 1 hệ thống đang được phát triển khách hàng sử dụng dịch vụ có thể là người hoặc c…",
-          "competingCount": 2,
-          "competingSummary": "Khoanh mực đỏ SV (cuối kì 20221.pdf) → [opt-c] vs Khoanh mực xanh/đen SV (oosad-pp2-1 (1).pdf) → [opt-d]"
-        },
-        {
-          "id": "it3120-q-ck221l-024",
-          "chapterId": "it3120-ch-01",
-          "stemPreview": "Trong số các phương pháp phát triển hệ thống được liệt kê phương pháp nào được cho là lựa chọn…",
-          "competingCount": 2,
-          "competingSummary": "Khoanh mực đỏ SV (cuối kì 20221.pdf) & Khoanh mực xanh SV (oosad-pp2-1.pdf) → [opt-c] vs Khoanh mực xanh/đen SV (oosad-pp2-1 (1).pdf) → [opt-d]"
-        },
-        {
-          "id": "it3120-q-ck221c-001",
-          "chapterId": "it3120-ch-01",
-          "stemPreview": "Loại biểu đồ nào không thuộc nhóm mô hình cấu trúc?",
-          "competingCount": 2,
-          "competingSummary": "Khoanh mực đỏ SV (cuối kì 20221.pdf) → [opt-b] vs Khoanh mực xanh SV (oosad-pp2-2.pdf) → [opt-d]"
-        },
-        {
-          "id": "it3120-q-ck221c-006",
-          "chapterId": "it3120-ch-05",
-          "stemPreview": "Chọn cơ số hợp lệ cho vị trí y?",
-          "competingCount": 2,
-          "competingSummary": "Khoanh mực đỏ SV (cuối kì 20221.pdf) → [opt-d] vs Khoanh mực xanh SV (oosad-pp2-2.pdf) → [opt-b]"
-        },
-        {
-          "id": "it3120-q-ck221c-009",
-          "chapterId": "it3120-ch-06",
-          "stemPreview": "Hãy chọn biểu đồ tuần tự tương thích với biểu đồ lớp như trong hình?",
-          "competingCount": 2,
-          "competingSummary": "Khoanh mực đỏ SV (cuối kì 20221.pdf) → [opt-c] vs Khoanh mực xanh SV (oosad-pp2-2.pdf) → [opt-d]"
+          "competingSummary": "Khoanh mực đỏ SV (it3120-mat-022) & cách đọc 1 nhiệm vụ lọc đơn (Functional) → [opt-a] vs Khoanh mực xanh SV (it3120-mat-015) & cách đọc gom 3 kiểu tìm kiếm (Logical) → [opt-c]"
         },
         {
           "id": "it3120-q-ck221c-015",
           "chapterId": "it3120-ch-01",
           "stemPreview": "Trong số các phương pháp phát triển hệ thống được liệt kê phương pháp nào được cho là lựa chọn…",
+          "competingCount": 3,
+          "competingSummary": "Giáo trình Dennis, Wixom & Roth (bản 3e–4e & bản UML) — bảng Criteria for Selecting a Methodology → [opt-c] vs Khoanh mực đỏ SV (cuối kì 20221.pdf) & Dennis 6th ed. (Parallel = Good) → [opt-b] vs Khoanh mực xanh SV (oosad-pp2-2.pdf) → [opt-a]"
+        },
+        {
+          "id": "it3120-q-m29v11-010",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Một hệ thống quản lý nhân sự trong công ty. Có một usecase như sau: nhân viên mới (Employee) đ…",
           "competingCount": 2,
-          "competingSummary": "Khoanh mực đỏ SV (cuối kì 20221.pdf) → [opt-b] vs Khoanh mực xanh SV (oosad-pp2-2.pdf) → [opt-a]"
+          "competingSummary": "Phân tích độc lập theo slide HUST IT3120 (mô hình lớp phân tích BCE) → [opt-d] vs Highlight vàng (#ffff00) trên đề giữa kỳ 20242 cộng đồng (it3120-mat-029) → [opt-b]"
+        },
+        {
+          "id": "it3120-q-m29v11-072",
+          "chapterId": "it3120-ch-05",
+          "stemPreview": "Theo em phát biểu nào là đúng",
+          "competingCount": 2,
+          "competingSummary": "Cách hiểu suy diễn từ sơ đồ rút gọn trong đề trắc nghiệm → [opt-a] vs Chuẩn đặc tả UML 2.x (OMG) đối chiếu sơ đồ it3120-fig-m29-p11-01 → [opt-b,opt-d,opt-e]"
+        },
+        {
+          "id": "it3120-q-m29v11-086",
+          "chapterId": "it3120-ch-05",
+          "stemPreview": "Chọn câu trả lời sai",
+          "competingCount": 2,
+          "competingSummary": "Chứng minh trực tiếp từ biểu đồ lớp gốc it3120-fig-m29-p14-01 → [opt-a] vs Đánh dấu tô vàng cộng đồng (#ffff00) trong it3120-mat-029 tr. 14 → [opt-f]"
+        },
+        {
+          "id": "it3120-q-m29v11-112",
+          "chapterId": "it3120-ch-06",
+          "stemPreview": "Trong các đối tượng sau đây, đối tượng nào chỉ gửi thông điệp đến các đối tượng cùng loại với …",
+          "competingCount": 2,
+          "competingSummary": "Slide bài giảng chính thức HUST IT3120 (it3120-mat-007 tr. 25) → [opt-c] vs Đánh dấu tô vàng cộng đồng (#ffff00) trong it3120-mat-029 tr. 16 → [opt-f]"
         }
       ],
       "unverifiedItems": [
         {
-          "id": "it3120-q-ck222a-001",
-          "chapterId": "it3120-ch-06",
-          "stemPreview": "Trong sơ đồ trình tự thì ký hiệu ”[ ]” biểu diễn ...",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Có 2 đánh dấu highlight/mực chồng chéo trên cùng câu đơn chọn (#01ef47, tr. 1) — giữ UNVE…"
-        },
-        {
-          "id": "it3120-q-ck222a-002",
-          "chapterId": "it3120-ch-04",
-          "stemPreview": "Đối với sơ đồ ca sử dụng sau, phát biểu nào là đúng? 1:07:10",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề daotao.ai CK 20222 (#9e7625, tr. 1) chưa có đáp án xác nhận."
-        },
-        {
-          "id": "it3120-q-ck222a-004",
-          "chapterId": "it3120-ch-06",
-          "stemPreview": "Sự ứng xử (đầu ra của máy trạng thái) của một đối tượng được thể hiện ...",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề daotao.ai CK 20222 (#44905f, tr. 2) chưa có đáp án xác nhận."
-        },
-        {
-          "id": "it3120-q-ck222a-008",
-          "chapterId": "it3120-ch-04",
-          "stemPreview": "Đâu là thiết kế chi tiết phù hợp nhất cho lớp \"Lop\"?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề daotao.ai CK 20222 (#39034b, tr. 5) chưa có đáp án xác nhận."
-        },
-        {
-          "id": "it3120-q-ck222a-010",
+          "id": "it3120-q-ck242k5-008",
           "chapterId": "it3120-ch-05",
-          "stemPreview": "Cái nào dưới đây không phải là biểu diễn hợp lệ của cơ số (multiplicity) của 1 liên kết giữa 2…",
+          "stemPreview": "Trong bối cảnh hệ thống giả lập thế giới thực, em hãy thực hiện các lựa chọn để hoàn thiện sơ …",
           "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề daotao.ai CK 20222 (#faa757, tr. 6) chưa có đáp án xác nhận."
-        },
-        {
-          "id": "it3120-q-ck222a-011",
-          "chapterId": "it3120-ch-06",
-          "stemPreview": "Trong phân tích tương tác, đối tượng lớp A gửi một thông điệp gọi (call message) methodX tới đ…",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề daotao.ai CK 20222 (#3ebee7, tr. 7) chưa có đáp án xác nhận."
-        },
-        {
-          "id": "it3120-q-ck222a-014",
-          "chapterId": "it3120-ch-05",
-          "stemPreview": "1:07:10 Những trường hợp nào nên đưa các lớp vào cùng một gói (Chọn các đáp án phù hợp)",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề daotao.ai CK 20222 (#b2911e, tr. 8) chưa có đáp án xác nhận."
-        },
-        {
-          "id": "it3120-q-ck222a-015",
-          "chapterId": "it3120-ch-05",
-          "stemPreview": "Trong việc thiết kế chi tiết, những hình thức nào thường được sử dụng để tư liệu hóa phương th…",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề daotao.ai CK 20222 (#05938e, tr. 9) chưa có đáp án xác nhận."
-        },
-        {
-          "id": "it3120-q-ck222b-012",
-          "chapterId": "it3120-ch-05",
-          "stemPreview": "Những trường hợp nào nên đưa các lớp vào cùng một gói (Chọn các đáp án phù hợp)",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Có 2 đánh dấu highlight/mực chồng chéo trên cùng câu đơn chọn (#11e60b, tr. 15) — giữ UNV…"
-        },
-        {
-          "id": "it3120-q-ck222b-014",
-          "chapterId": "it3120-ch-03",
-          "stemPreview": "Các yêu cầu nào sau đây là yêu cầu phi chức năng?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Có 2 đánh dấu highlight/mực chồng chéo trên cùng câu đơn chọn (#19c88a, tr. 16) — giữ UNV…"
-        },
-        {
-          "id": "it3120-q-to242b-001",
-          "chapterId": "it3120-ch-04",
-          "stemPreview": "Loại liên kết nào có trong sơ đồ CSD?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề demo Tổng ôn 2 (27/02/2025, tr. 2) chưa có đáp án đi kèm."
-        },
-        {
-          "id": "it3120-q-to242b-002",
-          "chapterId": "it3120-ch-06",
-          "stemPreview": "Chọn các nhận xét đùng về mô tả hoạt động sau? Người dùng nhập các thông tin chi tiết về sản p…",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề demo Tổng ôn 2 (27/02/2025, tr. 3) chưa có đáp án đi kèm."
-        },
-        {
-          "id": "it3120-q-to242b-003",
-          "chapterId": "it3120-ch-05",
-          "stemPreview": "Mô hình nào phù hợp với mô tả một đơn hàng có thể bao gồm nhiều mục hàng và mỗi mục hàng phải …",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề demo Tổng ôn 2 (27/02/2025, tr. 3) chưa có đáp án đi kèm."
-        },
-        {
-          "id": "it3120-q-to242b-004",
-          "chapterId": "it3120-ch-05",
-          "stemPreview": "Khi giản lược sơ đồ lớp trong mô hình hóa lĩnh vực (mô hình hóa cấu trúc) thành phần nào trong…",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề demo Tổng ôn 2 (27/02/2025, tr. 4) chưa có đáp án đi kèm."
-        },
-        {
-          "id": "it3120-q-to242b-005",
-          "chapterId": "it3120-ch-06",
-          "stemPreview": "Chọn các thành phần có trong SSD?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề demo Tổng ôn 2 (27/02/2025, tr. 4) chưa có đáp án đi kèm."
-        },
-        {
-          "id": "it3120-q-tt241-001",
-          "chapterId": "it3120-ch-01",
-          "stemPreview": "Loại sơ đồ nào thuộc nhóm hành vi?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt241-002",
-          "chapterId": "it3120-ch-04",
-          "stemPreview": "Mô hình hóa chức năng là hoạt động tiêu biểu trong pha nào trong SDLC?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt241-003",
-          "chapterId": "it3120-ch-04",
-          "stemPreview": "Các thành phần nào được tập trung làm rõ trong mô hình hóa chức năng? (chọn tất cả)",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt241-004",
-          "chapterId": "it3120-ch-04",
-          "stemPreview": "Chọn biểu diễn đúng mô tả trong tiến trình thực hiện CSD Do A luôn thực hiện CSD Do B?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt241-005",
-          "chapterId": "it3120-ch-04",
-          "stemPreview": "Trong sơ đồ ca sử dụng quan hệ nào có nghĩa khi kết nối tác nhân và CSD?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt241-006",
-          "chapterId": "it3120-ch-06",
-          "stemPreview": "Những thành phần nào có trong SSD? (chọn tất cả)",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt241-007",
-          "chapterId": "it3120-ch-06",
-          "stemPreview": "Trong sơ đồ tuần tự đường kẻ đứt nét thẳng đứng gắn với đối tượng biểu diễn thông tin gì?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt241-008",
-          "chapterId": "it3120-ch-05",
-          "stemPreview": "Trong biểu diễn lớp đầy đủ các thuộc tính được liệt kê ở ngăn nào?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt241-009",
-          "chapterId": "it3120-ch-05",
-          "stemPreview": "Khi giản lược biểu diễn lớp thành phần nào không thể lược bỏ?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt241-010",
-          "chapterId": "it3120-ch-05",
-          "stemPreview": "Trong quan hệ kế thừa như trong sơ đồ 1 đối tượng A có thể kế thừa bao nhiêu đối tượng B?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20241-mock (tr. 1) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt241-011",
-          "chapterId": "it3120-ch-05",
-          "stemPreview": "Chọn nhận xét đúng về thuộc tính x trong sơ đồ?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20241-mock (tr. 2) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt241-012",
-          "chapterId": "it3120-ch-05",
-          "stemPreview": "Khi giản lược sơ đồ lớp trong mô hình hóa lĩnh vực thành phần nào trong các thành phần được li…",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20241-mock (tr. 2) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt241-013",
-          "chapterId": "it3120-ch-05",
-          "stemPreview": "Sơ đồ nào biểu diễn A là 1 bộ phận của B tuy nhiên B không sở hữu A?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20241-mock (tr. 2) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt241-014",
-          "chapterId": "it3120-ch-06",
-          "stemPreview": "Chọn các nhận xét đúng về đối tượng gửi thông điệp? (chọn tất cả)",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20241-mock (tr. 2) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt241-015",
-          "chapterId": "it3120-ch-06",
-          "stemPreview": "Chọn các sơ đồ tuần tự tương thích với sơ đồ lớp? (chọn tất cả)",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20241-mock (tr. 2) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt241-016",
-          "chapterId": "it3120-ch-06",
-          "stemPreview": "Chọn SSD đúng cú pháp?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20241-mock (tr. 2) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt232-001",
-          "chapterId": "it3120-ch-01",
-          "stemPreview": "Sản phẩm nào là đầu ra của pha Phân tích?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20232-mock (tr. 1) không kèm bảng đáp án chính thức."
+          "note": "Hạ bậc từ VERIFIED xuống UNVERIFIED qua rà soát kiểm toán độc lập. Đã xác minh độc lập tr…"
         },
         {
           "id": "it3120-q-tt232-002",
           "chapterId": "it3120-ch-03",
           "stemPreview": "Khái niệm nào không phải là 1 loại yêu cầu trong phân loại FURPS?",
           "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20232-mock (tr. 1) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt232-003",
-          "chapterId": "it3120-ch-06",
-          "stemPreview": "Hãy chọn nhận xét đúng về sơ đồ sau:",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20232-mock (tr. 1) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt232-004",
-          "chapterId": "it3120-ch-06",
-          "stemPreview": "Theo sơ đồ máy trạng thái: Ở thời điểm bắt đầu, đối tượng có trạng thái nào:",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20232-mock (tr. 1) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt232-005",
-          "chapterId": "it3120-ch-08",
-          "stemPreview": "Hãy chọn mức thống nhất được đánh giá tốt nhất đối với phương thức trong các mức sau:",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20232-mock (tr. 2) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt212-001",
-          "chapterId": "it3120-ch-01",
-          "stemPreview": "Hệ thống thông tin được hiểu là gì? (Chọn một đáp án)",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20212-mock (tr. 1) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt212-002",
-          "chapterId": "it3120-ch-01",
-          "stemPreview": "Cái nào dưới đây không phải là mục tiêu của mô hình hóa UML? (Chọn một đáp án)",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20212-mock (tr. 1) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-tt212-003",
-          "chapterId": "it3120-ch-01",
-          "stemPreview": "Mục đích chính của phát triển một hệ thống thông tin là: (Chọn một đáp án)",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Đề gốc it3120-exam-20212-mock (tr. 1) không kèm bảng đáp án chính thức."
-        },
-        {
-          "id": "it3120-q-ck211-001",
-          "chapterId": "it3120-ch-10",
-          "stemPreview": "saved Việc thiết kế cơ sở dữ liệu được thực hiện dưa trên biểu đỗ nào trong UML?",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Trích từ OCR Vision trang ảnh scan Moodle CK 20211 (tr. 11, conf=1.00); ảnh gốc không kèm…"
-        },
-        {
-          "id": "it3120-q-ck211-002",
-          "chapterId": "it3120-ch-06",
-          "stemPreview": "(=0.9) messageA() participant1 : ParticipantClassA participant2 : ParticipantClassB 2a: messag…",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Trích từ OCR Vision trang ảnh scan Moodle CK 20211 (tr. 22, conf=0.94); ảnh gốc không kèm…"
-        },
-        {
-          "id": "it3120-q-ck211-003",
-          "chapterId": "it3120-ch-10",
-          "stemPreview": "dion 22 lswer saved Khi ánh xa các liên kết từ biểu đò lớp sang cơ sở dữ liệu, liên kết 1-1 có…",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Trích từ OCR Vision trang ảnh scan Moodle CK 20211 (tr. 25, conf=0.93); ảnh gốc không kèm…"
-        },
-        {
-          "id": "it3120-q-ck211-004",
-          "chapterId": "it3120-ch-06",
-          "stemPreview": "Answet saved Sơ đò nào mó tả các kiếu của các đổi tượng và các mỗi quan hệ tĩnh khác nhau giữa…",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Trích từ OCR Vision trang ảnh scan Moodle CK 20211 (tr. 31, conf=0.94); ảnh gốc không kèm…"
-        },
-        {
-          "id": "it3120-q-ck211-005",
-          "chapterId": "it3120-ch-05",
-          "stemPreview": "Anpwer saved Một láp con thừa kế từ lợp cha -",
-          "basis": "NO_KEY_AVAILABLE",
-          "note": "Trích từ OCR Vision trang ảnh scan Moodle CK 20211 (tr. 32, conf=1.00); ảnh gốc không kèm…"
+          "note": "Giữ nguyên UNVERIFIED (correctOptionIds=[]): đề thi thử 20232 (mat-033, tr. 1) không kèm …"
         }
       ],
       "multiExamTopItems": [
+        {
+          "id": "it3120-q-ck222a-005",
+          "chapterId": "it3120-ch-04",
+          "examCount": 3,
+          "examIds": [
+            "it3120-exam-20211-final",
+            "it3120-exam-20222-kip3-a",
+            "it3120-exam-20222-kip3-b"
+          ],
+          "stemPreview": "Sơ đồ nào sau đây phù hợp nhất để biểu diễn hành vi của nhiều đối tượng trong một ca…"
+        },
+        {
+          "id": "it3120-q-ck222a-009",
+          "chapterId": "it3120-ch-06",
+          "examCount": 3,
+          "examIds": [
+            "it3120-exam-20211-final",
+            "it3120-exam-20222-kip3-a",
+            "it3120-exam-20222-kip3-b"
+          ],
+          "stemPreview": "Thông điệp messageA được gửi ..."
+        },
         {
           "id": "it3120-q-ck232-001",
           "chapterId": "it3120-ch-01",
@@ -4702,6 +4371,26 @@
           "stemPreview": "Xét 1 phương thức tìm kiếm (TimKiem) của 1 lớp được thiết kế để lưu 1 danh sách ngườ…"
         },
         {
+          "id": "it3120-q-ck222a-001",
+          "chapterId": "it3120-ch-06",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20222-kip3-a",
+            "it3120-exam-20222-kip3-b"
+          ],
+          "stemPreview": "Trong sơ đồ trình tự thì ký hiệu ”[ ]” biểu diễn ..."
+        },
+        {
+          "id": "it3120-q-ck222a-002",
+          "chapterId": "it3120-ch-04",
+          "examCount": 2,
+          "examIds": [
+            "it3120-exam-20211-final",
+            "it3120-exam-20222-kip3-a"
+          ],
+          "stemPreview": "Đối với sơ đồ ca sử dụng sau, phát biểu nào là đúng?"
+        },
+        {
           "id": "it3120-q-ck222a-003",
           "chapterId": "it3120-ch-06",
           "examCount": 2,
@@ -4712,24 +4401,24 @@
           "stemPreview": "Các thông điệp messageB và messageC được gửi ..."
         },
         {
-          "id": "it3120-q-ck222a-005",
-          "chapterId": "it3120-ch-04",
+          "id": "it3120-q-ck222a-007",
+          "chapterId": "it3120-ch-05",
           "examCount": 2,
           "examIds": [
-            "it3120-exam-20222-kip3-a",
-            "it3120-exam-20222-kip3-b"
+            "it3120-exam-20211-final",
+            "it3120-exam-20222-kip3-a"
           ],
-          "stemPreview": "Sơ đồ nào sau đây phù hợp nhất để biểu diễn hành vi của nhiều đối tượng trong một ca…"
+          "stemPreview": "Trong hình vẽ sau, lớp “Category” thuộc loại nào?"
         },
         {
-          "id": "it3120-q-ck222a-009",
-          "chapterId": "it3120-ch-06",
+          "id": "it3120-q-ck222a-010",
+          "chapterId": "it3120-ch-05",
           "examCount": 2,
           "examIds": [
-            "it3120-exam-20222-kip3-a",
-            "it3120-exam-20222-kip3-b"
+            "it3120-exam-20211-final",
+            "it3120-exam-20222-kip3-a"
           ],
-          "stemPreview": "Thông điệp messageA được gửi ..."
+          "stemPreview": "Cái nào dưới đây không phải là biểu diễn hợp lệ của cơ số (multiplicity) của 1 liên …"
         },
         {
           "id": "it3120-q-ck222a-011",
@@ -4800,46 +4489,6 @@
             "it3120-exam-20222-kip3-b"
           ],
           "stemPreview": "Kiến trúc phân tầng thường được sử dụng để"
-        },
-        {
-          "id": "it3120-q-ck222b-005",
-          "chapterId": "it3120-ch-04",
-          "examCount": 2,
-          "examIds": [
-            "it3120-exam-20222-kip3-a",
-            "it3120-exam-20222-kip3-b"
-          ],
-          "stemPreview": "Phát biểu nào phù hợp nhất cho biểu đồ sau?"
-        },
-        {
-          "id": "it3120-q-ck222b-006",
-          "chapterId": "it3120-ch-07",
-          "examCount": 2,
-          "examIds": [
-            "it3120-exam-20222-kip3-a",
-            "it3120-exam-20222-kip3-b"
-          ],
-          "stemPreview": "Biểu đồ triển khai (deployment diagram) trong UML có thể được dùng để ... (Chọn các …"
-        },
-        {
-          "id": "it3120-q-ck222b-007",
-          "chapterId": "it3120-ch-10",
-          "examCount": 2,
-          "examIds": [
-            "it3120-exam-20222-kip3-a",
-            "it3120-exam-20222-kip3-b"
-          ],
-          "stemPreview": "Việc thiết kế cơ sở dữ liệu được thực hiện dựa trên biểu đồ nào trong UML?"
-        },
-        {
-          "id": "it3120-q-ck222b-008",
-          "chapterId": "it3120-ch-06",
-          "examCount": 2,
-          "examIds": [
-            "it3120-exam-20222-kip3-a",
-            "it3120-exam-20222-kip3-b"
-          ],
-          "stemPreview": "Phát biểu nào dưới đây không chính xác về phân tich thiết kế hướng đối tượng?"
         }
       ],
       "materialUsage": [
@@ -4853,7 +4502,7 @@
           "extractionStatus": "ADMIN_OR_SYLLABUS",
           "publicationStatus": "HOLD_PRIVACY",
           "piiStatus": "REDACTION_REQUIRED",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 3,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -4867,7 +4516,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 20,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -4895,7 +4544,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 4,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -4909,7 +4558,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 26,
           "referencedByLessons": 2,
           "referencedByExams": 0
         },
@@ -4923,7 +4572,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 45,
           "referencedByLessons": 2,
           "referencedByExams": 0
         },
@@ -4937,7 +4586,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 32,
           "referencedByLessons": 2,
           "referencedByExams": 0
         },
@@ -4951,7 +4600,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 7,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -4965,7 +4614,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 10,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -4979,7 +4628,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 1,
+          "referencedByQuestions": 12,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -4993,7 +4642,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 4,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -5007,7 +4656,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 10,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -5035,7 +4684,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 13,
           "referencedByLessons": 1,
           "referencedByExams": 0
         },
@@ -5049,7 +4698,7 @@
           "extractionStatus": "PARTIALLY_EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 24,
           "referencedByLessons": 0,
           "referencedByExams": 0
         },
@@ -5077,7 +4726,7 @@
           "extractionStatus": "PARTIALLY_EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 0,
+          "referencedByQuestions": 24,
           "referencedByLessons": 0,
           "referencedByExams": 0
         },
@@ -5119,7 +4768,7 @@
           "extractionStatus": "PARTIALLY_EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "NEEDS_MANUAL_REVIEW",
-          "referencedByQuestions": 5,
+          "referencedByQuestions": 40,
           "referencedByLessons": 0,
           "referencedByExams": 1
         },
@@ -5175,7 +4824,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 20,
+          "referencedByQuestions": 22,
           "referencedByLessons": 0,
           "referencedByExams": 1
         },
@@ -5203,7 +4852,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "NEEDS_MANUAL_REVIEW",
-          "referencedByQuestions": 60,
+          "referencedByQuestions": 61,
           "referencedByLessons": 0,
           "referencedByExams": 3
         },
@@ -5245,7 +4894,7 @@
           "extractionStatus": "PARTIALLY_EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "CLEAN",
-          "referencedByQuestions": 46,
+          "referencedByQuestions": 159,
           "referencedByLessons": 0,
           "referencedByExams": 0
         },
@@ -5343,7 +4992,7 @@
           "extractionStatus": "EXTRACTED",
           "publicationStatus": "PENDING_OWNER_REVIEW",
           "piiStatus": "NEEDS_MANUAL_REVIEW",
-          "referencedByQuestions": 20,
+          "referencedByQuestions": 25,
           "referencedByLessons": 0,
           "referencedByExams": 1
         },

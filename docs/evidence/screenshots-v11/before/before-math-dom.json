@@ -1,0 +1,139 @@
+{
+  "capturedAt": "2026-12-09T11:30:37.686Z",
+  "gitHead": "05edfb4",
+  "route": "/subject/it3190/knowledge/it3190-les-01-ml-intro-overfitting",
+  "baseUrl": "http://127.0.0.1:4175",
+  "browserExecutable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "runtimeErrors": [],
+  "captures": {
+    "before-math-overfitting-1440-light.png": {
+      "found": true,
+      "tag": "div",
+      "top": 24,
+      "bottom": 372,
+      "height": 348,
+      "viewportHeight": 900,
+      "textPreview": "Điều kiện quá khớp của giả thuyết h so với gerror⁡train(h)<error⁡train(g)nhưngerror⁡test(h)>error⁡te"
+    },
+    "before-math-regularized-1440-light.png": {
+      "found": true,
+      "tag": "div",
+      "top": 24,
+      "bottom": 381,
+      "height": 358,
+      "viewportHeight": 900,
+      "textPreview": "Nguyên lý điều chuẩn tổng quát (Regularized Objective)w∗=arg⁡min⁡w[Ltrain(w)+λ Ω(w)]w^* = \\arg\\min_{"
+    },
+    "before-math-symbols-1440-dark.png": {
+      "found": true,
+      "tag": "div",
+      "top": 20,
+      "bottom": 368,
+      "height": 348,
+      "viewportHeight": 900,
+      "textPreview": "Điều kiện quá khớp của giả thuyết h so với gerror⁡train(h)<error⁡train(g)nhưngerror⁡test(h)>error⁡te"
+    },
+    "before-math-symbols-390-light.png": {
+      "found": true,
+      "top": 58,
+      "height": 511,
+      "tableTop": 213,
+      "tableBottom": 503,
+      "viewportHeight": 844
+    }
+  },
+  "domScan": {
+    "formulaCardCount": 3,
+    "cards": [
+      {
+        "index": 0,
+        "title": "card-0",
+        "width": 870,
+        "height": 308,
+        "hasTable": true
+      },
+      {
+        "index": 1,
+        "title": "card-1",
+        "width": 870,
+        "height": 348,
+        "hasTable": true
+      },
+      {
+        "index": 2,
+        "title": "card-2",
+        "width": 870,
+        "height": 358,
+        "hasTable": true
+      }
+    ],
+    "katexCount": 66,
+    "katexErrorCount": 0,
+    "secFormulasRawLatexHitCount": 5,
+    "mainRawLatexHitCount": 5,
+    "targetTokenPlainTextFound": {
+      "\\operatorname{error}_{\\text{train}}": true,
+      "\\operatorname{error}_{\\text{test}}": true,
+      "\\mathcal{L}_{\\text{train}}(w)": true,
+      "\\Omega(w)": true,
+      "\\lambda \\ge 0": true
+    },
+    "secFormulasHits": [
+      {
+        "tag": "span",
+        "className": "es-math-text es-math-text--inline",
+        "heading": "",
+        "commands": [
+          "\\operatorname",
+          "\\text"
+        ],
+        "dollarUnbalanced": false,
+        "text": "\\operatorname{error}_{\\text{train}}"
+      },
+      {
+        "tag": "span",
+        "className": "es-math-text es-math-text--inline",
+        "heading": "",
+        "commands": [
+          "\\operatorname",
+          "\\text"
+        ],
+        "dollarUnbalanced": false,
+        "text": "\\operatorname{error}_{\\text{test}}"
+      },
+      {
+        "tag": "span",
+        "className": "es-math-text es-math-text--inline",
+        "heading": "",
+        "commands": [
+          "\\mathcal",
+          "\\text"
+        ],
+        "dollarUnbalanced": false,
+        "text": "\\mathcal{L}_{\\text{train}}(w)"
+      },
+      {
+        "tag": "span",
+        "className": "es-math-text es-math-text--inline",
+        "heading": "",
+        "commands": [
+          "\\Omega"
+        ],
+        "dollarUnbalanced": false,
+        "text": "\\Omega(w)"
+      },
+      {
+        "tag": "span",
+        "className": "es-math-text es-math-text--inline",
+        "heading": "",
+        "commands": [
+          "\\lambda",
+          "\\ge"
+        ],
+        "dollarUnbalanced": false,
+        "text": "\\lambda \\ge 0"
+      }
+    ],
+    "mainExtraHitsCount": 0
+  }
+}
