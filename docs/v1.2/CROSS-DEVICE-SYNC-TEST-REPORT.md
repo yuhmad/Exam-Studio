@@ -71,3 +71,19 @@ Before claiming real-device Safari/mobile sync confirmation (macOS headless WebK
 3. **Phone → Laptop (Offline toggle):** Turn on Airplane Mode on phone, remove or add a second bookmark note, confirm the popover shows `Đang ngoại tuyến` and the edit survives a reload, then disable Airplane Mode and sync; confirm laptop reflects the exact change without resurrecting deleted items.
 4. **Account switch check:** Sign out on phone (choose **Đăng xuất và giữ trên máy này**), confirm Guest view shows `0` account records; optionally sign into a second Google account and confirm zero record bleed.
 5. **Safari cookie & PDF spot-check:** Open one original exam PDF and reload the signed-in tab to verify the `__Host-es_session` `SameSite=Lax` cookie persists cleanly.
+
+---
+
+## Production Closure Live Evidence Update (`2026-12-09`)
+
+- **Production URL:** `https://exam-studio.exam-studio.workers.dev` (Worker `exam-studio`, active Version ID `5b3da42c-1053-4ae9-9798-91326261f137`, no redeploy needed).
+- **Production D1 (`exam-studio-sync-db`, `APAC` / `HKG`, `0.1702 ms`) Anonymous Aggregate Counts (zero PII rows queried):**
+  - `users = 1` · `sessions = 1` · `devices = 1`
+  - `active_records = 29` · `tombstones = 0` · `oauth_states = 0` · `idempotency_rows = 29` · `size_after = 188,416` bytes (increased cleanly from `131,072` bytes baseline).
+- **Verified Live on Production:**
+  - Interactive Google Login succeeded (Product Owner confirmed `2026-12-09 23:17+07`; corroborated by `users = 1, sessions = 1, oauth_states = 0`).
+  - Live single-device Cloud Sync push succeeded with 1:1 idempotency tracking (`active_records = 29`, `idempotency_rows = 29`, `0` residual OAuth state rows).
+- **Remaining Real-Device & Public Sign-In Gaps (Reported Honestly):**
+  - **Second physical device production sync (iPhone Safari / Android Chrome ↔ MacBook):** **`PENDING_SECOND_DEVICE_PROD_CHECK`** (production D1 currently has `devices = 1`; automated multi-device sync `27/27` + Playwright `8/8` pass, and Preview previously recorded aggregate `devices = 3`, but a step-by-step two-way physical phone test on production has not yet been explicitly confirmed by the Product Owner).
+  - **Non-Test-user Google account check:** **`IN_PRODUCTION_PENDING_NON_TEST_USER_CHECK`** (OAuth app is `In production`, but `users = 1` on production; not marked `Public Google Login: PASS` until confirmed with an account outside the former `Test users` list).
+  - **Engine coverage limits:** Headless Playwright WebKit `27.2` on `macOS 26.0.1` remains `BLOCKED_IN_HEADLESS_WEBKIT_ENV`; Edge/Windows remains `NOT_AVAILABLE_IN_MACOS_ENV`.
