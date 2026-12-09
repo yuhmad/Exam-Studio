@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Exam Studio v1.0.0 — Safe Cloudflare R2 Material Upload & Takedown Script
+ * Exam Studio v1.1.0 — Safe Cloudflare R2 Material Upload & Takedown Script
  *
  * Pure Node ESM (zero external dependencies).
  * SAFE BY DEFAULT: runs in DRY-RUN mode unless BOTH `--execute` AND
@@ -11,8 +11,10 @@
  *     environment variables (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`).
  *   - Strictly filters uploads to `publicationStatus` in:
  *       ['APPROVED_PUBLIC', 'APPROVED_OPEN_LICENSE']
+ *     AND `piiStatus` in:
+ *       ['CLEAN', 'REDACTED_VERIFIED'] (strict allowlist — also refuses `NEEDS_MANUAL_REVIEW`).
  *   - Refuses any file marked `PENDING_OWNER_REVIEW`, `HOLD_PRIVACY`,
- *     `REDACTION_REQUIRED`, `HOLD_COPYRIGHT`, or `LOCAL_ONLY` (or flagged PII).
+ *     `REDACTION_REQUIRED`, `HOLD_COPYRIGHT`, or `LOCAL_ONLY` (or non-cleared PII).
  *   - Resolves `DUPLICATE_ALIAS` entries to their canonical material object key:
  *       `materials/<subjectId>/<sha256-12>-<slug>.<ext>`
  *   - Re-verifies local file SHA-256 against manifest right before upload.
@@ -40,19 +42,13 @@ import path from 'node:path';
 import process from 'node:process';
 
 const ALLOWED_UPLOAD_STATUSES = new Set(['APPROVED_PUBLIC', 'APPROVED_OPEN_LICENSE']);
+const ALLOWED_PII_STATUSES = new Set(['CLEAN', 'REDACTED_VERIFIED']);
 const BLOCKED_UPLOAD_STATUSES = new Set([
   'PENDING_OWNER_REVIEW',
   'HOLD_PRIVACY',
   'REDACTION_REQUIRED',
   'HOLD_COPYRIGHT',
   'LOCAL_ONLY',
-]);
-const BLOCKED_PII_STATUSES = new Set([
-  'HOLD_PRIVACY',
-  'CONTAINS_PII',
-  'REDACTION_REQUIRED',
-  'FLAGGED',
-  'PII_DETECTED',
 ]);
 
 const VALID_R2_KEY_REGEX =
@@ -440,7 +436,7 @@ function main() {
       const canonical = resolveCanonical(entry, byId);
       if (
         !ALLOWED_UPLOAD_STATUSES.has(canonical.publicationStatus) ||
-        BLOCKED_PII_STATUSES.has(canonical.piiStatus)
+        !ALLOWED_PII_STATUSES.has(canonical.piiStatus)
       ) {
         refused.push({
           materialId: entry.materialId,
@@ -505,13 +501,13 @@ function main() {
       continue;
     }
 
-    if (BLOCKED_PII_STATUSES.has(entry.piiStatus)) {
+    if (!ALLOWED_PII_STATUSES.has(entry.piiStatus)) {
       refused.push({
         materialId: entry.materialId,
         subjectId: entry.subjectId,
         publicationStatus: entry.publicationStatus,
         piiStatus: entry.piiStatus,
-        reason: `Refused due to piiStatus="${entry.piiStatus}" even though publicationStatus="${entry.publicationStatus}". Redact first.`,
+        reason: `Refused due to piiStatus="${String(entry.piiStatus)}" (must be CLEAN or REDACTED_VERIFIED) even though publicationStatus="${entry.publicationStatus}".`,
       });
       continue;
     }
@@ -577,6 +573,7 @@ function main() {
     target: opts.local ? 'local' : 'remote',
     manifestPath: path.relative(cwd, manifestPath),
     allowedStatuses: [...ALLOWED_UPLOAD_STATUSES],
+    allowedPiiStatuses: [...ALLOWED_PII_STATUSES],
     authEnv: auth,
     counts: {
       inspected: selected.length,

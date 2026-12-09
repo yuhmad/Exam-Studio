@@ -1,39 +1,43 @@
 {
-  // Cloudflare Workers Static Assets configuration for Exam Studio v1.0.0
-  // Do NOT use Cloudflare Pages presets for new projects (use Workers Static Assets).
+  // Cloudflare Workers Static Assets configuration for Exam Studio v1.1.0
+  // Uses Workers Static Assets + minimal non-asset fallback Worker (`worker/index.ts`).
+  // Matched static files in `./dist` bypass the Worker completely (0 invocations, free/unmetered).
+  // Unmatched `/materials/*`, `/packs/*`, `/figures/*`, `/assets/*`, `/local-materials/*` paths
+  // return strict non-HTML 404 (even on direct `Sec-Fetch-Mode: navigate` browser visits).
+  // Do NOT use Cloudflare Pages presets for new projects or mix `cf` CLI with `wrangler`.
   // Validate packaging before remote deploy with: npm run cf:deploy:dry-run
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "exam-studio",
-  "compatibility_date": "2026-12-08",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-09",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "none"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
   }
 
-  // Optional: If hosting explicitly APPROVED raw PDFs on Cloudflare R2
-  // (requires payment card activation on the Cloudflare account even within
-  // the 10 GB-month free tier — see docs/audit/ENVIRONMENT-AND-CLOUDFLARE-AUDIT.md).
+  // Deployment options (leave `account_id` unset; pass via CLOUDFLARE_ACCOUNT_ID env/secret):
   //
-  // Option A1 (Recommended — static SPA + public R2 custom domain):
-  //   Configure CORS + HTTP Range (206) + Cache-Control on the R2 bucket and pass
-  //   VITE_MATERIALS_BASE_URL="https://materials.your-domain.example" at `vite build` time.
+  // Option B (Default while 0 raw materials are approved — zero payment card):
+  //   Deploy `./dist` containing SPA shell + JSON subject packs + cropped figures only.
+  //   Learners can still open their own local PDFs strictly inside browser IndexedDB.
   //
-  // Option A2 (If adding a dynamic Worker script `"main": "src/worker.ts"` to proxy R2):
-  //   Remember to enable observability when adding a Worker script:
-  // "observability": {
-  //   "enabled": true,
-  //   "traces": { "enabled": true }
-  // },
-  // "r2_buckets": [
-  //   {
-  //     "binding": "MATERIALS_BUCKET",
-  //     "bucket_name": "exam-studio-materials"
-  //   }
-  // ],
-  // "vars": {
-  //   "MATERIALS_BASE_URL": "https://materials.your-domain.example"
-  // }
+  // Option B+ (Zero payment card — only for explicitly APPROVED + PII-clean PDFs < 25 MiB):
+  //   Build with `VITE_APP_ENV=production VITE_ENABLE_LOCAL_MATERIALS=false VITE_MATERIALS_BASE_URL=/`
+  //   and stage approved PDFs post-build via `node scripts/stage-static-materials.mjs --execute --confirm-rights`.
+  //   Caveat: Workers Static Assets natively returns HTTP 200 (full body, no 206 Range).
   //
-  // Note: NEVER put secrets or API tokens in this file. Use CLOUDFLARE_API_TOKEN and
-  // CLOUDFLARE_ACCOUNT_ID via environment variables / CI secrets.
+  // Option A (Recommended when hosting large approved PDFs with native HTTP 206 Range streaming;
+  //   requires payment card to activate Cloudflare R2 even within the 10 GB-month free tier):
+  //   Configure CORS + HTTP Range (206) on a custom domain backed by R2, upload approved files via
+  //   `node scripts/upload-r2-materials.mjs --bucket exam-studio-materials --execute --confirm-rights`,
+  //   and build with `VITE_MATERIALS_BASE_URL="https://materials.your-domain.example"`.
+  //
+  // Note: NEVER put API tokens, secrets, or account credentials in this file.
 }

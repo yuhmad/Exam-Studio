@@ -333,11 +333,30 @@ function loadInventoryLazy(
   }
 }
 
+export interface LocalMaterialsMiddlewareOptions {
+  inventoryRelativePath?: string;
+  /**
+   * Direct `/local-materials/by-path/...` lookup bypasses the `materialId` inventory
+   * whitelist and is disabled by default unless explicitly opted in.
+   */
+  allowByPath?: boolean;
+}
+
 export function createLocalMaterialsMiddleware(
   rootDir: string,
-  inventoryRelativePath = 'docs/audit/SOURCE-INVENTORY.json',
+  inventoryOrOptions: string | LocalMaterialsMiddlewareOptions = 'docs/audit/SOURCE-INVENTORY.json',
 ): (req: IncomingMessage, res: ServerResponse, next: () => void) => void {
-  const inventoryPath = path.resolve(rootDir, inventoryRelativePath);
+  const opts: LocalMaterialsMiddlewareOptions =
+    typeof inventoryOrOptions === 'string'
+      ? { inventoryRelativePath: inventoryOrOptions }
+      : inventoryOrOptions;
+  const inventoryPath = path.resolve(
+    rootDir,
+    opts.inventoryRelativePath ?? 'docs/audit/SOURCE-INVENTORY.json',
+  );
+  const allowByPath =
+    opts.allowByPath === true ||
+    String(process.env.VITE_ALLOW_LOCAL_MATERIALS_BY_PATH ?? '').toLowerCase() === 'true';
   const cacheRef: { current: InventoryCache | null } = { current: null };
   const prefix = '/local-materials/';
 
@@ -375,6 +394,12 @@ export function createLocalMaterialsMiddleware(
     let detectedMime: string | undefined;
 
     if (tail.startsWith('by-path/')) {
+      if (!allowByPath) {
+        sendJson(res, 403, {
+          error: 'Direct path lookup is disabled; request materials by materialId.',
+        });
+        return;
+      }
       const encodedRel = tail.slice('by-path/'.length);
       try {
         // Reject raw encoded traversal markers (`%2e%2e`, `%2f` weirdness, `%5c`).
@@ -510,19 +535,37 @@ function streamFile(
  * `/local-materials/by-path/...`) directly from the 3 strictly read-only source
  * directories with HTTP 206 Range support. Never copies raw PDFs into `dist/`.
  */
-export function localMaterialsPlugin(options?: { rootDir?: string }): Plugin {
+export function localMaterialsPlugin(options?: {
+  rootDir?: string;
+  allowByPath?: boolean;
+}): Plugin {
   let rootDir = options?.rootDir ?? process.cwd();
+  let envDisabled =
+    String(process.env.VITE_ENABLE_LOCAL_MATERIALS ?? '').toLowerCase() === 'false';
+
+  const makeMiddleware = () =>
+    createLocalMaterialsMiddleware(rootDir, { allowByPath: options?.allowByPath });
 
   return {
     name: 'exam-studio-local-materials',
     configResolved(config) {
       rootDir = options?.rootDir ?? config.root;
+      const resolvedFlag =
+        process.env.VITE_ENABLE_LOCAL_MATERIALS ?? config.env?.VITE_ENABLE_LOCAL_MATERIALS;
+      envDisabled = String(resolvedFlag ?? '').toLowerCase() === 'false';
     },
     configureServer(server) {
-      server.middlewares.use(createLocalMaterialsMiddleware(rootDir));
+      if (envDisabled) return;
+      server.middlewares.use(makeMiddleware());
     },
     configurePreviewServer(server) {
-      server.middlewares.use(createLocalMaterialsMiddleware(rootDir));
+      if (
+        envDisabled ||
+        String(process.env.VITE_ENABLE_LOCAL_MATERIALS ?? '').toLowerCase() === 'false'
+      ) {
+        return;
+      }
+      server.middlewares.use(makeMiddleware());
     },
   };
 }

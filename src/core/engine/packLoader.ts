@@ -165,7 +165,7 @@ export interface MaterialAccessEnv {
 }
 
 const SHARD_SCHEMAS: {
-  [K in PackShardName]: z.ZodType<PackShardTypeMap[K], z.ZodTypeDef, unknown>;
+  [K in PackShardName]: z.ZodType<PackShardTypeMap[K]>;
 } = {
   manifest: SubjectManifestSchema,
   chapters: z.array(ChapterSchema),
@@ -581,11 +581,13 @@ const RESTRICTED_NOTES: Record<PublicationStatus, string> = {
  *   `APPROVED_PUBLIC` or `APPROVED_OPEN_LICENSE` AND `VITE_MATERIALS_BASE_URL`
  *   is configured. Never links unapproved PDFs to 404 endpoints.
  */
+const ALLOWED_PUBLIC_PII_STATUSES = new Set<string>(['CLEAN', 'REDACTED_VERIFIED']);
+
 export function resolveMaterialAccess(
   material: Pick<
     MaterialRecord,
     'materialId' | 'publicationStatus' | 'r2ObjectKey' | 'duplicateOf' | 'publicationNote'
-  > & { id?: string },
+  > & { id?: string; piiStatus?: MaterialRecord['piiStatus'] | 'REDACTED_VERIFIED' | null },
   envOverride?: MaterialAccessEnv,
 ): MaterialAccessResult {
   const materialId = material.materialId || material.id || '';
@@ -659,6 +661,20 @@ export function resolveMaterialAccess(
       downloadUrl: null,
       reason: material.publicationStatus,
       noteVi: material.publicationNote ?? RESTRICTED_NOTES[material.publicationStatus],
+    };
+  }
+
+  if (!material.piiStatus || !ALLOWED_PUBLIC_PII_STATUSES.has(material.piiStatus)) {
+    const piiReason: PublicationStatus =
+      material.piiStatus === 'REDACTION_REQUIRED' ? 'REDACTION_REQUIRED' : 'HOLD_PRIVACY';
+    return {
+      viewable: false,
+      mode: 'RESTRICTED',
+      materialId,
+      url: null,
+      downloadUrl: null,
+      reason: piiReason,
+      noteVi: RESTRICTED_NOTES[piiReason],
     };
   }
 
