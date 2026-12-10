@@ -36,9 +36,10 @@ const PAID_MAX_FILES = 100_000;
 
 const ALLOWED_PUBLICATION_STATUSES = new Set(['APPROVED_PUBLIC', 'APPROVED_OPEN_LICENSE']);
 const ALLOWED_PII_STATUSES = new Set(['CLEAN', 'REDACTED_VERIFIED']);
+const ALLOWED_SUBJECT_IDS = new Set(['it3190', 'it3180', 'it3120', 'it3100']);
 const SHA256_RE = /^[a-f0-9]{64}$/;
 const STAGED_PDF_KEY_RE =
-  /^materials\/(it3190|it3180|it3120)\/(it3(?:190|180|120)-mat-\d{3})-([a-f0-9]{8})\.pdf$/;
+  /^materials\/(it3190|it3180|it3120|it3100)\/(it3(?:190|180|120|100)-mat-\d{3})-([a-f0-9]{8})\.pdf$/;
 
 const FORBIDDEN_EXTENSIONS = new Set([
   '.docx',
@@ -102,15 +103,19 @@ const SECRET_PATTERNS = [
   { name: 'studocu_fingerprint', re: /\blOMoARcPSD\b/i },
 ];
 
-const RAW_DIR_RE = /CNPM IT3180|ML&DM IT3190|PTTKHT IT3120/;
+const RAW_DIR_RE = /CNPM IT3180|ML&DM IT3190|PTTKHT IT3120|OOP IT3100/;
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@([A-Za-z0-9.-]+\.[A-Za-z]{2,})/g;
 const ID8_RE = /(?<!\d)(20[0-2]\d{5})(?!\d)/g;
+const MATERIALS_BASE_URL_INJECTED_RE =
+  /\bVITE_MATERIALS_BASE_URL\s*:\s*["'](\/(?!\/)[^"'\\]*|https?:\/\/[^"'\\]+)["']/;
+const LOCAL_MATERIALS_ENABLED_RE = /\bVITE_ENABLE_LOCAL_MATERIALS\s*:\s*["']true["']/i;
 
 function parseArgs(argv) {
   const opts = {
     dir: 'dist',
     manifest: 'docs/content/PUBLICATION-MANIFEST.json',
     publicManifest: 'docs/evidence/PUBLIC-ASSET-MANIFEST.json',
+    subjects: [],
     allowApprovedMaterials: false,
     json: false,
   };
@@ -119,10 +124,22 @@ function parseArgs(argv) {
     if (arg === '--dir' && argv[i + 1]) opts.dir = argv[++i];
     else if (arg === '--manifest' && argv[i + 1]) opts.manifest = argv[++i];
     else if (arg === '--public-manifest' && argv[i + 1]) opts.publicManifest = argv[++i];
-    else if (arg === '--allow-approved-materials') opts.allowApprovedMaterials = true;
+    else if (arg === '--subject' && argv[i + 1]) {
+      const parts = argv[++i]
+        .split(',')
+        .map((s) => s.trim().toLowerCase())
+        .filter(Boolean);
+      opts.subjects.push(...parts);
+    } else if (arg === '--allow-approved-materials') opts.allowApprovedMaterials = true;
     else if (arg === '--json') opts.json = true;
     else {
       console.error(`Unknown argument: ${arg}`);
+      process.exit(2);
+    }
+  }
+  for (const s of opts.subjects) {
+    if (!ALLOWED_SUBJECT_IDS.has(s)) {
+      console.error(`Unknown subject "${s}". Allowed: ${[...ALLOWED_SUBJECT_IDS].join(', ')}`);
       process.exit(2);
     }
   }
@@ -268,12 +285,18 @@ function main() {
   if (opts.allowApprovedMaterials && !srcManifestState.exists) {
     failures.push(`Missing publication manifest required for verification: ${opts.manifest}`);
   }
+  if (opts.allowApprovedMaterials && !pubManifestState.exists) {
+    failures.push(`Missing PUBLIC-ASSET-MANIFEST.json required for --allow-approved-materials: ${opts.publicManifest}`);
+  }
 
   let fileCount = 0;
   let totalBytes = 0;
   let maxFile = { rel: null, bytes: 0 };
   let approvedPdfCount = 0;
+  let packLoaderChunkRel = null;
+  let materialsBaseUrlInjected = false;
   const seenApprovedKeys = new Set();
+  const seenApprovedMaterialIds = new Set();
 
   function walk(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -404,6 +427,7 @@ function main() {
           continue;
         }
         seenApprovedKeys.add(rel);
+        seenApprovedMaterialIds.add(pubEntry.materialId);
         approvedPdfCount += 1;
         continue;
       }
@@ -424,6 +448,22 @@ function main() {
         if ((ext === '.html' || ext === '.js') && RAW_DIR_RE.test(text)) {
           failures.push(`Raw source directory literal found in executable bundle: ${rel}`);
         }
+        if (
+          opts.allowApprovedMaterials &&
+          ext === '.js' &&
+          rel.startsWith('assets/') &&
+          text.includes('MATERIALS_HOST_NOT_CONFIGURED')
+        ) {
+          packLoaderChunkRel = rel;
+          if (MATERIALS_BASE_URL_INJECTED_RE.test(text)) {
+            materialsBaseUrlInjected = true;
+          }
+          if (LOCAL_MATERIALS_ENABLED_RE.test(text)) {
+            failures.push(
+              `Built bundle (${rel}) has VITE_ENABLE_LOCAL_MATERIALS="true" during --allow-approved-materials check.`,
+            );
+          }
+        }
         if (ext === '.json' || ext === '.html') {
           EMAIL_RE.lastIndex = 0;
           let m;
@@ -439,7 +479,13 @@ function main() {
           ID8_RE.lastIndex = 0;
           let idHits = 0;
           while ((m = ID8_RE.exec(text)) !== null) {
-            if (!isLikelyDateOrAcademicYear(m[1])) idHits += 1;
+            if (isLikelyDateOrAcademicYear(m[1])) continue;
+            // Exclude numeric JSON file-size metadata fields (e.g. `"sizeBytes": 20100736`)
+            if (ext === '.json') {
+              const prefix = text.slice(Math.max(0, m.index - 24), m.index);
+              if (/"(?:sizeBytes|bytes|fileSize)"\s*:\s*$/.test(prefix)) continue;
+            }
+            idHits += 1;
           }
           if (idHits > 0) {
             failures.push(`Possible 8-digit student ID candidate(s) in ${rel}: count=${idHits}`);
@@ -451,11 +497,51 @@ function main() {
 
   walk(distAbs);
 
+  let expectedApprovedPublicCount = 0;
   if (opts.allowApprovedMaterials && pubManifestState.exists) {
     for (const expectedKey of pubManifestState.byObjectKey.keys()) {
       if (!seenApprovedKeys.has(expectedKey)) {
         failures.push(`Missing staged PDF declared in PUBLIC-ASSET-MANIFEST.json: ${expectedKey}`);
       }
+    }
+  }
+
+  if (opts.allowApprovedMaterials && srcManifestState.exists) {
+    const subjectFilter = opts.subjects.length > 0 ? new Set(opts.subjects) : null;
+    for (const srcEntry of srcManifestState.byId.values()) {
+      if (subjectFilter && !subjectFilter.has(srcEntry.subjectId)) continue;
+      const isAlias =
+        srcEntry.publicationStatus === 'DUPLICATE_ALIAS' || Boolean(srcEntry.duplicateOf);
+      const isReplaced =
+        Boolean(srcEntry.replacedBy) ||
+        srcEntry.publicationStatus === 'REPLACED' ||
+        srcEntry.disposition === 'REPLACED';
+      if (isAlias || isReplaced) continue;
+      if (!ALLOWED_PUBLICATION_STATUSES.has(srcEntry.publicationStatus)) continue;
+      expectedApprovedPublicCount += 1;
+      if (!ALLOWED_PII_STATUSES.has(srcEntry.piiStatus)) {
+        failures.push(
+          `APPROVED material ${srcEntry.materialId} has non-allowlisted piiStatus=${String(srcEntry.piiStatus)}.`,
+        );
+        continue;
+      }
+      if (!seenApprovedMaterialIds.has(srcEntry.materialId)) {
+        failures.push(
+          `Missing APPROVED_PUBLIC PDF in dist/materials/ for ${srcEntry.materialId} (expected key: ${String(srcEntry.r2ObjectKey ?? 'unset')}).`,
+        );
+      }
+    }
+  }
+
+  if (opts.allowApprovedMaterials && expectedApprovedPublicCount > 0) {
+    if (!packLoaderChunkRel) {
+      failures.push(
+        'Could not locate built JS chunk containing MATERIALS_HOST_NOT_CONFIGURED to verify VITE_MATERIALS_BASE_URL injection.',
+      );
+    } else if (!materialsBaseUrlInjected) {
+      failures.push(
+        `Built bundle (${packLoaderChunkRel}) is missing a non-empty VITE_MATERIALS_BASE_URL (rebuild with VITE_ENABLE_LOCAL_MATERIALS=false VITE_MATERIALS_BASE_URL="/" npm run build).`,
+      );
     }
   }
 
@@ -483,6 +569,7 @@ function main() {
       maxFileMiB: Number((maxFile.bytes / (1024 * 1024)).toFixed(2)),
       singleFileLimitMiB: 25,
       approvedPdfCount,
+      expectedApprovedPublicCount,
     },
     warnings,
     failures,
@@ -492,8 +579,11 @@ function main() {
     console.log(JSON.stringify(report, null, 2));
   } else {
     const status = report.ok ? 'PASS' : 'FAIL';
+    const pdfSummary = opts.allowApprovedMaterials
+      ? `approvedPdfs=${approvedPdfCount}/${expectedApprovedPublicCount}`
+      : `approvedPdfs=${approvedPdfCount}`;
     console.log(
-      `[check-dist-hygiene] ${status}: ${fileCount}/${FREE_MAX_FILES} files, ${report.stats.totalMiB} MiB total, max=${report.stats.maxFileMiB} MiB (${maxFile.rel}), approvedPdfs=${approvedPdfCount}`,
+      `[check-dist-hygiene] ${status}: ${fileCount}/${FREE_MAX_FILES} files, ${report.stats.totalMiB} MiB total, max=${report.stats.maxFileMiB} MiB (${maxFile.rel}), ${pdfSummary}`,
     );
     for (const w of warnings) console.warn(`  WARN: ${w}`);
     for (const f of failures) console.error(`  FAIL: ${f}`);

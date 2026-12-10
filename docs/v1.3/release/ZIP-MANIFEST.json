@@ -1,0 +1,205 @@
+{
+  "generatedAtUtc": "2026-12-10T00:20:39Z",
+  "archiveName": "Exam-Studio-v1.3-Production-Release-Review.zip",
+  "workerName": "exam-studio",
+  "workerVersionId": "62c53de7-132a-415e-a41a-9554db6841f0",
+  "fileCountExcludingManifest": 38,
+  "totalUncompressedBytes": 2412617,
+  "hygieneChecks": {
+    "forbiddenExtensions": "PASS",
+    "secretAndEmailScan": "PASS",
+    "rawUnapprovedPdfs": 0
+  },
+  "files": [
+    {
+      "path": "evidence/ACTION-BAR-POSITION-TESTS.json",
+      "sizeBytes": 145714,
+      "sha256": "f0e1da2c81b522f2d5a6b45151e2b3de1f405de30abebb17009a902b1355dd1d"
+    },
+    {
+      "path": "evidence/BASELINE-CONTENT-MANIFEST.json",
+      "sizeBytes": 19580,
+      "sha256": "32c2fe8ff3b180c75273cb566f21271203eb1de6a317bb344980bd66be1a4292"
+    },
+    {
+      "path": "evidence/PUBLIC-ASSET-MANIFEST.json",
+      "sizeBytes": 82340,
+      "sha256": "6d1b0846a8fa7b4d35cf01e20dbea7fd31fe12b919d9561793c0e20fc7b1d0e3"
+    },
+    {
+      "path": "evidence/PUBLICATION-MANIFEST.json",
+      "sizeBytes": 411635,
+      "sha256": "2811488a6b663eccb7b17999d405dd0710ef5022ebcfb23622db818193462377"
+    },
+    {
+      "path": "evidence/RC1-CONTENT-MANIFEST.json",
+      "sizeBytes": 10327,
+      "sha256": "833f7f66567540c1d0ea520cf8bca5a104fff0100a88540073604027e3159a8d"
+    },
+    {
+      "path": "evidence/UI-ISSUE-REGISTER.md",
+      "sizeBytes": 53348,
+      "sha256": "0b6d20b089558a54b244a6177f8e407265bf9c2667966a001ceab21a201bad4d"
+    },
+    {
+      "path": "evidence/git-diff-stat-v12-to-v13.txt",
+      "sizeBytes": 18301,
+      "sha256": "7a4e5c51ad7b918a8b1b545f468504ab5d9a3ce33a7be7568eacffffb47e61e5"
+    },
+    {
+      "path": "evidence/wrangler.jsonc",
+      "sizeBytes": 2784,
+      "sha256": "7dd900cc9d312e4f5fde5274744427318f138d6573d8ce6ae6950c92e420fe29"
+    },
+    {
+      "path": "docs/v1.3/release/CLOUD-SYNC-FINAL-REPORT.md",
+      "sizeBytes": 1785,
+      "sha256": "03806b40210670f58d2c00b54fc5d5d0a2a086331cf4af0966147707b18c01b0"
+    },
+    {
+      "path": "docs/v1.3/release/CONTENT-INTEGRITY-REPORT.md",
+      "sizeBytes": 4693,
+      "sha256": "0e526382fb337bdb3dbac285c009a1be4b0d06091bdf1db60e0313b7ca85b5af"
+    },
+    {
+      "path": "docs/v1.3/release/FINAL-COMMIT-SHA.txt",
+      "sizeBytes": 41,
+      "sha256": "aa4a796ad6dabdae4b2bad36f85e58cbc071b437c871e92ab8a92d6a0cd2b4d7"
+    },
+    {
+      "path": "docs/v1.3/release/FINAL-RELEASE-GATES.md",
+      "sizeBytes": 5551,
+      "sha256": "684c65b349636bd9e7a2b8a5c637bea6f55d5178a31fe5644ae3fbe5004b32d4"
+    },
+    {
+      "path": "docs/v1.3/release/FINAL-RELEASE-SUMMARY.md",
+      "sizeBytes": 2717,
+      "sha256": "242a245672d2c4c30cec160bbcb0e3995a3158c9a8e1a92cb695ef101f1cf089"
+    },
+    {
+      "path": "docs/v1.3/release/FOUR-SUBJECT-FEATURE-PARITY-MATRIX.md",
+      "sizeBytes": 4688,
+      "sha256": "faee8e099431a04e3df558d2c322349b27e011b14d67866585d7aa9dbecb0b57"
+    },
+    {
+      "path": "docs/v1.3/release/FREE-TIER-FINAL-REPORT.md",
+      "sizeBytes": 4141,
+      "sha256": "edd320ab59ad106ccc9fd9220185670a32e0c28683a61a8664f2f5ef6acd4b14"
+    },
+    {
+      "path": "docs/v1.3/release/GITHUB-RELEASE-URL.txt",
+      "sizeBytes": 212,
+      "sha256": "dcfa4d13e16223eb8fdbca6fe4c0df114a105c619239cc4781b36389fe7bfd18"
+    },
+    {
+      "path": "docs/v1.3/release/KNOWN-LIMITATIONS.md",
+      "sizeBytes": 2855,
+      "sha256": "c2e2c4d340c3f93df5be7215b2d620be9aee1ac45cb3e757db21fcc8e47d9c18"
+    },
+    {
+      "path": "docs/v1.3/release/OWNER-ACCEPTANCE-REPORT.md",
+      "sizeBytes": 2333,
+      "sha256": "a6ccb2d07211352870a5a635835b0110a918cdd9f4961c20cf54a5326cb75390"
+    },
+    {
+      "path": "docs/v1.3/release/OWNER-ACTION-REQUIRED.md",
+      "sizeBytes": 2504,
+      "sha256": "f334925a4e6e1b4b9fd23962629762e43d9c32220d3acc1bc2337a852c193777"
+    },
+    {
+      "path": "docs/v1.3/release/PRODUCTION-DATA-SAFETY-REPORT.md",
+      "sizeBytes": 2162,
+      "sha256": "c0c8ee87faefbed29d73525f5bb59dade465bae1096c72287c9cadb3387e2db2"
+    },
+    {
+      "path": "docs/v1.3/release/PRODUCTION-DEPLOYMENT-REPORT.md",
+      "sizeBytes": 3458,
+      "sha256": "8bb76c1b37ce71b25a1e34b9d69b2d2b2fd3d1985201f17d7fa52a89551ae849"
+    },
+    {
+      "path": "docs/v1.3/release/PRODUCTION-PDF-VERIFICATION.json",
+      "sizeBytes": 106236,
+      "sha256": "1baa4fa00f4299c4b1aa2871d68a821f2e594514e39b8f752960607a416b05ef"
+    },
+    {
+      "path": "docs/v1.3/release/PRODUCTION-SMOKE-TEST-REPORT.md",
+      "sizeBytes": 3382,
+      "sha256": "34233d673f87d5c75066495830f7baaafb8d4d3c96d80646aab038eb777358e5"
+    },
+    {
+      "path": "docs/v1.3/release/PRODUCTION-WORKER-VERSION.txt",
+      "sizeBytes": 37,
+      "sha256": "60c3887d30a9f1d88c80d4ff1e9a55e0f4533c19d74cb5a44d7addfdc6849203"
+    },
+    {
+      "path": "docs/v1.3/release/PUBLICATION-APPROVAL-REPORT.md",
+      "sizeBytes": 10366,
+      "sha256": "137a8fc74c19b2b489b2139640c4035cb49672de95a6b499818d298d6764a26d"
+    },
+    {
+      "path": "docs/v1.3/release/SECURITY-FINAL-REPORT.md",
+      "sizeBytes": 4744,
+      "sha256": "e3c3812af87f2084a8e239684d3e2b64e7a162bb1b7c8a8b96dc7790d5586611"
+    },
+    {
+      "path": "docs/v1.3/release/V1.3-ROLLBACK-RUNBOOK.md",
+      "sizeBytes": 4783,
+      "sha256": "f37f5c2dc39f1763c6a8571b3a9a5d5e078d07ba5084d2934d2731c967375408"
+    },
+    {
+      "path": "docs/v1.3/release/screenshots/01-prod-home-desktop.png",
+      "sizeBytes": 71911,
+      "sha256": "b0dfdd9eb1b03fac78e0a8eed679c9e5b3e75ef25655cd2665672f406aa0b83f"
+    },
+    {
+      "path": "docs/v1.3/release/screenshots/02-prod-it3100-practice-desktop.png",
+      "sizeBytes": 129056,
+      "sha256": "3c469e1abb23d6c1540856b7dea95f54d05648a3f7aa485dd7502a8f71c91a55"
+    },
+    {
+      "path": "docs/v1.3/release/screenshots/03-prod-it3100-split-pane-pdf.png",
+      "sizeBytes": 156596,
+      "sha256": "28e3cbaf3ab1d8608aaaaa06f3ca944589471454cc5a14bfe4c4302e171e2404"
+    },
+    {
+      "path": "docs/v1.3/release/screenshots/04-prod-it3100-m002-p5-pdf.png",
+      "sizeBytes": 146146,
+      "sha256": "43b2d8bc10ccaac57913a6da9c5a442bfb021fd7d762642fb43074eccca5e549"
+    },
+    {
+      "path": "docs/v1.3/release/screenshots/05-prod-it3190-split-pane-pdf.png",
+      "sizeBytes": 329358,
+      "sha256": "d220285ce7bcff43ea34af26b29e1d6906b9a44352ba07152a4b4542c516f527"
+    },
+    {
+      "path": "docs/v1.3/release/screenshots/06-prod-it3180-split-pane-pdf.png",
+      "sizeBytes": 113334,
+      "sha256": "a5037842cd0594b1d423967f578f7b73adcaef6d08f589b061e124d875a4e6ae"
+    },
+    {
+      "path": "docs/v1.3/release/screenshots/07-prod-it3120-split-pane-pdf.png",
+      "sizeBytes": 104435,
+      "sha256": "307cbe1672f2615d5a47065754cf2e75049388da6c68c6cba9f78e3e299abb01"
+    },
+    {
+      "path": "docs/v1.3/release/screenshots/08-prod-it3100-mock-results.png",
+      "sizeBytes": 181653,
+      "sha256": "70cbf18a1d613bea4b5b478539157a88985f9f7321638c0cf2ef77caa939461c"
+    },
+    {
+      "path": "docs/v1.3/release/screenshots/09-prod-settings-auth-ready.png",
+      "sizeBytes": 147464,
+      "sha256": "bb652ccc01a110d31ac43c8cc7ac7a6b340cb8b31a6ab3af95c124a812ffce00"
+    },
+    {
+      "path": "docs/v1.3/release/screenshots/10-prod-home-mobile.png",
+      "sizeBytes": 50988,
+      "sha256": "5143c0d6b0e0ac2409cd6ca4ec6829a1c31d3d631294cb1b04070f18ae644f5f"
+    },
+    {
+      "path": "docs/v1.3/release/screenshots/11-prod-it3100-practice-mobile.png",
+      "sizeBytes": 70959,
+      "sha256": "440f8cad6c1302a96ce2aedea69280c8a8269ac9f6a4bd8089003a8ac96e9c17"
+    }
+  ]
+}

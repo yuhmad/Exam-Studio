@@ -1,13 +1,13 @@
 # Worker Log: se-m75-2
 - Timestamp: 2026-12-09
-- Branch/Worktree: `feature/content-completion` @ `/Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm`
+- Branch/Worktree: `feature/content-completion` @ `<USER_HOME>/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm`
 - Assignment (#25): Slice 2 of 3 of `it3180-mat-075` (items `#68–#133` -> `it3180-q-m75v11-067`..`132`, 66 single-choice 5-option MCQs, raw PDF p.30–58; `materialDispositions: []`, `examUpdates: []`).
 
 ## Files Written (Exclusive Ownership)
 1. `.work/swarm-b/patches/se-m75-2/source-extraction.json` (66 `newQuestions`, 66 `newQuestionEvidence` entries, 507,348 bytes, UTF-8 NFC)
 2. `logs/workers/se-m75-2.log`
 - Scratch generator scripts stored outside worktree under conversation brain scratch dir (`data_part1.py`, `data_part2.py`, `data_part3.py`, `build_slice2.py`, `check_with_exam_stub.json`, `pdf_check/*.png`).
-- Main repo (`/Users/huy/Documents/Web ôn thi/Exam Web`) untouched (strictly read-only).
+- Main repo (`<REPO_ROOT>`) untouched (strictly read-only).
 
 ## Summary of Extraction & Verification
 - Total questions: **66** (`it3180-q-m75v11-067`..`132`, raw MS Forms `#68–#133`, `p.30–58`, 0 PII, all 5 options preserved).

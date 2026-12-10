@@ -1,0 +1,2585 @@
+[
+  {
+    "id": "it3100-fc-01-001",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-01",
+    "topicId": "it3100-tp-oop-fundamentals",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **Lớp (Class)** và **Đối tượng (Object)** trong OOP?",
+    "back": "**Lớp** là bản thiết kế (*blueprint* / khuôn mẫu) định nghĩa thuộc tính và phương thức chung. **Đối tượng** là một thể hiện cụ thể (*instance*) được cấp phát bộ nhớ riêng từ lớp, có **trạng thái** (*state*) và **hành vi** (*behavior*) cụ thể.",
+    "hint": "Nhớ ví dụ bản vẽ xe đạp vs chiếc xe đạp đang chạy.",
+    "sourceRef": {
+      "materialId": "it3100-mat-001",
+      "pdfPage": 16,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "class",
+      "object"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-01-002",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-01",
+    "topicId": "it3100-tp-oop-fundamentals",
+    "kind": "CONFUSABLE",
+    "front": "Sự khác biệt cốt lõi giữa **Thông điệp (Message)** và **Phương thức (Method)**?",
+    "back": "**Thông điệp** là yêu cầu dịch vụ gửi tới đối tượng (không chứa mã thực thi). **Phương thức** là đoạn mã cài đặt cụ thể bên trong lớp nhận để đáp ứng thông điệp đó.",
+    "hint": "Một thông điệp có thể được các đối tượng khác nhau đáp trả bằng các phương thức khác nhau.",
+    "sourceRef": {
+      "materialId": "it3100-mat-001",
+      "pdfPage": 20,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "message",
+      "method"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-01-003",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-01",
+    "topicId": "it3100-tp-oop-fundamentals",
+    "kind": "CONFUSABLE",
+    "front": "So sánh công thức tư duy giữa **Lập trình hướng cấu trúc** và **Lập trình hướng đối tượng**?",
+    "back": "Hướng cấu trúc: `Data Structures + Algorithms = Program` (dữ liệu tách rời hàm). Hướng đối tượng: `Objects + Messages = Program` (dữ liệu và hành vi gắn kết trong đối tượng).",
+    "hint": "Slide Bài 1 tr. 22.",
+    "sourceRef": {
+      "materialId": "it3100-mat-001",
+      "pdfPage": 22,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "structured",
+      "oop"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-01-004",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-01",
+    "topicId": "it3100-tp-oop-fundamentals",
+    "kind": "CONCEPT",
+    "front": "Liệt kê **5 đặc tính** của lập trình hướng đối tượng theo Alan Kay?",
+    "back": "1) Tất cả đều là đối tượng; 2) Chương trình là tập các đối tượng tương tác với nhau; 3) Mỗi đối tượng có bộ nhớ dữ liệu độc lập riêng; 4) Mỗi đối tượng thuộc một lớp đặc trưng; 5) Mọi đối tượng cùng lớp có hành vi giống nhau.",
+    "hint": "Chú ý ý (3): dữ liệu thể hiện là độc lập, không dùng chung.",
+    "sourceRef": {
+      "materialId": "it3100-mat-001",
+      "pdfPage": 21,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "alan-kay",
+      "oop"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-01-005",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-01",
+    "topicId": "it3100-tp-oop-four-pillars",
+    "kind": "CONCEPT",
+    "front": "Nêu ngắn gọn **4 nguyên lý cơ bản** của lập trình hướng đối tượng?",
+    "back": "1) **Trừu tượng hóa** (*Abstraction*): giữ đặc điểm thiết yếu theo góc nhìn; 2) **Đóng gói** (*Encapsulation*): gom dữ liệu-hành vi & che giấu cài đặt; 3) **Kế thừa** (*Inheritance*): phân cấp cha–con tái sử dụng; 4) **Đa hình** (*Polymorphism*): một tên gọi, nhiều cách thực thi.",
+    "hint": "4 trụ cột xuyên suốt IT3100.",
+    "sourceRef": {
+      "materialId": "it3100-mat-001",
+      "pdfPage": 24,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "4-pillars",
+      "oop"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-01-006",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-01",
+    "topicId": "it3100-tp-java-platform",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **JVM**, **JRE** và **JDK**?",
+    "back": "**JVM**: máy ảo chạy Bytecode (`.class`); **JRE** = `JVM` + thư viện chuẩn (môi trường chạy); **JDK** = `JRE` + công cụ phát triển (`javac`, debugger). Quan hệ bao hàm: `JVM ⊂ JRE ⊂ JDK`.",
+    "hint": "Người dùng cuối cần JRE; lập trình viên cần JDK.",
+    "sourceRef": {
+      "materialId": "it3100-mat-001",
+      "pdfPage": 31,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "jvm",
+      "jre",
+      "jdk"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-01-007",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-01",
+    "topicId": "it3100-tp-java-platform",
+    "kind": "CONFUSABLE",
+    "front": "Trong Java, thành phần nào **độc lập nền tảng** và thành phần nào **phụ thuộc hệ điều hành**?",
+    "back": "**Bytecode (`.class`)** là thành phần **độc lập nền tảng** (*architecture-neutral*). **JVM** là thành phần **phụ thuộc hệ điều hành** (Windows, macOS, Linux có bộ cài JVM riêng).",
+    "hint": "Bẫy trắc nghiệm rất hay đảo hai vế này!",
+    "sourceRef": {
+      "materialId": "it3100-mat-001",
+      "pdfPage": 35,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "bytecode",
+      "jvm",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-01-008",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-01",
+    "topicId": "it3100-tp-java-platform",
+    "kind": "CONCEPT",
+    "front": "Mô hình dịch của Java là thuần biên dịch hay thuần thông dịch?",
+    "back": "**Kết hợp cả hai:** Trình biên dịch `javac` biên dịch mã nguồn `.java` sang mã trung gian **Bytecode** (`.class`), sau đó **JVM** thông dịch (và biên dịch JIT) Bytecode sang mã máy lúc chạy.",
+    "hint": "Write Once, Run Anywhere.",
+    "sourceRef": {
+      "materialId": "it3100-mat-001",
+      "pdfPage": 35,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "compilation",
+      "bytecode"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-01-009",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-01",
+    "topicId": "it3100-tp-java-platform",
+    "kind": "TERM",
+    "front": "Java có phải là ngôn ngữ hướng đối tượng **thuần túy 100%** không? Tại sao?",
+    "back": "**Không.** Java vẫn giữ **8 kiểu dữ liệu nguyên thủy** (`byte`, `short`, `int`, `long`, `float`, `double`, `char`, `boolean`) không phải đối tượng (nhằm tối ưu hiệu năng).",
+    "hint": "Khác với Smalltalk nơi mọi thứ kể cả số nguyên đều là đối tượng.",
+    "sourceRef": {
+      "materialId": "it3100-mat-001",
+      "pdfPage": 37,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "java",
+      "primitive"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-01-010",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-01",
+    "topicId": "it3100-tp-java-platform",
+    "kind": "TERM",
+    "front": "Quy tắc đặt tên tệp `.java` khi chứa một lớp `public`?",
+    "back": "Một tệp `.java` chứa tối đa **1 lớp `public`**, và tên tệp (phân biệt hoa/thường) phải **trùng chính xác** với tên lớp `public` đó. Khi chạy bằng lệnh `java`, KHÔNG kèm đuôi `.class`.",
+    "hint": "Ví dụ: `public class Bike` bắt buộc lưu trong `Bike.java`.",
+    "sourceRef": {
+      "materialId": "it3100-mat-001",
+      "pdfPage": 46,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "syntax",
+      "javac"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-02-001",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-02",
+    "topicId": "it3100-tp-java-syntax-types",
+    "kind": "CONCEPT",
+    "front": "Quy tắc đặt **định danh (identifier)** hợp lệ trong Java?",
+    "back": "Chỉ gồm chữ cái, chữ số `0–9`, dấu `_` và `$`; **không bắt đầu bằng chữ số**; không chứa khoảng trắng hay ký tự đặc biệt khác (`-`, `@`, `#`); không trùng từ khóa Java (`class`, `goto`, `const`, ...); phân biệt hoa/thường.",
+    "hint": "`$abc` và `_1` đều HỢP LỆ!",
+    "sourceRef": {
+      "materialId": "it3100-mat-002",
+      "pdfPage": 9,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "identifier",
+      "syntax"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-02-002",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-02",
+    "topicId": "it3100-tp-java-syntax-types",
+    "kind": "FORMULA",
+    "front": "Kích thước và miền giá trị của 4 kiểu số nguyên có dấu trong Java?",
+    "back": "`byte` (8-bit: $[-128, 127]$), `short` (16-bit: $[-32768, 32767]$), `int` (32-bit: $[-2^{31}, 2^{31}-1]$), `long` (64-bit: $[-2^{63}, 2^{63}-1]$). Công thức chung $n$-bit: $[-2^{n-1}, 2^{n-1}-1]$.",
+    "hint": "Nhớ `char` là 16-bit KHÔNG dấu `[0, 65535]`.",
+    "sourceRef": {
+      "materialId": "it3100-mat-002",
+      "pdfPage": 23,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "primitive",
+      "range"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-02-003",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-02",
+    "topicId": "it3100-tp-java-syntax-types",
+    "kind": "CONFUSABLE",
+    "front": "Tại sao dòng `short a = 6, b = 7; short c = a + b;` gây **lỗi biên dịch**, nhưng `a += b;` lại **hợp lệ**?",
+    "back": "Trong Java, toán tử số học trên `byte`/`short`/`char` tự động **nâng bậc lên `int`** nên `a + b` có kiểu `int`, không tự ép về `short`. Còn toán tử gán kép `a += b` tự động chèn ép kiểu ngầm `a = (short)(a + b)`.",
+    "hint": "Bẫy kinh điển Bài 2 tr. 35 & m016 câu 4!",
+    "sourceRef": {
+      "materialId": "it3100-mat-002",
+      "pdfPage": 35,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "casting",
+      "numeric-promotion",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-02-004",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-02",
+    "topicId": "it3100-tp-java-syntax-types",
+    "kind": "CONFUSABLE",
+    "front": "Giá trị của `int x = 032;` trong Java là bao nhiêu? Còn `int y = 08;` thì sao?",
+    "back": "Số nguyên bắt đầu bằng chữ số `0` là **hệ bát phân (Octal)**: `032` = $3\\times 8 + 2 = 26$. Còn `08` gây **lỗi biên dịch** vì hệ bát phân chỉ có các chữ số `0..7`.",
+    "hint": "Cẩn thận số `0` đứng đầu literal!",
+    "sourceRef": {
+      "materialId": "it3100-mat-002",
+      "pdfPage": 28,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "literal",
+      "octal",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-02-005",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-02",
+    "topicId": "it3100-tp-java-syntax-types",
+    "kind": "CONFUSABLE",
+    "front": "Khai báo `float f = 3.14;` có biên dịch được không?",
+    "back": "**Không (lỗi biên dịch).** Mọi hằng số thực trong Java mặc định có kiểu `double` (64-bit), không tự thu hẹp về `float` (32-bit). Phải viết `float f = 3.14f;` hoặc `(float) 3.14`.",
+    "hint": "Tương tự, hằng `long` vượt quá `int` cần hậu tố `L`.",
+    "sourceRef": {
+      "materialId": "it3100-mat-002",
+      "pdfPage": 29,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "float",
+      "literal",
+      "trap"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-02-006",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-02",
+    "topicId": "it3100-tp-java-syntax-types",
+    "kind": "CONFUSABLE",
+    "front": "Thứ tự ép kiểu tự động (**widening**) của kiểu số nguyên thủy là gì? `short` và `char` có tự chuyển đổi cho nhau không?",
+    "back": "`byte → short → int → long → float → double` (và `char → int`). **`short` và `char` KHÔNG tự chuyển đổi cho nhau** vì `short` có dấu còn `char` không dấu (`0..65535`).",
+    "hint": "Phải ép kiểu tường minh giữa `short` và `char`.",
+    "sourceRef": {
+      "materialId": "it3100-mat-002",
+      "pdfPage": 33,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "widening",
+      "casting"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-02-007",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-02",
+    "topicId": "it3100-tp-operators-control-flow",
+    "kind": "CONCEPT",
+    "front": "Kết quả của `double d = 10 / 3;` là `3.333...` hay `3.0`?",
+    "back": "**`3.0`.** Vì cả `10` và `3` đều là `int`, phép chia nguyên thực hiện trước ra `3`, sau đó mới widening sang `double` thành `3.0`. Muốn chia thực phải viết `10.0 / 3` hoặc `(double) 10 / 3`.",
+    "hint": "Kiểu của phép toán phụ thuộc toán hạng, không phụ thuộc biến nhận bên trái.",
+    "sourceRef": {
+      "materialId": "it3100-mat-002",
+      "pdfPage": 40,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "division",
+      "operators"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-02-008",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-02",
+    "topicId": "it3100-tp-operators-control-flow",
+    "kind": "CONFUSABLE",
+    "front": "Dự đoán giá trị `x`, `y` sau: `int x = 5, y = 10; boolean b = (x++ > 5) && (++y > 10);`?",
+    "back": "`x = 6`, `y = 10`, `b = false`. `x++ > 5` so sánh `5 > 5` (`false`) rồi tăng `x` lên `6`; do `&&` **đoản mạch (short-circuit)**, vế phải `++y > 10` không chạy nên `y` giữ nguyên `10`.",
+    "hint": "Nếu dùng `&` (không đoản mạch), `y` sẽ thành `11`.",
+    "sourceRef": {
+      "materialId": "it3100-mat-002",
+      "pdfPage": 50,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "short-circuit",
+      "output-trace"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-02-009",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-02",
+    "topicId": "it3100-tp-operators-control-flow",
+    "kind": "CONCEPT",
+    "front": "Trong Java, câu lệnh `switch` KHÔNG hỗ trợ những kiểu nguyên thủy nào? Hiện tượng gì xảy ra nếu quên `break;`?",
+    "back": "`switch` **KHÔNG** hỗ trợ `long`, `float`, `double`, `boolean` (chỉ hỗ trợ `byte`, `short`, `char`, `int`, `enum`, `String`). Quên `break;` gây **fall-through**: chạy trượt liên tiếp qua các nhánh `case` bên dưới.",
+    "hint": "Rất hay gặp trong câu hỏi output của `switch`.",
+    "sourceRef": {
+      "materialId": "it3100-mat-002",
+      "pdfPage": 52,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "switch",
+      "fall-through"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-02-010",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-02",
+    "topicId": "it3100-tp-java-arrays",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt cách lấy kích thước của **Mảng**, **String** và **Collection** trong Java?",
+    "back": "- Mảng: `arr.length` (**thuộc tính**, không có `()`)\n- `String`: `str.length()` (**phương thức**)\n- `Collection`/`List`/`Map`: `list.size()` (**phương thức**)",
+    "hint": "Lỗi cú pháp cực hay bị bẫy trong trắc nghiệm.",
+    "sourceRef": {
+      "materialId": "it3100-mat-002",
+      "pdfPage": 71,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "array",
+      "length",
+      "syntax"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-02-011",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-02",
+    "topicId": "it3100-tp-java-arrays",
+    "kind": "CONCEPT",
+    "front": "Khai báo mảng 2 chiều `int[][] a = new int[3][];` có hợp lệ trong Java không?",
+    "back": "**Hoàn toàn hợp lệ.** Mảng 2 chiều trong Java là *mảng của các mảng* (*jagged array*): chỉ cần biết kích thước chiều đầu tiên (`3` hàng), từng hàng `a[i]` có thể cấp phát độ dài khác nhau sau đó.",
+    "hint": "Còn `new int[][3]` thì LỖI BIÊN DỊCH!",
+    "sourceRef": {
+      "materialId": "it3100-mat-002",
+      "pdfPage": 73,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "2d-array",
+      "jagged-array"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-02-012",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-02",
+    "topicId": "it3100-tp-uml-intro",
+    "kind": "DIAGRAM",
+    "front": "Phân loại các biểu đồ UML sau thành nhóm **Cấu trúc** vs **Hành vi**: Class, Use Case, Activity, Object, Sequence, Package?",
+    "back": "- **Cấu trúc (Structural — tĩnh):** Class, Object, Package (cùng Component, Deployment).\n- **Hành vi (Behavioral — động):** Use Case, Activity, Sequence (cùng State Machine, Communication).",
+    "hint": "Use Case là biểu đồ HÀNH VI, không phải cấu trúc!",
+    "sourceRef": {
+      "materialId": "it3100-mat-002",
+      "pdfPage": 89,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "uml",
+      "diagrams"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-03-001",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-03",
+    "topicId": "it3100-tp-abstraction-class",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt nhanh **Trừu tượng hóa (Abstraction)** và **Đóng gói (Encapsulation)** qua câu chữ đề thi?",
+    "back": "**Trừu tượng hóa**: chú trọng đặc trưng quan trọng theo góc nhìn bài toán, bỏ qua chi tiết ít quan trọng (*What*). **Đóng gói**: gom dữ liệu + hành vi vào lớp và **che giấu chi tiết cài đặt**, chỉ lộ giao diện công khai (*How*).",
+    "hint": "Đề m016 câu 11 và câu 12.",
+    "sourceRef": {
+      "materialId": "it3100-mat-003",
+      "pdfPage": 7,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "abstraction",
+      "encapsulation"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-03-002",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-03",
+    "topicId": "it3100-tp-abstraction-class",
+    "kind": "CONCEPT",
+    "front": "**Chữ ký phương thức (Method Signature)** trong Java gồm những thành phần nào?",
+    "back": "Chỉ gồm **tên phương thức** và **danh sách kiểu (cùng số lượng, thứ tự) các tham số**. Kiểu trả về, tên biến tham số, access modifier và `throws` **KHÔNG** thuộc chữ ký phương thức.",
+    "hint": "Nền tảng để hiểu Overloading và Overriding.",
+    "sourceRef": {
+      "materialId": "it3100-mat-003",
+      "pdfPage": 24,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "signature",
+      "method"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-03-003",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-03",
+    "topicId": "it3100-tp-abstraction-class",
+    "kind": "TERM",
+    "front": "Gói nào trong Java được trình biên dịch **tự động `import`** vào mọi tệp nguồn?",
+    "back": "Gói **`java.lang`** (chứa `Object`, `String`, `Math`, `System`, các lớp Wrapper, `Exception`, `RuntimeException`, ...).",
+    "hint": "Các lớp như `Scanner` hay `ArrayList` thuộc `java.util` nên vẫn phải tự import.",
+    "sourceRef": {
+      "materialId": "it3100-mat-003",
+      "pdfPage": 21,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "package",
+      "java.lang"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-03-004",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-03",
+    "topicId": "it3100-tp-encapsulation-access",
+    "kind": "CONCEPT",
+    "front": "Xếp hạng 4 chỉ định truy cập từ **chặt nhất đến rộng nhất** và nêu phạm vi của từng mức?",
+    "back": "`private` (chỉ cùng lớp) < `default`/không ghi (cùng lớp + cùng gói) < `protected` (cùng lớp + cùng gói + lớp con khác gói) < `public` (mọi nơi).",
+    "hint": "Chú ý: `protected` rộng hơn `default`!",
+    "sourceRef": {
+      "materialId": "it3100-mat-003",
+      "pdfPage": 28,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "access-modifiers",
+      "encapsulation"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-03-005",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-03",
+    "topicId": "it3100-tp-encapsulation-access",
+    "kind": "CONFUSABLE",
+    "front": "Một lớp ở **cùng gói** nhưng **không kế thừa** có truy cập được thành viên `protected` không? Còn lớp ở **khác gói không kế thừa** thì sao?",
+    "back": "- **Cùng gói, không kế thừa:** **CÓ** truy cập được `protected`.\n- **Khác gói, không kế thừa:** **KHÔNG** (chỉ truy cập được `public`).",
+    "hint": "Bẫy cực phổ biến về `protected` trong Java!",
+    "sourceRef": {
+      "materialId": "it3100-mat-003",
+      "pdfPage": 28,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "protected",
+      "access-modifiers",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-03-006",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-03",
+    "topicId": "it3100-tp-encapsulation-access",
+    "kind": "CONFUSABLE",
+    "front": "Một lớp ngoài cùng (*top-level class*) có thể dùng những chỉ định truy cập nào?",
+    "back": "Chỉ được dùng **`public`** hoặc **`default`** (không ghi). Khai báo `private class A {}` hoặc `protected class A {}` ở cấp ngoài cùng gây **lỗi biên dịch**.",
+    "hint": "Chỉ lớp lồng nhau (nested/inner class) mới dùng được `private`/`protected`.",
+    "sourceRef": {
+      "materialId": "it3100-mat-003",
+      "pdfPage": 19,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "class",
+      "access-modifiers"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-03-007",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-03",
+    "topicId": "it3100-tp-encapsulation-access",
+    "kind": "CONCEPT",
+    "front": "Hai vai trò chính của cặp phương thức **Getter** và **Setter** trong đóng gói là gì?",
+    "back": "- **Getter** (truy vấn): đọc giá trị thuộc tính `private` mà **không làm thay đổi trạng thái** đối tượng.\n- **Setter** (thiết lập): thay đổi thuộc tính kèm **kiểm soát tính hợp lệ** (*validation*) dữ liệu đầu vào.",
+    "hint": "Slide Bài 3 tr. 40–41.",
+    "sourceRef": {
+      "materialId": "it3100-mat-003",
+      "pdfPage": 40,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "getter",
+      "setter",
+      "encapsulation"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-03-008",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-03",
+    "topicId": "it3100-tp-uml-class-object-pkg",
+    "kind": "DIAGRAM",
+    "front": "Trong UML, hình chữ nhật biểu diễn **Lớp** có mấy ngăn và phân biệt thế nào với biểu diễn **Đối tượng**?",
+    "back": "Lớp có **3 ngăn**: Tên lớp / Thuộc tính / Phương thức. Đối tượng ghi dạng **`tenDoiTuong:TenLop`** (hoặc `:TenLop` nếu ẩn danh, thường gạch chân) kèm giá trị cụ thể của từng thuộc tính (`name = \"An\"`).",
+    "hint": "Slide Bài 3 tr. 31–32.",
+    "sourceRef": {
+      "materialId": "it3100-mat-003",
+      "pdfPage": 31,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "uml",
+      "class",
+      "object"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-03-009",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-03",
+    "topicId": "it3100-tp-abstraction-class",
+    "kind": "TERM",
+    "front": "Thứ tự bắt buộc của `package`, `import` và khai báo `class` trong một tệp `.java`?",
+    "back": "1) Dòng `package ...;` (nếu có, tối đa 1 dòng, phải là lệnh đầu tiên);\n2) Các dòng `import ...;` (0 hoặc nhiều);\n3) Các khai báo `class` / `interface`.",
+    "hint": "Đặt `import` trên `package` là lỗi biên dịch.",
+    "sourceRef": {
+      "materialId": "it3100-mat-003",
+      "pdfPage": 20,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "package",
+      "import",
+      "syntax"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-04-001",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-04",
+    "topicId": "it3100-tp-constructors-this",
+    "kind": "CONCEPT",
+    "front": "Khi nào trình biên dịch Java tự động tạo **default constructor** và khi nào thì **KHÔNG**?",
+    "back": "Chỉ tự tạo default constructor không tham số khi lập trình viên **không viết bất kỳ constructor nào** trong lớp. Ngay khi tự viết dù chỉ 1 constructor (có tham số), trình biên dịch **ngừng** tự sinh default constructor.",
+    "hint": "Gây lỗi khi gọi `new MyClass()` hoặc lớp con gọi ngầm `super()`.",
+    "sourceRef": {
+      "materialId": "it3100-mat-004",
+      "pdfPage": 14,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "constructor",
+      "default-constructor"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-04-002",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-04",
+    "topicId": "it3100-tp-constructors-this",
+    "kind": "CONFUSABLE",
+    "front": "Điều gì xảy ra nếu vô tình viết `public void Student() { ... }` trong lớp `Student`?",
+    "back": "Biên dịch vẫn thành công, nhưng Java coi đó là một **phương thức thông thường** có tên trùng tên lớp (KHÔNG phải constructor!). Do đó lệnh `new Student()` sẽ gọi default constructor rỗng tự sinh, không chạy mã trong `void Student()`.",
+    "hint": "Constructor tuyệt đối không có kiểu trả về, kể cả `void`.",
+    "sourceRef": {
+      "materialId": "it3100-mat-004",
+      "pdfPage": 9,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "constructor",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-04-003",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-04",
+    "topicId": "it3100-tp-constructors-this",
+    "kind": "TERM",
+    "front": "Những từ khóa nào **KHÔNG được phép** dùng cho Constructor?",
+    "back": "`abstract`, `static`, `final`, `native`, `synchronized`. (Ngược lại, constructor **được phép** dùng cả 4 access modifier: `public`, `protected`, `default`, `private`).",
+    "hint": "Slide Bài 4 tr. 10.",
+    "sourceRef": {
+      "materialId": "it3100-mat-004",
+      "pdfPage": 10,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "constructor",
+      "modifiers"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-04-004",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-04",
+    "topicId": "it3100-tp-constructors-this",
+    "kind": "CONFUSABLE",
+    "front": "Lệnh `Employee[] arr = new Employee[10];` tạo ra bao nhiêu đối tượng `Employee` và `arr[0]` có giá trị gì?",
+    "back": "Tạo ra **0 đối tượng `Employee`** (chỉ cấp phát 1 mảng gồm 10 tham chiếu). Mọi phần tử `arr[0]..arr[9]` đều mặc định là **`null`** — truy cập `arr[0].getName()` ngay sẽ ném **`NullPointerException`**.",
+    "hint": "Phải `new Employee(...)` cho từng phần tử.",
+    "sourceRef": {
+      "materialId": "it3100-mat-004",
+      "pdfPage": 21,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "array",
+      "null",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-04-005",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-04",
+    "topicId": "it3100-tp-constructors-this",
+    "kind": "CONCEPT",
+    "front": "Nêu 3 công dụng chính của từ khóa `this` và ngữ cảnh nơi `this` bị cấm?",
+    "back": "1) Phân biệt thuộc tính với tham số trùng tên (`this.x = x`); 2) Gọi constructor khác cùng lớp (`this(...)`); 3) Trả về hoặc truyền tham chiếu đối tượng hiện tại. **Bị cấm** dùng trong phương thức/khối `static`.",
+    "hint": "Slide Bài 4 tr. 29.",
+    "sourceRef": {
+      "materialId": "it3100-mat-004",
+      "pdfPage": 29,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "this",
+      "static"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-04-006",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-04",
+    "topicId": "it3100-tp-memory-comparison",
+    "kind": "CONCEPT",
+    "front": "Phân biệt dữ liệu lưu trên **Stack** và trên **Heap** trong JVM?",
+    "back": "**Stack**: lưu biến cục bộ kiểu nguyên thủy và biến tham chiếu (chứa địa chỉ trỏ sang Heap) theo từng khung lời gọi hàm. **Heap**: lưu tất cả các đối tượng (và mảng) được tạo bằng toán tử `new`.",
+    "hint": "Slide Bài 4 tr. 33–35.",
+    "sourceRef": {
+      "materialId": "it3100-mat-004",
+      "pdfPage": 33,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "stack",
+      "heap",
+      "memory"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-04-007",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-04",
+    "topicId": "it3100-tp-memory-comparison",
+    "kind": "CONFUSABLE",
+    "front": "Cho `class Value { int i; }` (không ghi đè `equals`). Với `v1.i = 100; v2.i = 100;` (2 đối tượng `new Value()`), `v1.equals(v2)` trả về gì?",
+    "back": "**`false`!** Vì `Value` không ghi đè `equals()`, nó kế thừa cài đặt mặc định từ `java.lang.Object` là `return (this == obj);` — so sánh địa chỉ tham chiếu!",
+    "hint": "Ví dụ trực tiếp trong Slide Bài 4 tr. 40.",
+    "sourceRef": {
+      "materialId": "it3100-mat-004",
+      "pdfPage": 40,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "equals",
+      "==",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-04-008",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-04",
+    "topicId": "it3100-tp-memory-comparison",
+    "kind": "CONFUSABLE",
+    "front": "Dự đoán kết quả: `Integer a = 100, b = 100; Integer c = 200, d = 200; System.out.print((a == b) + \" \" + (c == d));`?",
+    "back": "**`true false`!** Autoboxing gọi `Integer.valueOf()`, vốn cache sẵn các giá trị trong đoạn **`[-128, 127]`** nên `a` và `b` cùng trỏ 1 đối tượng, còn `200` tạo 2 đối tượng khác nhau trên Heap.",
+    "hint": "So sánh giá trị Wrapper luôn dùng `.equals()`!",
+    "sourceRef": {
+      "materialId": "it3100-mat-004",
+      "pdfPage": 39,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "integer-cache",
+      "==",
+      "output-trace"
+    ],
+    "difficulty": "ADVANCED"
+  },
+  {
+    "id": "it3100-fc-04-009",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-04",
+    "topicId": "it3100-tp-memory-comparison",
+    "kind": "CONCEPT",
+    "front": "Khi nào một đối tượng trên Heap đủ điều kiện bị **Garbage Collector (GC)** thu hồi? Gọi `System.gc()` có chắc chắn thu hồi ngay không?",
+    "back": "Khi **không còn bất kỳ tham chiếu hợp lệ nào** trỏ tới đối tượng đó (ví dụ gán biến sang đối tượng khác, gán `null`, hoặc biến cục bộ ra khỏi phạm vi). Gọi `System.gc()` chỉ mang tính **gợi ý** — JVM toàn quyền quyết định thời điểm chạy GC.",
+    "hint": "Slide Bài 4 tr. 44–45.",
+    "sourceRef": {
+      "materialId": "it3100-mat-004",
+      "pdfPage": 44,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "gc",
+      "memory"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-04-010",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-04",
+    "topicId": "it3100-tp-constructors-this",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt giá trị mặc định của **thuộc tính lớp (field)** và **biến cục bộ (local variable)** trong Java?",
+    "back": "**Thuộc tính lớp** (và phần tử mảng) tự động nhận giá trị mặc định (`0`, `0.0`, `false`, `'\\u0000'`, `null`). **Biến cục bộ** bên trong phương thức **KHÔNG** có giá trị mặc định — đọc trước khi gán gây **lỗi biên dịch**.",
+    "hint": "Rất hay xuất hiện trong câu hỏi tìm lỗi biên dịch.",
+    "sourceRef": {
+      "materialId": "it3100-mat-004",
+      "pdfPage": 18,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "default-value",
+      "local-variable"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-05-001",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-05",
+    "topicId": "it3100-tp-overloading-this-chaining",
+    "kind": "CONFUSABLE",
+    "front": "Hai phương thức `int f(int a)` và `double f(int a)` trong cùng một lớp có phải là **Method Overloading** hợp lệ không?",
+    "back": "**Không — Lỗi biên dịch!** Chồng phương thức bắt buộc khác nhau về **danh sách tham số** (số lượng, kiểu hoặc thứ tự kiểu). Chỉ khác kiểu trả về vẫn trùng chữ ký `f(int)`.",
+    "hint": "Slide Bài 5 tr. 9.",
+    "sourceRef": {
+      "materialId": "it3100-mat-005",
+      "pdfPage": 9,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "overloading",
+      "signature",
+      "trap"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-05-002",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-05",
+    "topicId": "it3100-tp-overloading-this-chaining",
+    "kind": "CONFUSABLE",
+    "front": "Lớp có hai phương thức `void m(int a, long b)` và `void m(long a, int b)`. Gọi `m(1, 2)` cho kết quả gì?",
+    "back": "**Lỗi biên dịch (ambiguous method call)!** Cả hai tham số đều là `int` nên cả hai phương thức đều cần đúng 1 bước widening (`int → long`), trình biên dịch không thể chọn cái nào ưu tiên hơn.",
+    "hint": "Slide Bài 5 tr. 13.",
+    "sourceRef": {
+      "materialId": "it3100-mat-005",
+      "pdfPage": 13,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "overloading",
+      "ambiguity",
+      "trap"
+    ],
+    "difficulty": "ADVANCED"
+  },
+  {
+    "id": "it3100-fc-05-003",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-05",
+    "topicId": "it3100-tp-overloading-this-chaining",
+    "kind": "CONCEPT",
+    "front": "Thứ tự ưu tiên khớp tham số khi Java phân giải **Overloading**?",
+    "back": "1) **Khớp chính xác** (*exact match*)\n2) **Nâng kiểu nguyên thủy** (*widening*, vd `int → long`)\n3) **Autoboxing** (`int → Integer`)\n4) **Varargs** (`int...`).",
+    "hint": "Varargs luôn có độ ưu tiên thấp nhất.",
+    "sourceRef": {
+      "materialId": "it3100-mat-005",
+      "pdfPage": 13,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "overloading",
+      "resolution"
+    ],
+    "difficulty": "ADVANCED"
+  },
+  {
+    "id": "it3100-fc-05-004",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-05",
+    "topicId": "it3100-tp-static-final-members",
+    "kind": "CONFUSABLE",
+    "front": "Một phương thức `static` có thể truy cập trực tiếp biến instance hoặc gọi `this` không? Ngược lại, phương thức instance có truy cập được biến `static` không?",
+    "back": "- Từ `static` → non-static / `this`: **KHÔNG (lỗi biên dịch)** (phải tạo đối tượng mới truy cập được).\n- Từ instance → `static`: **CÓ** (hoàn toàn hợp lệ).",
+    "hint": "Slide Bài 5 tr. 20–29.",
+    "sourceRef": {
+      "materialId": "it3100-mat-005",
+      "pdfPage": 20,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "static",
+      "instance",
+      "trap"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-05-005",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-05",
+    "topicId": "it3100-tp-static-final-members",
+    "kind": "CONFUSABLE",
+    "front": "Với `final StringBuilder sb = new StringBuilder(\"Hi\");`, lệnh `sb.append(\"!\");` và lệnh `sb = new StringBuilder(\"Bye\");` cái nào hợp lệ?",
+    "back": "- `sb.append(\"!\");`: **HỢP LỆ** (thay đổi nội dung bên trong đối tượng).\n- `sb = new StringBuilder(\"Bye\");`: **LỖI BIÊN DỊCH** (`final` khóa tham chiếu không cho trỏ sang đối tượng khác).",
+    "hint": "Bẫy `final` với đối tượng khả biến!",
+    "sourceRef": {
+      "materialId": "it3100-mat-005",
+      "pdfPage": 27,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "final",
+      "reference",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-05-006",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-05",
+    "topicId": "it3100-tp-parameter-passing-varargs",
+    "kind": "CONCEPT",
+    "front": "Cơ chế truyền tham số của Java là **pass-by-value** hay **pass-by-reference**? Giải thích với hàm `swap(Point a, Point b)`?",
+    "back": "Java **LUÔN truyền theo giá trị (pass-by-value)**. Với đối tượng, Java truyền **bản sao địa chỉ tham chiếu**: sửa thuộc tính `a.x = 5` làm đổi đối tượng gốc, nhưng tráo `a` và `b` trong `swap()` chỉ đổi bản sao cục bộ → biến gốc bên ngoài **không đổi**.",
+    "hint": "Slide Bài 5 tr. 32–40.",
+    "sourceRef": {
+      "materialId": "it3100-mat-005",
+      "pdfPage": 32,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "pass-by-value",
+      "swap",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-05-007",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-05",
+    "topicId": "it3100-tp-parameter-passing-varargs",
+    "kind": "TERM",
+    "front": "Hai quy tắc cú pháp bắt buộc của tham số tùy ý **varargs (`Type... args`)** trong Java?",
+    "back": "1) Mỗi phương thức chỉ được có **tối đa 1** tham số varargs;\n2) Tham số varargs **bắt buộc đứng ở vị trí cuối cùng** trong danh sách tham số (bên trong thân xử lý như mảng `Type[]`).",
+    "hint": "`void f(int... a, String b)` là lỗi biên dịch.",
+    "sourceRef": {
+      "materialId": "it3100-mat-005",
+      "pdfPage": 41,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "varargs",
+      "syntax"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-05-008",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-05",
+    "topicId": "it3100-tp-java-utility-classes",
+    "kind": "CONFUSABLE",
+    "front": "Dự đoán output:\n```java\nString s1 = \"Java\";\nString s2 = \"Java\";\nString s3 = new String(\"Java\");\nSystem.out.print((s1 == s2) + \" \" + (s1 == s3) + \" \" + s1.equals(s3));\n```",
+    "back": "**`true false true`**. `s1` và `s2` dùng chung literal trong **String Pool** (`==` là `true`); `s3` tạo đối tượng mới trên Heap (`==` là `false`); `equals()` so sánh nội dung (`true`).",
+    "hint": "Slide Bài 5 tr. 62–65.",
+    "sourceRef": {
+      "materialId": "it3100-mat-005",
+      "pdfPage": 64,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "string-pool",
+      "==",
+      "output-trace"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-05-009",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-05",
+    "topicId": "it3100-tp-java-utility-classes",
+    "kind": "CONFUSABLE",
+    "front": "Dự đoán output:\n```java\nString s = \"HUST\";\ns.concat(\" OOP\");\nSystem.out.println(s);\n```",
+    "back": "**`HUST`** (không phải `HUST OOP`!). Vì `String` **bất biến (immutable)**, `s.concat(\" OOP\")` tạo đối tượng mới nhưng không được gán lại cho `s` nên bị bỏ qua.",
+    "hint": "Muốn đổi phải viết `s = s.concat(\" OOP\");`.",
+    "sourceRef": {
+      "materialId": "it3100-mat-005",
+      "pdfPage": 66,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "string",
+      "immutable",
+      "output-trace"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-05-010",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-05",
+    "topicId": "it3100-tp-java-utility-classes",
+    "kind": "CONFUSABLE",
+    "front": "So sánh nhanh **`String`**, **`StringBuffer`** và **`StringBuilder`**?",
+    "back": "- `String`: **bất biến**, lưu ở String Pool/Heap, chậm khi nối chuỗi trong vòng lặp.\n- `StringBuffer`: **khả biến**, **đồng bộ (thread-safe)**.\n- `StringBuilder`: **khả biến**, không đồng bộ (nhanh nhất trong đơn luồng).",
+    "hint": "Slide Bài 5 tr. 66–70.",
+    "sourceRef": {
+      "materialId": "it3100-mat-005",
+      "pdfPage": 68,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "string",
+      "stringbuffer",
+      "stringbuilder"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-05-011",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-05",
+    "topicId": "it3100-tp-java-utility-classes",
+    "kind": "CONFUSABLE",
+    "front": "Dự đoán kết quả: `new StringBuilder(\"Hi\").equals(new StringBuilder(\"Hi\"))`?",
+    "back": "**`false`!** Khác với `String`, cả `StringBuffer` và `StringBuilder` đều **KHÔNG ghi đè `Object.equals()`**, nên `.equals()` chỉ so sánh địa chỉ tham chiếu (`==`).",
+    "hint": "Muốn so sánh nội dung phải chuyển sang `.toString().equals(...)`.",
+    "sourceRef": {
+      "materialId": "it3100-mat-005",
+      "pdfPage": 68,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "stringbuilder",
+      "equals",
+      "trap"
+    ],
+    "difficulty": "ADVANCED"
+  },
+  {
+    "id": "it3100-fc-05-012",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-05",
+    "topicId": "it3100-tp-java-utility-classes",
+    "kind": "CONFUSABLE",
+    "front": "Dự đoán kết quả: `String a = \"He\" + \"llo\"; String x = \"He\"; String b = x + \"llo\";` → `a == \"Hello\"` và `b == \"Hello\"` lần lượt là gì?",
+    "back": "`a == \"Hello\"` là **`true`** (nối 2 hằng literal được gộp ngay lúc biên dịch trong String Pool); `b == \"Hello\"` là **`false`** (nối có biến `x` diễn ra ở runtime tạo đối tượng mới trên Heap).",
+    "hint": "Bẫy String Pool nâng cao hay gặp trong đề HUST!",
+    "sourceRef": {
+      "materialId": "it3100-mat-005",
+      "pdfPage": 64,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "string-pool",
+      "trap",
+      "output-trace"
+    ],
+    "difficulty": "ADVANCED"
+  },
+  {
+    "id": "it3100-fc-06-001",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-06",
+    "topicId": "it3100-tp-reusability-aggregation",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt hai cơ chế tái sử dụng mã nguồn: **Kết tập (Aggregation)** và **Kế thừa (Inheritance)**?",
+    "back": "- **Kết tập**: tái sử dụng qua **đối tượng** (quan hệ **`has-a`**, lớp toàn thể chứa thuộc tính là đối tượng lớp bộ phận; UML vẽ **hình thoi**).\n- **Kế thừa**: tái sử dụng qua **lớp** (quan hệ **`is-a`**, `extends`; UML vẽ **tam giác rỗng**).",
+    "hint": "Slide Bài 6 tr. 26 & m016 câu 3.",
+    "sourceRef": {
+      "materialId": "it3100-mat-006",
+      "pdfPage": 26,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "aggregation",
+      "inheritance"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-06-002",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-06",
+    "topicId": "it3100-tp-inheritance-object-access",
+    "kind": "CONCEPT",
+    "front": "Lớp nào là lớp gốc tối cao của mọi cây phân cấp kế thừa trong Java? Nó cung cấp những phương thức tiêu biểu nào?",
+    "back": "**`java.lang.Object`**. Mọi lớp không có `extends` đều mặc định kế thừa trực tiếp `Object`. Các phương thức tiêu biểu: `toString()`, `equals(Object)`, `hashCode()`, `getClass()`, `clone()`, `finalize()`.",
+    "hint": "Slide Bài 6 tr. 30–31.",
+    "sourceRef": {
+      "materialId": "it3100-mat-006",
+      "pdfPage": 30,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "object",
+      "inheritance"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-06-003",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-06",
+    "topicId": "it3100-tp-inheritance-object-access",
+    "kind": "CONCEPT",
+    "front": "Lớp con **kế thừa được** những thành viên nào và **KHÔNG kế thừa được** những gì từ lớp cha?",
+    "back": "- **Kế thừa được:** `public`, `protected`, và `default` (chỉ khi lớp con **cùng gói** lớp cha).\n- **KHÔNG kế thừa được:** thành viên **`private`** và **Constructor** (lớp con chỉ gọi constructor cha qua `super(...)`).",
+    "hint": "Slide Bài 6 tr. 32–35.",
+    "sourceRef": {
+      "materialId": "it3100-mat-006",
+      "pdfPage": 32,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "inheritance",
+      "private",
+      "constructor"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-06-004",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-06",
+    "topicId": "it3100-tp-constructor-chaining-super",
+    "kind": "CONCEPT",
+    "front": "Thứ tự **khởi tạo** và **hủy bỏ** đối tượng trong cây kế thừa diễn ra như thế nào?",
+    "back": "- **Khởi tạo:** từ trên xuống dưới — **Lớp tổ tiên (`Object`) → Lớp cha → Lớp con**.\n- **Hủy bỏ:** ngược lại — **Lớp con trước, lớp cha sau**.",
+    "hint": "Slide Bài 6 tr. 43.",
+    "sourceRef": {
+      "materialId": "it3100-mat-006",
+      "pdfPage": 43,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "initialization-order",
+      "inheritance"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-06-005",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-06",
+    "topicId": "it3100-tp-constructor-chaining-super",
+    "kind": "CONFUSABLE",
+    "front": "Tại sao khi lớp cha **chỉ có constructor có tham số** (không có default constructor), lớp con **bắt buộc** phải viết `super(args)` tường minh?",
+    "back": "Vì trình biên dịch tự chèn `super();` (không tham số) ở dòng đầu constructor lớp con nếu không có lời gọi `super(...)`/`this(...)` nào. Khi lớp cha không có constructor không tham số, lệnh `super();` ngầm định đó sẽ gây **lỗi biên dịch**!",
+    "hint": "Câu hỏi lý thuyết kinh điển trong m016 tr. 5.",
+    "sourceRef": {
+      "materialId": "it3100-mat-006",
+      "pdfPage": 45,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "super",
+      "constructor-chaining",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-06-006",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-06",
+    "topicId": "it3100-tp-constructor-chaining-super",
+    "kind": "CONFUSABLE",
+    "front": "Đoạn mã constructor sau có biên dịch được không?\n```java\npublic A() {\n    super();\n    this(10);\n}\n```",
+    "back": "**KHÔNG — Lỗi biên dịch!** Cả `super(...)` và `this(...)` đều bắt buộc là **câu lệnh đầu tiên** trong constructor, nên không bao giờ được cùng xuất hiện trong một constructor.",
+    "hint": "Đề m016 Bài 2 tr. 36.",
+    "sourceRef": {
+      "materialId": "it3100-mat-016",
+      "pdfPage": 36,
+      "evidenceType": "SUMMARY"
+    },
+    "tags": [
+      "super",
+      "this",
+      "compile-error"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-06-007",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-06",
+    "topicId": "it3100-tp-constructor-chaining-super",
+    "kind": "CONFUSABLE",
+    "front": "Dự đoán output (m016 tr. 37):\n```java\nclass M { int i; M(int i) { this.i = i--; } }\nclass N extends M { N(int i) { super(++i); System.out.println(i); } }\n// main: new N(26);\n```",
+    "back": "**`27`**! `++i` tăng tham số cục bộ `i` của `N` từ `26` lên `27` TRƯỚC khi truyền sang `M(27)`. Trong `M`, `i--` chỉ giảm tham số cục bộ của `M` sau khi gán `this.i = 27`, không ảnh hưởng `i` của `N`.",
+    "hint": "Truy vết cẩn thận tiền tố `++i` và pass-by-value!",
+    "sourceRef": {
+      "materialId": "it3100-mat-016",
+      "pdfPage": 37,
+      "evidenceType": "SUMMARY"
+    },
+    "tags": [
+      "constructor-chaining",
+      "output-trace"
+    ],
+    "difficulty": "ADVANCED"
+  },
+  {
+    "id": "it3100-fc-06-008",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-06",
+    "topicId": "it3100-tp-constructor-chaining-super",
+    "kind": "CONFUSABLE",
+    "front": "So sánh **`this()`** và **`super()`** trong constructor?",
+    "back": "- `this(...)`: gọi **constructor khác trong cùng lớp** hiện tại.\n- `super(...)`: gọi **constructor của lớp cha trực tiếp**.\nGiống nhau: đều chỉ dùng trong constructor, bắt buộc ở **dòng đầu tiên**, và loại trừ lẫn nhau.",
+    "hint": "Đề m016 Câu 5 tr. 8.",
+    "sourceRef": {
+      "materialId": "it3100-mat-016",
+      "pdfPage": 8,
+      "evidenceType": "SUMMARY"
+    },
+    "tags": [
+      "this",
+      "super"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-06-009",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-06",
+    "topicId": "it3100-tp-constructor-chaining-super",
+    "kind": "CONCEPT",
+    "front": "Lớp cha chỉ có `Parent(int x)` (không có default constructor). Lớp con `Child extends Parent` có thể có constructor **không tham số `Child()`** không?",
+    "back": "**CÓ**, miễn là câu lệnh đầu tiên trong `Child()` gọi tường minh `super(giaTriMacDinh);` (ví dụ `super(0);`).",
+    "hint": "Slide Bài 6 tr. 47.",
+    "sourceRef": {
+      "materialId": "it3100-mat-006",
+      "pdfPage": 47,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "super",
+      "constructor"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-06-010",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-06",
+    "topicId": "it3100-tp-constructor-chaining-super",
+    "kind": "CONCEPT",
+    "front": "Điều kiện cần và đủ để câu lệnh `A obj = new B();` biên dịch thành công (m016 Câu 11)?",
+    "back": "1) `B` là lớp con của `A` (`B extends A`) hoặc thực thi giao diện `A` (`B implements A`);\n2) `B` là lớp cụ thể (không `abstract`) và có constructor không tham số có thể truy cập được tại vị trí gọi.",
+    "hint": "Slide m016 tr. 15.",
+    "sourceRef": {
+      "materialId": "it3100-mat-016",
+      "pdfPage": 15,
+      "evidenceType": "SUMMARY"
+    },
+    "tags": [
+      "upcasting",
+      "constructor"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-07-001",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-07",
+    "topicId": "it3100-tp-overriding-final",
+    "kind": "CONCEPT",
+    "front": "Liệt kê **4 quy tắc bắt buộc** khi **Ghi đè phương thức (Method Overriding)** trong Java?",
+    "back": "1) **Cùng tên & giống hệt danh sách tham số**;\n2) **Cùng kiểu trả về** (hoặc kiểu con — *covariant return*);\n3) **Chỉ định truy cập không chặt hơn** lớp cha (`protected` → `protected`/`public`);\n4) **Không `throws` thêm Checked Exception rộng hơn** lớp cha.",
+    "hint": "Slide Bài 7 tr. 14 & Bài 10 tr. 51.",
+    "sourceRef": {
+      "materialId": "it3100-mat-007",
+      "pdfPage": 14,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "overriding",
+      "rules"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-07-002",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-07",
+    "topicId": "it3100-tp-overriding-final",
+    "kind": "CONCEPT",
+    "front": "3 loại phương thức nào trong lớp cha **KHÔNG được phép ghi đè (override)**?",
+    "back": "1) **`static`** (chỉ là *method hiding*, không có đa hình);\n2) **`private`** (không kế thừa xuống lớp con);\n3) **`final`** (trình biên dịch cấm ghi đè).",
+    "hint": "Slide Bài 7 tr. 16.",
+    "sourceRef": {
+      "materialId": "it3100-mat-007",
+      "pdfPage": 16,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "overriding",
+      "static",
+      "private",
+      "final"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-07-003",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-07",
+    "topicId": "it3100-tp-overriding-final",
+    "kind": "CONFUSABLE",
+    "front": "So sánh nhanh **Method Overloading** và **Method Overriding** về phạm vi, tham số và thời điểm liên kết?",
+    "back": "- **Overloading**: cùng lớp, **khác danh sách tham số**, liên kết **tĩnh (compile-time)**, áp dụng được cho `static`/`private`/`final`.\n- **Overriding**: cha–con, **giống hệt tham số**, liên kết **động (runtime)**, không áp dụng cho `static`/`private`/`final`.",
+    "hint": "Slide m016 Câu 7 tr. 10.",
+    "sourceRef": {
+      "materialId": "it3100-mat-016",
+      "pdfPage": 10,
+      "evidenceType": "SUMMARY"
+    },
+    "tags": [
+      "overloading",
+      "overriding"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-07-004",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-07",
+    "topicId": "it3100-tp-overriding-final",
+    "kind": "CONCEPT",
+    "front": "Nêu **3 công dụng** của từ khóa **`final`** khi gắn lên biến, phương thức và lớp?",
+    "back": "- **`final` biến**: hằng số (chỉ gán 1 lần);\n- **`final` phương thức**: cấm lớp con ghi đè (vẫn overload được);\n- **`final` lớp**: cấm tạo lớp con kế thừa (vd `String`, `Math`, `Integer`).",
+    "hint": "Slide Bài 7 tr. 17–19.",
+    "sourceRef": {
+      "materialId": "it3100-mat-007",
+      "pdfPage": 19,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "final"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-07-005",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-07",
+    "topicId": "it3100-tp-abstract-class",
+    "kind": "CONFUSABLE",
+    "front": "Những tổ hợp từ khóa nào đi với **`abstract`** là **BỊ CẤM (lỗi biên dịch)** trong Java?",
+    "back": "**`abstract private`**, **`abstract static`**, **`abstract final`** đều bị cấm vì mâu thuẫn với yêu cầu bắt buộc lớp con phải kế thừa và ghi đè phương thức trừu tượng! (Hợp lệ: `abstract public`, `abstract protected`, `abstract` default).",
+    "hint": "Slide Bài 7 tr. 29.",
+    "sourceRef": {
+      "materialId": "it3100-mat-007",
+      "pdfPage": 29,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "abstract",
+      "modifiers",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-07-006",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-07",
+    "topicId": "it3100-tp-abstract-class",
+    "kind": "CONFUSABLE",
+    "front": "Một lớp `abstract` có bắt buộc phải chứa ít nhất 1 phương thức `abstract` không? Và nó có **constructor** không?",
+    "back": "- **Không bắt buộc** (một lớp `abstract` có thể có **0** phương thức `abstract`, nhưng vẫn không thể `new` trực tiếp).\n- **CÓ constructor** (được lớp con gọi thông qua `super(...)`). Ngược lại, có ≥1 phương thức `abstract` thì lớp **bắt buộc** phải `abstract`.",
+    "hint": "Bẫy đảo chiều điều kiện cần và đủ!",
+    "sourceRef": {
+      "materialId": "it3100-mat-007",
+      "pdfPage": 29,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "abstract-class",
+      "constructor",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-07-007",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-07",
+    "topicId": "it3100-tp-abstract-class",
+    "kind": "DIAGRAM",
+    "front": "Trong Biểu đồ lớp UML, **lớp trừu tượng** và **phương thức trừu tượng** được ký hiệu như thế nào?",
+    "back": "Tên lớp trừu tượng và tên phương thức trừu tượng được viết bằng **chữ nghiêng (*italic*)** (hoặc kèm `{abstract}`).",
+    "hint": "Slide Bài 7 tr. 34 & Bài 12 tr. 61.",
+    "sourceRef": {
+      "materialId": "it3100-mat-007",
+      "pdfPage": 34,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "uml",
+      "abstract"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-07-008",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-07",
+    "topicId": "it3100-tp-interface-multiple-inheritance",
+    "kind": "CONCEPT",
+    "front": "**Vấn đề hình thoi (Diamond Problem)** trong đa kế thừa là gì và Java giải quyết thế nào?",
+    "back": "Khi lớp D kế thừa cả B và C, mà B và C cùng kế thừa A, sẽ xảy ra xung đột tên và nhập nhằng bản sao thuộc tính/phương thức của A. Java giải quyết bằng cách chỉ cho **đơn kế thừa lớp (`extends`)** và dùng **`interface` (`implements`)** để đạt đa kế thừa hành vi.",
+    "hint": "Slide Bài 7 tr. 38–39.",
+    "sourceRef": {
+      "materialId": "it3100-mat-007",
+      "pdfPage": 39,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "diamond-problem",
+      "interface"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-07-009",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-07",
+    "topicId": "it3100-tp-interface-multiple-inheritance",
+    "kind": "CONCEPT",
+    "front": "Các chỉ định ngầm định của **thuộc tính** và **phương thức trừu tượng** trong `interface` là gì?",
+    "back": "- Thuộc tính trong `interface`: ngầm định **`public static final`** (bắt buộc gán giá trị khởi tạo; cấm `private`/`protected`).\n- Phương thức trừu tượng trong `interface`: ngầm định **`public abstract`**.",
+    "hint": "Slide Bài 7 tr. 48, 52.",
+    "sourceRef": {
+      "materialId": "it3100-mat-007",
+      "pdfPage": 48,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "interface",
+      "modifiers"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-07-010",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-07",
+    "topicId": "it3100-tp-interface-multiple-inheritance",
+    "kind": "CONFUSABLE",
+    "front": "Tại sao đoạn mã sau bị **lỗi biên dịch**?\n```java\ninterface Flyable { void fly(); }\nclass Bird implements Flyable {\n    void fly() { System.out.println(\"Fly\"); }\n}\n```",
+    "back": "Vì `fly()` trong `Flyable` ngầm định là **`public`**! Lớp `Bird` viết `void fly()` (mức `default`) đã **thu hẹp phạm vi truy cập** so với `public` → lỗi biên dịch. Phải sửa thành `public void fly()`.",
+    "hint": "Một trong 3 bẫy interface hay ra thi nhất!",
+    "sourceRef": {
+      "materialId": "it3100-mat-007",
+      "pdfPage": 48,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "interface",
+      "overriding",
+      "compile-error"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-07-011",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-07",
+    "topicId": "it3100-tp-interface-multiple-inheritance",
+    "kind": "CONFUSABLE",
+    "front": "So sánh khi nào nên dùng **Abstract Class** vs **Interface**?",
+    "back": "- **Abstract Class**: các lớp con **cùng bản chất (`is-a`)**, cần chia sẻ thuộc tính trạng thái, constructor và mã cài đặt chung.\n- **Interface**: đặc tả **vai trò/hành vi (`can-do`)** cho các lớp có thể khác bản chất, hoặc cần thực thi nhiều hợp đồng cùng lúc.",
+    "hint": "Slide Bài 7 tr. 54–55 & m016 tr. 13–14.",
+    "sourceRef": {
+      "materialId": "it3100-mat-007",
+      "pdfPage": 54,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "abstract-class",
+      "interface"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-07-012",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-07",
+    "topicId": "it3100-tp-interface-multiple-inheritance",
+    "kind": "CONCEPT",
+    "front": "Từ **Java 8**, `interface` được bổ sung thêm 2 loại phương thức có phần thân nào? Nếu 1 lớp implements 2 interface trùng chữ ký `default` thì sao?",
+    "back": "Bổ sung phương thức **`default`** (có thể override ở lớp cài đặt) và **`static`** (chỉ gọi qua `TenInterface.phuongThuc()`, không kế thừa). Nếu trùng chữ ký `default` giữa 2 interface, lớp cài đặt **bắt buộc `@Override`** (có thể gọi `InterfaceA.super.m()`).",
+    "hint": "Slide Bài 7 tr. 56–65.",
+    "sourceRef": {
+      "materialId": "it3100-mat-007",
+      "pdfPage": 58,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "interface",
+      "java8",
+      "default-method"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-07-013",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-07",
+    "topicId": "it3100-tp-interface-multiple-inheritance",
+    "kind": "TERM",
+    "front": "Quan hệ kế thừa giữa **hai `interface`** dùng từ khóa `extends` hay `implements`? Một `interface` kế thừa được mấy `interface` khác?",
+    "back": "Dùng từ khóa **`extends`** (KHÔNG dùng `implements`), và một `interface` có thể `extends` **nhiều `interface` cùng lúc** (`interface C extends A, B`).",
+    "hint": "Còn một lớp thì `extends` tối đa 1 lớp, `implements` nhiều interface.",
+    "sourceRef": {
+      "materialId": "it3100-mat-007",
+      "pdfPage": 42,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "interface",
+      "extends"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-08-001",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-08",
+    "topicId": "it3100-tp-upcasting-downcasting",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **Upcasting** và **Downcasting** về cú pháp ép kiểu và rủi ro lúc chạy?",
+    "back": "- **Upcasting** (con → cha): **tự động**, luôn an toàn.\n- **Downcasting** (cha → con): **bắt buộc ép kiểu tường minh** `(SubClass) ref`, có nguy cơ ném **`ClassCastException` lúc chạy** nếu đối tượng thực tế không phải `SubClass`.",
+    "hint": "Slide Bài 8 tr. 8–13.",
+    "sourceRef": {
+      "materialId": "it3100-mat-008",
+      "pdfPage": 8,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "upcasting",
+      "downcasting"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-08-002",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-08",
+    "topicId": "it3100-tp-upcasting-downcasting",
+    "kind": "CONFUSABLE",
+    "front": "Cho `class Sub extends Sandwich {}`. Lệnh `Sandwich s = new Sandwich(); Sub x = (Sub) s;` bị **lỗi biên dịch** hay **lỗi lúc chạy**?",
+    "back": "**Biên dịch thành công**, nhưng ném **`ClassCastException` lúc chạy**! Vì `Sub` là con của `Sandwich` nên ép kiểu hợp lệ ở compile-time, nhưng đối tượng thật trên Heap là `Sandwich` chứ không phải `Sub`.",
+    "hint": "Slide Bài 8 Bài tập 1 tr. 22.",
+    "sourceRef": {
+      "materialId": "it3100-mat-008",
+      "pdfPage": 22,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "downcasting",
+      "ClassCastException",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-08-003",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-08",
+    "topicId": "it3100-tp-upcasting-downcasting",
+    "kind": "CONFUSABLE",
+    "front": "Biểu thức `Person p = null; System.out.println(p instanceof Person);` ném `NullPointerException` hay in gì?",
+    "back": "In ra **`false`** (KHÔNG ném `NullPointerException`)! Quy tắc của Java: `null instanceof AnyType` luôn trả về `false`.",
+    "hint": "Slide Bài 8 tr. 14.",
+    "sourceRef": {
+      "materialId": "it3100-mat-008",
+      "pdfPage": 14,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "instanceof",
+      "null",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-08-004",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-08",
+    "topicId": "it3100-tp-binding-polymorphism",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **Liên kết tĩnh (Static/Early Binding)** và **Liên kết động (Dynamic/Late Binding)** trong Java?",
+    "back": "- **Liên kết tĩnh (compile-time)**: dựa trên **kiểu khai báo** của biến tham chiếu; áp dụng cho `static`, `private`, `final`, Overloading và **thuộc tính (fields)**.\n- **Liên kết động (runtime)**: dựa trên **kiểu thực tế của đối tượng**; mặc định trong Java cho phương thức instance ghi đè.",
+    "hint": "Slide Bài 8 tr. 18–20.",
+    "sourceRef": {
+      "materialId": "it3100-mat-008",
+      "pdfPage": 18,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "static-binding",
+      "dynamic-binding"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-08-005",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-08",
+    "topicId": "it3100-tp-binding-polymorphism",
+    "kind": "CONFUSABLE",
+    "front": "Dự đoán output (Slide Bài 8 tr. 19):\n```java\nclass Human { public static void walk() { System.out.println(\"Human\"); } }\nclass Boy extends Human { public static void walk() { System.out.println(\"Boy\"); } }\n// main: Human obj = new Boy(); obj.walk();\n```",
+    "back": "**`Human`**! Vì `walk()` là phương thức **`static`**, Java áp dụng **liên kết tĩnh** dựa trên kiểu khai báo `Human` của `obj`, không phụ thuộc `new Boy()`.",
+    "hint": "Phương thức `static` chỉ bị che khuất (*hiding*), không bị ghi đè đa hình!",
+    "sourceRef": {
+      "materialId": "it3100-mat-008",
+      "pdfPage": 19,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "static-binding",
+      "output-trace",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-08-006",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-08",
+    "topicId": "it3100-tp-binding-polymorphism",
+    "kind": "CONFUSABLE",
+    "front": "Dự đoán output (**Field Hiding**):\n```java\nclass A { int x = 10; }\nclass B extends A { int x = 20; }\n// main: A a = new B(); System.out.println(a.x);\n```",
+    "back": "**`10`**! Thuộc tính trong Java **KHÔNG có đa hình** — truy cập `a.x` luôn lấy thuộc tính theo **kiểu khai báo `A`** của tham chiếu `a`.",
+    "hint": "Muốn lấy `20` phải downcast `((B) a).x` hoặc truy cập qua phương thức ghi đè `getX()`.",
+    "sourceRef": {
+      "materialId": "it3100-mat-008",
+      "pdfPage": 18,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "field-hiding",
+      "output-trace",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-08-007",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-08",
+    "topicId": "it3100-tp-binding-polymorphism",
+    "kind": "CONFUSABLE",
+    "front": "Với `Animal a = new Dog();` và lớp `Test` có 2 hàm overload `void f(Animal x)` và `void f(Dog x)`, lời gọi `test.f(a)` sẽ chọn hàm nào?",
+    "back": "Chọn **`f(Animal x)`**! Vì **Overloading** được phân giải tại **thời điểm biên dịch** dựa trên **kiểu khai báo** của đối số `a` (là `Animal`), không phải kiểu thực tế `Dog`.",
+    "hint": "Overloading = compile-time; Overriding = runtime!",
+    "sourceRef": {
+      "materialId": "it3100-mat-008",
+      "pdfPage": 18,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "overloading",
+      "static-binding",
+      "trap"
+    ],
+    "difficulty": "ADVANCED"
+  },
+  {
+    "id": "it3100-fc-08-008",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-08",
+    "topicId": "it3100-tp-binding-polymorphism",
+    "kind": "CONCEPT",
+    "front": "Sau lệnh upcast `Person p = new Manager();`, có thể gọi trực tiếp `p.getTeamSize()` (phương thức riêng của `Manager`) không?",
+    "back": "**Không — Lỗi biên dịch!** Tại compile-time, trình biên dịch chỉ cho phép gọi các phương thức khai báo trong kiểu tham chiếu `Person`. Phải kiểm tra `instanceof Manager` rồi downcast `((Manager) p).getTeamSize()`.",
+    "hint": "Slide Bài 8 tr. 10–13.",
+    "sourceRef": {
+      "materialId": "it3100-mat-008",
+      "pdfPage": 10,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "upcasting",
+      "downcasting",
+      "compile-error"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-08-009",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-08",
+    "topicId": "it3100-tp-upcasting-downcasting",
+    "kind": "CONFUSABLE",
+    "front": "Khi viết chuỗi `if / else if` dùng `instanceof` cho cây `Manager extends Employee extends Person`, thứ tự kiểm tra nào là đúng?",
+    "back": "Phải đặt **lớp con cụ thể nhất lên trước**: `if (p instanceof Manager) ... else if (p instanceof Employee) ... else if (p instanceof Person)`. Nếu đặt `Person` trước, mọi `Manager` đều lọt vào nhánh `Person`!",
+    "hint": "Tương tự quy tắc sắp xếp khối `catch` trong Exception!",
+    "sourceRef": {
+      "materialId": "it3100-mat-008",
+      "pdfPage": 14,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "instanceof",
+      "inheritance"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-08-010",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-08",
+    "topicId": "it3100-tp-binding-polymorphism",
+    "kind": "CONFUSABLE",
+    "front": "Bẫy nâng cao: Điều gì xảy ra nếu **constructor lớp cha** gọi một phương thức instance đã bị **lớp con ghi đè**?",
+    "back": "Do **Dynamic Dispatch**, phiên bản của **lớp con** sẽ chạy ngay trong lúc lớp cha đang khởi tạo — **TRƯỚC** khi các thuộc tính của lớp con được gán giá trị khởi tạo (nên thuộc tính `int` của lớp con lúc đó có giá trị `0`, tham chiếu là `null`)!",
+    "hint": "Vì thế trong Java không nên gọi phương thức non-final/overridable bên trong constructor.",
+    "sourceRef": {
+      "materialId": "it3100-mat-008",
+      "pdfPage": 20,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "dynamic-binding",
+      "constructor",
+      "trap"
+    ],
+    "difficulty": "ADVANCED"
+  },
+  {
+    "id": "it3100-fc-09-001",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-09",
+    "topicId": "it3100-tp-generics-basics",
+    "kind": "CONCEPT",
+    "front": "Lợi ích cốt lõi của **Generics** (Java 1.5) so với dùng `Object` trong Collection là gì?",
+    "back": "1) **An toàn kiểu lúc biên dịch** (*compile-time type safety*): phát hiện lỗi sai kiểu ngay khi biên dịch thay vì `ClassCastException` lúc chạy;\n2) **Loại bỏ ép kiểu thủ công** khi lấy phần tử ra;\n3) Tái sử dụng mã thuật toán cho nhiều kiểu dữ liệu.",
+    "hint": "Slide Bài 9 tr. 9–10.",
+    "sourceRef": {
+      "materialId": "it3100-mat-009",
+      "pdfPage": 10,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "generics",
+      "type-safety"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-09-002",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-09",
+    "topicId": "it3100-tp-generics-basics",
+    "kind": "TERM",
+    "front": "Cú pháp khai báo **phương thức tổng quát** (`generic method`) đặt `<T>` ở đâu? Có thể khai báo `ArrayList<int>` không?",
+    "back": "- Đặt `<T>` **ngay trước kiểu trả về** (ví dụ `public static <T> void print(T[] a)`).\n- **KHÔNG** thể dùng kiểu nguyên thủy (`ArrayList<int>` là lỗi biên dịch) → phải dùng Wrapper `ArrayList<Integer>`.",
+    "hint": "Slide Bài 9 tr. 15–16.",
+    "sourceRef": {
+      "materialId": "it3100-mat-009",
+      "pdfPage": 15,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "generic-method",
+      "syntax"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-09-003",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-09",
+    "topicId": "it3100-tp-generics-basics",
+    "kind": "CONFUSABLE",
+    "front": "Khi giới hạn kiểu tổng quát bởi một **interface** (vd `Comparable`), dùng `<T implements Comparable<T>>` hay `<T extends Comparable<T>>`?",
+    "back": "Luôn dùng từ khóa **`extends`**: **`<T extends Comparable<T>>`** (dù là lớp hay interface!). Nếu kết hợp cả lớp và nhiều interface, tên lớp phải đứng đầu: `<T extends BaseClass & Interface1 & Interface2>`.",
+    "hint": "Slide Bài 9 tr. 18.",
+    "sourceRef": {
+      "materialId": "it3100-mat-009",
+      "pdfPage": 18,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "bounded-type",
+      "generics",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-09-004",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-09",
+    "topicId": "it3100-tp-generics-basics",
+    "kind": "CONCEPT",
+    "front": "**Type Erasure** trong Java Generics là gì và kéo theo những hạn chế nào?",
+    "back": "Khi biên dịch sang Bytecode, Java xóa bỏ tham số kiểu tổng quát (thay `T` bằng `Object` hoặc cận trên). Do đó **cấm**: `new T()`, `new T[10]`, `x instanceof List<String>`, `class MyEx<T> extends Exception`, và overload 2 hàm chỉ khác tham số kiểu (`f(List<String>)` vs `f(List<Integer>)`).",
+    "hint": "Rất hay xuất hiện ở câu hỏi tìm lỗi biên dịch Generics.",
+    "sourceRef": {
+      "materialId": "it3100-mat-009",
+      "pdfPage": 12,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "type-erasure",
+      "generics",
+      "trap"
+    ],
+    "difficulty": "ADVANCED"
+  },
+  {
+    "id": "it3100-fc-09-005",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-09",
+    "topicId": "it3100-tp-collections-framework",
+    "kind": "CONFUSABLE",
+    "front": "Giao diện **`Map<K, V>`** có kế thừa giao diện **`Collection<E>`** không?",
+    "back": "**KHÔNG!** `Map` là một nhánh giao diện gốc độc lập trong Java Collections Framework (lưu cặp khóa–giá trị bằng `put(k, v)` thay vì `add(e)`).",
+    "hint": "Slide Bài 9 tr. 26, 36.",
+    "sourceRef": {
+      "materialId": "it3100-mat-009",
+      "pdfPage": 26,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "map",
+      "collection",
+      "trap"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-09-006",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-09",
+    "topicId": "it3100-tp-collections-framework",
+    "kind": "CONFUSABLE",
+    "front": "So sánh 3 giao diện **`List`**, **`Set`** và **`Map`** về thứ tự và cho phép trùng lặp?",
+    "back": "- **`List`**: giữ thứ tự chỉ số, **cho phép trùng lặp**.\n- **`Set`**: **KHÔNG cho phép phần tử trùng lặp**.\n- **`Map`**: cặp `Key → Value`, **Key duy nhất** (put trùng key sẽ ghi đè value cũ), Value có thể trùng.",
+    "hint": "Slide Bài 9 tr. 25, 33–37.",
+    "sourceRef": {
+      "materialId": "it3100-mat-009",
+      "pdfPage": 25,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "list",
+      "set",
+      "map"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-09-007",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-09",
+    "topicId": "it3100-tp-collections-framework",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **`HashSet`**, **`LinkedHashSet`** và **`TreeSet`**?",
+    "back": "- `HashSet`: bảng băm, **không đảm bảo thứ tự**, TB $O(1)$, cho phép 1 `null`.\n- `LinkedHashSet`: giữ **thứ tự chèn**.\n- `TreeSet`: cây đỏ-đen, tự **sắp xếp tăng dần**, $O(\\log n)$, **không** cho phép `null`.",
+    "hint": "Slide Bài 9 tr. 41–42.",
+    "sourceRef": {
+      "materialId": "it3100-mat-009",
+      "pdfPage": 41,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "hashset",
+      "linkedhashset",
+      "treeset"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-09-008",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-09",
+    "topicId": "it3100-tp-collections-framework",
+    "kind": "CONFUSABLE",
+    "front": "So sánh **`Comparable<T>`** và **`Comparator<T>`** trong Java?",
+    "back": "- `Comparable<T>` (`java.lang`): cài đặt ngay trong lớp dữ liệu với `int compareTo(T other)` → 1 thứ tự tự nhiên duy nhất.\n- `Comparator<T>` (`java.util`): cài đặt ở lớp riêng với `int compare(T o1, T o2)` → tạo được nhiều tiêu chí sắp xếp khác nhau mà không sửa lớp gốc.",
+    "hint": "Slide Bài 9 tr. 51–55.",
+    "sourceRef": {
+      "materialId": "it3100-mat-009",
+      "pdfPage": 51,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "comparable",
+      "comparator"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-09-009",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-09",
+    "topicId": "it3100-tp-collections-framework",
+    "kind": "CONFUSABLE",
+    "front": "Với `List<Integer> list = new ArrayList<>(Arrays.asList(10, 20, 1));`, gọi `list.remove(1);` sẽ xóa phần tử nào?",
+    "back": "Xóa phần tử ở **chỉ số `1` (tức là số `20`)**, còn lại `[10, 1]`! Vì `1` là `int` nên khớp chính xác `remove(int index)` thay vì `remove(Object o)`. Muốn xóa giá trị `1` phải gọi `list.remove(Integer.valueOf(1))`.",
+    "hint": "Bẫy Overloading kinh điển của `ArrayList<Integer>`!",
+    "sourceRef": {
+      "materialId": "it3100-mat-009",
+      "pdfPage": 35,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "arraylist",
+      "overloading",
+      "output-trace"
+    ],
+    "difficulty": "ADVANCED"
+  },
+  {
+    "id": "it3100-fc-09-010",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-09",
+    "topicId": "it3100-tp-generics-wildcards",
+    "kind": "CONFUSABLE",
+    "front": "Cho `class Child extends Parent {}`. Lệnh `ArrayList<Parent> list = new ArrayList<Child>();` có biên dịch được không?",
+    "back": "**KHÔNG — Lỗi biên dịch!** Generics trong Java có tính **bất biến (invariant)**: quan hệ kế thừa giữa `Child` và `Parent` KHÔNG kéo theo `ArrayList<Child>` là con của `ArrayList<Parent>`.",
+    "hint": "Slide Bài 9 tr. 57–58.",
+    "sourceRef": {
+      "materialId": "it3100-mat-009",
+      "pdfPage": 58,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "generics",
+      "invariance",
+      "compile-error"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-09-011",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-09",
+    "topicId": "it3100-tp-generics-wildcards",
+    "kind": "CONFUSABLE",
+    "front": "Đoạn mã sau có lỗi gì? (Slide Bài 9 tr. 62)\n```java\nArrayList<?> list = new ArrayList<String>();\nlist.add(\"a1\");\n```",
+    "back": "**Lỗi biên dịch ở dòng `list.add(\"a1\")`!** Vì trình biên dịch không biết kiểu phần tử thực sự của `list` là gì nên cấm thêm mọi phần tử vào `List<?>` (kể cả `new Object()`), chỉ duy nhất **`list.add(null)`** là hợp lệ.",
+    "hint": "Slide Bài 9 tr. 62.",
+    "sourceRef": {
+      "materialId": "it3100-mat-009",
+      "pdfPage": 62,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "wildcard",
+      "compile-error",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-09-012",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-09",
+    "topicId": "it3100-tp-generics-wildcards",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt **`? extends T`** và **`? super T`** (quy tắc PECS)?",
+    "back": "- **`? extends T`** (*Upper Bounded — Producer*): nhận `T` và lớp con của `T`; **đọc** an toàn dưới kiểu `T`, **không thể `add`** (trừ `null`).\n- **`? super T`** (*Lower Bounded — Consumer*): nhận `T` và lớp cha của `T`; **ghi (`add`)** an toàn đối tượng kiểu `T` (và con `T`), đọc ra chỉ là `Object`.",
+    "hint": "PECS = Producer Extends, Consumer Super (Slide Bài 9 tr. 63).",
+    "sourceRef": {
+      "materialId": "it3100-mat-009",
+      "pdfPage": 63,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "wildcard",
+      "extends",
+      "super"
+    ],
+    "difficulty": "ADVANCED"
+  },
+  {
+    "id": "it3100-fc-10-001",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-10",
+    "topicId": "it3100-tp-exception-hierarchy",
+    "kind": "CONCEPT",
+    "front": "Vẽ cây phân cấp ngoại lệ gốc trong Java và chỉ rõ nhánh nào là **Checked**, nhánh nào là **Unchecked**?",
+    "back": "`Object → Throwable → { Error (Unchecked), Exception → { RuntimeException (Unchecked), các Exception khác (Checked) } }`.",
+    "hint": "Chỉ có `Exception` (trừ nhánh `RuntimeException`) là Checked!",
+    "sourceRef": {
+      "materialId": "it3100-mat-010",
+      "pdfPage": 22,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "throwable",
+      "checked",
+      "unchecked"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-10-002",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-10",
+    "topicId": "it3100-tp-exception-hierarchy",
+    "kind": "CONFUSABLE",
+    "front": "Phân loại **Checked** vs **Unchecked** cho 6 ngoại lệ sau: `IOException`, `NullPointerException`, `SQLException`, `NumberFormatException`, `OutOfMemoryError`, `ClassCastException`?",
+    "back": "- **Checked:** `IOException`, `SQLException`.\n- **Unchecked:** `NullPointerException`, `NumberFormatException` (con của `IllegalArgumentException → RuntimeException`), `ClassCastException`, `OutOfMemoryError` (con của `Error`).",
+    "hint": "Slide Bài 10 tr. 25–27.",
+    "sourceRef": {
+      "materialId": "it3100-mat-010",
+      "pdfPage": 27,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "checked",
+      "unchecked",
+      "exceptions"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-10-003",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-10",
+    "topicId": "it3100-tp-try-catch-finally",
+    "kind": "CONFUSABLE",
+    "front": "Quy tắc thứ tự khi viết **nhiều khối `catch`** cho cùng một khối `try` là gì? Vi phạm sẽ bị lỗi gì?",
+    "back": "Ngoại lệ **lớp con (cụ thể hơn) BẮT BUỘC đặt TRƯỚC lớp cha (tổng quát hơn)** (hoặc các lớp ngang hàng). Đặt `catch (Exception e)` trước `catch (IOException e)` gây **lỗi biên dịch** (*exception has already been caught*).",
+    "hint": "Slide Bài 10 tr. 30–31 & m016 Bài 5 tr. 39.",
+    "sourceRef": {
+      "materialId": "it3100-mat-010",
+      "pdfPage": 31,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "catch-order",
+      "compile-error",
+      "trap"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-10-004",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-10",
+    "topicId": "it3100-tp-try-catch-finally",
+    "kind": "CONFUSABLE",
+    "front": "Khối `finally` có chạy khi trong `try` có câu lệnh `return` không? Trường hợp nào `finally` KHÔNG chạy?",
+    "back": "- **CÓ!** `finally` luôn chạy trước khi phương thức thực sự trả về (và nếu `finally` cũng có `return`, nó sẽ ghi đè giá trị trả về của `try`!).\n- `finally` chỉ KHÔNG chạy khi JVM dừng đột ngột (ví dụ gọi `System.exit(0)`).",
+    "hint": "Slide Bài 10 tr. 35–38.",
+    "sourceRef": {
+      "materialId": "it3100-mat-010",
+      "pdfPage": 35,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "finally",
+      "return",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-10-005",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-10",
+    "topicId": "it3100-tp-try-catch-finally",
+    "kind": "CONFUSABLE",
+    "front": "Khối `try { ... } finally { ... }` (không có khối `catch` nào) có biên dịch được không?",
+    "back": "**CÓ, hoàn toàn hợp lệ!** Một khối `try` phải đi kèm ít nhất 1 khối `catch` **hoặc** 1 khối `finally` (hoặc cả hai).",
+    "hint": "Chỉ đứng một mình `try { ... }` mới là lỗi biên dịch.",
+    "sourceRef": {
+      "materialId": "it3100-mat-010",
+      "pdfPage": 36,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "try-finally",
+      "syntax"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-10-006",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-10",
+    "topicId": "it3100-tp-throw-throws-custom",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt hai từ khóa **`throw`** và **`throws`**?",
+    "back": "- **`throw`**: đặt **trong thân phương thức**, theo sau bởi **1 đối tượng ngoại lệ** (`throw new IOException();`) để trực tiếp phát sinh ngoại lệ.\n- **`throws`**: đặt **ở header phương thức**, theo sau bởi **danh sách tên lớp ngoại lệ** (`throws IOException, SQLException`) để ủy nhiệm cho bên gọi xử lý.",
+    "hint": "Slide Bài 10 tr. 41–48.",
+    "sourceRef": {
+      "materialId": "it3100-mat-010",
+      "pdfPage": 41,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "throw",
+      "throws"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-10-007",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-10",
+    "topicId": "it3100-tp-throw-throws-custom",
+    "kind": "CONFUSABLE",
+    "front": "Quy tắc ủy nhiệm ngoại lệ (`throws`) khi **ghi đè phương thức (Overriding)**?",
+    "back": "Phương thức ghi đè ở lớp con **chỉ được `throws` các Checked Exception giống hoặc là lớp con** của ngoại lệ mà phương thức lớp cha khai báo (hoặc không `throws` gì cả). Không được `throws` Checked Exception mới/rộng hơn! (Với Unchecked `RuntimeException` thì tự do).",
+    "hint": "Slide Bài 10 tr. 51–52.",
+    "sourceRef": {
+      "materialId": "it3100-mat-010",
+      "pdfPage": 51,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "overriding",
+      "throws",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-10-008",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-10",
+    "topicId": "it3100-tp-throw-throws-custom",
+    "kind": "CONCEPT",
+    "front": "Để tạo một **Checked Exception tự định nghĩa (Custom Exception)**, ta cần kế thừa lớp nào?",
+    "back": "Kế thừa **`java.lang.Exception`** (ví dụ `class InvalidAgeException extends Exception`) và cung cấp constructor gọi `super(message)`. (Slide Bài 10 tr. 26 khuyên không nên kế thừa `RuntimeException` cho ngoại lệ nghiệp vụ cần bắt buộc xử lý).",
+    "hint": "Slide Bài 10 tr. 26, 55.",
+    "sourceRef": {
+      "materialId": "it3100-mat-010",
+      "pdfPage": 55,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "custom-exception"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-10-009",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-10",
+    "topicId": "it3100-tp-try-catch-finally",
+    "kind": "CONFUSABLE",
+    "front": "Dự đoán output:\n```java\ntry { int a = 1 / 0; System.out.print(\"A\"); }\ncatch (ArithmeticException e) { System.out.print(\"B\"); }\nfinally { System.out.print(\"C\"); }\nSystem.out.print(\"D\");\n```",
+    "back": "**`BCD`**. `1 / 0` ném `ArithmeticException` nên bỏ qua `\"A\"`, nhảy vào `catch` in `\"B\"`, chạy `finally` in `\"C\"`, sau đó chương trình tiếp tục bình thường in `\"D\"`.",
+    "hint": "Nếu ngoại lệ KHÔNG bị bắt, `finally` vẫn in `\"C\"` nhưng `\"D\"` không chạy!",
+    "sourceRef": {
+      "materialId": "it3100-mat-010",
+      "pdfPage": 21,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "exception",
+      "output-trace"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-10-010",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-10",
+    "topicId": "it3100-tp-exception-hierarchy",
+    "kind": "TERM",
+    "front": "Hai phương thức quan trọng của lớp `Throwable` dùng để lấy thông báo và in vết lỗi là gì?",
+    "back": "`String getMessage()` (trả về chuỗi thông tin chi tiết về ngoại lệ) và `void printStackTrace()` (in tên lớp ngoại lệ, thông điệp và chuỗi lời gọi dẫn tới lỗi).",
+    "hint": "Slide Bài 10 tr. 23.",
+    "sourceRef": {
+      "materialId": "it3100-mat-010",
+      "pdfPage": 23,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "throwable",
+      "methods"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-11-001",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-11",
+    "topicId": "it3100-tp-javafx-architecture",
+    "kind": "CONCEPT",
+    "front": "3 thành phần kiến trúc cốt lõi của một ứng dụng **JavaFX** là gì?",
+    "back": "1) **`Stage`**: cửa sổ ứng dụng cấp cao nhất (`Window`);\n2) **`Scene`**: khung chứa nội dung hiển thị trong Stage;\n3) **`Scene Graph` (gồm các `Node`)**: cấu trúc cây gồm Root Node, Branch/Parent Nodes (`Pane`, `Group`) và Leaf Nodes (`Button`, `Text`, `Circle`).",
+    "hint": "Slide Bài 11 tr. 26–32.",
+    "sourceRef": {
+      "materialId": "it3100-mat-011",
+      "pdfPage": 26,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "javafx",
+      "stage",
+      "scene"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-11-002",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-11",
+    "topicId": "it3100-tp-javafx-architecture",
+    "kind": "CONCEPT",
+    "front": "Vòng đời ứng dụng JavaFX (`javafx.application.Application`) gồm 3 phương thức nào? Phương thức nào **bắt buộc phải ghi đè**?",
+    "back": "Thứ tự gọi: `launch(args)` → `init()` → **`start(Stage primaryStage)`** → `stop()`. Chỉ duy nhất **`start(Stage)`** là phương thức `abstract` bắt buộc lớp con phải override (bên trong dựng Scene Graph, tạo `Scene`, gọi `primaryStage.setScene(scene)` và `primaryStage.show()`).",
+    "hint": "Slide Bài 11 tr. 34–36.",
+    "sourceRef": {
+      "materialId": "it3100-mat-011",
+      "pdfPage": 35,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "javafx",
+      "lifecycle"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-11-003",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-11",
+    "topicId": "it3100-tp-javafx-layouts-controls",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt các JavaFX Layout Panes: **`HBox`**, **`VBox`**, **`FlowPane`**, **`GridPane`**, **`BorderPane`** và **`Group`**?",
+    "back": "- `HBox`/`VBox`: xếp 1 hàng ngang / 1 cột dọc;\n- `FlowPane`: xếp liên tiếp tự xuống dòng;\n- `GridPane`: lưới cột–hàng (`add(node, col, row)`);\n- `BorderPane`: 5 vùng (`Top`, `Bottom`, `Left`, `Right`, `Center`);\n- `Group`: không tự sắp xếp (mọi con ở `(0, 0)` nếu không đặt tọa độ).",
+    "hint": "Slide Bài 11 tr. 61–69.",
+    "sourceRef": {
+      "materialId": "it3100-mat-011",
+      "pdfPage": 66,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "javafx",
+      "layout-panes"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-11-004",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-11",
+    "topicId": "it3100-tp-javafx-events-fxml",
+    "kind": "CONCEPT",
+    "front": "Liệt kê đúng thứ tự **4 bước xử lý sự kiện** trong JavaFX?",
+    "back": "1) **Target Selection** (xác định node đích);\n2) **Route Construction** (tạo Event Dispatch Chain từ Stage → Target);\n3) **Event Capturing** (truyền từ trên xuống — gọi **Event Filters**);\n4) **Event Bubbling** (truyền từ dưới lên — gọi **Event Handlers**).",
+    "hint": "Slide Bài 11 tr. 75–79.",
+    "sourceRef": {
+      "materialId": "it3100-mat-011",
+      "pdfPage": 75,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "javafx",
+      "events"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-11-005",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-11",
+    "topicId": "it3100-tp-javafx-events-fxml",
+    "kind": "CONFUSABLE",
+    "front": "So sánh **Event Filter** và **Event Handler** trong JavaFX về pha chạy, chiều truyền và tác dụng của `event.consume()`?",
+    "back": "- **Event Filter** (`addEventFilter`): chạy ở pha **Capturing** (Root → Target — từ trên xuống).\n- **Event Handler** (`addEventHandler`): chạy ở pha **Bubbling** (Target → Root — từ dưới lên).\nCả hai đều thực thi `javafx.event.EventHandler<T>`. Nếu bất kỳ bộ nào gọi **`event.consume()`**, chuỗi sự kiện **dừng ngay lập tức**!",
+    "hint": "Filter đi xuống, Handler đi lên (Slide Bài 11 tr. 78–89).",
+    "sourceRef": {
+      "materialId": "it3100-mat-011",
+      "pdfPage": 78,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "event-filter",
+      "event-handler",
+      "consume"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-11-006",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-11",
+    "topicId": "it3100-tp-javafx-events-fxml",
+    "kind": "TERM",
+    "front": "Phân biệt **Foreground Events** và **Background Events** trong JavaFX?",
+    "back": "- **Foreground Events**: cần tương tác trực tiếp của người dùng (click chuột, gõ phím, cuộn trang).\n- **Background Events**: không cần tương tác trực tiếp của người dùng (tác vụ hoàn thành, hết giờ, sự kiện hệ điều hành).",
+    "hint": "Slide Bài 11 tr. 71.",
+    "sourceRef": {
+      "materialId": "it3100-mat-011",
+      "pdfPage": 71,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "javafx",
+      "events"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-11-007",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-11",
+    "topicId": "it3100-tp-javafx-events-fxml",
+    "kind": "CONCEPT",
+    "front": "Trong kiến trúc **FXML + SceneBuilder**, thuộc tính nào kết nối tệp `.fxml` với lớp Java Controller, và chú thích nào liên kết thành phần FXML với biến/hàm Controller?",
+    "back": "Thuộc tính **`fx:controller=\"ten.goi.TenController\"`** (phải ghi đầy đủ tên gói) đặt ở thẻ gốc `.fxml`; chú thích **`@FXML`** đặt trên biến (`fx:id`) và phương thức xử lý sự kiện (`onAction=\"#tenHam\"`) trong lớp Controller.",
+    "hint": "Slide Bài 11 tr. 94–99.",
+    "sourceRef": {
+      "materialId": "it3100-mat-011",
+      "pdfPage": 98,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "fxml",
+      "controller",
+      "scenebuilder"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-11-008",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-11",
+    "topicId": "it3100-tp-javafx-architecture",
+    "kind": "CONFUSABLE",
+    "front": "Một đối tượng `Stage` có thể hiển thị đồng thời nhiều `Scene` không? Một đối tượng `Button` có thể thêm vào cả 2 `VBox` cùng lúc không?",
+    "back": "- **Không**: tại 1 thời điểm một `Stage` chỉ hiển thị **1 `Scene`** (nhưng có thể đổi Scene qua `setScene()`).\n- **Không**: mỗi `Node` chỉ được xuất hiện **duy nhất 1 lần** trong Scene Graph (thêm trùng ném `IllegalArgumentException`).",
+    "hint": "Cấu trúc cây (Tree) không cho phép 1 nút có 2 cha!",
+    "sourceRef": {
+      "materialId": "it3100-mat-011",
+      "pdfPage": 30,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "javafx",
+      "scene-graph",
+      "trap"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-12-001",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-12",
+    "topicId": "it3100-tp-ooad-class-diagram",
+    "kind": "CONFUSABLE",
+    "front": "Phân biệt hai giai đoạn **OOA** và **OOD** trong quy trình OOAD, và nêu 3 thành phần của thẻ **CRC**?",
+    "back": "- **OOA** (Phân tích): xác định yêu cầu & mô hình hóa khái niệm miền bài toán (*What*).\n- **OOD** (Thiết kế): cụ thể hóa kiến trúc, lớp, thuộc tính, phương thức và quan hệ sẵn sàng lập trình (*How*).\n- **CRC Card**: **Class** (Lớp) – **Responsibility** (Trách nhiệm) – **Collaborator** (Cộng tác).",
+    "hint": "Slide Bài 12 tr. 8–15.",
+    "sourceRef": {
+      "materialId": "it3100-mat-012",
+      "pdfPage": 8,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "ooad",
+      "ooa",
+      "ood",
+      "crc"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-12-002",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-12",
+    "topicId": "it3100-tp-ooad-class-diagram",
+    "kind": "DIAGRAM",
+    "front": "Giải mã 4 ký hiệu phạm vi truy cập (`+`, `-`, `#`, `~`), chữ **gạch chân** và chữ **in nghiêng** trong Biểu đồ lớp UML?",
+    "back": "`+` = `public`; `-` = `private`; `#` = `protected`; `~` = `default` (package). **Gạch chân** thành viên = `static` (*classifier scope*); **in nghiêng** tên lớp/phương thức = `abstract`.",
+    "hint": "Slide Bài 12 tr. 24–27, 61.",
+    "sourceRef": {
+      "materialId": "it3100-mat-012",
+      "pdfPage": 25,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "uml",
+      "visibility",
+      "static"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-12-003",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-12",
+    "topicId": "it3100-tp-uml-class-relationships",
+    "kind": "DIAGRAM",
+    "front": "Phân biệt **Aggregation** và **Composition** về ký hiệu UML, vòng đời đối tượng và cách cài đặt trong Java?",
+    "back": "- **Aggregation** (`◇──` **hình thoi rỗng**): `has-a` yếu, **vòng đời độc lập** (Part tạo bên ngoài, truyền vào qua constructor/setter). VD: `Department ◇── Professor`.\n- **Composition** (`◆──` **hình thoi đặc**): sở hữu mạnh, **đồng nhất vòng đời** (Whole tự `new` và hủy Part). VD: `University ◆── Department`.",
+    "hint": "Slide Bài 12 tr. 46–55.",
+    "sourceRef": {
+      "materialId": "it3100-mat-012",
+      "pdfPage": 50,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "uml",
+      "aggregation",
+      "composition"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-12-004",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-12",
+    "topicId": "it3100-tp-uml-class-relationships",
+    "kind": "DIAGRAM",
+    "front": "Phân biệt **Association** và **Dependency** trong Biểu đồ lớp UML và trong mã nguồn Java?",
+    "back": "- **Association** (đường **nét liền**): kết nối lâu dài — lớp này giữ **thuộc tính (field)** tham chiếu tới lớp kia.\n- **Dependency** (mũi tên **nét đứt** `- - ->`): sử dụng tạm thời — chỉ xuất hiện qua **tham số phương thức** hoặc **biến cục bộ**.",
+    "hint": "Slide Bài 12 tr. 56–59.",
+    "sourceRef": {
+      "materialId": "it3100-mat-012",
+      "pdfPage": 57,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "uml",
+      "association",
+      "dependency"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-12-005",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-12",
+    "topicId": "it3100-tp-uml-class-relationships",
+    "kind": "DIAGRAM",
+    "front": "Phân biệt ký hiệu UML của **Generalization (`extends`)** và **Realization (`implements`)**?",
+    "back": "- **Generalization** (kế thừa lớp): đường **nét liền** + **tam giác rỗng** hướng về lớp cha (`──▷`).\n- **Realization** (thực thi interface): đường **nét đứt** + **tam giác rỗng** hướng về `<<interface>>` (`- -▷`).",
+    "hint": "Cả hai đều có đầu tam giác rỗng; chỉ khác nét liền vs nét đứt!",
+    "sourceRef": {
+      "materialId": "it3100-mat-012",
+      "pdfPage": 60,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "uml",
+      "generalization",
+      "realization"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-12-006",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-12",
+    "topicId": "it3100-tp-uml-class-relationships",
+    "kind": "DIAGRAM",
+    "front": "Đọc đúng ý nghĩa của liên kết UML: `Professor [0..1] ─── [0..*] CourseOffering`?",
+    "back": "Đọc bội số ở **đầu đối diện**:\n- 1 `Professor` có thể dạy **`0..*`** (0 hoặc nhiều) `CourseOffering`.\n- 1 `CourseOffering` được dạy bởi **`0..1`** (0 hoặc tối đa 1) `Professor`.",
+    "hint": "Slide Bài 12 tr. 39.",
+    "sourceRef": {
+      "materialId": "it3100-mat-012",
+      "pdfPage": 39,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "uml",
+      "multiplicity"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-12-007",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-12",
+    "topicId": "it3100-tp-uml-class-relationships",
+    "kind": "TERM",
+    "front": "Giải thích các ký hiệu **Multiplicity** chuẩn trong UML: `1`, `0..1`, `0..*` (hoặc `*`), `1..*`, `2..4`?",
+    "back": "- `1`: đúng 1;\n- `0..1`: tùy chọn (0 hoặc 1);\n- `0..*` / `*`: 0 hoặc nhiều;\n- `1..*`: ít nhất 1;\n- `2..4`: từ 2 đến 4 thể hiện.",
+    "hint": "Slide Bài 12 tr. 40.",
+    "sourceRef": {
+      "materialId": "it3100-mat-012",
+      "pdfPage": 40,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "uml",
+      "multiplicity"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-12-008",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-12",
+    "topicId": "it3100-tp-ooad-class-diagram",
+    "kind": "CONFUSABLE",
+    "front": "Biểu đồ lớp (Class Diagram) có thể hiện **trình tự thời gian trao đổi thông điệp** giữa các đối tượng không?",
+    "back": "**KHÔNG!** Biểu đồ lớp mô tả **khung nhìn cấu trúc tĩnh** của hệ thống (lớp, thành viên, quan hệ). Trình tự thời gian trao đổi thông điệp thuộc về **Biểu đồ tuần tự (Sequence Diagram)**.",
+    "hint": "Slide Bài 12 tr. 28–29.",
+    "sourceRef": {
+      "materialId": "it3100-mat-012",
+      "pdfPage": 28,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "uml",
+      "class-diagram"
+    ],
+    "difficulty": "FOUNDATION"
+  },
+  {
+    "id": "it3100-fc-12-009",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-12",
+    "topicId": "it3100-tp-java-traps-synthesis",
+    "kind": "CONFUSABLE",
+    "front": "Với `Parent ref = new Child();`, 3 loại truy cập nào dùng **kiểu khai báo `Parent`** (Static) và loại nào dùng **kiểu thực tế `Child`** (Dynamic)?",
+    "back": "- Dùng **`Parent`** (Compile-time): (1) Thuộc tính (`ref.field` — Field Hiding); (2) Phương thức `static` (`ref.staticM()`); (3) Chọn phiên bản Overloading (`f(ref)`).\n- Dùng **`Child`** (Runtime): Phương thức instance bị ghi đè (`ref.overriddenM()`).",
+    "hint": "Quy tắc vàng giải quyết 80% câu output OOP!",
+    "sourceRef": {
+      "materialId": "it3100-mat-008",
+      "pdfPage": 18,
+      "evidenceType": "SLIDE"
+    },
+    "tags": [
+      "java-traps",
+      "binding",
+      "polymorphism"
+    ],
+    "difficulty": "STANDARD"
+  },
+  {
+    "id": "it3100-fc-12-010",
+    "subjectId": "it3100",
+    "chapterId": "it3100-ch-12",
+    "topicId": "it3100-tp-java-traps-synthesis",
+    "kind": "CONFUSABLE",
+    "front": "Tóm tắt **6 chốt chặn kiểm tra Lỗi biên dịch** nhanh nhất cho câu hỏi phân tích mã Java IT3100?",
+    "back": "1) Ép kiểu (`short+short`, `float` thiếu `f`);\n2) Access & `final`/`abstract` (thiếu `public` khi implements, `abstract private/static/final`);\n3) Constructor (`super(args)` bị thiếu, `this()`+`super()` cùng lúc);\n4) `static` gọi non-static/`this`;\n5) `catch` cha trước con / thiếu xử lý Checked Exception;\n6) Generics (`List<Parent>=new ArrayList<Child>()`, `List<?>.add()`).",
+    "hint": "Chạy checklist 6 bước này trước khi tính output!",
+    "sourceRef": {
+      "materialId": "it3100-mat-016",
+      "pdfPage": 36,
+      "evidenceType": "SUMMARY"
+    },
+    "tags": [
+      "java-traps",
+      "compile-error"
+    ],
+    "difficulty": "STANDARD"
+  }
+]

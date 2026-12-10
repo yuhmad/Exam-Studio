@@ -1,0 +1,332 @@
+{
+  "generatedAt": "2026-12-09T21:22:41.722Z",
+  "baselineLabel": "v1.3.0-RC1",
+  "gitBranch": "feature/oop-expansion",
+  "rc1HeadSha": "f29ef86218d8cd5d86ed6aca0a2d87869e165897",
+  "mainSha": "3dc81438f6a83cec2d1e405b4c95102ece3e0479",
+  "totals": {
+    "subjects": 4,
+    "packShards": 36,
+    "chapters": 43,
+    "topics": 102,
+    "lessons": 57,
+    "questions": 2092,
+    "verificationStatus": {
+      "VERIFIED": 1920,
+      "PROVISIONAL": 130,
+      "CONFLICTING": 23,
+      "UNVERIFIED": 19
+    },
+    "questionType": {
+      "single_choice": 1772,
+      "true_false": 62,
+      "multiple_choice": 205,
+      "short_answer": 21,
+      "written_code": 32
+    },
+    "exams": 60,
+    "flashcards": 371,
+    "cheatSheets": 10,
+    "cheatSheetEntries": 172,
+    "contexts": 3,
+    "figuresFromManifest": 500,
+    "figureAssetFiles": 500,
+    "materialsCataloged": 197
+  },
+  "perSubject": {
+    "it3190": {
+      "schemaVersion": "1.0.0",
+      "courseCode": "IT3190",
+      "packShardCount": 9,
+      "chapters": 12,
+      "topics": 24,
+      "lessons": 14,
+      "questions": 141,
+      "verificationStatus": {
+        "VERIFIED": 135,
+        "PROVISIONAL": 3,
+        "CONFLICTING": 2,
+        "UNVERIFIED": 1
+      },
+      "questionType": {
+        "single_choice": 105,
+        "true_false": 7,
+        "multiple_choice": 29
+      },
+      "exams": 5,
+      "flashcards": 77,
+      "cheatSheets": 2,
+      "cheatSheetEntries": 63,
+      "contexts": 3,
+      "figuresFromManifest": 11,
+      "figureAssetFiles": 11,
+      "materialsCataloged": 20
+    },
+    "it3180": {
+      "schemaVersion": "1.0.0",
+      "courseCode": "IT3180",
+      "packShardCount": 9,
+      "chapters": 9,
+      "topics": 23,
+      "lessons": 16,
+      "questions": 1003,
+      "verificationStatus": {
+        "VERIFIED": 943,
+        "CONFLICTING": 6,
+        "UNVERIFIED": 16,
+        "PROVISIONAL": 38
+      },
+      "questionType": {
+        "single_choice": 928,
+        "multiple_choice": 45,
+        "true_false": 30
+      },
+      "exams": 19,
+      "flashcards": 84,
+      "cheatSheets": 3,
+      "cheatSheetEntries": 39,
+      "contexts": 0,
+      "figuresFromManifest": 168,
+      "figureAssetFiles": 168,
+      "materialsCataloged": 83
+    },
+    "it3120": {
+      "schemaVersion": "1.0.0",
+      "courseCode": "IT3120",
+      "packShardCount": 9,
+      "chapters": 10,
+      "topics": 19,
+      "lessons": 14,
+      "questions": 463,
+      "verificationStatus": {
+        "VERIFIED": 429,
+        "UNVERIFIED": 2,
+        "CONFLICTING": 6,
+        "PROVISIONAL": 26
+      },
+      "questionType": {
+        "single_choice": 412,
+        "multiple_choice": 51
+      },
+      "exams": 18,
+      "flashcards": 84,
+      "cheatSheets": 2,
+      "cheatSheetEntries": 29,
+      "contexts": 0,
+      "figuresFromManifest": 321,
+      "figureAssetFiles": 321,
+      "materialsCataloged": 38
+    },
+    "it3100": {
+      "schemaVersion": "1.1.0",
+      "courseCode": "IT3100",
+      "packShardCount": 9,
+      "chapters": 12,
+      "topics": 36,
+      "lessons": 13,
+      "questions": 485,
+      "verificationStatus": {
+        "CONFLICTING": 9,
+        "VERIFIED": 413,
+        "PROVISIONAL": 63
+      },
+      "questionType": {
+        "single_choice": 327,
+        "multiple_choice": 80,
+        "true_false": 25,
+        "short_answer": 21,
+        "written_code": 32
+      },
+      "exams": 18,
+      "flashcards": 126,
+      "cheatSheets": 3,
+      "cheatSheetEntries": 41,
+      "contexts": 0,
+      "figuresFromManifest": 0,
+      "figureAssetFiles": 0,
+      "materialsCataloged": 56
+    }
+  },
+  "publicationManifest": {
+    "file": "docs/content/PUBLICATION-MANIFEST.json",
+    "sha256": "3d5c12823bf079372acbc92575d0936597771f03ba82107e7fa3c701b2ddefff",
+    "totalEntries": 197,
+    "byStatus": {
+      "APPROVED_PUBLIC": 139,
+      "DUPLICATE_ALIAS": 2,
+      "LOCAL_ONLY": 2,
+      "PENDING_OWNER_REVIEW": 37,
+      "HOLD_PRIVACY": 17
+    },
+    "bySubject": {
+      "it3190": {
+        "APPROVED_PUBLIC": 20
+      },
+      "it3180": {
+        "APPROVED_PUBLIC": 82,
+        "DUPLICATE_ALIAS": 1
+      },
+      "it3120": {
+        "APPROVED_PUBLIC": 37,
+        "LOCAL_ONLY": 1
+      },
+      "it3100": {
+        "PENDING_OWNER_REVIEW": 37,
+        "HOLD_PRIVACY": 17,
+        "DUPLICATE_ALIAS": 1,
+        "LOCAL_ONLY": 1
+      }
+    },
+    "sampleApprovedKeys": {
+      "it3190": "materials/it3190/it3190-mat-001-46da039a.pdf",
+      "it3180": "materials/it3180/it3180-mat-001-bedf2de9.pdf",
+      "it3120": "materials/it3120/it3120-mat-001-b4cd941d.pdf"
+    }
+  },
+  "packShards": {
+    "public/packs/it3190/chapters.json": {
+      "sizeBytes": 35260,
+      "sha256": "359299a08af184b2e86aaa95c1fb4f0d87abd4ba54c06434b13ffc8214ddefde"
+    },
+    "public/packs/it3190/cheatsheets.json": {
+      "sizeBytes": 48309,
+      "sha256": "552298550c14587de1b07462878036cd08b74da7ab5ce7d01e23a9a4bb8fbe08"
+    },
+    "public/packs/it3190/contexts.json": {
+      "sizeBytes": 5742,
+      "sha256": "87206cb98c8055dc36c8ccf9a21b9ce9812b30685f7646e3d06a9b5424683c2d"
+    },
+    "public/packs/it3190/exams.json": {
+      "sizeBytes": 13156,
+      "sha256": "8b12e95998dcc9fbd14d3595aa195fd84dc10628666bbcb024f05898a0cbb594"
+    },
+    "public/packs/it3190/flashcards.json": {
+      "sizeBytes": 61326,
+      "sha256": "34904a52e56ec27812bc2a1b57752d06e626ea417321ff195f6c14bfb9d9d30d"
+    },
+    "public/packs/it3190/lessons.json": {
+      "sizeBytes": 212240,
+      "sha256": "32a6b9a08db4da0292c5499c4c60da15fbf774e874227026ee5ee0465b90ec39"
+    },
+    "public/packs/it3190/manifest.json": {
+      "sizeBytes": 1987,
+      "sha256": "1b1fff3ae6f6389f91b936c4057ce8363790f12504b71be3e1d99fe8b7b3f0c1"
+    },
+    "public/packs/it3190/materials.json": {
+      "sizeBytes": 28363,
+      "sha256": "9f9490c794e5cca14dc70db56dff45055ba3895c98e07e83e7590510c31b17d0"
+    },
+    "public/packs/it3190/questions.json": {
+      "sizeBytes": 752807,
+      "sha256": "3cc88608f71bff19bee1bdaa645903caefc2f5658ddb222ece9686555d8bec84"
+    },
+    "public/packs/it3180/chapters.json": {
+      "sizeBytes": 34743,
+      "sha256": "bc2b90ff65617176ee605430257f12c7f6776476bd46b176b3324886c5a725ae"
+    },
+    "public/packs/it3180/cheatsheets.json": {
+      "sizeBytes": 49961,
+      "sha256": "2c94568ee604863c78dddd58a64f311a9c704399836bfb30cbda18b76c9e13f6"
+    },
+    "public/packs/it3180/contexts.json": {
+      "sizeBytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "public/packs/it3180/exams.json": {
+      "sizeBytes": 42560,
+      "sha256": "fec06cb7b32afb87c3024c136b81ff1c5bf34ed05dea02c2194831629b9c8974"
+    },
+    "public/packs/it3180/flashcards.json": {
+      "sizeBytes": 72781,
+      "sha256": "6b096d6f26bcf9e6edc9eafb4ac50bc49e7a10d45131dd3d709e844e65aa4e67"
+    },
+    "public/packs/it3180/lessons.json": {
+      "sizeBytes": 219736,
+      "sha256": "c0cab2d8019729a31c60c40a1451b7b34929dd870a9bf54fc9aabb488c555b6b"
+    },
+    "public/packs/it3180/manifest.json": {
+      "sizeBytes": 1666,
+      "sha256": "164f6e98f7b66f0e0b05f994e7485eb831701a9d941ab2c60daae7ad9a0c15df"
+    },
+    "public/packs/it3180/materials.json": {
+      "sizeBytes": 122414,
+      "sha256": "2809716f8fd0f9783689149d4837a37394d4e77371918d7ed42cfa842cc68d1f"
+    },
+    "public/packs/it3180/questions.json": {
+      "sizeBytes": 6011838,
+      "sha256": "c7670b271aacb4a53411ccbab33f66c09be451841a625ca424278823a494958f"
+    },
+    "public/packs/it3120/chapters.json": {
+      "sizeBytes": 25962,
+      "sha256": "cbd6536d901f7eb1c61da97373045d4b26e8e1ca1ded835148fbc69b60496c01"
+    },
+    "public/packs/it3120/cheatsheets.json": {
+      "sizeBytes": 29057,
+      "sha256": "b52ef0828553c6aba6073645f9323841d5a51065b1c018231a236c91a8f29d68"
+    },
+    "public/packs/it3120/contexts.json": {
+      "sizeBytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "public/packs/it3120/exams.json": {
+      "sizeBytes": 30110,
+      "sha256": "19dc45ceb043aa754a56421fff488dd38135bad812ec6a389393f77cba6ecf0d"
+    },
+    "public/packs/it3120/flashcards.json": {
+      "sizeBytes": 67066,
+      "sha256": "0f28f3405cd5e7ea9b1a1419b7c1c7dd4d3f26204ec2d2590ab676843eb53d89"
+    },
+    "public/packs/it3120/lessons.json": {
+      "sizeBytes": 183057,
+      "sha256": "6a5408c1798f8d4c381f5827f8359f21ba5524b0e5823b18f77dde9015688368"
+    },
+    "public/packs/it3120/manifest.json": {
+      "sizeBytes": 1898,
+      "sha256": "9c73c155d10b64aa33619a122ff300502145d1a714c6964aedf316b68fedd6b6"
+    },
+    "public/packs/it3120/materials.json": {
+      "sizeBytes": 57281,
+      "sha256": "59664d30b40a01e2265f33c37cf971393d3218877ba9741db3aef1518249ee3e"
+    },
+    "public/packs/it3120/questions.json": {
+      "sizeBytes": 2726831,
+      "sha256": "21dfb62738556c535540b944324ad3b500c8c5154340d90bf22b28f91d914388"
+    },
+    "public/packs/it3100/chapters.json": {
+      "sizeBytes": 59648,
+      "sha256": "6ce7cd05e57988f7af1a4ce4b8aadb9be7c632582fd07b950db7a60ca3007ad6"
+    },
+    "public/packs/it3100/cheatsheets.json": {
+      "sizeBytes": 53157,
+      "sha256": "4811ce6a7e374338193066ca7b9d813c05fff7cba3873b1eb6bbd07517583779"
+    },
+    "public/packs/it3100/contexts.json": {
+      "sizeBytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "public/packs/it3100/exams.json": {
+      "sizeBytes": 34953,
+      "sha256": "97ff060d90aeb3778acec176b74231880fa68ef0dd8d8fbec56411cc16a707a1"
+    },
+    "public/packs/it3100/flashcards.json": {
+      "sizeBytes": 105865,
+      "sha256": "9b168ef09453638b5d534027b4567a875f79f077da3c7f5b3a3c60e339d6b49c"
+    },
+    "public/packs/it3100/lessons.json": {
+      "sizeBytes": 209485,
+      "sha256": "8413b5c99416505b5254792bcd24b402e1cb82894741aa098a924c5e808e7e2a"
+    },
+    "public/packs/it3100/manifest.json": {
+      "sizeBytes": 2818,
+      "sha256": "de114a83ef74090acdbcc9a271df294477a8373547ddb54f1e4afc480d9cbc4a"
+    },
+    "public/packs/it3100/materials.json": {
+      "sizeBytes": 99725,
+      "sha256": "4062e6e84cd55ab4a589a3e17220fc0bade6de702e7edbe9719b6f3414e3f0c5"
+    },
+    "public/packs/it3100/questions.json": {
+      "sizeBytes": 2125224,
+      "sha256": "3024b855124084003450dfe68c0212075bb03b1aeb80520d137e8b7c51c99d1e"
+    }
+  }
+}

@@ -20,6 +20,8 @@ export {
   formatDateVi,
   formatRelativeDaysUntil,
   computeRemainingSeconds,
+  compareSemestersDesc,
+  formatSemesterLabel,
   type RelativeDaysResult,
 } from './format';
 

@@ -7,6 +7,10 @@ import {
   MAX_REQUEST_BODY_BYTES,
   MAX_SINGLE_RECORD_BYTES,
   measureUtf8Bytes,
+  parseSyncClientCapabilities,
+  preserveNonLegacyAppSettingsFields,
+  projectAppSettingsForLegacyV12,
+  SYNC_CAPABILITIES_HEADER,
   SYNC_ENTITY_TYPES,
   SYNC_PROTOCOL_VERSION,
   SyncBootstrapQuerySchema,
@@ -16,6 +20,7 @@ import {
   type HealthResponse,
   type SubjectId,
   type SyncBootstrapResponse,
+  type SyncClientCapabilities,
   type SyncEntityType,
   type SyncMutationInput,
   type SyncMutationResult,
@@ -284,6 +289,45 @@ export function rowToSyncServerRecord(row: SyncRecordRow): SyncServerRecord {
     updatedByDeviceId: row.updated_by_device_id,
     updatedAtMs: Number(row.updated_at_ms),
   };
+}
+
+/**
+ * Projects a single server record for legacy v1.2 clients (stripping `it3100`
+ * keys/clocks from `app_settings` so v1.2 `.strict()` schemas never fail).
+ */
+export function projectServerRecordForCapabilities(
+  record: SyncServerRecord,
+  caps: SyncClientCapabilities,
+): SyncServerRecord {
+  if (!caps.isLegacyV12) {
+    return record;
+  }
+  if (record.entityType === 'app_settings' && record.payload !== null) {
+    return {
+      ...record,
+      payload: projectAppSettingsForLegacyV12(record.payload),
+    };
+  }
+  return record;
+}
+
+/**
+ * Filters out non-legacy subjects (e.g. `it3100`) and projects `app_settings`
+ * for un-reloaded v1.2 clients while allowing cursor advancement over scanned rows.
+ */
+export function filterAndProjectRecordsForCapabilities(
+  rows: readonly SyncRecordRow[],
+  caps: SyncClientCapabilities,
+): SyncServerRecord[] {
+  const out: SyncServerRecord[] = [];
+  for (const row of rows) {
+    if (caps.isLegacyV12 && row.subject_id !== null && !caps.supportedSubjects.has(row.subject_id)) {
+      continue;
+    }
+    const record = rowToSyncServerRecord(row);
+    out.push(projectServerRecordForCapabilities(record, caps));
+  }
+  return out;
 }
 
 function encodeBootstrapCursor(cursor: BootstrapCursor): string {
@@ -890,14 +934,20 @@ export async function handleSyncBootstrap(
       .bind(...binds)
       .all<SyncRecordRow>();
 
+    const clientCaps = parseSyncClientCapabilities(request.headers.get(SYNC_CAPABILITIES_HEADER));
     const allRows = queryResult.results ?? [];
     const hasMore = allRows.length > query.limit;
     const pageRows = hasMore ? allRows.slice(0, query.limit) : allRows;
-    const records = pageRows.map(rowToSyncServerRecord);
-    const lastRecord = records.at(-1);
+    const records = filterAndProjectRecordsForCapabilities(pageRows, clientCaps);
+    // Always advance cursor using the last scanned D1 row (before legacy filtering) so
+    // legacy v1.2 clients never stall on skipped `it3100` rows.
+    const lastScannedRow = pageRows.at(-1);
     const nextCursor =
-      hasMore && lastRecord
-        ? encodeBootstrapCursor({ t: lastRecord.entityType, k: lastRecord.entityKey })
+      hasMore && lastScannedRow
+        ? encodeBootstrapCursor({
+            t: lastScannedRow.entity_type as SyncEntityType,
+            k: lastScannedRow.entity_key,
+          })
         : null;
 
     const responseBody: SyncBootstrapResponse = {
@@ -1001,13 +1051,15 @@ export async function handleSyncPull(
       .bind(userId, query.cursor, query.limit + 1)
       .all<SyncRecordRow>();
 
+    const clientCaps = parseSyncClientCapabilities(request.headers.get(SYNC_CAPABILITIES_HEADER));
     const allRows = queryResult.results ?? [];
     const hasMore = allRows.length > query.limit;
     const pageRows = hasMore ? allRows.slice(0, query.limit) : allRows;
-    const records = pageRows.map(rowToSyncServerRecord);
-    const lastReturned = records.at(-1);
-
-    const nextCursor = lastReturned ? lastReturned.serverRev : query.cursor;
+    const records = filterAndProjectRecordsForCapabilities(pageRows, clientCaps);
+    // Advance pull cursor using the last scanned D1 row so legacy v1.2 clients advance
+    // cleanly past skipped `it3100` revisions without stalling.
+    const lastScannedRow = pageRows.at(-1);
+    const nextCursor = lastScannedRow ? Number(lastScannedRow.server_rev) : query.cursor;
 
     const responseBody: SyncPullResponse = {
       protocolVersion: SYNC_PROTOCOL_VERSION,
@@ -1073,6 +1125,7 @@ export async function handleSyncPush(
       });
     }
 
+    const clientCaps = parseSyncClientCapabilities(request.headers.get(SYNC_CAPABILITIES_HEADER));
     const { deviceId, mutations } = parsedBody.data;
     const prechecked: PrecheckedMutation[] = mutations.map((mutation, index) =>
       precheckMutation(mutation, index, nowMs),
@@ -1162,7 +1215,10 @@ export async function handleSyncPush(
               entityKey: mutation.entityKey,
               status: 'conflict',
               serverRev: existingRow.server_rev,
-              serverRecord: rowToSyncServerRecord(existingRow),
+              serverRecord: projectServerRecordForCapabilities(
+                rowToSyncServerRecord(existingRow),
+                clientCaps,
+              ),
               errorCode: 'CONFLICT',
               message: 'Immutable record cannot be modified or deleted via incremental push.',
             };
@@ -1177,17 +1233,51 @@ export async function handleSyncPush(
             entityKey: mutation.entityKey,
             status: 'conflict',
             serverRev: existingRow.server_rev,
-            serverRecord: rowToSyncServerRecord(existingRow),
+            serverRecord: projectServerRecordForCapabilities(
+              rowToSyncServerRecord(existingRow),
+              clientCaps,
+            ),
             errorCode: 'CONFLICT',
             message: 'Record has been updated at a newer server revision.',
           };
           continue;
         }
 
+        // Preserve existing D1 non-legacy subject keys/clocks (e.g. `it3100`) when a
+        // legacy 3-subject v1.2 client pushes an `app_settings` upsert omitting them.
+        let effectivePayloadJson = payloadJson;
+        let effectivePayloadBytes = payloadBytes;
+        if (
+          mutation.entityType === 'app_settings' &&
+          mutation.op === 'upsert' &&
+          mutation.payload !== null &&
+          existingRow &&
+          existingRow.deleted === 0 &&
+          typeof existingRow.payload_json === 'string'
+        ) {
+          try {
+            const parsedExisting: unknown = JSON.parse(existingRow.payload_json);
+            if (parsedExisting && typeof parsedExisting === 'object' && !Array.isArray(parsedExisting)) {
+              const mergedSettings = preserveNonLegacyAppSettingsFields(
+                mutation.payload,
+                parsedExisting as Record<string, unknown>,
+              );
+              const mergedJson = JSON.stringify(mergedSettings);
+              const mergedBytes = measureUtf8Bytes(mergedJson, MAX_SINGLE_RECORD_BYTES);
+              if (mergedBytes <= MAX_SINGLE_RECORD_BYTES) {
+                effectivePayloadJson = mergedJson;
+                effectivePayloadBytes = mergedBytes;
+              }
+            }
+          } catch {
+            // Fall back to validated incoming payloadJson if existing JSON could not be parsed
+          }
+        }
+
         const wasActive = existingRow !== undefined && existingRow.deleted === 0;
         const prevBytes = wasActive ? existingRow.payload_bytes : 0;
         const willBeActive = mutation.op === 'upsert';
-        const nextBytes = willBeActive ? payloadBytes : 0;
+        const nextBytes = willBeActive ? effectivePayloadBytes : 0;
         const itemActiveDelta = (willBeActive ? 1 : 0) - (wasActive ? 1 : 0);
         const itemBytesDelta = nextBytes - prevBytes;
         const projectedActive = Math.max(0, state.active_record_count + activeDelta + itemActiveDelta);
@@ -1230,8 +1320,8 @@ export async function handleSyncPush(
           entityCompositeKey: composite,
           assignedRev,
           isImmutable,
-          payloadJson,
-          payloadBytes,
+          payloadJson: effectivePayloadJson,
+          payloadBytes: effectivePayloadBytes,
           deletedAtMs,
           expectedServerRev: existingRow ? existingRow.server_rev : null,
           activeDelta: itemActiveDelta,
@@ -1245,8 +1335,8 @@ export async function handleSyncPush(
           subject_id: mutation.subjectId,
           deleted: willBeActive ? 0 : 1,
           is_immutable: isImmutable,
-          payload_json: payloadJson,
-          payload_bytes: payloadBytes,
+          payload_json: effectivePayloadJson,
+          payload_bytes: effectivePayloadBytes,
           server_rev: assignedRev,
           hlc: mutation.hlc,
           schema_version: mutation.schemaVersion,

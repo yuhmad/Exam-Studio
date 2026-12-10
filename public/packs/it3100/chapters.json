@@ -1,0 +1,1671 @@
+[
+  {
+    "id": "it3100-ch-01",
+    "subjectId": "it3100",
+    "order": 1,
+    "code": "CH1",
+    "title": "Tổng quan về lập trình hướng đối tượng",
+    "summary": "Công nghệ hướng đối tượng (OOT), đối tượng và lớp, thông điệp vs phương thức, so sánh hướng cấu trúc và hướng đối tượng, 4 nguyên lý cơ bản OOP và nền tảng Java (JDK/JRE/JVM, Bytecode).",
+    "examWeightPercent": 6,
+    "estimatedMinutes": 35,
+    "topics": [
+      {
+        "id": "it3100-tp-oop-fundamentals",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-01",
+        "order": 1,
+        "title": "Công nghệ OOP, Đối tượng, Lớp & Thông điệp",
+        "summary": "Khái niệm đối tượng (trạng thái, hành vi), lớp (blueprint), gửi thông điệp vs gọi hàm, 5 đặc tính Alan Kay và so sánh lập trình hướng cấu trúc vs hướng đối tượng.",
+        "examPriority": "CORE",
+        "keywords": [
+          "object",
+          "class",
+          "state",
+          "behavior",
+          "message",
+          "method",
+          "alan kay"
+        ],
+        "lessonIds": [
+          "it3100-les-01-oop-overview"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-001",
+            "pdfPage": 12,
+            "section": "Bài 1: Đối tượng, Trạng thái & Hành vi",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-001",
+            "pdfPage": 16,
+            "section": "Bài 1: Lớp và Đối tượng",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-001",
+            "pdfPage": 19,
+            "section": "Bài 1: Gọi hàm vs Gửi thông điệp",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-001",
+            "pdfPage": 21,
+            "section": "Bài 1: 5 đặc tính OOP (Alan Kay) & Cấu trúc vs HĐT",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-oop-four-pillars",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-01",
+        "order": 2,
+        "title": "4 nguyên lý cốt lõi của lập trình hướng đối tượng",
+        "summary": "Tổng quan Trừu tượng hóa (Abstraction), Đóng gói (Encapsulation), Kế thừa (Inheritance) và Đa hình (Polymorphism — one name, many forms).",
+        "examPriority": "CORE",
+        "keywords": [
+          "abstraction",
+          "encapsulation",
+          "inheritance",
+          "polymorphism"
+        ],
+        "lessonIds": [
+          "it3100-les-01-oop-overview"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-001",
+            "pdfPage": 24,
+            "section": "Bài 1: 3.1 Trừu tượng hóa",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-001",
+            "pdfPage": 26,
+            "section": "Bài 1: 3.2 Đóng gói",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-001",
+            "pdfPage": 27,
+            "section": "Bài 1: 3.3 Thừa kế",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-001",
+            "pdfPage": 28,
+            "section": "Bài 1: 3.4 Đa hình",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-java-platform",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-01",
+        "order": 3,
+        "title": "Ngôn ngữ Java, JVM/JRE/JDK & Mô hình biên dịch",
+        "summary": "Các ấn bản Java (SE/EE/ME), mô hình dịch nguồn .java -> Bytecode .class qua javac và thực thi trên JVM (Write Once, Run Anywhere), các tính năng nổi bật của Java.",
+        "examPriority": "IMPORTANT",
+        "keywords": [
+          "java",
+          "jvm",
+          "jre",
+          "jdk",
+          "bytecode",
+          "javac",
+          "portable"
+        ],
+        "lessonIds": [
+          "it3100-les-01-oop-overview"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-001",
+            "pdfPage": 31,
+            "section": "Bài 1: Nền tảng Java & Các ấn bản",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-001",
+            "pdfPage": 35,
+            "section": "Bài 1: Mô hình biên dịch và thông dịch Bytecode",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-001",
+            "pdfPage": 37,
+            "section": "Bài 1: Tính năng của Java",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3100-mat-001",
+        "pdfPage": 2,
+        "section": "Bài 1: Tổng quan về lập trình hướng đối tượng",
+        "evidenceType": "SLIDE"
+      },
+      {
+        "materialId": "it3100-mat-015",
+        "pdfPage": 4,
+        "section": "Tổng hợp Bài 1: Tổng quan OOP",
+        "evidenceType": "SUMMARY"
+      }
+    ]
+  },
+  {
+    "id": "it3100-ch-02",
+    "subjectId": "it3100",
+    "order": 2,
+    "code": "CH2",
+    "title": "Cơ bản về Java và UML",
+    "summary": "Định danh, từ khóa, biến và phạm vi, 8 kiểu dữ liệu nguyên thủy, hằng (literal), chuyển đổi kiểu (widening/narrowing), toán tử và ưu tiên, cấu trúc điều khiển, mảng 1D/2D và giới thiệu UML.",
+    "examWeightPercent": 10,
+    "estimatedMinutes": 55,
+    "topics": [
+      {
+        "id": "it3100-tp-java-syntax-types",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-02",
+        "order": 1,
+        "title": "Định danh, Biến, 8 kiểu nguyên thủy & Ép kiểu",
+        "summary": "Quy tắc định danh hợp lệ, naming convention, kích thước & miền giá trị 8 kiểu primitive, hằng hệ 8/16/float/long, ép kiểu ngầm định (widening) vs tường minh (narrowing) và numeric promotion.",
+        "examPriority": "CORE",
+        "keywords": [
+          "identifier",
+          "primitive",
+          "byte",
+          "short",
+          "int",
+          "long",
+          "float",
+          "double",
+          "char",
+          "boolean",
+          "casting"
+        ],
+        "lessonIds": [
+          "it3100-les-02-java-basics-uml"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-002",
+            "pdfPage": 9,
+            "section": "Bài 2: Định danh, từ khóa, câu lệnh, chú thích",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-002",
+            "pdfPage": 22,
+            "section": "Bài 2: 8 kiểu dữ liệu nguyên thủy & Literal",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-002",
+            "pdfPage": 32,
+            "section": "Bài 2: Chuyển đổi kiểu dữ liệu (Casting)",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-operators-control-flow",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-02",
+        "order": 2,
+        "title": "Toán tử, Thứ tự ưu tiên & Cấu trúc điều khiển",
+        "summary": "Toán tử số học, chia nguyên vs chia thực, tiền tố/hậu tố (++i vs i++), logic đoản mạch (&&, ||), if-else, switch-case (fall-through), while/do-while/for, break và continue.",
+        "examPriority": "CORE",
+        "keywords": [
+          "operators",
+          "precedence",
+          "increment",
+          "short-circuit",
+          "switch",
+          "fall-through",
+          "loop",
+          "break",
+          "continue"
+        ],
+        "lessonIds": [
+          "it3100-les-02-java-basics-uml"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-002",
+            "pdfPage": 37,
+            "section": "Bài 2: Toán tử và thứ tự ưu tiên",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-002",
+            "pdfPage": 45,
+            "section": "Bài 2: Cấu trúc rẽ nhánh if-else và switch-case",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-002",
+            "pdfPage": 56,
+            "section": "Bài 2: Vòng lặp while, do-while, for, break, continue",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-java-arrays",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-02",
+        "order": 3,
+        "title": "Mảng 1 chiều và mảng đa chiều trong Java",
+        "summary": "Khai báo, cấp phát bằng new, giá trị mặc định phần tử mảng, thuộc tính length (không có dấu ngoặc), chỉ số 0..length-1, và mảng 2 chiều (mảng của mảng / jagged array).",
+        "examPriority": "IMPORTANT",
+        "keywords": [
+          "array",
+          "length",
+          "2d array",
+          "jagged array",
+          "ArrayIndexOutOfBoundsException"
+        ],
+        "lessonIds": [
+          "it3100-les-02-java-basics-uml"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-002",
+            "pdfPage": 66,
+            "section": "Bài 2: Khái niệm, khai báo và khởi tạo mảng",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-002",
+            "pdfPage": 71,
+            "section": "Bài 2: Làm việc với mảng (.length) & Mảng 2 chiều",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-uml-intro",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-02",
+        "order": 4,
+        "title": "Giới thiệu UML & Phân loại biểu đồ",
+        "summary": "Khái niệm Unified Modeling Language, vai trò phân tích thiết kế, phân biệt Biểu đồ cấu trúc tĩnh (Class, Object, Package, Component, Deployment) và Biểu đồ hành vi (Use Case, Activity, State, Sequence, Communication).",
+        "examPriority": "IMPORTANT",
+        "keywords": [
+          "uml",
+          "structural diagram",
+          "behavioral diagram",
+          "use case",
+          "class diagram",
+          "sequence diagram"
+        ],
+        "lessonIds": [
+          "it3100-les-02-java-basics-uml"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-002",
+            "pdfPage": 83,
+            "section": "Bài 2: Khái niệm & Lịch sử UML",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-002",
+            "pdfPage": 89,
+            "section": "Bài 2: Biểu đồ cấu trúc vs Biểu đồ hành vi",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3100-mat-002",
+        "pdfPage": 2,
+        "section": "Bài 2: Cú pháp Java cơ bản và UML",
+        "evidenceType": "SLIDE"
+      },
+      {
+        "materialId": "it3100-mat-015",
+        "pdfPage": 5,
+        "section": "Tổng hợp Bài 2: Cơ bản về Java và UML",
+        "evidenceType": "SUMMARY"
+      }
+    ]
+  },
+  {
+    "id": "it3100-ch-03",
+    "subjectId": "it3100",
+    "order": 3,
+    "code": "CH3",
+    "title": "Trừu tượng hóa và Đóng gói",
+    "summary": "Trừu tượng hóa điều khiển & dữ liệu, phân biệt Lớp và Đối tượng, khai báo lớp/thuộc tính/phương thức, chữ ký phương thức, đóng gói và che giấu dữ liệu, 4 chỉ định truy cập, getter/setter và biểu diễn UML.",
+    "examWeightPercent": 8,
+    "estimatedMinutes": 40,
+    "topics": [
+      {
+        "id": "it3100-tp-abstraction-class",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-03",
+        "order": 1,
+        "title": "Trừu tượng hóa, Khai báo Lớp, Chữ ký phương thức & Package",
+        "summary": "Trừu tượng hóa dữ liệu vs điều khiển, sự phụ thuộc góc nhìn, thành phần lớp, chữ ký phương thức (tên + danh sách kiểu tham số, không gồm kiểu trả về), lệnh return và quản lý package.",
+        "examPriority": "CORE",
+        "keywords": [
+          "abstraction",
+          "data abstraction",
+          "method signature",
+          "return",
+          "package"
+        ],
+        "lessonIds": [
+          "it3100-les-03-abstraction-encapsulation"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-003",
+            "pdfPage": 7,
+            "section": "Bài 3: Trừu tượng hóa điều khiển & dữ liệu",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-003",
+            "pdfPage": 18,
+            "section": "Bài 3: Thành phần lớp, cú pháp khai báo & Package",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-003",
+            "pdfPage": 24,
+            "section": "Bài 3: Chữ ký phương thức và lệnh return",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-encapsulation-access",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-03",
+        "order": 2,
+        "title": "Đóng gói, Che giấu dữ liệu, Chỉ định truy cập & Getter/Setter",
+        "summary": "Hai khung nhìn bên trong/bên ngoài sau đóng gói, che giấu thuộc tính private, phạm vi của public / protected / default (package) / private, vai trò kiểm soát tính hợp lệ của getter/setter.",
+        "examPriority": "CORE",
+        "keywords": [
+          "encapsulation",
+          "information hiding",
+          "public",
+          "protected",
+          "default",
+          "private",
+          "getter",
+          "setter"
+        ],
+        "lessonIds": [
+          "it3100-les-03-abstraction-encapsulation"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-003",
+            "pdfPage": 28,
+            "section": "Bài 3: Chỉ định truy cập cho thành viên lớp",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-003",
+            "pdfPage": 35,
+            "section": "Bài 3: Đóng gói và Che giấu dữ liệu",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-003",
+            "pdfPage": 40,
+            "section": "Bài 3: Phương thức Get và Set",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-uml-class-object-pkg",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-03",
+        "order": 3,
+        "title": "Biểu diễn Lớp, Đối tượng & Gói trong UML",
+        "summary": "Hình chữ nhật 3 ngăn của Class, cú pháp Object (tenDoiTuong:TenLop kèm giá trị thuộc tính, gạch chân) và ký hiệu Package trong UML.",
+        "examPriority": "IMPORTANT",
+        "keywords": [
+          "uml class",
+          "uml object",
+          "uml package",
+          "visibility"
+        ],
+        "lessonIds": [
+          "it3100-les-03-abstraction-encapsulation"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-003",
+            "pdfPage": 31,
+            "section": "Bài 3: Biểu diễn Lớp, Đối tượng và Gói trong UML",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3100-mat-003",
+        "pdfPage": 2,
+        "section": "Bài 3: Trừu tượng hóa và Đóng gói",
+        "evidenceType": "SLIDE"
+      },
+      {
+        "materialId": "it3100-mat-015",
+        "pdfPage": 6,
+        "section": "Tổng hợp Bài 3: Trừu tượng hóa & Đóng gói",
+        "evidenceType": "SUMMARY"
+      }
+    ]
+  },
+  {
+    "id": "it3100-ch-04",
+    "subjectId": "it3100",
+    "order": 4,
+    "code": "CH4",
+    "title": "Khởi tạo và sử dụng đối tượng",
+    "summary": "Phương thức khởi tạo (mặc định vs có tham số), cấp phát đối tượng với new, mảng đối tượng, từ khóa this, bộ nhớ Stack/Heap, so sánh đối tượng (== vs equals), Garbage Collector và finalize().",
+    "examWeightPercent": 9,
+    "estimatedMinutes": 45,
+    "topics": [
+      {
+        "id": "it3100-tp-constructors-this",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-04",
+        "order": 1,
+        "title": "Constructor, Khởi tạo đối tượng, Mảng đối tượng & Từ khóa this",
+        "summary": "Đặc điểm constructor (trùng tên lớp, không kiểu trả về, không abstract/static/final), quy tắc sinh default constructor tự động của trình biên dịch, toán tử new, mảng đối tượng mặc định null và tự tham chiếu this.",
+        "examPriority": "CORE",
+        "keywords": [
+          "constructor",
+          "default constructor",
+          "new",
+          "object array",
+          "this",
+          "null"
+        ],
+        "lessonIds": [
+          "it3100-les-04-object-lifecycle"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-004",
+            "pdfPage": 8,
+            "section": "Bài 4: Phương thức khởi tạo & Quy tắc",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-004",
+            "pdfPage": 13,
+            "section": "Bài 4: Default Constructor & Parameterized Constructor",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-004",
+            "pdfPage": 21,
+            "section": "Bài 4: Mảng đối tượng & Từ khóa this",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-memory-comparison",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-04",
+        "order": 2,
+        "title": "Bộ nhớ Stack/Heap, So sánh (== vs equals) & Garbage Collection",
+        "summary": "Cơ chế lưu biến nguyên thủy/tham chiếu trên Stack và đối tượng trên Heap, phân biệt == (so sánh địa chỉ tham chiếu) với equals() (so sánh nội dung nếu được ghi đè), cơ chế thu gom rác GC và finalize().",
+        "examPriority": "CORE",
+        "keywords": [
+          "stack",
+          "heap",
+          "reference",
+          "equals",
+          "==",
+          "garbage collector",
+          "finalize"
+        ],
+        "lessonIds": [
+          "it3100-les-04-object-lifecycle"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-004",
+            "pdfPage": 33,
+            "section": "Bài 4: Bộ nhớ Heap và Stack",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-004",
+            "pdfPage": 36,
+            "section": "Bài 4: So sánh đối tượng == vs equals()",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-004",
+            "pdfPage": 43,
+            "section": "Bài 4: finalize() và Garbage Collector",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3100-mat-004",
+        "pdfPage": 2,
+        "section": "Bài 4: Khởi tạo và sử dụng đối tượng",
+        "evidenceType": "SLIDE"
+      },
+      {
+        "materialId": "it3100-mat-015",
+        "pdfPage": 8,
+        "section": "Tổng hợp Bài 4+5: Đối tượng và Lớp",
+        "evidenceType": "SUMMARY"
+      }
+    ]
+  },
+  {
+    "id": "it3100-ch-05",
+    "subjectId": "it3100",
+    "order": 5,
+    "code": "CH5",
+    "title": "Các kỹ thuật xây dựng lớp và sử dụng đối tượng",
+    "summary": "Chồng phương thức (Method Overloading), chồng constructor và this(...), thành viên static & final, truyền tham số pass-by-value & varargs, Package, Wrapper classes, String (Pool/immutability), StringBuffer/StringBuilder, Math và System.",
+    "examWeightPercent": 10,
+    "estimatedMinutes": 55,
+    "topics": [
+      {
+        "id": "it3100-tp-overloading-this-chaining",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-05",
+        "order": 1,
+        "title": "Chồng phương thức (Overloading) & Constructor Chaining với this()",
+        "summary": "Quy tắc phân biệt chữ ký khi chồng phương thức (không dựa vào kiểu trả về), nhập nhằng khi chuyển kiểu tự động (ambiguous call), chồng constructor và dùng this(...) ở câu lệnh đầu tiên.",
+        "examPriority": "CORE",
+        "keywords": [
+          "overloading",
+          "method signature",
+          "constructor overloading",
+          "this()",
+          "ambiguity"
+        ],
+        "lessonIds": [
+          "it3100-les-05-class-techniques"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-005",
+            "pdfPage": 6,
+            "section": "Bài 5: 1.1 Chồng phương thức & Chú ý",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-005",
+            "pdfPage": 14,
+            "section": "Bài 5: 1.2 Chồng constructor & 1.3 Từ khóa this()",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-static-final-members",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-05",
+        "order": 2,
+        "title": "Thành viên lớp (static), Thành viên hằng (final) & Instance vs Class",
+        "summary": "Biến/phương thức static dùng chung cho mọi thể hiện, ràng buộc phương thức static không truy cập trực tiếp non-static/this, hằng số static final và so sánh Instance member vs Class member.",
+        "examPriority": "CORE",
+        "keywords": [
+          "static",
+          "final",
+          "constant",
+          "class member",
+          "instance member"
+        ],
+        "lessonIds": [
+          "it3100-les-05-class-techniques"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-005",
+            "pdfPage": 20,
+            "section": "Bài 5: 2.1 Thành viên static",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-005",
+            "pdfPage": 27,
+            "section": "Bài 5: 2.2 Thành viên hằng final & Instance vs Class member",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-parameter-passing-varargs",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-05",
+        "order": 3,
+        "title": "Truyền tham số (Pass-by-value) & Varargs",
+        "summary": "Java luôn truyền tham trị (pass-by-value): truyền bản sao giá trị với kiểu nguyên thủy và bản sao tham chiếu với đối tượng; cú pháp và quy tắc tham số tùy ý varargs (...).",
+        "examPriority": "CORE",
+        "keywords": [
+          "pass-by-value",
+          "reference copy",
+          "swap",
+          "varargs"
+        ],
+        "lessonIds": [
+          "it3100-les-05-class-techniques"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-005",
+            "pdfPage": 32,
+            "section": "Bài 5: 3.1-3.2 Truyền tham số nguyên thủy & tham chiếu",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-005",
+            "pdfPage": 41,
+            "section": "Bài 5: 3.3 Truyền số lượng tham số tùy ý (varargs)",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-java-utility-classes",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-05",
+        "order": 4,
+        "title": "Package, Wrapper Class, String, StringBuffer, Math & System",
+        "summary": "Tổ chức package & import, lớp bao Wrapper & parse/toString, String Pool vs new String(), tính bất biến của String, tính khả biến của StringBuffer/StringBuilder, lớp tiện ích Math và System.",
+        "examPriority": "CORE",
+        "keywords": [
+          "package",
+          "wrapper",
+          "String",
+          "string pool",
+          "immutable",
+          "StringBuffer",
+          "StringBuilder",
+          "Math",
+          "System"
+        ],
+        "lessonIds": [
+          "it3100-les-05-class-techniques"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-005",
+            "pdfPage": 46,
+            "section": "Bài 5: 4.1 Package & 4.2 Wrapper class",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-005",
+            "pdfPage": 58,
+            "section": "Bài 5: 4.3 String & String Pool",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-005",
+            "pdfPage": 66,
+            "section": "Bài 5: 4.4 StringBuffer, 4.5 Math & 4.6 System",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3100-mat-005",
+        "pdfPage": 2,
+        "section": "Bài 5: Các kỹ thuật xây dựng lớp và sử dụng đối tượng",
+        "evidenceType": "SLIDE"
+      },
+      {
+        "materialId": "it3100-mat-015",
+        "pdfPage": 9,
+        "section": "Tổng hợp Bài 5: Overloading, static, final, String",
+        "evidenceType": "SUMMARY"
+      }
+    ]
+  },
+  {
+    "id": "it3100-ch-06",
+    "subjectId": "it3100",
+    "order": 6,
+    "code": "CH6",
+    "title": "Kết tập và kế thừa",
+    "summary": "Tái sử dụng mã nguồn, Kết tập (Aggregation — has-a), Kế thừa (Inheritance — is-a), cây phân cấp và lớp gốc Object, phạm vi protected và ma trận truy cập kế thừa, thứ tự khởi tạo & hủy bỏ với super().",
+    "examWeightPercent": 9,
+    "estimatedMinutes": 45,
+    "topics": [
+      {
+        "id": "it3100-tp-reusability-aggregation",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-06",
+        "order": 1,
+        "title": "Tái sử dụng mã nguồn & Kết tập (Aggregation)",
+        "summary": "So sánh hai cơ chế tái sử dụng mã nguồn (Kết tập qua đối tượng has-a vs Kế thừa qua lớp is-a), biểu diễn hình thoi UML, cài đặt lớp toàn thể chứa đối tượng bộ phận và thứ tự khởi tạo thuộc tính.",
+        "examPriority": "CORE",
+        "keywords": [
+          "reusability",
+          "aggregation",
+          "has-a",
+          "whole-part",
+          "uml diamond"
+        ],
+        "lessonIds": [
+          "it3100-les-06-aggregation-inheritance"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-006",
+            "pdfPage": 6,
+            "section": "Bài 6: 1. Tái sử dụng mã nguồn",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-006",
+            "pdfPage": 11,
+            "section": "Bài 6: 2. Kết tập (Aggregation) & UML",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-006",
+            "pdfPage": 26,
+            "section": "Bài 6: Phân biệt Kế thừa và Kết tập",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-inheritance-object-access",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-06",
+        "order": 2,
+        "title": "Nguyên lý Kế thừa, Lớp Object & Ma trận truy cập protected",
+        "summary": "Cú pháp extends, cây phân cấp kế thừa, lớp gốc java.lang.Object (toString, equals), phạm vi truy cập protected (cùng lớp, cùng gói, lớp con khác gói) và những gì KHÔNG được kế thừa (constructor, private).",
+        "examPriority": "CORE",
+        "keywords": [
+          "inheritance",
+          "extends",
+          "is-a",
+          "Object",
+          "protected",
+          "access matrix"
+        ],
+        "lessonIds": [
+          "it3100-les-06-aggregation-inheritance"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-006",
+            "pdfPage": 22,
+            "section": "Bài 6: 3.1 Bản chất kế thừa & UML tam giác rỗng",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-006",
+            "pdfPage": 30,
+            "section": "Bài 6: Lớp Object",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-006",
+            "pdfPage": 32,
+            "section": "Bài 6: 3.2 Nguyên lý kế thừa & protected",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-constructor-chaining-super",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-06",
+        "order": 3,
+        "title": "Khởi tạo & Hủy bỏ trong kế thừa, gọi super(...) tự động và tường minh",
+        "summary": "Thứ tự khởi tạo từ lớp cha xuống lớp con (hủy ngược lại), cơ chế JVM tự chèn super() khi lớp cha có default constructor, bắt buộc gọi super(args) ở dòng đầu tiên khi lớp cha chỉ có constructor có tham số.",
+        "examPriority": "CORE",
+        "keywords": [
+          "super()",
+          "constructor chaining",
+          "initialization order",
+          "implicit super"
+        ],
+        "lessonIds": [
+          "it3100-les-06-aggregation-inheritance"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-006",
+            "pdfPage": 43,
+            "section": "Bài 6: 3.4 Khởi tạo và hủy bỏ đối tượng",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-006",
+            "pdfPage": 45,
+            "section": "Bài 6: Gọi trực tiếp constructor lớp cha bằng super()",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-016",
+            "pdfPage": 5,
+            "section": "Bài tập: Quy tắc super() khi lớp cha không có default constructor",
+            "evidenceType": "SUMMARY"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3100-mat-006",
+        "pdfPage": 2,
+        "section": "Bài 6: Kết tập và kế thừa",
+        "evidenceType": "SLIDE"
+      },
+      {
+        "materialId": "it3100-mat-015",
+        "pdfPage": 12,
+        "section": "Tổng hợp Bài 6: Kết tập và Kế thừa",
+        "evidenceType": "SUMMARY"
+      }
+    ]
+  },
+  {
+    "id": "it3100-ch-07",
+    "subjectId": "it3100",
+    "order": 7,
+    "code": "CH7",
+    "title": "Một số kỹ thuật trong kế thừa",
+    "summary": "Ghi đè phương thức (Overriding), quy tắc truy cập & hạn chế ghi đè với final, lớp trừu tượng (abstract class), đơn kế thừa vs đa kế thừa (Diamond Problem), giao diện (interface) và phương thức default/static từ Java 8.",
+    "examWeightPercent": 11,
+    "estimatedMinutes": 55,
+    "topics": [
+      {
+        "id": "it3100-tp-overriding-final",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-07",
+        "order": 1,
+        "title": "Ghi đè phương thức (Overriding), super & Từ khóa final",
+        "summary": "Điều kiện ghi đè (cùng chữ ký, cùng kiểu trả về / covariant, mức truy cập không hẹp hơn), những phương thức không thể ghi đè (static, private, final), phân biệt this vs super và khóa kế thừa/ghi đè bằng final.",
+        "examPriority": "CORE",
+        "keywords": [
+          "overriding",
+          "@Override",
+          "super",
+          "final method",
+          "final class",
+          "access widening"
+        ],
+        "lessonIds": [
+          "it3100-les-07-inheritance-techniques"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-007",
+            "pdfPage": 7,
+            "section": "Bài 7: 1. Định nghĩa lại / Ghi đè (Overriding)",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-007",
+            "pdfPage": 14,
+            "section": "Bài 7: Quy định trong ghi đè & Không được ghi đè",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-007",
+            "pdfPage": 17,
+            "section": "Bài 7: Hạn chế ghi đè – Từ khóa final & this vs super",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-abstract-class",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-07",
+        "order": 2,
+        "title": "Lớp trừu tượng (Abstract Class) & Phương thức trừu tượng",
+        "summary": "Đặc điểm lớp abstract (không khởi tạo trực tiếp, có thể có constructor & phương thức thường), tổ hợp từ khóa hợp lệ/cấm (abstract private/static/final bị cấm), nghĩa vụ lớp con và ký hiệu chữ nghiêng trong UML.",
+        "examPriority": "CORE",
+        "keywords": [
+          "abstract class",
+          "abstract method",
+          "concrete class",
+          "uml italic"
+        ],
+        "lessonIds": [
+          "it3100-les-07-inheritance-techniques"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-007",
+            "pdfPage": 25,
+            "section": "Bài 7: 2. Lớp trừu tượng & Phương thức trừu tượng",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-007",
+            "pdfPage": 29,
+            "section": "Bài 7: Quy tắc kết hợp abstract & Biểu diễn UML",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-interface-multiple-inheritance",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-07",
+        "order": 3,
+        "title": "Đơn/Đa kế thừa, Giao diện (Interface) & Java 8 default/static",
+        "summary": "Bài toán hình thoi (Diamond Problem) trong đa kế thừa, định nghĩa và thực thi interface (implements), thuộc tính ngầm định public static final, so sánh Abstract Class vs Interface và mở rộng Java 8 (default/static methods).",
+        "examPriority": "CORE",
+        "keywords": [
+          "interface",
+          "implements",
+          "multiple inheritance",
+          "diamond problem",
+          "default method",
+          "static method"
+        ],
+        "lessonIds": [
+          "it3100-les-07-inheritance-techniques"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-007",
+            "pdfPage": 38,
+            "section": "Bài 7: 3. Đơn kế thừa, Đa kế thừa & Diamond Problem",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-007",
+            "pdfPage": 41,
+            "section": "Bài 7: 4. Giao diện (Interface) & So sánh Abstract Class",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-007",
+            "pdfPage": 56,
+            "section": "Bài 7: Mở rộng Java 8 — default và static methods",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3100-mat-007",
+        "pdfPage": 2,
+        "section": "Bài 7: Một số kỹ thuật trong kế thừa",
+        "evidenceType": "SLIDE"
+      },
+      {
+        "materialId": "it3100-mat-015",
+        "pdfPage": 15,
+        "section": "Tổng hợp Bài 7: Overriding, Abstract, Interface",
+        "evidenceType": "SUMMARY"
+      }
+    ]
+  },
+  {
+    "id": "it3100-ch-08",
+    "subjectId": "it3100",
+    "order": 8,
+    "code": "CH8",
+    "title": "Đa hình",
+    "summary": "Chuyển kiểu lên (Upcasting), chuyển kiểu xuống (Downcasting) và toán tử instanceof, liên kết tĩnh (Early/Static Binding) vs liên kết động (Late/Dynamic Binding), field/static hiding và thiết kế đa hình trong Java.",
+    "examWeightPercent": 10,
+    "estimatedMinutes": 45,
+    "topics": [
+      {
+        "id": "it3100-tp-upcasting-downcasting",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-08",
+        "order": 1,
+        "title": "Upcasting, Downcasting & Toán tử instanceof",
+        "summary": "Chuyển kiểu lên tự động và an toàn, chuyển kiểu xuống tường minh có nguy cơ ClassCastException tại runtime, kiểm tra an toàn với instanceof (trả false nếu null).",
+        "examPriority": "CORE",
+        "keywords": [
+          "upcasting",
+          "downcasting",
+          "instanceof",
+          "ClassCastException"
+        ],
+        "lessonIds": [
+          "it3100-les-08-polymorphism"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-008",
+            "pdfPage": 8,
+            "section": "Bài 8: 1.1 Upcasting",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-008",
+            "pdfPage": 12,
+            "section": "Bài 8: 1.2 Downcasting & Toán tử instanceof",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-binding-polymorphism",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-08",
+        "order": 2,
+        "title": "Liên kết tĩnh, Liên kết động & Đa hình đối tượng",
+        "summary": "Phân biệt Static/Early Binding (static, private, final, thuộc tính, overloaded methods) với Dynamic/Late Binding (phương thức instance bị ghi đè — mặc định trong Java) và ứng dụng mảng đa hình.",
+        "examPriority": "CORE",
+        "keywords": [
+          "static binding",
+          "dynamic binding",
+          "early binding",
+          "late binding",
+          "polymorphism",
+          "field hiding"
+        ],
+        "lessonIds": [
+          "it3100-les-08-polymorphism"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-008",
+            "pdfPage": 18,
+            "section": "Bài 8: 2.1 Liên kết tĩnh (ví dụ static walk)",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-008",
+            "pdfPage": 20,
+            "section": "Bài 8: 2.2 Liên kết động & 3. Đa hình",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3100-mat-008",
+        "pdfPage": 2,
+        "section": "Bài 8: Đa hình",
+        "evidenceType": "SLIDE"
+      },
+      {
+        "materialId": "it3100-mat-015",
+        "pdfPage": 18,
+        "section": "Tổng hợp Bài 8: Upcasting, Downcasting, Đa hình",
+        "evidenceType": "SUMMARY"
+      }
+    ]
+  },
+  {
+    "id": "it3100-ch-09",
+    "subjectId": "it3100",
+    "order": 9,
+    "code": "CH9",
+    "title": "Lập trình tổng quát",
+    "summary": "Lập trình tổng quát (Generics từ Java 1.5), lớp và phương thức tổng quát, giới hạn kiểu (Bounded Type), Java Collections Framework (List, Set, Map, Iterator, Comparable/Comparator), và ký tự đại diện Wildcard (?, ? extends, ? super).",
+    "examWeightPercent": 9,
+    "estimatedMinutes": 55,
+    "topics": [
+      {
+        "id": "it3100-tp-generics-basics",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-09",
+        "order": 1,
+        "title": "Generics, Lớp/Phương thức tổng quát, Bounded Types & Type Erasure",
+        "summary": "Lợi ích an toàn kiểu tại compile-time so với dùng Object trước Java 5, quy ước đặt tên E/K/V/T/N, khai báo Generic Class & Generic Method, giới hạn kiểu <T extends ...> và cơ chế xóa kiểu (Type Erasure).",
+        "examPriority": "CORE",
+        "keywords": [
+          "generics",
+          "generic class",
+          "generic method",
+          "bounded type",
+          "type erasure"
+        ],
+        "lessonIds": [
+          "it3100-les-09-generics-collections"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-009",
+            "pdfPage": 6,
+            "section": "Bài 9: 1. Giới thiệu lập trình tổng quát",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-009",
+            "pdfPage": 12,
+            "section": "Bài 9: 2. Lớp & Phương thức tổng quát, Giới hạn kiểu",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-collections-framework",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-09",
+        "order": 2,
+        "title": "Java Collections Framework, Iterator & Comparator",
+        "summary": "So sánh Collection vs Array, hệ thống giao diện Collection (List, Set, SortedSet) và Map (SortedMap), các lớp thực thi ArrayList, LinkedList, HashSet, LinkedHashSet, TreeSet, HashMap, TreeMap, duyệt bằng Iterator và sắp xếp với Comparable/Comparator.",
+        "examPriority": "CORE",
+        "keywords": [
+          "collections",
+          "List",
+          "Set",
+          "Map",
+          "ArrayList",
+          "LinkedList",
+          "HashSet",
+          "HashMap",
+          "Iterator",
+          "Comparator",
+          "Comparable"
+        ],
+        "lessonIds": [
+          "it3100-les-09-generics-collections"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-009",
+            "pdfPage": 24,
+            "section": "Bài 9: 3. Java Collections Framework & So sánh Array",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-009",
+            "pdfPage": 33,
+            "section": "Bài 9: Set, List, Map & Các lớp thực thi",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-009",
+            "pdfPage": 48,
+            "section": "Bài 9: Iterator và Comparator",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-generics-wildcards",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-09",
+        "order": 3,
+        "title": "Tính bất biến của Generics & Ký tự đại diện Wildcard",
+        "summary": "Tại sao ArrayList<Child> không là lớp con của ArrayList<Parent>, giải pháp Wildcard (?), hạn chế không thêm phần tử vào List<?>, Upper Bounded (? extends T) và Lower Bounded (? super T).",
+        "examPriority": "CORE",
+        "keywords": [
+          "wildcard",
+          "invariance",
+          "? extends",
+          "? super",
+          "PECS"
+        ],
+        "lessonIds": [
+          "it3100-les-09-generics-collections"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-009",
+            "pdfPage": 57,
+            "section": "Bài 9: 4. Ký tự đại diện (Wildcard) & Bất biến",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-009",
+            "pdfPage": 62,
+            "section": "Bài 9: Quy tắc ?, ? extends Type và ? super Type",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3100-mat-009",
+        "pdfPage": 2,
+        "section": "Bài 9: Lập trình tổng quát",
+        "evidenceType": "SLIDE"
+      },
+      {
+        "materialId": "it3100-mat-015",
+        "pdfPage": 20,
+        "section": "Tổng hợp Bài 9: Generics & Collections",
+        "evidenceType": "SUMMARY"
+      }
+    ]
+  },
+  {
+    "id": "it3100-ch-10",
+    "subjectId": "it3100",
+    "order": 10,
+    "code": "CH10",
+    "title": "Ngoại lệ và xử lý ngoại lệ",
+    "summary": "Khái niệm ngoại lệ, cây phân cấp Throwable (Error, Checked Exception, Unchecked RuntimeException), khối try/catch/finally, quy tắc thứ tự nhiều catch, ủy nhiệm throws, tung ngoại lệ throw, ghi đè với ngoại lệ và ngoại lệ tự định nghĩa.",
+    "examWeightPercent": 8,
+    "estimatedMinutes": 45,
+    "topics": [
+      {
+        "id": "it3100-tp-exception-hierarchy",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-10",
+        "order": 1,
+        "title": "Khái niệm Ngoại lệ & Cây phân cấp Throwable",
+        "summary": "Phân biệt lỗi truyền thống và xử lý ngoại lệ hướng đối tượng, hệ thống kế thừa Object -> Throwable -> Error / Exception -> RuntimeException, Checked vs Unchecked Exception và các ngoại lệ Java hay gặp.",
+        "examPriority": "CORE",
+        "keywords": [
+          "Throwable",
+          "Error",
+          "Exception",
+          "RuntimeException",
+          "checked exception",
+          "unchecked exception"
+        ],
+        "lessonIds": [
+          "it3100-les-10-exceptions"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-010",
+            "pdfPage": 6,
+            "section": "Bài 10: 1. Ngoại lệ & 2.1 Mục đích",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-010",
+            "pdfPage": 22,
+            "section": "Bài 10: 2.3.2 Cây phân cấp ngoại lệ (Throwable, Error, Exception)",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-try-catch-finally",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-10",
+        "order": 2,
+        "title": "Khối try / catch / finally & Thứ tự bắt ngoại lệ",
+        "summary": "Cú pháp try-catch lồng nhau, nhiều khối catch bắt buộc lớp con đặt trước lớp cha (tránh lỗi biên dịch unreachable catch), vai trò khối finally luôn thực thi và cơ chế lan truyền trên call stack.",
+        "examPriority": "CORE",
+        "keywords": [
+          "try",
+          "catch",
+          "finally",
+          "multiple catch",
+          "propagation"
+        ],
+        "lessonIds": [
+          "it3100-les-10-exceptions"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-010",
+            "pdfPage": 18,
+            "section": "Bài 10: 2.3.1 Khối try/catch",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-010",
+            "pdfPage": 30,
+            "section": "Bài 10: 2.3.4 Nhiều khối catch & 2.3.5 Khối finally",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-throw-throws-custom",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-10",
+        "order": 3,
+        "title": "Ủy nhiệm throws, Ném throw, Kế thừa ngoại lệ & Custom Exception",
+        "summary": "Phân biệt throw (ném đối tượng ngoại lệ) và throws (khai báo ủy nhiệm), quy tắc ghi đè phương thức không được ủy nhiệm ngoại lệ checked rộng hơn lớp cha, và tạo lớp ngoại lệ tự định nghĩa kế thừa Exception.",
+        "examPriority": "CORE",
+        "keywords": [
+          "throw",
+          "throws",
+          "exception delegation",
+          "override exception",
+          "custom exception"
+        ],
+        "lessonIds": [
+          "it3100-les-10-exceptions"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-010",
+            "pdfPage": 41,
+            "section": "Bài 10: 3.1-3.2 Ủy nhiệm và lan truyền ngoại lệ",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-010",
+            "pdfPage": 51,
+            "section": "Bài 10: 3.3 Kế thừa và ủy nhiệm ngoại lệ",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-010",
+            "pdfPage": 55,
+            "section": "Bài 10: 4. Tạo ngoại lệ tự định nghĩa",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3100-mat-010",
+        "pdfPage": 2,
+        "section": "Bài 10: Ngoại lệ và xử lý ngoại lệ",
+        "evidenceType": "SLIDE"
+      },
+      {
+        "materialId": "it3100-mat-015",
+        "pdfPage": 25,
+        "section": "Tổng hợp Bài 10: Ngoại lệ và xử lý ngoại lệ",
+        "evidenceType": "SUMMARY"
+      }
+    ]
+  },
+  {
+    "id": "it3100-ch-11",
+    "subjectId": "it3100",
+    "order": 11,
+    "code": "CH11",
+    "title": "Lập trình giao diện GUI với JavaFX",
+    "summary": "Lịch sử AWT/Swing/JavaFX, kiến trúc 3 thành phần (Stage, Scene, Scene Graph/Nodes), vòng đời Application (init/start/stop), UI Controls & Layout Panes, mô hình xử lý sự kiện 4 bước (Capturing Filter & Bubbling Handler) và FXML/SceneBuilder.",
+    "examWeightPercent": 4,
+    "estimatedMinutes": 40,
+    "topics": [
+      {
+        "id": "it3100-tp-javafx-architecture",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-11",
+        "order": 1,
+        "title": "Kiến trúc JavaFX (Stage, Scene, Scene Graph) & Vòng đời Application",
+        "summary": "So sánh AWT/Swing/JavaFX, cấu trúc Stage (cửa sổ) -> Scene -> Scene Graph (Root, Branch, Leaf Nodes), kế thừa javafx.application.Application, gọi launch() và 3 phương thức vòng đời init(), start(Stage), stop().",
+        "examPriority": "IMPORTANT",
+        "keywords": [
+          "JavaFX",
+          "Application",
+          "Stage",
+          "Scene",
+          "Scene Graph",
+          "Node",
+          "init",
+          "start",
+          "stop"
+        ],
+        "lessonIds": [
+          "it3100-les-11-javafx-gui"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-011",
+            "pdfPage": 8,
+            "section": "Bài 11: Java APIs cho đồ họa (AWT, Swing, JavaFX)",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-011",
+            "pdfPage": 26,
+            "section": "Bài 11: 3. Stage, Scene, Scene Graph và Nodes",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-011",
+            "pdfPage": 34,
+            "section": "Bài 11: Vòng đời ứng dụng JavaFX & start()",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-javafx-layouts-controls",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-11",
+        "order": 2,
+        "title": "UI Controls & Layout Panes trong JavaFX",
+        "summary": "Nhóm thành phần giao diện (Layout, UI Controls, Shapes/Text) và đặc điểm từng Layout Pane: HBox, VBox, Group, FlowPane, GridPane và BorderPane (5 vùng Top/Bottom/Left/Right/Center).",
+        "examPriority": "SUPPORTING",
+        "keywords": [
+          "HBox",
+          "VBox",
+          "FlowPane",
+          "GridPane",
+          "BorderPane",
+          "Group",
+          "UI Controls"
+        ],
+        "lessonIds": [
+          "it3100-les-11-javafx-gui"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-011",
+            "pdfPage": 50,
+            "section": "Bài 11: 4. JavaFX UI Controls",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-011",
+            "pdfPage": 59,
+            "section": "Bài 11: 5. Layout Panes (HBox, Group, FlowPane, GridPane, BorderPane)",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-javafx-events-fxml",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-11",
+        "order": 3,
+        "title": "Mô hình Xử lý sự kiện 4 bước, FXML & SceneBuilder",
+        "summary": "Foreground vs Background events, lớp cơ sở Event, 4 bước xử lý (Target Selection -> Route Construction -> Event Capturing với Filter top-down -> Event Bubbling với Handler bottom-up), consume(), tách giao diện FXML và Controller (fx:controller, @FXML).",
+        "examPriority": "IMPORTANT",
+        "keywords": [
+          "EventHandler",
+          "EventFilter",
+          "capturing",
+          "bubbling",
+          "consume",
+          "FXML",
+          "SceneBuilder",
+          "fx:controller"
+        ],
+        "lessonIds": [
+          "it3100-les-11-javafx-gui"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-011",
+            "pdfPage": 71,
+            "section": "Bài 11: 6. Mô hình xử lý sự kiện & 4 bước",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-011",
+            "pdfPage": 78,
+            "section": "Bài 11: Event Capturing (Filter) vs Event Bubbling (Handler)",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-011",
+            "pdfPage": 91,
+            "section": "Bài 11: 7. SceneBuilder, FXML và Controller",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3100-mat-011",
+        "pdfPage": 2,
+        "section": "Bài 11: Lập trình giao diện GUI với JavaFX",
+        "evidenceType": "SLIDE"
+      },
+      {
+        "materialId": "it3100-mat-015",
+        "pdfPage": 27,
+        "section": "Tổng hợp Bài 11: JavaFX",
+        "evidenceType": "SUMMARY"
+      }
+    ]
+  },
+  {
+    "id": "it3100-ch-12",
+    "subjectId": "it3100",
+    "order": 12,
+    "code": "CH12",
+    "title": "Phân tích thiết kế hướng đối tượng và biểu đồ lớp",
+    "summary": "Quy trình OOAD (OOA vs OOD, CRC Card, 5 bước thiết kế lớp), biểu diễn lớp chi tiết (visibility, classifier scope), các mối quan hệ giữa các lớp (Association, Aggregation, Composition, Dependency, Generalization, Realization), bội số (Multiplicity), ánh xạ UML sang Java và Thư viện Bẫy Java tổng hợp.",
+    "examWeightPercent": 6,
+    "estimatedMinutes": 55,
+    "topics": [
+      {
+        "id": "it3100-tp-ooad-class-diagram",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-12",
+        "order": 1,
+        "title": "Quy trình OOAD, CRC Card & Cấu trúc Lớp trong Biểu đồ lớp",
+        "summary": "Phân biệt OOA (What) vs OOD (How), thẻ CRC (Class-Responsibility-Collaborator), 5 bước thiết kế lớp, ký hiệu phạm vi truy cập (+ public, - private, # protected, ~ package) và phạm vi Classifier (gạch chân = static).",
+        "examPriority": "IMPORTANT",
+        "keywords": [
+          "OOAD",
+          "OOA",
+          "OOD",
+          "CRC card",
+          "class diagram",
+          "visibility",
+          "classifier scope"
+        ],
+        "lessonIds": [
+          "it3100-les-12-ooad-class-diagram"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-012",
+            "pdfPage": 8,
+            "section": "Bài 12: Phương pháp OOAD (OOA vs OOD) & CRC Card",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-012",
+            "pdfPage": 21,
+            "section": "Bài 12: Biểu diễn Lớp, Visibility & Classifier Scope",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-uml-class-relationships",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-12",
+        "order": 2,
+        "title": "Quan hệ Biểu đồ lớp, Bội số (Multiplicity) & Ánh xạ Java",
+        "summary": "Phân biệt Association (use-a), Aggregation (thoi rỗng — has-a độc lập vòng đời), Composition (thoi đặc — đồng nhất vòng đời), Dependency (nét đứt — tham số/biến cục bộ), Generalization (tam giác rỗng) và Realization; đọc bội số 1, 0..1, 0..*, 1..* và chuyển sang mã Java.",
+        "examPriority": "CORE",
+        "keywords": [
+          "association",
+          "aggregation",
+          "composition",
+          "dependency",
+          "generalization",
+          "realization",
+          "multiplicity"
+        ],
+        "lessonIds": [
+          "it3100-les-12-ooad-class-diagram"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-012",
+            "pdfPage": 35,
+            "section": "Bài 12: Class Relationships & Multiplicity",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-012",
+            "pdfPage": 45,
+            "section": "Bài 12: Association, Aggregation vs Composition (Java)",
+            "evidenceType": "SLIDE"
+          },
+          {
+            "materialId": "it3100-mat-012",
+            "pdfPage": 56,
+            "section": "Bài 12: Dependency & Generalization",
+            "evidenceType": "SLIDE"
+          }
+        ]
+      },
+      {
+        "id": "it3100-tp-java-traps-synthesis",
+        "subjectId": "it3100",
+        "chapterId": "it3100-ch-12",
+        "order": 3,
+        "title": "Thư viện Bẫy Java & OOP cuối kỳ (Java Trap Library)",
+        "summary": "Tổng hợp hệ thống 17 nhóm bẫy Java/OOP thường xuất hiện trong đề thi cuối kỳ HUST IT3100: từ == vs equals, String Pool, static, constructor chaining, field hiding, dynamic dispatch đến generics erasure, exception catch order, JavaFX events và UML.",
+        "examPriority": "CORE",
+        "keywords": [
+          "java traps",
+          "compile error",
+          "runtime exception",
+          "output prediction",
+          "exam review"
+        ],
+        "lessonIds": [
+          "it3100-les-13-java-traps"
+        ],
+        "sourceRefs": [
+          {
+            "materialId": "it3100-mat-016",
+            "pdfPage": 34,
+            "section": "Bài tập luyện tập: Các bài bẫy Java kinh điển",
+            "evidenceType": "SUMMARY"
+          },
+          {
+            "materialId": "it3100-mat-015",
+            "pdfPage": 2,
+            "section": "Tổng hợp lý thuyết cuối kỳ 12 bài IT3100",
+            "evidenceType": "SUMMARY"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "materialId": "it3100-mat-012",
+        "pdfPage": 2,
+        "section": "Bài 12: Phân tích thiết kế hướng đối tượng và biểu đồ lớp",
+        "evidenceType": "SLIDE"
+      },
+      {
+        "materialId": "it3100-mat-015",
+        "pdfPage": 29,
+        "section": "Tổng hợp Bài 12: Quan hệ giữa các lớp & Multiplicity",
+        "evidenceType": "SUMMARY"
+      }
+    ]
+  }
+]

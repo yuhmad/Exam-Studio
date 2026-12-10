@@ -1,6 +1,6 @@
 # Worker Log — `it3180-lms` (`Task W3-IT3180-EXAMS-B`)
 - **Timestamp:** `2026-12-09T04:35:00+07:00` (`2026-12-08T21:35:00Z`)
-- **Workspace:** `/Users/huy/Documents/Web ôn thi/Exam Web` (APFS NFD handled safely via NFC normalization for IDs/matching and original OS paths for disk reads)
+- **Workspace:** `<REPO_ROOT>` (APFS NFD handled safely via NFC normalization for IDs/matching and original OS paths for disk reads)
 - **Strict File Ownership Verified (4 files written only, 0 `git add`/`commit`, 3 source folders strictly read-only):**
   1. `scripts/build_it3180_lms_b.py`
   2. `.work/it3180/batch-lms-quizzes.json` (`2,648,507` chars / `~2.9 MB`)

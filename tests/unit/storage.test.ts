@@ -208,6 +208,7 @@ describe('Dexie storage isolation, optimistic locking & backup layer', () => {
       it3190: null,
       it3180: '2027-01-14',
       it3120: '2027-01-18',
+      it3100: null,
     });
     expect(settings.lastSubjectId).toBeNull();
 

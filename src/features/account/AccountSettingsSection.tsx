@@ -50,7 +50,7 @@ const SYNC_SCOPE_ROWS: ReadonlyArray<{
     category: 'Tiến độ luyện tập & lịch sử làm bài',
     location: 'cloud',
     locationLabel: 'Đồng bộ đám mây',
-    detail: 'Câu đã luyện, nháp, phiên luyện tập và kết quả thi thử đã chốt (3 môn)',
+    detail: 'Câu đã luyện, nháp, phiên luyện tập và kết quả thi thử đã chốt (4 môn)',
   },
   {
     category: 'Sổ tay ôn thi & kế hoạch học',
@@ -62,7 +62,7 @@ const SYNC_SCOPE_ROWS: ReadonlyArray<{
     category: 'Lịch thi & mục tiêu học hằng ngày',
     location: 'cloud',
     locationLabel: 'Đồng bộ đám mây',
-    detail: 'Ngày thi dự kiến và số phút mục tiêu mỗi ngày cho IT3190, IT3180, IT3120',
+    detail: 'Ngày thi dự kiến và số phút mục tiêu mỗi ngày cho IT3190, IT3180, IT3120, IT3100',
   },
   {
     category: 'Tiến độ đọc học liệu môn học chuẩn',
@@ -650,8 +650,9 @@ export function AccountSettingsSection() {
             <p className="es-acct-privacy-item__body">
               Chỉ phát sinh khi bạn chủ động đăng nhập Google: thông tin hồ sơ cơ bản (tên hiển
               thị, ảnh đại diện, địa chỉ email đã xác minh, mã định danh tài khoản nội bộ), mã
-              thiết bị ngẫu nhiên ẩn danh để tránh ghi đè xung đột, và tiến độ học tập 3 môn{' '}
-              <code>IT3190</code>, <code>IT3180</code>, <code>IT3120</code> (tiến độ câu hỏi, nháp
+              thiết bị ngẫu nhiên ẩn danh để tránh ghi đè xung đột, và tiến độ học tập 4 môn{' '}
+              <code>IT3190</code>, <code>IT3180</code>, <code>IT3120</code>, <code>IT3100</code>{' '}
+              (tiến độ câu hỏi, nháp
               bài làm, phiên luyện tập, lịch sử thi thử đã chốt, sổ tay lỗi sai, câu đánh dấu, ghi
               chú, tiến độ bài học, lịch lặp lại flashcard, kế hoạch ôn thi, tiến độ đọc học liệu
               chuẩn, báo lỗi câu hỏi, lịch thi dự kiến và mục tiêu phút học mỗi ngày).

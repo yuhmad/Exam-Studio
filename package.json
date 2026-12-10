@@ -10,6 +10,10 @@
   "scripts": {
     "dev": "vite",
     "build": "npm run typecheck && vite build",
+    "stage:materials:dry-run": "node scripts/stage-static-materials.mjs --out-dir dist --dry-run",
+    "stage:materials": "node scripts/stage-static-materials.mjs --out-dir dist --clean --execute --confirm-rights",
+    "check:dist:materials": "node scripts/check-dist-hygiene.mjs --dir dist --allow-approved-materials",
+    "build:with-materials": "VITE_ENABLE_LOCAL_MATERIALS=false VITE_MATERIALS_BASE_URL=/ npm run build && npm run stage:materials && npm run check:dist:materials",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.worker.json --noEmit",
     "typecheck:app": "tsc --noEmit",

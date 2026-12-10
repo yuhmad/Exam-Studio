@@ -1,0 +1,57 @@
+[2026-12-10] global-ux-auditor — RC2 Wave R0.2, R0.3 & Wave R3 Summary
+=========================================================================
+Workspace: <WORKTREE_ROOT> (branch feature/oop-expansion, HEAD f29ef86218d8cd5d86ed6aca0a2d87869e165897)
+Strict Read-Only Audit Compliance: ZERO edits to src/, shared/, worker/, public/; ZERO git commands that mutate repo.
+
+1. PO Screen Recording Review (R0.2):
+   - Status: VIDEO_FOUND
+   - Path: <LOCAL_SCREENCAPTURE_DIR>/<PO_SCREEN_RECORDING>.mp4)
+   - Extraction: Swift AVFoundation (AVAssetImageGenerator) -> 95 frames every 2.0s into .extracted/rc2-video-frames/ (gitignored); 73 distinct scene transitions compiled into 19 labeled 2x2 contact sheets and reviewed in full from 00:00 to 03:09.
+
+2. Live Playwright Audit & Baseline Drift Measurements (R0.3 & R3):
+   - Script: scripts/rc2-before-audit.mjs (single Chromium worker against local vite preview on 127.0.0.1:4183)
+   - Metrics output: .extracted/rc2-before-metrics.json (gitignored)
+   - Primary action button ("Kiểm tra đáp án" / "Đối chiếu barem") 20-transition drift:
+     * it3190 @ 1440x900: pos=static, dX=140.0px (colW 740/1020), dY=1064.6px, belowFold=1/20
+     * it3180 @ 1440x900: pos=static, dX=140.0px (colW 740/1020), dY=588.7px,  belowFold=5/20
+     * it3120 @ 1440x900: pos=static, dX=140.0px (colW 740/1020), dY=340.9px,  belowFold=0/20
+     * it3100 @ 1440x900: pos=static, dX=140.0px (colW 740/1020), dY=736.1px,  belowFold=20/20
+     * it3100 @ 1280x800: pos=static, dX=134.0px (colW 740/1008), dY=736.1px,  belowFold=20/20
+     * it3100 @ 1024x768: pos=static, dX=14.0px  (colW 740/768),  dY=736.1px,  belowFold=20/20
+     * it3100 @ 390x844:  pos=fixed,  dX=0.0px,                   dY=0.0px,    belowFold=0/20 (mobile contract rock-solid)
+   - Additional Playwright proofs:
+     * .es-pr-oop-quickbar: flexDirection="column", heightPx=378, chipCount=10, rowCount=10
+     * 960x800 breakpoint mismatch: sidebarVisible=true (208px), mobileNavVisible=false, actionsPosition="fixed", actionsLeft=0, actionsBottomGap=58, overlapsSidebar=true
+     * Short-answer double Enter repro: mistakeToastTitleCount=2, inputStillEnabled=true, shortcutBarText="A–B chọn đáp án..."
+     * Exam Results badge overflow (1440x900): +57px clipping inside .ex-score-dial
+     * Mock Setup badge overflow (390x844): +201px overflow
+     * Mock History table overflow (1440x900): +37px (985px vs 948px), clipping "Thi lại" -> "Thi"
+     * Stats tables (1440x900): +5px and +17px minor horizontal overflow
+     * Page-level overflowX across all 46 route-viewport checks: 0px; brokenImgCount: 0; pageErrors: 0; failedRequests (non-API): 0.
+
+3. Deliverables Created:
+   - docs/v1.3/rc2/UI-ISSUE-REGISTER.md (20 entries: 3 P0, 7 P1, 6 P2 actionable + 4 verified-clean/guardrail entries)
+   - docs/v1.3/rc2/GLOBAL-UI-UX-AUDIT.md
+   - docs/v1.3/rc2/screenshots/before/*.png (24 zero-PII RC1 BEFORE screenshots)
+   - scripts/rc2-before-audit.mjs
+   - logs/workers/global-ux-auditor.log
+
+Blockers: None.
+
+[2026-12-10 Policy Alignment Update (#54)]
+- Updated UX-001 proposed fix & architecture text in docs/v1.3/rc2/UI-ISSUE-REGISTER.md and docs/v1.3/rc2/GLOBAL-UI-UX-AUDIT.md strictly per Master Prompt Section 9.1:
+  * Desktop (>= 960px): Sticky TOP Action Bar immediately below practice/question info header and directly ABOVE the question stem/content (NO desktop bottom sticky action bar; NO check/grade button at bottom of question content; conditional banners below sticky top bar).
+  * Mobile (< 960px): Strictly preserve existing fixed bottom action bar verbatim (ΔX = 0.0px, ΔY = 0.0px).
+- All RC1 baseline measurements and video findings remain 100% untouched and factual.
+
+[2026-12-10 ESLint Fix (#60)]
+- Fixed scripts/rc2-before-audit.mjs: added `/* global window, document, getComputedStyle */` and removed 2 unused local variables (`serverLogs`, `toasts`).
+- Verified `npx eslint scripts/rc2-before-audit.mjs` -> EXIT 0 (0 errors, 0 warnings).
+
+[2026-12-10 RC2 Close-Out (#64)]
+- Updated docs/v1.3/rc2/UI-ISSUE-REGISTER.md with RC2 Close-Out Verification Index and per-issue Status + Verification evidence for all 20 entries (UX-001..UX-020):
+  * 16/16 actionable issues (3 P0, 7 P1, 6 P2) -> FIXED_AND_VERIFIED
+  * 3/3 contract guardrails (UX-017, UX-018, UX-020) -> VERIFIED_INTACT
+  * 1/1 cosmetic/content note (UX-019) -> CLOSED_NO_CHANGE
+- Evidence cited from #59, #63, docs/v1.3/rc2/ACTION-BAR-POSITION-TESTS.json (17/17 series, 310 transitions, ΔX=0.0px, ΔY=0.0px), screenshots/before/ (24) vs screenshots/after/ (26), and recordings/*.webm (2).
+- Zero edits to source code or RC1 baseline measurements.

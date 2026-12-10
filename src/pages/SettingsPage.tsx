@@ -18,6 +18,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
+import { createSubjectRecord, isSubjectId } from '@shared/subjects';
 import { useApp } from '@/app/AppContext';
 import { SUBJECT_IDS, routes } from '@/app/routes';
 import { ConfirmModal } from '@/components/ConfirmModal';
@@ -185,11 +186,7 @@ interface PdfUsageState {
 const EMPTY_PDF_USAGE: PdfUsageState = {
   totalCount: 0,
   totalBytes: 0,
-  bySubject: {
-    it3190: { count: 0, totalBytes: 0 },
-    it3180: { count: 0, totalBytes: 0 },
-    it3120: { count: 0, totalBytes: 0 },
-  },
+  bySubject: createSubjectRecord(() => ({ count: 0, totalBytes: 0 })),
 };
 
 export function SettingsPage() {
@@ -217,11 +214,9 @@ export function SettingsPage() {
   const inspectSeqRef = useRef(0);
 
   const [minuteDrafts, setMinuteDrafts] = useState<Partial<Record<SubjectId, string>>>({});
-  const [recordCounts, setRecordCounts] = useState<Record<SubjectId, number>>({
-    it3190: 0,
-    it3180: 0,
-    it3120: 0,
-  });
+  const [recordCounts, setRecordCounts] = useState<Record<SubjectId, number>>(() =>
+    createSubjectRecord(() => 0),
+  );
   const [pdfUsage, setPdfUsage] = useState<PdfUsageState>(EMPTY_PDF_USAGE);
   const [refreshingQuota, setRefreshingQuota] = useState(false);
 
@@ -273,31 +268,29 @@ export function SettingsPage() {
 
   const loadStorageCounts = useCallback(async (isCancelled: () => boolean) => {
     try {
-      const [c3190, c3180, c3120, pAll, p3190, p3180, p3120, reports] = await Promise.all([
-        countTotalLearningRecords('it3190'),
-        countTotalLearningRecords('it3180'),
-        countTotalLearningRecords('it3120'),
+      const [subjectCounts, pAll, subjectPdfUsages, reports] = await Promise.all([
+        Promise.all(SUBJECT_IDS.map((sid) => countTotalLearningRecords(sid))),
         getCustomPdfUsage(),
-        getCustomPdfUsage('it3190'),
-        getCustomPdfUsage('it3180'),
-        getCustomPdfUsage('it3120'),
+        Promise.all(SUBJECT_IDS.map((sid) => getCustomPdfUsage(sid))),
         db.issueReports.toArray(),
       ]);
       if (isCancelled()) return;
-      setRecordCounts({ it3190: c3190, it3180: c3180, it3120: c3120 });
+      const nextCounts = createSubjectRecord(() => 0);
+      const nextBySubject = createSubjectRecord(() => ({ count: 0, totalBytes: 0 }));
+      SUBJECT_IDS.forEach((sid, idx) => {
+        nextCounts[sid] = subjectCounts[idx] ?? 0;
+        nextBySubject[sid] = subjectPdfUsages[idx] ?? { count: 0, totalBytes: 0 };
+      });
+      setRecordCounts(nextCounts);
       setPdfUsage({
         totalCount: pAll.count,
         totalBytes: pAll.totalBytes,
-        bySubject: {
-          it3190: p3190,
-          it3180: p3180,
-          it3120: p3120,
-        },
+        bySubject: nextBySubject,
       });
       setIssueReports(reports.sort((a, b) => b.createdAt - a.createdAt));
     } catch {
       if (isCancelled()) return;
-      setRecordCounts({ it3190: 0, it3180: 0, it3120: 0 });
+      setRecordCounts(createSubjectRecord(() => 0));
       setPdfUsage(EMPTY_PDF_USAGE);
       setIssueReports([]);
     }
@@ -736,8 +729,7 @@ export function SettingsPage() {
     }
   };
 
-  const totalAllRecords =
-    recordCounts.it3190 + recordCounts.it3180 + recordCounts.it3120;
+  const totalAllRecords = SUBJECT_IDS.reduce((sum, id) => sum + recordCounts[id], 0);
   const hasAnyExamDate = SUBJECT_IDS.some((id) => examDates[id] !== null);
   const hasAnyData =
     totalAllRecords > 0 ||
@@ -755,11 +747,7 @@ export function SettingsPage() {
       ? issueReports
       : issueReports.filter((r) => r.subjectId === issueSubjectFilter);
 
-  const issueCountsBySubject: Record<SubjectId, number> = {
-    it3190: 0,
-    it3180: 0,
-    it3120: 0,
-  };
+  const issueCountsBySubject: Record<SubjectId, number> = createSubjectRecord(() => 0);
   for (const r of issueReports) {
     issueCountsBySubject[r.subjectId] += 1;
   }
@@ -1093,7 +1081,7 @@ export function SettingsPage() {
                 onChange={(event) => {
                   const val = event.target.value;
                   setExportScope(
-                    val === 'it3190' || val === 'it3180' || val === 'it3120' ? val : 'all',
+                    isSubjectId(val) ? val : 'all',
                   );
                 }}
               >

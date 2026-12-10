@@ -1,0 +1,54 @@
+# Worker Log: java-answer-verifier (Exam Studio v1.3.0 — IT3100 OOP Expansion)
+
+## Part 1: Supplementary Questions Verification (2026-12-09T19:14:45Z)
+- **Local Verification Environment:** `javac 25.0.1` / `java version "25.0.1" 2025-10-21 LTS` on `macOS-26.0.1-arm64-arm-64bit` (`arm64`). Explicitly documented as local verification environment (NOT official HUST exam JDK); cross-checked Java-version-sensitive items with `javac --release 17`.
+- **Files Created/Updated:**
+  - `scripts/it3100_verify_java.py` (sandboxed static safety checker + isolated temp dir `javac`/`java -Xmx128m` runner + specialized probes + generic verifier + report generator)
+  - `.extracted/it3100/staging/verified_supplementary_questions.json`
+  - `docs/v1.3/JAVA-VERIFICATION-RESULTS.json` (interim Part 1; will be unified after Part 2 HUST questions)
+  - `docs/v1.3/JAVA-VERIFICATION-REPORT.md` (interim Part 1; will be unified after Part 2 HUST questions)
+  - `docs/v1.3/ANSWER-CONFLICTS.md` (interim Part 1; will be unified after Part 2 HUST questions)
+- **Commands Executed & Results:**
+  - `/opt/anaconda3/bin/python3 scripts/it3100_verify_java.py --supplementary .extracted/it3100/staging/supplementary_questions.json --supplementary-out .extracted/it3100/staging/verified_supplementary_questions.json --write-reports` -> EXIT 0 (33s):
+    - Total questions: `224`
+    - Java-checked: `65` (`needsJavaVerification: true`, covering all 55 `codeBlocks[]` + 10 Java `written_code` model solutions)
+    - Promoted to `VERIFIED` (`verificationMethod: "javac_execution"`, `scriptVerified: true`): `63`
+    - Confirmed `CONFLICTING` (never silently overwritten, `correctOptionIds: []`, `competingAnswers >= 2` with exact `javac 25.0.1` evidence): `2` (`it3100-q-ext-tdtu-009` SuperHotel, `it3100-q-ext-tdtu-014` `9 * 1000000000` int overflow)
+    - Unresolved: `0`
+    - Status distribution after Part 1: `VERIFIED: 157` (up from 94), `PROVISIONAL: 63` (down from 126), `CONFLICTING: 4` (2 Java-verified + 2 non-Java conceptual)
+  - Java-version-sensitive items flagged (3):
+    - `it3100-q-ext-uet-048`: **JEP 513 (Flexible Constructor Bodies in JDK 25)** — isolated `id = sid; super(n);` fails `javac --release 17` (`call to super must be first statement in constructor`, matching HUST/UET Java 8–21 exam rules) but compiles on JDK 25! Model solution compiles & runs cleanly on BOTH `--release 17` and JDK 25.
+    - `it3100-q-ex16-010`: `super(); this(10);` fails on both JDK 25 (`redundant explicit constructor invocation`) and `--release 17` (`call to this must be first statement`).
+    - `it3100-q-ext-uet-027`: inherited `public static void main(String[] args)` verified on both JDK 25 and `--release 17` (noted JEP 512 instance main difference in JDK 25).
+- **Status:** Part 1 complete; awaiting `.extracted/it3100/staging/hust_questions.json` from `@coordinator` / `hust-exam-engineer` for Part 2 and final unified reports.
+- **Zod Schema Verification:** `QuestionSchema.safeParse` on `.extracted/it3100/staging/verified_supplementary_questions.json` -> `PASS: total=224, errors=0` (EXIT 0).
+
+## Part 2: HUST Questions & Unified Phase O3 Verification (2026-12-09T19:30:49Z)
+- **Commands Executed & Fresh Evidence (all EXIT 0):**
+  - `/opt/anaconda3/bin/python3 scripts/it3100_verify_java.py --supplementary .extracted/it3100/staging/supplementary_questions.json --supplementary-out .extracted/it3100/staging/verified_supplementary_questions.json --hust .extracted/it3100/staging/hust_questions.json --hust-out .extracted/it3100/staging/verified_hust_questions.json --write-reports` (duration: 2m0s, EXIT 0):
+    - **Supplementary (`224` total):** `checked=65`, `verified_by_javac=63`, `java_conflicts=2`, `unresolved=0` -> `VERIFIED: 157`, `PROVISIONAL: 63`, `CONFLICTING: 4` (2 Java + 2 non-Java).
+    - **HUST (`261` total):** `checked=145`, `verified_by_javac=140`, `java_conflicts=5`, `unresolved=0` -> `VERIFIED: 256`, `CONFLICTING: 5`, `PROVISIONAL: 0`.
+    - **Unified Combined (`485` total):** `checked=210`, `verified_by_javac=203` (`verificationMethod: "javac_execution"`, `scriptVerified: true`), `java_conflicts=7`, `unresolved=0` -> `VERIFIED: 413`, `PROVISIONAL: 63`, `CONFLICTING: 9` (7 Java-proven + 2 non-Java conceptual).
+  - **5 HUST Java Conflicts Confirmed (`CONFLICTING`, `correctOptionIds: []`, `competingAnswers >= 2`, excluded from auto-grade):**
+    1. `it3100-q-hk251d2-001` (`m042` Q1): prints `122` identically on JDK 25 & `--release 17`, missing from options A–E; `m042` key left blank `__` & opt-f inaccurately claims version-dependence.
+    2. `it3100-q-hk251d2-016` (`m042` Q16): split `FileCorrupException.java` + `FileManager.java` compiles cleanly without `throws NullPointerException` (only opt-d is false), contradicting `m042` self-contradictory key `A | D`.
+    3. `it3100-q-hk251d2-025` (`m042` Q25): `OToKhach` HAS-A `DongCo` (not inheritance -> opt-d is false) + verbatim code fails javac (`soLuongMax {}` & unimplemented abstract methods), contradicting `m042` key `E`.
+    4. `it3100-q-hk251d6-029` (`m043` Q29): verbatim `(a == b) + (c == d)` fails javac (`boolean + boolean`) on JDK 25 & `--release 17`; only patched `(a == b) + "" + (c == d)` prints `falsetrue` (`m043` key `A`).
+    5. `it3100-q-ck242-013` (`m030` Câu 13): verbatim `Employee.java` emits ONLY 1 javac error on Line 5 (both JDK 25 & `--release 17`, matching `m030` highlight `opt-b`), while removing Line 5 surfaces Line 2 uninitialized error (`opt-c`).
+  - **Also verified `it3100-q-hk251d2-023`** in both JVM modes: default `java Main` (no `-ea`, explicitly stated in stem) exits `0` -> `VERIFIED` (`opt-a`); `java -ea Main` throws `AssertionError` at Line Y (`area=100`, documented in notes & report).
+  - **Java-Version-Sensitive Items Flagged (`--release 17` vs JDK 25.0.1, total 5):**
+    - `it3100-q-ext-uet-048` (**JEP 513**: `id = sid; super(n);` fails `--release 17`, compiles on JDK 25; model solution clean on both).
+    - `it3100-q-dm202-033` (**JEP 441**: `switch (Long x)` fails `--release 17`, compiles on JDK 25; verified B,C,D,E against `--release 17`).
+    - `it3100-q-ex16-010` & `it3100-q-ot35-047` (JEP 513 diagnostic wording change on `super(); this(10);`, both fail on JDK 25 & `--release 17`).
+    - `it3100-q-ext-uet-027` (inherited `public static void main` verified on both; noted JEP 512 instance main in JDK 25).
+  - **Live Zod `QuestionSchema.safeParse` Verification (EXIT 0):**
+    - `verified_supplementary_questions.json`: `total=224, errors=0`
+    - `verified_hust_questions.json`: `total=261, errors=0`
+- **Deliverables Complete:**
+  - `scripts/it3100_verify_java.py`
+  - `.extracted/it3100/staging/verified_supplementary_questions.json`
+  - `.extracted/it3100/staging/verified_hust_questions.json`
+  - `docs/v1.3/JAVA-VERIFICATION-RESULTS.json`
+  - `docs/v1.3/JAVA-VERIFICATION-REPORT.md`
+  - `docs/v1.3/ANSWER-CONFLICTS.md`
+  - `logs/workers/java-answer-verifier.log`

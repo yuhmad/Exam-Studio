@@ -30,7 +30,8 @@ const PUBLIC_DIR = path.join(WORKSPACE, 'public');
 const PACKS_DIR = path.join(PUBLIC_DIR, 'packs');
 const FIGURES_DIR = path.join(PUBLIC_DIR, 'figures');
 
-const ALL_SUBJECTS = ['it3190', 'it3180', 'it3120'];
+const ALL_SUBJECTS = ['it3190', 'it3180', 'it3120', 'it3100'];
+const BASELINE_SUBJECTS = ['it3190', 'it3180', 'it3120'];
 const REQUIRED_SHARDS = [
   'manifest',
   'chapters',
@@ -245,6 +246,18 @@ function normText(s) {
     .normalize('NFD')
     .replace(/\p{Mn}/gu, '')
     .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+/**
+ * Normalize option text for duplicate detection while preserving case,
+ * operators, and punctuation that carry semantic meaning in code/math options
+ * (e.g. `C` vs `C++` vs `C#`, `-1` vs `1`, `if` vs `IF`, `int...` vs `int`).
+ */
+function normOptionText(s) {
+  return String(s || '')
+    .normalize('NFC')
+    .replace(/\s+/g, ' ')
     .trim();
 }
 
@@ -573,7 +586,7 @@ function auditPack(subjectId, pack, collector, options) {
         optIds.add(o.id);
         optTextById.set(o.id, String(o.text || ''));
         auditString(o.text, `${loc}.options[${i}].text`);
-        const nt = normText(o.text);
+        const nt = normOptionText(o.text);
         if (nt.length > 0 && !o.figureId) {
           if (seenOptNorm.has(nt)) {
             collector.add('ERROR', 'DUPLICATE_OPTION_TEXT', loc, `Options ${seenOptNorm.get(nt)} and ${o.id} have identical text "${o.text.slice(0, 60)}".`);
@@ -584,6 +597,10 @@ function auditPack(subjectId, pack, collector, options) {
       }
 
       // (e) Answer-key integrity
+      const isChoiceType =
+        q.questionType === 'single_choice' ||
+        q.questionType === 'multiple_choice' ||
+        q.questionType === 'true_false';
       const cids = Array.isArray(q.correctOptionIds) ? q.correctOptionIds : [];
       for (const cid of cids) {
         if (!optIds.has(cid)) {
@@ -591,13 +608,30 @@ function auditPack(subjectId, pack, collector, options) {
         }
       }
       const vs = q.verificationStatus;
+      if (q.questionType === 'written_code') {
+        if (!q.writtenConfig || !String(q.writtenConfig.modelSolution || '').trim()) {
+          collector.add('ERROR', 'WRITTEN_MISSING_MODEL_SOLUTION', loc, 'written_code question is missing writtenConfig.modelSolution.');
+        }
+        if (!Array.isArray(q.writtenConfig?.rubric) || q.writtenConfig.rubric.length < 1) {
+          collector.add('ERROR', 'WRITTEN_MISSING_RUBRIC', loc, 'written_code question must have >= 1 rubric item.');
+        }
+      } else if (q.questionType === 'short_answer') {
+        const accepted = Array.isArray(q.shortAnswerConfig?.acceptedAnswers)
+          ? q.shortAnswerConfig.acceptedAnswers
+          : [];
+        if (vs === 'VERIFIED' && accepted.length === 0) {
+          collector.add('ERROR', 'VERIFIED_EMPTY_KEY', loc, 'VERIFIED short_answer question has empty acceptedAnswers.');
+        }
+      }
       if (vs === 'VERIFIED') {
-        if (cids.length === 0) {
-          collector.add('ERROR', 'VERIFIED_EMPTY_KEY', loc, 'VERIFIED question has empty correctOptionIds.');
-        } else if ((q.questionType === 'single_choice' || q.questionType === 'true_false') && cids.length !== 1) {
-          collector.add('ERROR', 'SINGLE_CHOICE_MULTI_KEY', loc, `VERIFIED ${q.questionType} has ${cids.length} correctOptionIds.`);
-        } else if (q.questionType === 'multiple_choice' && cids.length < 2) {
-          collector.add('WARN', 'MULTI_CHOICE_SINGLE_KEY', loc, 'VERIFIED multiple_choice has only 1 correctOptionId; verify whether it should be single_choice.');
+        if (isChoiceType) {
+          if (cids.length === 0) {
+            collector.add('ERROR', 'VERIFIED_EMPTY_KEY', loc, 'VERIFIED question has empty correctOptionIds.');
+          } else if ((q.questionType === 'single_choice' || q.questionType === 'true_false') && cids.length !== 1) {
+            collector.add('ERROR', 'SINGLE_CHOICE_MULTI_KEY', loc, `VERIFIED ${q.questionType} has ${cids.length} correctOptionIds.`);
+          } else if (q.questionType === 'multiple_choice' && cids.length < 2) {
+            collector.add('WARN', 'MULTI_CHOICE_SINGLE_KEY', loc, 'VERIFIED multiple_choice has only 1 correctOptionId; verify whether it should be single_choice.');
+          }
         }
         const basis = q.answerProvenance?.basis;
         if (basis === 'NO_KEY_AVAILABLE' || basis === 'CONFLICTING_SOURCES') {
@@ -876,7 +910,9 @@ function auditPack(subjectId, pack, collector, options) {
 
 function parseArgs(argv) {
   const opts = {
-    subjects: [...ALL_SUBJECTS],
+    subjects: ALL_SUBJECTS.filter(
+      (sid) => BASELINE_SUBJECTS.includes(sid) || fs.existsSync(path.join(PACKS_DIR, sid)),
+    ),
     allowPartial: false,
     json: false,
     smokeFixture: false,
@@ -904,7 +940,7 @@ function parseArgs(argv) {
       opts.maxExamples = Math.max(1, Number(argv[i + 1]) || 15);
       i += 1;
     } else if (a === '--help' || a === '-h') {
-      console.log('Usage: node scripts/audit_content_quality.mjs [--subject it3190|it3180|it3120] [--allow-partial] [--json] [--smoke-fixture] [--fail-on-warn] [--max-examples N]');
+      console.log('Usage: node scripts/audit_content_quality.mjs [--subject it3190|it3180|it3120|it3100] [--allow-partial] [--json] [--smoke-fixture] [--fail-on-warn] [--max-examples N]');
       process.exit(0);
     } else {
       throw new Error(`Unknown argument: ${a}`);

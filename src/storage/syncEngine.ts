@@ -1,4 +1,5 @@
 import {
+  CURRENT_SYNC_CAPABILITY_LEVEL,
   ENTITY_TYPE_TO_DEXIE_TABLE,
   MAX_CLOCK_DRIFT_FUTURE_MS,
   MAX_PULL_PAGE_LIMIT,
@@ -901,11 +902,21 @@ export class CloudSyncEngine {
     const ignoreBackoff = isImmediateSyncReason(reason);
 
     try {
-      const bootstrapDoneRow = await this.database._syncMeta.get(SYNC_META_KEYS.BOOTSTRAP_COMPLETED);
-      if (bootstrapDoneRow?.value !== true) {
+      const [bootstrapDoneRow, capLevelRow] = await Promise.all([
+        this.database._syncMeta.get(SYNC_META_KEYS.BOOTSTRAP_COMPLETED),
+        this.database._syncMeta.get(SYNC_META_KEYS.SYNCED_CAPABILITY_LEVEL),
+      ]);
+      const syncedCapLevel =
+        typeof capLevelRow?.value === 'number' && Number.isFinite(capLevelRow.value)
+          ? capLevelRow.value
+          : 1;
+      const needsCapabilityCatchUp =
+        bootstrapDoneRow?.value === true && syncedCapLevel < CURRENT_SYNC_CAPABILITY_LEVEL;
+      if (bootstrapDoneRow?.value !== true || needsCapabilityCatchUp) {
         await this.runBootstrap({
           includeTombstones: false,
           forcedReconcile: false,
+          isCapabilityCatchUp: needsCapabilityCatchUp,
           signal,
           tracker,
         });
@@ -1098,10 +1109,11 @@ export class CloudSyncEngine {
   private async runBootstrap(params: {
     includeTombstones: boolean;
     forcedReconcile: boolean;
+    isCapabilityCatchUp?: boolean;
     signal?: AbortSignal;
     tracker: ApplyTracker;
   }): Promise<void> {
-    const { includeTombstones, forcedReconcile, signal, tracker } = params;
+    const { includeTombstones, forcedReconcile, isCapabilityCatchUp = false, signal, tracker } = params;
     let cursor: string | undefined;
     let snapshotRev: number | undefined;
 
@@ -1177,6 +1189,7 @@ export class CloudSyncEngine {
           seenServerKeys.add(makeSyncEntityId(rec.entityType, rec.entityKey));
           await this.applyRemoteRecordInsideTx(rec, offsetMs, {
             fromPushConflict: false,
+            isCapabilityCatchUp,
             tracker,
           });
         }
@@ -1256,6 +1269,11 @@ export class CloudSyncEngine {
       const now = Date.now();
       await this.database._syncMeta.bulkPut([
         { key: SYNC_META_KEYS.BOOTSTRAP_COMPLETED, value: true, updatedAt: now },
+        {
+          key: SYNC_META_KEYS.SYNCED_CAPABILITY_LEVEL,
+          value: CURRENT_SYNC_CAPABILITY_LEVEL,
+          updatedAt: now,
+        },
         { key: SYNC_META_KEYS.LAST_PULL_REV, value: nextPullRev, updatedAt: now },
         { key: SYNC_META_KEYS.MIN_VALID_REV, value: finalMinValidRev, updatedAt: now },
       ]);
@@ -1542,6 +1560,7 @@ export class CloudSyncEngine {
     serverClockOffsetMs: number,
     opts: {
       fromPushConflict: boolean;
+      isCapabilityCatchUp?: boolean;
       sentOutbox?: SyncOutboxEntry;
       tracker: ApplyTracker;
     },
@@ -1584,6 +1603,7 @@ export class CloudSyncEngine {
 
     if (
       !opts.fromPushConflict &&
+      !opts.isCapabilityCatchUp &&
       !localOutbox &&
       localMeta &&
       serverRev <= localMeta.serverRev

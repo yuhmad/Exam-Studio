@@ -667,6 +667,10 @@
   background-color: var(--subject-it3120-dot);
 }
 
+.es-acct-subject-chip__dot--it3100 {
+  background-color: var(--subject-it3100-dot);
+}
+
 .es-acct-count-card {
   display: flex;
   flex-direction: column;

@@ -30,6 +30,7 @@ import { useSubjectPack } from '@/app/useSubjectPack';
 import {
   buildCustomMockExam,
   buildMockExamFromOriginal,
+  buildSimulatedMockExam,
   compareExamAttempts,
   createExamAttemptRecord,
   dedupeCanonicalQuestions,
@@ -48,8 +49,10 @@ import {
   type SubjectPack,
 } from '@/core/types';
 import {
+  compareSemestersDesc,
   formatDateVi,
   formatDurationSeconds,
+  formatSemesterLabel,
   matchesVietnameseSearch,
 } from '@/core/utils';
 import {
@@ -105,7 +108,7 @@ const DIFFICULTY_OPTIONS: ReadonlyArray<{ readonly value: Difficulty; readonly l
   { value: 'UNCLASSIFIED', label: 'Chưa phân loại' },
 ];
 
-type SetupMode = 'original_exam' | 'custom';
+type SetupMode = 'simulated' | 'original_exam' | 'custom';
 type HistoryFilter = 'all' | 'original_exam' | 'custom';
 
 function formatDateTimeVi(tsMs: number): string {
@@ -117,11 +120,7 @@ function formatDateTimeVi(tsMs: number): string {
 }
 
 function formatSemesterShort(semester: string): string {
-  const trimmed = semester.trim();
-  if (/^\d{5}$/.test(trimmed)) {
-    return `HK ${trimmed.slice(0, 4)}.${trimmed.slice(4)}`;
-  }
-  return trimmed;
+  return formatSemesterLabel(semester);
 }
 
 function formatSimulatedTen(snapshot: ExamScoreSnapshot): string {
@@ -172,8 +171,25 @@ export function MockExamPage({
   const [discardTarget, setDiscardTarget] = useState<ExamAttemptRecord | null>(null);
   const [starting, setStarting] = useState(false);
 
+  const simulatedProfile = subjectId ? SUBJECT_REGISTRY[subjectId].mockExamProfile : undefined;
+
   // Setup mode state
-  const [setupMode, setSetupMode] = useState<SetupMode>('original_exam');
+  const [setupMode, setSetupMode] = useState<SetupMode>(() =>
+    queryExamId ? 'original_exam' : simulatedProfile ? 'simulated' : 'original_exam',
+  );
+
+  // Mode S: Simulated Blueprint Profile (IT3100 OOP: 40–45 MCQ + 1–2 written / 60–70 min)
+  const [simMcqCount, setSimMcqCount] = useState<number>(
+    simulatedProfile?.defaultMcqCount ?? 45,
+  );
+  const [simWrittenCount, setSimWrittenCount] = useState<number>(
+    simulatedProfile?.defaultWrittenCount ?? 2,
+  );
+  const [simDurationMinutes, setSimDurationMinutes] = useState<number>(
+    simulatedProfile?.defaultDurationMinutes ?? 70,
+  );
+  const [simShuffleOptions, setSimShuffleOptions] = useState(true);
+  const [simAutoSubmit, setSimAutoSubmit] = useState(true);
 
   // Mode A: Original Exam config
   const [selectedExamId, setSelectedExamId] = useState<string>(queryExamId ?? '');
@@ -221,10 +237,22 @@ export function MockExamPage({
     setCompareOpen(false);
     setCompareIdA('');
     setCompareIdB('');
+    const profile = subjectId ? SUBJECT_REGISTRY[subjectId].mockExamProfile : undefined;
+    if (profile) {
+      setSimMcqCount(profile.defaultMcqCount);
+      setSimWrittenCount(profile.defaultWrittenCount);
+      setSimDurationMinutes(profile.defaultDurationMinutes);
+      setSimShuffleOptions(true);
+      setSimAutoSubmit(true);
+    }
     if (queryExamId) {
       setSetupMode('original_exam');
       setSelectedExamId(queryExamId);
+    } else if (profile) {
+      setSetupMode('simulated');
+      setSelectedExamId('');
     } else {
+      setSetupMode('original_exam');
       setSelectedExamId('');
     }
   }, [subjectId, queryExamId]);
@@ -235,7 +263,10 @@ export function MockExamPage({
     return pack.exams
       .filter((e) => e.subjectId === subjectId && e.actualQuestionCount > 0)
       .slice()
-      .sort((a, b) => b.semester.localeCompare(a.semester, 'vi') || a.title.localeCompare(b.title, 'vi'));
+      .sort(
+        (a, b) =>
+          compareSemestersDesc(a.semester, b.semester) || a.title.localeCompare(b.title, 'vi'),
+      );
   }, [pack, subjectId]);
 
   useEffect(() => {
@@ -549,8 +580,73 @@ export function MockExamPage({
     }
   };
 
+  const simulatedPreview = useMemo<BuiltMockExam | null>(() => {
+    if (!pack || !subjectId || !simulatedProfile) return null;
+    return buildSimulatedMockExam(pack.questions, {
+      subjectId,
+      mcqCount: simMcqCount,
+      writtenCount: simWrittenCount,
+      durationMinutes: simDurationMinutes,
+      includeProvisional: false,
+      shuffleOptions: simShuffleOptions,
+      seed: 1337,
+    });
+  }, [
+    pack,
+    subjectId,
+    simulatedProfile,
+    simMcqCount,
+    simWrittenCount,
+    simDurationMinutes,
+    simShuffleOptions,
+  ]);
+
+  const handleStartSimulatedMock = async () => {
+    if (!pack || !subjectId || !simulatedProfile) return;
+    const seed = createAttemptSeed();
+    const built = buildSimulatedMockExam(pack.questions, {
+      subjectId,
+      mcqCount: simMcqCount,
+      writtenCount: simWrittenCount,
+      durationMinutes: simDurationMinutes,
+      includeProvisional: false,
+      shuffleOptions: simShuffleOptions,
+      seed,
+    });
+    if (built.actualCount === 0) {
+      pushToast({
+        tone: 'warning',
+        title: 'Chưa đủ câu hỏi đã xác minh',
+        description:
+          'Ngân hàng câu hỏi đã xác minh hiện chưa đủ để tạo đề mô phỏng. Hệ thống không tự động bù bằng câu chưa xác minh.',
+      });
+      return;
+    }
+    await launchAttempt(built, {
+      autoSubmitOnTimeout: simAutoSubmit,
+      shuffleQuestions: true,
+      shuffleOptions: simShuffleOptions,
+    });
+  };
+
   const handleStartOriginalMock = async () => {
-    if (!pack || !selectedExam) return;
+    if (!pack || !selectedExam || !subjectId) return;
+    // UX-016: clean up any untouched (0-answered) duplicate in-progress attempt for the same exam
+    const untouchedDupes = inProgressAttempts.filter((att) => {
+      if (att.mode !== 'original_exam' || att.examId !== selectedExam.id) return false;
+      const hasChoice = Object.values(att.answers).some((arr) => arr.length > 0);
+      const hasText = Object.values(att.textAnswers ?? {}).some((t) => t.trim().length > 0);
+      return !hasChoice && !hasText;
+    });
+    for (const stale of untouchedDupes) {
+      try {
+        await db.examAttempts.delete(stale.attemptId);
+        removeAttemptClientOptions(stale.attemptId);
+      } catch {
+        // Non-fatal cleanup
+      }
+    }
+
     const seed = createAttemptSeed();
     const built = buildMockExamFromOriginal(selectedExam, pack.questions, {
       shuffleQuestions: origShuffleQuestions,
@@ -936,7 +1032,11 @@ export function MockExamPage({
       {/* Compact inline resume strip — rendered only when an active timed attempt exists */}
       {inProgressAttempts.map((att) => {
         const cd = getExamCountdownState(att.deadlineAt, nowMs);
-        const answeredCount = Object.values(att.answers).filter((v) => v.length > 0).length;
+        const answeredCount = att.questionOrder.filter((qid) => {
+          const sel = att.answers[qid];
+          const txt = att.textAnswers?.[qid];
+          return (sel && sel.length > 0) || (txt !== undefined && txt.trim().length > 0);
+        }).length;
         const timerClass = cd.shouldAutoSubmit
           ? 'ex-timer ex-timer--compact ex-timer--expired'
           : cd.isUrgent1m
@@ -999,6 +1099,18 @@ export function MockExamPage({
       {/* Mode Switcher Tabs */}
       <div className="ex-tabs-row">
         <div className="ex-tabs" role="tablist" aria-label="Chế độ tạo đề thi thử">
+          {simulatedProfile && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={setupMode === 'simulated'}
+              className={`ex-tab${setupMode === 'simulated' ? ' ex-tab--active' : ''}`}
+              onClick={() => setSetupMode('simulated')}
+            >
+              <Sparkles size={15} aria-hidden="true" />
+              Đề thi thử mô phỏng {subjectMeta.courseCode}
+            </button>
+          )}
           <button
             type="button"
             role="tab"
@@ -1022,8 +1134,209 @@ export function MockExamPage({
         </div>
       </div>
 
-      {/* MODE A: ORIGINAL EXAM */}
-      {setupMode === 'original_exam' ? (
+      {/* MODE S: SIMULATED PROFILE (IT3100 OOP) */}
+      {setupMode === 'simulated' && simulatedProfile ? (
+        <div className="ex-config-grid" role="tabpanel">
+          <div className="ex-config-section">
+            <div className="ex-card">
+              <div className="ex-nav-header" style={{ flexWrap: 'wrap', gap: '0.5rem' }}>
+                <h2>Cấu hình đề thi thử mô phỏng {subjectMeta.courseCode}</h2>
+                <span className="ex-badge ex-badge--warning ex-badge--wrap">
+                  Cấu hình mô phỏng theo thông báo giảng viên — không phải quy định điểm chính thức
+                </span>
+              </div>
+
+              <div className="ex-banner ex-banner--info" role="note">
+                <ShieldCheck size={17} className="ex-banner__icon" aria-hidden="true" />
+                <div className="ex-banner__body">
+                  <span>{simulatedProfile.disclaimerVi}</span>
+                </div>
+              </div>
+
+              <div className="ex-sim-controls">
+                <div className="ex-field">
+                  <label className="ex-field__label" htmlFor="sim-mcq-count">
+                    Phần I — Số câu trắc nghiệm / trả lời ngắn ({simulatedProfile.mcqRange.min}–
+                    {simulatedProfile.mcqRange.max} câu)
+                  </label>
+                  <select
+                    id="sim-mcq-count"
+                    className="ex-select"
+                    value={simMcqCount}
+                    onChange={(e) => setSimMcqCount(Number(e.target.value))}
+                  >
+                    {Array.from(
+                      {
+                        length: simulatedProfile.mcqRange.max - simulatedProfile.mcqRange.min + 1,
+                      },
+                      (_, i) => simulatedProfile.mcqRange.min + i,
+                    ).map((n) => (
+                      <option key={n} value={n}>
+                        {n} câu{n === simulatedProfile.defaultMcqCount ? ' (Mặc định)' : ''}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="ex-field">
+                  <label className="ex-field__label" htmlFor="sim-written-count">
+                    Phần II — Số câu tự luận / viết mã ({simulatedProfile.writtenRange.min}–
+                    {simulatedProfile.writtenRange.max} câu · Tự chấm barem)
+                  </label>
+                  <select
+                    id="sim-written-count"
+                    className="ex-select"
+                    value={simWrittenCount}
+                    onChange={(e) => setSimWrittenCount(Number(e.target.value))}
+                  >
+                    {Array.from(
+                      {
+                        length:
+                          simulatedProfile.writtenRange.max -
+                          simulatedProfile.writtenRange.min +
+                          1,
+                      },
+                      (_, i) => simulatedProfile.writtenRange.min + i,
+                    ).map((n) => (
+                      <option key={n} value={n}>
+                        {n} câu tự luận{n === simulatedProfile.defaultWrittenCount ? ' (Mặc định)' : ''}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="ex-field">
+                  <label className="ex-field__label" htmlFor="sim-duration">
+                    Thời lượng làm bài ({simulatedProfile.durationRange.min}–
+                    {simulatedProfile.durationRange.max} phút)
+                  </label>
+                  <select
+                    id="sim-duration"
+                    className="ex-select"
+                    value={simDurationMinutes}
+                    onChange={(e) => setSimDurationMinutes(Number(e.target.value))}
+                  >
+                    {Array.from(
+                      {
+                        length:
+                          Math.floor(
+                            (simulatedProfile.durationRange.max -
+                              simulatedProfile.durationRange.min) /
+                              5,
+                          ) + 1,
+                      },
+                      (_, i) => simulatedProfile.durationRange.min + i * 5,
+                    ).map((m) => (
+                      <option key={m} value={m}>
+                        {m} phút{m === simulatedProfile.defaultDurationMinutes ? ' (Mặc định)' : ''}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <label className="ex-toggle-row">
+                <input
+                  type="checkbox"
+                  checked={simShuffleOptions}
+                  onChange={(e) => setSimShuffleOptions(e.target.checked)}
+                />
+                <span className="ex-toggle-row__text">
+                  <span className="ex-toggle-row__title">Xáo trộn thứ tự phương án trắc nghiệm</span>
+                  <span className="ex-toggle-row__desc">
+                    Giữ nguyên thứ tự các câu có phương án phụ thuộc vị trí (ví dụ: “Tất cả đều đúng”).
+                  </span>
+                </span>
+              </label>
+
+              <label className="ex-toggle-row">
+                <input
+                  type="checkbox"
+                  checked={simAutoSubmit}
+                  onChange={(e) => setSimAutoSubmit(e.target.checked)}
+                />
+                <span className="ex-toggle-row__text">
+                  <span className="ex-toggle-row__title">Tự động nộp bài khi hết giờ</span>
+                  <span className="ex-toggle-row__desc">
+                    Tự động chốt bài làm và mở lời giải + barem tự luận khi đồng hồ chạm 00:00.
+                  </span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <aside className="ex-config-summary" aria-label="Tóm tắt đề thi thử mô phỏng">
+            <h3>Tóm tắt đề mô phỏng</h3>
+            <div className="ex-config-rows">
+              <div className="ex-config-row">
+                <span className="ex-config-row__k">Phần I — Khách quan (chỉ Đã xác minh)</span>
+                <span className="ex-config-row__v" style={{ color: 'var(--success-fg)' }}>
+                  {simulatedPreview?.mcqQuestionIds?.length ?? 0}/{simMcqCount} câu
+                </span>
+              </div>
+              <div className="ex-config-row">
+                <span className="ex-config-row__k">Phần II — Tự luận / Viết mã (Tự chấm)</span>
+                <span className="ex-config-row__v">
+                  {simulatedPreview?.writtenQuestionIds?.length ?? 0}/{simWrittenCount} câu
+                </span>
+              </div>
+              <div className="ex-config-row">
+                <span className="ex-config-row__k">Tổng câu trong đề</span>
+                <span className="ex-config-row__v">
+                  {simulatedPreview?.actualCount ?? 0} câu
+                </span>
+              </div>
+              <div className="ex-config-row">
+                <span className="ex-config-row__k">Thời lượng</span>
+                <span className="ex-config-row__v">{simDurationMinutes} phút</span>
+              </div>
+              <div className="ex-config-row">
+                <span className="ex-config-row__k">Chế độ phòng thi</span>
+                <span className="ex-config-row__v">Đóng sách (ẩn gợi ý &amp; đáp án)</span>
+              </div>
+            </div>
+
+            {simulatedPreview && simulatedPreview.shortfallCount > 0 ? (
+              <div className="ex-summary-notice ex-summary-notice--warning" role="status">
+                <AlertTriangle size={15} className="ex-summary-notice__icon" aria-hidden="true" />
+                <span>
+                  Thiếu câu đã xác minh:{' '}
+                  {(simulatedPreview.mcqShortfallCount ?? 0) > 0
+                    ? `thiếu ${simulatedPreview.mcqShortfallCount} câu khách quan`
+                    : ''}
+                  {(simulatedPreview.mcqShortfallCount ?? 0) > 0 &&
+                  (simulatedPreview.writtenShortfallCount ?? 0) > 0
+                    ? ' và '
+                    : ''}
+                  {(simulatedPreview.writtenShortfallCount ?? 0) > 0
+                    ? `thiếu ${simulatedPreview.writtenShortfallCount} câu tự luận`
+                    : ''}
+                  . Hệ thống <strong>không tự động bù</strong> bằng câu chưa xác minh hoặc mâu thuẫn.
+                </span>
+              </div>
+            ) : null}
+
+            <button
+              type="button"
+              className="ex-btn ex-btn--primary ex-btn--lg"
+              disabled={starting || !simulatedPreview || simulatedPreview.actualCount === 0}
+              onClick={() => void handleStartSimulatedMock()}
+            >
+              <Play size={17} aria-hidden="true" />
+              {starting
+                ? 'Đang tạo đề…'
+                : simulatedPreview && simulatedPreview.actualCount > 0
+                  ? `Bắt đầu thi (${simulatedPreview.mcqQuestionIds?.length ?? 0} TN${
+                      (simulatedPreview.writtenQuestionIds?.length ?? 0) > 0
+                        ? ` + ${simulatedPreview.writtenQuestionIds?.length} TL`
+                        : ''
+                    })`
+                  : 'Chưa đủ câu đã xác minh'}
+            </button>
+          </aside>
+        </div>
+      ) : /* MODE A: ORIGINAL EXAM */
+      setupMode === 'original_exam' ? (
         availableExams.length === 0 ? (
           <EmptyState
             icon={<FileText size={28} />}
@@ -1226,8 +1539,15 @@ export function MockExamPage({
                   <div className="ex-config-rows">
                     <div className="ex-config-row">
                       <span className="ex-config-row__k">Đề đã chọn</span>
-                      <span className="ex-config-row__v" style={{ fontFamily: 'var(--font-sans)' }}>
-                        {formatSemesterShort(selectedExam.semester)}
+                      <span
+                        className="ex-config-row__v"
+                        style={{
+                          fontFamily: 'var(--font-sans)',
+                          textAlign: 'right',
+                          maxWidth: '65%',
+                        }}
+                      >
+                        {cleanExamTitle(selectedExam.title, subjectId)}
                       </span>
                     </div>
                     <div className="ex-config-row">
@@ -1911,10 +2231,10 @@ export function MockExamPage({
                 <thead>
                   <tr>
                     <th>Thời gian</th>
-                    <th>Đề / Chế độ</th>
+                    <th className="ex-history-title-col">Đề / Chế độ</th>
                     <th>{VERIFICATION_LABELS.VERIFIED}</th>
-                    <th>Thang 10 (mô phỏng)</th>
-                    <th>So với lần trước</th>
+                    <th>Thang 10</th>
+                    <th>So lần trước</th>
                     <th>Thời lượng</th>
                     <th>Thao tác</th>
                   </tr>
@@ -1986,8 +2306,9 @@ export function MockExamPage({
                                 mode: 'review',
                               })}
                               className="ex-btn ex-btn--sm ex-btn--primary"
+                              aria-label="Xem lại bài"
                             >
-                              Xem lại bài
+                              Xem lại
                               <ArrowRight size={13} aria-hidden="true" />
                             </Link>
                             <button

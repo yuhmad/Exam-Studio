@@ -29,7 +29,7 @@ const DATA_INVENTORY_ROWS = [
       'Mã thiết bị ngẫu nhiên tạo trên trình duyệt, nhãn thiết bị ngắn gọn và mốc thời gian đồng bộ gần nhất để phân biệt nguồn thay đổi và tránh ghi đè xung đột.',
   },
   {
-    group: 'Tiến độ ôn tập 3 học phần (IT3190, IT3180, IT3120)',
+    group: 'Tiến độ ôn tập 4 học phần (IT3190, IT3180, IT3120, IT3100)',
     location: 'Cục bộ + Đám mây (khi đăng nhập)',
     detail:
       'Tiến độ câu hỏi, lịch sử lượt luyện tập, nháp bài làm đang soạn, phiên luyện tập, lịch sử đề thi thử kèm bản chụp kết quả đã chốt, sổ tay lỗi sai, câu đánh dấu và ghi chú, tiến độ bài học, lịch lặp lại flashcard, lộ trình ôn thi, tiến độ đọc học liệu chuẩn trong ứng dụng và báo lỗi câu hỏi.',
@@ -80,8 +80,9 @@ export function PrivacyPage() {
           1. Phạm vi &amp; nguyên tắc ưu tiên cục bộ
         </h2>
         <p className="es-guide-text">
-          Exam Studio là công cụ ôn thi cuối kỳ độc lập, miễn phí và phi thương mại cho 3 học phần{' '}
-          <strong>IT3190</strong>, <strong>IT3180</strong> và <strong>IT3120</strong>. Bạn có thể
+          Exam Studio là công cụ ôn thi cuối kỳ độc lập, miễn phí và phi thương mại cho 4 học phần{' '}
+          <strong>IT3190</strong>, <strong>IT3180</strong>, <strong>IT3120</strong> và{' '}
+          <strong>IT3100</strong>. Bạn có thể
           sử dụng toàn bộ chức năng ôn tập ở <strong>chế độ Khách (không cần đăng nhập)</strong> —
           khi đó toàn bộ tiến độ chỉ lưu trong cơ sở dữ liệu trình duyệt (<code>IndexedDB</code>)
           và không gửi bất kỳ dữ liệu học tập nào lên máy chủ.

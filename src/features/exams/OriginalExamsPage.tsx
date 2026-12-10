@@ -32,7 +32,12 @@ import {
   type SubjectId,
   type SubjectPack,
 } from '@/core/types';
-import { formatPercent, matchesVietnameseSearch } from '@/core/utils';
+import {
+  compareSemestersDesc,
+  formatPercent,
+  formatSemesterLabel,
+  matchesVietnameseSearch,
+} from '@/core/utils';
 import {
   VERIFICATION_LABELS,
   sanitizeStudentText,
@@ -130,28 +135,6 @@ interface ExamComputedStats {
   readonly verifiedCorrectCount: number;
   readonly isIncomplete: boolean;
   readonly missingCount: number | null;
-}
-
-function compareSemestersDesc(a: string, b: string): number {
-  const numA = Number.parseInt(a.replace(/\D+/g, ''), 10);
-  const numB = Number.parseInt(b.replace(/\D+/g, ''), 10);
-  const hasA = Number.isFinite(numA);
-  const hasB = Number.isFinite(numB);
-  if (hasA && hasB && numA !== numB) {
-    return numB - numA;
-  }
-  return b.localeCompare(a, 'vi');
-}
-
-function formatSemesterLabel(semester: string): string {
-  const trimmed = semester.trim();
-  if (/^\d{5}$/.test(trimmed)) {
-    return `HK ${trimmed.slice(0, 4)}.${trimmed.slice(4)}`;
-  }
-  if (/^\d{4}\.\d$/.test(trimmed)) {
-    return `HK ${trimmed}`;
-  }
-  return trimmed;
 }
 
 export interface OriginalExamsPageProps {
@@ -879,7 +862,7 @@ export function OriginalExamsPage({
                         ) : (
                           <Lock size={14} aria-hidden="true" />
                         )}
-                        Xem PDF gốc
+                        {item.materialViewable ? 'PDF gốc' : 'Nguồn PDF'}
                       </Link>
 
                       {exam.actualQuestionCount > 0 ? (

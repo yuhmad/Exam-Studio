@@ -345,12 +345,35 @@ export function LibraryPage({
 
   const materials = useMemo<readonly MaterialRecord[]>(() => {
     if (!pack || !subjectId) return [];
+    const classificationRank: Partial<Record<MaterialRecord['contentClassification'], number>> = {
+      SLIDE: 0,
+      TEXTBOOK_OR_CHAPTER: 1,
+      SUMMARY_NOTES: 2,
+      ORIGINAL_FINAL_EXAM: 3,
+      SAMPLE_EXAM: 4,
+      LMS_QUIZ: 5,
+      EXERCISE_OR_LAB: 6,
+      ANSWER_KEY: 7,
+      QUIZ_ANSWER_KEY: 7,
+    };
+    const isExternalMaterial = (m: MaterialRecord, cleanTitle: string): boolean =>
+      /^\[external\b/i.test(cleanTitle.trim()) ||
+      /\b(external|uet-vnu|ptit|tdtu|hcmut|trường ngoài)\b/i.test(m.displayTitle);
+
     return pack.materials
       .filter((m) => m.subjectId === subjectId)
       .slice()
       .sort((a, b) => {
         const titleA = stripSubjectPrefix(normalizeNfc(a.displayTitle), subjectId);
         const titleB = stripSubjectPrefix(normalizeNfc(b.displayTitle), subjectId);
+        const extA = isExternalMaterial(a, titleA) ? 1 : 0;
+        const extB = isExternalMaterial(b, titleB) ? 1 : 0;
+        if (extA !== extB) return extA - extB;
+
+        const rankA = classificationRank[a.contentClassification] ?? 9;
+        const rankB = classificationRank[b.contentClassification] ?? 9;
+        if (rankA !== rankB) return rankA - rankB;
+
         const cmp = titleA.localeCompare(titleB, 'vi', {
           numeric: true,
           sensitivity: 'base',
@@ -774,7 +797,7 @@ export function LibraryPage({
         <div className="ln-viewer-centered">
           <h1 className="ln-lib-title">Không tìm thấy học phần</h1>
           <p className="ln-lib-subtitle">
-            Mã học phần không hợp lệ. Vui lòng quay về trang chủ để chọn IT3190, IT3180 hoặc IT3120.
+            Mã học phần không hợp lệ. Vui lòng quay về trang chủ để chọn IT3190, IT3180, IT3120 hoặc IT3100.
           </p>
           <div>
             <Link to={routes.home()} className="ln-btn ln-btn--primary">

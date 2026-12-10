@@ -183,6 +183,10 @@
   background-color: var(--subject-it3120-dot);
 }
 
+.es-switcher__dot--it3100 {
+  background-color: var(--subject-it3100-dot);
+}
+
 .es-switcher__current {
   display: inline-flex;
   align-items: baseline;

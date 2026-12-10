@@ -14,6 +14,7 @@ import type {
   SubjectPack,
   SubjectPackShards,
 } from '@/core/types';
+import { createSubjectRecord } from '@shared/subjects';
 import { SUBJECT_IDS } from './routes';
 
 export type PackShardKey = keyof SubjectPackShards;
@@ -484,11 +485,11 @@ export interface UseSubjectManifestsResult {
 }
 
 function createEmptyManifestMap(): Record<SubjectId, SubjectManifest | null> {
-  return { it3190: null, it3180: null, it3120: null };
+  return createSubjectRecord<SubjectManifest | null>(() => null);
 }
 
 function createEmptyErrorMap(): Record<SubjectId, string | null> {
-  return { it3190: null, it3180: null, it3120: null };
+  return createSubjectRecord<string | null>(() => null);
 }
 
 /**

@@ -36,10 +36,11 @@ export function TermsPage() {
           1. Giới thiệu &amp; phạm vi dịch vụ
         </h2>
         <p className="es-guide-text">
-          Exam Studio là nền tảng web ôn thi cuối kỳ độc lập, miễn phí và phi thương mại, hỗ trợ 3
+          Exam Studio là nền tảng web ôn thi cuối kỳ độc lập, miễn phí và phi thương mại, hỗ trợ 4
           học phần: <strong>IT3190</strong> (Nhập môn Học máy &amp; Khai phá dữ liệu),{' '}
-          <strong>IT3180</strong> (Nhập môn Công nghệ phần mềm) và <strong>IT3120</strong> (Phân
-          tích &amp; Thiết kế hệ thống). Đây <strong>không</strong> phải cổng đào tạo hay hệ thống
+          <strong>IT3180</strong> (Nhập môn Công nghệ phần mềm), <strong>IT3120</strong> (Phân tích
+          &amp; Thiết kế hệ thống) và <strong>IT3100</strong> (Lập trình hướng đối tượng). Đây{' '}
+          <strong>không</strong> phải cổng đào tạo hay hệ thống
           khảo thí chính thức của bất kỳ trường đại học nào.
         </p>
       </section>

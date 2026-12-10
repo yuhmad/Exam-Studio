@@ -7,6 +7,7 @@ import {
   useLocation,
   useParams,
 } from 'react-router-dom';
+import { SUBJECT_IDS, formatSubjectCodeList } from '@shared/subjects';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import { ToastProvider } from '@/components/Toast';
@@ -122,9 +123,9 @@ function RouteLoadingFallback() {
 }
 
 /**
- * Validates `:subjectId` against `it3190 | it3180 | it3120` and keys the nested
- * ErrorBoundary by `subjectId` to guarantee clean state isolation when switching
- * between subjects.
+ * Validates `:subjectId` against `SUBJECT_IDS` (`it3190 | it3180 | it3120 | it3100`)
+ * and keys the nested ErrorBoundary by `subjectId` to guarantee clean state isolation
+ * when switching between subjects.
  */
 function SubjectRouteGuard() {
   const { subjectId: rawSubjectId } = useParams<{ subjectId: string }>();
@@ -135,7 +136,7 @@ function SubjectRouteGuard() {
     return (
       <NotFoundPage
         title="Học phần không thuộc phạm vi hỗ trợ"
-        description={`Mã học phần "${rawSubjectId ?? ''}" không hợp lệ. Exam Studio chỉ hỗ trợ 3 học phần cuối kỳ: IT3190, IT3180 và IT3120.`}
+        description={`Mã học phần "${rawSubjectId ?? ''}" không hợp lệ. Exam Studio hiện hỗ trợ ${SUBJECT_IDS.length} học phần cuối kỳ: ${formatSubjectCodeList()}.`}
       />
     );
   }

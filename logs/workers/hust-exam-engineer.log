@@ -1,0 +1,107 @@
+# Worker Log — hust-exam-engineer (Phase O2: HUST Past Papers, Mock Exams, Question Banks, Written Exams)
+
+- **Timestamp:** 2026-12-10
+- **Branch / Worktree:** `feature/oop-expansion` (`<WORKTREE_ROOT>`)
+- **Ownership (4 files):**
+  1. `scripts/it3100_build_hust_questions.py`
+  2. `.extracted/it3100/staging/hust_questions.json`
+  3. `.extracted/it3100/staging/hust_exams.json`
+  4. `logs/workers/hust-exam-engineer.log`
+
+---
+
+## 1. Output Summary
+
+- **Canonical HUST Questions:** `261` deduplicated questions (`0` duplicate stem+code, `0` unlinked questions)
+- **Authentic HUST Exams:** `11` exams (`actualQuestionCount === questionOrder.length`, `0` `GENERATED_PRACTICE`)
+- **100% Cross-Aligned** with `.extracted/it3100/staging/taxonomy.json` (`12` chapters, canonical `topicId`s) and `.extracted/it3100/staging/lessons.json` (`relatedLessonIds`).
+
+### Breakdown by `questionType`
+- `single_choice`: `169`
+- `multiple_choice`: `60`
+- `short_answer`: `16` (Java-aware `shortAnswerConfig`: `JAVA_OUTPUT` / `JAVA_IDENTIFIER` / `EXACT` / `NUMERIC_TOLERANCE`, `caseSensitive: true` default)
+- `written_code`: `15` (`writtenConfig` with `modelSolution`, `modelCodeBlock`, `rubric[]`, `SELF_CHECK` grading mode — never auto-graded)
+- `true_false`: `1`
+
+### Breakdown by `verificationStatus` & Java Verification Queue
+- `VERIFIED`: `116` (pure theory/UML directly verified against official HUST slides `it3100-mat-001`..`012` with exact `materialId` + `pdfPage` provenance)
+- `PROVISIONAL`: `145` (all `145` tagged `needs-java-verification`, `[needsJavaVerification: true]`, `scriptVerified: false` for independent compilation/execution by `java-answer-verifier` using `javac 25.0.1`; `143` carry `codeBlocks[]` or `writtenConfig.modelCodeBlock`)
+- `CONFLICTING`: `0` (5 known source-key anomalies flagged clearly in `verificationNotes` for `java-answer-verifier` to confirm via `javac` execution)
+- `UNVERIFIED`: `0`
+
+### Breakdown by `chapterId` (all 12/12 official IT3100 chapters covered)
+- `it3100-ch-01`: `10`
+- `it3100-ch-02`: `35`
+- `it3100-ch-03`: `18`
+- `it3100-ch-04`: `20`
+- `it3100-ch-05`: `40`
+- `it3100-ch-06`: `15`
+- `it3100-ch-07`: `28`
+- `it3100-ch-08`: `16`
+- `it3100-ch-09`: `22`
+- `it3100-ch-10`: `27`
+- `it3100-ch-11`: `11`
+- `it3100-ch-12`: `19`
+
+### Breakdown by Primary `sourceMaterialId`
+- `it3100-mat-018`: `1`
+- `it3100-mat-019`: `1`
+- `it3100-mat-020`: `1`
+- `it3100-mat-023`: `26` (20221 Final)
+- `it3100-mat-026`: `2`
+- `it3100-mat-027`: `3`
+- `it3100-mat-029`: `39` (20241 Final)
+- `it3100-mat-030`: `15` (20242 Final — yellow highlight rectangles extracted via PyMuPDF `page.get_drawings()`, student highlights audited and marked `PROVISIONAL` where Java verification is required)
+- `it3100-mat-031`: `3` (2024.2–2025.1 LaTeX Written Pack)
+- `it3100-mat-033`: `2`
+- `it3100-mat-035`: `64` (2025 Ôn tập Bank — self-contained text items; image-embedded code items skipped to prevent broken stems)
+- `it3100-mat-036`: `19` (20202 Sample Exam)
+- `it3100-mat-042`: `41` (2025.1 Đề 2)
+- `it3100-mat-043`: `36` (2025.1 Đề 6)
+- `it3100-mat-045`: `3` (HUST exam found in `OtherSchool/`)
+- `it3100-mat-046`: `2` (HUST exam found in `OtherSchool/`)
+- `it3100-mat-047`: `1` (HUST exam found in `OtherSchool/`)
+- `it3100-mat-049`: `2` (HUST-aligned Java midterm/short drill)
+
+### 11 HUST Exams (`hust_exams.json`)
+1. `it3100-exam-20251-d2` (`40` Qs)
+2. `it3100-exam-20251-d6` (`40` Qs)
+3. `it3100-exam-20241-final` (`39` Qs)
+4. `it3100-exam-20242-final` (`18` Qs)
+5. `it3100-exam-20221-final` (`32` Qs)
+6. `it3100-exam-20202-sample` (`20` Qs)
+7. `it3100-exam-2025-ontap-bank` (`64` Qs)
+8. `it3100-exam-20242-20251-written` (`3` Qs)
+9. `it3100-exam-20192-20202-written` (`8` Qs)
+10. `it3100-exam-20231-k66-and-sample-written` (`6` Qs)
+11. `it3100-exam-20232-midterm-short-drill` (`6` Qs)
+
+---
+
+## 2. Deduplication, Hygiene & Watchouts for `java-answer-verifier`
+
+- **Deduplication:** Respected all 5 near-duplicate groups in `docs/v1.3/DUPLICATION-REPORT.md`; zero extraction from redundant copies (`m028`, `m013`, `m039`, `m025`, `m038`, `m037`, `m040`, `m041`); overlapping questions across exams share canonical IDs with multi-source `sourceRefs` and `originalExamRefs`.
+- **Hygiene:** Zero raw PII (student names/MSSV/emails), zero PowerPoint ligature artifacts (`$êu`, `%êu`, `=nh`, `h4ps`), zero local path/watermark leaks, 100% NFC Unicode, option IDs `opt-a`..`opt-j` (`>= 2` chars), zero Math delimiter errors.
+- **High-priority source-key anomalies flagged for `java-answer-verifier` (`javac 25.0.1`):**
+  1. `it3100-q-hk251d2-001` (`m042` Q1): `print((Object)arr); print((Object[])arr); print(arr);` outputs `122` (not in A–E; original grid blank `__`, option F fallback).
+  2. `it3100-q-hk251d2-016` (`m042` Q16): original grid `A | D`, but D is false (`NullPointerException` is unchecked).
+  3. `it3100-q-hk251d2-023` (`m042` Q23): original grid `A` assumes `assert` disabled (JVM default without `-ea`); with `-ea`, Line Y (`Square`) violates LSP (`area = 100`).
+  4. `it3100-q-hk251d2-025` (`m042` Q25): original grid `E`, but D is OOP-false (has-a vs is-a) and raw snippet has syntax bugs (`OTo` missing abstract impl, `soLuongMax {}`).
+  5. `it3100-q-hk251d6-029` (`m043` Q29): original code `(a == b) + (c == d)` fails to compile (`boolean + boolean`), whereas grid `A` (`falsetrue`) assumed string concatenation.
+  6. `m030` yellow highlight fixes: Q10 student highlight missed `int` in widening order; Q17 student highlight falsely claimed downcasting causes compile error instead of runtime `ClassCastException`.
+
+---
+
+## 3. Verification Evidence (All EXIT 0)
+
+1. **Generator + Self-Validator + Staged Taxonomy/Lessons Cross-Check:**
+   - Command: `/opt/anaconda3/bin/python3 scripts/it3100_build_hust_questions.py`
+   - Result: `EXIT 0` — `261` questions, `11` exams, `0` schema/hygiene/taxonomy/lesson errors.
+2. **Math-Delimiter Hygiene Check (exact `validate-content.mjs` rules):**
+   - Command: `node ".../scratch/verify_zod.mjs"`
+   - Result: `EXIT 0` — `Checked 261 questions, 11 exams. Math delimiter errors: 0`.
+3. **Live TypeScript/Zod v4 Schema Validation (`src/core/schemas/content.schema.ts` via Vite SSR):**
+   - Command: `QuestionSchema.safeParse` + `OriginalExamSchema.safeParse` on all staged items
+   - Result: `EXIT 0` — `ZOD REAL SCHEMA CHECK: questions=261 (fails=0), exams=11 (fails=0), unlinked=0`.
+4. **Git Hygiene (`git status --short`):**
+   - Confirmed ONLY owned files created/modified; zero changes to `main`, zero `git add`/`commit`/`push`, zero touches to original files in `Exam Web/Subjects/OOP IT3100/`.

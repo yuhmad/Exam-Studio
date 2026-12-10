@@ -1,6 +1,6 @@
 # Worker Log — ml-verifier (Exam Studio v1.1 Swarm B, Wave B2+B3 IT3190)
 - Date (UTC): 2026-12-09
-- Worktree: `/Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm` (`feature/content-completion`, baseline `498a842`)
+- Worktree: `<USER_HOME>/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm` (`feature/content-completion`, baseline `498a842`)
 - Main repo: read-only, strictly untouched (verified no writes outside exclusive paths).
 
 ## Exclusive Outputs Created

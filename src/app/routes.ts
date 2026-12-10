@@ -1,6 +1,6 @@
-import type { SubjectId } from '@/core/types';
+import { SUBJECT_IDS, type SubjectId } from '@shared/subjects';
 
-export const SUBJECT_IDS = ['it3190', 'it3180', 'it3120'] as const satisfies readonly SubjectId[];
+export { SUBJECT_IDS };
 
 const SUBJECT_ID_SET: ReadonlySet<string> = new Set(SUBJECT_IDS);
 

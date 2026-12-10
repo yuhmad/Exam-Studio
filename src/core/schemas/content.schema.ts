@@ -1,17 +1,21 @@
 import { z } from 'zod';
+import { COURSE_CODES, QUESTION_TYPES, SUBJECT_IDS } from '@shared/subjects';
 
 /**
- * Exam Studio v1.0.0 — Canonical Content Pack Schemas (Zod v3)
+ * Exam Studio v1.3.0 — Canonical Content Pack Schemas (Zod v4)
  *
  * Enforces:
  * - Deterministic lowercase ASCII hyphenated stable IDs (never renumbered once issued)
- * - Strict 3-subject scope (it3190, it3180, it3120); extendable in future versions
+ * - Configuration-driven subject scope from `@shared/subjects` (it3190, it3180, it3120, it3100)
+ * - Backward-compatible schema versions (`1.0.0` existing packs untouched; `1.1.0` additive OOP types)
  * - 4-tier answer verification contract (VERIFIED / PROVISIONAL / CONFLICTING / UNVERIFIED)
  * - Full source provenance (materialId + 1-based pdfPage) & multi-semester deduplication
  * - Safe answer contract versioning (prevents stale answer grading across pack updates)
  */
 
 export const CONTENT_SCHEMA_VERSION = '1.0.0' as const;
+export const CONTENT_SCHEMA_VERSION_V11 = '1.1.0' as const;
+export const CONTENT_SCHEMA_VERSIONS = [CONTENT_SCHEMA_VERSION, CONTENT_SCHEMA_VERSION_V11] as const;
 
 export const STABLE_ID_REGEX = /^[a-z0-9][a-z0-9-]*$/;
 export const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
@@ -33,20 +37,49 @@ export const IsoDateTimeSchema = z.iso.datetime({ offset: true }).or(
 );
 
 /**
- * Strict v1.0.0 subject scope.
- * Extension note: to support additional HUST subjects in v1.1+, replace or widen
- * this enum with a validated subject registry while keeping `StableIdSchema`.
+ * Configuration-driven subject registry sourced from `@shared/subjects`.
  */
-export const SUBJECT_IDS = ['it3190', 'it3180', 'it3120'] as const;
+export { COURSE_CODES, QUESTION_TYPES, SUBJECT_IDS };
 export const SubjectIdSchema = z.enum(SUBJECT_IDS);
 
-export const CourseCodeSchema = z.enum(['IT3190', 'IT3180', 'IT3120']);
+export const CourseCodeSchema = z.enum(COURSE_CODES);
 
-export const QuestionTypeSchema = z.enum([
-  'single_choice',
-  'multiple_choice',
-  'true_false',
+export const QuestionTypeSchema = z.enum(QUESTION_TYPES);
+
+export const QuestionCapabilitySchema = z.enum([
+  'CODE_ANALYSIS',
+  'java_code_analysis',
+  'JAVA_OUTPUT_TRACE',
+  'COMPILE_ERROR_CHECK',
+  'UML_READING',
+  'OOP_DESIGN',
 ]);
+
+export const ShortAnswerNormalizationPolicySchema = z.enum([
+  'EXACT',
+  'TRIM_ONLY',
+  'JAVA_OUTPUT',
+  'JAVA_IDENTIFIER',
+  'WHITESPACE_COLLAPSE',
+  'CASE_INSENSITIVE',
+  'NUMERIC',
+  'NUMERIC_TOLERANCE',
+]);
+
+export const ShortAnswerConfigSchema = z.object({
+  acceptedAnswers: z.array(z.string().min(1)).max(50),
+  normalizationPolicy: ShortAnswerNormalizationPolicySchema.default('JAVA_OUTPUT'),
+  /** Defaults to true for Java semantics (`String` !== `string`). */
+  caseSensitive: z.boolean().default(true),
+  preserveInternalWhitespace: z.boolean().default(true),
+  trimLineEnds: z.boolean().default(true),
+  normalizeLineEndings: z.boolean().default(true),
+  numericTolerance: z.number().nonnegative().optional(),
+  multiline: z.boolean().default(false),
+  inputMode: z.enum(['java_output', 'java_code', 'text']).default('java_output'),
+  placeholder: z.string().trim().min(1).max(200).optional(),
+  gradingHintVi: z.string().trim().min(1).max(400).optional(),
+});
 
 export const QuestionSourceTypeSchema = z.enum([
   'ORIGINAL_FINAL_EXAM',
@@ -226,6 +259,28 @@ export const CodeBlockSchema = z.object({
   language: z.string().trim().min(1).max(40).default('text'),
   code: z.string().min(1),
   caption: z.string().trim().min(1).max(300).optional(),
+  filename: z.string().trim().min(1).max(120).optional(),
+  highlightLines: z.array(z.number().int().min(1)).optional(),
+  showLineNumbers: z.boolean().optional(),
+});
+
+export const WrittenRubricItemSchema = z.object({
+  id: StableIdSchema,
+  criterion: z.string().trim().min(1).max(400),
+  detail: z.string().trim().min(1).max(800).optional(),
+  pointsWeight: z.number().positive().max(100).optional(),
+  required: z.boolean().default(true),
+});
+
+export const WrittenAnswerConfigSchema = z.object({
+  responseFormat: z.enum(['java_code', 'explanation', 'uml_text', 'mixed']).default('java_code'),
+  starterCode: z.string().optional(),
+  modelSolution: z.string().trim().min(1),
+  modelCodeBlock: CodeBlockSchema.optional(),
+  rubric: z.array(WrittenRubricItemSchema).min(1).max(20),
+  commonErrors: z.array(z.string().trim().min(1)).optional(),
+  suggestedMinutes: z.number().int().min(1).max(60).optional(),
+  placeholder: z.string().trim().min(1).max(200).optional(),
 });
 
 export const QuestionOptionSchema = z.object({
@@ -264,8 +319,11 @@ export const QuestionSchema = z
     questionType: QuestionTypeSchema,
     stem: z.string().trim().min(1),
     sharedContextId: StableIdSchema.optional(),
-    options: z.array(QuestionOptionSchema).min(2, 'Question must have at least 2 options'),
+    options: z.array(QuestionOptionSchema),
     correctOptionIds: z.array(StableIdSchema),
+    shortAnswerConfig: ShortAnswerConfigSchema.optional(),
+    writtenConfig: WrittenAnswerConfigSchema.optional(),
+    capabilities: z.array(QuestionCapabilitySchema).optional(),
     disableOptionShuffle: z.boolean().optional(),
     verificationStatus: VerificationStatusSchema,
     answerProvenance: AnswerProvenanceSchema,
@@ -279,12 +337,18 @@ export const QuestionSchema = z
     figureRefs: z.array(FigureRefSchema),
     tableData: TableDataSchema.optional(),
     codeBlock: CodeBlockSchema.optional(),
+    codeBlocks: z.array(CodeBlockSchema).optional(),
     originalExamRefs: z.array(OriginalExamRefSchema),
     tags: z.array(z.string().trim().min(1).max(60)),
     contentVersion: z.string().trim().min(1).max(40),
     answerContractVersion: z.number().int().min(1),
   })
   .superRefine((q, ctx) => {
+    const isChoiceQuestion =
+      q.questionType === 'single_choice' ||
+      q.questionType === 'multiple_choice' ||
+      q.questionType === 'true_false';
+
     const optionIds = new Set<string>();
     const optionLabels = new Set<string>();
 
@@ -308,11 +372,43 @@ export const QuestionSchema = z
       optionLabels.add(opt.label);
     });
 
+    if (isChoiceQuestion && q.options.length < 2) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['options'],
+        message: 'Choice question must have at least 2 options',
+      });
+    }
+
     if (q.questionType === 'true_false' && q.options.length !== 2) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['options'],
         message: 'true_false questions must have exactly 2 options',
+      });
+    }
+
+    if (!isChoiceQuestion && q.correctOptionIds.length > 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['correctOptionIds'],
+        message: `${q.questionType} questions must leave correctOptionIds empty`,
+      });
+    }
+
+    if (q.questionType === 'short_answer' && !q.shortAnswerConfig) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['shortAnswerConfig'],
+        message: 'short_answer questions must provide shortAnswerConfig',
+      });
+    }
+
+    if (q.questionType === 'written_code' && !q.writtenConfig) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['writtenConfig'],
+        message: 'written_code questions must provide writtenConfig with rubric and modelSolution',
       });
     }
 
@@ -336,22 +432,32 @@ export const QuestionSchema = z
     });
 
     if (q.verificationStatus === 'VERIFIED') {
-      if (q.correctOptionIds.length < 1) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ['correctOptionIds'],
-          message: 'VERIFIED questions must specify at least 1 correctOptionId',
-        });
-      }
-      if (
-        (q.questionType === 'single_choice' || q.questionType === 'true_false') &&
-        q.correctOptionIds.length !== 1
-      ) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ['correctOptionIds'],
-          message: `VERIFIED ${q.questionType} questions must have exactly 1 correctOptionId`,
-        });
+      if (isChoiceQuestion) {
+        if (q.correctOptionIds.length < 1) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['correctOptionIds'],
+            message: 'VERIFIED questions must specify at least 1 correctOptionId',
+          });
+        }
+        if (
+          (q.questionType === 'single_choice' || q.questionType === 'true_false') &&
+          q.correctOptionIds.length !== 1
+        ) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['correctOptionIds'],
+            message: `VERIFIED ${q.questionType} questions must have exactly 1 correctOptionId`,
+          });
+        }
+      } else if (q.questionType === 'short_answer') {
+        if (!q.shortAnswerConfig || q.shortAnswerConfig.acceptedAnswers.length < 1) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['shortAnswerConfig', 'acceptedAnswers'],
+            message: 'VERIFIED short_answer questions must specify at least 1 acceptedAnswer',
+          });
+        }
       }
       if (
         q.answerProvenance.basis === 'NO_KEY_AVAILABLE' ||
@@ -366,22 +472,32 @@ export const QuestionSchema = z
     }
 
     if (q.verificationStatus === 'PROVISIONAL') {
-      if (q.correctOptionIds.length < 1) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ['correctOptionIds'],
-          message: 'PROVISIONAL questions must specify at least 1 indicative correctOptionId',
-        });
-      }
-      if (
-        (q.questionType === 'single_choice' || q.questionType === 'true_false') &&
-        q.correctOptionIds.length !== 1
-      ) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ['correctOptionIds'],
-          message: `PROVISIONAL ${q.questionType} questions must have exactly 1 correctOptionId`,
-        });
+      if (isChoiceQuestion) {
+        if (q.correctOptionIds.length < 1) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['correctOptionIds'],
+            message: 'PROVISIONAL questions must specify at least 1 indicative correctOptionId',
+          });
+        }
+        if (
+          (q.questionType === 'single_choice' || q.questionType === 'true_false') &&
+          q.correctOptionIds.length !== 1
+        ) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['correctOptionIds'],
+            message: `PROVISIONAL ${q.questionType} questions must have exactly 1 correctOptionId`,
+          });
+        }
+      } else if (q.questionType === 'short_answer') {
+        if (!q.shortAnswerConfig || q.shortAnswerConfig.acceptedAnswers.length < 1) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['shortAnswerConfig', 'acceptedAnswers'],
+            message: 'PROVISIONAL short_answer questions must specify at least 1 indicative acceptedAnswer',
+          });
+        }
       }
     }
 
@@ -394,17 +510,19 @@ export const QuestionSchema = z
           message: 'CONFLICTING questions must include at least 2 competingAnswers',
         });
       }
-      competing.forEach((ca, cIdx) => {
-        ca.optionIds.forEach((oid, oIdx) => {
-          if (!optionIds.has(oid)) {
-            ctx.addIssue({
-              code: z.ZodIssueCode.custom,
-              path: ['answerProvenance', 'competingAnswers', cIdx, 'optionIds', oIdx],
-              message: `competingAnswers optionId "${oid}" does not exist in options`,
-            });
-          }
+      if (isChoiceQuestion) {
+        competing.forEach((ca, cIdx) => {
+          ca.optionIds.forEach((oid, oIdx) => {
+            if (!optionIds.has(oid)) {
+              ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                path: ['answerProvenance', 'competingAnswers', cIdx, 'optionIds', oIdx],
+                message: `competingAnswers optionId "${oid}" does not exist in options`,
+              });
+            }
+          });
         });
-      });
+      }
     }
 
     if (q.sourceType !== 'GENERATED_PRACTICE' && q.sourceRefs.length < 1) {
@@ -458,6 +576,7 @@ export const SharedContextSchema = z.object({
   body: z.string().trim().min(1),
   tableData: TableDataSchema.optional(),
   codeBlock: CodeBlockSchema.optional(),
+  codeBlocks: z.array(CodeBlockSchema).optional(),
   figureRefs: z.array(FigureRefSchema),
   sourceRefs: z.array(SourceReferenceSchema).min(1),
 });
@@ -516,6 +635,8 @@ export const LessonExampleSchema = z.object({
   context: z.string().trim().min(1),
   analysis: z.string().trim().min(1),
   takeaway: z.string().trim().min(1).max(400).optional(),
+  codeBlock: CodeBlockSchema.optional(),
+  codeBlocks: z.array(CodeBlockSchema).optional(),
 });
 
 export const LessonWorkedCalculationSchema = z.object({
@@ -783,9 +904,30 @@ export const MockExamBlueprintSchema = z.object({
   chapterQuotas: z.record(StableIdSchema, z.number().int().nonnegative()),
 });
 
+export const MockExamProfileSchema = z.object({
+  isSimulatedConfig: z.literal(true),
+  labelVi: z.string().trim().min(1).max(200),
+  disclaimerVi: z.string().trim().min(1).max(600),
+  defaultMcqCount: z.number().int().min(1).max(200),
+  mcqRange: z.object({
+    min: z.number().int().min(1).max(200),
+    max: z.number().int().min(1).max(200),
+  }),
+  defaultWrittenCount: z.number().int().min(0).max(20),
+  writtenRange: z.object({
+    min: z.number().int().min(0).max(20),
+    max: z.number().int().min(0).max(20),
+  }),
+  defaultDurationMinutes: z.number().int().min(5).max(240),
+  durationRange: z.object({
+    min: z.number().int().min(5).max(240),
+    max: z.number().int().min(5).max(240),
+  }),
+});
+
 export const SubjectManifestSchema = z
   .object({
-    schemaVersion: z.literal(CONTENT_SCHEMA_VERSION),
+    schemaVersion: z.enum(CONTENT_SCHEMA_VERSIONS),
     subjectId: SubjectIdSchema,
     courseCode: CourseCodeSchema,
     nameVi: z.string().trim().min(1).max(200),
@@ -796,6 +938,7 @@ export const SubjectManifestSchema = z
     updatedAt: IsoDateTimeSchema.or(IsoDateSchema),
     examDate: IsoDateSchema.nullable().default(null),
     defaultMockBlueprint: MockExamBlueprintSchema,
+    mockExamProfile: MockExamProfileSchema.optional(),
     counts: SubjectCountsSchema,
     shards: SubjectPackShardsSchema,
   })

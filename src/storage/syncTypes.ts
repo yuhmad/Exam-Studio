@@ -217,6 +217,7 @@ export const SYNC_META_KEYS = {
   BOOTSTRAP_CURSOR: 'bootstrapCursor',
   LAST_SYNCED_AT: 'lastSyncedAt',
   LAST_TOMBSTONE_PRUNE_AT: 'lastTombstonePruneAt',
+  SYNCED_CAPABILITY_LEVEL: 'syncedCapabilityLevel',
 } as const;
 
 export function makeSyncEntityId(entityType: SyncEntityType, entityKey: string): string {

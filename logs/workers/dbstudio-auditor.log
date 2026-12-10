@@ -1,10 +1,10 @@
 # Worker Audit Log — dbstudio-auditor (Task W0-DBS)
 Date (UTC): 2026-12-08T20:22:05Z – 2026-12-08T20:40:00Z
 Date (Local +07): 2026-12-09 03:22 – 03:40
-Workspace: /Users/huy/Documents/Web ôn thi/Exam Web
+Workspace: <REPO_ROOT>
 Reference Repos (STRICTLY READ-ONLY):
-  1. /Users/huy/Documents/CSDL/Database-exam-sql-lab (priority, v1.0.0, linked git worktree)
-  2. /Users/huy/Documents/CSDL/Database-exam-main (secondary, v0.1.0, main git worktree)
+  1. <USER_HOME>/Documents/CSDL/Database-exam-sql-lab (priority, v1.0.0, linked git worktree)
+  2. <USER_HOME>/Documents/CSDL/Database-exam-main (secondary, v0.1.0, main git worktree)
 
 Policy Compliance:
 - Zero writes, edits, deletes, staging, commits, checkouts, or process modifications inside either DB Studio directory.
@@ -19,7 +19,7 @@ Policy Compliance:
 ========================================================================
 1. INITIAL GIT STATE (BEFORE AUDIT) — 2026-12-09 03:22:21 +07:00
 ========================================================================
---- /Users/huy/Documents/CSDL/Database-exam-sql-lab ---
+--- <USER_HOME>/Documents/CSDL/Database-exam-sql-lab ---
 BRANCH: feature/sql-lab
 HEAD: 2d96c0e608ce6717ce74625c54851e766253d033
 CHECK 10c6359e0da895555b62b3d44cbdeb1dd10184ac: commit (on release/v1.0.0-hotfix-h1-ci-r2; not ancestor of HEAD; 0-byte diff vs HEAD on src/, shared/, data/)
@@ -45,7 +45,7 @@ git status --short:
 ?? docs/screenshots/phase3.5a2b/
 ?? docs/screenshots/phase3.5b/
 
---- /Users/huy/Documents/CSDL/Database-exam-main ---
+--- <USER_HOME>/Documents/CSDL/Database-exam-main ---
 BRANCH: main
 HEAD: 2a723e264a9fc76184afbf26f89af119f6e8b5e8
 CHECK 10c6359e0da895555b62b3d44cbdeb1dd10184ac: commit (shared git object store)
@@ -85,7 +85,7 @@ git status --short:
 ========================================================================
 4. FINAL GIT STATE (AFTER AUDIT) — 2026-12-09 03:39:20 +07:00
 ========================================================================
---- /Users/huy/Documents/CSDL/Database-exam-sql-lab ---
+--- <USER_HOME>/Documents/CSDL/Database-exam-sql-lab ---
 HEAD: 2d96c0e608ce6717ce74625c54851e766253d033  [UNCHANGED]
 git status --short:                             [IDENTICAL TO INITIAL]
  M docs/PROGRESS.md
@@ -108,7 +108,7 @@ git status --short:                             [IDENTICAL TO INITIAL]
 ?? docs/screenshots/phase3.5a2b/
 ?? docs/screenshots/phase3.5b/
 
---- /Users/huy/Documents/CSDL/Database-exam-main ---
+--- <USER_HOME>/Documents/CSDL/Database-exam-main ---
 HEAD: 2a723e264a9fc76184afbf26f89af119f6e8b5e8  [UNCHANGED]
 git status --short:                             [IDENTICAL TO INITIAL]
  M docs/PROGRESS.md

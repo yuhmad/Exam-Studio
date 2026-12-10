@@ -34,6 +34,7 @@ export interface PracticeFilterCriteria {
   progressFilter?: PracticeProgressFilter;
   hasFigureOnly?: boolean;
   hasFormulaOnly?: boolean;
+  hasCodeOnly?: boolean;
   tags?: readonly string[];
   searchQuery?: string;
 }
@@ -59,6 +60,29 @@ export interface PracticeFacetCounts {
   bySemester: Record<string, number>;
   withFigure: number;
   withFormula: number;
+  withCode: number;
+}
+
+export function questionHasCode(
+  question: Question,
+  context?: PracticeFilterContext,
+): boolean {
+  if (question.codeBlock || (question.codeBlocks && question.codeBlocks.length > 0)) {
+    return true;
+  }
+  if (
+    question.capabilities?.includes('CODE_ANALYSIS') ||
+    question.capabilities?.includes('java_code_analysis')
+  ) {
+    return true;
+  }
+  if (question.sharedContextId && context?.contextsById) {
+    const shared = context.contextsById.get(question.sharedContextId);
+    if (shared && (shared.codeBlock || (shared.codeBlocks && shared.codeBlocks.length > 0))) {
+      return true;
+    }
+  }
+  return false;
 }
 
 // Detects display math (`$$...$$`) or non-currency inline math (`$x$`).
@@ -220,7 +244,8 @@ type FacetKey =
   | 'verificationStatuses'
   | 'progressFilter'
   | 'hasFigureOnly'
-  | 'hasFormulaOnly';
+  | 'hasFormulaOnly'
+  | 'hasCodeOnly';
 
 function matchesCriteria(
   question: Question,
@@ -307,6 +332,11 @@ function matchesCriteria(
       return false;
     }
   }
+  if (omitFacet !== 'hasCodeOnly' && criteria.hasCodeOnly) {
+    if (!questionHasCode(question, context)) {
+      return false;
+    }
+  }
   if (criteria.tags && criteria.tags.length > 0) {
     const qTags = new Set(question.tags.map((t) => t.toLowerCase()));
     const hasMatch = criteria.tags.some((t) => qTags.has(t.toLowerCase()));
@@ -349,6 +379,8 @@ export function computePracticeFacetCounts(
     single_choice: 0,
     multiple_choice: 0,
     true_false: 0,
+    short_answer: 0,
+    written_code: 0,
   };
   const bySourceType: Record<QuestionSourceType, number> = {
     ORIGINAL_FINAL_EXAM: 0,
@@ -383,6 +415,7 @@ export function computePracticeFacetCounts(
   let totalMatching = 0;
   let withFigure = 0;
   let withFormula = 0;
+  let withCode = 0;
 
   for (const q of questions) {
     if (criteria.subjectId && q.subjectId !== criteria.subjectId) continue;
@@ -436,6 +469,9 @@ export function computePracticeFacetCounts(
     if (matchesCriteria(q, criteria, context, 'hasFormulaOnly') && questionHasFormula(q)) {
       withFormula += 1;
     }
+    if (matchesCriteria(q, criteria, context, 'hasCodeOnly') && questionHasCode(q, context)) {
+      withCode += 1;
+    }
   }
 
   return {
@@ -451,5 +487,6 @@ export function computePracticeFacetCounts(
     bySemester,
     withFigure,
     withFormula,
+    withCode,
   };
 }

@@ -54,8 +54,8 @@ export function GuidePage() {
         <div className="es-doc-header__copy">
           <h1>Hướng dẫn sử dụng</h1>
           <p className="es-doc-lead">
-            Cách ôn tập nhanh, làm đề hiệu quả và giữ an toàn tiến độ cho IT3190, IT3180 và
-            IT3120.
+            Cách ôn tập nhanh, làm đề hiệu quả và giữ an toàn tiến độ cho IT3190, IT3180, IT3120 và
+            IT3100.
           </p>
         </div>
         <button

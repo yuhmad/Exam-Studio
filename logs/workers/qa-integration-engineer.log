@@ -1,0 +1,250 @@
+# Worker Log — qa-integration-engineer (Exam Studio v1.3.0 OOP Expansion)
+
+## Phase O0 & O6.1 — Baseline Verification & Cloud Sync Compatibility Audit
+- Timestamp: 2026-12-10 01:30–01:38 (+07)
+- Workspace: `<WORKTREE_ROOT>`
+- Branch: `feature/oop-expansion` (clean v1.2.0 base; zero edits to `src/`, `shared/`, `worker/`, `migrations/`)
+
+### Commands Executed & Observed Evidence
+1. Dependency bootstrap in clean worktree:
+   - Observed worktree initially had no `node_modules/` and main checkout's `node_modules/` lacked v1.2 `jose`/`oauth4webapi`.
+   - Ran `npm ci --prefer-offline --no-audit --no-fund` -> exit 0 (`354 packages`, matches `package-lock.json`).
+2. Baseline quality gates on clean `feature/oop-expansion`:
+   - `npm run typecheck` (`tsc --noEmit && tsc -p tsconfig.worker.json --noEmit`): **EXIT 0** (0 errors).
+   - `npm run lint` (`eslint .`): **EXIT 0** (0 errors, 4 pre-existing `react-refresh/only-export-components` warnings in `src/components/MathText.tsx` [3] and `src/components/SourceViewerSplitLayout.tsx` [1]).
+   - `npm run test` (`vitest run` v5.1.2): **EXIT 0** — **15/15 test files passed, 207/207 tests passed** (`8.51s`).
+3. Tooling & local browser availability:
+   - `wrangler`: `4.172.0` via `./node_modules/.bin/wrangler` (devDependency; not global in `PATH`).
+   - `@playwright/test`: `1.65.2` via `./node_modules/.bin/playwright`.
+   - Local browsers: No Playwright browser caches under `~/Library/Caches/ms-playwright` or `~/.cache/ms-playwright`. `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` (`159.0.8154.59`) is installed and auto-resolved by `playwright.config.ts` for `desktop-chromium` and `mobile-chromium`. `/Applications/Safari.app` exists (manual only; headless WebKit 27.2 known broken on macOS 26.0.1 per v1.2 report). Firefox not installed.
+4. Static asset footprint measurement (`public/` & baseline `dist/`):
+   - `public/`: `530` files, `38,840,428 B` (`37.04 MiB`; `packs/` `10.33 MiB`, `figures/` `26.70 MiB`, largest `public/packs/it3180/questions.json` = `6,011,838 B`).
+   - Baseline production `dist/` (with `139` `APPROVED_PUBLIC` PDFs): `870` files (`883` Wrangler counted = `4.42%` of 20k limit), `277.4 MiB`, largest file `17.79 MiB` (`it3180-mat-064`, `71.2%` of 25 MiB limit).
+
+### Critical Audit Findings (v1.2 <-> v1.3 Cloud Sync & Data Safety)
+- **H1 (CRITICAL — v1.2 Sync Deadlock):** `shared/sync-contract.ts` v1.2 hardcodes `SubjectIdSchema = z.enum(['it3190','it3180','it3120'])` inside `SyncServerRecordSchema`. Returning any `subjectId: 'it3100'` record to an un-reloaded v1.2 browser throws `SyncApiError('INVALID_RESPONSE')` in `src/storage/syncApi.ts:197`, permanently stalling `LAST_PULL_REV`.
+- **H2 (CRITICAL — Silent `app_settings.it3100` Wipe):** v1.2 `projectAppSettingsForSync` drops `examDates.it3100`/`dailyMinutes.it3100` while retaining `fieldClocks` keys (and v1.2 `SubjectFieldClockMapSchema` uses `.strict()`). Pushing 3-subject `app_settings` from v1.2 to a naive v1.3 Worker wipes `it3100` settings.
+- **H3 (CRITICAL — Silent Outbox/Migration Drop):** `src/storage/outboxMiddleware.ts:84` and `src/storage/migration.ts:70` hardcode `isSubjectId()` to 3 subjects; without updating, 100% of `it3100` mutations would be silently skipped from `_syncOutbox` and Guest->Account migration.
+- **H4 (HIGH — Immutability Conflict for Post-Exam Self-Check):** Closed `exam_attempt` records are `is_immutable = 1` in D1 (`worker/sync.ts:1144,1215-1220`). Post-exam written self-check outcomes must be persisted via `question_progress`/`question_draft`/`practice_attempt` (linked by `examAttemptId`) rather than mutating closed `exam_attempt`.
+- **H5 (HIGH — Answer Shape & Merge Gaps):** `selectedOptionIds` enforces `StableIdSchema` (`/^[a-z0-9][a-z0-9-]*$/`, min 2 chars) and cannot store short-answer or Java code strings. Must add additive optional `textAnswer` / `textAnswers` fields and update `computeDraftDivergence` and `mergeExamAttempt` to diff/merge them.
+- **H6 (HIGH — Lazy Hydration Bug):** `getAppSettings()` returns raw v1.2 rows without hydrating `examDates.it3100 = null` / `dailyMinutes.it3100 = 60`, which triggers false customization in `migration.ts:86` (`undefined !== null`).
+- **Zero Destructive Migrations:** Both Dexie (`DB_SCHEMA_VERSION = 2`) and D1 (`migrations/0001_init.sql`) require ZERO schema/DDL changes! Recommended bumping local JSON `BACKUP_SCHEMA_VERSION` `1 -> 2` with automatic `upgradeV1ToV2()`.
+
+### Files Created
+- `docs/v1.3/CLOUD-SYNC-COMPATIBILITY-REPORT.md`
+- `docs/v1.3/DATA-MIGRATION-REPORT.md`
+- `docs/v1.3/OOP-QUOTA-IMPACT-REPORT.md`
+- `logs/workers/qa-integration-engineer.log`
+
+### Git & Safety Check
+- Zero edits to `src/`, `shared/`, `worker/`, `migrations/`, or `main`.
+- Zero `git add`/`git commit`/`git push`, zero remote Cloudflare/D1 calls.
+
+## Phase O0 Follow-Up — Baseline Non-Regression Script (`scripts/compare-baseline-manifest.mjs`)
+- Timestamp: 2026-12-10 01:38–01:40 (+07)
+- Created: `scripts/compare-baseline-manifest.mjs` (pure Node ESM, zero external deps, supports `--manifest`, `--json`, `--strict-publication-sha`).
+- Checks implemented:
+  1. Exact byte size & SHA-256 verification of all 27 baseline pack shards (`it3190`, `it3180`, `it3120`) against `docs/v1.3/BASELINE-CONTENT-MANIFEST.json`.
+  2. Exact aggregate & per-subject count verification (subjects=3, chapters=31, topics=66, lessons=44, questions=1607, uniqueQuestionIds=1607, VERIFIED=1507, PROVISIONAL=67, CONFLICTING=14, UNVERIFIED=19, exams=42, cheatsheets=7, cheatsheetEntries=131, flashcards=245, materials=141, approvedPublicStagedPdfs=139, contexts=3, figuresOnDisk=500, packBytes, figuresBytes, breakdowns, and internal `manifest.json` consistency).
+  3. 3-subject cross-check on `docs/content/PUBLICATION-MANIFEST.json` (tolerates additive `it3100` entries by default while strictly verifying the 141 baseline entries; `--strict-publication-sha` enforces byte-identical manifest SHA-256).
+  4. Defense-in-depth Git baseline diff against `3dc81438f6a83cec2d1e405b4c95102ece3e0479`: verifies `0` removed/changed stable IDs (`2,186` IDs checked across chapters, topics, lessons, questions, exams, flashcards, cheatsheets, materials, contexts) and `0` changed `correctOptionIds`, `options[].id`, `verificationStatus`, or `answerContractVersion` across all `1,507` `VERIFIED` questions.
+- Verification outputs:
+  - `node scripts/compare-baseline-manifest.mjs` -> **EXIT 0** (`PASS`, `packFiles=27/27`, `stableIdsChecked=2186`, `verifiedAnswersChecked=1507`, `failures=0`).
+  - `node scripts/compare-baseline-manifest.mjs --strict-publication-sha` -> **EXIT 0**.
+  - `node scripts/compare-baseline-manifest.mjs --json` -> **EXIT 0** (`"status": "PASS"`, `"publicationManifestShaMatch": true`).
+  - `npx eslint scripts/compare-baseline-manifest.mjs` -> **EXIT 0** (`0` errors, `0` warnings).
+
+## Phase O6.3 & O7.3 — Automated Grading & Cloud Sync Compatibility Suites
+- Timestamp: 2026-12-10 01:53–02:04 (+07)
+- Created:
+  - `tests/unit/it3100-grading.test.ts` (13 unit tests covering single-choice, multiple-choice set exact-match/missing/extra/order-independent, unanswered, NUMERIC/NUMERIC_TOLERANCE, JAVA_IDENTIFIER/EXACT case sensitivity, JAVA_OUTPUT multiline/whitespace, compile-error & runtime-error Java code analysis, written_code SELF_CHECK isolation, and buildSimulatedMockExam default/custom/shortfall refusal).
+  - `tests/integration/v13-sync-compat.test.ts` (8 integration test groups covering all 18 scenarios S1..S18 including mixed v1.2↔v1.3 strict 3-subject Zod verification, v1.2 app_settings IT3100 preservation, v1.2→v1.3 upgrade catch-up, post-submit SELF_CHECK without mutating immutable closed exam_attempt, textAnswer/textAnswers conflict detection, backup v1→v2, quota backoff, account isolation).
+  - `docs/v1.3/GRADING-REPORT.md`
+  - `docs/v1.3/EXAM-FORMAT-REPORT.md`
+- Updated:
+  - `docs/v1.3/CLOUD-SYNC-COMPATIBILITY-REPORT.md`
+  - `docs/v1.3/DATA-MIGRATION-REPORT.md`
+  - `docs/v1.3/OOP-QUOTA-IMPACT-REPORT.md`
+- Real Bugs Discovered & Verified Fixed (fixed by `@architecture-engineer` in #18):
+  1. `src/storage/syncEngine.ts`: v1.2→v1.3 upgrade catch-up skipped `app_settings:singleton` when `serverRev <= localMeta.serverRev`, leaving `examDates.it3100`/`dailyMinutes.it3100` unhydrated. Fixed with `isCapabilityCatchUp` flag; S18 now PASS.
+  2. `src/storage/db.ts` + `src/storage/outboxMiddleware.ts`: `savePostExamSelfCheck()` emitted duplicate `practice_attempt` rows (`pa-<uuid>` + `sc:...`, doubling D1 write amplification) and built `hlc` from raw `now`. Fixed by suppressing synthetic `pa-*` on `self_check*` verdicts and minting HLC via `mintDatabaseHlc()`; S6 now PASS (`length === 1`).
+- Fresh Final Verification Evidence:
+  - `npm run typecheck`: **EXIT 0** (`0` errors)
+  - `npm run lint`: **EXIT 0** (`0` errors, `8` warnings)
+  - `npm run test`: **EXIT 0** — **18/18 test files PASS, 233/233 tests PASS** (`7.72s`)
+  - `node scripts/compare-baseline-manifest.mjs`: **EXIT 0** (`27/27` pack SHA-256 unchanged, `2,186` stable IDs, `1,507` VERIFIED answers, `failures=0`)
+
+================================================================================
+[2026-12-10 02:53 +07:00] Phase O7 — Full Automated QA, Playwright E2E, 19 Screenshots, Security & Dist Hygiene (Board #37)
+================================================================================
+Files created/updated (strict ownership):
+- tests/e2e/it3100-oop.spec.ts (fixed final mock exam submit confirmation selector to match "Xác nhận nộp bài")
+- docs/v1.3/screenshots/01-home-4-subjects-desktop.png .. 19-existing-subject-regression.png (19/19 non-empty PNGs)
+- docs/v1.3/REGRESSION-REPORT.md
+- docs/v1.3/BROWSER-COMPATIBILITY-REPORT.md
+- docs/v1.3/SECURITY-REPORT.md
+- logs/workers/qa-integration-engineer.log
+
+Verification commands & fresh results:
+1. npm run check:tokens -> EXIT 0 (5130 refs, 151 unique, 129 tokens.css + 25 scoped, 0 undefined)
+2. npm run typecheck -> EXIT 0 (tsc --noEmit && tsc -p tsconfig.worker.json --noEmit)
+3. npm run lint -> EXIT 0 (0 errors, 4 pre-existing react-refresh warnings); npx eslint tests/e2e/it3100-oop.spec.ts -> EXIT 0
+4. npm run test -> EXIT 0 (18/18 files, 233/233 tests PASS)
+5. npm run validate:content -> EXIT 0 (2092 questions across 4 subjects, 0 errors, 0 warnings)
+6. node scripts/audit_content_quality.mjs -> EXIT 0 (it3100: ERROR=0 WARN=0 INFO=0 KaTeX=35; all 4: ERROR=0 WARN=16 INFO=3 KaTeX=5574 Figures=500)
+7. node scripts/compare-baseline-manifest.mjs -> EXIT 0 (27/27 baseline pack SHA-256 unchanged, 2186 stable IDs, 1507 VERIFIED answers, failures=0)
+8. npm run build -> EXIT 0 (3.56s)
+9. node scripts/check-dist-hygiene.mjs --dir dist --json -> EXIT 0 (ok=true, fileCount=740/20000, totalBytes=47688658 / 45.48 MiB, maxFile=packs/it3180/questions.json 5.73 MiB <= 25 MiB, approvedPdfCount=0 for IT3100, warnings=[], failures=[])
+10. npm audit --omit=dev -> EXIT 0 (0 vulnerabilities)
+11. npx playwright test tests/e2e/it3100-oop.spec.ts --workers=1 -> EXIT 0 (8/8 passed in 30.3s: 4 desktop-chromium 1440x900 + 4 mobile-chromium 390x844; 0 console errors, 0 page errors, 0 404s, 0px horizontal overflow)
+12. Screenshots verified: 19/19 PNGs in docs/v1.3/screenshots/ (01..19)
+13. Secret/PII/XSS scan: 0 real secrets, 0 unmasked emails/MSSV in code/packs/dist, 0 dangerouslySetInnerHTML in CodeBlockView.tsx, KaTeX trust:false enforced in MathText.tsx.
+
+Blockers: None (WebKit/Firefox/Safari/Edge honestly reported as BLOCKED_IN_HEADLESS_WEBKIT_ENV / MANUAL_PENDING / NOT_AVAILABLE / NOT_AVAILABLE_IN_MACOS_ENV).
+
+================================================================================
+[2026-12-10 03:00 +07:00] Phase O8.3 — Live Preview Smoke Verification & Final Release Gates (Board #44)
+================================================================================
+Preview target: https://<preview-worker>.workers.dev (Version ID 2120eadb-e4a4-4e60-9c4a-1dc14e3a9bf5)
+
+Live HTTP Smoke Checks (all PASS):
+- GET / -> 200 text/html, X-Robots-Tag: noindex, nofollow
+- GET /packs/it3100/manifest.json -> 200 application/json (schemaVersion 1.1.0, IT3100), X-Robots-Tag: noindex, nofollow
+- GET /packs/it3190/manifest.json -> 200 application/json (schemaVersion 1.0.0, IT3190), X-Robots-Tag: noindex, nofollow
+- GET /privacy -> 200 text/html, X-Robots-Tag: noindex, nofollow
+- GET /terms -> 200 text/html, X-Robots-Tag: noindex, nofollow
+- GET /materials/it3100-mat-001.pdf -> 404 text/plain; charset=utf-8 ("Not Found", Cache-Control: no-store), X-Robots-Tag: noindex, nofollow
+- GET /api/auth/session -> 200 application/json (authenticated: false, authConfigured: false, appEnv: "preview", protocolVersion: 1)
+- POST /api/sync/push (no auth / with Origin+CSRF) -> 403 application/json (CSRF_INVALID fail-closed)
+- GET /api/health -> 503 application/json (status: "degraded", appVersion: "1.3.0", dbConnected: false, authConfigured: false — expected for isolated Guest preview)
+- Direct font checks: lora-latin-700-normal-BHK4Pzk4.woff2 (200, 21044 B), be-vietnam-pro-vietnamese-700-normal-Csr0PCuG.woff2 (200, 12468 B)
+
+Live Playwright Smoke (Chrome 159.0.8154.59 against live URL):
+- desktop-chromium (1440x900): 28/28 functional + overflow checks PASS, 0 console errors, 0 page errors, 0 HTTP 4xx/5xx responses, 0 /api/sync/* requests
+- mobile-chromium (390x844): 28/28 functional + overflow checks PASS, 0 console errors, 0 page errors, 0 HTTP 4xx/5xx responses, 0 /api/sync/* requests
+
+Deliverables written:
+- docs/v1.3/PREVIEW-URL.txt
+- docs/v1.3/PREVIEW-DEPLOYMENT-REPORT.md
+- docs/v1.3/FINAL-RELEASE-GATES.md (complete G0-G15 table: G0-G14 PASS with honest notes; G15 BLOCKED_ON_OWNER_APPROVAL)
+- logs/workers/qa-integration-engineer.log
+
+Blockers: None (G15 intentionally gated on Owner Approval).
+
+================================================================================
+[2026-12-10 04:24 +07:00] RC2 Wave R0.1 — RC1 Baseline Audit & RC2 Implementation Plan (Board #50)
+================================================================================
+Git & Worktree Verification (read-only):
+- Worktree: <WORKTREE_ROOT>
+- Branch: feature/oop-expansion | HEAD: f29ef86218d8cd5d86ed6aca0a2d87869e165897
+- main SHA: 3dc81438f6a83cec2d1e405b4c95102ece3e0479
+- Clean working tree at R0.1 start (0 modified/untracked files).
+
+RC1 Content Manifest Snapshot (docs/v1.3/rc2/RC1-CONTENT-MANIFEST.json):
+- 4 subjects, 36 pack JSON shards hashed (SHA-256), 100% match with RC1 baseline table:
+  * 2,092 questions (1,920 VERIFIED, 130 PROVISIONAL, 23 CONFLICTING, 19 UNVERIFIED)
+  * Types: 1,772 single_choice, 205 multiple_choice, 62 true_false, 21 short_answer, 32 written_code
+  * 43 chapters, 102 topics, 57 lessons, 60 exams, 371 flashcards, 10 cheat sheets (172 entries), 500 figures
+  * 197 cataloged materials; PUBLICATION-MANIFEST.json (197 entries: 139 APPROVED_PUBLIC legacy, 37 PENDING_OWNER_REVIEW, 17 HOLD_PRIVACY, 2 DUPLICATE_ALIAS, 2 LOCAL_ONLY)
+
+Live Read-Only Comparison (Prod v1.2.0 vs RC1 Preview):
+- Prod v1.2.0 (https://<production-worker>.workers.dev):
+  * GET / -> 200; GET /api/health -> 200 (appVersion 1.2.0, dbConnected true, authConfigured true)
+  * HEAD /materials/it3190/it3190-mat-001-46da039a.pdf -> 200 application/pdf
+  * HEAD /materials/it3180/it3180-mat-001-bedf2de9.pdf -> 200 application/pdf
+  * HEAD /materials/it3120/it3120-mat-001-b4cd941d.pdf -> 200 application/pdf
+- Preview RC1 (https://<preview-worker>.workers.dev):
+  * GET / -> 200 (X-Robots-Tag: noindex, nofollow); GET /api/health -> 503 degraded (appVersion 1.3.0, guest preview)
+  * HEAD /materials/it3190/it3190-mat-001-46da039a.pdf -> 404 text/plain (CONFIRMS missing legacy staged PDFs in RC1!)
+  * HEAD /materials/it3180/it3180-mat-001-bedf2de9.pdf -> 404 text/plain
+  * HEAD /materials/it3120/it3120-mat-001-b4cd941d.pdf -> 404 text/plain
+
+Cloud Sync Constants Confirmed:
+- DB_SCHEMA_VERSION = 2 (src/storage/db.ts:69)
+- SYNC_PROTOCOL_VERSION = 1 (shared/sync-contract.ts:29)
+- SYNC_CAPABILITIES_HEADER = 'X-Exam-Studio-Sync-Caps' (shared/sync-contract.ts:34)
+
+Deliverables written:
+- docs/v1.3/rc2/RC1-CONTENT-MANIFEST.json
+- docs/v1.3/rc2/RC1-BASELINE-AUDIT.md
+- docs/v1.3/rc2/RC2-IMPLEMENTATION-PLAN.md
+- logs/workers/qa-integration-engineer.log
+
+Blockers: None.
+
+================================================================================
+[2026-12-10 05:10 +07:00] RC2 Waves R7 + R8 + R9.1 + R10.1/R10.2 — Full Automated QA, Staged Build, Action-Bar Geometry & Recordings (Board #61)
+================================================================================
+Files created/updated (strict ownership):
+- tests/unit/swarm-b-content-regression.test.ts (strengthened: strict 141 baseline + 56 IT3100 / 37 APPROVED_PUBLIC / 0 leaked r2ObjectKey)
+- tests/e2e/rc2-global-ux.spec.ts (new Playwright E2E suite — ESLint 0 errors/0 warnings)
+- docs/v1.3/rc2/ACTION-BAR-POSITION-TESTS.json (17/17 series, 310 transitions, allSeriesPassed=true, max ΔX=0.0px, max ΔY=0.0px)
+- docs/v1.3/rc2/screenshots/after/*.png (26/26 non-empty PNGs, 0 PII)
+- docs/v1.3/rc2/recordings/desktop-top-action-bar-acceptance.webm (1.7M)
+- docs/v1.3/rc2/recordings/mobile-bottom-action-bar-acceptance.webm (295K)
+- docs/v1.3/rc2/FOUR-SUBJECT-FEATURE-PARITY-MATRIX.md
+- docs/v1.3/rc2/ORIGINAL-EXAM-VIEWER-REPORT.md
+- docs/v1.3/rc2/RESPONSIVE-REGRESSION-REPORT.md
+- docs/v1.3/rc2/CONTENT-INTEGRITY-REPORT.md
+- docs/v1.3/rc2/GRADING-REGRESSION-REPORT.md
+- docs/v1.3/rc2/CLOUD-SYNC-COMPATIBILITY-REPORT.md
+- docs/v1.3/rc2/SECURITY-REPORT.md
+- docs/v1.3/rc2/FREE-TIER-REPORT.md
+- docs/v1.3/rc2/DESKTOP-TOP-ACTION-BAR-REPORT.md (appended Section 4 QA quantitative verification table)
+- logs/workers/qa-integration-engineer.log
+
+Verification commands & fresh results (ALL EXIT 0):
+1. npm run build:with-materials -> EXIT 0
+2. node scripts/check-dist-hygiene.mjs --dir dist --allow-approved-materials --json -> EXIT 0 (ok=true, 916/20000 files, 469.21 MiB / 492001634 B, max=19.17 MiB materials/it3100/it3100-mat-005-3e7ebf3e.pdf <= 25 MiB, approvedPdfs=176/176 [139 legacy + 37 IT3100], warnings=[], failures=[])
+3. npm run check:tokens -> EXIT 0 (5139 refs, 150 unique, 0 undefined)
+4. npm run typecheck -> EXIT 0 (app + worker, 0 errors)
+5. npm run lint -> EXIT 0 (0 errors, 4 pre-existing react-refresh warnings; rc2-global-ux.spec.ts & swarm-b-content-regression.test.ts 0 errors/0 warnings)
+6. npm run test -> EXIT 0 (18/18 files, 233/233 tests PASS)
+7. npm run validate:content -> EXIT 0 (2092 questions across 4 subjects, 0 errors, 0 warnings, 0 broken source links)
+8. node scripts/audit_content_quality.mjs -> EXIT 0 (ERROR=0, WARN=16, INFO=3, KaTeX=5574 err=0, Figures=500; it3100 ERROR=0 WARN=0 INFO=0)
+9. node scripts/compare-baseline-manifest.mjs -> EXIT 0 (27/27 pack shards, 2186 stableIds, 1507 VERIFIED, 139 baseline approvedPdfs, failures=0)
+10. npm audit --omit=dev -> EXIT 0 (0 vulnerabilities)
+11. npx playwright test tests/e2e/it3100-oop.spec.ts --workers=1 -> EXIT 0 (8/8 passed in 27.4s)
+12. npx playwright test tests/e2e/rc2-global-ux.spec.ts --workers=1 -> EXIT 0 (4/4 project-matched passed in 1.4m; 0 console/page/404 errors, 0 /api/sync/* calls, 0px overflow across 5 viewports + 960x800, 17/17 action-bar series ΔX=0.0px ΔY=0.0px, 5/5 representative staged PDFs HTTP 200 application/pdf %PDF-, 26 AFTER screenshots, 2 .webm recordings)
+
+Blockers: None. Ready for Wave R9.2 isolated preview redeploy & live RC2 verification.
+
+================================================================================
+[2026-12-10 05:21 +07:00] RC2 Wave R9.3 — Final Live Preview Verification (64d93b61) & Release Gates R0-R21 (Board #65, #70)
+================================================================================
+P0 Catch & Resolution:
+- Caught P0 on 95e7c740: live PDFs returned 200/206 directly, but UI split-pane failed closed ("Tài liệu chưa mở trực tuyến", canvas 0x0) because build:with-materials omitted VITE_MATERIALS_BASE_URL="/".
+- Patched by @legacy-materials (#69) + fail-closed bundle guard in check-dist-hygiene.mjs; redeployed by @coordinator (#70) as Version ID 64d93b61-e35f-45d8-b1e2-6c43631f9f73.
+
+Live Verification Results (https://<preview-worker>.workers.dev — 64d93b61):
+1. All 176/176 APPROVED_PUBLIC PDFs verified live (139/139 legacy + 37/37 OOP, Range: bytes=0-4 -> 200/206 application/pdf, %PDF-, exact byte size match).
+2. 3/3 full-file SHA-256 live downloads exact match: it3190-mat-001 (1951277 B), it3100-mat-002 (9501242 B), it3100-mat-029 (263500 B).
+3. 9/9 withheld non-public paths strict non-HTML 404 text/plain ("Not Found"): it3100-mat-014, 024, 028, 038, 044, 050, 052, it3120-mat-019, it3180-mat-069.
+4. Core endpoints: /, /privacy, /terms (200 + X-Robots-Tag: noindex, nofollow); /api/auth/session (200 guest mode); POST /api/sync/push (403 CSRF_INVALID); /api/health (503 degraded guest preview).
+5. Prod v1.2.0 read-only check: https://<production-worker>.workers.dev/api/health -> 200 ok (appVersion: "1.2.0", dbConnected: true) untouched.
+6. Live Playwright PDF.js <canvas> rendering (ALL 4 subjects + optimized m002 + redacted m029):
+   - IT3190 split-pane: 200 application/pdf (it3190-mat-015), canvas 514x665, 10 transitions ΔX=0.0px ΔY=0.0px aboveStem=10/10
+   - IT3180 split-pane: 200 application/pdf (it3180-mat-080), canvas 513x363
+   - IT3120 split-pane: 200 application/pdf (it3120-mat-026), canvas 514x665
+   - IT3100 split-pane: 200 application/pdf (it3100-mat-042), canvas 512x724, draftSelectedAriaChecked=true, 10 transitions ΔX=0.0px ΔY=0.0px aboveStem=10/10, postClose splitOpen=false bodyOverflow="clip visible"
+   - IT3100 optimized m002: 200 application/pdf, canvas 1161x821
+   - IT3100 redacted m029: 200 application/pdf, canvas 1168x1512
+   - IT3100 withheld m050: 0 new 4xx/404 responses
+   - Live Desktop (1440x900) & Mobile (390x844) smoke: 0 console errors, 0 page errors, 0 HTTP 4xx/5xx responses, 0 /api/sync/* calls, 0px overflow; mobile fixed bottom bar 10/10 ΔX=0.0px ΔY=0.0px.
+
+Refreshed & Added AFTER Screenshots (31 total in docs/v1.3/rc2/screenshots/after/):
+- Refreshed: 13-it3100-practice-split-pane-live-pdf.png, 25-it3100-material-viewer-withheld-local-only.png
+- Added: 27-it3190-split-pane-live-pdf.png, 28-it3180-split-pane-live-pdf.png, 29-it3120-split-pane-live-pdf.png, 30-it3100-optimized-m002-live-pdf.png, 31-it3100-redacted-m029-live-pdf.png
+
+Final Release Documents Written:
+- docs/v1.3/rc2/LEGACY-PDF-VERIFICATION-RESULTS.json (139/139 live verified)
+- docs/v1.3/rc2/OOP-LIVE-PDF-VERIFICATION-RESULTS.json (37/37 live verified)
+- docs/v1.3/rc2/PREVIEW-URL.txt
+- docs/v1.3/rc2/PREVIEW-DEPLOYMENT-REPORT.md
+- docs/v1.3/rc2/ORIGINAL-EXAM-VIEWER-REPORT.md
+- docs/v1.3/rc2/KNOWN-LIMITATIONS.md
+- docs/v1.3/rc2/OWNER-ACTION-REQUIRED.md
+- docs/v1.3/rc2/FINAL-RELEASE-GATES.md (R0-R21: 18 PASS, 3 PARTIAL [R15 guest preview sync, R18 env browser coverage, R21 awaiting coordinator ZIP], 1 BLOCKED [R20 Owner Approval])
+- logs/workers/qa-integration-engineer.log
+
+Blockers: None (R20 intentionally gated on Owner Approval; R21 ready for coordinator Review ZIP).

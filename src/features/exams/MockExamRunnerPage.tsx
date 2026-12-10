@@ -70,6 +70,7 @@ import {
   type Question,
   type QuestionOption,
   type QuestionProgressRecord,
+  type SelfCheckOutcome,
   type SharedContext,
   type SubjectId,
   type SubjectPack,
@@ -92,11 +93,23 @@ import {
   makeScopedId,
   observeClosedExamAttempts,
   saveExamAttemptAtomic,
+  savePostExamSelfCheck,
 } from '@/storage/db';
 import './exams.css';
 
 const ATTEMPT_OPTS_PREFIX = 'exam-studio:mock-opts:';
 const ATTEMPT_SYNC_CHANNEL = 'exam-studio:attempt-closed';
+const EXAM_TEXT_DEBOUNCE_MS = 1000;
+
+function isQuestionAnsweredInAttempt(
+  attempt: ExamAttemptRecord,
+  question: Question,
+): boolean {
+  if (question.questionType === 'short_answer' || question.questionType === 'written_code') {
+    return (attempt.textAnswers?.[question.id] ?? '').trim().length > 0;
+  }
+  return (attempt.answers[question.id]?.length ?? 0) > 0;
+}
 
 function resolveResultTabFromSearch(params: URLSearchParams): ResultTab {
   const tab = params.get('tab');
@@ -168,6 +181,7 @@ type ReviewFilter =
   | 'flagged'
   | 'ungraded'
   | 'provisional'
+  | 'written'
   | 'blank';
 
 function resolveDisplayOptions(
@@ -551,6 +565,13 @@ export function MockExamRunnerPage({
     };
   }, [isInProgress, activeAttemptId, subjectId, clearExamNavigationLock, pushToast]);
 
+  const [textSavedState, setTextSavedState] = useState<'idle' | 'saving' | 'saved'>('idle');
+  const [selfCheckByQid, setSelfCheckByQid] = useState<
+    Record<string, { outcome?: SelfCheckOutcome; rubricIds?: string[] }>
+  >({});
+  const [savingSelfCheckQid, setSavingSelfCheckQid] = useState<string | null>(null);
+  const pendingTextTimerRef = useRef<number | null>(null);
+
   // Wall-clock 1s countdown ticker while in_progress.
   useEffect(() => {
     if (!isInProgress) return undefined;
@@ -705,6 +726,63 @@ export function MockExamRunnerPage({
     [],
   );
 
+  // Hydrate post-exam SELF_CHECK rubric state from Dexie drafts/progress when attempt is closed.
+  useEffect(() => {
+    if (!subjectId || !attempt || attempt.status === 'in_progress') return undefined;
+    let cancelled = false;
+    void Promise.all([
+      db.questionDrafts.where('subjectId').equals(subjectId).toArray(),
+      db.questionProgress.where('subjectId').equals(subjectId).toArray(),
+    ])
+      .then(([drafts, progs]) => {
+        if (cancelled) return;
+        const next: Record<string, { outcome?: SelfCheckOutcome; rubricIds?: string[] }> = {};
+        for (const p of progs) {
+          if (p.lastSelfCheckOutcome) {
+            next[p.questionId] = { outcome: p.lastSelfCheckOutcome };
+          }
+        }
+        for (const d of drafts) {
+          if (d.selfCheckOutcome || d.selfCheckRubricIds) {
+            next[d.questionId] = {
+              outcome: d.selfCheckOutcome ?? next[d.questionId]?.outcome,
+              rubricIds: d.selfCheckRubricIds,
+            };
+          }
+        }
+        setSelfCheckByQid(next);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [subjectId, attempt]);
+
+  const flushPendingTextMutation = useCallback(() => {
+    if (pendingTextTimerRef.current !== null) {
+      window.clearTimeout(pendingTextTimerRef.current);
+      pendingTextTimerRef.current = null;
+      const latest = attemptRef.current;
+      if (latest && latest.status === 'in_progress') {
+        enqueueMutation((prev) => ({
+          ...prev,
+          textAnswers: latest.textAnswers,
+          updatedAt: Date.now(),
+        }));
+        setTextSavedState('saved');
+      }
+    }
+  }, [enqueueMutation]);
+
+  useEffect(() => {
+    return () => {
+      if (pendingTextTimerRef.current !== null) {
+        window.clearTimeout(pendingTextTimerRef.current);
+        pendingTextTimerRef.current = null;
+      }
+    };
+  }, []);
+
   // Sync questionProgress once upon finalization (never on page reload).
   const recordQuestionProgressOnSubmit = useCallback(
     async (report: EvaluatedExamReport, submittedAt: number) => {
@@ -724,6 +802,7 @@ export function MockExamRunnerPage({
             correctCount: (existing?.correctCount ?? 0) + (res.outcome === 'CORRECT' ? 1 : 0),
             wrongCount: (existing?.wrongCount ?? 0) + (res.outcome === 'INCORRECT' ? 1 : 0),
             lastSelectedOptionIds: res.selectedOptionIds,
+            ...(res.textAnswer !== undefined ? { lastTextAnswer: res.textAnswer } : {}),
             lastVerdict: res.verdict,
             lastVerificationStatus: q.verificationStatus,
             answerContractVersion: q.answerContractVersion,
@@ -751,7 +830,8 @@ export function MockExamRunnerPage({
       setSubmitModalOpen(false);
 
       try {
-        // Wait for any in-flight answer writes first.
+        // Flush any debounced text/code answer edits & wait for in-flight writes first.
+        flushPendingTextMutation();
         await writeQueueRef.current;
 
         const stored = await db.examAttempts.get(cur.attemptId);
@@ -858,6 +938,7 @@ export function MockExamRunnerPage({
       clearExamNavigationLock,
       searchParams,
       setSearchParams,
+      flushPendingTextMutation,
       recordQuestionProgressOnSubmit,
       pushToast,
     ],
@@ -931,8 +1012,88 @@ export function MockExamRunnerPage({
     [isTimedOutLocked, submitting, enqueueMutation],
   );
 
+  const handleChangeTextAnswer = useCallback(
+    (questionId: string, nextText: string) => {
+      if (isTimedOutLocked || submitting) return;
+      const cur = attemptRef.current;
+      if (!cur || cur.status !== 'in_progress') return;
+      const nextTextMap = { ...(cur.textAnswers ?? {}) };
+      if (nextText.length === 0) {
+        delete nextTextMap[questionId];
+      } else {
+        nextTextMap[questionId] = nextText;
+      }
+      const optimistic: ExamAttemptRecord = {
+        ...cur,
+        textAnswers: nextTextMap,
+        activeQuestionId: questionId,
+        updatedAt: Date.now(),
+      };
+      attemptRef.current = optimistic;
+      setAttempt(optimistic);
+      setTextSavedState('saving');
+
+      if (pendingTextTimerRef.current !== null) {
+        window.clearTimeout(pendingTextTimerRef.current);
+      }
+      pendingTextTimerRef.current = window.setTimeout(() => {
+        pendingTextTimerRef.current = null;
+        const latest = attemptRef.current;
+        if (!latest || latest.status !== 'in_progress') return;
+        enqueueMutation((prev) => ({
+          ...prev,
+          textAnswers: latest.textAnswers,
+          activeQuestionId: questionId,
+          updatedAt: Date.now(),
+        }));
+        setTextSavedState('saved');
+      }, EXAM_TEXT_DEBOUNCE_MS);
+    },
+    [isTimedOutLocked, submitting, enqueueMutation],
+  );
+
+  const handleSavePostExamSelfCheck = useCallback(
+    async (question: Question, outcome: SelfCheckOutcome, rubricIds: string[]) => {
+      if (!subjectId || !attempt) return;
+      setSavingSelfCheckQid(question.id);
+      try {
+        await savePostExamSelfCheck({
+          subjectId,
+          questionId: question.id,
+          examAttemptId: attempt.attemptId,
+          textAnswer: attempt.textAnswers?.[question.id] ?? '',
+          selfCheckOutcome: outcome,
+          selfCheckRubricIds: rubricIds,
+          verificationStatus: question.verificationStatus,
+          answerContractVersion: question.answerContractVersion,
+          contentVersion: question.contentVersion,
+        });
+        setSelfCheckByQid((prev) => ({
+          ...prev,
+          [question.id]: { outcome, rubricIds },
+        }));
+        pushToast({
+          tone: 'success',
+          title: 'Đã lưu tự chấm câu tự luận',
+          description: 'Bản chụp điểm trắc nghiệm của bài thi giữ nguyên không bị thay đổi.',
+        });
+      } catch (err) {
+        pushToast({
+          tone: 'error',
+          title: 'Không thể lưu tự chấm',
+          description: err instanceof Error ? err.message : 'Vui lòng thử lại.',
+        });
+      } finally {
+        setSavingSelfCheckQid(null);
+      }
+    },
+    [subjectId, attempt, pushToast],
+  );
+
   const handleJumpTo = useCallback(
     (idx: number) => {
+      flushPendingTextMutation();
+      setTextSavedState('idle');
       const clamped = Math.max(0, Math.min(orderedQuestions.length - 1, idx));
       const target = orderedQuestions[clamped];
       setActiveIndex(clamped);
@@ -945,7 +1106,7 @@ export function MockExamRunnerPage({
         }));
       }
     },
-    [orderedQuestions, enqueueMutation],
+    [orderedQuestions, enqueueMutation, flushPendingTextMutation],
   );
 
   const activeQuestion = orderedQuestions[activeIndex] ?? null;
@@ -968,6 +1129,12 @@ export function MockExamRunnerPage({
         e.preventDefault();
         handleToggleFlag(activeQuestion.id);
       } else if (/^[a-f1-6]$/.test(key)) {
+        if (
+          activeQuestion.questionType === 'short_answer' ||
+          activeQuestion.questionType === 'written_code'
+        ) {
+          return;
+        }
         const { options: disp } = resolveDisplayOptions(
           activeQuestion,
           clientOptions.optionOrderByQuestion,
@@ -1082,6 +1249,8 @@ export function MockExamRunnerPage({
       index: idx,
       result: resByQid.get(q.id) ?? null,
       selected: attempt.answers[q.id] ?? [],
+      textAnswer: attempt.textAnswers?.[q.id] ?? '',
+      isAnswered: isQuestionAnsweredInAttempt(attempt, q),
       isFlagged: flagSet.has(q.id),
     }));
   }, [attempt, report, orderedQuestions]);
@@ -1092,11 +1261,14 @@ export function MockExamRunnerPage({
     let flagged = 0;
     let ungraded = 0;
     let provisional = 0;
+    let written = 0;
     let blank = 0;
     for (const item of reviewItems) {
       if (item.isFlagged) flagged += 1;
-      if (item.selected.length === 0) blank += 1;
-      if (item.question.verificationStatus === 'VERIFIED') {
+      if (!item.isAnswered) blank += 1;
+      if (item.question.questionType === 'written_code') {
+        written += 1;
+      } else if (item.question.verificationStatus === 'VERIFIED') {
         if (item.result?.outcome === 'INCORRECT') wrong += 1;
         else if (item.result?.outcome === 'CORRECT') correct += 1;
       } else if (item.question.verificationStatus === 'PROVISIONAL') {
@@ -1112,6 +1284,7 @@ export function MockExamRunnerPage({
       flagged,
       ungraded,
       provisional,
+      written,
       blank,
     };
   }, [reviewItems]);
@@ -1122,20 +1295,34 @@ export function MockExamRunnerPage({
         case 'all':
           return true;
         case 'wrong':
-          return item.question.verificationStatus === 'VERIFIED' && item.result?.outcome === 'INCORRECT';
+          return (
+            item.question.questionType !== 'written_code' &&
+            item.question.verificationStatus === 'VERIFIED' &&
+            item.result?.outcome === 'INCORRECT'
+          );
         case 'correct':
-          return item.question.verificationStatus === 'VERIFIED' && item.result?.outcome === 'CORRECT';
+          return (
+            item.question.questionType !== 'written_code' &&
+            item.question.verificationStatus === 'VERIFIED' &&
+            item.result?.outcome === 'CORRECT'
+          );
         case 'flagged':
           return item.isFlagged;
         case 'ungraded':
           return (
-            item.question.verificationStatus === 'CONFLICTING' ||
-            item.question.verificationStatus === 'UNVERIFIED'
+            item.question.questionType !== 'written_code' &&
+            (item.question.verificationStatus === 'CONFLICTING' ||
+              item.question.verificationStatus === 'UNVERIFIED')
           );
         case 'provisional':
-          return item.question.verificationStatus === 'PROVISIONAL';
+          return (
+            item.question.questionType !== 'written_code' &&
+            item.question.verificationStatus === 'PROVISIONAL'
+          );
+        case 'written':
+          return item.question.questionType === 'written_code';
         case 'blank':
-          return item.selected.length === 0;
+          return !item.isAnswered;
       }
     });
   }, [reviewItems, reviewFilter]);
@@ -1242,7 +1429,7 @@ export function MockExamRunnerPage({
 
   if (!attemptLoaded || (!propPack && packState.loading)) {
     return (
-      <div className="page-container page-container--wide ex-page">
+      <div className="page-container page-container--wide ex-page ex-runner">
         <LoadingSkeleton variant="heading" width="46%" label="Đang tải phiên thi thử…" />
         <LoadingSkeleton variant="question" />
       </div>
@@ -1297,8 +1484,8 @@ export function MockExamRunnerPage({
   // =========================================================================
   if (attempt.status === 'in_progress') {
     const flagSet = new Set(attempt.flaggedQuestionIds);
-    const answeredCount = orderedQuestions.filter(
-      (q) => (attempt.answers[q.id]?.length ?? 0) > 0,
+    const answeredCount = orderedQuestions.filter((q) =>
+      isQuestionAnsweredInAttempt(attempt, q),
     ).length;
     const unansweredCount = orderedQuestions.length - answeredCount;
     const flaggedCount = attempt.flaggedQuestionIds.length;
@@ -1314,6 +1501,7 @@ export function MockExamRunnerPage({
             : 'ex-timer';
 
     const activeSel = activeQuestion ? attempt.answers[activeQuestion.id] ?? [] : [];
+    const activeTextAns = activeQuestion ? attempt.textAnswers?.[activeQuestion.id] ?? '' : '';
     const activeFlagged = activeQuestion ? flagSet.has(activeQuestion.id) : false;
     const activeDisp = activeQuestion
       ? resolveDisplayOptions(activeQuestion, clientOptions.optionOrderByQuestion)
@@ -1326,7 +1514,7 @@ export function MockExamRunnerPage({
     const visibleNavIndices = orderedQuestions
       .map((q, idx) => ({ q, idx }))
       .filter(({ q }) => {
-        if (navFilter === 'unanswered') return (attempt.answers[q.id]?.length ?? 0) === 0;
+        if (navFilter === 'unanswered') return !isQuestionAnsweredInAttempt(attempt, q);
         if (navFilter === 'flagged') return flagSet.has(q.id);
         return true;
       });
@@ -1336,7 +1524,7 @@ export function MockExamRunnerPage({
     const shortcutEndLetter = String.fromCharCode(64 + Math.max(1, maxLetterShortcutOpts));
 
     return (
-      <div className="page-container page-container--wide ex-page">
+      <div className="page-container page-container--wide ex-page ex-runner">
         {/* Sticky Active Exam Bar (REG-006: auto-unsticks on short viewports <=620px) */}
         <header
           className="ex-toolbar ex-runner-toolbar sticky-bar"
@@ -1448,6 +1636,9 @@ export function MockExamRunnerPage({
                 mode="exam"
                 selectedOptionIds={activeSel}
                 onChangeSelection={(next) => handleSelectOption(activeQuestion.id, next)}
+                textAnswer={activeTextAns}
+                onChangeTextAnswer={(next) => handleChangeTextAnswer(activeQuestion.id, next)}
+                draftSavedState={textSavedState}
                 disabled={isTimedOutLocked || submitting}
                 gradeResult={null}
                 showSolution={false}
@@ -1473,14 +1664,23 @@ export function MockExamRunnerPage({
                   </button>
                 }
                 footerSlot={
-                  activeSel.length > 0 && !isTimedOutLocked ? (
+                  (activeSel.length > 0 || activeTextAns.length > 0) && !isTimedOutLocked ? (
                     <button
                       type="button"
                       className="ex-btn ex-btn--sm ex-btn--ghost"
-                      onClick={() => handleSelectOption(activeQuestion.id, [])}
+                      onClick={() => {
+                        if (
+                          activeQuestion.questionType === 'short_answer' ||
+                          activeQuestion.questionType === 'written_code'
+                        ) {
+                          handleChangeTextAnswer(activeQuestion.id, '');
+                        } else {
+                          handleSelectOption(activeQuestion.id, []);
+                        }
+                      }}
                     >
                       <Eraser size={13} aria-hidden="true" />
-                      Xóa lựa chọn câu này
+                      Xóa bài làm câu này
                     </button>
                   ) : undefined
                 }
@@ -1581,9 +1781,10 @@ export function MockExamRunnerPage({
             ) : (
               <div className="ex-nav-grid">
                 {visibleNavIndices.map(({ q, idx }) => {
-                  const isAns = (attempt.answers[q.id]?.length ?? 0) > 0;
+                  const isAns = isQuestionAnsweredInAttempt(attempt, q);
                   const isFlag = flagSet.has(q.id);
                   const isCur = idx === activeIndex;
+                  const isWritten = q.questionType === 'written_code';
                   return (
                     <button
                       key={q.id}
@@ -1592,12 +1793,14 @@ export function MockExamRunnerPage({
                         'ex-nav-btn',
                         isAns ? 'ex-nav-btn--answered' : '',
                         isFlag ? 'ex-nav-btn--flagged' : '',
+                        isWritten ? 'ex-nav-btn--written' : '',
                         isCur ? 'ex-nav-btn--current' : '',
                       ]
                         .filter(Boolean)
                         .join(' ')}
                       aria-current={isCur ? 'step' : undefined}
-                      aria-label={`Câu ${idx + 1}${isAns ? ', đã trả lời' : ', chưa trả lời'}${isFlag ? ', đã đánh dấu phân vân' : ''}`}
+                      aria-label={`Câu ${idx + 1}${isWritten ? ' (Tự luận)' : ''}${isAns ? ', đã trả lời' : ', chưa trả lời'}${isFlag ? ', đã đánh dấu phân vân' : ''}`}
+                      title={isWritten ? `Câu ${idx + 1} · Tự luận / Viết mã` : `Câu ${idx + 1}`}
                       onClick={() => handleJumpTo(idx)}
                     >
                       {idx + 1}
@@ -1668,7 +1871,7 @@ export function MockExamRunnerPage({
           </div>
           {(() => {
             const firstUnansweredIdx = orderedQuestions.findIndex(
-              (q) => (attempt.answers[q.id]?.length ?? 0) === 0,
+              (q) => !isQuestionAnsweredInAttempt(attempt, q),
             );
             const firstFlaggedIdx = orderedQuestions.findIndex((q) => flagSet.has(q.id));
             const jumpFromModal = (idx: number) => {
@@ -1774,6 +1977,34 @@ export function MockExamRunnerPage({
   const reviewReturnTo = routes.subjectMockAttempt(subjectId, attempt.attemptId, {
     mode: 'review',
   });
+
+  // Separated objective MCQ vs deterministic short-answer vs SELF_CHECK written metrics
+  let mcqVerifiedTotal = 0;
+  let mcqVerifiedCorrect = 0;
+  let shortTotal = 0;
+  let shortVerifiedTotal = 0;
+  let shortVerifiedCorrect = 0;
+  let writtenSelfCheckedCount = 0;
+
+  for (const res of sc.results) {
+    if (res.questionType === 'written_code') {
+      if (selfCheckByQid[res.questionId]?.outcome) {
+        writtenSelfCheckedCount += 1;
+      }
+      continue;
+    }
+    if (res.questionType === 'short_answer') {
+      shortTotal += 1;
+      if (res.verificationStatus === 'VERIFIED') {
+        shortVerifiedTotal += 1;
+        if (res.outcome === 'CORRECT') shortVerifiedCorrect += 1;
+      }
+    } else if (res.verificationStatus === 'VERIFIED') {
+      mcqVerifiedTotal += 1;
+      if (res.outcome === 'CORRECT') mcqVerifiedCorrect += 1;
+    }
+  }
+  const hasMixedAssessment = sc.selfCheckCount > 0 || shortTotal > 0;
 
   const renderDelta = (delta: number | null | undefined, label?: string) => {
     if (delta === null || delta === undefined) return null;
@@ -1921,18 +2152,27 @@ export function MockExamRunnerPage({
           {/* HERO SCORECARD */}
           <section className="ex-report-hero" aria-label="Bảng điểm tổng hợp">
             <div className="ex-score-dial">
-              <span className="ex-score-dial__label">Điểm câu {VERIFICATION_LABELS.VERIFIED.toLowerCase()}</span>
+              <span className="ex-score-dial__label">
+                {sc.selfCheckCount > 0
+                  ? 'Phần khách quan (đã xác minh)'
+                  : `Điểm câu ${VERIFICATION_LABELS.VERIFIED.toLowerCase()}`}
+              </span>
               <span className="ex-score-dial__main">
                 {sc.verifiedPercent !== null ? `${sc.verifiedPercent.toFixed(1)}%` : '—'}
               </span>
               <span className="ex-score-dial__scale">
                 {sc.verifiedTotal > 0
-                  ? `${sc.verifiedCorrect}/${sc.verifiedTotal} câu đúng`
+                  ? `${sc.verifiedCorrect}/${sc.verifiedTotal} câu khách quan đúng`
                   : 'Chưa có câu xác minh'}
               </span>
-              {sc.simulatedScaleOfficial.score !== null && (
+              {sc.simulatedScaleOfficial.score !== null && sc.selfCheckCount === 0 && (
                 <span className="ex-badge ex-badge--accent ex-badge--mono">
                   {sc.simulatedScaleOfficial.score.toFixed(2)} / 10 (mô phỏng)
+                </span>
+              )}
+              {sc.selfCheckCount > 0 && (
+                <span className="ex-badge ex-badge--warning ex-badge--wrap">
+                  Chưa có điểm tổng cuối kỳ (còn {sc.selfCheckCount} câu tự luận chờ tự chấm)
                 </span>
               )}
               {comparison &&
@@ -1941,8 +2181,9 @@ export function MockExamRunnerPage({
                   'Chênh lệch tỉ lệ đúng so với lần thi liền trước',
                 )}
               <span className="ex-score-dial__note">
-                Thang 10 chỉ mang tính <strong>mô phỏng</strong> (chia đều trên câu đã xác minh),
-                không phải biểu điểm chính thức của giảng viên.
+                {sc.selfCheckCount > 0
+                  ? `Chỉ chấm tự động phần khách quan đã xác minh. ${sc.selfCheckCount} câu tự luận/viết mã tách riêng để tự đối chiếu barem và KHÔNG quy đổi thành điểm tổng chính thức.`
+                  : 'Thang 10 chỉ mang tính mô phỏng (chia đều trên câu đã xác minh), không phải biểu điểm chính thức của giảng viên.'}
               </span>
             </div>
 
@@ -1982,6 +2223,68 @@ export function MockExamRunnerPage({
                   </span>
                 </div>
               </div>
+
+              {/* Separated Assessment Sections for IT3100 (MCQ vs Short Answer vs Written SELF_CHECK) */}
+              {hasMixedAssessment && (
+                <div className="ex-card ex-card--compact ex-card--subtle" data-separated-scorecard="true">
+                  <div className="ex-separated-heading">
+                    Tách bạch kết quả theo từng phần đánh giá (không gộp trọng số chưa xác nhận)
+                  </div>
+                  <div className="ex-separated-grid">
+                    <div className="ex-separated-part">
+                      <span className="ex-separated-part__kicker">
+                        (a) Trắc nghiệm khách quan (Tự động chấm)
+                      </span>
+                      <span className="ex-separated-part__val">
+                        {mcqVerifiedCorrect}/{mcqVerifiedTotal} đúng
+                      </span>
+                      <span className="ex-separated-part__note">
+                        Chỉ tính câu đã xác minh (không trừ điểm câu chưa xác minh)
+                      </span>
+                    </div>
+
+                    {shortTotal > 0 && (
+                      <div className="ex-separated-part">
+                        <span className="ex-separated-part__kicker">
+                          (b) Trả lời ngắn (Chấm tất định Java)
+                        </span>
+                        <span className="ex-separated-part__val">
+                          {shortVerifiedCorrect}/{shortVerifiedTotal} đúng
+                        </span>
+                        <span className="ex-separated-part__note">
+                          Tổng {shortTotal} câu trả lời ngắn trong đề
+                        </span>
+                      </div>
+                    )}
+
+                    {sc.selfCheckCount > 0 && (
+                      <div className="ex-separated-part ex-separated-part--written">
+                        <span className="ex-separated-part__kicker">
+                          {shortTotal > 0 ? '(c)' : '(b)'} Tự luận / Viết mã (Chờ tự chấm barem)
+                        </span>
+                        <span className="ex-separated-part__val">
+                          {writtenSelfCheckedCount}/{sc.selfCheckCount} đã tự chấm
+                        </span>
+                        <span className="ex-separated-part__note">
+                          Đã viết bài {sc.writtenAnsweredCount}/{sc.selfCheckCount} câu · Tách riêng
+                          khỏi điểm khách quan
+                        </span>
+                        <button
+                          type="button"
+                          className="ex-btn ex-btn--sm ex-btn--primary"
+                          style={{ marginTop: '0.35rem', alignSelf: 'flex-start' }}
+                          onClick={() => {
+                            setReviewFilter('written');
+                            handleSwitchResultTab('review');
+                          }}
+                        >
+                          Mở barem tự chấm ({sc.selfCheckCount} câu)
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
 
               {/* Strictly separated non-VERIFIED counters (REG-009) */}
               {(sc.provisionalTotal > 0 || sc.conflictingCount > 0 || sc.unverifiedCount > 0) && (
@@ -2204,6 +2507,15 @@ export function MockExamRunnerPage({
                   <span className="ex-pill__count">{reviewCounts.provisional}</span>
                 </button>
               )}
+              {reviewCounts.written > 0 && (
+                <button
+                  type="button"
+                  className={`ex-pill${reviewFilter === 'written' ? ' ex-pill--active' : ''}`}
+                  onClick={() => handleSelectReviewFilter('written')}
+                >
+                  Tự luận (Tự chấm) <span className="ex-pill__count">{reviewCounts.written}</span>
+                </button>
+              )}
               {reviewCounts.blank > 0 && (
                 <button
                   type="button"
@@ -2239,57 +2551,70 @@ export function MockExamRunnerPage({
                 }
               />
             ) : (
-              filteredReviewItems.map(({ question, index, result, selected, isFlagged }) => {
-                const disp = resolveDisplayOptions(
-                  question,
-                  clientOptions.optionOrderByQuestion,
-                );
-                const sharedCtx = question.sharedContextId
-                  ? contextsById.get(question.sharedContextId) ?? null
-                  : null;
-                const qNumLabel = formatOriginalExamQuestionLabel(
-                  question,
-                  attempt.mode === 'original_exam' ? attempt.examId : null,
-                  index,
-                  orderedQuestions.length,
-                );
-                const qSources = resolveQuestionSources(question, materialsById, {
-                  includeAnswerProvenance: true,
-                  questionLabel: qNumLabel,
-                });
-                return (
-                  <QuestionCard
-                    key={question.id}
-                    question={question}
-                    sharedContext={sharedCtx}
-                    mode="review"
-                    selectedOptionIds={selected}
-                    disabled
-                    gradeResult={result}
-                    showSolution
-                    displayOptions={disp.options}
-                    optionsShuffled={disp.isShuffled}
-                    questionNumberLabel={qNumLabel}
-                    chapterLabel={chapterLabels.chapters.get(question.chapterId)}
-                    topicLabel={chapterLabels.topics.get(question.topicId)}
-                    materialsById={materialsById}
-                    lessonsById={lessonsById}
-                    examsById={examsById}
-                    returnTo={reviewReturnTo}
-                    returnLabel={`Xem lại: ${displayTitle}`}
-                    onOpenSource={(ref) => sourceViewer.openForQuestion(qSources, ref)}
-                    headerActions={
-                      <SourceTriggerButton
-                        label={qSources.triggerLabel}
-                        active={sourceViewer.isQuestionOpen(question.id)}
-                        title={qSources.targets[0]?.optionLabel}
-                        onClick={() => sourceViewer.toggleForQuestion(qSources)}
-                      />
-                    }
-                    isFlagged={isFlagged}
-                  />
-                );
-              })
+              filteredReviewItems.map(
+                ({ question, index, result, selected, textAnswer, isFlagged }) => {
+                  const disp = resolveDisplayOptions(
+                    question,
+                    clientOptions.optionOrderByQuestion,
+                  );
+                  const sharedCtx = question.sharedContextId
+                    ? contextsById.get(question.sharedContextId) ?? null
+                    : null;
+                  const qNumLabel = formatOriginalExamQuestionLabel(
+                    question,
+                    attempt.mode === 'original_exam' ? attempt.examId : null,
+                    index,
+                    orderedQuestions.length,
+                  );
+                  const qSources = resolveQuestionSources(question, materialsById, {
+                    includeAnswerProvenance: true,
+                    questionLabel: qNumLabel,
+                  });
+                  const savedSelfCheck = selfCheckByQid[question.id];
+                  return (
+                    <QuestionCard
+                      key={question.id}
+                      question={question}
+                      sharedContext={sharedCtx}
+                      mode="review"
+                      selectedOptionIds={selected}
+                      textAnswer={textAnswer}
+                      selfCheckOutcome={savedSelfCheck?.outcome}
+                      selfCheckRubricIds={savedSelfCheck?.rubricIds}
+                      onSaveSelfCheck={
+                        question.questionType === 'written_code'
+                          ? (outcome, rubricIds) =>
+                              handleSavePostExamSelfCheck(question, outcome, rubricIds)
+                          : undefined
+                      }
+                      savingSelfCheck={savingSelfCheckQid === question.id}
+                      disabled
+                      gradeResult={result}
+                      showSolution
+                      displayOptions={disp.options}
+                      optionsShuffled={disp.isShuffled}
+                      questionNumberLabel={qNumLabel}
+                      chapterLabel={chapterLabels.chapters.get(question.chapterId)}
+                      topicLabel={chapterLabels.topics.get(question.topicId)}
+                      materialsById={materialsById}
+                      lessonsById={lessonsById}
+                      examsById={examsById}
+                      returnTo={reviewReturnTo}
+                      returnLabel={`Xem lại: ${displayTitle}`}
+                      onOpenSource={(ref) => sourceViewer.openForQuestion(qSources, ref)}
+                      headerActions={
+                        <SourceTriggerButton
+                          label={qSources.triggerLabel}
+                          active={sourceViewer.isQuestionOpen(question.id)}
+                          title={qSources.targets[0]?.optionLabel}
+                          onClick={() => sourceViewer.toggleForQuestion(qSources)}
+                        />
+                      }
+                      isFlagged={isFlagged}
+                    />
+                  );
+                },
+              )
             )}
           </div>
           </SourceViewerSplitLayout>

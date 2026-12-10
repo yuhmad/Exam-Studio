@@ -2,6 +2,8 @@ import {
   ACCOUNT_EXPORT_FORMAT_ID,
   AccountDeleteRequestSchema,
   CLOUD_SYNC_APP_VERSION,
+  parseSyncClientCapabilities,
+  SYNC_CAPABILITIES_HEADER,
   SYNC_PROTOCOL_VERSION,
   type AccountDeleteResponse,
   type AccountExportResponse,
@@ -20,6 +22,7 @@ import {
 } from './http';
 import { checkRateLimit, RATE_LIMITS } from './rateLimit';
 import {
+  filterAndProjectRecordsForCapabilities,
   formatZodIssues,
   getNowMs,
   handleD1Error,
@@ -122,7 +125,13 @@ export async function handleAccountExport(
       lastSeenAtMs: Number(row.last_seen_at_ms),
     }));
 
-    const records = (recordsResult.results ?? []).map(rowToSyncServerRecord);
+    const clientCaps = parseSyncClientCapabilities(request.headers.get(SYNC_CAPABILITIES_HEADER));
+    const acceptHeader = (request.headers.get('Accept') ?? '').trim().toLowerCase();
+    const isLegacySpaJsonFetch = clientCaps.isLegacyV12 && acceptHeader === 'application/json';
+    const rawRows = recordsResult.results ?? [];
+    const records = isLegacySpaJsonFetch
+      ? filterAndProjectRecordsForCapabilities(rawRows, clientCaps)
+      : rawRows.map(rowToSyncServerRecord);
     const exportedAt = new Date(nowMs).toISOString();
     const dateStamp = exportedAt.slice(0, 10);
 

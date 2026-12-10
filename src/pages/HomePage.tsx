@@ -10,6 +10,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Clock, Timer } from 'lucide-react';
 import { useApp } from '@/app/AppContext';
 import { ExamStudioMonogram } from '@/app/Layout';
+import { createSubjectRecord } from '@shared/subjects';
 import { SUBJECT_IDS, routes } from '@/app/routes';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { AccountMenu } from '@/features/account';
@@ -45,22 +46,109 @@ function createEmptyActivity(): SubjectActivitySummary {
 }
 
 function createEmptyActivityMap(): Record<SubjectId, SubjectActivitySummary> {
-  return {
-    it3190: createEmptyActivity(),
-    it3180: createEmptyActivity(),
-    it3120: createEmptyActivity(),
-  };
+  return createSubjectRecord(createEmptyActivity);
 }
 
 function countAnsweredInAttempt(attempt: ExamAttemptRecord): number {
   let count = 0;
   for (const qid of attempt.questionOrder) {
     const selected = attempt.answers[qid];
-    if (selected && selected.length > 0) {
+    const textAns = attempt.textAnswers?.[qid];
+    if ((selected && selected.length > 0) || (textAns !== undefined && textAns.trim().length > 0)) {
       count += 1;
     }
   }
   return count;
+}
+
+function SubjectCardIcon({ subjectId }: { readonly subjectId: SubjectId }) {
+  switch (subjectId) {
+    case 'it3190':
+      return (
+        <svg
+          className="ov-subject-card__icon"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="6" cy="18" r="2" />
+          <circle cx="11" cy="12" r="2" />
+          <circle cx="18" cy="6" r="2" />
+          <circle cx="17" cy="16" r="1.75" />
+          <path d="M4 20h16" />
+          <path d="M4 4v16" />
+          <path d="M7.5 16.5L16.5 7.5" />
+        </svg>
+      );
+    case 'it3180':
+      return (
+        <svg
+          className="ov-subject-card__icon"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="4" width="18" height="5" rx="1.5" />
+          <rect x="3" y="13" width="8" height="7" rx="1.5" />
+          <rect x="13" y="13" width="8" height="7" rx="1.5" />
+          <path d="M7 9v4" />
+          <path d="M17 9v4" />
+        </svg>
+      );
+    case 'it3120':
+      return (
+        <svg
+          className="ov-subject-card__icon"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="4" width="7" height="6" rx="1.2" />
+          <rect x="14" y="14" width="7" height="6" rx="1.2" />
+          <path d="M10 7h5a2 2 0 0 1 2 2v5" />
+          <path d="M14.5 11.5L17 14l2.5-2.5" />
+        </svg>
+      );
+    case 'it3100':
+      return (
+        <svg
+          className="ov-subject-card__icon"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="18" height="18" rx="2.5" />
+          <path d="M3 9h18" />
+          <path d="M9.5 13L7 15.5 9.5 18" />
+          <path d="M14.5 13L17 15.5 14.5 18" />
+          <path d="M12.8 12.6L11.2 18.4" />
+        </svg>
+      );
+  }
 }
 
 function formatSubjectProgressLine(summary: SubjectActivitySummary): string | null {
@@ -372,8 +460,12 @@ export function HomePage() {
               >
                 <div className="ov-subject-card__body">
                   <div className="ov-subject-card__identity">
+                    <span className={`ov-subject-card__icon-wrap ov-subject-card__icon-wrap--${sid}`}>
+                      <SubjectCardIcon subjectId={sid} />
+                    </span>
                     <span className={`ov-dot ov-dot--${sid}`} aria-hidden="true" />
                     <span className="ov-course-code">{meta.courseCode}</span>
+                    <span className="ov-subject-card__short">{meta.shortName}</span>
                   </div>
                   <h2 className="ov-subject-card__title">{meta.nameVi}</h2>
                   {progressLine && (

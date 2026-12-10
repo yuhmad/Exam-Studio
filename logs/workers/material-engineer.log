@@ -1,0 +1,76 @@
+# Worker Log — material-engineer (Exam Studio v1.3.0 — Phase O1: IT3100 OOP Material Inventory)
+
+- **Timestamp (UTC):** 2026-12-09T18:38:00Z
+- **Branch / Worktree:** `feature/oop-expansion` (`<WORKTREE_ROOT>`)
+- **Source Located (STRICTLY READ-ONLY):** `Exam Web/Subjects/OOP IT3100` (0 source files modified/moved/deleted; outside Git)
+- **Gitignored Extraction Cache:** `.extracted/it3100/` (`text/` 49 PDFs, `ocr/` 20 files / 97 pages, `raw_scan.json`, `ocr_jobs.json`, verified gitignored via `.gitignore:58`)
+
+## Commands Executed
+1. Targeted read-only search in authorized directories (`$HOME/Documents/Web ôn thi`, `$HOME/Documents`, `$HOME/Downloads`, `$HOME/Desktop`, worktree) -> located `Subjects/OOP IT3100/` (56 non-junk files + 3 `.DS_Store`).
+2. `git check-ignore -v .extracted/it3100/test.txt` -> confirmed `.gitignore:58:.extracted/`.
+3. `/opt/anaconda3/bin/python3 scripts/it3100_extract_scan.py` -> scanned all 56 files (SHA-256, MIME, size, pages, PyMuPDF text extraction, image/vector detection, PII scan, shingle similarity); exit 0.
+4. `swiftc -O scripts/it3100_ocr.swift -o .extracted/it3100/it3100_ocr && .extracted/it3100/it3100_ocr .extracted/it3100/ocr_jobs.json` -> single sequential Apple Vision OCR pass (`vi-VT` + `en-US`, `.accurate`) on 20 scanned/image files (97 pages: all 7 `.jpg` files + all small/medium scanned exams + representative sample pages of `m025` & `m050`); exit 0.
+5. Cross-modal text+OCR shingle duplicate check + MuPDF warning sweep + vector-highlight check (`m030`) + metadata MSSV key audit (`m015`, `m027`, `m028`, `m029`, `m041`) + UIT C++ language check (`m052`); exit 0.
+6. `/opt/anaconda3/bin/python3 scripts/it3100_inventory.py` -> generated `docs/v1.3/MATERIAL-INVENTORY.json` (158,944 bytes, zero raw PII asserted); exit 0.
+7. `/opt/anaconda3/bin/python3 scripts/it3100_render_reports.py` -> generated all 5 Markdown reports with zero raw PII asserted; exit 0.
+8. Independent PII / absolute-path / schema audit across all 6 deliverables + `git status --short` -> `AUDIT_OK: 6 deliverables verified, 0 PII/abs-path errors=0, materials=56, chapters=12, cached_text=49, cached_ocr=20`.
+
+## Files Created
+- `scripts/it3100_extract_scan.py`
+- `scripts/it3100_ocr.swift`
+- `scripts/it3100_inventory.py`
+- `scripts/it3100_render_reports.py`
+- `docs/v1.3/MATERIAL-INVENTORY.json`
+- `docs/v1.3/MATERIAL-INVENTORY.md`
+- `docs/v1.3/SOURCE-COVERAGE-REPORT.md`
+- `docs/v1.3/DUPLICATION-REPORT.md`
+- `docs/v1.3/PUBLICATION-REVIEW.md`
+- `docs/v1.3/EXTRACTION-ISSUES.md`
+- `logs/workers/material-engineer.log`
+
+## Key Findings Summary
+- **Files:** 56 non-junk files (49 PDF + 7 JPG; 55 unique + 1 exact SHA-256 duplicate `it3100-mat-028` -> `it3100-mat-029`), 374.15 MiB total (2,086 pages / 2,050 unique pages), 0 corrupt, 0 encrypted, 25 NFD paths.
+- **Categories (all / unique):** 1. Official lecture slides: 12; 2. HUST past exams: 14 (13 unique); 3. HUST mock exams: 3; 4. Question banks: 3; 5. Theory summaries: 1; 6. Java exercises: 1; 7. Written-answer exams: 14; 8. External university materials: 8; 9. Unclassified: 0.
+- **Verified Institution Breakdown:** 47 HUST (46 unique — including 4 HUST exams misplaced in `exams/OtherSchool/`: `m045`, `m046`, `m047`, `m048`), 8 External University (4 UET-VNU, 1 PTIT INT1332, 1 HCMUT, 1 TDTU, 1 UIT VNU-HCM C++), 1 Unknown likely HUST (`m049`).
+- **12-Chapter Slide Verification:** 12/12 present (`Bai 01`–`Bai 12`, 794 pages). 8 exact matches, 3 expanded official titles (Ch.1, Ch.11, Ch.12), 1 shorter cover title (`Bai 02: Cú pháp Java cơ bản` with UML explicitly in p.3 objectives & filename). All 12 slides have PowerPoint ToUnicode ligature corruption in extracted text requiring normalization.
+- **Deduplication:** 1 exact SHA-256 dup (`m028`/`m029`), 5 document-level near-dup groups (7 redundant copies saving 76.52 MiB, including 53.69 MiB `oop.pdf`), 3 partial question-overlap groups (`m035` 387-question MS Forms bank overlaps 30–44% with `20221`/`20222`/`20202`).
+- **Publication & Privacy (default-deny):** 0 `APPROVED_PUBLIC`, 37 `PENDING_OWNER_REVIEW` (27 `CLEAN` + 10 `NEEDS_MANUAL_REVIEW`), 17 `HOLD_PRIVACY` (`REDACTION_REQUIRED`: 13 Studocu downloader-email PDFs, 2 scanned exams with handwritten name/MSSV `m019` & `m026`, 3 non-Studocu files with 8-digit student ID in PDF `author` metadata `m027`/`m029` plus `m015`/`m041`, and UIT cover name/MSSV `m052`), 1 `LOCAL_ONLY` (`m038` 53.69 MiB > 25 MiB dup), 1 `DUPLICATE_ALIAS` (`m028`).
+- **Cloudflare 25 MiB Gate:** 3 PDFs exceed 25 MiB (`m002` 46.92 MiB, `m011` 44.65 MiB, `m038` 53.69 MiB).
+- **Critical Ingestion Notes:** `m052` (UIT) is **C++** (578 C++ markers vs 1 Java) — exclude from IT3100 Java bank; `m030` (20242) encodes student answers as yellow vector highlight rects (`RGB 1.0, 0.94, 0.4`); `m035` (387q MS Forms) was submitted blank (`0/198` + `0/189`, answers unrevealed).
+
+## Blockers
+- None. Ready for Phase O2/O3 content authoring and owner publication review.
+
+---
+
+# Phase O4 Addendum — Final IT3100 Pack Assembly & Validation Gates
+
+- **Timestamp (UTC):** 2026-12-09T19:39:30Z
+- **Files Created / Updated:**
+  - `scripts/it3100_assemble_pack.py`
+  - `public/packs/it3100/{manifest,chapters,lessons,questions,exams,cheatsheets,flashcards,materials,contexts}.json` (9 shards, `2,690,878` bytes, `schemaVersion: "1.1.0"`, `packVersion: "1.3.0"`)
+  - `docs/content/PUBLICATION-MANIFEST.json` (ADDITIVE ONLY — appended 56 default-deny `it3100` records; 141 baseline records untouched; 0 unapproved PDFs in `public/materials/`)
+  - `docs/v1.3/OOP-CONTENT-REPORT.md`
+  - `docs/v1.3/QUESTION-QUALITY-REPORT.md`
+  - Note: `public/packs/index.json` does not exist in this repository (packs are discovered via `shared/subjects.ts` -> `/packs/<subjectId>/manifest.json`).
+
+## Assembled IT3100 Totals (Exact)
+- **Chapters / Topics / Lessons:** `12` chapters / `36` topics / `13` lessons (all 13 populated with verified `selfCheckQuestionIds`)
+- **Questions:** `485` unique (`261` HUST + `224` Supplementary; `0` cross-pool exact duplicates merged; conservative code-token-exact dedup preserved all distinct Java variants)
+  - By `verificationStatus`: `VERIFIED: 413` (`85.2%`), `PROVISIONAL: 63`, `CONFLICTING: 9` (`correctOptionIds: []`, `competingAnswers >= 2`), `UNVERIFIED: 0`
+  - By `questionType`: `single_choice: 327`, `multiple_choice: 80`, `true_false: 25`, `short_answer: 21`, `written_code: 32` (`SELF_CHECK` + rubric + model solution)
+- **Exams:** `18` (`11` HUST + `7` Supplementary; `7 COMPLETE / 7 PARTIAL / 4 EXCERPT`; `0` `GENERATED_PRACTICE` contamination)
+- **Flashcards / Cheat Sheets:** `126` flashcards / `3` cheat sheets (`41` entries)
+- **Materials / Contexts / Figures:** `56` materials (`55` unique + `1` `DUPLICATE_ALIAS`, `0` `APPROVED_PUBLIC`, `0` files copied to `public/materials/`) / `0` contexts / `0` figures
+- **Combined v1.3.0 Platform Totals (4 subjects):** `2,092` unique questions (`1,920 VERIFIED`, `130 PROVISIONAL`, `23 CONFLICTING`, `19 UNVERIFIED`), `60` exams, `57` lessons, `371` flashcards, `10` cheat sheets, `197` cataloged materials (`139` approved baseline PDFs untouched), `500` figures.
+
+## Hygiene Fixes Applied During Assembly
+1. Normalized `'\uffff'` -> `U+FFFF / 0xFFFF` in `it3100-q-ot35-038.optionExplanations.opt-a` (cleared `LITERAL_GLYPH_ESCAPE`).
+2. Rewrote Hint 1 on `it3100-q-dm202-006`, `it3100-q-ot35-021`, `it3100-q-ot35-034` (cleared 3 `HINT1_VERBATIM_ANSWER_LEAK` warnings).
+3. Clarified stem on `it3100-q-ck242-008` to distinguish its 2024.2 code variant from `it3100-q-ck241-002` (cleared `UNMERGED_DUPLICATE_QUESTION`).
+4. Coordinated with `@architecture-engineer` (#34/#35) to fix `normOptionText` in `scripts/audit_content_quality.mjs` for case/operator-sensitive Java options (`C`/`C++`/`C#`, `-1`/`1`, `int...`/`int`, `interface`/`Interface`).
+
+## Fresh Verification Gate Outputs (All EXIT 0)
+1. `npm run validate:content`: **EXIT 0** — `Result: PASS — 0 error(s), 0 warning(s), 0 broken source link(s), 0 exam contamination(s).`
+2. `node scripts/audit_content_quality.mjs`: **EXIT 0** — `it3100`: `ERROR=0 | WARN=0 | INFO=0 | KaTeX=35 (err=0)`; overall 4 subjects: `ERROR=0 | WARN=16 | INFO=3 | KaTeX=5574 | Figures=500`.
+3. `node scripts/compare-baseline-manifest.mjs`: **EXIT 0** — `PASS — packFiles=27/27 questions=1607 verified=1507 exams=42 lessons=44 flashcards=245 cheatsheetEntries=131 figures=500 approvedPdfs=139`, `stableIdsChecked=2186, verifiedAnswersChecked=1507, failures=0`.

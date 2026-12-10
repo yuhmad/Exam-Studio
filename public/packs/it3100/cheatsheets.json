@@ -1,0 +1,1295 @@
+[
+  {
+    "id": "it3100-cs-master-12ch",
+    "subjectId": "it3100",
+    "title": "IT3100 — Tờ tổng hợp toàn diện 12 Chương ôn thi cuối kỳ",
+    "subtitle": "Tóm tắt mật độ cao bám sát 12 bài giảng chính thức HUST IT3100 (Bài 1–Bài 12) + bộ bài tập m016",
+    "printColumnsDefault": 2,
+    "estimatedPrintPages": 4,
+    "updatedAt": "2026-12-10T02:00:00Z",
+    "groups": [
+      {
+        "id": "it3100-csg-ch01",
+        "topicId": "it3100-tp-oop-fundamentals",
+        "title": "CH1. Tổng quan OOP & Nền tảng Java",
+        "order": 1,
+        "entries": [
+          {
+            "id": "it3100-cse-m-01",
+            "kind": "DEFINITION",
+            "title": "4 nguyên lý OOP & Công thức tư duy",
+            "body": "- **Trừu tượng hóa** (*What* — giữ đặc trưng chính), **Đóng gói** (*How* — che giấu cài đặt), **Kế thừa** (*is-a* — tái sử dụng lớp), **Đa hình** (*one name, many forms*).\n- Hướng cấu trúc: `Data + Algorithms = Program` vs OOP: `Objects + Messages = Program`.",
+            "sourceRef": {
+              "materialId": "it3100-mat-001",
+              "pdfPage": 22,
+              "section": "Bài 1: 4 nguyên lý OOP",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch1",
+              "oop"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3100-cse-m-02",
+            "kind": "TERM",
+            "title": "JDK / JRE / JVM & Luồng biên dịch Bytecode",
+            "body": "- `JVM ⊂ JRE ⊂ JDK`: `.java` → `javac` → **Bytecode `.class`** (độc lập OS) → **JVM** (phụ thuộc OS) thông dịch/JIT.\n- Tệp `.java` có tối đa **1 lớp `public`** trùng tên tệp; chạy bằng `java TenLop` (không ghi `.class`).",
+            "sourceRef": {
+              "materialId": "it3100-mat-001",
+              "pdfPage": 35,
+              "section": "Bài 1: Mô hình dịch Java",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch1",
+              "jvm",
+              "bytecode"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3100-csg-ch02",
+        "topicId": "it3100-tp-java-syntax-types",
+        "title": "CH2. Cú pháp Java cơ bản, Mảng & Giới thiệu UML",
+        "order": 2,
+        "entries": [
+          {
+            "id": "it3100-cse-m-03",
+            "kind": "DEFINITION",
+            "title": "8 kiểu nguyên thủy, Literal & Numeric Promotion",
+            "body": "- `byte`(8), `short`(16), `int`(32), `long`(64, `L`), `float`(32, `f`), `double`(64), `char`(16, không dấu `0..65535`), `boolean` (`true`/`false`).\n- `byte`/`short`/`char` tính toán tự nâng lên `int` (`short c = a+b;` lỗi; `a += b;` hợp lệ). Hằng `032` = hệ 8 ($26_{10}$); `10/3 = 3`.",
+            "sourceRef": {
+              "materialId": "it3100-mat-002",
+              "pdfPage": 23,
+              "section": "Bài 2: Primitive & Casting",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch2",
+              "primitive",
+              "casting"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3100-cse-m-04",
+            "kind": "TIP",
+            "title": "Điều khiển, Mảng & Nhóm biểu đồ UML",
+            "body": "- `switch` cấm `long`/`float`/`double`/`boolean`; thiếu `break` gây **fall-through**.\n- Kích thước: `arr.length` (mảng), `str.length()` (String), `list.size()` (Collection); mảng 2D có thể lởm chởm (`new int[3][]`).\n- **UML Cấu trúc (tĩnh):** Class, Object, Package, Component, Deployment. **Hành vi (động):** Use Case, Activity, State, Sequence, Communication.",
+            "sourceRef": {
+              "materialId": "it3100-mat-002",
+              "pdfPage": 71,
+              "section": "Bài 2: Mảng & UML",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch2",
+              "array",
+              "uml"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "it3100-csg-ch03",
+        "topicId": "it3100-tp-encapsulation-access",
+        "title": "CH3. Trừu tượng hóa, Đóng gói & Access Modifiers",
+        "order": 3,
+        "entries": [
+          {
+            "id": "it3100-cse-m-05",
+            "kind": "DEFINITION",
+            "title": "Chữ ký phương thức, Package & Getter/Setter",
+            "body": "- **Chữ ký phương thức** = `tên + danh sách kiểu tham số` (KHÔNG gồm kiểu trả về).\n- Thứ tự file: `package` → `import` → `class`; `java.lang` tự động import.\n- Đóng gói: thuộc tính `private` + `getter` (không đổi trạng thái) + `setter` (kiểm tra tính hợp lệ).",
+            "sourceRef": {
+              "materialId": "it3100-mat-003",
+              "pdfPage": 24,
+              "section": "Bài 3: Signature & Encapsulation",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch3",
+              "encapsulation",
+              "signature"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3100-cse-m-06",
+            "kind": "PITFALL",
+            "title": "Phạm vi 4 Access Modifiers & Top-level Class",
+            "body": "- `private` < `default` (cùng gói) < `protected` (cùng gói + lớp con khác gói) < `public`.\n- Lớp ngoài cùng chỉ được `public` hoặc `default` (cấm `private`/`protected`).",
+            "sourceRef": {
+              "materialId": "it3100-mat-003",
+              "pdfPage": 28,
+              "section": "Bài 3: Access Modifiers",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch3",
+              "access-modifiers"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3100-csg-ch04",
+        "topicId": "it3100-tp-constructors-this",
+        "title": "CH4. Constructor, Bộ nhớ Stack/Heap & So sánh",
+        "order": 4,
+        "entries": [
+          {
+            "id": "it3100-cse-m-07",
+            "kind": "DEFINITION",
+            "title": "Quy tắc Constructor, Mảng đối tượng & this",
+            "body": "- Trùng tên lớp, **không kiểu trả về** (thêm `void` thành method thường!), cấm `abstract/static/final`, không kế thừa.\n- Tự viết constructor bất kỳ → **mất default constructor tự sinh**.\n- `new Student[5]` tạo **0 đối tượng `Student`** (5 tham chiếu `null`). Cấm `this` trong `static`.",
+            "sourceRef": {
+              "materialId": "it3100-mat-004",
+              "pdfPage": 14,
+              "section": "Bài 4: Constructor & Object Array",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch4",
+              "constructor",
+              "this"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3100-cse-m-08",
+            "kind": "PITFALL",
+            "title": "Stack/Heap, == vs equals() & Garbage Collector",
+            "body": "- Stack lưu biến cục bộ nguyên thủy & địa chỉ; Heap lưu đối tượng `new`.\n- `==` so sánh địa chỉ tham chiếu; `equals()` mặc định trong `Object` cũng là `==` nếu lớp chưa ghi đè! `Integer` autoboxing cache `[-128, 127]`.\n- GC thu hồi đối tượng không còn tham chiếu; `System.gc()` chỉ gợi ý.",
+            "sourceRef": {
+              "materialId": "it3100-mat-004",
+              "pdfPage": 36,
+              "section": "Bài 4: Stack/Heap & == vs equals",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch4",
+              "equals",
+              "gc"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3100-csg-ch05",
+        "topicId": "it3100-tp-java-utility-classes",
+        "title": "CH5. Overloading, static/final, Pass-by-value & String",
+        "order": 5,
+        "entries": [
+          {
+            "id": "it3100-cse-m-09",
+            "kind": "DEFINITION",
+            "title": "Overloading, static, final & Pass-by-Value",
+            "body": "- Overloading ưu tiên: **Exact → Widening → Boxing → Varargs** (`Type...` tối đa 1 và ở cuối).\n- `static` dùng chung cả lớp; `static` method không gọi trực tiếp non-static/`this`.\n- Java **LUÔN pass-by-value**: sửa thuộc tính đối tượng giữ nguyên, nhưng `swap(a, b)` không đổi biến gốc!",
+            "sourceRef": {
+              "materialId": "it3100-mat-005",
+              "pdfPage": 32,
+              "section": "Bài 5: Overloading, static, Pass-by-value",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch5",
+              "overloading",
+              "static",
+              "pass-by-value"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3100-cse-m-10",
+            "kind": "PITFALL",
+            "title": "String Pool, Bất biến & StringBuffer/StringBuilder",
+            "body": "- Literal dùng chung **String Pool** (`\"Hi\" == \"Hi\"` → `true`); `new String(\"Hi\")` hoặc nối biến lúc chạy tạo đối tượng Heap mới (`==` → `false`).\n- `String` bất biến (`s.concat(\"x\")` quên gán lại bị mất!). `StringBuilder`/`StringBuffer` khả biến nhưng **không override `equals()`**!",
+            "sourceRef": {
+              "materialId": "it3100-mat-005",
+              "pdfPage": 64,
+              "section": "Bài 5: String vs StringBuffer",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch5",
+              "string",
+              "string-pool"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3100-csg-ch06",
+        "topicId": "it3100-tp-constructor-chaining-super",
+        "title": "CH6. Kết tập, Kế thừa & Constructor Chaining",
+        "order": 6,
+        "entries": [
+          {
+            "id": "it3100-cse-m-11",
+            "kind": "DEFINITION",
+            "title": "Kết tập (has-a) vs Kế thừa (is-a) & Lớp Object",
+            "body": "- Kết tập tái sử dụng qua **đối tượng** (UML hình thoi); Kế thừa tái sử dụng qua **lớp `extends`** (UML tam giác rỗng).\n- Mọi lớp mặc định kế thừa `java.lang.Object`. Lớp con **không kế thừa `private` và constructor**.",
+            "sourceRef": {
+              "materialId": "it3100-mat-006",
+              "pdfPage": 26,
+              "section": "Bài 6: Kết tập & Kế thừa",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch6",
+              "aggregation",
+              "inheritance"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3100-cse-m-12",
+            "kind": "ALGORITHM",
+            "title": "Thứ tự khởi tạo & Quy tắc super() / this()",
+            "body": "- Khởi tạo: **Object → Cha → Con** (hủy ngược lại).\n- Dòng đầu constructor lớp con ngầm gọi `super()`. Nếu lớp cha **chỉ có constructor có tham số**, lớp con **bắt buộc** gọi `super(args)` ở dòng đầu.\n- **Cấm** dùng đồng thời cả `this(...)` và `super(...)` trong cùng 1 constructor!",
+            "sourceRef": {
+              "materialId": "it3100-mat-006",
+              "pdfPage": 43,
+              "section": "Bài 6: Constructor Chaining",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch6",
+              "super",
+              "constructor-chaining"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3100-csg-ch07",
+        "topicId": "it3100-tp-overriding-final",
+        "title": "CH7. Ghi đè, Abstract Class, Interface & final",
+        "order": 7,
+        "entries": [
+          {
+            "id": "it3100-cse-m-13",
+            "kind": "DEFINITION",
+            "title": "Quy tắc Overriding & 3 công dụng của final",
+            "body": "- Overriding: cùng tên & tham số, kiểu trả về giống/con (*covariant*), access **không chặt hơn**, `throws` checked **không rộng hơn**.\n- Cấm override: `static`, `private`, `final`. `final` khóa biến (1 lần gán), khóa method (cấm override), khóa class (cấm `extends`).",
+            "sourceRef": {
+              "materialId": "it3100-mat-007",
+              "pdfPage": 14,
+              "section": "Bài 7: Overriding & final",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch7",
+              "overriding",
+              "final"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3100-cse-m-14",
+            "kind": "PITFALL",
+            "title": "Abstract Class vs Interface & Java 8 default/static",
+            "body": "- Cấm `abstract private`, `abstract static`, `abstract final`. Abstract class có constructor, có thể có 0 method abstract.\n- Interface: field ngầm định `public static final`, method trừu tượng ngầm định `public abstract` → lớp `implements` quên `public` sẽ **lỗi biên dịch**!\n- Java 8: `default` (trùng ở 2 interface buộc `@Override` + `I.super.m()`) và `static` (gọi qua `I.m()`).",
+            "sourceRef": {
+              "materialId": "it3100-mat-007",
+              "pdfPage": 29,
+              "section": "Bài 7: Abstract & Interface",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch7",
+              "abstract",
+              "interface",
+              "java8"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3100-csg-ch08",
+        "topicId": "it3100-tp-binding-polymorphism",
+        "title": "CH8. Đa hình, Chuyển kiểu & Liên kết Tĩnh/Động",
+        "order": 8,
+        "entries": [
+          {
+            "id": "it3100-cse-m-15",
+            "kind": "ALGORITHM",
+            "title": "Quy tắc vàng dự đoán với Parent ref = new Child()",
+            "body": "- `ref.overridden()` → **`Child`** (Dynamic Binding — runtime).\n- `ref.staticMethod()`, `ref.field` (Field Hiding), `overload(ref)` → **`Parent`** (Static Binding — compile-time)!\n- `ref.childOnly()` → **Lỗi biên dịch** (cần kiểm tra `instanceof` rồi downcast `(Child) ref`).",
+            "sourceRef": {
+              "materialId": "it3100-mat-008",
+              "pdfPage": 18,
+              "section": "Bài 8: Static vs Dynamic Binding",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch8",
+              "polymorphism",
+              "binding"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3100-cse-m-16",
+            "kind": "PITFALL",
+            "title": "Upcasting, Downcasting & instanceof",
+            "body": "- Upcasting tự động, an toàn. Downcasting sai kiểu thực tế (`(Sub) new Super()`) biên dịch được nhưng ném **`ClassCastException` lúc chạy**.\n- `null instanceof AnyClass` luôn trả **`false`** (không ném NPE). Xếp nhánh `instanceof` từ lớp con lên lớp cha.",
+            "sourceRef": {
+              "materialId": "it3100-mat-008",
+              "pdfPage": 12,
+              "section": "Bài 8: Downcasting & instanceof",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch8",
+              "downcasting",
+              "instanceof"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3100-csg-ch09",
+        "topicId": "it3100-tp-generics-wildcards",
+        "title": "CH9. Generics, Collections Framework & Wildcards",
+        "order": 9,
+        "entries": [
+          {
+            "id": "it3100-cse-m-17",
+            "kind": "DEFINITION",
+            "title": "Generics, Bounded Type, Type Erasure & Wildcards",
+            "body": "- Cấm kiểu nguyên thủy (`List<int>` lỗi); giới hạn kiểu luôn dùng `extends` (`<T extends Base & I1>`).\n- **Bất biến:** `ArrayList<Parent> = new ArrayList<Child>()` → **lỗi biên dịch**.\n- **Wildcard (PECS):** `List<?>` & `List<? extends T>` chỉ đọc (cấm `add` trừ `null`); `List<? super T>` ghi được `T`. Erasure cấm `new T()`, `instanceof List<String>`.",
+            "sourceRef": {
+              "materialId": "it3100-mat-009",
+              "pdfPage": 57,
+              "section": "Bài 9: Generics & Wildcards",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch9",
+              "generics",
+              "wildcard"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3100-cse-m-18",
+            "kind": "TIP",
+            "title": "Collections Framework, Iterator & Comparable/Comparator",
+            "body": "- `Map` **KHÔNG** kế thừa `Collection` (dùng `put`, khóa duy nhất).\n- `List` có chỉ số & cho trùng (`ArrayList`, `LinkedList`); `Set` không trùng (`HashSet`, `LinkedHashSet`, `TreeSet`).\n- Xóa khi duyệt dùng `Iterator.remove()`. `Comparable.compareTo(o)` (nội tại) vs `Comparator.compare(a, b)` (bên ngoài).",
+            "sourceRef": {
+              "materialId": "it3100-mat-009",
+              "pdfPage": 25,
+              "section": "Bài 9: Collections & Comparator",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch9",
+              "collections",
+              "comparator"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3100-csg-ch10",
+        "topicId": "it3100-tp-try-catch-finally",
+        "title": "CH10. Ngoại lệ & Xử lý ngoại lệ",
+        "order": 10,
+        "entries": [
+          {
+            "id": "it3100-cse-m-19",
+            "kind": "DEFINITION",
+            "title": "Cây Throwable: Checked vs Unchecked Exception",
+            "body": "- `Object → Throwable → { Error (Unchecked), Exception → { RuntimeException (Unchecked), Checked Exceptions } }`.\n- **Checked** (bắt buộc `try-catch`/`throws`): `IOException`, `SQLException`, `ClassNotFoundException`.\n- **Unchecked**: `NullPointerException`, `ArithmeticException`, `ClassCastException`, `NumberFormatException`, `ArrayIndexOutOfBoundsException`, `Error`.",
+            "sourceRef": {
+              "materialId": "it3100-mat-010",
+              "pdfPage": 22,
+              "section": "Bài 10: Cây Throwable",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch10",
+              "exception",
+              "checked"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3100-cse-m-20",
+            "kind": "PITFALL",
+            "title": "catch order, finally, throw/throws & Override",
+            "body": "- Nhiều `catch`: **lớp con PHẢI đứng trước lớp cha** (ngược lại = lỗi biên dịch).\n- `finally` luôn chạy (kể cả có `return` trong `try`, trừ `System.exit(0)`). `try-finally` không cần `catch` vẫn hợp lệ.\n- Override không được `throws` Checked Exception rộng hơn lớp cha.",
+            "sourceRef": {
+              "materialId": "it3100-mat-010",
+              "pdfPage": 30,
+              "section": "Bài 10: catch, finally, throws",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch10",
+              "catch-order",
+              "finally",
+              "throws"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3100-csg-ch11",
+        "topicId": "it3100-tp-javafx-events-fxml",
+        "title": "CH11. Giao diện GUI với JavaFX",
+        "order": 11,
+        "entries": [
+          {
+            "id": "it3100-cse-m-21",
+            "kind": "DEFINITION",
+            "title": "Kiến trúc JavaFX, Vòng đời & Layout Panes",
+            "body": "- `Stage` (cửa sổ) → `Scene` (1 Root Node) → `Scene Graph` (`Root`, `Branch`, `Leaf`).\n- Vòng đời: `launch()` → `init()` → **`start(Stage)`** (duy nhất `abstract` bắt buộc override + `show()`) → `stop()`.\n- Layouts: `HBox`, `VBox`, `FlowPane`, `GridPane(col, row)`, `BorderPane` (5 vùng), `Group` (tọa độ `(0,0)`).",
+            "sourceRef": {
+              "materialId": "it3100-mat-011",
+              "pdfPage": 26,
+              "section": "Bài 11: Stage, Scene & Layouts",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch11",
+              "javafx",
+              "lifecycle"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3100-cse-m-22",
+            "kind": "ALGORITHM",
+            "title": "4 bước xử lý sự kiện JavaFX & FXML/Controller",
+            "body": "- 1) Target Selection → 2) Route Construction → 3) **Event Capturing** (Root → Target: gọi **Event Filter** `addEventFilter`) → 4) **Event Bubbling** (Target → Root: gọi **Event Handler** `addEventHandler`).\n- `event.consume()` dừng truyền ngay lập tức! FXML nối Controller qua `fx:controller=\"pkg.MyController\"` và `@FXML`.",
+            "sourceRef": {
+              "materialId": "it3100-mat-011",
+              "pdfPage": 75,
+              "section": "Bài 11: Events & FXML",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch11",
+              "event-filter",
+              "fxml"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3100-csg-ch12",
+        "topicId": "it3100-tp-uml-class-relationships",
+        "title": "CH12. OOAD & Biểu đồ lớp UML",
+        "order": 12,
+        "entries": [
+          {
+            "id": "it3100-cse-m-23",
+            "kind": "DEFINITION",
+            "title": "OOA vs OOD, CRC Card & Ký hiệu lớp UML",
+            "body": "- **OOA** (*What* — phân tích yêu cầu) → **OOD** (*How* — thiết kế lớp). **CRC**: Class – Responsibility – Collaborator.\n- Visibility: `+` `public`, `-` `private`, `#` `protected`, `~` `default`. **Gạch chân** = `static`; **in nghiêng** = `abstract`.",
+            "sourceRef": {
+              "materialId": "it3100-mat-012",
+              "pdfPage": 25,
+              "section": "Bài 12: OOAD & Visibility",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch12",
+              "ooad",
+              "uml"
+            ],
+            "highYield": true
+          },
+          {
+            "id": "it3100-cse-m-24",
+            "kind": "TIP",
+            "title": "6 Quan hệ Biểu đồ lớp & Multiplicity",
+            "body": "- `Dependency` (`- - ->` tham số/cục bộ) < `Association` (`───` field) < `Aggregation` (`◇──` thoi rỗng, sống độc lập) < `Composition` (`◆──` thoi đặc, sống-chết cùng Whole).\n- `Generalization` (`──▷` `extends`) vs `Realization` (`- -▷` `implements`). Đọc Multiplicity (`1`, `0..1`, `0..*`, `1..*`) ở **đầu đối diện**!",
+            "sourceRef": {
+              "materialId": "it3100-mat-012",
+              "pdfPage": 45,
+              "section": "Bài 12: Class Relationships",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "ch12",
+              "uml",
+              "composition",
+              "aggregation"
+            ],
+            "highYield": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "it3100-cs-comparisons-matrices",
+    "subjectId": "it3100",
+    "title": "IT3100 — Bảng so sánh & Ma trận tra nhanh (High-Yield Tables)",
+    "subtitle": "Toàn bộ ma trận Access Modifiers, Overloading vs Overriding, Abstract vs Interface, Binding, Collections, Wildcards, Exceptions, JavaFX và UML",
+    "printColumnsDefault": 2,
+    "estimatedPrintPages": 4,
+    "updatedAt": "2026-12-10T02:00:00Z",
+    "groups": [
+      {
+        "id": "it3100-csg-mat-01",
+        "topicId": "it3100-tp-encapsulation-access",
+        "title": "1. Ma trận Access Modifiers & So sánh this / super",
+        "order": 1,
+        "entries": [
+          {
+            "id": "it3100-cse-mat-01",
+            "kind": "COMPARISON",
+            "title": "Ma trận 4 Chỉ định truy cập trong Java",
+            "body": "Ghi nhớ: **`protected` rộng hơn `default`** vì cho phép thêm lớp con ở khác gói!",
+            "sourceRef": {
+              "materialId": "it3100-mat-006",
+              "pdfPage": 33,
+              "section": "Bài 3 & Bài 6: Ma trận truy cập",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "access-modifiers",
+              "matrix"
+            ],
+            "highYield": true,
+            "tableData": {
+              "headers": [
+                "Modifier (UML)",
+                "Cùng lớp",
+                "Cùng gói",
+                "Lớp con khác gói",
+                "Khác gói thường"
+              ],
+              "rows": [
+                [
+                  "`public` (`+`)",
+                  "Có",
+                  "Có",
+                  "Có",
+                  "Có"
+                ],
+                [
+                  "`protected` (`#`)",
+                  "Có",
+                  "Có",
+                  "Có",
+                  "Không"
+                ],
+                [
+                  "`default` (`~`)",
+                  "Có",
+                  "Có",
+                  "Không",
+                  "Không"
+                ],
+                [
+                  "`private` (`-`)",
+                  "Có",
+                  "Không",
+                  "Không",
+                  "Không"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "it3100-cse-mat-02",
+            "kind": "COMPARISON",
+            "title": "So sánh this / this() và super / super()",
+            "body": "Cả `this(...)` và `super(...)` đều phải là dòng đầu tiên trong constructor và KHÔNG dùng cùng lúc.",
+            "sourceRef": {
+              "materialId": "it3100-mat-016",
+              "pdfPage": 8,
+              "section": "m016: So sánh this() và super()",
+              "evidenceType": "SUMMARY"
+            },
+            "tags": [
+              "this",
+              "super",
+              "constructor"
+            ],
+            "highYield": true,
+            "tableData": {
+              "headers": [
+                "Biểu thức",
+                "Đối tượng đích",
+                "Nơi dùng hợp lệ"
+              ],
+              "rows": [
+                [
+                  "`this.x` / `this.m()`",
+                  "Thành viên lớp hiện tại",
+                  "Constructor & phương thức non-static"
+                ],
+                [
+                  "`super.x` / `super.m()`",
+                  "Thành viên lớp cha trực tiếp",
+                  "Constructor & phương thức non-static lớp con"
+                ],
+                [
+                  "`this(args)`",
+                  "Constructor khác cùng lớp",
+                  "Dòng đầu tiên của constructor"
+                ],
+                [
+                  "`super(args)`",
+                  "Constructor lớp cha trực tiếp",
+                  "Dòng đầu tiên của constructor lớp con"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "it3100-csg-mat-02",
+        "topicId": "it3100-tp-overriding-final",
+        "title": "2. Overloading vs Overriding & Abstract Class vs Interface",
+        "order": 2,
+        "entries": [
+          {
+            "id": "it3100-cse-mat-03",
+            "kind": "COMPARISON",
+            "title": "Chồng phương thức (Overloading) vs Ghi đè (Overriding)",
+            "body": "Overloading quyết định lúc **biên dịch**; Overriding quyết định lúc **chạy**.",
+            "sourceRef": {
+              "materialId": "it3100-mat-016",
+              "pdfPage": 10,
+              "section": "m016: Overloading vs Overriding",
+              "evidenceType": "SUMMARY"
+            },
+            "tags": [
+              "overloading",
+              "overriding"
+            ],
+            "highYield": true,
+            "tableData": {
+              "headers": [
+                "Tiêu chí",
+                "Overloading",
+                "Overriding"
+              ],
+              "rows": [
+                [
+                  "Phạm vi",
+                  "Cùng lớp",
+                  "Lớp cha – Lớp con"
+                ],
+                [
+                  "Danh sách tham số",
+                  "**Bắt buộc khác**",
+                  "**Bắt buộc giống hệt**"
+                ],
+                [
+                  "Kiểu trả về",
+                  "Tự do (không phân biệt)",
+                  "Giống hoặc kiểu con (*covariant*)"
+                ],
+                [
+                  "Access modifier",
+                  "Tự do",
+                  "Không chặt hơn lớp cha"
+                ],
+                [
+                  "Liên kết",
+                  "Tĩnh (Compile-time)",
+                  "Động (Runtime)"
+                ],
+                [
+                  "`static`/`private`/`final`",
+                  "Overload được",
+                  "**Không** override được"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "it3100-cse-mat-04",
+            "kind": "COMPARISON",
+            "title": "Lớp trừu tượng (Abstract Class) vs Giao diện (Interface)",
+            "body": "Chọn `abstract class` cho `is-a` cùng bản chất; chọn `interface` cho `can-do` đa kế thừa hành vi.",
+            "sourceRef": {
+              "materialId": "it3100-mat-007",
+              "pdfPage": 54,
+              "section": "Bài 7: Abstract Class vs Interface",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "abstract-class",
+              "interface"
+            ],
+            "highYield": true,
+            "tableData": {
+              "headers": [
+                "Tiêu chí",
+                "Abstract Class",
+                "Interface"
+              ],
+              "rows": [
+                [
+                  "Kế thừa",
+                  "Đơn kế thừa (`extends` 1)",
+                  "Đa thực thi (`implements` nhiều)"
+                ],
+                [
+                  "Thuộc tính",
+                  "Mọi modifier, có trạng thái",
+                  "Chỉ `public static final` (hằng)"
+                ],
+                [
+                  "Constructor",
+                  "Có",
+                  "Không có"
+                ],
+                [
+                  "Phương thức",
+                  "Abstract + Concrete",
+                  "`public abstract` + Java 8 `default`/`static`"
+                ],
+                [
+                  "UML",
+                  "Chữ *nghiêng*, `──▷`",
+                  "`<<interface>>`, `- -▷`"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "it3100-csg-mat-03",
+        "topicId": "it3100-tp-memory-comparison",
+        "title": "3. == vs equals(), String vs Buffer/Builder & Static vs Dynamic Binding",
+        "order": 3,
+        "entries": [
+          {
+            "id": "it3100-cse-mat-05",
+            "kind": "COMPARISON",
+            "title": "So sánh == vs equals() & String vs StringBuffer vs StringBuilder",
+            "body": "Lưu ý: `StringBuilder`/`StringBuffer` và lớp tự định nghĩa chưa override sẽ kế thừa `Object.equals()` (= `==`)!",
+            "sourceRef": {
+              "materialId": "it3100-mat-005",
+              "pdfPage": 68,
+              "section": "Bài 4 & Bài 5: == vs equals & String",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "equals",
+              "string",
+              "stringbuilder"
+            ],
+            "highYield": true,
+            "tableData": {
+              "headers": [
+                "Kiểu / Phép so sánh",
+                "Hành vi chính xác",
+                "Bẫy hay gặp"
+              ],
+              "rows": [
+                [
+                  "`==` (nguyên thủy)",
+                  "So sánh giá trị trực tiếp",
+                  "`10 == 10.0` là `true`"
+                ],
+                [
+                  "`==` (đối tượng)",
+                  "So sánh địa chỉ tham chiếu",
+                  "`Integer` 127 (`true`) vs 128 (`false`); Pool vs `new String`"
+                ],
+                [
+                  "`equals()`",
+                  "So sánh nội dung (nếu đã override)",
+                  "Lớp tự viết & `StringBuilder` mặc định là `==`!"
+                ],
+                [
+                  "`String`",
+                  "Bất biến, an toàn luồng",
+                  "`s.concat()` quên gán không đổi `s`"
+                ],
+                [
+                  "`StringBuffer` / `Builder`",
+                  "Khả biến (`append` tại chỗ)",
+                  "`Buffer` đồng bộ; `Builder` nhanh hơn đơn luồng"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "it3100-cse-mat-06",
+            "kind": "COMPARISON",
+            "title": "Static (Early) Binding vs Dynamic (Late) Binding",
+            "body": "Với `Parent ref = new Child();`, luôn xác định lời gọi thuộc nhóm nào trước khi đoán output!",
+            "sourceRef": {
+              "materialId": "it3100-mat-008",
+              "pdfPage": 18,
+              "section": "Bài 8: Liên kết tĩnh vs động",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "static-binding",
+              "dynamic-binding"
+            ],
+            "highYield": true,
+            "tableData": {
+              "headers": [
+                "Tiêu chí",
+                "Static Binding (Early)",
+                "Dynamic Binding (Late)"
+              ],
+              "rows": [
+                [
+                  "Thời điểm",
+                  "Compile-time",
+                  "Run-time"
+                ],
+                [
+                  "Phụ thuộc vào",
+                  "Kiểu **khai báo** biến tham chiếu",
+                  "Kiểu **thực tế** đối tượng trên Heap"
+                ],
+                [
+                  "Áp dụng cho",
+                  "`static`, `private`, `final`, Overload, **Fields**",
+                  "Phương thức instance ghi đè (Overriding)"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "it3100-csg-mat-04",
+        "topicId": "it3100-tp-generics-wildcards",
+        "title": "4. Collections, Generics Wildcards & Exception Hierarchy",
+        "order": 4,
+        "entries": [
+          {
+            "id": "it3100-cse-mat-07",
+            "kind": "COMPARISON",
+            "title": "Collections & Generics Wildcards (PECS)",
+            "body": "`Map` không kế thừa `Collection`; `List<Child>` không phải con `List<Parent>`.",
+            "sourceRef": {
+              "materialId": "it3100-mat-009",
+              "pdfPage": 63,
+              "section": "Bài 9: Collections & Wildcards",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "collections",
+              "wildcards"
+            ],
+            "highYield": true,
+            "tableData": {
+              "headers": [
+                "Cấu trúc / Wildcard",
+                "Đặc tính chính",
+                "Ghi chú thi"
+              ],
+              "rows": [
+                [
+                  "`ArrayList` / `LinkedList`",
+                  "`List`: có chỉ số, cho trùng",
+                  "`ArrayList` get $O(1)$; `LinkedList` add đầu-cuối $O(1)$"
+                ],
+                [
+                  "`HashSet` / `TreeSet`",
+                  "`Set`: không trùng",
+                  "`TreeSet` tự sắp xếp, cấm `null`"
+                ],
+                [
+                  "`HashMap` / `TreeMap`",
+                  "`Map`: `K → V`, key duy nhất",
+                  "Không kế thừa `Collection`; dùng `put()`"
+                ],
+                [
+                  "`List<?>`",
+                  "Mọi kiểu `List`",
+                  "Đọc `Object`; **cấm `add`** (trừ `null`)"
+                ],
+                [
+                  "`List<? extends T>`",
+                  "`T` và con của `T` (Producer)",
+                  "Đọc ra `T`; **cấm `add`** (trừ `null`)"
+                ],
+                [
+                  "`List<? super T>`",
+                  "`T` và cha của `T` (Consumer)",
+                  "Ghi được `T` & con `T`; đọc ra `Object`"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "it3100-cse-mat-08",
+            "kind": "COMPARISON",
+            "title": "Checked vs Unchecked Exception & Error",
+            "body": "Chỉ nhánh `Exception` (ngoại trừ `RuntimeException`) là Checked bắt buộc `try-catch` hoặc `throws`.",
+            "sourceRef": {
+              "materialId": "it3100-mat-010",
+              "pdfPage": 22,
+              "section": "Bài 10: Phân cấp Exception",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "exceptions",
+              "checked",
+              "unchecked"
+            ],
+            "highYield": true,
+            "tableData": {
+              "headers": [
+                "Loại",
+                "Kiểm tra lúc compile?",
+                "Ví dụ điển hình"
+              ],
+              "rows": [
+                [
+                  "`Error` (Unchecked)",
+                  "Không",
+                  "`OutOfMemoryError`, `StackOverflowError`"
+                ],
+                [
+                  "`RuntimeException` (Unchecked)",
+                  "Không",
+                  "`NullPointerException`, `ArithmeticException`, `ClassCastException`, `NumberFormatException`"
+                ],
+                [
+                  "Checked `Exception`",
+                  "**Bắt buộc** (`try-catch`/`throws`)",
+                  "`IOException`, `FileNotFoundException`, `SQLException`, `ClassNotFoundException`"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "it3100-csg-mat-05",
+        "topicId": "it3100-tp-uml-class-relationships",
+        "title": "5. Bảng tra UML Class Relationships & JavaFX Essentials",
+        "order": 5,
+        "entries": [
+          {
+            "id": "it3100-cse-mat-09",
+            "kind": "COMPARISON",
+            "title": "6 Mối quan hệ Biểu đồ lớp UML → Mã Java",
+            "body": "Đầu thoi/tam giác luôn gắn ở phía **Whole** hoặc **Superclass/Interface**.",
+            "sourceRef": {
+              "materialId": "it3100-mat-012",
+              "pdfPage": 45,
+              "section": "Bài 12: 6 Quan hệ UML",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "uml",
+              "relationships"
+            ],
+            "highYield": true,
+            "tableData": {
+              "headers": [
+                "Quan hệ",
+                "Mũi tên UML",
+                "Vòng đời / Ngữ nghĩa",
+                "Mã Java đặc trưng"
+              ],
+              "rows": [
+                [
+                  "Dependency",
+                  "Nét đứt, mũi tên mở (`- - ->`)",
+                  "Dùng tạm thời",
+                  "Tham số phương thức / biến cục bộ"
+                ],
+                [
+                  "Association",
+                  "Nét liền (`───`)",
+                  "`use-a` kết nối lâu dài",
+                  "Thuộc tính (field) tham chiếu"
+                ],
+                [
+                  "Aggregation",
+                  "Nét liền + **thoi rỗng** (`◇──`)",
+                  "`has-a`, Part sống độc lập",
+                  "Field truyền từ ngoài qua constructor/setter"
+                ],
+                [
+                  "Composition",
+                  "Nét liền + **thoi đặc** (`◆──`)",
+                  "Đồng nhất vòng đời",
+                  "Whole tự `new Part()` trong constructor"
+                ],
+                [
+                  "Generalization",
+                  "Nét liền + **tam giác rỗng** (`──▷`)",
+                  "`is-a` kế thừa lớp",
+                  "`extends`"
+                ],
+                [
+                  "Realization",
+                  "Nét đứt + **tam giác rỗng** (`- -▷`)",
+                  "`can-do` thực thi hợp đồng",
+                  "`implements`"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "it3100-cse-mat-10",
+            "kind": "COMPARISON",
+            "title": "JavaFX Event Filter vs Event Handler & Layout Panes",
+            "body": "Cả Filter và Handler đều dùng giao diện `javafx.event.EventHandler<T>`.",
+            "sourceRef": {
+              "materialId": "it3100-mat-011",
+              "pdfPage": 78,
+              "section": "Bài 11: JavaFX Events & Layouts",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "javafx",
+              "events"
+            ],
+            "highYield": true,
+            "tableData": {
+              "headers": [
+                "Thành phần JavaFX",
+                "Pha / Chiều / Chức năng",
+                "Lưu ý thi"
+              ],
+              "rows": [
+                [
+                  "`EventFilter` (`addEventFilter`)",
+                  "Pha **Capturing** (Root → Target)",
+                  "Chạy trước; `consume()` chặn toàn bộ phía sau"
+                ],
+                [
+                  "`EventHandler` (`addEventHandler`)",
+                  "Pha **Bubbling** (Target → Root)",
+                  "Chạy sau khi tới target node"
+                ],
+                [
+                  "`HBox` / `VBox` / `FlowPane`",
+                  "1 hàng / 1 cột / tự xuống dòng",
+                  "Tự động quản lý vị trí con"
+                ],
+                [
+                  "`GridPane` / `BorderPane` / `Group`",
+                  "Lưới `(col, row)` / 5 vùng / tự đặt tọa độ",
+                  "`Group` chồng tại `(0,0)` nếu không chỉnh tọa độ"
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "it3100-cs-java-trap-checklist",
+    "subjectId": "it3100",
+    "title": "IT3100 — Sổ tay 17 Bẫy Java & Dự đoán Output (Quick-Check)",
+    "subtitle": "Tra nhanh Compile Error, Runtime Exception và Output bẫy trước giờ thi cuối kỳ",
+    "printColumnsDefault": 2,
+    "estimatedPrintPages": 2,
+    "updatedAt": "2026-12-10T02:00:00Z",
+    "groups": [
+      {
+        "id": "it3100-csg-trap-01",
+        "topicId": "it3100-tp-java-traps-synthesis",
+        "title": "Nhóm A — Bẫy Kiểu dữ liệu, Chuỗi, Bộ nhớ & static (Bẫy 1–4)",
+        "order": 1,
+        "entries": [
+          {
+            "id": "it3100-cse-tr-01",
+            "kind": "PITFALL",
+            "title": "Bẫy 1–2: == vs equals, Integer Cache & Numeric Promotion",
+            "body": "- `Integer 127 == 127` (`true`) vs `128 == 128` (`false`); lớp tự viết không override `equals()` → `v1.equals(v2)` là `false`.\n- `short a = 6, b = 7; short c = a + b;` → **Compile Error** (phải `(short)(a+b)` hoặc `a += b`). `swap(a, b)` không đổi biến gốc!",
+            "sourceRef": {
+              "materialId": "it3100-mat-004",
+              "pdfPage": 40,
+              "section": "Bài 4 & Bài 5: Bẫy 1-2",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "trap",
+              "equals",
+              "casting"
+            ],
+            "highYield": true,
+            "codeBlock": {
+              "language": "java",
+              "code": "short a = 6, b = 7;\n// short c = a + b;      // COMPILE ERROR (int -> short)\na += b;                  // OK -> a = 13\nInteger x = 128, y = 128;\nSystem.out.println(x == y);      // false (ngoai cache -128..127)\nSystem.out.println(x.equals(y)); // true\n                        ",
+              "caption": "Bẫy Numeric Promotion & Integer Cache",
+              "showLineNumbers": true
+            }
+          },
+          {
+            "id": "it3100-cse-tr-02",
+            "kind": "PITFALL",
+            "title": "Bẫy 3–4: String Pool, Immutability & static Context",
+            "body": "- `\"Hi\" == \"Hi\"` (`true`), `\"Hi\" == new String(\"Hi\")` (`false`), `s.concat(\"!\")` quên gán không đổi `s`.\n- `StringBuilder.equals()` là `==` (`false`!). Phương thức `static` cấm `this`, `super` và cấm truy cập trực tiếp biến non-static.",
+            "sourceRef": {
+              "materialId": "it3100-mat-005",
+              "pdfPage": 64,
+              "section": "Bài 5: Bẫy String & static",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "trap",
+              "string",
+              "static"
+            ],
+            "highYield": true,
+            "codeBlock": {
+              "language": "java",
+              "code": "String s = \"OOP\";\ns.concat(\"3100\");                 // Bi bo qua!\nSystem.out.println(s);            // OOP\nStringBuilder b1 = new StringBuilder(\"A\");\nStringBuilder b2 = new StringBuilder(\"A\");\nSystem.out.println(b1.equals(b2)); // false!\n                        ",
+              "caption": "Bẫy String bất biến & StringBuilder.equals()",
+              "showLineNumbers": true
+            }
+          }
+        ]
+      },
+      {
+        "id": "it3100-csg-trap-02",
+        "topicId": "it3100-tp-java-traps-synthesis",
+        "title": "Nhóm B — Bẫy Constructor, Kế thừa, Đa hình & Interface (Bẫy 5–13)",
+        "order": 2,
+        "entries": [
+          {
+            "id": "it3100-cse-tr-03",
+            "kind": "PITFALL",
+            "title": "Bẫy 5–7: Constructor Chaining, this/super & Access Modifiers",
+            "body": "- Lớp cha có constructor tham số (mất default) → lớp con quên `super(args)` = **Compile Error**.\n- Cấm đặt cả `super()` và `this(...)` trong cùng constructor. `protected` thấy được cả ở **lớp cùng gói không kế thừa**.",
+            "sourceRef": {
+              "materialId": "it3100-mat-016",
+              "pdfPage": 36,
+              "section": "m016: Bẫy Constructor Chaining",
+              "evidenceType": "SUMMARY"
+            },
+            "tags": [
+              "trap",
+              "constructor",
+              "super"
+            ],
+            "highYield": true,
+            "codeBlock": {
+              "language": "java",
+              "code": "class P { P(int x) {} }\nclass C extends P {\n    // C() {}            // COMPILE ERROR: P() khong ton tai!\n    C() { super(0); }    // OK: goi tuong minh o dong dau tien\n    // C(int a) { super(a); this(); } // COMPILE ERROR: khong dung ca 2!\n}\n                        ",
+              "caption": "Bẫy thiếu super(args) và trùng super()/this()",
+              "showLineNumbers": true
+            }
+          },
+          {
+            "id": "it3100-cse-tr-04",
+            "kind": "PITFALL",
+            "title": "Bẫy 8–10: Overloading, Field/Static Hiding & Dynamic Dispatch",
+            "body": "Với `Parent ref = new Child();`: `ref.field` và `ref.staticM()` và `overload(ref)` đều theo **`Parent`** (compile-time); chỉ `ref.overridden()` chạy **`Child`** (runtime)!",
+            "sourceRef": {
+              "materialId": "it3100-mat-008",
+              "pdfPage": 19,
+              "section": "Bài 8: Bẫy Static vs Dynamic Binding",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "trap",
+              "field-hiding",
+              "polymorphism"
+            ],
+            "highYield": true,
+            "codeBlock": {
+              "language": "java",
+              "code": "class A { int v = 1; static String s() { return \"A\"; } String m() { return \"A\"; } }\nclass B extends A { int v = 2; static String s() { return \"B\"; } String m() { return \"B\"; } }\n// A ref = new B();\n// ref.v -> 1 | ref.s() -> \"A\" | ref.m() -> \"B\"\n                        ",
+              "caption": "Phân biệt 3 kết quả trên cùng tham chiếu A ref = new B()",
+              "showLineNumbers": true
+            }
+          },
+          {
+            "id": "it3100-cse-tr-05",
+            "kind": "PITFALL",
+            "title": "Bẫy 11–13: Abstract/Interface, Downcasting & final",
+            "body": "- Cấm `abstract private/static/final`; `implements` quên `public` = **Compile Error**.\n- `(Sub) new Super()` → **ClassCastException lúc chạy**; `null instanceof X` → **`false`**.\n- `final` reference vẫn sửa được nội dung object bên trong; `final` method vẫn overload được.",
+            "sourceRef": {
+              "materialId": "it3100-mat-007",
+              "pdfPage": 29,
+              "section": "Bài 7 & Bài 8: Abstract, Downcast, final",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "trap",
+              "interface",
+              "downcasting",
+              "final"
+            ],
+            "highYield": true
+          }
+        ]
+      },
+      {
+        "id": "it3100-csg-trap-03",
+        "topicId": "it3100-tp-java-traps-synthesis",
+        "title": "Nhóm C — Bẫy Exception, Generics, JavaFX & UML (Bẫy 14–17)",
+        "order": 3,
+        "entries": [
+          {
+            "id": "it3100-cse-tr-06",
+            "kind": "PITFALL",
+            "title": "Bẫy 14–15: Exception Catch Order, finally & Generics Erasure",
+            "body": "- `catch (Base)` trước `catch (Derived)` = **Compile Error**; `finally` luôn chạy trước `return` (trừ `System.exit`).\n- `ArrayList<Parent> = new ArrayList<Child>()` và `List<?>.add(\"x\")` đều = **Compile Error**; `listInt.remove(1)` xóa **index 1**, không phải giá trị `1`!",
+            "sourceRef": {
+              "materialId": "it3100-mat-016",
+              "pdfPage": 39,
+              "section": "Bài 9, Bài 10 & m016: Exception & Generics",
+              "evidenceType": "SUMMARY"
+            },
+            "tags": [
+              "trap",
+              "exception",
+              "generics"
+            ],
+            "highYield": true,
+            "codeBlock": {
+              "language": "java",
+              "code": "// try { throw new Derived(); }\n// catch (Base b) {} catch (Derived d) {} // COMPILE ERROR: da bi bat o tren!\n\n// ArrayList<Object> l = new ArrayList<String>(); // COMPILE ERROR (bat bien)\n// ArrayList<?> w = new ArrayList<String>();\n// w.add(\"hi\"); // COMPILE ERROR (chi cho w.add(null))\n                        ",
+              "caption": "Bẫy thứ tự catch và tính bất biến của Generics",
+              "showLineNumbers": true
+            }
+          },
+          {
+            "id": "it3100-cse-tr-07",
+            "kind": "PITFALL",
+            "title": "Bẫy 16–17: JavaFX Event Routing & UML Class Relationships",
+            "body": "- JavaFX: chỉ `start(Stage)` bắt buộc override; **Filter** chạy **Capturing** (Root → Target), **Handler** chạy **Bubbling** (Target → Root); `consume()` dừng ngay.\n- UML: `◇──` Aggregation (độc lập) vs `◆──` Composition (cùng vòng đời); `──▷` extends vs `- -▷` implements; gạch chân = `static`, nghiêng = `abstract`.",
+            "sourceRef": {
+              "materialId": "it3100-mat-011",
+              "pdfPage": 78,
+              "section": "Bài 11 & Bài 12: JavaFX & UML",
+              "evidenceType": "SLIDE"
+            },
+            "tags": [
+              "trap",
+              "javafx",
+              "uml"
+            ],
+            "highYield": true
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -7,6 +7,8 @@ import {
   AuthLogoutResponseSchema,
   AuthSessionResponseSchema,
   HealthResponseSchema,
+  SYNC_CAPABILITIES_HEADER,
+  SYNC_CAPABILITIES_V13_VALUE,
   SYNC_CUSTOM_HEADER,
   SYNC_CUSTOM_HEADER_VALUE,
   SyncBootstrapResponseSchema,
@@ -123,6 +125,7 @@ async function requestJson<T>(
   const fetchFn = options.fetchImpl ?? globalThis.fetch.bind(globalThis);
   const headers: Record<string, string> = {
     Accept: 'application/json',
+    [SYNC_CAPABILITIES_HEADER]: SYNC_CAPABILITIES_V13_VALUE,
   };
 
   let serializedBody: string | undefined;

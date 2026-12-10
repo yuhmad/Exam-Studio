@@ -1,11 +1,18 @@
 import {
+  SUBJECT_IDS,
+  normalizeDailyMinutes,
+  normalizeExamDates,
+} from '@shared/subjects';
+import {
   APP_VERSION,
   BACKUP_FORMAT_ID,
   BACKUP_SCHEMA_VERSION,
   BackupEnvelopeHeaderSchema,
   BackupPayloadV1Schema,
+  BackupPayloadV2Schema,
   type AppSettingsRecord,
   type BackupPayloadV1,
+  type BackupPayloadV2,
   type BackupTables,
   type BookmarkRecord,
   type ExamAttemptRecord,
@@ -18,6 +25,7 @@ import type { SubjectId } from '../core/types';
 import {
   countTotalLearningRecords,
   db,
+  hydrateAppSettings,
   syncThemeToLocalStorage,
   toCustomPdfMetadata,
   type ExamStudioDatabase,
@@ -159,7 +167,7 @@ export async function exportBackup(
       ? { layoutPreferences: options.layoutPreferences }
       : {}),
     tables: {
-      appSettings: subjectId ? [] : appSettings,
+      appSettings: subjectId ? [] : appSettings.map(hydrateAppSettings),
       questionProgress,
       questionDrafts,
       practiceSessions,
@@ -175,7 +183,46 @@ export async function exportBackup(
     },
   };
 
-  return BackupPayloadV1Schema.parse(payload);
+  return BackupPayloadV2Schema.parse(payload);
+}
+
+/**
+ * Upgrades a v1.0–v1.2 (`schemaVersion: 1`) backup payload to `schemaVersion: 2`
+ * by hydrating newly added subject settings keys (`it3100: null` / `60`) while
+ * preserving all existing 3-subject tables verbatim.
+ */
+export function upgradeV1ToV2(raw: Record<string, unknown>): Record<string, unknown> {
+  const rawTables =
+    raw.tables && typeof raw.tables === 'object' && !Array.isArray(raw.tables)
+      ? (raw.tables as Record<string, unknown>)
+      : {};
+  const rawSettings = Array.isArray(rawTables.appSettings) ? rawTables.appSettings : [];
+  const upgradedSettings = rawSettings.map((entry) => {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return entry;
+    const rec = entry as Record<string, unknown>;
+    return {
+      ...rec,
+      examDates: normalizeExamDates(
+        rec.examDates && typeof rec.examDates === 'object'
+          ? (rec.examDates as Partial<Record<string, string | null>>)
+          : undefined,
+      ),
+      dailyMinutes: normalizeDailyMinutes(
+        rec.dailyMinutes && typeof rec.dailyMinutes === 'object'
+          ? (rec.dailyMinutes as Partial<Record<string, number>>)
+          : undefined,
+      ),
+    };
+  });
+
+  return {
+    ...raw,
+    schemaVersion: BACKUP_SCHEMA_VERSION,
+    tables: {
+      ...rawTables,
+      appSettings: upgradedSettings,
+    },
+  };
 }
 
 export async function exportBackupJson(options: ExportBackupOptions = {}): Promise<string> {
@@ -221,15 +268,19 @@ export function migrateBackup(raw: unknown): MigrateBackupResult {
     );
   }
 
-  const candidate: unknown = raw;
+  let candidate: unknown = raw;
   const migrationNotes: string[] = [];
   const migratedFromVersion: number | null =
     schemaVersion < BACKUP_SCHEMA_VERSION ? schemaVersion : null;
 
-  // Extension point for future backup schema upgrades (v1 -> v2 -> ...).
-  // Example: if (currentVersion === 1) { candidate = upgradeV1ToV2(candidate); ... }
+  if (schemaVersion === 1) {
+    candidate = upgradeV1ToV2(raw as Record<string, unknown>);
+    migrationNotes.push(
+      'Đã tự động nâng cấp cấu trúc sao lưu v1 → v2 (bổ sung cấu hình mặc định cho học phần IT3100, giữ nguyên 100% dữ liệu cũ).',
+    );
+  }
 
-  const validated = BackupPayloadV1Schema.safeParse(candidate);
+  const validated = BackupPayloadV2Schema.safeParse(candidate);
   if (!validated.success) {
     const details = validated.error.issues.slice(0, 20).map(
       (iss) => `${iss.path.join('.') || 'root'}: ${iss.message}`,
@@ -242,7 +293,7 @@ export function migrateBackup(raw: unknown): MigrateBackupResult {
   }
 
   return {
-    payload: validated.data,
+    payload: validated.data as BackupPayloadV2,
     migratedFromVersion,
     migrationNotes,
   };
@@ -309,7 +360,7 @@ function collectSubjectsPresent(tables: BackupTables): SubjectId[] {
   addAll(tables.readingProgress);
   addAll(tables.issueReports);
   addAll(tables.customPdfsMeta);
-  return (['it3190', 'it3180', 'it3120'] as const).filter((id) => set.has(id));
+  return SUBJECT_IDS.filter((id) => set.has(id));
 }
 
 /**

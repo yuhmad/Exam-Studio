@@ -1,13 +1,13 @@
 # Worker Log: se-m75-3
 - Date: 2026-12-09T10:15:00Z
-- Branch / Worktree: feature/content-completion @ /Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm
+- Branch / Worktree: feature/content-completion @ <USER_HOME>/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm
 - Assignment: Board #25 — Slice 3 of 3 for `it3180-mat-075` (`ôn tập cuối kì 20252.pdf`, 88p blank unkeyed MS Forms, 0 PII): items `#134–#198` -> `it3180-q-m75v11-133..197` (65 Qs).
 - Shared metadata left empty as instructed: `materialDispositions: []`, `examUpdates: []` (`se-m75-1` owns those records).
 
 ## Exclusive Files Written
 1. `.work/swarm-b/patches/se-m75-3/source-extraction.json` (507,477 bytes, UTF-8 NFC, 65 `newQuestions` + 65 `newQuestionEvidence` entries)
 2. `logs/workers/se-m75-3.log` (this file)
-- Scratch scripts/renders saved strictly outside repos in `/Users/huy/.gemini/antigravity/brain/64416fe2-3f1f-4430-a989-d95542645ddf/scratch/` (read-only on main repo & `public/packs/`). No `git add` / `git commit` run.
+- Scratch scripts/renders saved strictly outside repos in `<USER_HOME>/.gemini/antigravity/brain/64416fe2-3f1f-4430-a989-d95542645ddf/scratch/` (read-only on main repo & `public/packs/`). No `git add` / `git commit` run.
 
 ## Verification & Status Breakdown (65 Qs: 55V / 10P / 0C / 0U)
 - `VERIFIED`: **55**

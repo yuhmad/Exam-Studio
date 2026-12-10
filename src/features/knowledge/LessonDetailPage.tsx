@@ -29,6 +29,8 @@ import { CollapsiblePanel } from '@/components/CollapsiblePanel';
 import { EmptyState } from '@/components/EmptyState';
 import { FigureViewer } from '@/components/FigureViewer';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
+import { CodeBlockView } from '@/components/CodeBlockView';
+import { collectCodeBlocks } from '@/components/javaSyntax';
 import { MathText, wrapDisplayLatex, wrapMathSymbol } from '@/components/MathText';
 import { SourceLinkChip } from '@/components/SourceLinkChip';
 import { StatusBadge } from '@/components/StatusBadge';
@@ -855,6 +857,17 @@ export function LessonDetailPage({
                       <strong>Bối cảnh:</strong>{' '}
                       <MathText text={cleanLessonText(ex.context)} inline />
                     </p>
+                    {collectCodeBlocks(ex.codeBlock, ex.codeBlocks).map((cb, cbIdx) => (
+                      <CodeBlockView
+                        key={`ex-${idx}-cb-${cbIdx}`}
+                        code={cb.code}
+                        language={cb.language}
+                        caption={cb.caption ? cleanLessonText(cb.caption) : undefined}
+                        filename={cb.filename}
+                        highlightLines={cb.highlightLines}
+                        showLineNumbers={cb.showLineNumbers}
+                      />
+                    ))}
                     <div className="lesson-prose__subblock">
                       <strong>Phân tích:</strong> <MathText text={cleanLessonText(ex.analysis)} />
                     </div>

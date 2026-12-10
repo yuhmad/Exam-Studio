@@ -317,7 +317,7 @@ export function SubjectOverviewPage({
         <EmptyState
           icon={<AlertCircle size={28} />}
           title="Không tìm thấy học phần"
-          description="Mã môn học không nằm trong 3 học phần cuối kỳ (IT3190, IT3180, IT3120)."
+          description="Mã môn học không nằm trong các học phần cuối kỳ (IT3190, IT3180, IT3120, IT3100)."
           action={
             <Link to={routes.home()} className="ov-btn ov-btn--primary">
               Về trang chủ

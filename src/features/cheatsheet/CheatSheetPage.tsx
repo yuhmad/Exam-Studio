@@ -16,6 +16,7 @@ import { useSubjectPack } from '@/app/useSubjectPack';
 import { EmptyState } from '@/components/EmptyState';
 import { FigureViewer } from '@/components/FigureViewer';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
+import { CodeBlockView } from '@/components/CodeBlockView';
 import { MathText, wrapDisplayLatex } from '@/components/MathText';
 import { SectionTabs, type SectionTabItem } from '@/components/SectionTabs';
 import { SourceLinkChip } from '@/components/SourceLinkChip';
@@ -772,16 +773,19 @@ export function CheatSheetPage({
                           )}
 
                           {entry.codeBlock && (
-                            <figure className="cheatsheet-code-figure">
-                              <pre className="cheatsheet-card__code">
-                                <code>{entry.codeBlock.code}</code>
-                              </pre>
-                              {entry.codeBlock.caption && (
-                                <figcaption className="cheatsheet-code-caption">
-                                  {cleanText(entry.codeBlock.caption)}
-                                </figcaption>
-                              )}
-                            </figure>
+                            <CodeBlockView
+                              code={entry.codeBlock.code}
+                              language={entry.codeBlock.language}
+                              caption={
+                                entry.codeBlock.caption
+                                  ? cleanText(entry.codeBlock.caption)
+                                  : undefined
+                              }
+                              filename={entry.codeBlock.filename}
+                              highlightLines={entry.codeBlock.highlightLines}
+                              showLineNumbers={entry.codeBlock.showLineNumbers}
+                              compact
+                            />
                           )}
 
                           {entry.figureRef && (

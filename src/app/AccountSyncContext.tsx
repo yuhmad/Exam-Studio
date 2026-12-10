@@ -1,3 +1,4 @@
+import { SUBJECT_REGISTRY } from '@shared/subjects';
 import {
   createContext,
   useCallback,
@@ -176,14 +177,7 @@ export function formatLocalIsoDate(date = new Date()): string {
 
 // eslint-disable-next-line react-refresh/only-export-components
 export function getSubjectCodeLabel(subjectId: SubjectId): string {
-  switch (subjectId) {
-    case 'it3190':
-      return 'IT3190';
-    case 'it3180':
-      return 'IT3180';
-    case 'it3120':
-      return 'IT3120';
-  }
+  return SUBJECT_REGISTRY[subjectId].courseCode;
 }
 
 // eslint-disable-next-line react-refresh/only-export-components

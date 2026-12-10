@@ -1,6 +1,7 @@
 import { Fragment, useMemo, type ReactNode } from 'react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
+import { CodeBlockView } from './CodeBlockView';
 
 type InlineNode =
   | { readonly type: 'text'; readonly value: string }
@@ -666,16 +667,12 @@ function renderBlockNodes(blocks: readonly BlockNode[]): ReactNode[] {
       }
       case 'codeBlock':
         return (
-          <div key={key} className="es-code-block-wrap">
-            {block.lang && (
-              <div className="es-code-block__lang" aria-hidden="true">
-                {block.lang}
-              </div>
-            )}
-            <pre className="es-code-block">
-              <code data-lang={block.lang || undefined}>{block.code}</code>
-            </pre>
-          </div>
+          <CodeBlockView
+            key={key}
+            code={block.code}
+            language={block.lang || 'text'}
+            compact
+          />
         );
       case 'table':
         return (

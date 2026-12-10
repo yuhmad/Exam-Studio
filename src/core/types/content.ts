@@ -1,4 +1,11 @@
 import type { z } from 'zod';
+import {
+  SUBJECT_REGISTRY,
+  type SubjectCapabilities,
+  type SubjectMeta,
+  type SubjectMockExamProfile,
+  type SubjectThemeTokens,
+} from '@shared/subjects';
 import type {
   AnswerBasisSchema,
   AnswerProvenanceSchema,
@@ -31,12 +38,14 @@ import type {
   MaterialHasAnswersSchema,
   MaterialRecordSchema,
   MockExamBlueprintSchema,
+  MockExamProfileSchema,
   NormalizedBBoxSchema,
   OriginalExamRefSchema,
   OriginalExamSchema,
   OriginalExamSourceTypeSchema,
   PiiStatusSchema,
   PublicationStatusSchema,
+  QuestionCapabilitySchema,
   QuestionExplanationSchema,
   QuestionHintSchema,
   QuestionOptionSchema,
@@ -44,6 +53,8 @@ import type {
   QuestionSourceTypeSchema,
   QuestionTypeSchema,
   SharedContextSchema,
+  ShortAnswerConfigSchema,
+  ShortAnswerNormalizationPolicySchema,
   SourceReferenceSchema,
   SubjectCountsSchema,
   SubjectIdSchema,
@@ -56,11 +67,26 @@ import type {
   TextLayerStatusSchema,
   TopicSchema,
   VerificationStatusSchema,
+  WrittenAnswerConfigSchema,
+  WrittenRubricItemSchema,
 } from '../schemas/content.schema';
+
+export { SUBJECT_REGISTRY };
+export type {
+  SubjectCapabilities,
+  SubjectMeta,
+  SubjectMockExamProfile,
+  SubjectThemeTokens,
+};
 
 export type SubjectId = z.infer<typeof SubjectIdSchema>;
 export type CourseCode = z.infer<typeof CourseCodeSchema>;
 export type QuestionType = z.infer<typeof QuestionTypeSchema>;
+export type QuestionCapability = z.infer<typeof QuestionCapabilitySchema>;
+export type ShortAnswerNormalizationPolicy = z.infer<typeof ShortAnswerNormalizationPolicySchema>;
+export type ShortAnswerConfig = z.infer<typeof ShortAnswerConfigSchema>;
+export type WrittenRubricItem = z.infer<typeof WrittenRubricItemSchema>;
+export type WrittenAnswerConfig = z.infer<typeof WrittenAnswerConfigSchema>;
 export type QuestionSourceType = z.infer<typeof QuestionSourceTypeSchema>;
 export type VerificationStatus = z.infer<typeof VerificationStatusSchema>;
 export type AnswerBasis = z.infer<typeof AnswerBasisSchema>;
@@ -112,44 +138,9 @@ export type SubjectVerificationCounts = z.infer<typeof SubjectVerificationCounts
 export type SubjectSourceTypeCounts = z.infer<typeof SubjectSourceTypeCountsSchema>;
 export type SubjectCounts = z.infer<typeof SubjectCountsSchema>;
 export type MockExamBlueprint = z.infer<typeof MockExamBlueprintSchema>;
+export type MockExamProfile = z.infer<typeof MockExamProfileSchema>;
 export type SubjectManifest = z.infer<typeof SubjectManifestSchema>;
 export type SubjectPack = z.infer<typeof SubjectPackSchema>;
-
-export interface SubjectMeta {
-  subjectId: SubjectId;
-  courseCode: CourseCode;
-  nameVi: string;
-  nameEn: string;
-  shortName: string;
-  accentLabel: string;
-}
-
-export const SUBJECT_REGISTRY: Record<SubjectId, SubjectMeta> = {
-  it3190: {
-    subjectId: 'it3190',
-    courseCode: 'IT3190',
-    nameVi: 'Nhập môn Học máy & Khai phá dữ liệu',
-    nameEn: 'Machine Learning & Data Mining',
-    shortName: 'ML & DM',
-    accentLabel: 'Analytical Indigo',
-  },
-  it3180: {
-    subjectId: 'it3180',
-    courseCode: 'IT3180',
-    nameVi: 'Nhập môn Công nghệ phần mềm',
-    nameEn: 'Software Engineering',
-    shortName: 'CNPM',
-    accentLabel: 'Editorial Deep Teal',
-  },
-  it3120: {
-    subjectId: 'it3120',
-    courseCode: 'IT3120',
-    nameVi: 'Phân tích & Thiết kế Hệ thống',
-    nameEn: 'Systems Analysis & Design',
-    shortName: 'PTTKHT',
-    accentLabel: 'Muted Plum-Slate',
-  },
-};
 
 export type VerificationDisplayMeta = {
   status: VerificationStatus;

@@ -66,18 +66,19 @@ import {
   type QuestionDraftRecord,
   type QuestionHint,
   type QuestionProgressRecord,
+  type SelfCheckOutcome,
   type SharedContext,
   type SubjectId,
   type SubjectPack,
 } from '@/core/types';
-import { isEditableTarget, normalizeShortcut } from '@/core/utils';
+import { formatSemesterLabel, isEditableTarget, normalizeShortcut } from '@/core/utils';
 import {
   VERIFICATION_LABELS,
   sanitizeStudentText,
   stripSubjectPrefix,
 } from '@/core/utils/studentText';
 import { QuestionCard } from '@/features/practice/QuestionCard';
-import { db, makeScopedId } from '@/storage/db';
+import { db, makeScopedId, savePostExamSelfCheck } from '@/storage/db';
 import './exams.css';
 
 type ExamViewMode = 'single' | 'full';
@@ -164,14 +165,6 @@ function getQuestionPdfPage(question: Question, exam: OriginalExam): number | un
   if (sameMat?.pdfPage !== undefined) return sameMat.pdfPage;
   const anyPage = question.sourceRefs.find((s) => s.pdfPage !== undefined);
   return anyPage?.pdfPage ?? exam.pdfPageStart;
-}
-
-function formatSemesterLabel(semester: string): string {
-  const trimmed = semester.trim();
-  if (/^\d{5}$/.test(trimmed)) {
-    return `HK ${trimmed.slice(0, 4)}.${trimmed.slice(4)}`;
-  }
-  return trimmed;
 }
 
 function verdictToLabel(verdict: QuestionDraftRecord['lastVerdict']): string {
@@ -571,11 +564,120 @@ export function OriginalExamDetailPage({
     [subjectId, exam],
   );
 
+  const [savingSelfCheckQid, setSavingSelfCheckQid] = useState<string | null>(null);
+  const pendingTextTimersRef = useRef<Map<string, number>>(new Map());
+
+  useEffect(() => {
+    const timers = pendingTextTimersRef.current;
+    return () => {
+      for (const timerId of timers.values()) {
+        window.clearTimeout(timerId);
+      }
+      timers.clear();
+    };
+  }, []);
+
+  const handleChangeTextAnswer = useCallback(
+    (question: Question, nextText: string) => {
+      const now = Date.now();
+      const base = buildBaseDraft(question, now);
+      if ((base.textAnswer ?? '') === nextText) return;
+
+      const updated: QuestionDraftRecord = {
+        ...base,
+        textAnswer: nextText,
+        lastVerdict: question.questionType === 'short_answer' ? undefined : base.lastVerdict,
+        lastVerdictMessage:
+          question.questionType === 'short_answer' ? undefined : base.lastVerdictMessage,
+        answerContractVersion: question.answerContractVersion,
+        contentVersion: question.contentVersion,
+        updatedAt: now,
+      };
+      draftsRef.current = { ...draftsRef.current, [question.id]: updated };
+      setDraftsByQid(draftsRef.current);
+
+      if (question.questionType === 'short_answer') {
+        setGradeResultsByQid((prev) => {
+          if (!(question.id in prev)) return prev;
+          const copy = { ...prev };
+          delete copy[question.id];
+          return copy;
+        });
+      }
+
+      const existingTimer = pendingTextTimersRef.current.get(question.id);
+      if (existingTimer !== undefined) {
+        window.clearTimeout(existingTimer);
+      }
+      const timerId = window.setTimeout(() => {
+        pendingTextTimersRef.current.delete(question.id);
+        const latest = draftsRef.current[question.id];
+        if (latest) {
+          void db.questionDrafts.put(latest).catch(() => undefined);
+        }
+      }, 1000);
+      pendingTextTimersRef.current.set(question.id, timerId);
+    },
+    [buildBaseDraft],
+  );
+
+  const handleSaveSelfCheck = useCallback(
+    async (question: Question, outcome: SelfCheckOutcome, rubricIds: string[]) => {
+      if (!subjectId) return;
+      setSavingSelfCheckQid(question.id);
+      try {
+        const textAnswer = draftsRef.current[question.id]?.textAnswer ?? '';
+        const { draft } = await savePostExamSelfCheck({
+          subjectId,
+          questionId: question.id,
+          textAnswer,
+          selfCheckOutcome: outcome,
+          selfCheckRubricIds: rubricIds,
+          verificationStatus: question.verificationStatus,
+          answerContractVersion: question.answerContractVersion,
+          contentVersion: question.contentVersion,
+        });
+        draftsRef.current = { ...draftsRef.current, [question.id]: draft };
+        setDraftsByQid(draftsRef.current);
+        pushToast({
+          tone: 'success',
+          title: 'Đã lưu kết quả tự chấm barem',
+        });
+      } catch (err) {
+        pushToast({
+          tone: 'error',
+          title: 'Không thể lưu tự chấm',
+          description: err instanceof Error ? err.message : 'Vui lòng thử lại.',
+        });
+      } finally {
+        setSavingSelfCheckQid(null);
+      }
+    },
+    [subjectId, pushToast],
+  );
+
   const handleCheckQuestion = useCallback(
     async (question: Question) => {
       const currentDraft = draftsRef.current[question.id];
       const selected = currentDraft?.selectedOptionIds ?? [];
-      if (selected.length === 0) {
+      const textAnswer = currentDraft?.textAnswer ?? '';
+
+      if (question.questionType === 'written_code') {
+        setRevealedSolutionByQid((prev) => ({ ...prev, [question.id]: true }));
+        setPanelModeByQid((prev) => ({ ...prev, [question.id]: 'expanded' }));
+        return;
+      }
+
+      if (question.questionType === 'short_answer') {
+        if (textAnswer.trim().length === 0) {
+          pushToast({
+            tone: 'warning',
+            title: 'Chưa nhập đáp án',
+            description: 'Hãy nhập câu trả lời ngắn trước khi kiểm tra (hoặc nhấn "Xem lời giải").',
+          });
+          return;
+        }
+      } else if (selected.length === 0) {
         pushToast({
           tone: 'warning',
           title: 'Chưa chọn phương án',
@@ -585,11 +687,15 @@ export function OriginalExamDetailPage({
       }
 
       const now = Date.now();
-      const result = gradeQuestion(question, selected);
+      const result =
+        question.questionType === 'short_answer'
+          ? gradeQuestion(question, { selectedOptionIds: [], textAnswer })
+          : gradeQuestion(question, selected);
       const base = buildBaseDraft(question, now);
       const updatedDraft: QuestionDraftRecord = {
         ...base,
         selectedOptionIds: result.selectedOptionIds,
+        ...(question.questionType === 'short_answer' ? { textAnswer } : {}),
         lastVerdict: result.verdict === 'unanswered' ? undefined : result.verdict,
         lastVerdictMessage: result.messageVi,
         answerContractVersion: question.answerContractVersion,
@@ -614,8 +720,13 @@ export function OriginalExamDetailPage({
 
   const handleBatchCheckAll = useCallback(async () => {
     const candidates = orderedQuestions.filter((q) => {
-      const sel = draftsRef.current[q.id]?.selectedOptionIds ?? [];
-      return sel.length > 0 && !gradeResultsByQid[q.id];
+      if (q.questionType === 'written_code') return false;
+      const d = draftsRef.current[q.id];
+      const hasInput =
+        q.questionType === 'short_answer'
+          ? Boolean(d?.textAnswer && d.textAnswer.trim().length > 0)
+          : (d?.selectedOptionIds?.length ?? 0) > 0;
+      return hasInput && !gradeResultsByQid[q.id];
     });
     if (candidates.length === 0) {
       pushToast({
@@ -633,7 +744,11 @@ export function OriginalExamDetailPage({
 
     for (const q of candidates) {
       const sel = nextDrafts[q.id]?.selectedOptionIds ?? [];
-      const res = gradeQuestion(q, sel);
+      const txt = nextDrafts[q.id]?.textAnswer ?? '';
+      const res =
+        q.questionType === 'short_answer'
+          ? gradeQuestion(q, { selectedOptionIds: [], textAnswer: txt })
+          : gradeQuestion(q, sel);
       const base = buildBaseDraft(q, now);
       nextDrafts[q.id] = {
         ...base,
@@ -1232,6 +1347,17 @@ export function OriginalExamDetailPage({
           mode="practice"
           selectedOptionIds={selected}
           onChangeSelection={(next) => handleChangeSelection(question, next)}
+          textAnswer={draft?.textAnswer ?? ''}
+          onChangeTextAnswer={(next) => handleChangeTextAnswer(question, next)}
+          onSubmitShortAnswer={() => void handleCheckQuestion(question)}
+          selfCheckOutcome={draft?.selfCheckOutcome}
+          selfCheckRubricIds={draft?.selfCheckRubricIds}
+          onSaveSelfCheck={
+            question.questionType === 'written_code'
+              ? (outcome, rubricIds) => handleSaveSelfCheck(question, outcome, rubricIds)
+              : undefined
+          }
+          savingSelfCheck={savingSelfCheckQid === question.id}
           gradeResult={grade}
           showSolution={showSolution}
           questionNumberLabel={numberLabel}
@@ -1316,10 +1442,16 @@ export function OriginalExamDetailPage({
                   type="button"
                   className={`ex-btn ex-btn--sm${grade ? '' : ' ex-btn--primary'}`}
                   onClick={() => void handleCheckQuestion(question)}
-                  disabled={selected.length === 0}
+                  disabled={
+                    question.questionType === 'written_code'
+                      ? showSolution
+                      : question.questionType === 'short_answer'
+                        ? (draft?.textAnswer ?? '').trim().length === 0
+                        : selected.length === 0
+                  }
                 >
                   <CheckCircle2 size={14} aria-hidden="true" />
-                  Kiểm tra đáp án
+                  {question.questionType === 'written_code' ? 'Đối chiếu barem' : 'Kiểm tra đáp án'}
                 </button>
               </div>
             ) : hasUtilityActions ? (
@@ -1424,7 +1556,7 @@ export function OriginalExamDetailPage({
               ) : (
                 <Lock size={14} aria-hidden="true" />
               )}
-              PDF gốc
+              {matAccess?.viewable ? 'PDF gốc' : 'Nguồn & tệp cục bộ'}
             </Link>
 
             <Link
@@ -1545,6 +1677,16 @@ export function OriginalExamDetailPage({
               Đề giữ đúng thứ tự gốc, không chèn câu tự biên soạn để bù số lượng. Bài làm nháp được
               tự động lưu trên trình duyệt của bạn.
             </p>
+            {sourceMaterial && matAccess && !matAccess.viewable && (
+              <p className="ex-detail-info-panel__text">
+                <strong>Nguồn tài liệu gốc ({sourceMaterial.displayTitle}):</strong>{' '}
+                {matAccess.noteVi ??
+                  'Tệp gốc chỉ lưu tham chiếu nguồn (LOCAL_ONLY) và không phân phối công khai.'}{' '}
+                Bạn có thể mở mục{' '}
+                <Link to={activePdfHref}>Nguồn &amp; tệp cục bộ</Link> để xem thông tin xuất xứ
+                hoặc chọn tệp PDF từ máy của bạn.
+              </p>
+            )}
             {exam.answerKeyStatus === 'NO_KEY' && counters.verifiedTotal > 0 && (
               <p className="ex-detail-info-panel__text">
                 Lưu ý về đáp án: tài liệu đề gốc không đính kèm barem chấm sẵn, nhưng{' '}
@@ -1680,12 +1822,24 @@ export function OriginalExamDetailPage({
                   <button
                     type="button"
                     className={`ex-btn${activeGrade ? '' : ' ex-btn--primary'}`}
-                    disabled={activeSelected.length === 0}
+                    disabled={
+                      activeQuestion.questionType === 'written_code'
+                        ? Boolean(revealedSolutionByQid[activeQuestion.id])
+                        : activeQuestion.questionType === 'short_answer'
+                          ? (activeDraft?.textAnswer ?? '').trim().length === 0
+                          : activeSelected.length === 0
+                    }
                     onClick={() => void handleCheckQuestion(activeQuestion)}
-                    title="Kiểm tra đáp án (phím Enter)"
+                    title={
+                      activeQuestion.questionType === 'written_code'
+                        ? 'Mở lời giải mẫu và barem tự chấm'
+                        : 'Kiểm tra đáp án (phím Enter)'
+                    }
                   >
                     <CheckCircle2 size={15} aria-hidden="true" />
-                    Kiểm tra đáp án
+                    {activeQuestion.questionType === 'written_code'
+                      ? 'Đối chiếu barem'
+                      : 'Kiểm tra đáp án'}
                   </button>
                 </div>
               </div>

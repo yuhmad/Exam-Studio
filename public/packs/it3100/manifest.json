@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.1.0",
+  "subjectId": "it3100",
+  "courseCode": "IT3100",
+  "nameVi": "Lập trình hướng đối tượng",
+  "nameEn": "Object-Oriented Programming",
+  "shortName": "OOP",
+  "description": "Gói ôn thi cuối kỳ môn IT3100 — Lập trình hướng đối tượng (HUST SoICT, Java), gồm 12 chương theo slide chính thức (Bài 01–Bài 12), 13 bài học trọng tâm, hệ thống câu hỏi đa dạng (Trắc nghiệm 1/nhiều đáp án, Phân tích mã Java, Trả lời ngắn, Tự luận viết mã SELF_CHECK có rubric), kiểm chứng bằng javac và ngân hàng bổ trợ tách biệt.",
+  "packVersion": "1.3.0",
+  "updatedAt": "2026-12-09T21:44:17Z",
+  "examDate": null,
+  "defaultMockBlueprint": {
+    "questionCount": 45,
+    "durationMinutes": 70,
+    "chapterQuotas": {
+      "it3100-ch-01": 3,
+      "it3100-ch-02": 4,
+      "it3100-ch-03": 4,
+      "it3100-ch-04": 4,
+      "it3100-ch-05": 5,
+      "it3100-ch-06": 4,
+      "it3100-ch-07": 4,
+      "it3100-ch-08": 4,
+      "it3100-ch-09": 4,
+      "it3100-ch-10": 4,
+      "it3100-ch-11": 2,
+      "it3100-ch-12": 3
+    }
+  },
+  "mockExamProfile": {
+    "isSimulatedConfig": true,
+    "labelVi": "Đề thi thử mô phỏng IT3100 (45 TN + 2 Tự luận · 70 phút)",
+    "disclaimerVi": "Cấu hình mô phỏng tham khảo cấu trúc phổ biến của học phần IT3100 (40–45 câu trắc nghiệm + 1–2 câu tự luận/viết mã trong 60–70 phút). Cấu trúc đề chính thức có thể thay đổi theo học kỳ và giảng viên.",
+    "defaultMcqCount": 45,
+    "mcqRange": {
+      "min": 40,
+      "max": 45
+    },
+    "defaultWrittenCount": 2,
+    "writtenRange": {
+      "min": 1,
+      "max": 2
+    },
+    "defaultDurationMinutes": 70,
+    "durationRange": {
+      "min": 60,
+      "max": 70
+    }
+  },
+  "counts": {
+    "chapters": 12,
+    "topics": 36,
+    "lessons": 13,
+    "questions": 485,
+    "questionsByVerification": {
+      "VERIFIED": 413,
+      "PROVISIONAL": 63,
+      "CONFLICTING": 9,
+      "UNVERIFIED": 0
+    },
+    "questionsBySourceType": {
+      "ORIGINAL_FINAL_EXAM": 172,
+      "ORIGINAL_QUIZ": 86,
+      "ORIGINAL_OTHER_SOURCE": 227,
+      "ADAPTED_SOURCE": 0,
+      "GENERATED_PRACTICE": 0
+    },
+    "exams": 18,
+    "cheatsheets": 3,
+    "flashcards": 126,
+    "materials": 56,
+    "contexts": 0
+  },
+  "shards": {
+    "manifest": "/packs/it3100/manifest.json",
+    "chapters": "/packs/it3100/chapters.json",
+    "lessons": "/packs/it3100/lessons.json",
+    "questions": "/packs/it3100/questions.json",
+    "exams": "/packs/it3100/exams.json",
+    "cheatsheets": "/packs/it3100/cheatsheets.json",
+    "flashcards": "/packs/it3100/flashcards.json",
+    "materials": "/packs/it3100/materials.json",
+    "contexts": "/packs/it3100/contexts.json"
+  }
+}

@@ -2,6 +2,7 @@ export * from './content';
 export type {
   AppSettingsRecord,
   BackupPayloadV1,
+  BackupPayloadV2,
   BackupTables,
   BookmarkRecord,
   CustomPdfMetadata,
@@ -26,5 +27,6 @@ export type {
   ReadingPageBookmark,
   ReadingProgressRecord,
   RoadmapPlanRecord,
+  SelfCheckOutcome,
   ThemePreference,
 } from '../schemas/backup.schema';

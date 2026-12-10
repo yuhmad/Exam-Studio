@@ -1,7 +1,7 @@
 # Worker Log — se-verifier (Exam Studio v1.1 Swarm B, Wave B2+B3 IT3180)
 - Generated (UTC): 2026-12-09
-- Worktree: /Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm (branch feature/content-completion, baseline 498a842)
-- Main repo (STRICTLY READ-ONLY): /Users/huy/Documents/Web ôn thi/Exam Web (never modified)
+- Worktree: <USER_HOME>/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm (branch feature/content-completion, baseline 498a842)
+- Main repo (STRICTLY READ-ONLY): <REPO_ROOT> (never modified)
 
 ## Exclusive Write Paths Created/Updated
 1. .work/swarm-b/patches/se-verifier/question-updates.json (53 entries: 40/40 assigned non-VERIFIED queue + 13 bonus baseline VERIFIED fixes)

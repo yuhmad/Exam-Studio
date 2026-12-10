@@ -1,4 +1,9 @@
 import {
+  isSubjectId,
+  normalizeDailyMinutes,
+  normalizeExamDates,
+} from '@shared/subjects';
+import {
   ENTITY_TYPE_TO_DEXIE_TABLE,
   IDEMPOTENCY_KEY_REGEX,
   SUBJECT_IDS,
@@ -66,10 +71,6 @@ const MIGRATABLE_SUBJECT_ENTITIES: readonly SyncEntityType[] = [
   'issue_report',
 ];
 
-function isSubjectId(value: unknown): value is SubjectId {
-  return value === 'it3190' || value === 'it3180' || value === 'it3120';
-}
-
 function getEntityTable(
   database: ExamStudioDatabase,
   entityType: SyncEntityType,
@@ -82,9 +83,11 @@ function getEntityTable(
 
 function isAppSettingsSharedCustomized(settings: AppSettingsRecord | undefined): boolean {
   if (!settings) return false;
+  const dates = normalizeExamDates(settings.examDates);
+  const minutes = normalizeDailyMinutes(settings.dailyMinutes);
   for (const s of SUBJECT_IDS) {
-    if (settings.examDates[s] !== DEFAULT_SHARED_EXAM_DATES[s]) return true;
-    if (settings.dailyMinutes[s] !== DEFAULT_SHARED_DAILY_MINUTES[s]) return true;
+    if (dates[s] !== DEFAULT_SHARED_EXAM_DATES[s]) return true;
+    if (minutes[s] !== DEFAULT_SHARED_DAILY_MINUTES[s]) return true;
   }
   return false;
 }
@@ -224,18 +227,20 @@ export async function inspectGuestData(
   collect('ir', issueReports, (r) => `${r.reportId}:${r.status}`);
 
   if (appSettings && appSettingsCustomized === 1) {
+    const normDates = normalizeExamDates(appSettings.examDates);
+    const normMinutes = normalizeDailyMinutes(appSettings.dailyMinutes);
     for (const s of SUBJECT_IDS) {
       if (
-        appSettings.examDates[s] !== DEFAULT_SHARED_EXAM_DATES[s] ||
-        appSettings.dailyMinutes[s] !== DEFAULT_SHARED_DAILY_MINUTES[s]
+        normDates[s] !== DEFAULT_SHARED_EXAM_DATES[s] ||
+        normMinutes[s] !== DEFAULT_SHARED_DAILY_MINUTES[s]
       ) {
         subjectSet.add(s);
       }
     }
     fingerprintParts.push(
       `as|${canonicalStringify({
-        examDates: appSettings.examDates,
-        dailyMinutes: appSettings.dailyMinutes,
+        examDates: normDates,
+        dailyMinutes: normMinutes,
       })}`,
     );
   }
@@ -489,6 +494,13 @@ async function executeMergeJournal(params: {
           accountDb._syncEntityMeta.get(entityId),
           accountDb._syncOutbox.get(entityId),
         ]);
+        const guestDates = normalizeExamDates(guestSettings.examDates);
+        const guestMinutes = normalizeDailyMinutes(guestSettings.dailyMinutes);
+        const normalizedGuestSettings: AppSettingsRecord = {
+          ...guestSettings,
+          examDates: guestDates,
+          dailyMinutes: guestMinutes,
+        };
         const guestFieldHlc = formatHlc({
           ms: Math.max(0, Math.trunc(guestSettings.updatedAt || adjustedNow)),
           counter: 0,
@@ -499,16 +511,16 @@ async function executeMergeJournal(params: {
           dailyMinutes: {},
         };
         for (const s of SUBJECT_IDS) {
-          if (guestSettings.examDates[s] !== DEFAULT_SHARED_EXAM_DATES[s]) {
+          if (guestDates[s] !== DEFAULT_SHARED_EXAM_DATES[s]) {
             guestFieldClocks.examDates[s] = guestFieldHlc;
           }
-          if (guestSettings.dailyMinutes[s] !== DEFAULT_SHARED_DAILY_MINUTES[s]) {
+          if (guestMinutes[s] !== DEFAULT_SHARED_DAILY_MINUTES[s]) {
             guestFieldClocks.dailyMinutes[s] = guestFieldHlc;
           }
         }
         const guestWire = toWirePayloadWithMeta(
           'app_settings',
-          guestSettings as unknown as Record<string, unknown>,
+          normalizedGuestSettings as unknown as Record<string, unknown>,
           {
             id: entityId,
             entityType: 'app_settings',
@@ -541,10 +553,10 @@ async function executeMergeJournal(params: {
             dailyMinutes: {} as Partial<Record<SubjectId, HlcTimestamp>>,
           };
           for (const s of SUBJECT_IDS) {
-            if (guestSettings.examDates[s] !== DEFAULT_SHARED_EXAM_DATES[s]) {
+            if (guestDates[s] !== DEFAULT_SHARED_EXAM_DATES[s]) {
               freshClocks.examDates[s] = nextHlc;
             }
-            if (guestSettings.dailyMinutes[s] !== DEFAULT_SHARED_DAILY_MINUTES[s]) {
+            if (guestMinutes[s] !== DEFAULT_SHARED_DAILY_MINUTES[s]) {
               freshClocks.dailyMinutes[s] = nextHlc;
             }
           }

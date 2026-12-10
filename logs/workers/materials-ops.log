@@ -1,7 +1,7 @@
 # Worker Log — materials-ops (Task OPS-SCALE)
 
 - **Timestamp (UTC):** `2026-12-08T21:00:00Z`
-- **Workspace (`pwd`):** `/Users/huy/Documents/Web ôn thi/Exam Web` (macOS APFS NFD preserved)
+- **Workspace (`pwd`):** `<REPO_ROOT>` (macOS APFS NFD preserved)
 - **Board Assignment:** `#10` (`OPS-SCALE`)
 - **Git actions:** None (no `git add` / `git commit` while parallel workers active)
 
@@ -255,7 +255,7 @@
 - **Commit 1 (`main`):** `2727d91be07d82ce0dfdea6160d3cfb1691f5afd` (`feat: deliver Exam Studio v1.0.0 Final Exam Edition (G0-G5 PASS)`, `686` tracked files).
 
 ## 3. Final Review Handover ZIP (`node scripts/pack_handover.mjs` — strict `18/18` screenshots)
-- **Absolute Path (APFS NFD):** `/Users/huy/Documents/Web ôn thi/Exam Web/Exam-Studio-v1.0.0-Final-Review.zip`
+- **Absolute Path (APFS NFD):** `<REPO_ROOT>/Exam-Studio-v1.0.0-Final-Review.zip`
 - **Size:** **`4,500,001` bytes (`4.29 MiB`, `< 10 MiB`)**
 - **Archived Entries:** **`56`** files (55 curated docs/reports/manifests/19 screenshots + `docs/evidence/HANDOVER-MANIFEST.json`)
 - **Mandatory Screenshots:** **`18/18`** present & non-empty (+ `16b-pdf-viewer-prod-gate.png`)

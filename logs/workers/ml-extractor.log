@@ -1,8 +1,8 @@
 [ml-extractor] Exam Studio v1.1 Swarm B — Wave B1 (IT3190 Source Completion & Exam Audit)
 Timestamp: 2026-12-09T10:00:00Z
 Branch: feature/content-completion (baseline 498a842)
-Worktree: /Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm
-Main repo (strictly read-only): /Users/huy/Documents/Web ôn thi/Exam Web (untouched)
+Worktree: <USER_HOME>/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm
+Main repo (strictly read-only): <REPO_ROOT> (untouched)
 
 Files created (exclusive write paths only):
 - .work/swarm-b/patches/ml-extractor/source-extraction.json (79,029 bytes)

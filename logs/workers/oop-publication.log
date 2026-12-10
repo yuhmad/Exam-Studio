@@ -1,0 +1,26 @@
+[2026-12-09T21:19:25Z] oop-publication started Wave R2 (Exam Studio v1.3.0 RC2 — IT3100 Material Publication, Privacy Sanitization & Large-PDF Optimization).
+[2026-12-09T21:22:00Z] Audited v1.1/v1.2 baseline publication precedent (139/141 approved, 25 remediated derivatives, dual allowlist in stage-static-materials.mjs & check-dist-hygiene.mjs) and ran deep PyMuPDF + OCR + visual contact-sheet audit across all 56 raw IT3100 files in read-only Subjects/OOP IT3100/.
+[2026-12-09T21:27:00Z] Key audit discoveries:
+  - it3100-mat-002 (46.92 MiB) & it3100-mat-011 (44.65 MiB): ~42-44 MiB bloated PowerPoint bitmap+SMask pairs vs ~2.7 MiB vector text/UML.
+  - it3100-mat-034 (18p): image-embedded https://soict.daotao.ai/... MOOC URL footers on all 18/18 pages at y=0.888..0.894.
+  - it3100-mat-036 (7p): 67 annotations carrying /T author titles in addition to PDF Author metadata.
+  - it3100-mat-019 (JPG) & it3100-mat-026 (2p PDF): handwritten student name/class/MSSV/STT + signature box (+ peeking top sheet on m026 p.1).
+  - it3100-mat-024 (117p camera capture, 0 pack refs): p.63 visual inspection caught live browser URL bar + printed exam attendance/ID sheet beneath keyboard -> conservatively held as PENDING_OWNER_REVIEW.
+  - All 6 clean HUST JPGs (m017,018,020,021,032,047), m022 (21p), m033 (5p), m048 (2p), m027 (p.75,80) visually audited 0 PII.
+[2026-12-09T21:35:42Z] Created scripts/it3100_publish_materials.py and generated all 19 verified PDF derivatives into gitignored .sanitized-materials/it3100/ (+ remediation-index.json in .sanitized-materials/ & .sanitized-materials/it3100/).
+  - Optimized m002: 46.92 MiB -> 9.06 MiB (-80.7%, 98p, exact 26,419 vector chars preserved).
+  - Optimized m011: 44.65 MiB -> 6.82 MiB (-84.7%, 101p, exact 31,879 vector chars preserved).
+  - Visual QA on post-redaction renders (m019, m026, m034) and optimized slides (m002 p.15/78, m011 p.20/65): ALL VISUAL_PASS.
+  - Sequential Apple Vision OCR on all 20 pixel-redacted pages (m019 1p, m026 1p, m034 18p): 0 hits (100% PASS).
+[2026-12-09T21:44:18Z] Updated ONLY the 56 it3100 entries in docs/content/PUBLICATION-MANIFEST.json (141 baseline rows byte-identical) + public/packs/it3100/{materials,manifest}.json.
+[2026-12-09T21:44:18Z] Verification gates executed:
+  - npm run validate:content -> EXIT 0 (0 errors, 0 warnings, 0 broken source links across 2,092 Q / 197 materials)
+  - node scripts/compare-baseline-manifest.mjs -> EXIT 0 (27/27 baseline pack shards, 139 approvedPdfs, 2,186 stableIds, 0 failures)
+  - node scripts/stage-static-materials.mjs --dry-run -> EXIT 0 (inspected=197, eligible=176 [139 baseline + 37 IT3100], 423.72 MiB, max=19.17 MiB, refused=19, errors=0)
+[2026-12-09T21:46:00Z] Wrote RC2 deliverables:
+  - docs/v1.3/rc2/OOP-PUBLIC-MATERIAL-MANIFEST.json
+  - docs/v1.3/rc2/OOP-PUBLICATION-FINAL-REPORT.md
+  - docs/v1.3/rc2/OOP-SANITIZATION-REPORT.md
+  - docs/v1.3/rc2/OOP-MATERIALS-OWNER-REVIEW.md
+  - logs/workers/oop-publication.log
+  Note for qa-integration-engineer: tests/unit/swarm-b-content-regression.test.ts:254 (test (h)) asserts manifest.materials.length === 141 without filtering to baseline subjects.

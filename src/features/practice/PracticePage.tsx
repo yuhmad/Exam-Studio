@@ -68,6 +68,7 @@ import {
   computePracticeFacetCounts,
   createPracticeFilterContext,
   filterPracticeQuestions,
+  questionHasCode,
   type PracticeFacetCounts,
   type PracticeFilterCriteria,
   type PracticeProgressFilter,
@@ -95,6 +96,7 @@ import {
   type QuestionProgressRecord,
   type QuestionSourceType,
   type QuestionType,
+  type SelfCheckOutcome,
   type SharedContext,
   type SourceReference,
   type SubjectId,
@@ -102,6 +104,8 @@ import {
   type VerificationStatus,
 } from '@/core/types';
 import {
+  compareSemestersDesc,
+  formatSemesterLabel,
   hashStringToSeed,
   isEditableTarget,
   seededShuffle,
@@ -111,12 +115,14 @@ import {
   UNCERTAIN_VERIFICATION_COPY,
   VERIFICATION_LABELS,
 } from '@/core/utils/studentText';
-import { db, makeScopedId } from '@/storage';
+import { db, makeScopedId, savePostExamSelfCheck } from '@/storage';
 import { IssueReportModal } from './IssueReportModal';
 import { QuestionCard, getDisplayOptionLetter } from './QuestionCard';
 import './practice.css';
 
 type HintLevel = 0 | 1 | 2 | 3;
+type ContentFocusFilter = '' | 'code' | 'theory';
+type InstitutionScopeFilter = '' | 'hust' | 'external';
 
 interface PracticeFilterState {
   chapterId: string;
@@ -130,6 +136,8 @@ interface PracticeFilterState {
   progressFilter: PracticeProgressFilter;
   hasFigureOnly: boolean;
   hasFormulaOnly: boolean;
+  contentFocus: ContentFocusFilter;
+  institutionScope: InstitutionScopeFilter;
   searchQuery: string;
 }
 
@@ -145,6 +153,8 @@ const DEFAULT_FILTERS: PracticeFilterState = {
   progressFilter: 'ALL',
   hasFigureOnly: false,
   hasFormulaOnly: false,
+  contentFocus: '',
+  institutionScope: '',
   searchQuery: '',
 };
 
@@ -152,6 +162,8 @@ const VALID_QUESTION_TYPES: ReadonlySet<string> = new Set<QuestionType>([
   'single_choice',
   'multiple_choice',
   'true_false',
+  'short_answer',
+  'written_code',
 ]);
 
 const VALID_SOURCE_TYPES: ReadonlySet<string> = new Set<QuestionSourceType>([
@@ -218,9 +230,11 @@ const DIFFICULTY_OPTIONS: readonly { value: Difficulty; label: string }[] = [
 ];
 
 const QUESTION_TYPE_OPTIONS: readonly { value: QuestionType; label: string }[] = [
-  { value: 'single_choice', label: 'Chọn 1 đáp án' },
+  { value: 'single_choice', label: 'Chọn một đáp án' },
   { value: 'multiple_choice', label: 'Chọn nhiều đáp án' },
   { value: 'true_false', label: 'Đúng / Sai' },
+  { value: 'short_answer', label: 'Trả lời ngắn' },
+  { value: 'written_code', label: 'Tự luận / Viết mã' },
 ];
 
 const PROGRESS_OPTIONS: readonly { value: PracticeProgressFilter; label: string }[] = [
@@ -240,10 +254,33 @@ const VERDICT_SHORT_LABEL: Record<QuestionCheckVerdict, string> = {
   ungraded_conflicting: `${VERIFICATION_LABELS.CONFLICTING} (không chấm)`,
   ungraded_unverified: `${VERIFICATION_LABELS.UNVERIFIED} (không chấm)`,
   invalid_input: 'Dữ liệu cũ không hợp lệ',
+  self_check_pending: 'Tự đối chiếu barem',
+  self_checked_correct: 'Tự chấm: Đạt',
+  self_checked_partial: 'Tự chấm: Đạt một phần',
+  self_checked_incorrect: 'Tự chấm: Cần ôn lại',
 };
 
 const MAX_MISTAKE_HISTORY = 30;
 const SCRATCHPAD_DEBOUNCE_MS = 350;
+const TEXT_DRAFT_DEBOUNCE_MS = 1000;
+
+const EXTERNAL_SCHOOL_RE =
+  /(?:^|[-_\s])(?:ext|uet|vnu|ptit|tdtu|hcmut|truong[-_\s]?ngoai|external)(?:$|[-_\s])/i;
+
+function isExternalUniversityQuestion(
+  question: Question,
+  examsById: ReadonlyMap<string, OriginalExam>,
+): boolean {
+  if (question.id.includes('-q-ext-')) return true;
+  if (question.tags.some((t) => EXTERNAL_SCHOOL_RE.test(t))) return true;
+  for (const ref of question.originalExamRefs) {
+    const exam = examsById.get(ref.examId);
+    if (exam && EXTERNAL_SCHOOL_RE.test(`${exam.id} ${exam.title}`)) {
+      return true;
+    }
+  }
+  return false;
+}
 
 function makeActiveSessionId(subjectId: SubjectId): string {
   return `practice-active-${subjectId}`;
@@ -330,6 +367,9 @@ function parseUrlParams(
   const rawType = params.get('type')?.trim().toLowerCase() ?? '';
   const rawFigure = params.get('figure')?.trim() ?? '';
   const rawFormula = params.get('formula')?.trim() ?? '';
+  const rawFocus = params.get('focus')?.trim().toLowerCase() ?? '';
+  const rawCode = params.get('code')?.trim() ?? '';
+  const rawInst = params.get('inst')?.trim().toLowerCase() ?? '';
   const rawQuestion = params.get('question')?.trim() ?? '';
   const rawQ = params.get('q')?.trim() ?? '';
   const rawSearch = params.get('search')?.trim() ?? '';
@@ -379,6 +419,15 @@ function parseUrlParams(
     }
   }
 
+  const contentFocus: ContentFocusFilter =
+    rawFocus === 'code' || rawCode === '1' || rawCode === 'true'
+      ? 'code'
+      : rawFocus === 'theory'
+        ? 'theory'
+        : '';
+  const institutionScope: InstitutionScopeFilter =
+    rawInst === 'hust' || rawInst === 'external' ? rawInst : '';
+
   const filters: PracticeFilterState = {
     chapterId: rawChapter,
     topicId: rawTopic,
@@ -391,6 +440,8 @@ function parseUrlParams(
     progressFilter,
     hasFigureOnly: rawFigure === '1' || rawFigure === 'true',
     hasFormulaOnly: rawFormula === '1' || rawFormula === 'true',
+    contentFocus,
+    institutionScope,
     searchQuery,
   };
 
@@ -406,6 +457,9 @@ function parseUrlParams(
         rawType ||
         rawFigure ||
         rawFormula ||
+        rawFocus ||
+        rawCode ||
+        rawInst ||
         rawQuestion ||
         rawQ ||
         rawSearch ||
@@ -460,6 +514,14 @@ function restoreFiltersFromRecord(
       : 'ALL',
     hasFigureOnly: bool('hasFigureOnly'),
     hasFormulaOnly: bool('hasFormulaOnly'),
+    contentFocus:
+      str('contentFocus') === 'code' || str('contentFocus') === 'theory'
+        ? (str('contentFocus') as ContentFocusFilter)
+        : '',
+    institutionScope:
+      str('institutionScope') === 'hust' || str('institutionScope') === 'external'
+        ? (str('institutionScope') as InstitutionScopeFilter)
+        : '',
     searchQuery: str('searchQuery'),
   };
 }
@@ -484,6 +546,8 @@ function serializeToSearchParams(
   if (filters.questionType) next.set('type', filters.questionType);
   if (filters.hasFigureOnly) next.set('figure', '1');
   if (filters.hasFormulaOnly) next.set('formula', '1');
+  if (filters.contentFocus) next.set('focus', filters.contentFocus);
+  if (filters.institutionScope) next.set('inst', filters.institutionScope);
   if (filters.searchQuery.trim()) next.set('search', filters.searchQuery.trim());
 
   if (filters.progressFilter === 'IN_MISTAKES') {
@@ -520,6 +584,8 @@ function countActiveFilters(filters: PracticeFilterState): number {
   if (filters.progressFilter !== 'ALL') count += 1;
   if (filters.hasFigureOnly) count += 1;
   if (filters.hasFormulaOnly) count += 1;
+  if (filters.contentFocus) count += 1;
+  if (filters.institutionScope) count += 1;
   if (filters.searchQuery.trim()) count += 1;
   return count;
 }
@@ -557,11 +623,19 @@ function isWideReadingQuestion(
     sharedContext &&
     (sharedContext.figureRefs.length >= 1 ||
       Boolean(sharedContext.tableData) ||
-      Boolean(sharedContext.codeBlock))
+      Boolean(sharedContext.codeBlock) ||
+      Boolean(sharedContext.codeBlocks && sharedContext.codeBlocks.length > 0))
   ) {
     return true;
   }
-  if (question.tableData || question.codeBlock) return true;
+  if (
+    question.tableData ||
+    question.codeBlock ||
+    (question.codeBlocks && question.codeBlocks.length > 0) ||
+    question.questionType === 'written_code'
+  ) {
+    return true;
+  }
   if (question.stem.includes('| ---') || question.stem.includes('|---')) return true;
   const displayMath = question.stem.match(/\$\$[\s\S]+?\$\$/g);
   if (displayMath?.some((block) => block.length > 72)) return true;
@@ -599,6 +673,7 @@ function toEngineCriteria(
     progressFilter: filters.progressFilter,
     ...(filters.hasFigureOnly ? { hasFigureOnly: true } : {}),
     ...(filters.hasFormulaOnly ? { hasFormulaOnly: true } : {}),
+    ...(filters.contentFocus === 'code' ? { hasCodeOnly: true } : {}),
     ...(filters.searchQuery.trim() ? { searchQuery: filters.searchQuery.trim() } : {}),
   };
 }
@@ -777,9 +852,25 @@ function QuestionJumpDrawer({
               } else if (verdict === 'ungraded_conflicting') {
                 statusText = 'Mâu thuẫn (không chấm)';
                 icon = <Scale size={11} aria-hidden="true" />;
-              } else if (draft && draft.selectedOptionIds.length > 0) {
+              } else if (verdict === 'self_checked_correct') {
+                tileClass = 'is-correct';
+                statusText = 'Tự chấm: Đạt';
+                icon = <CheckCircle2 size={11} aria-hidden="true" />;
+              } else if (verdict === 'self_checked_partial') {
+                tileClass = 'is-provisional';
+                statusText = 'Tự chấm: Đạt một phần';
+                icon = <HelpCircle size={11} aria-hidden="true" />;
+              } else if (verdict === 'self_checked_incorrect') {
+                tileClass = 'is-wrong';
+                statusText = 'Tự chấm: Cần ôn lại';
+                icon = <XCircle size={11} aria-hidden="true" />;
+              } else if (
+                draft &&
+                (draft.selectedOptionIds.length > 0 ||
+                  Boolean(draft.textAnswer && draft.textAnswer.trim().length > 0))
+              ) {
                 tileClass = 'is-draft';
-                statusText = 'Đã chọn nháp';
+                statusText = 'Đã nhập nháp';
               }
 
               return (
@@ -1203,7 +1294,7 @@ function FilterDrawer({
                 <option value="">Tất cả đề gốc</option>
                 {exams.map((ex) => (
                   <option key={ex.id} value={ex.id}>
-                    {ex.semester} · {stripSubjectPrefix(ex.title, subjectId)} (
+                    {formatSemesterLabel(ex.semester)} · {stripSubjectPrefix(ex.title, subjectId)} (
                     {facetCounts?.byExamId[ex.id] ?? 0})
                   </option>
                 ))}
@@ -1226,7 +1317,7 @@ function FilterDrawer({
                   <option value="">Tất cả học kỳ</option>
                   {semesters.map((sem) => (
                     <option key={sem} value={sem}>
-                      {sem} ({facetCounts?.bySemester[sem] ?? 0})
+                      {formatSemesterLabel(sem)} ({facetCounts?.bySemester[sem] ?? 0})
                     </option>
                   ))}
                 </select>
@@ -1249,7 +1340,9 @@ function FilterDrawer({
                 }
               >
                 <option value="">Tất cả dạng</option>
-                {QUESTION_TYPE_OPTIONS.map((opt) => (
+                {QUESTION_TYPE_OPTIONS.filter((opt) =>
+                  SUBJECT_REGISTRY[subjectId].supportedQuestionTypes.includes(opt.value),
+                ).map((opt) => (
                   <option key={opt.value} value={opt.value}>
                     {opt.label} ({facetCounts?.byQuestionType[opt.value] ?? 0})
                   </option>
@@ -1281,6 +1374,94 @@ function FilterDrawer({
               </select>
             </div>
           </div>
+
+          {/* IT3100 OOP Focus & Source Scope Filters */}
+          {SUBJECT_REGISTRY[subjectId].capabilities.codeAnalysis ? (
+            <>
+              <div className="es-pr-filter-section">
+                <span className="es-pr-facet-label">Lý thuyết &amp; Phân tích code Java</span>
+                <div className="es-pr-filter-chips" role="group" aria-label="Lọc lý thuyết hoặc phân tích code">
+                  <button
+                    type="button"
+                    className={`es-pr-filter-chip ${filters.contentFocus === '' ? 'is-active' : ''}`}
+                    aria-pressed={filters.contentFocus === ''}
+                    onClick={() => onChangeFilters((prev) => ({ ...prev, contentFocus: '' }))}
+                  >
+                    <span>Tất cả</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`es-pr-filter-chip ${filters.contentFocus === 'code' ? 'is-active' : ''}`}
+                    aria-pressed={filters.contentFocus === 'code'}
+                    onClick={() =>
+                      onChangeFilters((prev) => ({
+                        ...prev,
+                        contentFocus: prev.contentFocus === 'code' ? '' : 'code',
+                      }))
+                    }
+                  >
+                    <span>Phân tích code Java</span>
+                    <span className="es-pr-filter-chip-count">
+                      {facetCounts?.withCode ?? 0}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`es-pr-filter-chip ${filters.contentFocus === 'theory' ? 'is-active' : ''}`}
+                    aria-pressed={filters.contentFocus === 'theory'}
+                    onClick={() =>
+                      onChangeFilters((prev) => ({
+                        ...prev,
+                        contentFocus: prev.contentFocus === 'theory' ? '' : 'theory',
+                      }))
+                    }
+                  >
+                    <span>Lý thuyết</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="es-pr-filter-section">
+                <span className="es-pr-facet-label">Nguồn trường (HUST vs Bổ sung)</span>
+                <div className="es-pr-filter-chips" role="group" aria-label="Lọc nguồn trường">
+                  <button
+                    type="button"
+                    className={`es-pr-filter-chip ${filters.institutionScope === '' ? 'is-active' : ''}`}
+                    aria-pressed={filters.institutionScope === ''}
+                    onClick={() => onChangeFilters((prev) => ({ ...prev, institutionScope: '' }))}
+                  >
+                    <span>Tất cả</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`es-pr-filter-chip ${filters.institutionScope === 'hust' ? 'is-active' : ''}`}
+                    aria-pressed={filters.institutionScope === 'hust'}
+                    onClick={() =>
+                      onChangeFilters((prev) => ({
+                        ...prev,
+                        institutionScope: prev.institutionScope === 'hust' ? '' : 'hust',
+                      }))
+                    }
+                  >
+                    <span>Đề &amp; bài tập HUST</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`es-pr-filter-chip ${filters.institutionScope === 'external' ? 'is-active' : ''}`}
+                    aria-pressed={filters.institutionScope === 'external'}
+                    onClick={() =>
+                      onChangeFilters((prev) => ({
+                        ...prev,
+                        institutionScope: prev.institutionScope === 'external' ? '' : 'external',
+                      }))
+                    }
+                  >
+                    <span>Đề bổ sung (trường ngoài)</span>
+                  </button>
+                </div>
+              </div>
+            </>
+          ) : null}
 
           {/* Content Toggles */}
           {showFigureToggle || showFormulaToggle ? (
@@ -1714,7 +1895,15 @@ export function PracticePage() {
   const prevUrlSearchRef = useRef(searchParams.toString());
   const pendingUrlSearchesRef = useRef<Set<string>>(new Set());
 
+  const [savingSelfCheck, setSavingSelfCheck] = useState(false);
+  const [textDraftSavedState, setTextDraftSavedState] = useState<'idle' | 'saving' | 'saved'>('idle');
+
   const pendingScratchpadRef = useRef<{
+    draft: QuestionDraftRecord;
+    timerId: number;
+  } | null>(null);
+
+  const pendingTextDraftRef = useRef<{
     draft: QuestionDraftRecord;
     timerId: number;
   } | null>(null);
@@ -1727,16 +1916,31 @@ export function PracticePage() {
     void db.questionDrafts.put(pending.draft).catch(() => undefined);
   }, []);
 
-  // Flush scratchpad on unmount
+  const flushPendingTextDraft = useCallback(() => {
+    const pending = pendingTextDraftRef.current;
+    if (!pending) return;
+    window.clearTimeout(pending.timerId);
+    pendingTextDraftRef.current = null;
+    void db.questionDrafts
+      .put(pending.draft)
+      .then(() => setTextDraftSavedState('saved'))
+      .catch(() => undefined);
+  }, []);
+
+  // Flush scratchpad & text drafts on unmount
   useEffect(() => {
     return () => {
       flushPendingScratchpad();
+      flushPendingTextDraft();
     };
-  }, [flushPendingScratchpad]);
+  }, [flushPendingScratchpad, flushPendingTextDraft]);
 
   // Synchronous reset whenever `subjectId` changes — prevents cross-subject leakage
   useEffect(() => {
     flushPendingScratchpad();
+    flushPendingTextDraft();
+    setTextDraftSavedState('idle');
+    setSavingSelfCheck(false);
     pendingUrlSearchesRef.current.clear();
     prevUrlSearchRef.current = searchParamsSnapshotRef.current;
     setHydratedSubjectId(null);
@@ -1761,7 +1965,7 @@ export function PracticePage() {
     setReportModalOpen(false);
     setConfirmHint3Open(false);
     setSessionStartedAt(Date.now());
-  }, [subjectId, flushPendingScratchpad]);
+  }, [subjectId, flushPendingScratchpad, flushPendingTextDraft]);
 
   // Lookup maps scoped to current loaded subject pack
   const packLookups = useMemo(() => {
@@ -1813,7 +2017,7 @@ export function PracticePage() {
       questionIdSet.add(q.id);
     }
 
-    const semesters = Array.from(semestersSet).sort((a, b) => b.localeCompare(a));
+    const semesters = Array.from(semestersSet).sort(compareSemestersDesc);
 
     return {
       chaptersById,
@@ -1977,8 +2181,25 @@ export function PracticePage() {
 
   const filteredQuestions = useMemo<Question[]>(() => {
     if (!pack || !subjectId || pack.manifest.subjectId !== subjectId) return [];
-    return filterPracticeQuestions(pack.questions, engineCriteria, filterContext);
-  }, [pack, subjectId, engineCriteria, filterContext]);
+    let list = filterPracticeQuestions(pack.questions, engineCriteria, filterContext);
+    if (filters.contentFocus === 'theory') {
+      list = list.filter((q) => !questionHasCode(q, filterContext));
+    }
+    if (filters.institutionScope === 'hust') {
+      list = list.filter((q) => !isExternalUniversityQuestion(q, packLookups.examsById));
+    } else if (filters.institutionScope === 'external') {
+      list = list.filter((q) => isExternalUniversityQuestion(q, packLookups.examsById));
+    }
+    return list;
+  }, [
+    pack,
+    subjectId,
+    engineCriteria,
+    filterContext,
+    filters.contentFocus,
+    filters.institutionScope,
+    packLookups.examsById,
+  ]);
 
   const facetCounts = useMemo(() => {
     if (!pack || !subjectId || pack.manifest.subjectId !== subjectId) {
@@ -2271,13 +2492,25 @@ export function PracticePage() {
     }));
   }, [activeQuestion]);
 
+  const stageTopRef = useRef<HTMLDivElement | null>(null);
+  const checkingAnswerRef = useRef(false);
+
   // ---- Navigation & Filter Actions ----
   const handleSelectQuestion = useCallback(
     (questionId: string) => {
       flushPendingScratchpad();
+      flushPendingTextDraft();
+      setTextDraftSavedState('idle');
+      setSessionRestoreBanner(false);
       setActiveQuestionId(questionId);
+      if (typeof window !== 'undefined' && stageTopRef.current) {
+        const rect = stageTopRef.current.getBoundingClientRect();
+        if (rect.top < 0) {
+          stageTopRef.current.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }
+      }
     },
-    [flushPendingScratchpad],
+    [flushPendingScratchpad, flushPendingTextDraft],
   );
 
   const handlePrev = useCallback(() => {
@@ -2387,14 +2620,129 @@ export function PracticePage() {
     [subjectId, activeQuestion, draftsByQ, gradeByQ, showSolutionByQ],
   );
 
+  // ---- Text/Code Answer Change with >= 1s Debounced Draft Persistence ----
+  const handleChangeTextAnswer = useCallback(
+    (nextText: string) => {
+      if (!subjectId || !activeQuestion) return;
+      const now = Date.now();
+      const qId = activeQuestion.id;
+      const existing = draftsByQ[qId] ?? createEmptyDraft(subjectId, activeQuestion, now);
+      if ((existing.textAnswer ?? '') === nextText) return;
+
+      const updatedDraft: QuestionDraftRecord = {
+        ...existing,
+        textAnswer: nextText,
+        lastVerdict:
+          activeQuestion.questionType === 'short_answer' ? undefined : existing.lastVerdict,
+        lastVerdictMessage:
+          activeQuestion.questionType === 'short_answer'
+            ? undefined
+            : existing.lastVerdictMessage,
+        answerContractVersion: activeQuestion.answerContractVersion,
+        contentVersion: activeQuestion.contentVersion,
+        updatedAt: now,
+      };
+
+      setDraftsByQ((prev) => ({ ...prev, [qId]: updatedDraft }));
+      setTextDraftSavedState('saving');
+
+      if (activeQuestion.questionType === 'short_answer' && gradeByQ[qId]) {
+        setGradeByQ((prev) => {
+          const copy = { ...prev };
+          delete copy[qId];
+          return copy;
+        });
+      }
+
+      if (pendingTextDraftRef.current) {
+        window.clearTimeout(pendingTextDraftRef.current.timerId);
+      }
+      const timerId = window.setTimeout(() => {
+        pendingTextDraftRef.current = null;
+        void db.questionDrafts
+          .put(updatedDraft)
+          .then(() => setTextDraftSavedState('saved'))
+          .catch(() => undefined);
+      }, TEXT_DRAFT_DEBOUNCE_MS);
+      pendingTextDraftRef.current = { draft: updatedDraft, timerId };
+    },
+    [subjectId, activeQuestion, draftsByQ, gradeByQ],
+  );
+
+  // ---- Save Written/Code Self-Check Rubric Evaluation ----
+  const handleSaveSelfCheck = useCallback(
+    async (outcome: SelfCheckOutcome, rubricIds: string[]) => {
+      if (!subjectId || !activeQuestion) return;
+      flushPendingTextDraft();
+      setSavingSelfCheck(true);
+      try {
+        const textAnswer = draftsByQ[activeQuestion.id]?.textAnswer ?? '';
+        const { progress, draft } = await savePostExamSelfCheck({
+          subjectId,
+          questionId: activeQuestion.id,
+          textAnswer,
+          selfCheckOutcome: outcome,
+          selfCheckRubricIds: rubricIds,
+          verificationStatus: activeQuestion.verificationStatus,
+          answerContractVersion: activeQuestion.answerContractVersion,
+          contentVersion: activeQuestion.contentVersion,
+        });
+        setDraftsByQ((prev) => ({ ...prev, [activeQuestion.id]: draft }));
+        setProgressByQ((prev) => ({ ...prev, [activeQuestion.id]: progress }));
+        setTextDraftSavedState('saved');
+        pushToast({
+          tone: 'success',
+          title: 'Đã lưu kết quả tự đối chiếu barem',
+          description: 'Kết quả tự chấm được tách riêng khỏi điểm trắc nghiệm tự động.',
+        });
+      } catch (err) {
+        const detail = err instanceof Error ? err.message : String(err);
+        pushToast({
+          tone: 'error',
+          title: 'Không thể lưu kết quả tự chấm',
+          description: detail,
+        });
+      } finally {
+        setSavingSelfCheck(false);
+      }
+    },
+    [subjectId, activeQuestion, draftsByQ, flushPendingTextDraft, pushToast],
+  );
+
   // ---- Check Answer + Progress + Honest Mistake Logging ----
   const handleCheckAnswer = useCallback(async () => {
     if (!subjectId || !activeQuestion) return;
+    flushPendingTextDraft();
     const q = activeQuestion;
-    const selectedIds = draftsByQ[q.id]?.selectedOptionIds ?? [];
 
-    if (selectedIds.length === 0) {
+    if (q.questionType === 'written_code') {
+      setShowSolutionByQ((prev) => ({ ...prev, [q.id]: true }));
+      setExplanationPanelModeByQ((prev) => ({ ...prev, [q.id]: 'expanded' }));
+      return;
+    }
+
+    // Prevent duplicate submission / double mistake logging when already graded or in-flight (UX-003)
+    if (gradeByQ[q.id] || checkingAnswerRef.current) {
+      return;
+    }
+
+    const draft = draftsByQ[q.id];
+    const selectedIds = draft?.selectedOptionIds ?? [];
+    const textAnswer = draft?.textAnswer ?? '';
+
+    if (q.questionType === 'short_answer') {
+      if (textAnswer.trim().length === 0) {
+        pushToast({
+          id: 'es-practice-empty-answer',
+          tone: 'warning',
+          title: 'Chưa nhập đáp án',
+          description: 'Hãy nhập câu trả lời ngắn trước khi kiểm tra.',
+        });
+        return;
+      }
+    } else if (selectedIds.length === 0) {
       pushToast({
+        id: 'es-practice-empty-answer',
         tone: 'warning',
         title: 'Chưa chọn đáp án',
         description: 'Hãy chọn ít nhất một phương án trước khi kiểm tra.',
@@ -2402,7 +2750,11 @@ export function PracticePage() {
       return;
     }
 
-    const result = gradeQuestion(q, selectedIds);
+    checkingAnswerRef.current = true;
+    const result =
+      q.questionType === 'short_answer'
+        ? gradeQuestion(q, { selectedOptionIds: [], textAnswer })
+        : gradeQuestion(q, selectedIds);
     const now = Date.now();
     const persistedVerdict: QuestionCheckVerdict | undefined =
       result.verdict === 'unanswered' ? undefined : result.verdict;
@@ -2411,6 +2763,7 @@ export function PracticePage() {
     const nextDraft: QuestionDraftRecord = {
       ...existingDraft,
       selectedOptionIds: result.selectedOptionIds,
+      ...(q.questionType === 'short_answer' ? { textAnswer } : {}),
       lastVerdict: persistedVerdict,
       lastVerdictMessage: result.messageVi,
       previousCheck: undefined,
@@ -2430,6 +2783,7 @@ export function PracticePage() {
       wrongCount:
         (existingProg?.wrongCount ?? 0) + (result.shouldRecordMistake ? 1 : 0),
       lastSelectedOptionIds: result.selectedOptionIds,
+      ...(q.questionType === 'short_answer' ? { lastTextAnswer: textAnswer } : {}),
       lastVerdict: persistedVerdict,
       lastVerificationStatus: q.verificationStatus,
       answerContractVersion: q.answerContractVersion,
@@ -2511,6 +2865,7 @@ export function PracticePage() {
       );
       if (result.shouldRecordMistake) {
         pushToast({
+          id: 'es-practice-mistake-logged',
           tone: 'info',
           title: 'Đã ghi vào Sổ tay lỗi sai',
           description: 'Bạn có thể ôn lại câu này trong mục Sổ tay lỗi sai bất cứ lúc nào.',
@@ -2523,8 +2878,19 @@ export function PracticePage() {
         title: 'Không thể lưu kết quả vào trình duyệt',
         description: detail,
       });
+    } finally {
+      checkingAnswerRef.current = false;
     }
-  }, [subjectId, activeQuestion, draftsByQ, progressByQ, mistakesByQ, pushToast]);
+  }, [
+    subjectId,
+    activeQuestion,
+    gradeByQ,
+    draftsByQ,
+    progressByQ,
+    mistakesByQ,
+    flushPendingTextDraft,
+    pushToast,
+  ]);
 
   // ---- Toggle Show Solution ----
   const handleToggleSolution = useCallback(() => {
@@ -2637,6 +3003,7 @@ export function PracticePage() {
       subjectId,
       questionId: q.id,
       selectedOptionIds: [],
+      textAnswer: '',
       scratchpad: existing?.scratchpad ?? '',
       revealedHintLevel: 0,
       collapsedHintLevels: [],
@@ -2759,11 +3126,17 @@ export function PracticePage() {
         return;
       }
 
-      // A-F or 1-6 -> toggle displayed option at index 0..5
+      // A-F or 1-9 -> toggle displayed option (choice questions only; 1-9 supports >6 options without colliding with H)
+      if (
+        activeQuestion.questionType === 'short_answer' ||
+        activeQuestion.questionType === 'written_code'
+      ) {
+        return;
+      }
       let optionIdx = -1;
       if (upper >= 'A' && upper <= 'F') {
         optionIdx = upper.charCodeAt(0) - 65;
-      } else if (key >= '1' && key <= '6') {
+      } else if (key >= '1' && key <= '9') {
         optionIdx = Number.parseInt(key, 10) - 1;
       }
 
@@ -2840,7 +3213,7 @@ export function PracticePage() {
         <div className="es-pr-column">
           <EmptyState
             title="Không tìm thấy học phần"
-            description="Mã học phần không hợp lệ. Exam Studio hỗ trợ IT3190, IT3180 và IT3120."
+            description="Mã học phần không hợp lệ. Exam Studio hỗ trợ IT3190, IT3180, IT3120 và IT3100."
             action={
               <Link className="es-pr-btn es-pr-btn--primary" to={routes.home()}>
                 Về trang chủ
@@ -2972,7 +3345,9 @@ export function PracticePage() {
     const ex = packLookups.examsById.get(filters.examId);
     activeFilterChips.push({
       key: 'examId',
-      label: ex ? `${ex.semester} · ${stripSubjectPrefix(ex.title, subjectId)}` : filters.examId,
+      label: ex
+        ? `${formatSemesterLabel(ex.semester)} · ${stripSubjectPrefix(ex.title, subjectId)}`
+        : filters.examId,
       onRemove: () => {
         setRoadmapDay(null);
         setFilters((prev) => ({ ...prev, examId: '' }));
@@ -2982,7 +3357,7 @@ export function PracticePage() {
   if (filters.semester) {
     activeFilterChips.push({
       key: 'semester',
-      label: `HK ${filters.semester}`,
+      label: formatSemesterLabel(filters.semester),
       onRemove: () => setFilters((prev) => ({ ...prev, semester: '' })),
     });
   }
@@ -3020,6 +3395,23 @@ export function PracticePage() {
       onRemove: () => setFilters((prev) => ({ ...prev, hasFormulaOnly: false })),
     });
   }
+  if (filters.contentFocus) {
+    activeFilterChips.push({
+      key: 'contentFocus',
+      label: filters.contentFocus === 'code' ? 'Phân tích code Java' : 'Lý thuyết',
+      onRemove: () => setFilters((prev) => ({ ...prev, contentFocus: '' })),
+    });
+  }
+  if (filters.institutionScope) {
+    activeFilterChips.push({
+      key: 'institutionScope',
+      label:
+        filters.institutionScope === 'hust'
+          ? 'Đề & bài tập HUST'
+          : 'Đề bổ sung (trường ngoài)',
+      onRemove: () => setFilters((prev) => ({ ...prev, institutionScope: '' })),
+    });
+  }
   if (filters.searchQuery.trim()) {
     const trimmed = filters.searchQuery.trim();
     activeFilterChips.push({
@@ -3029,7 +3421,8 @@ export function PracticePage() {
     });
   }
 
-  const columnClassName = `es-pr-column ${isWideQuestion ? 'es-pr-column--wide' : ''}`;
+  // Keep uniform column width across all question types so buttons never jump horizontally (UX-001)
+  const columnClassName = isWideQuestion ? 'es-pr-column es-pr-column--wide' : 'es-pr-column';
   const isLastQuestion = activeIndex >= filteredQuestions.length - 1;
   const promoteNextAction = hasReveal && !isLastQuestion;
 
@@ -3038,7 +3431,12 @@ export function PracticePage() {
     : `Xem gợi ý (${activeHintsSorted.length}/${activeHintsSorted.length})`;
 
   const practiceActionRow = activeQuestion ? (
-    <div className="es-pr-actions" role="toolbar" aria-label="Thao tác luyện tập">
+    <div
+      className="es-pr-actions"
+      role="toolbar"
+      aria-label="Thao tác luyện tập"
+      data-testid="practice-action-bar"
+    >
       <div className="es-pr-actions-group">
         <button
           type="button"
@@ -3066,12 +3464,38 @@ export function PracticePage() {
             </span>
           </button>
         ) : null}
+
+        <div className="es-pr-actions__desktop-only">
+          <SourceTriggerButton
+            label={activeQuestionSources.triggerLabel}
+            active={sourceViewer.isQuestionOpen(activeQuestion.id)}
+            title={activeQuestionSources.targets[0]?.optionLabel}
+            onClick={() => sourceViewer.toggleForQuestion(activeQuestionSources)}
+          />
+          <button
+            type="button"
+            className={`es-pr-bookmark-btn ${activeIsBookmarked ? 'is-bookmarked' : ''}`}
+            aria-pressed={activeIsBookmarked}
+            aria-label={activeIsBookmarked ? 'Bỏ đánh dấu câu hỏi' : 'Đánh dấu ôn lại'}
+            onClick={() => void handleToggleBookmark()}
+            title="Đánh dấu ôn lại (phím B)"
+          >
+            {activeIsBookmarked ? (
+              <BookmarkCheck size={14} aria-hidden="true" />
+            ) : (
+              <Bookmark size={14} aria-hidden="true" />
+            )}
+            <span className="es-pr-bookmark-label">
+              {activeIsBookmarked ? 'Đã lưu' : 'Đánh dấu'}
+            </span>
+          </button>
+        </div>
       </div>
 
       <div className="es-pr-actions-group es-pr-actions-group--end">
         <button
           type="button"
-          className={`es-pr-btn ${promoteNextAction ? 'es-pr-btn--primary' : ''}`}
+          className={`es-pr-btn es-pr-btn--next ${promoteNextAction ? 'es-pr-btn--primary' : ''}`}
           aria-label="Câu tiếp"
           onClick={handleNext}
           disabled={isLastQuestion}
@@ -3083,16 +3507,34 @@ export function PracticePage() {
 
         <button
           type="button"
-          className={`es-pr-btn ${!promoteNextAction ? 'es-pr-btn--primary' : ''}`}
-          aria-label="Kiểm tra đáp án"
+          className={`es-pr-btn es-pr-btn--primary-check ${!promoteNextAction ? 'es-pr-btn--primary' : ''}`}
+          aria-label={
+            activeQuestion.questionType === 'written_code'
+              ? 'Đối chiếu barem & lời giải mẫu'
+              : 'Kiểm tra đáp án'
+          }
           onClick={() => void handleCheckAnswer()}
-          disabled={activeSelectedIds.length === 0 || Boolean(activeGrade)}
-          title="Kiểm tra đáp án (phím Enter)"
+          disabled={
+            activeQuestion.questionType === 'written_code'
+              ? activeShowSolution
+              : activeQuestion.questionType === 'short_answer'
+                ? (activeDraft?.textAnswer ?? '').trim().length === 0 || Boolean(activeGrade)
+                : activeSelectedIds.length === 0 || Boolean(activeGrade)
+          }
+          title={
+            activeQuestion.questionType === 'written_code'
+              ? 'Mở lời giải mẫu và barem tự chấm'
+              : 'Kiểm tra đáp án (phím Enter)'
+          }
         >
           <CheckCircle2 size={15} aria-hidden="true" />
-          <span className="es-pr-btn-label-full">Kiểm tra đáp án</span>
+          <span className="es-pr-btn-label-full">
+            {activeQuestion.questionType === 'written_code'
+              ? 'Đối chiếu barem'
+              : 'Kiểm tra đáp án'}
+          </span>
           <span className="es-pr-btn-label-short" aria-hidden="true">
-            Kiểm tra
+            {activeQuestion.questionType === 'written_code' ? 'Barem' : 'Kiểm tra'}
           </span>
         </button>
       </div>
@@ -3397,6 +3839,146 @@ export function PracticePage() {
         </div>
       </header>
 
+      {/* IT3100 OOP Quick Filter Bar (surfaced cleanly only for code-analysis subjects) */}
+      {subjectMeta.capabilities.codeAnalysis && !focusMode ? (
+        <div
+          className={`es-pr-oop-quickbar ${columnClassName}`}
+          role="group"
+          aria-label="Bộ lọc nhanh IT3100 OOP"
+        >
+          <button
+            type="button"
+            className={`es-pr-oop-quickchip ${filters.contentFocus === 'theory' ? 'is-active' : ''}`}
+            aria-pressed={filters.contentFocus === 'theory'}
+            onClick={() =>
+              setFilters((prev) => ({
+                ...prev,
+                contentFocus: prev.contentFocus === 'theory' ? '' : 'theory',
+              }))
+            }
+          >
+            Lý thuyết
+          </button>
+          <button
+            type="button"
+            className={`es-pr-oop-quickchip ${filters.contentFocus === 'code' ? 'is-active' : ''}`}
+            aria-pressed={filters.contentFocus === 'code'}
+            onClick={() =>
+              setFilters((prev) => ({
+                ...prev,
+                contentFocus: prev.contentFocus === 'code' ? '' : 'code',
+              }))
+            }
+          >
+            Phân tích code Java
+          </button>
+          <button
+            type="button"
+            className={`es-pr-oop-quickchip ${filters.questionType === 'single_choice' ? 'is-active' : ''}`}
+            aria-pressed={filters.questionType === 'single_choice'}
+            onClick={() =>
+              setFilters((prev) => ({
+                ...prev,
+                questionType: prev.questionType === 'single_choice' ? '' : 'single_choice',
+              }))
+            }
+          >
+            Một đáp án
+          </button>
+          <button
+            type="button"
+            className={`es-pr-oop-quickchip ${filters.questionType === 'multiple_choice' ? 'is-active' : ''}`}
+            aria-pressed={filters.questionType === 'multiple_choice'}
+            onClick={() =>
+              setFilters((prev) => ({
+                ...prev,
+                questionType: prev.questionType === 'multiple_choice' ? '' : 'multiple_choice',
+              }))
+            }
+          >
+            Nhiều đáp án
+          </button>
+          <button
+            type="button"
+            className={`es-pr-oop-quickchip ${filters.questionType === 'short_answer' ? 'is-active' : ''}`}
+            aria-pressed={filters.questionType === 'short_answer'}
+            onClick={() =>
+              setFilters((prev) => ({
+                ...prev,
+                questionType: prev.questionType === 'short_answer' ? '' : 'short_answer',
+              }))
+            }
+          >
+            Trả lời ngắn
+          </button>
+          <button
+            type="button"
+            className={`es-pr-oop-quickchip ${filters.questionType === 'written_code' ? 'is-active' : ''}`}
+            aria-pressed={filters.questionType === 'written_code'}
+            onClick={() =>
+              setFilters((prev) => ({
+                ...prev,
+                questionType: prev.questionType === 'written_code' ? '' : 'written_code',
+              }))
+            }
+          >
+            Tự luận
+          </button>
+          <button
+            type="button"
+            className={`es-pr-oop-quickchip ${filters.institutionScope === 'hust' ? 'is-active' : ''}`}
+            aria-pressed={filters.institutionScope === 'hust'}
+            onClick={() =>
+              setFilters((prev) => ({
+                ...prev,
+                institutionScope: prev.institutionScope === 'hust' ? '' : 'hust',
+              }))
+            }
+          >
+            Đề HUST
+          </button>
+          <button
+            type="button"
+            className={`es-pr-oop-quickchip ${filters.institutionScope === 'external' ? 'is-active' : ''}`}
+            aria-pressed={filters.institutionScope === 'external'}
+            onClick={() =>
+              setFilters((prev) => ({
+                ...prev,
+                institutionScope: prev.institutionScope === 'external' ? '' : 'external',
+              }))
+            }
+          >
+            Đề bổ sung
+          </button>
+          <button
+            type="button"
+            className={`es-pr-oop-quickchip ${filters.progressFilter === 'WRONG' ? 'is-active' : ''}`}
+            aria-pressed={filters.progressFilter === 'WRONG'}
+            onClick={() =>
+              setFilters((prev) => ({
+                ...prev,
+                progressFilter: prev.progressFilter === 'WRONG' ? 'ALL' : 'WRONG',
+              }))
+            }
+          >
+            Câu sai
+          </button>
+          <button
+            type="button"
+            className={`es-pr-oop-quickchip ${filters.progressFilter === 'UNSEEN' ? 'is-active' : ''}`}
+            aria-pressed={filters.progressFilter === 'UNSEEN'}
+            onClick={() =>
+              setFilters((prev) => ({
+                ...prev,
+                progressFilter: prev.progressFilter === 'UNSEEN' ? 'ALL' : 'UNSEEN',
+              }))
+            }
+          >
+            Câu chưa làm
+          </button>
+        </div>
+      ) : null}
+
       {/* Active Removable Filter Chips Strip (only mounted when filters active) */}
       {activeFilterChips.length > 0 ? (
         <div
@@ -3427,68 +4009,8 @@ export function PracticePage() {
         </div>
       ) : null}
 
-      {/* Roadmap Day Scope Banner (FP-054 / REG-011) */}
-      {roadmapDay ? (
-        <div
-          className={`es-pr-banner es-pr-banner--roadmap ${columnClassName}`}
-          role="status"
-          data-roadmap-day={roadmapDay}
-        >
-          <span className="es-pr-banner-text">
-            <CalendarDays size={14} aria-hidden="true" />
-            <span>
-              Lộ trình — <strong>Ngày {roadmapDay}</strong>
-              {filters.chapterId && packLookups.chaptersById.get(filters.chapterId)
-                ? ` · ${stripSubjectPrefix(packLookups.chaptersById.get(filters.chapterId)?.title ?? '', subjectId)}`
-                : ''}
-            </span>
-          </span>
-          <span className="es-pr-banner-actions">
-            <Link
-              className="es-pr-banner-action"
-              to={routes.subjectRoadmap(subjectId)}
-            >
-              <ArrowLeft size={12} aria-hidden="true" />
-              <span>Lộ trình</span>
-            </Link>
-            <button
-              type="button"
-              className="es-pr-banner-close"
-              aria-label={`Xóa phạm vi Lộ trình Ngày ${roadmapDay}`}
-              onClick={handleDismissRoadmapScope}
-            >
-              <X size={14} aria-hidden="true" />
-            </button>
-          </span>
-        </div>
-      ) : null}
-
-      {/* Ultra-Compact Single-Line Session Restore Banner */}
-      {sessionRestoreBanner ? (
-        <div className={`es-pr-banner es-pr-banner--restore ${columnClassName}`} role="status">
-          <span className="es-pr-banner-text">Đã khôi phục câu trước</span>
-          <span className="es-pr-banner-actions">
-            <button
-              type="button"
-              className="es-pr-banner-action"
-              onClick={handleResetSession}
-            >
-              Về câu đầu
-            </button>
-            <button
-              type="button"
-              className="es-pr-banner-close"
-              aria-label="Đóng thông báo khôi phục phiên"
-              onClick={() => setSessionRestoreBanner(false)}
-            >
-              <X size={14} aria-hidden="true" />
-            </button>
-          </span>
-        </div>
-      ) : null}
-
       {/* Main Full-Width Stable Stage (`width: 100%` never shrinks on 0 matches — REG-004/005) */}
-      <div className="es-pr-stage">
+      <div className="es-pr-stage" ref={stageTopRef}>
         <SourceViewerSplitLayout
           subjectId={subjectId}
           controller={sourceViewer}
@@ -3522,6 +4044,68 @@ export function PracticePage() {
             />
           ) : (
             <>
+              {/* Single-source action bar: Sticky TOP directly above question content on Desktop (>=960px); Fixed bottom on Mobile (<960px) */}
+              {practiceActionRow}
+
+              {/* Conditional banners placed BELOW sticky top action bar so they never shift its Y coordinate */}
+              {roadmapDay ? (
+                <div
+                  className="es-pr-banner es-pr-banner--roadmap"
+                  role="status"
+                  data-roadmap-day={roadmapDay}
+                >
+                  <span className="es-pr-banner-text">
+                    <CalendarDays size={14} aria-hidden="true" />
+                    <span>
+                      Lộ trình — <strong>Ngày {roadmapDay}</strong>
+                      {filters.chapterId && packLookups.chaptersById.get(filters.chapterId)
+                        ? ` · ${stripSubjectPrefix(packLookups.chaptersById.get(filters.chapterId)?.title ?? '', subjectId)}`
+                        : ''}
+                    </span>
+                  </span>
+                  <span className="es-pr-banner-actions">
+                    <Link
+                      className="es-pr-banner-action"
+                      to={routes.subjectRoadmap(subjectId)}
+                    >
+                      <ArrowLeft size={12} aria-hidden="true" />
+                      <span>Lộ trình</span>
+                    </Link>
+                    <button
+                      type="button"
+                      className="es-pr-banner-close"
+                      aria-label={`Xóa phạm vi Lộ trình Ngày ${roadmapDay}`}
+                      onClick={handleDismissRoadmapScope}
+                    >
+                      <X size={14} aria-hidden="true" />
+                    </button>
+                  </span>
+                </div>
+              ) : null}
+
+              {sessionRestoreBanner ? (
+                <div className="es-pr-banner es-pr-banner--restore" role="status">
+                  <span className="es-pr-banner-text">Đã khôi phục câu trước</span>
+                  <span className="es-pr-banner-actions">
+                    <button
+                      type="button"
+                      className="es-pr-banner-action"
+                      onClick={handleResetSession}
+                    >
+                      Về câu đầu
+                    </button>
+                    <button
+                      type="button"
+                      className="es-pr-banner-close"
+                      aria-label="Đóng thông báo khôi phục phiên"
+                      onClick={() => setSessionRestoreBanner(false)}
+                    >
+                      <X size={14} aria-hidden="true" />
+                    </button>
+                  </span>
+                </div>
+              ) : null}
+
               {/* Calm Focused QuestionCard */}
               <QuestionCard
                 question={activeQuestion}
@@ -3533,6 +4117,14 @@ export function PracticePage() {
                 explanationHeadingLevel="h2"
                 selectedOptionIds={activeSelectedIds}
                 onChangeSelection={handleChangeSelection}
+                textAnswer={activeDraft?.textAnswer ?? ''}
+                onChangeTextAnswer={handleChangeTextAnswer}
+                onSubmitShortAnswer={() => void handleCheckAnswer()}
+                selfCheckOutcome={activeDraft?.selfCheckOutcome ?? progressByQ[activeQuestion.id]?.lastSelfCheckOutcome}
+                selfCheckRubricIds={activeDraft?.selfCheckRubricIds}
+                onSaveSelfCheck={handleSaveSelfCheck}
+                savingSelfCheck={savingSelfCheck}
+                draftSavedState={textDraftSavedState}
                 gradeResult={activeGrade}
                 showSolution={activeShowSolution}
                 displayOptions={activeRenderedOptions}
@@ -3561,7 +4153,7 @@ export function PracticePage() {
                   }));
                 }}
                 headerActions={
-                  <>
+                  <div className="es-pr-header-actions--mobile">
                     <SourceTriggerButton
                       label={activeQuestionSources.triggerLabel}
                       active={sourceViewer.isQuestionOpen(activeQuestion.id)}
@@ -3585,9 +4177,8 @@ export function PracticePage() {
                         {activeIsBookmarked ? 'Đã lưu' : 'Đánh dấu'}
                       </span>
                     </button>
-                  </>
+                  </div>
                 }
-                actionSlot={practiceActionRow}
                 aboveFeedbackSlot={practiceAboveFeedback}
               />
 
@@ -3634,20 +4225,41 @@ export function PracticePage() {
                 </CollapsiblePanel>
               ) : null}
 
-              {/* Quiet Non-Interactive Desktop Keyboard Hint Line */}
+              {/* Quiet Non-Interactive Desktop Keyboard Hint Line (UX-010: accurate per question type) */}
               <div className="es-pr-shortcuts-bar" aria-label="Phím tắt bàn phím">
-                <span>
-                  <kbd className="es-pr-kbd">A</kbd>–
-                  <kbd className="es-pr-kbd">
-                    {getDisplayOptionLetter(
-                      Math.max(1, Math.min(5, activeRenderedOptions.length - 1)),
+                {activeQuestion.questionType === 'written_code' ? (
+                  <span>
+                    <kbd className="es-pr-kbd">Tab</kbd> thụt lề · <kbd className="es-pr-kbd">Esc</kbd>{' '}
+                    thoát ô nhập
+                  </span>
+                ) : activeQuestion.questionType === 'short_answer' ? (
+                  <span>
+                    <kbd className="es-pr-kbd">Enter</kbd> kiểm tra đáp án
+                  </span>
+                ) : activeRenderedOptions.length >= 2 ? (
+                  <>
+                    {activeRenderedOptions.length > 6 ? (
+                      <span>
+                        <kbd className="es-pr-kbd">1</kbd>–
+                        <kbd className="es-pr-kbd">
+                          {Math.min(9, activeRenderedOptions.length)}
+                        </kbd>{' '}
+                        chọn đáp án
+                      </span>
+                    ) : (
+                      <span>
+                        <kbd className="es-pr-kbd">A</kbd>–
+                        <kbd className="es-pr-kbd">
+                          {getDisplayOptionLetter(activeRenderedOptions.length - 1)}
+                        </kbd>{' '}
+                        chọn đáp án
+                      </span>
                     )}
-                  </kbd>{' '}
-                  chọn đáp án
-                </span>
-                <span>
-                  <kbd className="es-pr-kbd">Enter</kbd> kiểm tra
-                </span>
+                    <span>
+                      <kbd className="es-pr-kbd">Enter</kbd> kiểm tra
+                    </span>
+                  </>
+                ) : null}
                 <span>
                   <kbd className="es-pr-kbd">←</kbd> <kbd className="es-pr-kbd">→</kbd> chuyển câu
                 </span>

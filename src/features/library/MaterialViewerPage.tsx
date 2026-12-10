@@ -59,7 +59,7 @@ import {
   type SubjectPack,
   type TextLayerStatus,
 } from '@/core/types';
-import { formatBytes, formatDateVi, normalizeNfc } from '@/core/utils';
+import { formatBytes, formatDateVi, formatSemesterLabel, normalizeNfc } from '@/core/utils';
 import { sanitizeStudentText, stripSubjectPrefix } from '@/core/utils/studentText';
 import { db, makeScopedId } from '@/storage/db';
 import '../library-notes.css';
@@ -119,11 +119,7 @@ const PII_LABELS: Record<PiiStatus, { label: string; chipClass: string; alert: b
 
 function formatSemester(semester: string | null | undefined): string {
   if (!semester) return 'Không gắn học kỳ';
-  const trimmed = semester.trim();
-  if (/^\d{5}$/.test(trimmed)) {
-    return `HK ${trimmed.slice(0, 4)}.${trimmed.slice(4)}`;
-  }
-  return `HK ${trimmed}`;
+  return formatSemesterLabel(semester) || 'Không gắn học kỳ';
 }
 
 function parseExplicitPositiveInt(raw: string | null): number | null {
@@ -314,8 +310,8 @@ function getCalmRestrictedMessage(
   }
   if (reason === 'LOCAL_ONLY') {
     return {
-      title: 'Tài liệu không phát hành trực tuyến',
-      body: 'Tệp này chỉ lưu cục bộ và không mở trực tuyến để bảo vệ thông tin cá nhân. Bạn có thể ôn qua bản đề thi sạch thay thế hoặc câu hỏi đã số hóa.',
+      title: 'Tài liệu chỉ tham chiếu cục bộ',
+      body: 'Tệp PDF gốc không được phát hành công khai trên web (theo chính sách bản quyền / học liệu cục bộ). Bạn vẫn có thể ôn qua câu hỏi và bài học đã số hóa, hoặc tự mở tệp PDF có sẵn trên máy ngay trong trình duyệt này (không tải lên mạng).',
     };
   }
   if (reason === 'DUPLICATE_ALIAS') {

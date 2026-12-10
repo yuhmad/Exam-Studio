@@ -1,4 +1,10 @@
 import {
+  createDefaultDailyMinutes,
+  createDefaultExamDates,
+  normalizeDailyMinutes,
+  normalizeExamDates,
+} from '@shared/subjects';
+import {
   MAX_FLASHCARD_REVIEW_LOG,
   MAX_MISTAKE_HISTORY,
   MAX_PAGE_BOOKMARKS,
@@ -17,6 +23,7 @@ import {
   type AppSettingsFieldClocks,
   type FlashcardReviewLogEntry,
   type HlcTimestamp,
+  type SubjectId,
   type SyncEntityPayloadMap,
   type SyncEntityType,
   type SyncedAppSettingsPayload,
@@ -55,17 +62,25 @@ import {
 const TOMBSTONE_RETENTION_MS = TOMBSTONE_RETENTION_DAYS * 24 * 60 * 60 * 1000;
 const CONFLICT_TITLE_SUFFIX = ' (Bản nộp song song offline)';
 
-export const DEFAULT_SHARED_EXAM_DATES: SyncedAppSettingsPayload['examDates'] = {
-  it3190: null,
-  it3180: null,
-  it3120: null,
-};
+export const DEFAULT_SHARED_EXAM_DATES: Record<SubjectId, string | null> =
+  createDefaultExamDates();
 
-export const DEFAULT_SHARED_DAILY_MINUTES: SyncedAppSettingsPayload['dailyMinutes'] = {
-  it3190: 60,
-  it3180: 60,
-  it3120: 60,
-};
+export const DEFAULT_SHARED_DAILY_MINUTES: Record<SubjectId, number> =
+  createDefaultDailyMinutes();
+
+function normalizeTextAnswersMap(
+  textAnswers?: Readonly<Record<string, string>>,
+): Record<string, string> {
+  if (!textAnswers) return {};
+  const normalized: Record<string, string> = {};
+  for (const qid of Object.keys(textAnswers).sort(asciiCompare)) {
+    const val = textAnswers[qid];
+    if (typeof val === 'string' && val.length > 0) {
+      normalized[qid] = val;
+    }
+  }
+  return normalized;
+}
 
 const ISSUE_STATUS_RANK: Readonly<Record<SyncedIssueReportPayload['status'], number>> = {
   open: 0,
@@ -276,22 +291,31 @@ export function computeAttemptSnapshotDigest(snapshot: unknown): string {
 export interface DraftDivergenceReport {
   contractVersionDiffers: boolean;
   choicesDiffer: boolean;
+  textAnswerDiffers: boolean;
   scratchpadDiffers: boolean;
   needsUserResolution: boolean;
 }
 
 export function computeDraftDivergence(
-  local: Pick<SyncedQuestionDraftPayload, 'selectedOptionIds' | 'scratchpad' | 'answerContractVersion'>,
-  remote: Pick<SyncedQuestionDraftPayload, 'selectedOptionIds' | 'scratchpad' | 'answerContractVersion'>,
+  local: Pick<
+    SyncedQuestionDraftPayload,
+    'selectedOptionIds' | 'textAnswer' | 'scratchpad' | 'answerContractVersion'
+  >,
+  remote: Pick<
+    SyncedQuestionDraftPayload,
+    'selectedOptionIds' | 'textAnswer' | 'scratchpad' | 'answerContractVersion'
+  >,
 ): DraftDivergenceReport {
   const contractVersionDiffers = local.answerContractVersion !== remote.answerContractVersion;
   const choicesDiffer = !stringSetsEqual(local.selectedOptionIds, remote.selectedOptionIds);
+  const textAnswerDiffers = (local.textAnswer ?? '').trim() !== (remote.textAnswer ?? '').trim();
   const scratchpadDiffers = local.scratchpad.trim() !== remote.scratchpad.trim();
   return {
     contractVersionDiffers,
     choicesDiffer,
+    textAnswerDiffers,
     scratchpadDiffers,
-    needsUserResolution: !contractVersionDiffers && choicesDiffer,
+    needsUserResolution: !contractVersionDiffers && (choicesDiffer || textAnswerDiffers),
   };
 }
 
@@ -317,8 +341,12 @@ export function mergeAppSettings(
   localHlc: HlcTimestamp,
   remoteHlc: HlcTimestamp,
 ): SyncedAppSettingsPayload {
-  const examDates: SyncedAppSettingsPayload['examDates'] = { ...DEFAULT_SHARED_EXAM_DATES };
-  const dailyMinutes: SyncedAppSettingsPayload['dailyMinutes'] = { ...DEFAULT_SHARED_DAILY_MINUTES };
+  const localDates = normalizeExamDates(local.examDates);
+  const remoteDates = normalizeExamDates(remote.examDates);
+  const localMinutes = normalizeDailyMinutes(local.dailyMinutes);
+  const remoteMinutes = normalizeDailyMinutes(remote.dailyMinutes);
+  const examDates = { ...DEFAULT_SHARED_EXAM_DATES };
+  const dailyMinutes = { ...DEFAULT_SHARED_DAILY_MINUTES };
   const fieldClocks: AppSettingsFieldClocks = { examDates: {}, dailyMinutes: {} };
 
   for (const subject of SUBJECT_IDS) {
@@ -326,14 +354,14 @@ export function mergeAppSettings(
     const rDateClock = remote.fieldClocks?.examDates?.[subject];
     const dateCmp = compareOptionalClockWithFallback(lDateClock, rDateClock, localHlc, remoteHlc);
     if (dateCmp > 0) {
-      examDates[subject] = local.examDates[subject];
+      examDates[subject] = localDates[subject];
       if (lDateClock) fieldClocks.examDates[subject] = lDateClock;
     } else if (dateCmp < 0) {
-      examDates[subject] = remote.examDates[subject];
+      examDates[subject] = remoteDates[subject];
       if (rDateClock) fieldClocks.examDates[subject] = rDateClock;
     } else {
-      const lVal = local.examDates[subject];
-      const rVal = remote.examDates[subject];
+      const lVal = localDates[subject];
+      const rVal = remoteDates[subject];
       if (lVal === rVal) {
         examDates[subject] = lVal;
       } else if (lVal === null) {
@@ -351,13 +379,13 @@ export function mergeAppSettings(
     const rMinClock = remote.fieldClocks?.dailyMinutes?.[subject];
     const minCmp = compareOptionalClockWithFallback(lMinClock, rMinClock, localHlc, remoteHlc);
     if (minCmp > 0) {
-      dailyMinutes[subject] = local.dailyMinutes[subject];
+      dailyMinutes[subject] = localMinutes[subject];
       if (lMinClock) fieldClocks.dailyMinutes[subject] = lMinClock;
     } else if (minCmp < 0) {
-      dailyMinutes[subject] = remote.dailyMinutes[subject];
+      dailyMinutes[subject] = remoteMinutes[subject];
       if (rMinClock) fieldClocks.dailyMinutes[subject] = rMinClock;
     } else {
-      dailyMinutes[subject] = Math.max(local.dailyMinutes[subject], remote.dailyMinutes[subject]);
+      dailyMinutes[subject] = Math.max(localMinutes[subject], remoteMinutes[subject]);
       const winnerClock = maxHlc(lMinClock, rMinClock);
       if (winnerClock) fieldClocks.dailyMinutes[subject] = winnerClock;
     }
@@ -515,6 +543,12 @@ export function mergeQuestionProgress(
     correctCount,
     wrongCount,
     lastSelectedOptionIds: [...stateWinner.lastSelectedOptionIds],
+    ...(stateWinner.lastTextAnswer !== undefined
+      ? { lastTextAnswer: stateWinner.lastTextAnswer }
+      : {}),
+    ...(stateWinner.lastSelfCheckOutcome !== undefined
+      ? { lastSelfCheckOutcome: stateWinner.lastSelfCheckOutcome }
+      : {}),
     ...(stateWinner.lastVerdict !== undefined ? { lastVerdict: stateWinner.lastVerdict } : {}),
     ...(stateWinner.lastVerificationStatus !== undefined
       ? { lastVerificationStatus: stateWinner.lastVerificationStatus }
@@ -611,11 +645,12 @@ export function mergeQuestionDraft(
     const higher = localWins ? local : remote;
     const lower = localWins ? remote : local;
     const archivedLower: LegacyAnswerEntry[] =
-      lower.selectedOptionIds.length > 0
+      lower.selectedOptionIds.length > 0 || (lower.textAnswer?.trim().length ?? 0) > 0
         ? [
             {
               previousContractVersion: lower.answerContractVersion,
               selectedOptionIds: [...lower.selectedOptionIds],
+              ...(lower.textAnswer !== undefined ? { textAnswer: lower.textAnswer } : {}),
               ...(lower.lastVerdict !== undefined ? { lastVerdict: lower.lastVerdict } : {}),
               archivedAt: lower.updatedAt,
             },
@@ -659,13 +694,20 @@ export function mergeQuestionDraft(
       : remote;
   const secondary = primary === local ? remote : local;
 
-  if (!divergence.choicesDiffer) {
+  if (!divergence.choicesDiffer && !divergence.textAnswerDiffers) {
     return {
       payload: {
         id: local.id,
         subjectId: local.subjectId,
         questionId: local.questionId,
         selectedOptionIds: [...primary.selectedOptionIds],
+        ...(primary.textAnswer !== undefined ? { textAnswer: primary.textAnswer } : {}),
+        ...(primary.selfCheckOutcome !== undefined
+          ? { selfCheckOutcome: primary.selfCheckOutcome }
+          : {}),
+        ...(primary.selfCheckRubricIds !== undefined
+          ? { selfCheckRubricIds: [...primary.selfCheckRubricIds] }
+          : {}),
         scratchpad: combineDistinctNotes(primary.scratchpad, secondary.scratchpad, 32_000),
         revealedHintLevel,
         collapsedHintLevels,
@@ -765,7 +807,9 @@ export function mergeExamAttempt(
     const sameStatus = local.status === remote.status;
     const sameAnswers =
       canonicalStringify(normalizeAnswersMap(local.answers)) ===
-      canonicalStringify(normalizeAnswersMap(remote.answers));
+        canonicalStringify(normalizeAnswersMap(remote.answers)) &&
+      canonicalStringify(normalizeTextAnswersMap(local.textAnswers)) ===
+        canonicalStringify(normalizeTextAnswersMap(remote.textAnswers));
     if (sameStatus && sameAnswers) {
       return { payload: { ...remote }, cloneAttempt: null, conflict: null };
     }
@@ -802,9 +846,13 @@ export function mergeExamAttempt(
   if (!localClosed && remoteClosed) {
     const localAnswersNorm = normalizeAnswersMap(local.answers);
     const remoteAnswersNorm = normalizeAnswersMap(remote.answers);
+    const localTextNorm = normalizeTextAnswersMap(local.textAnswers);
+    const remoteTextNorm = normalizeTextAnswersMap(remote.textAnswers);
     const hasUnsyncedLocalDiff =
-      Object.keys(localAnswersNorm).length > 0 &&
-      canonicalStringify(localAnswersNorm) !== canonicalStringify(remoteAnswersNorm);
+      (Object.keys(localAnswersNorm).length > 0 &&
+        canonicalStringify(localAnswersNorm) !== canonicalStringify(remoteAnswersNorm)) ||
+      (Object.keys(localTextNorm).length > 0 &&
+        canonicalStringify(localTextNorm) !== canonicalStringify(remoteTextNorm));
     const conflict: SyncConflictEntry | null = hasUnsyncedLocalDiff
       ? {
           conflictId: `exam-closed:${local.attemptId}:${options.remoteServerRev ?? 0}`,
@@ -862,6 +910,26 @@ export function mergeExamAttempt(
     }
   }
 
+  const allTextKeys = normalizedSortedUnique([
+    ...Object.keys(local.textAnswers ?? {}),
+    ...Object.keys(remote.textAnswers ?? {}),
+  ]);
+  const mergedTextAnswers: Record<string, string> = {};
+  for (const qid of allTextKeys) {
+    const lText = local.textAnswers?.[qid];
+    const rText = remote.textAnswers?.[qid];
+    const lHas = typeof lText === 'string' && lText.length > 0;
+    const rHas = typeof rText === 'string' && rText.length > 0;
+    if (lHas && !rHas) {
+      mergedTextAnswers[qid] = lText;
+    } else if (!lHas && rHas) {
+      mergedTextAnswers[qid] = rText;
+    } else if (lHas && rHas) {
+      mergedTextAnswers[qid] = localWinsConflict ? lText : rText;
+    }
+  }
+  const hasMergedTextAnswers = Object.keys(mergedTextAnswers).length > 0;
+
   const flaggedQuestionIds = normalizedSortedUnique([
     ...local.flaggedQuestionIds,
     ...remote.flaggedQuestionIds,
@@ -877,7 +945,9 @@ export function mergeExamAttempt(
     activeQuestionId === remote.activeQuestionId &&
     stringSetsEqual(flaggedQuestionIds, remote.flaggedQuestionIds) &&
     canonicalStringify(normalizeAnswersMap(mergedAnswers)) ===
-      canonicalStringify(normalizeAnswersMap(remote.answers));
+      canonicalStringify(normalizeAnswersMap(remote.answers)) &&
+    canonicalStringify(normalizeTextAnswersMap(mergedTextAnswers)) ===
+      canonicalStringify(normalizeTextAnswersMap(remote.textAnswers));
 
   if (matchesRemote) {
     return { payload: { ...remote }, cloneAttempt: null, conflict: null };
@@ -889,7 +959,9 @@ export function mergeExamAttempt(
     activeQuestionId === local.activeQuestionId &&
     stringSetsEqual(flaggedQuestionIds, local.flaggedQuestionIds) &&
     canonicalStringify(normalizeAnswersMap(mergedAnswers)) ===
-      canonicalStringify(normalizeAnswersMap(local.answers));
+      canonicalStringify(normalizeAnswersMap(local.answers)) &&
+    canonicalStringify(normalizeTextAnswersMap(mergedTextAnswers)) ===
+      canonicalStringify(normalizeTextAnswersMap(local.textAnswers));
 
   if (matchesLocal) {
     return { payload: { ...local }, cloneAttempt: null, conflict: null };
@@ -899,6 +971,7 @@ export function mergeExamAttempt(
     payload: {
       ...hlcWinner,
       answers: mergedAnswers,
+      ...(hasMergedTextAnswers ? { textAnswers: mergedTextAnswers } : {}),
       flaggedQuestionIds,
       deadlineAt,
       activeQuestionId,
@@ -999,6 +1072,17 @@ export function mergeMistake(
       ? maxDefined(local.selfMarkedResolvedAt, remote.selfMarkedResolvedAt)
       : undefined;
 
+  const lastTextAnswer =
+    newestHistoryEntry && newestHistoryEntry.timestamp >= lastWrongAt
+      ? newestHistoryEntry.textAnswer
+      : local.lastWrongAt !== remote.lastWrongAt
+        ? local.lastWrongAt > remote.lastWrongAt
+          ? local.lastTextAnswer
+          : remote.lastTextAnswer
+        : compareHlc(localHlc, remoteHlc) >= 0
+          ? local.lastTextAnswer
+          : remote.lastTextAnswer;
+
   const metaWinner = compareHlc(localHlc, remoteHlc) >= 0 ? local : remote;
   return {
     id: local.id,
@@ -1009,6 +1093,7 @@ export function mergeMistake(
     wrongCount,
     lastWrongAt,
     lastSelectedOptionIds,
+    ...(lastTextAnswer !== undefined ? { lastTextAnswer } : {}),
     history: mergedHistory,
     reviewStatus,
     personalNote,
@@ -1989,8 +2074,8 @@ export function fromWirePayloadToLocal(
         theme: prev?.theme ?? 'system',
         fontSize: prev?.fontSize ?? 'md',
         compactMode: prev?.compactMode ?? false,
-        examDates: { ...wire.examDates },
-        dailyMinutes: { ...wire.dailyMinutes },
+        examDates: normalizeExamDates(wire.examDates),
+        dailyMinutes: normalizeDailyMinutes(wire.dailyMinutes),
         lastVisitedRoute: prev?.lastVisitedRoute ?? null,
         lastSubjectId: prev?.lastSubjectId ?? null,
         schemaNoticeDismissed: prev?.schemaNoticeDismissed ?? false,

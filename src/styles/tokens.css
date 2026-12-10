@@ -51,6 +51,24 @@
   --subject-it3120-tint: #F2EAF3;
   --subject-it3120-border: #CFBAD2;
 
+  --subject-it3100-accent: #8A4322;
+  --subject-it3100-dot: #8A4322;
+  --subject-it3100-text: #6E3419;
+  --subject-it3100-tint: #F7ECE6;
+  --subject-it3100-border: #DFB9A6;
+
+  /* Code Syntax Highlighting (Ivory Light — WCAG AA/AAA on --bg-code #F1EFE7) */
+  --code-kw: #7B2D7A;
+  --code-type: #1E5670;
+  --code-string: #1F6037;
+  --code-comment: #666B65;
+  --code-number: #8A4322;
+  --code-annotation: #7B4C08;
+  --code-operator: #4E544D;
+  --code-gutter-fg: #666B65;
+  --code-line-highlight-bg: rgba(138, 67, 34, 0.10);
+  --code-line-highlight-border: #8A4322;
+
   /* Semantic Status (high contrast >= 4.5:1 — never overwritten by subject accents) */
   --success-fg: #185830;
   --success-bg: #DCEFE2;
@@ -154,6 +172,24 @@
   --subject-it3120-text: #D7ACE0;
   --subject-it3120-tint: #2C1F2F;
   --subject-it3120-border: #7B5281;
+
+  --subject-it3100-accent: #A8552E;
+  --subject-it3100-dot: #E09168;
+  --subject-it3100-text: #F2B494;
+  --subject-it3100-tint: #2F1F18;
+  --subject-it3100-border: #8C4E30;
+
+  /* Code Syntax Highlighting (Ivory Dark — WCAG AA/AAA on --bg-code #151816) */
+  --code-kw: #D7ACE0;
+  --code-type: #86D1CC;
+  --code-string: #86EFAC;
+  --code-comment: #98A49B;
+  --code-number: #F2B494;
+  --code-annotation: #FCD34D;
+  --code-operator: #B8C1BA;
+  --code-gutter-fg: #98A49B;
+  --code-line-highlight-bg: rgba(224, 145, 104, 0.14);
+  --code-line-highlight-border: #E09168;
 
   /* Semantic Status (Ivory Dark >= 4.5:1) */
   --success-fg: #6EE7A0;
@@ -283,6 +319,28 @@
   --accent-tint: #2E2030;
   --accent-border: #7D5382;
   --focus-ring: #CFA0D5;
+}
+
+/* IT3100 — Object-Oriented Programming (OOP): Warm Terracotta */
+[data-subject='it3100'] {
+  --accent: #8A4322;
+  --accent-hover: #71351A;
+  --accent-fg: #FFFEFB;
+  --accent-text: #6E3419;
+  --accent-tint: #F7ECE6;
+  --accent-border: #DFB9A6;
+  --focus-ring: #8A4322;
+}
+
+[data-theme='dark'][data-subject='it3100'],
+[data-theme='dark'] [data-subject='it3100'] {
+  --accent: #A8552E;
+  --accent-hover: #BA6138;
+  --accent-fg: #FFFEFB;
+  --accent-text: #F2B494;
+  --accent-tint: #2F1F18;
+  --accent-border: #8C4E30;
+  --focus-ring: #F2B494;
 }
 
 /* ==========================================================================

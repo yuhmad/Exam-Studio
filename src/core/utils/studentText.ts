@@ -1,15 +1,19 @@
-import type { SubjectId, VerificationStatus } from '@/core/types';
+import {
+  SUBJECT_IDS,
+  SUBJECT_REGISTRY,
+  createSubjectRecord,
+  type SubjectId,
+} from '@shared/subjects';
+import type { VerificationStatus } from '@/core/types';
 
 /** Unified daily study time bounds shared across AppContext, Roadmap, and Settings. */
 export const STUDY_MINUTES_MIN = 10;
 export const STUDY_MINUTES_MAX = 720;
 export const STUDY_MINUTES_PRESETS = [30, 60, 90, 120, 180] as const;
 
-const SUBJECT_PREFIX_PATTERNS: Readonly<Record<SubjectId, RegExp>> = {
-  it3190: /^\s*IT3190\s*(?:—|–|-|:|·)\s*/i,
-  it3180: /^\s*IT3180\s*(?:—|–|-|:|·)\s*/i,
-  it3120: /^\s*IT3120\s*(?:—|–|-|:|·)\s*/i,
-};
+const SUBJECT_PREFIX_PATTERNS: Readonly<Record<SubjectId, RegExp>> = createSubjectRecord(
+  (id) => new RegExp(`^\\s*${SUBJECT_REGISTRY[id].courseCode}\\s*(?:—|–|-|:|·)\\s*`, 'i'),
+);
 
 /**
  * Strips redundant subject-code prefixes such as "IT3190 — " when already rendered
@@ -22,8 +26,27 @@ export function stripSubjectPrefix(title: string, subjectId?: SubjectId | null):
   return stripped.length > 0 ? stripped : title;
 }
 
-const INTERNAL_MAT_ID_RE = /`?\bit31(?:90|80|20)-mat-\d{3}\b`?/gi;
-const INTERNAL_QUESTION_ID_RE = /`?\bit31(?:90|80|20)-q-[a-z0-9-]+\b`?/gi;
+const SUBJECT_ID_ALT = SUBJECT_IDS.join('|');
+const INTERNAL_MAT_ID_RE = new RegExp(`\`?\\b(?:${SUBJECT_ID_ALT})-mat-\\d{3}\\b\`?`, 'gi');
+const INTERNAL_QUESTION_ID_RE = new RegExp(`\`?\\b(?:${SUBJECT_ID_ALT})-q-[a-z0-9-]+\\b\`?`, 'gi');
+const MAT_PAREN_RE = new RegExp(`\\s*\\(\\s*\`?\\b(?:${SUBJECT_ID_ALT})-mat-\\d{3}\\b\`?\\s*\\)`, 'gi');
+const MAT_COMMA_CLOSE_RE = new RegExp(`,\\s*\`?\\b(?:${SUBJECT_ID_ALT})-mat-\\d{3}\\b\`?\\s*(?=[,)])`, 'gi');
+const MAT_PAREN_LEAD_RE = new RegExp(
+  `\\(\\s*\`?\\b(?:${SUBJECT_ID_ALT})-mat-\\d{3}\\b\`?(?:\\s*,\\s*|\\s+)(?=(?:tr\\.|trang|p\\.|câu|slide|bài|mục))`,
+  'gi',
+);
+const MAT_COMMA_LEAD_RE = new RegExp(
+  `,\\s*\`?\\b(?:${SUBJECT_ID_ALT})-mat-\\d{3}\\b\`?\\s+(?=(?:tr\\.|trang|p\\.|câu))`,
+  'gi',
+);
+const MAT_NOUN_RE = new RegExp(
+  `\\b(PDF\\s+gốc|bản\\s+PDF\\s+gốc|slide|tài\\s+liệu(?:\\s+gốc)?)\\s+\`?\\b(?:${SUBJECT_ID_ALT})-mat-\\d{3}\\b\`?`,
+  'gi',
+);
+const Q_PAREN_RE = new RegExp(`\\s*\\(\\s*\`?\\b(?:${SUBJECT_ID_ALT})-q-[a-z0-9-]+\\b\`?\\s*\\)`, 'gi');
+const Q_PAREN_LEAD_RE = new RegExp(`\\(\\s*\`?\\b(?:${SUBJECT_ID_ALT})-q-[a-z0-9-]+\\b\`?\\s*,\\s*`, 'gi');
+const Q_COMMA_CLOSE_RE = new RegExp(`,\\s*\`?\\b(?:${SUBJECT_ID_ALT})-q-[a-z0-9-]+\\b\`?\\s*(?=[,)])`, 'gi');
+const Q_NOUN_RE = new RegExp(`\\b(câu(?:\\s+hỏi)?)\\s+\`?\\b(?:${SUBJECT_ID_ALT})-q-[a-z0-9-]+\\b\`?`, 'gi');
 
 function isEscapedAt(src: string, index: number): boolean {
   let backslashes = 0;
@@ -152,17 +175,17 @@ export function sanitizeStudentText(raw: string): string {
   text = text.replace(/\boriginalExamRefs\b/g, 'thứ tự đề gốc');
 
   // Remove internal material / question identifiers while preserving surrounding titles and page numbers.
-  text = text.replace(/\s*\(\s*`?\bit31(?:90|80|20)-mat-\d{3}\b`?\s*\)/gi, '');
-  text = text.replace(/,\s*`?\bit31(?:90|80|20)-mat-\d{3}\b`?\s*(?=[,)])/gi, '');
-  text = text.replace(/\(\s*`?\bit31(?:90|80|20)-mat-\d{3}\b`?(?:\s*,\s*|\s+)(?=(?:tr\.|trang|p\.|câu|slide|bài|mục))/gi, '(');
-  text = text.replace(/,\s*`?\bit31(?:90|80|20)-mat-\d{3}\b`?\s+(?=(?:tr\.|trang|p\.|câu))/gi, ', ');
-  text = text.replace(/\b(PDF\s+gốc|bản\s+PDF\s+gốc|slide|tài\s+liệu(?:\s+gốc)?)\s+`?\bit31(?:90|80|20)-mat-\d{3}\b`?/gi, '$1');
+  text = text.replace(MAT_PAREN_RE, '');
+  text = text.replace(MAT_COMMA_CLOSE_RE, '');
+  text = text.replace(MAT_PAREN_LEAD_RE, '(');
+  text = text.replace(MAT_COMMA_LEAD_RE, ', ');
+  text = text.replace(MAT_NOUN_RE, '$1');
   text = text.replace(INTERNAL_MAT_ID_RE, 'tài liệu gốc');
 
-  text = text.replace(/\s*\(\s*`?\bit31(?:90|80|20)-q-[a-z0-9-]+\b`?\s*\)/gi, '');
-  text = text.replace(/\(\s*`?\bit31(?:90|80|20)-q-[a-z0-9-]+\b`?\s*,\s*/gi, '(');
-  text = text.replace(/,\s*`?\bit31(?:90|80|20)-q-[a-z0-9-]+\b`?\s*(?=[,)])/gi, '');
-  text = text.replace(/\b(câu(?:\s+hỏi)?)\s+`?\bit31(?:90|80|20)-q-[a-z0-9-]+\b`?/gi, '$1 liên quan');
+  text = text.replace(Q_PAREN_RE, '');
+  text = text.replace(Q_PAREN_LEAD_RE, '(');
+  text = text.replace(Q_COMMA_CLOSE_RE, '');
+  text = text.replace(Q_NOUN_RE, '$1 liên quan');
   text = text.replace(INTERNAL_QUESTION_ID_RE, 'câu liên quan');
 
   // Remove stray spacing/punctuation artifacts left behind while keeping newlines intact.

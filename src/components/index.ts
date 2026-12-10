@@ -2,6 +2,25 @@ import './components.css';
 
 export { MathText, type MathTextProps } from './MathText';
 export {
+  CodeBlockView,
+  type CodeBlockViewProps,
+} from './CodeBlockView';
+export {
+  collectCodeBlocks,
+  isJavaLanguage,
+  tokenizeJavaByLine,
+  type CodeToken,
+  type CodeTokenKind,
+} from './javaSyntax';
+export {
+  ShortAnswerInput,
+  type ShortAnswerInputProps,
+} from './ShortAnswerInput';
+export {
+  WrittenAnswerPanel,
+  type WrittenAnswerPanelProps,
+} from './WrittenAnswerPanel';
+export {
   StatusBadge,
   VerificationBadge,
   SourceTypeBadge,

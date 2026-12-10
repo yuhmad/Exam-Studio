@@ -19,7 +19,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 
-const DEFAULT_SUBJECTS = ['it3190', 'it3180', 'it3120'];
+const ALL_REGISTERED_SUBJECTS = ['it3190', 'it3180', 'it3120', 'it3100'];
+const BASELINE_REQUIRED_SUBJECTS = ['it3190', 'it3180', 'it3120'];
+const DEFAULT_SUBJECTS = ALL_REGISTERED_SUBJECTS;
+const VALID_SCHEMA_VERSIONS = new Set(['1.0.0', '1.1.0']);
 const REQUIRED_SHARDS = [
   'manifest.json',
   'chapters.json',
@@ -36,8 +39,24 @@ const STABLE_ID_REGEX = /^[a-z0-9][a-z0-9-]*$/;
 const OPTION_LABEL_REGEX = /^[A-Z]$/;
 const SHA256_HEX_REGEX = /^[a-f0-9]{64}$/;
 
-const VALID_SUBJECT_IDS = new Set(DEFAULT_SUBJECTS);
-const VALID_QUESTION_TYPES = new Set(['single_choice', 'multiple_choice', 'true_false']);
+const VALID_SUBJECT_IDS = new Set(ALL_REGISTERED_SUBJECTS);
+const VALID_QUESTION_TYPES = new Set([
+  'single_choice',
+  'multiple_choice',
+  'true_false',
+  'short_answer',
+  'written_code',
+]);
+const VALID_SHORT_ANSWER_POLICIES = new Set([
+  'EXACT',
+  'TRIM_ONLY',
+  'JAVA_OUTPUT',
+  'JAVA_IDENTIFIER',
+  'WHITESPACE_COLLAPSE',
+  'CASE_INSENSITIVE',
+  'NUMERIC',
+  'NUMERIC_TOLERANCE',
+]);
 const VALID_SOURCE_TYPES = new Set([
   'ORIGINAL_FINAL_EXAM',
   'ORIGINAL_QUIZ',
@@ -170,7 +189,7 @@ const LMS_WATERMARK_TOKEN_REGEX =
   /\blOMoARcPSD\b|[?&]attempt=\d{4,}&cmid=\d+|[?&]sesskey=[A-Za-z0-9]{6,}/gi;
 // Local filesystem paths or raw source directory leaks (exempt `materials.json*.relativePath`)
 const LOCAL_PATH_LEAK_REGEX =
-  /(?:\/Users\/|\/home\/[a-z0-9_-]+\/|[A-Za-z]:\\Users\\|(?:CNPM IT3180|ML&DM IT3190|PTTKHT IT3120)\/)/g;
+  /(?:\/Users\/|\/home\/[a-z0-9_-]+\/|[A-Za-z]:\\Users\\|(?:CNPM IT3180|ML&DM IT3190|PTTKHT IT3120|OOP IT3100)\/)/g;
 
 // Known LaTeX math commands checked outside `$...$`, `$$...$$`, and fenced/inline code spans
 const RAW_LATEX_CMD_REGEX =
@@ -495,7 +514,11 @@ function parseArgs(argv) {
   }
 
   if (opts.subjects.length === 0) {
-    opts.subjects = [...DEFAULT_SUBJECTS];
+    opts.subjects = ALL_REGISTERED_SUBJECTS.filter(
+      (sid) =>
+        BASELINE_REQUIRED_SUBJECTS.includes(sid) ||
+        fs.existsSync(path.join(opts.packsDir, sid)),
+    );
   } else {
     opts.subjects = [...new Set(opts.subjects)];
   }
@@ -1363,11 +1386,18 @@ function main() {
         }
       }
 
+      const isChoiceType =
+        q.questionType === 'single_choice' ||
+        q.questionType === 'multiple_choice' ||
+        q.questionType === 'true_false';
+
       // Options
       const optionIds = new Set();
       const optionLabels = new Set();
-      if (!Array.isArray(q.options) || q.options.length < 2) {
-        addError(subjectId, 'INVALID_OPTIONS', `${loc}.options`, 'Question must have at least 2 options.');
+      if (!Array.isArray(q.options)) {
+        addError(subjectId, 'INVALID_OPTIONS', `${loc}.options`, 'options must be an array.');
+      } else if (isChoiceType && q.options.length < 2) {
+        addError(subjectId, 'INVALID_OPTIONS', `${loc}.options`, 'Choice question must have at least 2 options.');
       } else {
         if (q.questionType === 'true_false' && q.options.length !== 2) {
           addError(subjectId, 'INVALID_OPTIONS', `${loc}.options`, `true_false question must have exactly 2 options (got ${q.options.length}).`);
@@ -1398,10 +1428,51 @@ function main() {
         });
       }
 
+      // short_answer & written_code configs
+      if (q.questionType === 'short_answer') {
+        if (!isPlainObject(q.shortAnswerConfig)) {
+          addError(subjectId, 'MISSING_FIELD', `${loc}.shortAnswerConfig`, 'short_answer question requires shortAnswerConfig.');
+        } else {
+          if (
+            q.shortAnswerConfig.normalizationPolicy !== undefined &&
+            !VALID_SHORT_ANSWER_POLICIES.has(q.shortAnswerConfig.normalizationPolicy)
+          ) {
+            addError(
+              subjectId,
+              'INVALID_ENUM',
+              `${loc}.shortAnswerConfig.normalizationPolicy`,
+              `Invalid normalizationPolicy "${String(q.shortAnswerConfig.normalizationPolicy)}".`,
+            );
+          }
+          if (!Array.isArray(q.shortAnswerConfig.acceptedAnswers)) {
+            addError(subjectId, 'INVALID_FIELD', `${loc}.shortAnswerConfig.acceptedAnswers`, 'acceptedAnswers must be an array.');
+          }
+        }
+      }
+      if (q.questionType === 'written_code') {
+        if (!isPlainObject(q.writtenConfig)) {
+          addError(subjectId, 'MISSING_FIELD', `${loc}.writtenConfig`, 'written_code question requires writtenConfig.');
+        } else {
+          if (!isNonEmptyString(q.writtenConfig.modelSolution)) {
+            addError(subjectId, 'MISSING_FIELD', `${loc}.writtenConfig.modelSolution`, 'writtenConfig.modelSolution must be non-empty.');
+          }
+          if (!Array.isArray(q.writtenConfig.rubric) || q.writtenConfig.rubric.length < 1) {
+            addError(subjectId, 'MISSING_FIELD', `${loc}.writtenConfig.rubric`, 'writtenConfig.rubric must have at least 1 criterion.');
+          }
+        }
+      }
+
       // correctOptionIds
       const seenCorrect = new Set();
       if (!Array.isArray(q.correctOptionIds)) {
         addError(subjectId, 'INVALID_FIELD', `${loc}.correctOptionIds`, 'correctOptionIds must be an array.');
+      } else if (!isChoiceType && q.correctOptionIds.length > 0) {
+        addError(
+          subjectId,
+          'INVALID_FIELD',
+          `${loc}.correctOptionIds`,
+          `${q.questionType} question must leave correctOptionIds empty.`,
+        );
       } else {
         q.correctOptionIds.forEach((cid, cIdx) => {
           if (!optionIds.has(cid)) {
@@ -1447,17 +1518,31 @@ function main() {
       }
 
       if (q.verificationStatus === 'VERIFIED') {
-        const correctLen = Array.isArray(q.correctOptionIds) ? q.correctOptionIds.length : 0;
-        if (correctLen < 1) {
-          addError(subjectId, 'VERIFIED_NO_ANSWER', `${loc}.correctOptionIds`, 'VERIFIED question must have >= 1 correctOptionId.');
-        }
-        if ((q.questionType === 'single_choice' || q.questionType === 'true_false') && correctLen !== 1) {
-          addError(
-            subjectId,
-            'VERIFIED_ANSWER_ARITY',
-            `${loc}.correctOptionIds`,
-            `VERIFIED ${q.questionType} question must have exactly 1 correctOptionId (got ${correctLen}).`,
-          );
+        if (isChoiceType) {
+          const correctLen = Array.isArray(q.correctOptionIds) ? q.correctOptionIds.length : 0;
+          if (correctLen < 1) {
+            addError(subjectId, 'VERIFIED_NO_ANSWER', `${loc}.correctOptionIds`, 'VERIFIED question must have >= 1 correctOptionId.');
+          }
+          if ((q.questionType === 'single_choice' || q.questionType === 'true_false') && correctLen !== 1) {
+            addError(
+              subjectId,
+              'VERIFIED_ANSWER_ARITY',
+              `${loc}.correctOptionIds`,
+              `VERIFIED ${q.questionType} question must have exactly 1 correctOptionId (got ${correctLen}).`,
+            );
+          }
+        } else if (q.questionType === 'short_answer') {
+          const acceptedLen = Array.isArray(q.shortAnswerConfig?.acceptedAnswers)
+            ? q.shortAnswerConfig.acceptedAnswers.length
+            : 0;
+          if (acceptedLen < 1) {
+            addError(
+              subjectId,
+              'VERIFIED_NO_ANSWER',
+              `${loc}.shortAnswerConfig.acceptedAnswers`,
+              'VERIFIED short_answer question must have >= 1 acceptedAnswer.',
+            );
+          }
         }
         if (isPlainObject(prov) && (!isNonEmptyString(prov.basis) || FORBIDDEN_VERIFIED_BASES.has(prov.basis))) {
           addError(
@@ -1468,17 +1553,31 @@ function main() {
           );
         }
       } else if (q.verificationStatus === 'PROVISIONAL') {
-        const correctLen = Array.isArray(q.correctOptionIds) ? q.correctOptionIds.length : 0;
-        if (correctLen < 1) {
-          addError(subjectId, 'PROVISIONAL_NO_ANSWER', `${loc}.correctOptionIds`, 'PROVISIONAL question must have >= 1 indicative correctOptionId.');
-        }
-        if ((q.questionType === 'single_choice' || q.questionType === 'true_false') && correctLen !== 1) {
-          addError(
-            subjectId,
-            'PROVISIONAL_ANSWER_ARITY',
-            `${loc}.correctOptionIds`,
-            `PROVISIONAL ${q.questionType} question must have exactly 1 correctOptionId (got ${correctLen}).`,
-          );
+        if (isChoiceType) {
+          const correctLen = Array.isArray(q.correctOptionIds) ? q.correctOptionIds.length : 0;
+          if (correctLen < 1) {
+            addError(subjectId, 'PROVISIONAL_NO_ANSWER', `${loc}.correctOptionIds`, 'PROVISIONAL question must have >= 1 indicative correctOptionId.');
+          }
+          if ((q.questionType === 'single_choice' || q.questionType === 'true_false') && correctLen !== 1) {
+            addError(
+              subjectId,
+              'PROVISIONAL_ANSWER_ARITY',
+              `${loc}.correctOptionIds`,
+              `PROVISIONAL ${q.questionType} question must have exactly 1 correctOptionId (got ${correctLen}).`,
+            );
+          }
+        } else if (q.questionType === 'short_answer') {
+          const acceptedLen = Array.isArray(q.shortAnswerConfig?.acceptedAnswers)
+            ? q.shortAnswerConfig.acceptedAnswers.length
+            : 0;
+          if (acceptedLen < 1) {
+            addError(
+              subjectId,
+              'PROVISIONAL_NO_ANSWER',
+              `${loc}.shortAnswerConfig.acceptedAnswers`,
+              'PROVISIONAL short_answer question must have >= 1 indicative acceptedAnswer.',
+            );
+          }
         }
       } else if (q.verificationStatus === 'CONFLICTING') {
         const competing = isPlainObject(prov) ? prov.competingAnswers : undefined;
@@ -1498,7 +1597,7 @@ function main() {
             }
             if (!Array.isArray(ca.optionIds) || ca.optionIds.length < 1) {
               addError(subjectId, 'MISSING_FIELD', `${cLoc}.optionIds`, 'CompetingAnswer must have >= 1 optionId.');
-            } else {
+            } else if (isChoiceType) {
               ca.optionIds.forEach((oid, oIdx) => {
                 if (!optionIds.has(oid)) {
                   addError(subjectId, 'INVALID_COMPETING_OPTION', `${cLoc}.optionIds[${oIdx}]`, `optionId "${String(oid)}" does not exist in options.`);
@@ -1893,6 +1992,14 @@ function main() {
       if (!isNonEmptyString(manifest[f])) {
         addError(subjectId, 'MISSING_FIELD', `manifest.json.${f}`, `manifest.${f} is required.`);
       }
+    }
+    if (isNonEmptyString(manifest.schemaVersion) && !VALID_SCHEMA_VERSIONS.has(manifest.schemaVersion)) {
+      addError(
+        subjectId,
+        'INVALID_SCHEMA_VERSION',
+        'manifest.json.schemaVersion',
+        `Unsupported manifest.schemaVersion "${manifest.schemaVersion}". Expected one of: ${Array.from(VALID_SCHEMA_VERSIONS).join(', ')}.`,
+      );
     }
     if (!isPlainObject(manifest.shards)) {
       addError(subjectId, 'MISSING_FIELD', 'manifest.json.shards', 'manifest.shards object is required.');

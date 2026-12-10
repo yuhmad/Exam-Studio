@@ -1,5 +1,5 @@
 [2026-12-09 03:54 +07:00] Worker: core-utils | Task: W2-UTILS | Status: DONE
-Workspace: /Users/huy/Documents/Web ôn thi/Exam Web (APFS NFD path verified via pwd)
+Workspace: <REPO_ROOT> (APFS NFD path verified via pwd)
 
 Files created (strictly within owned paths):
 - src/core/utils/vietnamese.ts
@@ -35,7 +35,7 @@ Key exports:
 Blockers: none. No git add/commit performed.
 
 [2026-12-09 04:11 +07:00] Worker: core-utils | Task: W2-APP-SHELL | Status: DONE
-Workspace: /Users/huy/Documents/Web ôn thi/Exam Web
+Workspace: <REPO_ROOT>
 
 Files created (strictly within owned paths; left src/app/App.tsx and src/main.tsx untouched):
 - src/app/routes.ts
@@ -70,7 +70,7 @@ Verification commands & results:
 Blockers: none. No git add/commit performed.
 
 [2026-12-09 04:17 +07:00] Worker: core-utils | Task: W2-WIRE-TESTS | Status: DONE
-Workspace: /Users/huy/Documents/Web ôn thi/Exam Web
+Workspace: <REPO_ROOT>
 
 Files created (strictly within owned paths; 0 edits to src/features/**):
 - src/pages/NotFoundPage.tsx
@@ -107,7 +107,7 @@ Verification commands & results:
 Blockers: none for W2-WIRE-TESTS. No git add/commit performed.
 
 [2026-12-09 04:20 +07:00] Worker: core-utils | Task: W2-COMP-FIX | Status: DONE
-Workspace: /Users/huy/Documents/Web ôn thi/Exam Web
+Workspace: <REPO_ROOT>
 
 Files edited (strictly within owned paths):
 - src/components/MathText.tsx: restricted bold delimiter to `**...**` (matching `src/core/utils/markdown.ts`) and guarded single `_..._` italic against adjacent `_` (open `beforeDelim !== '_'` and close `src[i + len] !== '_'`) so Python/pseudocode identifiers like `__init__`, `foo__bar__baz`, `max_depth_val`, and `window.__xss` stay verbatim without producing `<strong>` or `_<em>...</em>_`.
@@ -122,7 +122,7 @@ Verification commands & results:
 Blockers: none. No git add/commit performed.
 
 [2026-12-09 04:32 +07:00] Worker: core-utils | Task: W5-SHELL-POLISH | Status: DONE
-Workspace: /Users/huy/Documents/Web ôn thi/Exam Web
+Workspace: <REPO_ROOT>
 
 Files edited (strictly within owned paths):
 - src/pages/SettingsPage.tsx + src/pages/home-settings.css (`FP-028` / `NEW-010`): added "Báo lỗi câu hỏi đã ghi nhận" card reading `db.issueReports` sorted newest-first, with total count badge, per-subject filter chips (`Tất cả`, `IT3190`, `IT3180`, `IT3120`), expandable list (`aria-expanded` / `aria-controls`), Vietnamese category/status labels, deep links to question/lesson/material, 1-click `Sao chép Markdown` (clipboard + textarea fallback, per-item & bulk), `Xuất JSON` (downloads `exam-studio-issue-reports[-<subject>]-YYYY-MM-DD.json` and marks `open` entries `exported`), `Xóa mục` & `Xóa tất cả` guarded by `<ConfirmModal tone="danger">`.
@@ -142,7 +142,7 @@ Verification commands & results:
 Blockers: none. No git add/commit performed.
 
 [2026-12-09 04:40 +07:00] Worker: core-utils | Task: W5-CONTENT-TESTS | Status: DONE
-Workspace: /Users/huy/Documents/Web ôn thi/Exam Web
+Workspace: <REPO_ROOT>
 
 Files created (strictly within owned paths):
 - tests/unit/content-integrity.test.ts (`@vitest-environment node`)

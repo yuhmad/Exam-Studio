@@ -1,6 +1,6 @@
 # Worker Log — it3190-extractor (Task EXT-IT3190)
 # Timestamp: 2026-12-09T04:02+07:00
-# Workspace: /Users/huy/Documents/Web ôn thi/Exam Web (APFS NFD path preserved on open; NFC normalized in outputs)
+# Workspace: <REPO_ROOT> (APFS NFD path preserved on open; NFC normalized in outputs)
 
 ## Commands Run
 1. `pwd && ls -la "ML&DM IT3190" && find "ML&DM IT3190" -type f | wc -l` -> 21 entries (20 PDFs + 1 `.DS_Store`).

@@ -1,7 +1,7 @@
 # Worker Log — library-notes-pages (Task W2-LIB-NOTES-UI)
 
 - **Timestamp:** 2026-12-09 (UTC+7)
-- **Workspace:** `/Users/huy/Documents/Web ôn thi/Exam Web` (APFS NFD normalized to NFC in display/search)
+- **Workspace:** `<REPO_ROOT>` (APFS NFD normalized to NFC in display/search)
 - **Board Assignment:** `#28` (`W2-LIB-NOTES-UI`) + `#29` (`materialId` contract tip)
 - **Git / Source Hygiene:** 0 `git add` / `git commit`, 0 edits outside owned paths, 3 raw source dirs untouched, 0 secrets/PII.
 

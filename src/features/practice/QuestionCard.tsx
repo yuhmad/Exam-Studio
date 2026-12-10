@@ -12,11 +12,14 @@ import {
   HelpCircle,
   Info,
   Lightbulb,
+  RotateCcw,
   Scale,
   Shuffle,
   XCircle,
 } from 'lucide-react';
 import { routes } from '@/app/routes';
+import { CodeBlockView } from '@/components/CodeBlockView';
+import { collectCodeBlocks } from '@/components/javaSyntax';
 import {
   CollapsiblePanel,
   CollapsiblePanelReopenButton,
@@ -24,12 +27,14 @@ import {
 } from '@/components/CollapsiblePanel';
 import { FigureViewer } from '@/components/FigureViewer';
 import { MathText } from '@/components/MathText';
+import { ShortAnswerInput } from '@/components/ShortAnswerInput';
 import { SourceLinkChip } from '@/components/SourceLinkChip';
 import {
   DifficultyBadge,
   SourceTypeBadge,
   VerificationBadge,
 } from '@/components/StatusBadge';
+import { WrittenAnswerPanel } from '@/components/WrittenAnswerPanel';
 import type { QuestionGradeResult } from '@/core/engine/grading';
 import type {
   AnswerBasis,
@@ -41,6 +46,7 @@ import type {
   Question,
   QuestionOption,
   QuestionSourceType,
+  SelfCheckOutcome,
   SharedContext,
   SourceReference,
   TableData,
@@ -62,6 +68,18 @@ export interface QuestionCardProps {
   mode: QuestionCardMode;
   selectedOptionIds: readonly string[];
   onChangeSelection?: (nextOptionIds: string[]) => void;
+  /** Raw text/code response for `short_answer` or `written_code` questions. */
+  textAnswer?: string;
+  onChangeTextAnswer?: (nextText: string) => void;
+  /** Optional Enter-key submit handler for single-line `short_answer` in practice mode. */
+  onSubmitShortAnswer?: () => void;
+  /** Persisted self-check outcome & checked rubric IDs for `written_code` questions. */
+  selfCheckOutcome?: SelfCheckOutcome;
+  selfCheckRubricIds?: readonly string[];
+  onSaveSelfCheck?: (outcome: SelfCheckOutcome, rubricIds: string[]) => void | Promise<void>;
+  savingSelfCheck?: boolean;
+  /** Autosave indicator for debounced text/code drafts. */
+  draftSavedState?: 'idle' | 'saving' | 'saved';
   disabled?: boolean;
   /** Grade result from `gradeQuestion()`. Strictly ignored when `mode === 'exam'`. */
   gradeResult?: QuestionGradeResult | null;
@@ -130,9 +148,11 @@ const ANSWER_BASIS_LABEL: Record<AnswerBasis, string> = {
 };
 
 const QUESTION_TYPE_LABEL: Record<Question['questionType'], string> = {
-  single_choice: 'Chọn 1 đáp án',
-  multiple_choice: 'Chọn nhiều đáp án',
+  single_choice: 'Chọn một đáp án',
+  multiple_choice: 'Chọn tất cả đáp án đúng',
   true_false: 'Đúng / Sai',
+  short_answer: 'Trả lời ngắn',
+  written_code: 'Tự luận / Viết mã (Tự chấm)',
 };
 
 const SHORT_SOURCE_TYPE_LABEL: Record<QuestionSourceType, string> = {
@@ -260,15 +280,14 @@ function StructuredTable({ tableData }: { tableData: TableData }) {
 
 function StructuredCodeBlock({ codeBlock }: { codeBlock: CodeBlock }) {
   return (
-    <div className="es-qc-code-card">
-      <div className="es-qc-code-header">
-        <span>{codeBlock.language}</span>
-        {codeBlock.caption ? <span>{codeBlock.caption}</span> : null}
-      </div>
-      <pre className="es-qc-code-pre">
-        <code>{codeBlock.code}</code>
-      </pre>
-    </div>
+    <CodeBlockView
+      code={codeBlock.code}
+      language={codeBlock.language}
+      caption={codeBlock.caption}
+      filename={codeBlock.filename}
+      highlightLines={codeBlock.highlightLines}
+      showLineNumbers={codeBlock.showLineNumbers}
+    />
   );
 }
 
@@ -352,6 +371,79 @@ function buildVerdictDisplay(
   displayLetterById: ReadonlyMap<string, string>,
   isReviewMode: boolean,
 ): VerdictDisplay {
+  if (question.questionType === 'written_code') {
+    return {
+      tone: 'unverified',
+      title: 'Câu tự luận / viết mã — tự đối chiếu barem (không tự động cộng vào điểm trắc nghiệm)',
+      detail:
+        'Hãy so sánh bài làm của bạn với lời giải mẫu và đánh dấu các tiêu chí đạt được trong bảng barem phía trên.',
+    };
+  }
+
+  if (question.questionType === 'short_answer') {
+    if (question.verificationStatus === 'CONFLICTING') {
+      return {
+        tone: 'conflicting',
+        title: 'Nhiều nguồn đáp án mâu thuẫn (không chấm trừ điểm)',
+        detail:
+          'Hệ thống không tự chọn một đáp án duy nhất. Vui lòng đối chiếu các nguồn bên dưới.',
+      };
+    }
+    if (question.verificationStatus === 'UNVERIFIED') {
+      return {
+        tone: 'unverified',
+        title: 'Chưa có đáp án xác minh (không chấm trừ điểm)',
+        detail:
+          'Tài liệu gốc chưa có đáp án chính thức hoặc đang chờ đối chiếu. Bạn có thể xem phần phân tích tham khảo bên dưới.',
+      };
+    }
+    if (question.verificationStatus === 'PROVISIONAL') {
+      if (gradeResult?.isAnswered) {
+        if (gradeResult.outcome === 'PROVISIONAL_MATCH') {
+          return {
+            tone: 'provisional',
+            title: 'Khớp đáp án tham khảo',
+            detail:
+              'Đây là đáp án tham khảo chưa xác minh chính thức — nên đối chiếu thêm với slide hoặc giáo trình gốc.',
+          };
+        }
+        return {
+          tone: 'provisional',
+          title: 'Khác đáp án tham khảo',
+          detail:
+            'Đối chiếu với các biến thể đáp án tham khảo ở trên. Câu tham khảo không tính điểm trừ chính thức.',
+        };
+      }
+      return {
+        tone: 'provisional',
+        title: isReviewMode ? 'Chưa nhập câu trả lời (đáp án tham khảo)' : 'Đã mở đáp án tham khảo',
+        detail: 'Xem các đáp án tham khảo ở khung phía trên.',
+      };
+    }
+    // VERIFIED short_answer
+    if (gradeResult?.isAnswered) {
+      if (gradeResult.outcome === 'CORRECT') {
+        return {
+          tone: 'success',
+          title: 'Chính xác!',
+          detail: '',
+        };
+      }
+      return {
+        tone: 'error',
+        title: 'Chưa chính xác',
+        detail: gradeResult.messageVi,
+      };
+    }
+    return {
+      tone: isReviewMode ? 'error' : 'success',
+      title: isReviewMode ? 'Chưa nhập câu trả lời' : 'Đã mở đáp án xác minh',
+      detail: isReviewMode
+        ? 'Bạn đã bỏ trống câu trả lời ngắn này trong bài thi.'
+        : 'Đối chiếu với các đáp án được chấp nhận ở khung phía trên.',
+    };
+  }
+
   const refLetters = question.correctOptionIds
     .map((id) => displayLetterById.get(id) ?? id)
     .join(', ');
@@ -470,6 +562,14 @@ export function QuestionCard({
   mode,
   selectedOptionIds,
   onChangeSelection,
+  textAnswer = '',
+  onChangeTextAnswer,
+  onSubmitShortAnswer,
+  selfCheckOutcome,
+  selfCheckRubricIds,
+  onSaveSelfCheck,
+  savingSelfCheck = false,
+  draftSavedState = 'idle',
   disabled = false,
   gradeResult,
   showSolution = false,
@@ -525,6 +625,19 @@ export function QuestionCard({
     !isExamMode && (isReviewMode || showSolution || effectiveGrade !== null);
   const isInteractive = !disabled && !isReviewMode && Boolean(onChangeSelection);
   const isMultiple = question.questionType === 'multiple_choice';
+  const isShortAnswer = question.questionType === 'short_answer';
+  const isWrittenCode = question.questionType === 'written_code';
+  const isChoiceQuestion = !isShortAnswer && !isWrittenCode;
+
+  const contextCodeBlocks = useMemo(
+    () => collectCodeBlocks(sharedContext?.codeBlock, sharedContext?.codeBlocks),
+    [sharedContext?.codeBlock, sharedContext?.codeBlocks],
+  );
+
+  const questionCodeBlocks = useMemo(
+    () => collectCodeBlocks(question.codeBlock, question.codeBlocks),
+    [question.codeBlock, question.codeBlocks],
+  );
 
   const renderedOptions = useMemo<readonly QuestionOption[]>(
     () => (displayOptions && displayOptions.length > 0 ? displayOptions : question.options),
@@ -733,9 +846,11 @@ export function QuestionCard({
                 {compactMetaText}
               </span>
             ) : null}
-            {isMultiple ? (
-              <span className="es-qc-type-pill es-qc-type-pill--multi">
-                {QUESTION_TYPE_LABEL.multiple_choice}
+            {isMultiple || isShortAnswer || isWrittenCode ? (
+              <span
+                className={`es-qc-type-pill ${isMultiple ? 'es-qc-type-pill--multi' : 'es-qc-type-pill--special'}`}
+              >
+                {QUESTION_TYPE_LABEL[question.questionType]}
               </span>
             ) : null}
             {uncertainNotice ? (
@@ -881,9 +996,9 @@ export function QuestionCard({
               {sharedContext.tableData ? (
                 <StructuredTable tableData={sharedContext.tableData} />
               ) : null}
-              {sharedContext.codeBlock ? (
-                <StructuredCodeBlock codeBlock={sharedContext.codeBlock} />
-              ) : null}
+              {contextCodeBlocks.map((cb, cbIdx) => (
+                <StructuredCodeBlock key={`ctx-cb-${cbIdx}`} codeBlock={cb} />
+              ))}
               {contextFigures.length > 0 ? (
                 <div className="es-qc-figures">
                   {contextFigures.map((fig) => (
@@ -924,8 +1039,10 @@ export function QuestionCard({
       {/* Optional Table Data */}
       {question.tableData ? <StructuredTable tableData={question.tableData} /> : null}
 
-      {/* Optional Code Block */}
-      {question.codeBlock ? <StructuredCodeBlock codeBlock={question.codeBlock} /> : null}
+      {/* Optional Code Block(s) */}
+      {questionCodeBlocks.map((cb, cbIdx) => (
+        <StructuredCodeBlock key={`q-cb-${cbIdx}`} codeBlock={cb} />
+      ))}
 
       {/* Deduplicated Stem Figures */}
       {stemFigures.length > 0 ? (
@@ -962,12 +1079,62 @@ export function QuestionCard({
         </div>
       ) : null}
 
-      {/* Answer Options */}
-      <div
-        className={`es-qc-options ${hasOptionFigures ? 'es-qc-options--grid' : ''}`}
-        role={isMultiple ? 'group' : 'radiogroup'}
-        aria-label={isMultiple ? 'Chọn một hoặc nhiều phương án' : 'Chọn một phương án'}
-      >
+      {/* Answer Area: Short Answer, Written Code, or Choice Options */}
+      {isShortAnswer && question.shortAnswerConfig ? (
+        <ShortAnswerInput
+          questionId={question.id}
+          config={question.shortAnswerConfig}
+          value={textAnswer}
+          onChange={onChangeTextAnswer}
+          onSubmit={onSubmitShortAnswer}
+          disabled={disabled}
+          mode={mode}
+          gradeResult={effectiveGrade}
+          showSolution={showSolution}
+          verificationStatus={question.verificationStatus}
+          draftSavedState={draftSavedState}
+        />
+      ) : isWrittenCode && question.writtenConfig ? (
+        <WrittenAnswerPanel
+          questionId={question.id}
+          config={question.writtenConfig}
+          value={textAnswer}
+          onChange={onChangeTextAnswer}
+          disabled={disabled}
+          mode={mode}
+          showSolution={showSolution}
+          selfCheckOutcome={selfCheckOutcome}
+          selfCheckRubricIds={selfCheckRubricIds}
+          onSaveSelfCheck={onSaveSelfCheck}
+          savingSelfCheck={savingSelfCheck}
+          draftSavedState={draftSavedState}
+        />
+      ) : isChoiceQuestion ? (
+        <>
+          <div className="es-qc-choice-bar">
+            <span
+              className={`es-qc-choice-instruction ${isMultiple ? 'es-qc-choice-instruction--multi' : ''}`}
+            >
+              {QUESTION_TYPE_LABEL[question.questionType]}
+            </span>
+            {isInteractive && selectedOptionIds.length > 0 ? (
+              <button
+                type="button"
+                className="es-qc-choice-reset"
+                onClick={() => onChangeSelection?.([])}
+                aria-label="Đặt lại lựa chọn"
+              >
+                <RotateCcw size={12} aria-hidden="true" />
+                <span>Bỏ chọn</span>
+              </button>
+            ) : null}
+          </div>
+
+          <div
+            className={`es-qc-options ${hasOptionFigures ? 'es-qc-options--grid' : ''}`}
+            role={isMultiple ? 'group' : 'radiogroup'}
+            aria-label={isMultiple ? 'Chọn tất cả đáp án đúng' : 'Chọn một đáp án'}
+          >
         {renderedOptions.map((opt, idx) => {
           const displayLetter = getDisplayOptionLetter(idx);
           const isSelected = selectedSet.has(opt.id);
@@ -1125,6 +1292,8 @@ export function QuestionCard({
           );
         })}
       </div>
+        </>
+      ) : null}
 
       {/* Primary Action Row directly beneath options (above hint / verdict / explanation) */}
       {actionSlot ? <div className="es-qc-action-slot">{actionSlot}</div> : null}

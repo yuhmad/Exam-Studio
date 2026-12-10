@@ -1,0 +1,59 @@
+{
+  // Isolated Cloudflare Workers Static Assets PREVIEW configuration for Exam Studio v1.3.0 (IT3100 OOP Expansion).
+  //
+  // STRICT ISOLATION GUARANTEES:
+  // - Dedicated Worker name `exam-studio-oop-preview` — NEVER touches production Worker `exam-studio` (`wrangler.jsonc`)
+  //   and NEVER touches v1.2 preview Worker `exam-studio-sync-preview` (`wrangler.preview.jsonc`).
+  // - Intentionally omits `d1_databases` by default (Guest-mode static preview) so it CANNOT touch production D1
+  //   `exam-studio-sync-db` or v1.2 preview D1 `exam-studio-sync-preview-db`, and requires zero new Cloudflare
+  //   databases or OAuth secrets to inspect all 4 subjects (`IT3190`, `IT3180`, `IT3120`, `IT3100`).
+  // - `APP_ENV: "preview"` instructs `worker/index.ts` & `worker/http.ts` to emit `X-Robots-Tag: noindex, nofollow`
+  //   on every Worker response. When deploying static preview assets, also append `X-Robots-Tag: noindex, nofollow`
+  //   to `dist/_headers` (without modifying tracked `public/_headers`).
+  // - Runtime behavior in default Guest-mode preview (no D1 / no OAuth secrets):
+  //     * Static assets (`/`, `/packs/*`, `/figures/*`, `/assets/*`, baseline approved `/materials/*`): HTTP 200 (0 Worker reqs)
+  //     * Client SPA routes (`/subject/it3100/*`, `/settings`, `/privacy`, `/terms`): HTTP 200 `text/html` + security headers
+  //     * Unmatched `/materials/*` (including all 56 `LOCAL_ONLY` IT3100 PDFs): strict non-HTML HTTP 404
+  //     * `GET /api/auth/session`: HTTP 200 `{ authenticated: false, authConfigured: false, appEnv: "preview", user: null }`
+  //       (frontend boots cleanly in Guest Mode with 0 console errors & 0 background sync traffic)
+  //     * `GET /api/health`: HTTP 503 `{ status: "degraded", appVersion: "1.3.0", dbConnected: false, authConfigured: false }`
+  //     * `POST /api/sync/push` & `GET /api/sync/pull`: HTTP 401/403 (fail-closed)
+  // - Optional authenticated Cloud Sync on this preview (Owner action only — see `docs/v1.3/OWNER-ACTION-REQUIRED.md`):
+  //     1. Create a NEW isolated D1 DB: `npx wrangler d1 create exam-studio-oop-preview-db --location apac`
+  //     2. Add the new `d1_databases` block below (NEVER reuse production or v1.2 preview database_id!)
+  //     3. Run `npx wrangler d1 migrations apply exam-studio-oop-preview-db --remote --config wrangler.oop-preview.jsonc`
+  //     4. Register `https://exam-studio-oop-preview.<subdomain>.workers.dev/api/auth/google/callback` in Google OAuth
+  //     5. Set secrets via `npx wrangler secret put <NAME> --config wrangler.oop-preview.jsonc`
+  //        (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `PREVIEW_ALLOWED_EMAILS`)
+  //
+  // NEVER store API tokens, OAuth secrets, emails, or account IDs in this file.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "exam-studio-oop-preview",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "none"
+  },
+  // "d1_databases": [
+  //   {
+  //     "binding": "DB",
+  //     "database_name": "exam-studio-oop-preview-db",
+  //     "database_id": "<CREATE_NEW_ISOLATED_D1_UUID_ONLY>",
+  //     "migrations_dir": "migrations"
+  //   }
+  // ],
+  "vars": {
+    "APP_ENV": "preview",
+    "SESSION_TTL_DAYS": "14",
+    "SESSION_IDLE_DAYS": "7",
+    "TOMBSTONE_RETENTION_DAYS": "180"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

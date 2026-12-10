@@ -1,7 +1,9 @@
 import { z } from 'zod';
+import { MAX_TEXT_ANSWER_CHARS, SelfCheckOutcomeSchema } from '@shared/sync-contract';
 import {
   IsoDateSchema,
   IsoDateTimeSchema,
+  QuestionTypeSchema,
   SHA256_HEX_REGEX,
   StableIdSchema,
   SubjectIdSchema,
@@ -9,17 +11,17 @@ import {
 } from './content.schema';
 
 /**
- * Exam Studio v1.0.0 — Backup & Persistence Record Schemas (Zod v3)
+ * Exam Studio v1.3.0 — Backup & Persistence Record Schemas (Zod v4)
  *
  * All subject-scoped records carry an explicit `subjectId` for strict isolation
- * across `it3190`, `it3180`, and `it3120`.
+ * across all registered subjects (`it3190`, `it3180`, `it3120`, `it3100`).
  * Local custom PDF binary Blobs are NEVER embedded in JSON backups; only lightweight
  * metadata records are exported alongside an explicit warning.
  */
 
 export const BACKUP_FORMAT_ID = 'exam-studio-backup' as const;
-export const BACKUP_SCHEMA_VERSION = 1 as const;
-export const APP_VERSION = '1.0.0' as const;
+export const BACKUP_SCHEMA_VERSION = 2 as const;
+export const APP_VERSION = '1.3.0' as const;
 
 export const ThemePreferenceSchema = z.enum(['light', 'dark', 'system']);
 export const FontSizePreferenceSchema = z.enum(['sm', 'md', 'lg']);
@@ -28,12 +30,14 @@ export const SubjectDateRecordSchema = z.object({
   it3190: IsoDateSchema.nullable(),
   it3180: IsoDateSchema.nullable(),
   it3120: IsoDateSchema.nullable(),
+  it3100: IsoDateSchema.nullable().optional().default(null),
 });
 
 export const SubjectMinutesRecordSchema = z.object({
   it3190: z.number().int().min(10).max(720),
   it3180: z.number().int().min(10).max(720),
   it3120: z.number().int().min(10).max(720),
+  it3100: z.number().int().min(10).max(720).optional().default(60),
 });
 
 export const AppSettingsRecordSchema = z.object({
@@ -49,6 +53,8 @@ export const AppSettingsRecordSchema = z.object({
   updatedAt: z.number().int().nonnegative(),
 });
 
+export { SelfCheckOutcomeSchema };
+
 export const QuestionCheckVerdictSchema = z.enum([
   'correct',
   'incorrect',
@@ -57,6 +63,10 @@ export const QuestionCheckVerdictSchema = z.enum([
   'ungraded_conflicting',
   'ungraded_unverified',
   'invalid_input',
+  'self_check_pending',
+  'self_checked_correct',
+  'self_checked_partial',
+  'self_checked_incorrect',
 ]);
 
 export const QuestionProgressRecordSchema = z.object({
@@ -67,6 +77,8 @@ export const QuestionProgressRecordSchema = z.object({
   correctCount: z.number().int().nonnegative(),
   wrongCount: z.number().int().nonnegative(),
   lastSelectedOptionIds: z.array(StableIdSchema),
+  lastTextAnswer: z.string().max(MAX_TEXT_ANSWER_CHARS).optional(),
+  lastSelfCheckOutcome: SelfCheckOutcomeSchema.optional(),
   lastVerdict: QuestionCheckVerdictSchema.optional(),
   lastVerificationStatus: VerificationStatusSchema.optional(),
   answerContractVersion: z.number().int().min(1),
@@ -79,12 +91,14 @@ export const QuestionProgressRecordSchema = z.object({
 export const ArchivedLegacyAnswerSchema = z.object({
   previousContractVersion: z.number().int().min(1),
   selectedOptionIds: z.array(z.string()),
+  textAnswer: z.string().max(MAX_TEXT_ANSWER_CHARS).optional(),
   lastVerdict: QuestionCheckVerdictSchema.optional(),
   archivedAt: z.number().int().nonnegative(),
 });
 
 export const PreviousCheckSnapshotSchema = z.object({
   selectedOptionIds: z.array(StableIdSchema),
+  textAnswer: z.string().max(MAX_TEXT_ANSWER_CHARS).optional(),
   verdict: QuestionCheckVerdictSchema,
   message: z.string(),
   checkedAt: z.number().int().nonnegative(),
@@ -95,6 +109,9 @@ export const QuestionDraftRecordSchema = z.object({
   subjectId: SubjectIdSchema,
   questionId: StableIdSchema,
   selectedOptionIds: z.array(StableIdSchema),
+  textAnswer: z.string().max(MAX_TEXT_ANSWER_CHARS).optional(),
+  selfCheckOutcome: SelfCheckOutcomeSchema.optional(),
+  selfCheckRubricIds: z.array(StableIdSchema).max(32).optional(),
   scratchpad: z.string(),
   revealedHintLevel: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
   collapsedHintLevels: z.array(z.union([z.literal(1), z.literal(2), z.literal(3)])),
@@ -123,7 +140,9 @@ export const ExamAttemptStatusSchema = z.enum(['in_progress', 'submitted', 'expi
 
 export const ExamQuestionScoreSnapshotSchema = z.object({
   questionId: StableIdSchema,
+  questionType: QuestionTypeSchema.optional(),
   selectedOptionIds: z.array(StableIdSchema),
+  textAnswer: z.string().max(MAX_TEXT_ANSWER_CHARS).optional(),
   verificationStatus: VerificationStatusSchema,
   verdict: QuestionCheckVerdictSchema.or(z.literal('unanswered')),
   countedInOfficialScore: z.boolean(),
@@ -157,6 +176,8 @@ export const ExamScoreSnapshotSchema = z.object({
   provisionalAccuracyPercent: z.number().min(0).max(100).nullable(),
   conflictingCount: z.number().int().nonnegative(),
   unverifiedCount: z.number().int().nonnegative(),
+  selfCheckCount: z.number().int().nonnegative().optional(),
+  writtenAnsweredCount: z.number().int().nonnegative().optional(),
   elapsedSeconds: z.number().int().nonnegative(),
   byChapter: z.record(z.string(), ExamChapterBreakdownSchema),
   perQuestion: z.record(z.string(), ExamQuestionScoreSnapshotSchema),
@@ -181,6 +202,7 @@ export const ExamAttemptRecordSchema = z.object({
   activeQuestionId: StableIdSchema.nullable(),
   flaggedQuestionIds: z.array(StableIdSchema),
   answers: z.record(z.string(), z.array(StableIdSchema)),
+  textAnswers: z.record(z.string(), z.string().max(MAX_TEXT_ANSWER_CHARS)).optional(),
   snapshot: ExamScoreSnapshotSchema.optional(),
   updatedAt: z.number().int().nonnegative(),
 });
@@ -190,6 +212,7 @@ export const MistakeHistoryEntrySchema = z.object({
   context: z.enum(['practice', 'mock_exam']),
   attemptId: z.string().optional(),
   selectedOptionIds: z.array(StableIdSchema),
+  textAnswer: z.string().max(MAX_TEXT_ANSWER_CHARS).optional(),
   timestamp: z.number().int().nonnegative(),
 });
 
@@ -202,6 +225,7 @@ export const MistakeRecordSchema = z.object({
   wrongCount: z.number().int().min(1),
   lastWrongAt: z.number().int().nonnegative(),
   lastSelectedOptionIds: z.array(StableIdSchema),
+  lastTextAnswer: z.string().max(MAX_TEXT_ANSWER_CHARS).optional(),
   history: z.array(MistakeHistoryEntrySchema).max(30),
   reviewStatus: z.enum(['unresolved', 'reviewing', 'resolved']),
   personalNote: z.string(),
@@ -342,12 +366,21 @@ export const BackupEnvelopeHeaderSchema = z.object({
   layoutPreferences: z.record(z.string(), z.unknown()).optional(),
 });
 
-export const BackupPayloadV1Schema = BackupEnvelopeHeaderSchema.extend({
+export const BackupPayloadV2Schema = BackupEnvelopeHeaderSchema.extend({
   schemaVersion: z.literal(BACKUP_SCHEMA_VERSION),
   tables: BackupTablesSchema,
 });
 
+/**
+ * Backward-compatible alias accepting both schemaVersion 1 (v1.0–v1.2) and 2 (v1.3+).
+ */
+export const BackupPayloadV1Schema = BackupEnvelopeHeaderSchema.extend({
+  schemaVersion: z.union([z.literal(1), z.literal(BACKUP_SCHEMA_VERSION)]),
+  tables: BackupTablesSchema,
+});
+
 export type AppSettingsRecord = z.infer<typeof AppSettingsRecordSchema>;
+export type SelfCheckOutcome = z.infer<typeof SelfCheckOutcomeSchema>;
 export type QuestionCheckVerdict = z.infer<typeof QuestionCheckVerdictSchema>;
 export type QuestionProgressRecord = z.infer<typeof QuestionProgressRecordSchema>;
 export type QuestionDraftRecord = z.infer<typeof QuestionDraftRecordSchema>;
@@ -371,6 +404,7 @@ export type IssueReportCategory = z.infer<typeof IssueReportCategorySchema>;
 export type IssueReportRecord = z.infer<typeof IssueReportRecordSchema>;
 export type CustomPdfMetadata = z.infer<typeof CustomPdfMetadataSchema>;
 export type BackupTables = z.infer<typeof BackupTablesSchema>;
+export type BackupPayloadV2 = z.infer<typeof BackupPayloadV2Schema>;
 export type BackupPayloadV1 = z.infer<typeof BackupPayloadV1Schema>;
 export type ThemePreference = z.infer<typeof ThemePreferenceSchema>;
 export type FontSizePreference = z.infer<typeof FontSizePreferenceSchema>;

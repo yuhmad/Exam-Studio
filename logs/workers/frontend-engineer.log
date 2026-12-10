@@ -1,0 +1,87 @@
+# Worker Log — frontend-engineer (Phase O5: Exam Studio v1.3.0 IT3100 OOP Expansion)
+
+## Summary of Changes
+1. **Design Tokens & 4-Subject Support (`src/styles/tokens.css`, `src/components/components.css`, `src/pages/home-settings.css`, `src/features/account/account.css`):**
+   - Added IT3100 Warm Terracotta light & dark theme tokens (`--subject-it3100-*` and `[data-subject='it3100']` overrides) matching `shared/subjects.ts` (WCAG AA/AAA).
+   - Added WCAG AA/AAA Java code syntax highlighting tokens (`--code-kw`, `--code-type`, `--code-string`, `--code-comment`, `--code-number`, `--code-annotation`, `--code-operator`, `--code-gutter-fg`, `--code-line-highlight-*`) in light & dark themes.
+   - Added `.es-subject-badge--it3100`, `.ov-dot--it3100`, `.ov-subject-card--it3100`, `.es-subj-dot--it3100`, `.es-acct-subject-chip__dot--it3100`.
+2. **Home Page & Settings / Legal Pages (`src/pages/HomePage.tsx`, `src/features/overview/overview-v11.css`, `src/pages/{SettingsPage,GuidePage,PrivacyPage,TermsPage}.tsx`, `src/features/account/AccountSettingsSection.tsx`, `src/features/overview/SubjectOverviewPage.tsx`, `src/features/library/LibraryPage.tsx`):**
+   - Rendered all 4 subjects dynamically from `SUBJECT_REGISTRY` (`IT3190`, `IT3180`, `IT3120`, `IT3100`) in a balanced 2×2 equal-height grid on desktop collapsing to 1 column at `<= 720px` (zero horizontal overflow on 390px mobile).
+   - Added crisp editorial inline SVG icons (`SubjectCardIcon`) for all 4 subjects including an OOP class-diagram/code icon for IT3100.
+   - Updated in-progress attempt answered counters to include `textAnswers`.
+   - Verified `SettingsPage` renders IT3100 dynamically from `SUBJECT_IDS`/`SUBJECT_REGISTRY` for exam dates, daily minutes, export/import, record counts, PDF usage, issue reports, and reset.
+3. **Zero-Heavy-Dependency Java Syntax Highlighter (`src/components/javaSyntax.ts`, `src/components/CodeBlockView.tsx`, `src/components/MathText.tsx`, `src/components/index.ts`):**
+   - Built pure TypeScript Java lexer (`tokenizeJavaByLine`) highlighting keywords, types/generics, annotations, strings/chars/text-blocks, line & block comments, numbers, and operators.
+   - Renders via React elements (zero `dangerouslySetInnerHTML`) so `<List<String>>`, `&&`, quotes, escape chars, and Unicode are never mangled by HTML, Markdown, or KaTeX.
+   - Monospace font, preserved indentation/newlines, optional line numbers & highlighted lines, Copy button with clipboard fallback, `overflow-x: auto` inside code block, light/dark tokens.
+   - Wired into `MathText` (all fenced ```` ```java ```` blocks across prompts, explanations, lessons, flashcards, cheat sheets), `QuestionCard` (`codeBlock` + `codeBlocks[]`), `LessonDetailPage` (`examples[].codeBlock`/`codeBlocks[]`), and `CheatSheetPage`.
+4. **Short Answer & Written / Code UI (`src/components/ShortAnswerInput.tsx`, `src/components/WrittenAnswerPanel.tsx`):**
+   - `ShortAnswerInput`: single-line & multiline monospace input, preserves whitespace/newlines, disables autocorrect/autocapitalize for Java code/output, displays accepted variants ONLY after check/submit (strictly hidden in closed-book `exam` mode).
+   - `WrittenAnswerPanel`: multiline monospace editor with Tab/Shift+Tab 4-space indentation helper (`Esc` blurs to prevent keyboard trap), starter code insert, line/char counter, autosave indicator. After check (Practice) or submit (Mock), renders highlighted `modelSolution` / `modelCodeBlock`, `commonErrors`, and interactive `rubric[]` checklist (`SELF_CHECK`) persisting via `savePostExamSelfCheck()`.
+5. **QuestionCard & Study/Practice Mode (`src/features/practice/QuestionCard.tsx`, `src/features/practice/PracticePage.tsx`, `src/features/practice/practice.css`):**
+   - Clear choice instructions (`"Chọn một đáp án"` vs `"Chọn tất cả đáp án đúng"`, never revealing exact count of correct options) + `"Bỏ chọn"` reset button.
+   - Full `short_answer` & `written_code` support with `1000ms` debounced draft autosave (quota protection), immediate flush on navigation/check/unmount, and resume on reload.
+   - IT3100-aware Study filters (both quick-filter strip and filter drawer): Lý thuyết vs Phân tích code Java (`code_analysis`), Một đáp án, Nhiều đáp án, Trả lời ngắn, Tự luận (`written_code`), Theo chương, Đề HUST vs Đề bổ sung (trường ngoài), Câu sai, Câu chưa làm.
+6. **IT3100 Mock Exam Setup, Runner & Separated Results (`src/features/exams/MockExamPage.tsx`, `src/features/exams/MockExamRunnerPage.tsx`, `src/features/exams/exams.css`):**
+   - Added configurable IT3100 simulated mock profile (`40–45` MCQ, `1–2` written, `60–70` min; default `45 MCQ + 2 written / 70 min`) with clear disclaimer badge (`"Cấu hình mô phỏng theo thông báo giảng viên — không phải quy định điểm chính thức"`).
+   - Honest shortfall warning via `buildSimulatedMockExam()` (never backfills with `UNVERIFIED`/`CONFLICTING`).
+   - Closed-book runner with `1000ms` debounced `textAnswers` autosave, reload resume, submit confirmation counting choice + text answers, and written-question nav indicator.
+   - Separated Results screen clearly breaking down: (a) Auto-graded objective MCQ score, (b) Deterministically graded short-answer score (when present), and (c) Written answers awaiting `SELF_CHECK` rubric self-assessment (persisted via `savePostExamSelfCheck()` without mutating closed `exam_attempt`); never claims an official total final exam grade when written items are present.
+7. **Original Exam Viewer (`src/features/exams/OriginalExamsPage.tsx`, `src/features/exams/OriginalExamDetailPage.tsx`):**
+   - Enabled `short_answer` & `written_code` drafting, checking, and `SELF_CHECK` in Original Exam Detail view.
+   - For `LOCAL_ONLY` / non-public materials, displays `"Nguồn & tệp cục bộ"` with clean provenance note & local-file open route without broken public PDF URLs.
+
+## Verification Commands & Results (All EXIT 0)
+- `npm run check:tokens`: PASS (`5129 refs (151 unique) across 14 CSS + 99 TS(X) files. Defined: 129 tokens.css + 25 scoped. Undefined: 0.`)
+- `npm run typecheck`: PASS (`0` errors, app + worker)
+- `npm run lint`: PASS (`0` errors, `4` pre-existing warnings in untouched exports; `0` new warnings)
+- `npm run test`: PASS (`18/18` test files, `233/233` tests)
+- `npm run build`: PASS (`tsc --noEmit && tsc -p tsconfig.worker.json --noEmit && vite build`, built in `3.40s`)
+
+## Minor Note Outside Ownership (`src/app/`)
+- `src/app/layout.css` (around line 182) can add `.es-switcher__dot--it3100 { background-color: var(--subject-it3100-dot); }` and `src/app/App.tsx` (line 138) can update the invalid-subject fallback copy to include `IT3100`. Not touched here since `src/app/` is outside `frontend-engineer` ownership.
+
+
+---
+
+# Worker Log — frontend-engineer (RC2 Waves R4–R6: Global UI/UX Remediation `UX-001`–`UX-016`)
+
+## Summary of Changes
+- **P0 `UX-001` (Desktop Sticky TOP Action Bar + Unified Column Width):**
+  - Moved `[data-testid="practice-action-bar"]` in `src/features/practice/PracticePage.tsx` to a single shared toolbar rendered **immediately above** optional banners & `<QuestionCard>` stem/content (`position: sticky; top: 8px; z-index: var(--z-sticky);` on desktop `>= 960px`), while preserving the mobile (`< 960px`) fixed bottom action bar verbatim (`ΔX = 0.0px, ΔY = 0.0px`).
+  - Unified `.es-pr-column` & `.es-pr-column--wide` to `max-width: 900px` on desktop (`max-width: none` in split-pane), fixed primary/next CTA min-widths, added scroll-into-view (`stageTopRef`) on question switch while scrolled down.
+- **P0 `UX-002` (OOP Quickbar):** Fixed `.es-pr-oop-quickbar` to `flex-direction: row; flex-wrap: nowrap; overflow-x: auto;` (`378px` tower → `36px` crisp horizontal strip on desktop & mobile).
+- **P0 `UX-003` (Short-answer double-submit guard):** Added `checkingAnswerRef` + `gradeByQ[q.id]` guard in `handleCheckAnswer`, `!gradeResult` guard on `Enter` in `ShortAnswerInput.tsx`, and stable toast dedup ID `es-practice-mistake-logged`.
+- **P1 `UX-004`–`UX-010`:**
+  - `UX-004`: Added `.ex-badge--wrap` & `.ex-score-dial .ex-badge` wrapping (`overflowPx = 0` on desktop Exam Results & mobile Mock Setup).
+  - `UX-005`: Compacted `.ex-history-table-wrap` padding/headers/action label (`overflowPx = 0` at `1440×900` & `1280×800`).
+  - `UX-006`: Aligned `@media (max-width: 960px)` → `@media (max-width: 959px)` in `practice.css` & `exams.css` (`overlapsSidebar = false` at `960×800`).
+  - `UX-007`: Added shared `compareSemestersDesc` & `formatSemesterLabel` in `src/core/utils/format.ts` and wired across Practice, Original Exams, Original Exam Detail, Mock Exam Setup, and Material Viewer.
+  - `UX-008`: Added `white-space: nowrap; flex-shrink: 0;` to `.es-qc-type-pill`; updated `LOCAL_ONLY` copy in `MaterialViewerPage.tsx` (zero false PII wording).
+  - `UX-009`: Auto-dismissed `sessionRestoreBanner` inside `handleSelectQuestion`.
+  - `UX-010`: Hid choice shortcut hint on `short_answer`/`written_code` (no bogus `A–B`), enabled `1`–`9` keys for `> 6` options while preserving `H` for Hints.
+- **P2 `UX-011`–`UX-016`:**
+  - `UX-011`: HUST core lectures/materials sorted ahead of `[External — ...]` in `LibraryPage.tsx`.
+  - `UX-012`: Full cleaned exam title shown in `"Đề đã chọn"` summary row (`MockExamPage.tsx`).
+  - `UX-013`: Updated `AccountSettingsSection.tsx` sync scope from `(3 môn)` → `(4 môn)`.
+  - `UX-014`: Aligned Original Exam 3-column card action buttons onto 1 row (`rowCount = 1`) and eliminated desktop Stats `.table-scroll` overflow (`overflowPx = 0`).
+  - `UX-015`: Added desktop sticky `.ex-runner .ex-q-actions` navigation bar in `MockExamRunnerPage.tsx` + `exams.css`.
+  - `UX-016`: Cleaned up untouched (`0`-answered) duplicate `in_progress` attempts for the same `examId` in `MockExamPage.tsx`.
+
+## Reports Written
+- `docs/v1.3/rc2/DESKTOP-TOP-ACTION-BAR-REPORT.md`
+- `docs/v1.3/rc2/QUESTION-LAYOUT-REPORT.md`
+- `docs/v1.3/rc2/SHARED-COMPONENTS-CHANGE-REPORT.md`
+
+## Fresh Verification Outputs
+- `npm run check:tokens`: **PASS (EXIT 0)** — `5139 refs (150 unique) across 14 CSS + 99 TS(X) files. Defined: 129 tokens.css + 25 scoped. Undefined: 0.`
+- `npm run typecheck`: **PASS (EXIT 0)** — `0` errors (app + worker).
+- `npx eslint src/`: **PASS (EXIT 0)** — `0` errors, `4` pre-existing warnings.
+- `npm run build`: **PASS (EXIT 0)** — built in `3.33s`.
+- `npm run test`: `17/18` test files (`232/233` tests) pass; sole failure is pre-existing `tests/unit/swarm-b-content-regression.test.ts:254` (`expected 197 to be 141` due to IT3100 manifest expansion in Wave R2, outside frontend ownership).
+- Live Playwright spot-check (`rc2-spotcheck.mjs` + `rc2-deepcheck.mjs`):
+  - `IT3100`/`IT3190`/`IT3180`/`IT3120` `1440×900` (20 transitions each): `pos=sticky`, `colWidths=[900]`, `ΔX=0.0px`, `ΔY=0.0px`, `aboveStem=20/20`, `belowFold=0/20`, `barTop=8.0px` on scroll (`scrollY=320`).
+  - `IT3100` `1280×800` & `1024×768` + `IT3190` `1280×800` + `IT3190` split-pane `1440×900` (10 transitions): `ΔX=0.0px`, `ΔY=0.0px`, `aboveStem=100%`, `belowFold=0`.
+  - `IT3100` & `IT3190` mobile `390×844` (20 transitions each): `pos=fixed` (bottom), `ΔX=0.0px`, `ΔY=0.0px`, `belowFold=0/20`, `quickbar={row, 36px}`.
+  - `960×800`: `barPos=sticky`, `overlapsSidebar=false`, `pageOverflowX=0`.
+  - `UX-003` `doubleEnterToastCount=1`, `UX-004` `overflowPx=0` (desktop results + mobile setup), `UX-005` `overflowPx=0` (`1440` & `1280`), `UX-007` `HK 2025.1` first, `UX-008` `hasFalsePiiText=false`, `UX-010` `hasBogusAB=false`, `UX-011` `Bài 1..3` first, `UX-012` full exam title, `UX-013` `has4Mon=true`, `UX-014` `rowCount=1` & stats `overflowPx=0`, `UX-015` `pos=sticky`, `UX-016` `inProgressBanners=1`, `failed404s=[]`.

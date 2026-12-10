@@ -158,6 +158,10 @@
   background-color: var(--subject-it3120-dot);
 }
 
+.es-subj-dot--it3100 {
+  background-color: var(--subject-it3100-dot);
+}
+
 .es-subj-code {
   font-family: var(--font-mono);
   font-size: var(--text-xs);

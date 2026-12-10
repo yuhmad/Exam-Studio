@@ -1,25 +1,34 @@
 #!/usr/bin/env node
 /**
- * Exam Studio v1.1.0 — Safe Cloudflare Workers Static Assets (Option B+) Staging Script
+ * Exam Studio v1.3.0 — Safe Cloudflare Workers Static Assets (Option B+) Staging Script
  *
- * Pure Node ESM (zero external dependencies).
+ * Pure Node ESM (zero external dependencies, zero hard-coded user paths).
  * SAFE BY DEFAULT: runs in DRY-RUN mode unless BOTH `--execute` AND `--confirm-rights`
  * are explicitly passed. NEVER modifies `docs/content/PUBLICATION-MANIFEST.json` or any
- * file inside the 3 strictly read-only source directories.
+ * file inside strictly read-only source directories.
  *
- * Eligibility allowlist (ALL conditions mandatory):
+ * Root discovery (worktree-aware & Unicode NFD/NFC safe):
+ *   - Raw subject folders: CLI `--source-root` > env `EXAM_STUDIO_SOURCE_ROOT` >
+ *     auto-discovered `[cwd, git --git-common-dir mainRepoRoot]`, checking BOTH
+ *     `<root>/Subjects/<subjectFolder>` and `<root>/<subjectFolder>`.
+ *   - Sanitized derivatives: CLI `--sanitized-root` > env `EXAM_STUDIO_SANITIZED_ROOT` >
+ *     auto-discovered `[<worktree>/.sanitized-materials, <mainRepoRoot>/.sanitized-materials]`
+ *     (worktree takes priority over main repo).
+ *
+ * Eligibility allowlist (ALL conditions mandatory, strictly fail-closed):
  *   1. `publicationStatus` in ['APPROVED_PUBLIC', 'APPROVED_OPEN_LICENSE']
  *   2. `piiStatus` in ['CLEAN', 'REDACTED_VERIFIED']
- *      (strict fail-closed: blocks PENDING_OWNER_REVIEW, HOLD_PRIVACY, LOCAL_ONLY,
- *       DUPLICATE_ALIAS, NEEDS_MANUAL_REVIEW, REDACTION_REQUIRED, OFFICIAL_EXTERNAL_LINK, etc.)
- *   3. For `piiStatus === 'REDACTED_VERIFIED'`: MUST resolve a verified derivative PDF
- *      strictly inside `.sanitized-materials/` matching manifest `sanitizedSha256`.
- *      NEVER falls back to raw `relativePath` original PDF.
+ *      (any APPROVED_PUBLIC entry with unsafe piiStatus fails hard rather than skipping)
+ *   3. Always prefers approved sanitized/optimized/converted derivative over raw source.
+ *      For `piiStatus === 'REDACTED_VERIFIED'` or any entry declaring `sanitizedAssetPath`:
+ *      MUST resolve a verified derivative PDF strictly inside `.sanitized-materials/`
+ *      matching manifest `sanitizedSha256`. NEVER falls back to raw `relativePath`.
  *   4. Final staged file is a valid PDF (`%PDF-` magic header), `> 0` bytes, and
  *      `<= 25 MiB` (26,214,400 bytes — Cloudflare Workers Static Assets per-file limit).
  *   5. Disk SHA-256 matches the expected lowercase 64-char hex digest byte-for-byte.
  *   6. ASCII-safe collision-free target path:
- *      `materials/<subjectId>/<materialId>-<sha8>.pdf` (never staged inside `public/`).
+ *      `materials/<subjectId>/<materialId>-<sha8>.pdf` (never staged inside `public/`),
+ *      and matches declared `r2ObjectKey` when present in `PUBLICATION-MANIFEST.json`.
  *
  * Manifest output (`docs/evidence/PUBLIC-ASSET-MANIFEST.json`):
  *   Written when `--execute` or `--write-manifest` is passed (never includes absolute
@@ -27,25 +36,31 @@
  *
  * Usage:
  *   node scripts/stage-static-materials.mjs [--dry-run] [--json]
- *   node scripts/stage-static-materials.mjs --remediation-index .sanitized-materials/remediation-index.json --dry-run
- *   node scripts/stage-static-materials.mjs --out-dir dist --remediation-index .sanitized-materials/remediation-index.json --clean --execute --confirm-rights
+ *   node scripts/stage-static-materials.mjs --out-dir dist --subject it3190,it3180,it3120 --dry-run
+ *   node scripts/stage-static-materials.mjs --out-dir dist --clean --execute --confirm-rights
  */
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
+import {
+  buildMaterialRootConfig,
+  discoverRemediationIndexPaths,
+  formatRootLabel,
+  isInsideAnySourceRoot,
+  resolveRawSourceMaterial,
+  resolveSanitizedMaterial,
+} from './lib/material-roots.mjs';
 
-const ALLOWED_SOURCE_ROOTS = ['CNPM IT3180', 'ML&DM IT3190', 'PTTKHT IT3120'];
-const SANITIZED_ROOT_NAME = '.sanitized-materials';
 const ALLOWED_PUBLICATION_STATUSES = new Set(['APPROVED_PUBLIC', 'APPROVED_OPEN_LICENSE']);
 const ALLOWED_PII_STATUSES = new Set(['CLEAN', 'REDACTED_VERIFIED']);
-const ALLOWED_SUBJECT_IDS = new Set(['it3190', 'it3180', 'it3120']);
+const ALLOWED_SUBJECT_IDS = new Set(['it3190', 'it3180', 'it3120', 'it3100']);
 const MAX_STATIC_ASSET_BYTES = 25 * 1024 * 1024; // 26,214,400 bytes (25 MiB)
 const FREE_PLAN_MAX_FILES = 20_000;
 const SHA256_RE = /^[a-f0-9]{64}$/;
 const TARGET_KEY_RE =
-  /^materials\/(it3190|it3180|it3120)\/it3(?:190|180|120)-mat-\d{3}-[a-f0-9]{8}\.pdf$/;
+  /^materials\/(it3190|it3180|it3120|it3100)\/it3(?:190|180|120|100)-mat-\d{3}-[a-f0-9]{8}\.pdf$/;
 
 function parseArgs(argv) {
   const opts = {
@@ -53,7 +68,9 @@ function parseArgs(argv) {
     remediationIndex: null,
     manifestOut: 'docs/evidence/PUBLIC-ASSET-MANIFEST.json',
     outDir: 'dist',
-    subject: null,
+    sourceRoots: [],
+    sanitizedRoots: [],
+    subjects: [],
     material: null,
     dryRun: false,
     execute: false,
@@ -77,95 +94,28 @@ function parseArgs(argv) {
     else if (arg === '--remediation-index' && argv[i + 1]) opts.remediationIndex = argv[++i];
     else if (arg === '--manifest-out' && argv[i + 1]) opts.manifestOut = argv[++i];
     else if (arg === '--out-dir' && argv[i + 1]) opts.outDir = argv[++i];
-    else if (arg === '--subject' && argv[i + 1]) opts.subject = argv[++i];
-    else if (arg === '--material' && argv[i + 1]) opts.material = argv[++i];
+    else if (arg === '--source-root' && argv[i + 1]) opts.sourceRoots.push(argv[++i]);
+    else if (arg === '--sanitized-root' && argv[i + 1]) opts.sanitizedRoots.push(argv[++i]);
+    else if (arg === '--subject' && argv[i + 1]) {
+      const parts = argv[++i]
+        .split(',')
+        .map((s) => s.trim().toLowerCase())
+        .filter(Boolean);
+      opts.subjects.push(...parts);
+    } else if (arg === '--material' && argv[i + 1]) opts.material = argv[++i];
     else {
       console.error(`Unknown or incomplete argument: ${arg}`);
       process.exit(2);
     }
   }
-  return opts;
-}
 
-function safeLstat(target) {
-  try {
-    return fs.lstatSync(target);
-  } catch {
-    return null;
-  }
-}
-
-function findChildNoSymlink(parentDir, segment) {
-  const candidates = Array.from(
-    new Set([segment, segment.normalize('NFD'), segment.normalize('NFC')]),
-  );
-  for (const candidate of candidates) {
-    const full = path.join(parentDir, candidate);
-    const st = safeLstat(full);
-    if (st && !st.isSymbolicLink()) return full;
-  }
-  let entries;
-  try {
-    entries = fs.readdirSync(parentDir);
-  } catch {
-    return null;
-  }
-  const targetNfc = segment.normalize('NFC');
-  for (const entry of entries) {
-    if (entry.normalize('NFC') === targetNfc) {
-      const full = path.join(parentDir, entry);
-      const st = safeLstat(full);
-      return st && !st.isSymbolicLink() ? full : null;
+  for (const s of opts.subjects) {
+    if (!ALLOWED_SUBJECT_IDS.has(s)) {
+      console.error(`Unknown subject "${s}". Allowed: ${[...ALLOWED_SUBJECT_IDS].join(', ')}`);
+      process.exit(2);
     }
   }
-  return null;
-}
-
-function resolveConfinedFile(rootDir, relativePath, allowedFirstSegments) {
-  if (
-    typeof relativePath !== 'string' ||
-    !relativePath ||
-    relativePath.startsWith('/') ||
-    relativePath.includes('\\') ||
-    relativePath.includes('\0')
-  ) {
-    return null;
-  }
-  const normalized = relativePath.replace(/^\.\//, '');
-  const segments = normalized.split('/');
-  if (segments.length < 2 || segments.some((s) => !s || s === '.' || s === '..')) {
-    return null;
-  }
-  const rootNfc = segments[0].normalize('NFC');
-  if (!allowedFirstSegments.some((r) => r.normalize('NFC') === rootNfc)) {
-    return null;
-  }
-  const rootReal = fs.realpathSync(rootDir);
-  let current = findChildNoSymlink(rootReal, segments[0]);
-  if (!current) return null;
-  const baseSt = safeLstat(current);
-  if (!baseSt || !baseSt.isDirectory() || baseSt.isSymbolicLink()) return null;
-  const allowedPrefix = `${fs.realpathSync(current)}${path.sep}`;
-
-  for (let i = 1; i < segments.length; i += 1) {
-    const next = findChildNoSymlink(current, segments[i]);
-    if (!next) return null;
-    const st = safeLstat(next);
-    if (!st || st.isSymbolicLink()) return null;
-    const isLast = i === segments.length - 1;
-    if (isLast ? !st.isFile() : !st.isDirectory()) return null;
-    current = next;
-  }
-  const finalReal = fs.realpathSync(current);
-  return finalReal.startsWith(allowedPrefix) ? finalReal : null;
-}
-
-function resolveReadOnlySource(rootDir, relativePath) {
-  return resolveConfinedFile(rootDir, relativePath, ALLOWED_SOURCE_ROOTS);
-}
-
-function resolveSanitizedSource(rootDir, relativePath) {
-  return resolveConfinedFile(rootDir, relativePath, [SANITIZED_ROOT_NAME]);
+  return opts;
 }
 
 function hasPdfMagicHeader(filePath) {
@@ -211,44 +161,51 @@ function normalizeSha(value) {
   return SHA256_RE.test(clean) ? clean : null;
 }
 
-function loadRemediationIndex(cwd, indexArg) {
+function loadRemediationIndices(rootConfig, explicitIndexArg) {
   const map = new Map();
-  if (!indexArg) return map;
-  const resolved = resolveSanitizedSource(cwd, indexArg) ?? path.resolve(cwd, indexArg);
-  if (!fs.existsSync(resolved)) {
-    console.error(`Error: remediation index not found at ${indexArg}`);
+  const discovery = discoverRemediationIndexPaths(rootConfig, explicitIndexArg);
+  if (discovery.missingExplicit) {
+    console.error(`Error: remediation index not found at ${explicitIndexArg}`);
     process.exit(2);
   }
-  const parsed = JSON.parse(fs.readFileSync(resolved, 'utf8'));
-  const list = Array.isArray(parsed)
-    ? parsed
-    : Array.isArray(parsed.entries)
-      ? parsed.entries
-      : Array.isArray(parsed.derivatives)
-        ? parsed.derivatives
-        : Array.isArray(parsed.materials)
-          ? parsed.materials
-          : Array.isArray(parsed.items)
-            ? parsed.items
-            : [];
-  for (const rec of list) {
-    if (rec && typeof rec === 'object' && typeof rec.materialId === 'string') {
-      map.set(rec.materialId, rec);
+
+  const loadedLabels = [];
+  for (const resolved of discovery.paths) {
+    const parsed = JSON.parse(fs.readFileSync(resolved, 'utf8'));
+    const list = Array.isArray(parsed)
+      ? parsed
+      : Array.isArray(parsed.entries)
+        ? parsed.entries
+        : Array.isArray(parsed.derivatives)
+          ? parsed.derivatives
+          : Array.isArray(parsed.materials)
+            ? parsed.materials
+            : Array.isArray(parsed.items)
+              ? parsed.items
+              : [];
+    for (const rec of list) {
+      if (rec && typeof rec === 'object' && typeof rec.materialId === 'string') {
+        map.set(rec.materialId, rec);
+      }
     }
+    loadedLabels.push(formatRootLabel(resolved, rootConfig));
   }
-  return map;
+  return { map, loadedLabels };
 }
 
 function classifySourceKind(entry, remEntry, usesDerivative) {
   if (!usesDerivative) return 'raw_clean';
   const origExt = String(entry.extension ?? '').toLowerCase().replace(/^\./, '');
   if (origExt === 'docx' || origExt === 'doc') return 'docx_pdf_derivative';
+  if (origExt === 'jpg' || origExt === 'jpeg' || origExt === 'png') return 'image_pdf_derivative';
   const declared = entry.sourceKind ?? remEntry?.sourceKind;
   if (
     declared === 'raw_clean' ||
     declared === 'sanitized_derivative' ||
     declared === 'redacted_derivative' ||
-    declared === 'docx_pdf_derivative'
+    declared === 'docx_pdf_derivative' ||
+    declared === 'optimized_derivative' ||
+    declared === 'image_pdf_derivative'
   ) {
     return declared;
   }
@@ -268,7 +225,7 @@ function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) {
     console.log(
-      'Usage: node scripts/stage-static-materials.mjs [--dry-run] [--out-dir dist] [--remediation-index .sanitized-materials/remediation-index.json] [--manifest-out docs/evidence/PUBLIC-ASSET-MANIFEST.json] [--write-manifest] [--subject it3190|it3180|it3120] [--material <id>] [--clean] [--json] [--execute --confirm-rights]',
+      'Usage: node scripts/stage-static-materials.mjs [--dry-run] [--out-dir dist] [--source-root <dir>] [--sanitized-root <dir>] [--remediation-index <path>] [--manifest-out docs/evidence/PUBLIC-ASSET-MANIFEST.json] [--write-manifest] [--subject it3190,it3180,it3120,it3100] [--material <id>] [--clean] [--json] [--execute --confirm-rights]',
     );
     process.exit(0);
   }
@@ -285,18 +242,23 @@ function main() {
   }
 
   const cwd = process.cwd();
+  const rootConfig = buildMaterialRootConfig({
+    cwd,
+    sourceRoots: opts.sourceRoots,
+    sanitizedRoots: opts.sanitizedRoots,
+  });
+
   const outDirAbs = path.resolve(cwd, opts.outDir);
   const publicDirAbs = path.resolve(cwd, 'public');
   if (outDirAbs === publicDirAbs || outDirAbs.startsWith(`${publicDirAbs}${path.sep}`)) {
-    console.error('Refused: never stage raw or derivative materials inside `public/` (must stay outside Git).');
+    console.error(
+      'Refused: never stage raw or derivative materials inside `public/` (must stay outside Git).',
+    );
     process.exit(2);
   }
-  for (const rawRoot of ALLOWED_SOURCE_ROOTS) {
-    const rawAbs = path.resolve(cwd, rawRoot);
-    if (outDirAbs === rawAbs || outDirAbs.startsWith(`${rawAbs}${path.sep}`)) {
-      console.error('Refused: output directory overlaps a strictly read-only source root.');
-      process.exit(2);
-    }
+  if (isInsideAnySourceRoot(outDirAbs, rootConfig)) {
+    console.error('Refused: output directory overlaps a strictly read-only source root.');
+    process.exit(2);
   }
 
   const manifestAbs = path.resolve(cwd, opts.manifest);
@@ -307,11 +269,15 @@ function main() {
   const manifest = JSON.parse(fs.readFileSync(manifestAbs, 'utf8'));
   const materials = Array.isArray(manifest.materials) ? manifest.materials : [];
   const byId = new Map(materials.map((m) => [m.materialId, m]));
-  const remediationMap = loadRemediationIndex(cwd, opts.remediationIndex);
+  const { map: remediationMap, loadedLabels: remediationIndexLabels } = loadRemediationIndices(
+    rootConfig,
+    opts.remediationIndex,
+  );
 
+  const subjectFilter = opts.subjects.length > 0 ? new Set(opts.subjects) : null;
   let selected = materials;
-  if (opts.subject) {
-    selected = selected.filter((m) => m.subjectId === opts.subject);
+  if (subjectFilter) {
+    selected = selected.filter((m) => subjectFilter.has(m.subjectId));
   }
   if (opts.material) {
     const found = byId.get(opts.material);
@@ -395,18 +361,18 @@ function main() {
 
     const piiStatus = String(rawEntry.piiStatus ?? '');
     if (!ALLOWED_PII_STATUSES.has(piiStatus)) {
-      statusTotals.otherNotEligible += 1;
-      refused.push({
+      errors.push({
         materialId: rawEntry.materialId,
-        publicationStatus: rawStatus,
-        piiStatus,
-        reason: `Blocked by PII allowlist: piiStatus=${piiStatus} (require CLEAN or REDACTED_VERIFIED).`,
+        reason: `APPROVED entry blocked by PII allowlist: piiStatus=${piiStatus} (require CLEAN or REDACTED_VERIFIED); refusing silent skip.`,
       });
       continue;
     }
 
     if (!ALLOWED_SUBJECT_IDS.has(rawEntry.subjectId)) {
-      errors.push({ materialId: rawEntry.materialId, reason: `Invalid subjectId "${String(rawEntry.subjectId)}".` });
+      errors.push({
+        materialId: rawEntry.materialId,
+        reason: `Invalid subjectId "${String(rawEntry.subjectId)}".`,
+      });
       continue;
     }
 
@@ -434,7 +400,11 @@ function main() {
         : null;
 
     if (usesDerivative) {
-      if (manifestDerivPath && remDerivPath && manifestDerivPath.normalize('NFC') !== remDerivPath.normalize('NFC')) {
+      if (
+        manifestDerivPath &&
+        remDerivPath &&
+        manifestDerivPath.normalize('NFC') !== remDerivPath.normalize('NFC')
+      ) {
         errors.push({
           materialId: rawEntry.materialId,
           reason: 'Derivative path mismatch between publication manifest and remediation index.',
@@ -445,7 +415,8 @@ function main() {
       if (!chosenDerivRel) {
         errors.push({
           materialId: rawEntry.materialId,
-          reason: 'REDACTED_VERIFIED record lacks sanitizedAssetPath; refusing fallback to raw original PDF.',
+          reason:
+            'REDACTED_VERIFIED record lacks sanitizedAssetPath; refusing fallback to raw original PDF.',
         });
         continue;
       }
@@ -479,7 +450,8 @@ function main() {
       if (requiresDerivative && !manifestDerivSha) {
         errors.push({
           materialId: rawEntry.materialId,
-          reason: 'REDACTED_VERIFIED record MUST declare a valid 64-hex sanitizedSha256 in manifest; refusing fallback.',
+          reason:
+            'REDACTED_VERIFIED record MUST declare a valid 64-hex sanitizedSha256 in manifest; refusing fallback.',
         });
         continue;
       }
@@ -505,35 +477,40 @@ function main() {
         });
         continue;
       }
-      sourcePath = resolveSanitizedSource(cwd, chosenDerivRel);
+      const derivRes = resolveSanitizedMaterial(rootConfig, chosenDerivRel);
+      sourcePath = derivRes.resolvedPath;
       if (!sourcePath) {
         errors.push({
           materialId: rawEntry.materialId,
           reason: 'Derivative file missing, symlinked, or outside `.sanitized-materials/`.',
+          searchedLocations: derivRes.searchedLocations,
         });
         continue;
       }
     } else {
       const ext = String(rawEntry.extension ?? '').toLowerCase().replace(/^\./, '');
       if (ext !== 'pdf') {
-        refused.push({
+        errors.push({
           materialId: rawEntry.materialId,
-          publicationStatus: rawStatus,
-          piiStatus,
-          reason: `Non-PDF format (.${ext}) without sanitized PDF derivative; convert offline first.`,
+          reason: `APPROVED entry has non-PDF format (.${ext}) without sanitized PDF derivative; convert offline first.`,
         });
         continue;
       }
       if (!rawManifestSha) {
-        errors.push({ materialId: rawEntry.materialId, reason: 'Manifest entry missing valid 64-hex sha256.' });
+        errors.push({
+          materialId: rawEntry.materialId,
+          reason: 'Manifest entry missing valid 64-hex sha256.',
+        });
         continue;
       }
       expectedSha = rawManifestSha;
-      sourcePath = resolveReadOnlySource(cwd, rawEntry.relativePath);
+      const rawRes = resolveRawSourceMaterial(rootConfig, rawEntry.relativePath);
+      sourcePath = rawRes.resolvedPath;
       if (!sourcePath) {
         errors.push({
           materialId: rawEntry.materialId,
           reason: 'Raw source file missing, symlinked, or outside allowed read-only roots.',
+          searchedLocations: rawRes.searchedLocations,
         });
         continue;
       }
@@ -581,6 +558,17 @@ function main() {
       errors.push({
         materialId: rawEntry.materialId,
         reason: `Derived target key failed ASCII safety pattern: ${objectKey}`,
+      });
+      continue;
+    }
+    const declaredKey =
+      typeof rawEntry.r2ObjectKey === 'string' && rawEntry.r2ObjectKey.trim()
+        ? rawEntry.r2ObjectKey.trim()
+        : null;
+    if (declaredKey && declaredKey !== objectKey) {
+      errors.push({
+        materialId: rawEntry.materialId,
+        reason: `Derived objectKey (${objectKey}) diverges from manifest r2ObjectKey (${declaredKey}).`,
       });
       continue;
     }
@@ -648,7 +636,9 @@ function main() {
 
   if (opts.execute && errors.length === 0) {
     if (!fs.existsSync(outDirAbs)) {
-      console.error(`Error: output directory "${opts.outDir}" does not exist. Run \`npm run build\` first.`);
+      console.error(
+        `Error: output directory "${opts.outDir}" does not exist. Run \`npm run build\` first.`,
+      );
       process.exit(2);
     }
     for (const item of queue) {
@@ -657,7 +647,10 @@ function main() {
       const copiedSha = sha256File(item.destPath);
       if (copiedSha !== item.sha256) {
         fs.unlinkSync(item.destPath);
-        errors.push({ materialId: item.materialId, reason: 'Post-copy SHA-256 verification failed.' });
+        errors.push({
+          materialId: item.materialId,
+          reason: 'Post-copy SHA-256 verification failed.',
+        });
         continue;
       }
       staged.push({ materialId: item.materialId, publicPath: item.publicPath, bytes: item.bytes });
@@ -671,6 +664,8 @@ function main() {
     sanitized_derivative: 0,
     redacted_derivative: 0,
     docx_pdf_derivative: 0,
+    optimized_derivative: 0,
+    image_pdf_derivative: 0,
   };
   for (const q of queue) {
     totalStagedBytes += q.bytes;
@@ -700,6 +695,8 @@ function main() {
       sanitizedDerivatives: kindCounts.sanitized_derivative,
       redactedDerivatives: kindCounts.redacted_derivative,
       docxPdfDerivatives: kindCounts.docx_pdf_derivative,
+      optimizedDerivatives: kindCounts.optimized_derivative,
+      imagePdfDerivatives: kindCounts.image_pdf_derivative,
       redactedOrSanitizedTotal:
         kindCounts.sanitized_derivative + kindCounts.redacted_derivative,
       replaced: statusTotals.replaced,
@@ -744,6 +741,14 @@ function main() {
     mode,
     outDir: path.relative(cwd, outDirAbs).split(path.sep).join('/') || '.',
     wroteManifestPath,
+    discovery: {
+      isWorktree: rootConfig.isWorktree,
+      explicitSourceOverride: rootConfig.explicitSourceOverride,
+      explicitSanitizedOverride: rootConfig.explicitSanitizedOverride,
+      sourceRoots: rootConfig.sourceBaseDirs.map((d) => formatRootLabel(d, rootConfig)),
+      sanitizedRoots: rootConfig.sanitizedDirs.map((d) => formatRootLabel(d, rootConfig)),
+      remediationIndices: remediationIndexLabels,
+    },
     allowedPublicationStatuses: [...ALLOWED_PUBLICATION_STATUSES],
     allowedPiiStatuses: [...ALLOWED_PII_STATUSES],
     counts: {
@@ -766,12 +771,15 @@ function main() {
     console.log(
       `[stage-static-materials] mode=${mode} outDir=${opts.outDir} inspected=${report.counts.inspected} eligible=${queue.length} (${publicAssetManifest.counts.totalStagedMiB} MiB, max=${publicAssetManifest.counts.largestAssetMiB} MiB) refused=${refused.length} errors=${errors.length}`,
     );
+    console.log(
+      `  roots: worktree=${rootConfig.isWorktree} sourceRoots=[${report.discovery.sourceRoots.join(', ')}] sanitizedRoots=[${report.discovery.sanitizedRoots.join(', ')}]`,
+    );
     console.log('  refusedByStatus:', JSON.stringify(refusedByStatus));
-    if (queue.length === 0) {
+    if (queue.length === 0 && errors.length === 0) {
       console.log('  No materials are approved + PII-clean PDFs. Nothing to stage (default-deny).');
-    } else {
+    } else if (queue.length > 0) {
       console.log(
-        `  bySourceKind: raw_clean=${kindCounts.raw_clean} sanitized=${kindCounts.sanitized_derivative} redacted=${kindCounts.redacted_derivative} docx_pdf=${kindCounts.docx_pdf_derivative}`,
+        `  bySourceKind: raw_clean=${kindCounts.raw_clean} sanitized=${kindCounts.sanitized_derivative} redacted=${kindCounts.redacted_derivative} docx_pdf=${kindCounts.docx_pdf_derivative} optimized=${kindCounts.optimized_derivative} image_pdf=${kindCounts.image_pdf_derivative}`,
       );
       for (const q of publicAssetManifest.assets) {
         console.log(
@@ -783,10 +791,18 @@ function main() {
       console.log(`  WROTE manifest: ${wroteManifestPath}`);
     }
     if (removedStale.length > 0) {
-      console.log(`  ${opts.execute ? 'REMOVED' : 'WOULD_REMOVE'} stale files: ${removedStale.length}`);
+      console.log(
+        `  ${opts.execute ? 'REMOVED' : 'WOULD_REMOVE'} stale files: ${removedStale.length}`,
+      );
     }
     if (errors.length > 0) {
-      for (const e of errors) console.error(`  ERROR ${e.materialId}: ${e.reason}`);
+      for (const e of errors) {
+        const searched =
+          Array.isArray(e.searchedLocations) && e.searchedLocations.length > 0
+            ? ` (searched: ${e.searchedLocations.join(' | ')})`
+            : '';
+        console.error(`  ERROR ${e.materialId}: ${e.reason}${searched}`);
+      }
     }
   }
 

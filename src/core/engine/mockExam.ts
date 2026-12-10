@@ -1,15 +1,17 @@
-import type {
-  Chapter,
-  Difficulty,
-  ExamAccessMode,
-  ExamAttemptRecord,
-  ExamChapterBreakdown,
-  ExamQuestionScoreSnapshot,
-  ExamScoreSnapshot,
-  OriginalExam,
-  Question,
-  QuestionSourceType,
-  SubjectId,
+import {
+  SUBJECT_REGISTRY,
+  type Chapter,
+  type Difficulty,
+  type ExamAccessMode,
+  type ExamAttemptRecord,
+  type ExamChapterBreakdown,
+  type ExamQuestionScoreSnapshot,
+  type ExamScoreSnapshot,
+  type OriginalExam,
+  type Question,
+  type QuestionSourceType,
+  type QuestionType,
+  type SubjectId,
 } from '../types';
 import {
   computeRemainingSeconds,
@@ -35,6 +37,7 @@ export interface MockExamBannerCounts {
   conflicting: number;
   unverified: number;
   ungradedReviewOnly: number;
+  selfCheck?: number;
 }
 
 export interface BuiltMockExam {
@@ -45,18 +48,42 @@ export interface BuiltMockExam {
   durationMinutes: number;
   durationIsEstimated: boolean;
   includeProvisional: boolean;
+  isSimulatedConfig?: boolean;
+  simulatedDisclaimerVi?: string | null;
   questionOrder: string[];
+  mcqQuestionIds?: string[];
+  writtenQuestionIds?: string[];
   optionOrderByQuestion: Record<string, string[]>;
   verifiedIds: string[];
   provisionalIds: string[];
   ungradedReviewOnlyIds: string[];
+  selfCheckIds?: string[];
   missingQuestionIds: string[];
   requestedCount: number;
   actualCount: number;
   shortfallCount: number;
+  mcqShortfallCount?: number;
+  writtenShortfallCount?: number;
   bannerCounts: MockExamBannerCounts;
   bannerNoticeVi: string | null;
   seed: number | null;
+}
+
+export interface SimulatedMockExamConfig {
+  subjectId: SubjectId;
+  /** Number of objective questions (MCQ / true_false / short_answer). Defaults to subject profile (45 for IT3100). */
+  mcqCount?: number;
+  /** Number of written/code SELF_CHECK questions. Defaults to subject profile (2 for IT3100). */
+  writtenCount?: number;
+  /** Duration in minutes. Defaults to subject profile (70 for IT3100). */
+  durationMinutes?: number;
+  /** Defaults to `false`: strictly selects `VERIFIED` objective questions only. Never injects UNVERIFIED/CONFLICTING. */
+  includeProvisional?: boolean;
+  chapterIds?: readonly string[];
+  chapterQuotas?: Readonly<Record<string, number>>;
+  shuffleOptions?: boolean;
+  seed?: number;
+  title?: string;
 }
 
 export interface OriginalMockExamOptions {
@@ -77,6 +104,10 @@ export interface CustomMockExamConfig {
   includeProvisional?: boolean;
   difficulty?: Difficulty | readonly Difficulty[];
   sourceTypes?: readonly QuestionSourceType[];
+  /** Optional question types filter (defaults to objective auto-gradable types when omitted). */
+  questionTypes?: readonly QuestionType[];
+  /** Include `written_code` (`SELF_CHECK`) items in custom pool when `questionTypes` is not explicitly set. */
+  includeWritten?: boolean;
   /** Optional per-chapter target quotas (for blueprint exams). */
   chapterQuotas?: Readonly<Record<string, number>>;
   shuffleOptions?: boolean;
@@ -172,6 +203,7 @@ function summarizeBanner(questions: readonly Question[]): {
   verifiedIds: string[];
   provisionalIds: string[];
   ungradedReviewOnlyIds: string[];
+  selfCheckIds: string[];
   bannerCounts: MockExamBannerCounts;
   bannerNoticeVi: string | null;
 } {
@@ -179,8 +211,13 @@ function summarizeBanner(questions: readonly Question[]): {
   const provisionalIds: string[] = [];
   const conflictingIds: string[] = [];
   const unverifiedIds: string[] = [];
+  const selfCheckIds: string[] = [];
 
   for (const q of questions) {
+    if (q.questionType === 'written_code') {
+      selfCheckIds.push(q.id);
+      continue;
+    }
     switch (q.verificationStatus) {
       case 'VERIFIED':
         verifiedIds.push(q.id);
@@ -205,6 +242,7 @@ function summarizeBanner(questions: readonly Question[]): {
     conflicting: conflictingIds.length,
     unverified: unverifiedIds.length,
     ungradedReviewOnly: ungradedReviewOnlyIds.length,
+    ...(selfCheckIds.length > 0 ? { selfCheck: selfCheckIds.length } : {}),
   };
 
   const parts: string[] = [];
@@ -217,6 +255,9 @@ function summarizeBanner(questions: readonly Question[]): {
   if (unverifiedIds.length > 0) {
     parts.push(`${unverifiedIds.length} câu chưa đủ dữ kiện (chỉ tự đối chiếu)`);
   }
+  if (selfCheckIds.length > 0) {
+    parts.push(`${selfCheckIds.length} câu tự luận/viết mã (tự chấm theo barem)`);
+  }
 
   const bannerNoticeVi =
     parts.length > 0
@@ -227,6 +268,7 @@ function summarizeBanner(questions: readonly Question[]): {
     verifiedIds,
     provisionalIds,
     ungradedReviewOnlyIds,
+    selfCheckIds,
     bannerCounts,
     bannerNoticeVi,
   };
@@ -346,9 +388,20 @@ export function buildCustomMockExam(
     config.sourceTypes && config.sourceTypes.length > 0
       ? new Set(config.sourceTypes)
       : null;
+  const questionTypeFilter =
+    config.questionTypes && config.questionTypes.length > 0
+      ? new Set(config.questionTypes)
+      : null;
+  const allowWritten = Boolean(config.includeWritten) || Boolean(questionTypeFilter?.has('written_code'));
 
   const rawEligible = questions.filter((q) => {
     if (q.subjectId !== config.subjectId) return false;
+    if (q.questionType === 'written_code' && !allowWritten) {
+      return false;
+    }
+    if (questionTypeFilter && !questionTypeFilter.has(q.questionType)) {
+      return false;
+    }
     // STRICT RULE: never silently inject CONFLICTING or UNVERIFIED into custom mock pool.
     if (q.verificationStatus === 'CONFLICTING' || q.verificationStatus === 'UNVERIFIED') {
       return false;
@@ -480,6 +533,146 @@ export function buildCustomMockExam(
 }
 
 /**
+ * Builds a configurable simulated two-section mock exam (Section I: objective MCQ/short_answer
+ * + Section II: written/code SELF_CHECK), primarily for IT3100 (default 45 MCQ + 2 written, 70 min;
+ * configurable range 40–45 MCQ, 1–2 written, 60–70 min).
+ *
+ * STRICT SAFETY:
+ * - Refuses to fill shortfall slots with `UNVERIFIED` or `CONFLICTING` items.
+ * - Reports exact `shortfallCount`, `mcqShortfallCount`, and `writtenShortfallCount`.
+ * - Clearly marks `isSimulatedConfig: true` with transparent Vietnamese disclaimer.
+ */
+export function buildSimulatedMockExam(
+  questions: readonly Question[],
+  config: SimulatedMockExamConfig,
+): BuiltMockExam {
+  const subjectMeta = SUBJECT_REGISTRY[config.subjectId];
+  const profile = subjectMeta.mockExamProfile;
+  const includeProvisional = Boolean(config.includeProvisional);
+
+  const requestedMcq = Math.max(
+    0,
+    Math.floor(config.mcqCount ?? profile?.defaultMcqCount ?? 45),
+  );
+  const requestedWritten = Math.max(
+    0,
+    Math.floor(config.writtenCount ?? profile?.defaultWrittenCount ?? 2),
+  );
+  const durationMinutes = Math.max(
+    1,
+    Math.min(300, Math.round(config.durationMinutes ?? profile?.defaultDurationMinutes ?? 70)),
+  );
+  const chapterFilter =
+    config.chapterIds && config.chapterIds.length > 0 ? new Set(config.chapterIds) : null;
+
+  const baseSeed =
+    config.seed ??
+    hashStringToSeed(
+      `sim:${config.subjectId}:${requestedMcq}:${requestedWritten}:${durationMinutes}:${includeProvisional}`,
+    );
+
+  // Section I: objective auto-gradable pool (STRICTLY no UNVERIFIED or CONFLICTING)
+  const mcqBuilt = buildCustomMockExam(questions, {
+    subjectId: config.subjectId,
+    count: requestedMcq,
+    durationMinutes,
+    includeProvisional,
+    includeWritten: false,
+    ...(config.chapterIds ? { chapterIds: config.chapterIds } : {}),
+    ...(config.chapterQuotas ? { chapterQuotas: config.chapterQuotas } : {}),
+    shuffleOptions: config.shuffleOptions,
+    seed: baseSeed,
+  });
+
+  // Section II: written/code SELF_CHECK pool (STRICTLY no UNVERIFIED or CONFLICTING)
+  const writtenRaw = questions.filter((q) => {
+    if (q.subjectId !== config.subjectId) return false;
+    if (q.questionType !== 'written_code') return false;
+    if (q.verificationStatus === 'CONFLICTING' || q.verificationStatus === 'UNVERIFIED') {
+      return false;
+    }
+    if (q.verificationStatus === 'PROVISIONAL' && !includeProvisional) {
+      return false;
+    }
+    if (chapterFilter && !chapterFilter.has(q.chapterId)) return false;
+    return true;
+  });
+  const { canonical: eligibleWritten } = dedupeCanonicalQuestions(writtenRaw);
+  const verifiedWritten = seededShuffle(
+    eligibleWritten.filter((q) => q.verificationStatus === 'VERIFIED'),
+    (baseSeed ^ 0xc2b2ae35) >>> 0,
+  );
+  const provisionalWritten = includeProvisional
+    ? seededShuffle(
+        eligibleWritten.filter((q) => q.verificationStatus === 'PROVISIONAL'),
+        (baseSeed ^ 0x27d4eb2f) >>> 0,
+      )
+    : [];
+  const selectedWritten = [...verifiedWritten, ...provisionalWritten].slice(0, requestedWritten);
+
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  const selectedMcqQuestions: Question[] = [];
+  for (const qid of mcqBuilt.questionOrder) {
+    const q = byId.get(qid);
+    if (q) selectedMcqQuestions.push(q);
+  }
+  const combined = [...selectedMcqQuestions, ...selectedWritten];
+  const {
+    verifiedIds,
+    provisionalIds,
+    ungradedReviewOnlyIds,
+    selfCheckIds,
+    bannerCounts,
+    bannerNoticeVi,
+  } = summarizeBanner(combined);
+
+  const mcqShortfallCount = Math.max(0, requestedMcq - selectedMcqQuestions.length);
+  const writtenShortfallCount = Math.max(0, requestedWritten - selectedWritten.length);
+  const requestedCount = requestedMcq + requestedWritten;
+  const shortfallCount = mcqShortfallCount + writtenShortfallCount;
+
+  const defaultTitle =
+    selectedWritten.length > 0
+      ? `Đề thi thử mô phỏng ${subjectMeta.courseCode} (${selectedMcqQuestions.length} TN + ${selectedWritten.length} Tự luận · ${durationMinutes} phút)`
+      : `Đề thi thử mô phỏng ${subjectMeta.courseCode} (${selectedMcqQuestions.length} câu · ${durationMinutes} phút)`;
+
+  return {
+    mode: 'blueprint',
+    subjectId: config.subjectId,
+    examId: null,
+    title: config.title?.trim() || defaultTitle,
+    durationMinutes,
+    durationIsEstimated: false,
+    includeProvisional,
+    isSimulatedConfig: true,
+    simulatedDisclaimerVi:
+      profile?.disclaimerVi ??
+      'Cấu hình đề thi thử mô phỏng để tự luyện (không thay thế cấu trúc đề chính thức của giảng viên).',
+    questionOrder: combined.map((q) => q.id),
+    mcqQuestionIds: selectedMcqQuestions.map((q) => q.id),
+    writtenQuestionIds: selectedWritten.map((q) => q.id),
+    optionOrderByQuestion: buildOptionOrderMap(
+      combined,
+      Boolean(config.shuffleOptions),
+      baseSeed,
+    ),
+    verifiedIds,
+    provisionalIds,
+    ungradedReviewOnlyIds,
+    selfCheckIds,
+    missingQuestionIds: [],
+    requestedCount,
+    actualCount: combined.length,
+    shortfallCount,
+    mcqShortfallCount,
+    writtenShortfallCount,
+    bannerCounts,
+    bannerNoticeVi,
+    seed: baseSeed,
+  };
+}
+
+/**
  * Instantiates a Dexie-ready `ExamAttemptRecord` with wall-clock `deadlineAt`
  * (`endsAtMs`) so reloading the browser always recovers accurate remaining time.
  */
@@ -556,7 +749,7 @@ export function evaluateExamAttempt(
     if (q) orderedQuestions.push(q);
   }
 
-  const scorecard = computeScorecard(orderedQuestions, attempt.answers);
+  const scorecard = computeScorecard(orderedQuestions, attempt.answers, attempt.textAnswers);
   const endTimestamp = submittedAtMs ?? attempt.submittedAt ?? Date.now();
   const maxDurationSeconds = attempt.durationMinutes * 60;
   const rawElapsed = Math.max(0, Math.floor((endTimestamp - attempt.startedAt) / 1000));
@@ -594,7 +787,9 @@ export function evaluateExamAttempt(
 
     perQuestion[q.id] = {
       questionId: q.id,
+      ...(q.questionType !== 'single_choice' ? { questionType: q.questionType } : {}),
       selectedOptionIds: res.selectedOptionIds,
+      ...(res.textAnswer !== undefined ? { textAnswer: res.textAnswer } : {}),
       verificationStatus: q.verificationStatus,
       verdict: res.verdict,
       countedInOfficialScore: res.countsTowardOfficialScore,
@@ -616,7 +811,9 @@ export function evaluateExamAttempt(
       bucket.blank += 1;
     }
 
-    if (q.verificationStatus === 'VERIFIED') {
+    if (res.gradingMode === 'SELF_CHECK') {
+      bucket.ungradedTotal += 1;
+    } else if (q.verificationStatus === 'VERIFIED') {
       bucket.verifiedTotal += 1;
       if (res.outcome === 'CORRECT') {
         bucket.verifiedCorrect += 1;
@@ -679,6 +876,10 @@ export function evaluateExamAttempt(
     provisionalAccuracyPercent: scorecard.provisionalPercent,
     conflictingCount: scorecard.conflictingCount,
     unverifiedCount: scorecard.unverifiedCount,
+    ...(scorecard.selfCheckCount > 0 ? { selfCheckCount: scorecard.selfCheckCount } : {}),
+    ...(scorecard.writtenAnsweredCount > 0
+      ? { writtenAnsweredCount: scorecard.writtenAnsweredCount }
+      : {}),
     elapsedSeconds,
     byChapter,
     perQuestion,
@@ -726,6 +927,11 @@ function verdictToOutcome(verdict: ExamQuestionScoreSnapshot['verdict']): GradeO
       return 'UNGRADED_CONFLICTING';
     case 'ungraded_unverified':
       return 'UNGRADED_UNVERIFIED';
+    case 'self_check_pending':
+    case 'self_checked_correct':
+    case 'self_checked_partial':
+    case 'self_checked_incorrect':
+      return 'SELF_CHECK';
     default:
       return 'UNANSWERED';
   }
@@ -770,7 +976,7 @@ export function buildReportFromSnapshot(
     const q = questionById.get(qid);
     if (q) orderedQuestions.push(q);
   }
-  const liveScorecard = computeScorecard(orderedQuestions, attempt.answers);
+  const liveScorecard = computeScorecard(orderedQuestions, attempt.answers, attempt.textAnswers);
   const liveById = new Map(liveScorecard.results.map((r) => [r.questionId, r]));
 
   const results: QuestionGradeResult[] = [];
@@ -815,11 +1021,19 @@ export function buildReportFromSnapshot(
       results.push({
         questionId: q.id,
         questionType: q.questionType,
+        gradingMode:
+          q.questionType === 'written_code'
+            ? 'SELF_CHECK'
+            : saved.verificationStatus === 'VERIFIED' || saved.verificationStatus === 'PROVISIONAL'
+              ? 'AUTO_OBJECTIVE'
+              : 'UNGRADED',
         verificationStatus: saved.verificationStatus,
         selectedOptionIds,
+        ...(saved.textAnswer !== undefined ? { textAnswer: saved.textAnswer } : {}),
         invalidOptionIds: [],
         correctOptionIds: q.correctOptionIds.slice(),
-        isAnswered: selectedOptionIds.length > 0,
+        isAnswered:
+          selectedOptionIds.length > 0 || (saved.textAnswer?.trim().length ?? 0) > 0,
         outcome,
         verdict: outcomeToVerdict(outcome),
         countsTowardOfficialScore: saved.countedInOfficialScore,
@@ -863,6 +1077,8 @@ export function buildReportFromSnapshot(
     conflictingCount: snap.conflictingCount,
     unverifiedCount: snap.unverifiedCount,
     ungradedTotal: snap.conflictingCount + snap.unverifiedCount,
+    selfCheckCount: snap.selfCheckCount ?? 0,
+    writtenAnsweredCount: snap.writtenAnsweredCount ?? 0,
     simulatedScaleOfficial: {
       score:
         snap.verifiedTotal > 0 ? roundTwo((snap.verifiedCorrect / snap.verifiedTotal) * 10) : null,

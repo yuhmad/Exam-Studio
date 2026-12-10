@@ -33,6 +33,10 @@
   background-color: var(--subject-it3120-dot);
 }
 
+.ov-dot--it3100 {
+  background-color: var(--subject-it3100-dot);
+}
+
 .ov-course-code {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
@@ -344,10 +348,10 @@
   color: var(--warning-fg);
 }
 
-/* 3 equal-height aligned subject cards */
+/* Balanced 2x2 equal-height aligned subject cards (4 subjects on desktop) */
 .ov-subject-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-5);
   align-items: stretch;
   width: 100%;
@@ -396,6 +400,12 @@
   --ov-card-border-hover: var(--subject-it3120-border);
 }
 
+.ov-subject-card--it3100 {
+  --ov-card-accent: var(--subject-it3100-accent);
+  --ov-card-accent-hover: #71351a;
+  --ov-card-border-hover: var(--subject-it3100-border);
+}
+
 [data-theme='dark'] .ov-subject-card--it3190 {
   --ov-card-accent-hover: #3b61a4;
 }
@@ -406,6 +416,10 @@
 
 [data-theme='dark'] .ov-subject-card--it3120 {
   --ov-card-accent-hover: #7c4b82;
+}
+
+[data-theme='dark'] .ov-subject-card--it3100 {
+  --ov-card-accent-hover: #ba6138;
 }
 
 .ov-subject-card__body {
@@ -420,6 +434,56 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.ov-subject-card__icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.ov-subject-card__icon-wrap--it3190 {
+  background-color: var(--subject-it3190-tint);
+  border-color: var(--subject-it3190-border);
+  color: var(--subject-it3190-text);
+}
+
+.ov-subject-card__icon-wrap--it3180 {
+  background-color: var(--subject-it3180-tint);
+  border-color: var(--subject-it3180-border);
+  color: var(--subject-it3180-text);
+}
+
+.ov-subject-card__icon-wrap--it3120 {
+  background-color: var(--subject-it3120-tint);
+  border-color: var(--subject-it3120-border);
+  color: var(--subject-it3120-text);
+}
+
+.ov-subject-card__icon-wrap--it3100 {
+  background-color: var(--subject-it3100-tint);
+  border-color: var(--subject-it3100-border);
+  color: var(--subject-it3100-text);
+}
+
+.ov-subject-card__icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.ov-subject-card__short {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
 .ov-subject-card__title {
@@ -850,9 +914,14 @@
   color: var(--text-primary);
 }
 
-/* Keep compact table labels legible without forcing broken vertical letters */
+/* Keep compact table labels legible without forcing broken vertical letters (UX-014: 0px desktop overflow) */
 .ov-stats-page .table-scroll th {
   white-space: nowrap;
+  padding: 0.5rem 0.6rem;
+}
+
+.ov-stats-page .table-scroll td {
+  padding: 0.5rem 0.6rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -861,7 +930,6 @@
 
 @media (max-width: 900px) {
   .ov-subject-grid {
-    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
   }
 
@@ -876,6 +944,9 @@
 }
 
 @media (max-width: 720px) {
+  .ov-subject-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .ov-resume-bar {
     flex-direction: column;
     align-items: stretch;

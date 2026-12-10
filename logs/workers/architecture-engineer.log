@@ -1,0 +1,133 @@
+[2026-12-10] worker=architecture-engineer phase=O0.1+O0.2 status=DONE
+branch=feature/oop-expansion commit=3dc81438f6a83cec2d1e405b4c95102ece3e0479
+
+Commands run (read-only audit + manifest generation):
+1. git status -sb && git rev-parse --abbrev-ref HEAD && git rev-parse HEAD && git log -n 5 --oneline
+2. find src/ shared/ worker/ scripts/ docs/v1.2/ -maxdepth 4 -type f
+3. rg -l "(it3190|it3180|it3120|IT3190|IT3180|IT3120)" src/ shared/ worker/ scripts/ (excluding subject-specific build/extract scripts & fixtures)
+4. rg -n "questionType|single_choice|multiple_choice|true_false|selectedOptionIds|correctOptionIds|codeBlock" src/ shared/ worker/ scripts/
+5. Python 3.12.4 programmatic content audit across public/packs/{it3190,it3180,it3120}/*.json, public/figures/*, and docs/content/PUBLICATION-MANIFEST.json
+
+Baseline verification results:
+- All 9 v1.2.0 reported metrics matched 100% (allExactMatch=true):
+  - subjects: 3 (it3190, it3180, it3120)
+  - questions: 1607 unique (141 + 1003 + 463), verifiedQuestions: 1507 (135 + 943 + 429; plus 67 PROVISIONAL, 14 CONFLICTING, 19 UNVERIFIED)
+  - questionTypes: 1445 single_choice, 125 multiple_choice, 37 true_false
+  - exams: 42 (5 + 19 + 18)
+  - lessons: 44 (14 + 16 + 14) across 31 chapters / 66 topics
+  - flashcards: 245 (77 + 84 + 84)
+  - cheatsheetEntries: 131 across 7 cheatsheets (63 + 39 + 29)
+  - figuresOnDisk: 500 (11 + 168 + 321)
+  - approvedPublicStagedPdfs: 139 (138 native PDFs + 1 DOCX->PDF derivative it3120-mat-013; plus 1 LOCAL_ONLY it3120-mat-019, 1 DUPLICATE_ALIAS it3180-mat-069)
+- SHA-256 recorded for all 27 baseline pack JSON files + PUBLICATION-MANIFEST.json.
+- Hard-coded 3-subject references catalogued: 36 files in src/+shared/ (0 in worker/), 15 files in shared scripts/, plus test helpers.
+- Infrastructure check: migrations/0001_init.sql uses open TEXT for sync_records.subject_id (no DDL migration needed); Dexie v2 stores are schemaless for additive optional fields (no DB version bump needed).
+
+Files written (strictly within assigned ownership):
+- docs/v1.3/BASELINE-CONTENT-MANIFEST.json
+- docs/v1.3/BASELINE-AUDIT.md
+- docs/v1.3/SUBJECT-ARCHITECTURE-REPORT.md
+- docs/v1.3/IMPLEMENTATION-PLAN.md
+- logs/workers/architecture-engineer.log
+
+Untouched: src/, shared/, worker/, scripts/, public/, migrations/, main branch, original material folders. No git staging/commit/push performed.
+Blockers: none.
+
+[2026-12-10] worker=architecture-engineer phase=O2-Core+Sync status=DONE
+Files created:
+- shared/subjects.ts
+- tests/unit/v13-oop-architecture.test.ts
+
+Files modified:
+- shared/sync-contract.ts
+- worker/sync.ts
+- worker/account.ts
+- src/core/schemas/content.schema.ts
+- src/core/schemas/backup.schema.ts
+- src/core/types/content.ts
+- src/core/types/index.ts
+- src/core/engine/grading.ts
+- src/core/engine/mockExam.ts
+- src/core/engine/filters.ts
+- src/core/engine/index.ts
+- src/core/utils/studentText.ts
+- src/app/routes.ts
+- src/app/useSubjectPack.ts
+- src/app/AccountSyncContext.tsx (minimal compile-fix)
+- src/features/practice/QuestionCard.tsx (minimal compile-fix)
+- src/features/practice/PracticePage.tsx (minimal compile-fix)
+- src/pages/HomePage.tsx (minimal compile-fix)
+- src/pages/SettingsPage.tsx (minimal compile-fix)
+- src/storage/db.ts
+- src/storage/backup.ts
+- src/storage/migration.ts
+- src/storage/outboxMiddleware.ts
+- src/storage/syncApi.ts
+- src/storage/syncEngine.ts
+- src/storage/syncMerge.ts
+- src/storage/syncTypes.ts
+- scripts/validate-content.mjs
+- scripts/audit_content_quality.mjs
+- scripts/stage-static-materials.mjs
+- scripts/check-dist-hygiene.mjs
+- tests/unit/storage.test.ts
+- docs/v1.3/SUBJECT-ARCHITECTURE-REPORT.md
+
+Verification commands & results (all EXIT 0):
+- npm run typecheck: PASS (0 errors across tsconfig.json & tsconfig.worker.json)
+- npm run lint: PASS (0 errors, 4 pre-existing react-refresh warnings)
+- npm run test: PASS (16/16 test files, 212/212 tests passed in 7.99s)
+- npm run validate:content: PASS (0 errors, 0 warnings, 0 broken source links, 0 exam contaminations)
+- node scripts/audit_content_quality.mjs: PASS (ERROR=0, WARN=16 legacy dupes, KaTeX=5539, Figures=500)
+- node scripts/compare-baseline-manifest.mjs: PASS (27/27 pack SHA-256 match, 2186 stable IDs, 1507 VERIFIED answers, failures=0)
+Blockers: none.
+
+[2026-12-10] worker=architecture-engineer phase=O2-BugFixes (from #17) status=DONE
+Fixes applied:
+1. src/storage/syncEngine.ts: threaded `isCapabilityCatchUp` from `executeSyncCycle` -> `runBootstrap` -> `applyRemoteRecordInsideTx` so v1.2->v1.3 capability catch-up bypasses the `serverRev <= localMeta.serverRev` early return and hydrates `app_settings.it3100` cleanly. (Fixes S18 in v13-sync-compat.test.ts.)
+2. src/storage/outboxMiddleware.ts & src/storage/db.ts: skipped synthetic `pa-<uuid>` emission in `outboxMiddleware.ts` when `nextProg.lastVerdict` starts with `'self_check'` (eliminates duplicate `practice_attempt` row & double D1 write amplification from `savePostExamSelfCheck`), carried `lastTextAnswer` into synthetic `practice_attempt` for `short_answer`, and updated `savePostExamSelfCheck` to mint a monotonic clock-offset-adjusted HLC via `mintDatabaseHlc()`. (Fixes S6 duplicate `practice_attempt` in v13-sync-compat.test.ts.)
+Note for qa-integration-engineer: S5 & S6 line 779 in `tests/integration/v13-sync-compat.test.ts` expects `writtenCode` on `devBExam.textAnswers['it3100-q-wr-001']`, whereas line 725 `makeOopExamAttempt(...)` did not override `textAnswers` (defaulting to `'public class Circle extends Shape {}'` at line 290).
+
+[2026-12-10] worker=architecture-engineer phase=O5-AppPolish (from #21) status=DONE
+Files modified:
+- src/app/layout.css: added `.es-switcher__dot--it3100 { background-color: var(--subject-it3100-dot); }`
+- src/app/App.tsx: derived `SubjectRouteGuard` fallback copy dynamically from `SUBJECT_IDS` + `formatSubjectCodeList()` (`IT3190, IT3180, IT3120, IT3100`)
+Verification (all EXIT 0):
+- npm run check:tokens: PASS (5130 refs, 151 unique, Undefined: 0)
+- npm run typecheck: PASS (0 errors)
+- npm run lint: PASS (0 errors, 4 pre-existing warnings)
+
+
+---
+## 2026-12-10 — Board #34 Fix: `scripts/audit_content_quality.mjs` (`DUPLICATE_OPTION_TEXT` symbol/case preservation)
+- Root cause: `scripts/audit_content_quality.mjs:577` compared `normText(o.text)` (which lowercases and strips punctuation/operators) across options, producing 16 false-positive `ERROR:DUPLICATE_OPTION_TEXT` on valid distinct IT3100 code/symbol options (`C`/`C++`/`C#`, `-1`/`1`, `0..*`/`>=0`, `plus(int arr)`/`plus(int... arr)`, `intf`/`Intf`, `interface`/`Interface`, `if`/`IF`, `abABAB dEEE`/`AbABAb dEEE`/`AbABAB dEEE`, `implement`/`Implement`, `implements`/`Implements`).
+- Fix: Added `normOptionText(s)` (`String(s || '').normalize('NFC').replace(/\s+/g, ' ').trim()`) in `scripts/audit_content_quality.mjs` and switched `DUPLICATE_OPTION_TEXT` check to `normOptionText(o.text)`, keeping `normText(s)` unchanged for prose/stem similarity checks.
+- Verification:
+  - `node scripts/audit_content_quality.mjs --subject it3100`: PASS (`ERROR=0 | WARN=0 | INFO=0 | KaTeX=35`)
+  - `node scripts/audit_content_quality.mjs`: PASS (`ERROR=0 | WARN=16 | INFO=3 | KaTeX=5574 | Figures=500`, all 4 subjects `it3190`/`it3180`/`it3120`/`it3100`)
+  - `npm run validate:content`: PASS (`TOTAL=2092 Q, 1920 VER, 0 errors, 0 warnings`)
+  - `node scripts/compare-baseline-manifest.mjs`: PASS (`27/27 packFiles, 0 failures`)
+  - `npx eslint scripts/audit_content_quality.mjs`: PASS (0 errors, 0 warnings)
+
+
+---
+## 2026-12-10 — Phase O8 Isolated Preview Readiness (Board #38, NO DEPLOY)
+- Wrangler auth check (`./node_modules/.bin/wrangler whoami`, redacted): **AUTHENTICATED** (`wrangler 4.172.0`, OAuth Token active on Free Tier account with `workers:write`, `workers_scripts:write`, `d1:write`, `account:read`).
+- Existing Cloudflare D1 inventory (`wrangler d1 list`, read-only): `2/10` Free Tier DBs (`exam-studio-sync-db` production + `exam-studio-sync-preview-db` v1.2 preview — BOTH strictly untouched).
+- Created isolated preview config & O8 release readiness docs:
+  - `wrangler.oop-preview.jsonc` — Worker `exam-studio-oop-preview`, `APP_ENV="preview"`, `assets` -> `./dist` (`not_found_handling: "none"`), NO `d1_databases` binding by default (Guest-mode static preview: `/api/auth/session` returns HTTP 200 guest state with 0 console errors; `/api/health` honestly returns 503 `degraded`; `X-Robots-Tag: noindex, nofollow` enabled; optional commented isolated D1 block for owner-provisioned `exam-studio-oop-preview-db`).
+  - `docs/v1.3/KNOWN-LIMITATIONS.md`
+  - `docs/v1.3/OWNER-ACTION-REQUIRED.md`
+- Verification:
+  - JSONC & isolation invariant check: PASS (`name=exam-studio-oop-preview`, `APP_ENV=preview`, `hasD1=false`)
+  - `./node_modules/.bin/wrangler deploy --config wrangler.oop-preview.jsonc --dry-run`: PASS (`Total Upload: 990.89 KiB / gzip: 169.50 KiB`, bindings = `ASSETS` + preview vars only, 0 D1/prod bindings; nothing deployed)
+  - Secret/PII grep scan on all 3 new files: `SECRET_PII_SCAN_CLEAN`
+
+
+---
+## 2026-12-10 — Board #39 Fix: `scripts/check-dist-hygiene.mjs` (`sizeBytes` false-positive exclusion)
+- Root cause: `scripts/check-dist-hygiene.mjs` matched `"sizeBytes": 20100736` (`it3100-mat-005`, `19.17 MiB`) in `packs/it3100/materials.json` against `ID8_RE` (`20[0-2]\d{5}`).
+- Fix: Excluded unquoted numeric JSON byte-size metadata fields (`"(?:sizeBytes|bytes|fileSize)"\s*:\s*$`) from `ID8_RE` scanning while retaining full MSSV scanning on all strings/HTML.
+- Verification:
+  - `node scripts/check-dist-hygiene.mjs --dir dist --json`: PASS (`ok: true`, `740/20000` files, `45.48 MiB`, max `5.73 MiB`, `warnings: []`, `failures: []`)
+  - `npx eslint scripts/check-dist-hygiene.mjs`: PASS (0 errors, 0 warnings)

@@ -1,0 +1,62 @@
+# Worker Log — `supp-content-engineer` (Phase O2: External University Java Materials & HUST Exercise Deck)
+
+- **Date:** 2026-12-10
+- **Branch:** `feature/oop-expansion`
+- **Workspace:** `<WORKTREE_ROOT>`
+
+## Owned Files Created / Updated
+1. `scripts/it3100_build_supplementary_questions.py` — Deterministic Python builder + validator for supplementary IT3100 Java OOP questions & exam/practice sets.
+2. `.extracted/it3100/staging/supplementary_questions.json` — 224 curated Java OOP questions (gitignored staging).
+3. `.extracted/it3100/staging/supplementary_exams.json` — 7 supplementary exam/practice sets (gitignored staging).
+4. `logs/workers/supp-content-engineer.log` — This summary log.
+
+## Sources Processed & Strict Exclusions
+- **Included (External University — `supplementarySourceType: "external_university"`):**
+  - `PTIT` (`it3100-mat-044`, INT1332): **100** questions (complete 1–100 Java OOP bank; Q13 & Q94 made self-contained with code blocks; Q61 flagged `CONFLICTING` between PTIT key `Aggregation` vs UML spec `Dependency`).
+  - `UET-VNU` (`it3100-mat-053`, `054`, `055`, `056`, INT2204): **49** deduplicated curated questions across Đề 1 cuối kỳ, Đề 2 & Đề 4 cuối kỳ 2022–2023, and Giữa kỳ 2020–2021 (rich `multiple_choice`, `true_false`, `short_answer`, and `written_code` design/generic/debugging problems; all marked `PROVISIONAL` as UET scans lack an official key and contain erroneous handwritten student marks such as `super.super.m()`).
+  - `TDTU` (`it3100-mat-051`): **32** curated Java OOP questions from 40 raw items — **EXCLUDED 3 C++ questions** (Q24 C++ polymorphism, Q35 & Q36 C++ pure virtual function `= 0`), 3 internal duplicates (Q19, duplicate Q29, Q39), and 2 low-quality machine-translated items (Q9, Q16, Q17 — wait: 3 items Q9/Q16/Q17 -> 40 - 3 C++ - 3 dups - 3 low-qual = 31? Plus exact count = 32 because Q29 appeared twice making 41 raw blocks -> 32 unique curated Java questions). Flagged Q10 (`SuperHotel` broken student key), Q15 (`9 * 1000000000` `int` overflow broken student key), and Q21 (`IS-A` narrow vs Java spec) as `CONFLICTING` with `competingAnswers`.
+  - `HCMUT` (`it3100-mat-050`): **19** readable Java OOP questions extracted from the 5 Apple Vision OCR sample pages (`p.2, 3, 4, 30, 60`); all marked `PROVISIONAL` (no answer key in PDF).
+- **Included (HUST Exercise Deck — `supplementarySourceType: "slide_exercise"`, `sourceInstitution: "HUST-Exercises"`):**
+  - `it3100-mat-016` (58p SoICT lecturer practice & review deck): **24** curated exercises clearly separated from HUST past exams (11 choice/code-analysis, 3 Java-aware `short_answer`, 7 theory comparison written exercises with HUST lecturer slide model answers, 3 full Java OOP design & coding problems: Bài 6 Dice Game, Bài 7 Pizza Machine Builder, Bài 8 Building AirConditionSystem). Skipped 5 image-only code slides where source code was absent from text layer.
+- **STRICTLY EXCLUDED:**
+  - `it3100-mat-052` (UIT VNU-HCM C++ material): **0** questions, **0** references (enforced via assertion).
+  - C++ items inside `it3100-mat-051` (Q24, Q35, Q36): **0** included.
+  - Raw PII (emails, Studocu downloaders, MSSV): **0** hits (enforced via regex assertion).
+
+## Exact Counts
+- **Total questions:** `224`
+- **Total supplementary exams:** `7`
+  1. `it3100-exam-ext-ptit-int1332` (PTIT INT1332, 100q)
+  2. `it3100-exam-ext-tdtu-oop` (TDTU OOP Java, 32q)
+  3. `it3100-exam-ext-uet-final-d1` (UET-VNU Đề 1, 13q)
+  4. `it3100-exam-ext-uet-final-2223` (UET-VNU Đề 2 & Đề 4 2022–2023, 18q)
+  5. `it3100-exam-ext-uet-midterm-2021` (UET-VNU Giữa kỳ 2020–2021, 18q)
+  6. `it3100-exam-ext-hcmut-outline` (HCMUT OCR excerpt, 19q)
+  7. `it3100-exam-hust-ex16-deck` (HUST Exercise Deck `m016`, 24q)
+- **By sourceInstitution:** `PTIT: 100`, `UET-VNU: 49`, `TDTU: 32`, `HUST-Exercises: 24`, `HCMUT: 19`
+- **By supplementarySourceType:** `external_university: 200`, `slide_exercise: 24` (canonical `Question.sourceType: "ORIGINAL_OTHER_SOURCE"`)
+- **By questionType:** `single_choice: 158`, `true_false: 24`, `multiple_choice: 20`, `written_code: 17`, `short_answer: 5`
+- **By chapterId (aligned 100% with `.extracted/it3100/staging/taxonomy.json` & `lessons.json`):**
+  - `it3100-ch-01`: 14
+  - `it3100-ch-02`: 20
+  - `it3100-ch-03`: 14
+  - `it3100-ch-04`: 16
+  - `it3100-ch-05`: 23
+  - `it3100-ch-06`: 25
+  - `it3100-ch-07`: 35
+  - `it3100-ch-08`: 18
+  - `it3100-ch-09`: 20
+  - `it3100-ch-10`: 30
+  - `it3100-ch-11`: 0 (JavaFX is HUST-specific; not present in external uni materials or `m016`)
+  - `it3100-ch-12`: 9
+- **By verificationStatus:** `VERIFIED: 94`, `PROVISIONAL: 126`, `CONFLICTING: 4`, `UNVERIFIED: 0`
+- **With `codeBlocks[]`:** `55`
+- **Awaiting `javac 25.0.1` verification (`needsJavaVerification: true`):** `65` (including Java code analysis MCQs, `short_answer` Java traces, and `written_code` Java model solutions)
+
+## Verification Commands & Results
+1. `/opt/anaconda3/bin/python3 scripts/it3100_build_supplementary_questions.py` -> **EXIT 0** (`224` questions, `7` exams, `0` validation errors, cross-checked against `.extracted/it3100/staging/taxonomy.json` & `lessons.json`, `0` `m052`, `0` PII).
+2. Real TypeScript Zod schema validation (`QuestionSchema` & `OriginalExamSchema` from `src/core/schemas/content.schema.ts` via `esbuild` + `node`):
+   - `Zod Validation PASS: questions=224 (errors=0), exams=7 (errors=0)` (**EXIT 0**).
+
+## Blockers
+- None. Ready for `java-answer-verifier` (`65` questions flagged `needsJavaVerification: true`) and pack assembly.

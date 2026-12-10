@@ -1,18 +1,41 @@
 import { z } from 'zod';
+import {
+  LEGACY_V12_SUBJECT_IDS,
+  QUESTION_TYPES,
+  SUBJECT_IDS,
+  isLegacyV12SubjectId,
+  isSubjectId,
+  type QuestionType,
+  type SubjectId,
+} from './subjects';
+
+export {
+  LEGACY_V12_SUBJECT_IDS,
+  QUESTION_TYPES,
+  SUBJECT_IDS,
+  isLegacyV12SubjectId,
+  isSubjectId,
+};
+export type { QuestionType, SubjectId };
 
 /**
- * Exam Studio v1.2.0 — Cloud Sync Shared Contract (Single Source of Truth)
+ * Exam Studio v1.3.0 — Cloud Sync Shared Contract (Single Source of Truth)
  *
- * Pure ESM module depending ONLY on `zod` (v4). Must NEVER import browser, DOM,
- * React, Dexie, or Node-only APIs so both `worker/` (Cloudflare Workers) and
- * `src/` (Vite SPA) can bundle it identically via `@shared/sync-contract`.
+ * Pure ESM module depending ONLY on `zod` (v4) and `./subjects`. Must NEVER import
+ * browser, DOM, React, Dexie, or Node-only APIs so both `worker/` (Cloudflare Workers)
+ * and `src/` (Vite SPA) can bundle it identically via `@shared/sync-contract`.
  */
 
 export const SYNC_PROTOCOL_VERSION = 1 as const;
-export const CLOUD_SYNC_APP_VERSION = '1.2.0' as const;
+export const CLOUD_SYNC_APP_VERSION = '1.3.0' as const;
 
 export const SYNC_CUSTOM_HEADER = 'X-Exam-Studio-Sync' as const;
 export const SYNC_CUSTOM_HEADER_VALUE = '1' as const;
+export const SYNC_CAPABILITIES_HEADER = 'X-Exam-Studio-Sync-Caps' as const;
+export const SYNC_CAPABILITIES_V13_VALUE =
+  'subjects=it3190,it3180,it3120,it3100;answers=v2' as const;
+export const CURRENT_SYNC_CAPABILITY_LEVEL = 2 as const;
+export const MAX_TEXT_ANSWER_CHARS = 16_000 as const;
 
 export const TOMBSTONE_RETENTION_DAYS = 180 as const;
 export const DEFAULT_SESSION_TTL_DAYS = 14 as const;
@@ -123,12 +146,12 @@ export const ENTITY_TYPE_TO_DEXIE_TABLE: Readonly<Record<SyncEntityType, string>
 };
 
 /**
- * Strict 3-subject scope matching `src/core/schemas/content.schema.ts`.
+ * Configuration-driven subject scope matching `shared/subjects.ts` and
+ * `src/core/schemas/content.schema.ts`.
  */
-export const SUBJECT_IDS = ['it3190', 'it3180', 'it3120'] as const;
-export type SubjectId = (typeof SUBJECT_IDS)[number];
 export const SubjectIdSchema = z.enum(SUBJECT_IDS);
 export const NullableSubjectIdSchema = SubjectIdSchema.nullable();
+export const QuestionTypeSchema = z.enum(QUESTION_TYPES);
 
 export const APP_ENVS = ['production', 'preview', 'development'] as const;
 export type AppEnv = (typeof APP_ENVS)[number];
@@ -221,6 +244,9 @@ export const VerificationStatusSchema = z.enum([
   'UNVERIFIED',
 ]);
 
+export const SelfCheckOutcomeSchema = z.enum(['correct', 'partial', 'incorrect']);
+export type SelfCheckOutcome = z.infer<typeof SelfCheckOutcomeSchema>;
+
 export const QuestionCheckVerdictSchema = z.enum([
   'correct',
   'incorrect',
@@ -229,6 +255,10 @@ export const QuestionCheckVerdictSchema = z.enum([
   'ungraded_conflicting',
   'ungraded_unverified',
   'invalid_input',
+  'self_check_pending',
+  'self_checked_correct',
+  'self_checked_partial',
+  'self_checked_incorrect',
 ]);
 
 export const CausalClockMapSchema = z
@@ -464,23 +494,30 @@ export const ApiErrorCodeSchema = z.enum(API_ERROR_CODES);
 // cleanly with additive optional sync metadata and zero browser dependencies)
 // ---------------------------------------------------------------------------
 
-export const SubjectDateRecordSchema = z.object({
-  it3190: IsoDateSchema.nullable(),
-  it3180: IsoDateSchema.nullable(),
-  it3120: IsoDateSchema.nullable(),
-});
+export const SubjectDateRecordSchema = z
+  .object({
+    it3190: IsoDateSchema.nullable(),
+    it3180: IsoDateSchema.nullable(),
+    it3120: IsoDateSchema.nullable(),
+    it3100: IsoDateSchema.nullable().optional(),
+  })
+  .strict();
 
-export const SubjectMinutesRecordSchema = z.object({
-  it3190: z.number().int().min(10).max(720),
-  it3180: z.number().int().min(10).max(720),
-  it3120: z.number().int().min(10).max(720),
-});
+export const SubjectMinutesRecordSchema = z
+  .object({
+    it3190: z.number().int().min(10).max(720),
+    it3180: z.number().int().min(10).max(720),
+    it3120: z.number().int().min(10).max(720),
+    it3100: z.number().int().min(10).max(720).optional(),
+  })
+  .strict();
 
 const SubjectFieldClockMapSchema = z
   .object({
     it3190: HlcTimestampSchema.optional(),
     it3180: HlcTimestampSchema.optional(),
     it3120: HlcTimestampSchema.optional(),
+    it3100: HlcTimestampSchema.optional(),
   })
   .strict();
 
@@ -518,6 +555,8 @@ export const SyncedQuestionProgressPayloadSchema = z.object({
   correctCount: NonNegIntSchema,
   wrongCount: NonNegIntSchema,
   lastSelectedOptionIds: z.array(StableIdSchema).max(32),
+  lastTextAnswer: z.string().max(MAX_TEXT_ANSWER_CHARS).optional(),
+  lastSelfCheckOutcome: SelfCheckOutcomeSchema.optional(),
   lastVerdict: QuestionCheckVerdictSchema.optional(),
   lastVerificationStatus: VerificationStatusSchema.optional(),
   answerContractVersion: z.number().int().min(1),
@@ -552,6 +591,9 @@ export const SyncedPracticeAttemptPayloadSchema = z.object({
   examAttemptId: EntityKeySchema.optional(),
   originalExamId: StableIdSchema.optional(),
   selectedOptionIds: z.array(StableIdSchema).max(32),
+  textAnswer: z.string().max(MAX_TEXT_ANSWER_CHARS).optional(),
+  selfCheckOutcome: SelfCheckOutcomeSchema.optional(),
+  selfCheckRubricIds: z.array(StableIdSchema).max(32).optional(),
   verdict: QuestionCheckVerdictSchema,
   verificationStatus: VerificationStatusSchema,
   countsAsOfficialCorrect: z.boolean(),
@@ -565,12 +607,14 @@ export const SyncedPracticeAttemptPayloadSchema = z.object({
 const ArchivedLegacyAnswerSchema = z.object({
   previousContractVersion: z.number().int().min(1),
   selectedOptionIds: z.array(z.string().max(120)).max(32),
+  textAnswer: z.string().max(MAX_TEXT_ANSWER_CHARS).optional(),
   lastVerdict: QuestionCheckVerdictSchema.optional(),
   archivedAt: EpochMsSchema,
 });
 
 const PreviousCheckSnapshotSchema = z.object({
   selectedOptionIds: z.array(StableIdSchema).max(32),
+  textAnswer: z.string().max(MAX_TEXT_ANSWER_CHARS).optional(),
   verdict: QuestionCheckVerdictSchema,
   message: z.string().max(2000),
   checkedAt: EpochMsSchema,
@@ -581,6 +625,9 @@ export const SyncedQuestionDraftPayloadSchema = z.object({
   subjectId: SubjectIdSchema,
   questionId: StableIdSchema,
   selectedOptionIds: z.array(StableIdSchema).max(32),
+  textAnswer: z.string().max(MAX_TEXT_ANSWER_CHARS).optional(),
+  selfCheckOutcome: SelfCheckOutcomeSchema.optional(),
+  selfCheckRubricIds: z.array(StableIdSchema).max(32).optional(),
   scratchpad: z.string().max(32_000),
   revealedHintLevel: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
   collapsedHintLevels: z.array(z.union([z.literal(1), z.literal(2), z.literal(3)])).max(3),
@@ -608,7 +655,9 @@ export const SyncedPracticeSessionPayloadSchema = z.object({
 
 const ExamQuestionScoreSnapshotSchema = z.object({
   questionId: StableIdSchema,
+  questionType: QuestionTypeSchema.optional(),
   selectedOptionIds: z.array(StableIdSchema).max(32),
+  textAnswer: z.string().max(MAX_TEXT_ANSWER_CHARS).optional(),
   verificationStatus: VerificationStatusSchema,
   verdict: QuestionCheckVerdictSchema.or(z.literal('unanswered')),
   countedInOfficialScore: z.boolean(),
@@ -642,6 +691,8 @@ const ExamScoreSnapshotSchema = z.object({
   provisionalAccuracyPercent: z.number().min(0).max(100).nullable(),
   conflictingCount: NonNegIntSchema,
   unverifiedCount: NonNegIntSchema,
+  selfCheckCount: NonNegIntSchema.optional(),
+  writtenAnsweredCount: NonNegIntSchema.optional(),
   elapsedSeconds: NonNegIntSchema,
   byChapter: z
     .record(z.string().max(120), ExamChapterBreakdownSchema)
@@ -682,6 +733,13 @@ export const SyncedExamAttemptPayloadSchema = z
     answers: z
       .record(z.string().max(120), z.array(StableIdSchema).max(32))
       .refine((obj) => Object.keys(obj).length <= 500, 'answers may contain at most 500 entries'),
+    textAnswers: z
+      .record(z.string().max(120), z.string().max(MAX_TEXT_ANSWER_CHARS))
+      .refine(
+        (obj) => Object.keys(obj).length <= 500,
+        'textAnswers may contain at most 500 entries',
+      )
+      .optional(),
     snapshot: ExamScoreSnapshotSchema.optional(),
     updatedAt: EpochMsSchema,
     // Optional additive metadata when cloning a double-offline divergent submission
@@ -712,6 +770,7 @@ const MistakeHistoryEntrySchema = z.object({
   context: z.enum(['practice', 'mock_exam']),
   attemptId: z.string().max(200).optional(),
   selectedOptionIds: z.array(StableIdSchema).max(32),
+  textAnswer: z.string().max(MAX_TEXT_ANSWER_CHARS).optional(),
   timestamp: EpochMsSchema,
 });
 
@@ -724,6 +783,7 @@ export const SyncedMistakePayloadSchema = z.object({
   wrongCount: z.number().int().min(1),
   lastWrongAt: EpochMsSchema,
   lastSelectedOptionIds: z.array(StableIdSchema).max(32),
+  lastTextAnswer: z.string().max(MAX_TEXT_ANSWER_CHARS).optional(),
   history: z.array(MistakeHistoryEntrySchema).max(MAX_MISTAKE_HISTORY),
   reviewStatus: z.enum(['unresolved', 'reviewing', 'resolved']),
   personalNote: z.string().max(16_000),
@@ -1027,28 +1087,239 @@ export function validateSyncPayloadForEntity<T extends SyncEntityType>(
  * stripping all device-local presentation and navigation preferences.
  */
 export function projectAppSettingsForSync(input: {
-  readonly examDates: SyncedAppSettingsPayload['examDates'];
-  readonly dailyMinutes: SyncedAppSettingsPayload['dailyMinutes'];
+  readonly examDates: Partial<Record<SubjectId, string | null>> & {
+    readonly it3190: string | null;
+    readonly it3180: string | null;
+    readonly it3120: string | null;
+  };
+  readonly dailyMinutes: Partial<Record<SubjectId, number>> & {
+    readonly it3190: number;
+    readonly it3180: number;
+    readonly it3120: number;
+  };
   readonly fieldClocks?: AppSettingsFieldClocks;
   readonly updatedAt: number;
 }): SyncedAppSettingsPayload {
+  const examDatesClocks: Partial<Record<SubjectId, HlcTimestamp>> = {};
+  const dailyMinutesClocks: Partial<Record<SubjectId, HlcTimestamp>> = {};
+  for (const subjectId of SUBJECT_IDS) {
+    const dc = input.fieldClocks?.examDates?.[subjectId];
+    if (dc !== undefined) examDatesClocks[subjectId] = dc;
+    const mc = input.fieldClocks?.dailyMinutes?.[subjectId];
+    if (mc !== undefined) dailyMinutesClocks[subjectId] = mc;
+  }
+
   return {
     id: 'singleton',
     examDates: {
       it3190: input.examDates.it3190,
       it3180: input.examDates.it3180,
       it3120: input.examDates.it3120,
+      ...(input.examDates.it3100 !== undefined ? { it3100: input.examDates.it3100 } : {}),
     },
     dailyMinutes: {
       it3190: input.dailyMinutes.it3190,
       it3180: input.dailyMinutes.it3180,
       it3120: input.dailyMinutes.it3120,
+      ...(input.dailyMinutes.it3100 !== undefined ? { it3100: input.dailyMinutes.it3100 } : {}),
     },
     fieldClocks: {
-      examDates: { ...(input.fieldClocks?.examDates ?? {}) },
-      dailyMinutes: { ...(input.fieldClocks?.dailyMinutes ?? {}) },
+      examDates: examDatesClocks,
+      dailyMinutes: dailyMinutesClocks,
     },
     updatedAt: input.updatedAt,
+  };
+}
+
+export interface SyncClientCapabilities {
+  readonly isLegacyV12: boolean;
+  readonly supportsIt3100: boolean;
+  readonly supportsAnswersV2: boolean;
+  readonly supportedSubjects: ReadonlySet<string>;
+}
+
+/**
+ * Parses the additive `X-Exam-Studio-Sync-Caps` header sent by v1.3+ clients.
+ * Clients omitting the header are treated as legacy v1.2 clients (3-subject scope).
+ */
+export function parseSyncClientCapabilities(
+  headerValue: string | null | undefined,
+): SyncClientCapabilities {
+  if (!headerValue || headerValue.trim().length === 0) {
+    return {
+      isLegacyV12: true,
+      supportsIt3100: false,
+      supportsAnswersV2: false,
+      supportedSubjects: new Set<string>(LEGACY_V12_SUBJECT_IDS),
+    };
+  }
+
+  const subjects = new Set<string>(LEGACY_V12_SUBJECT_IDS);
+  let supportsAnswersV2 = false;
+
+  for (const rawPart of headerValue.split(';')) {
+    const part = rawPart.trim();
+    if (!part) continue;
+    const eqIdx = part.indexOf('=');
+    if (eqIdx <= 0) continue;
+    const key = part.slice(0, eqIdx).trim().toLowerCase();
+    const val = part.slice(eqIdx + 1).trim().toLowerCase();
+    if (key === 'subjects') {
+      for (const token of val.split(',')) {
+        const s = token.trim();
+        if (isSubjectId(s)) {
+          subjects.add(s);
+        }
+      }
+    } else if (key === 'answers' && (val === 'v2' || val === '2')) {
+      supportsAnswersV2 = true;
+    }
+  }
+
+  const supportsIt3100 = subjects.has('it3100');
+  return {
+    isLegacyV12: !supportsIt3100,
+    supportsIt3100,
+    supportsAnswersV2,
+    supportedSubjects: subjects,
+  };
+}
+
+/**
+ * Projects a v1.3 `app_settings` wire payload down to the strict 3-subject v1.2
+ * shape so un-reloaded v1.2 browser tabs never fail `.strict()` Zod validation.
+ */
+export function projectAppSettingsForLegacyV12(
+  payload: Readonly<Record<string, unknown>>,
+): Record<string, unknown> {
+  const examDates =
+    payload.examDates && typeof payload.examDates === 'object'
+      ? (payload.examDates as Record<string, unknown>)
+      : {};
+  const dailyMinutes =
+    payload.dailyMinutes && typeof payload.dailyMinutes === 'object'
+      ? (payload.dailyMinutes as Record<string, unknown>)
+      : {};
+  const rawClocks =
+    payload.fieldClocks && typeof payload.fieldClocks === 'object'
+      ? (payload.fieldClocks as Record<string, unknown>)
+      : {};
+  const rawDateClocks =
+    rawClocks.examDates && typeof rawClocks.examDates === 'object'
+      ? (rawClocks.examDates as Record<string, unknown>)
+      : {};
+  const rawMinClocks =
+    rawClocks.dailyMinutes && typeof rawClocks.dailyMinutes === 'object'
+      ? (rawClocks.dailyMinutes as Record<string, unknown>)
+      : {};
+
+  const legacyDateClocks: Record<string, unknown> = {};
+  const legacyMinClocks: Record<string, unknown> = {};
+  for (const sid of LEGACY_V12_SUBJECT_IDS) {
+    if (rawDateClocks[sid] !== undefined) legacyDateClocks[sid] = rawDateClocks[sid];
+    if (rawMinClocks[sid] !== undefined) legacyMinClocks[sid] = rawMinClocks[sid];
+  }
+
+  return {
+    id: 'singleton',
+    examDates: {
+      it3190: examDates.it3190 ?? null,
+      it3180: examDates.it3180 ?? null,
+      it3120: examDates.it3120 ?? null,
+    },
+    dailyMinutes: {
+      it3190: dailyMinutes.it3190 ?? 60,
+      it3180: dailyMinutes.it3180 ?? 60,
+      it3120: dailyMinutes.it3120 ?? 60,
+    },
+    fieldClocks: {
+      examDates: legacyDateClocks,
+      dailyMinutes: legacyMinClocks,
+    },
+    updatedAt: payload.updatedAt,
+  };
+}
+
+/**
+ * When a legacy v1.2 client pushes an `app_settings` upsert that omits `it3100`
+ * keys/clocks, preserves existing D1 `it3100` values and clocks so v1.2 clients
+ * can never silently wipe IT3100 study planning data.
+ */
+export function preserveNonLegacyAppSettingsFields(
+  incoming: Readonly<Record<string, unknown>>,
+  existing: Readonly<Record<string, unknown>> | null,
+): Record<string, unknown> {
+  if (!existing) return { ...incoming };
+
+  const inDates =
+    incoming.examDates && typeof incoming.examDates === 'object'
+      ? { ...(incoming.examDates as Record<string, unknown>) }
+      : {};
+  const exDates =
+    existing.examDates && typeof existing.examDates === 'object'
+      ? (existing.examDates as Record<string, unknown>)
+      : {};
+
+  const inMins =
+    incoming.dailyMinutes && typeof incoming.dailyMinutes === 'object'
+      ? { ...(incoming.dailyMinutes as Record<string, unknown>) }
+      : {};
+  const exMins =
+    existing.dailyMinutes && typeof existing.dailyMinutes === 'object'
+      ? (existing.dailyMinutes as Record<string, unknown>)
+      : {};
+
+  const inClocks =
+    incoming.fieldClocks && typeof incoming.fieldClocks === 'object'
+      ? (incoming.fieldClocks as Record<string, unknown>)
+      : {};
+  const exClocks =
+    existing.fieldClocks && typeof existing.fieldClocks === 'object'
+      ? (existing.fieldClocks as Record<string, unknown>)
+      : {};
+
+  const inDateClocks =
+    inClocks.examDates && typeof inClocks.examDates === 'object'
+      ? { ...(inClocks.examDates as Record<string, unknown>) }
+      : {};
+  const exDateClocks =
+    exClocks.examDates && typeof exClocks.examDates === 'object'
+      ? (exClocks.examDates as Record<string, unknown>)
+      : {};
+
+  const inMinClocks =
+    inClocks.dailyMinutes && typeof inClocks.dailyMinutes === 'object'
+      ? { ...(inClocks.dailyMinutes as Record<string, unknown>) }
+      : {};
+  const exMinClocks =
+    exClocks.dailyMinutes && typeof exClocks.dailyMinutes === 'object'
+      ? (exClocks.dailyMinutes as Record<string, unknown>)
+      : {};
+
+  for (const sid of SUBJECT_IDS) {
+    if (isLegacyV12SubjectId(sid)) continue;
+    if (inDates[sid] === undefined && exDates[sid] !== undefined) {
+      inDates[sid] = exDates[sid];
+    }
+    if (inMins[sid] === undefined && exMins[sid] !== undefined) {
+      inMins[sid] = exMins[sid];
+    }
+    if (inDateClocks[sid] === undefined && exDateClocks[sid] !== undefined) {
+      inDateClocks[sid] = exDateClocks[sid];
+    }
+    if (inMinClocks[sid] === undefined && exMinClocks[sid] !== undefined) {
+      inMinClocks[sid] = exMinClocks[sid];
+    }
+  }
+
+  return {
+    ...incoming,
+    examDates: inDates,
+    dailyMinutes: inMins,
+    fieldClocks: {
+      examDates: inDateClocks,
+      dailyMinutes: inMinClocks,
+    },
   };
 }
 

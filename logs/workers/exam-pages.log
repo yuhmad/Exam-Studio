@@ -1,6 +1,6 @@
 # Worker Log — exam-pages (Task W2-EXAMS-UI)
 Timestamp: 2026-12-09T04:19:00+07:00
-Workspace: /Users/huy/Documents/Web ôn thi/Exam Web (APFS NFD)
+Workspace: <REPO_ROOT> (APFS NFD)
 
 ## Owned Files Created
 - `src/features/exams/OriginalExamsPage.tsx` (1,006 lines)

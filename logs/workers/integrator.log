@@ -1,8 +1,8 @@
 [2026-12-09T09:35Z] integrator — Wave B0 Baseline Complete
 ======================================================
 Branch: feature/content-completion @ 498a842
-Worktree: /Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm
-Main repo (read-only): /Users/huy/Documents/Web ôn thi/Exam Web
+Worktree: <USER_HOME>/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm
+Main repo (read-only): <REPO_ROOT>
 Raw source folders verified (read-only):
   - ML&DM IT3190: 20 files, 55.13 MiB
   - CNPM IT3180: 83 files, 150.05 MiB
@@ -192,4 +192,4 @@ Blockers: None. Entering swarm_wait for reviewed/approved batches.
   - PII/Secret scan across docs/swarm-b (24), scripts+test (2), logs/workers (32), reviews (17), handover-diffs (5) -> ALL CLEAN (0 hits)
   - PUBLICATION-MANIFEST.json untouched (132 PENDING_OWNER_REVIEW, 8 HOLD_PRIVACY, 1 DUPLICATE_ALIAS, 0 APPROVED_PUBLIC)
   - .work/ tracked files: 0; PDF/DOCX/ZIP tracked: 0.
-- Proceeding to local git commit on feature/content-completion and building /Users/huy/Desktop/Exam-Studio-v1.1-Content-Completion-Review.zip.
+- Proceeding to local git commit on feature/content-completion and building <USER_HOME>/Desktop/Exam-Studio-v1.1-Content-Completion-Review.zip.

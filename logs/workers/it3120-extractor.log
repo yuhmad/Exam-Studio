@@ -1,6 +1,6 @@
 # Worker Log: it3120-extractor (Task EXT-IT3120, Board #13)
 Timestamp: 2026-12-08T21:05:00Z
-Workspace: /Users/huy/Documents/Web ôn thi/Exam Web (APFS NFD handled properly)
+Workspace: <REPO_ROOT> (APFS NFD handled properly)
 Source Dir (READ-ONLY): PTTKHT IT3120/
 
 ## Commands Run
@@ -53,7 +53,7 @@ Source Dir (READ-ONLY): PTTKHT IT3120/
 ---
 # Worker Log: it3120-extractor (Task W3-IT3120-EXAMS, Board #46)
 Timestamp: 2026-12-08T21:30:20Z
-Workspace: /Users/huy/Documents/Web ôn thi/Exam Web
+Workspace: <REPO_ROOT>
 
 ## Files Written (Strictly Owned)
 - `scripts/build_it3120_exams.py` (geometry-aware PyMuPDF parser + deduplicator + pedagogy builder)

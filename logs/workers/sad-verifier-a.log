@@ -1,7 +1,7 @@
 # Worker Log — sad-verifier-a
 - Date: 2026-12-09
 - Role: Wave B2+B3 IT3120 Answer Verification — Partition A (`ch-01, 03, 04, 07, 08, 09, 10`, 96/96 non-VERIFIED questions)
-- Worktree: `/Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm` (`feature/content-completion` @ `498a842`)
+- Worktree: `<USER_HOME>/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm` (`feature/content-completion` @ `498a842`)
 - Baseline partition split (matching `.work/swarm-b/queues/non-verified-it3120-a.json` and board #15):
   - 74 PROVISIONAL / 5 CONFLICTING / 17 UNVERIFIED = 96 total
   - ch-01: 16 (7P/4C/5U), ch-03: 5 (3P/2U), ch-04: 34 (27P/7U), ch-07: 9 (9P), ch-08: 12 (10P/1C/1U), ch-09: 12 (12P), ch-10: 8 (6P/2U)

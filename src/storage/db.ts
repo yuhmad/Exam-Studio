@@ -1,4 +1,10 @@
 import Dexie, { liveQuery, type Table } from 'dexie';
+import {
+  createDefaultDailyMinutes,
+  createDefaultExamDates,
+  normalizeDailyMinutes,
+  normalizeExamDates,
+} from '@shared/subjects';
 import type {
   AppSettingsRecord,
   BookmarkRecord,
@@ -14,11 +20,13 @@ import type {
   QuestionProgressRecord,
   ReadingProgressRecord,
   RoadmapPlanRecord,
+  SelfCheckOutcome,
   SubjectId,
   ThemePreference,
 } from '../core/types';
 import {
   createOutboxMiddleware,
+  mintDatabaseHlc,
   runWithSuppressedOutbox,
   setRegisteredOutboxListener,
   type OutboxMutationListener,
@@ -30,15 +38,16 @@ import {
   hashUserIdPrefix,
   writeStoredNamespaceHint,
 } from './syncDevice';
-import type {
-  MigrationJournalEntry,
-  PracticeAttemptRecord,
-  StorageNamespace,
-  SyncConflictEntry,
-  SyncEntityMetaEntry,
-  SyncMetaEntry,
-  SyncOutboxEntry,
-  SyncTombstoneEntry,
+import {
+  SYNC_META_KEYS,
+  type MigrationJournalEntry,
+  type PracticeAttemptRecord,
+  type StorageNamespace,
+  type SyncConflictEntry,
+  type SyncEntityMetaEntry,
+  type SyncMetaEntry,
+  type SyncOutboxEntry,
+  type SyncTombstoneEntry,
 } from './syncTypes';
 
 /**
@@ -98,20 +107,20 @@ export function createDefaultAppSettings(now = Date.now()): AppSettingsRecord {
     theme: 'system',
     fontSize: 'md',
     compactMode: false,
-    examDates: {
-      it3190: null,
-      it3180: null,
-      it3120: null,
-    },
-    dailyMinutes: {
-      it3190: 60,
-      it3180: 60,
-      it3120: 60,
-    },
+    examDates: createDefaultExamDates(),
+    dailyMinutes: createDefaultDailyMinutes(),
     lastVisitedRoute: null,
     lastSubjectId: null,
     schemaNoticeDismissed: false,
     updatedAt: now,
+  };
+}
+
+export function hydrateAppSettings(record: AppSettingsRecord): AppSettingsRecord {
+  return {
+    ...record,
+    examDates: normalizeExamDates(record.examDates),
+    dailyMinutes: normalizeDailyMinutes(record.dailyMinutes),
   };
 }
 
@@ -390,12 +399,19 @@ export async function getAppSettings(
 ): Promise<AppSettingsRecord> {
   const target = unwrapDatabase(database);
   const existing = await target.appSettings.get('singleton');
-  if (existing) return existing;
+  if (existing) return hydrateAppSettings(existing);
   return createDefaultAppSettings();
 }
 
+export type AppSettingsPatch = Partial<
+  Omit<AppSettingsRecord, 'id' | 'examDates' | 'dailyMinutes'>
+> & {
+  examDates?: Partial<Record<SubjectId, string | null>>;
+  dailyMinutes?: Partial<Record<SubjectId, number>>;
+};
+
 export async function updateAppSettings(
-  patch: Partial<Omit<AppSettingsRecord, 'id'>>,
+  patch: AppSettingsPatch,
   database: ExamStudioDatabase = db,
 ): Promise<AppSettingsRecord> {
   const target = unwrapDatabase(database);
@@ -404,9 +420,11 @@ export async function updateAppSettings(
     ...current,
     ...patch,
     id: 'singleton',
-    examDates: patch.examDates ? { ...current.examDates, ...patch.examDates } : current.examDates,
+    examDates: patch.examDates
+      ? normalizeExamDates({ ...current.examDates, ...patch.examDates })
+      : current.examDates,
     dailyMinutes: patch.dailyMinutes
-      ? { ...current.dailyMinutes, ...patch.dailyMinutes }
+      ? normalizeDailyMinutes({ ...current.dailyMinutes, ...patch.dailyMinutes })
       : current.dailyMinutes,
     updatedAt: patch.updatedAt ?? Date.now(),
   };
@@ -415,6 +433,140 @@ export async function updateAppSettings(
     syncThemeToLocalStorage(next.theme);
   }
   return next;
+}
+
+export interface PostExamSelfCheckInput {
+  readonly subjectId: SubjectId;
+  readonly questionId: string;
+  readonly examAttemptId?: string;
+  readonly textAnswer?: string;
+  readonly selfCheckOutcome: SelfCheckOutcome;
+  readonly selfCheckRubricIds?: readonly string[];
+  readonly verificationStatus: QuestionProgressRecord['lastVerificationStatus'];
+  readonly answerContractVersion: number;
+  readonly contentVersion: string;
+  readonly nowMs?: number;
+}
+
+/**
+ * Persists a learner's post-exam (or practice) `SELF_CHECK` rubric evaluation for a
+ * `written_code` question WITHOUT mutating any closed/immutable `exam_attempt` record.
+ * Updates `questionProgress` + `questionDrafts` and appends an immutable `practiceAttempt`
+ * linked via `examAttemptId` so Cloud Sync converges with zero `409 CONFLICT` errors.
+ */
+export async function savePostExamSelfCheck(
+  input: PostExamSelfCheckInput,
+  database: ExamStudioDatabase = db,
+): Promise<{ progress: QuestionProgressRecord; draft: QuestionDraftRecord }> {
+  const target = unwrapDatabase(database);
+  const now = input.nowMs ?? Date.now();
+  const scopedId = makeScopedId(input.subjectId, input.questionId);
+  const verdict =
+    input.selfCheckOutcome === 'correct'
+      ? 'self_checked_correct'
+      : input.selfCheckOutcome === 'partial'
+        ? 'self_checked_partial'
+        : 'self_checked_incorrect';
+
+  let savedProgress!: QuestionProgressRecord;
+  let savedDraft!: QuestionDraftRecord;
+
+  const [lastHlcRow, offsetRow] = await Promise.all([
+    target._syncMeta.get(SYNC_META_KEYS.LAST_HLC),
+    target._syncMeta.get(SYNC_META_KEYS.SERVER_CLOCK_OFFSET_MS),
+  ]);
+  const storedLastHlc = typeof lastHlcRow?.value === 'string' ? lastHlcRow.value : null;
+  const clockOffsetMs =
+    typeof offsetRow?.value === 'number' && Number.isFinite(offsetRow.value) ? offsetRow.value : 0;
+  const deviceShort = getDeviceShort8();
+  const hlc = mintDatabaseHlc(target, storedLastHlc, Math.max(0, now + clockOffsetMs), deviceShort);
+
+  await target.transaction(
+    'rw',
+    [target.questionProgress, target.questionDrafts, target.practiceAttempts],
+    async () => {
+      const existingProgress = await target.questionProgress.get(scopedId);
+      savedProgress = {
+        id: scopedId,
+        subjectId: input.subjectId,
+        questionId: input.questionId,
+        attemptCount: (existingProgress?.attemptCount ?? 0) + 1,
+        // SELF_CHECK NEVER modifies official objective correctCount / wrongCount
+        correctCount: existingProgress?.correctCount ?? 0,
+        wrongCount: existingProgress?.wrongCount ?? 0,
+        lastSelectedOptionIds: existingProgress?.lastSelectedOptionIds ?? [],
+        ...(input.textAnswer !== undefined
+          ? { lastTextAnswer: input.textAnswer }
+          : existingProgress?.lastTextAnswer !== undefined
+            ? { lastTextAnswer: existingProgress.lastTextAnswer }
+            : {}),
+        lastSelfCheckOutcome: input.selfCheckOutcome,
+        lastVerdict: verdict,
+        ...(input.verificationStatus !== undefined
+          ? { lastVerificationStatus: input.verificationStatus }
+          : {}),
+        answerContractVersion: input.answerContractVersion,
+        contentVersion: input.contentVersion,
+        firstAttemptAt: existingProgress?.firstAttemptAt ?? now,
+        lastAttemptAt: now,
+        updatedAt: now,
+      };
+      await target.questionProgress.put(savedProgress);
+
+      const existingDraft = await target.questionDrafts.get(scopedId);
+      savedDraft = {
+        id: scopedId,
+        subjectId: input.subjectId,
+        questionId: input.questionId,
+        selectedOptionIds: existingDraft?.selectedOptionIds ?? [],
+        ...(input.textAnswer !== undefined
+          ? { textAnswer: input.textAnswer }
+          : existingDraft?.textAnswer !== undefined
+            ? { textAnswer: existingDraft.textAnswer }
+            : {}),
+        selfCheckOutcome: input.selfCheckOutcome,
+        ...(input.selfCheckRubricIds !== undefined
+          ? { selfCheckRubricIds: [...input.selfCheckRubricIds] }
+          : existingDraft?.selfCheckRubricIds !== undefined
+            ? { selfCheckRubricIds: existingDraft.selfCheckRubricIds }
+            : {}),
+        scratchpad: existingDraft?.scratchpad ?? '',
+        revealedHintLevel: existingDraft?.revealedHintLevel ?? 0,
+        collapsedHintLevels: existingDraft?.collapsedHintLevels ?? [],
+        lastVerdict: verdict,
+        answerContractVersion: input.answerContractVersion,
+        contentVersion: input.contentVersion,
+        ...(existingDraft?.legacyAnswers ? { legacyAnswers: existingDraft.legacyAnswers } : {}),
+        updatedAt: now,
+      };
+      await target.questionDrafts.put(savedDraft);
+
+      const attemptEventId = `sc:${input.subjectId}:${input.questionId}:${now.toString(36)}:${deviceShort}`;
+      await target.practiceAttempts.put({
+        attemptEventId,
+        subjectId: input.subjectId,
+        questionId: input.questionId,
+        source: input.examAttemptId ? 'mock_exam' : 'practice',
+        ...(input.examAttemptId ? { examAttemptId: input.examAttemptId } : {}),
+        selectedOptionIds: [],
+        ...(input.textAnswer !== undefined ? { textAnswer: input.textAnswer } : {}),
+        selfCheckOutcome: input.selfCheckOutcome,
+        ...(input.selfCheckRubricIds !== undefined
+          ? { selfCheckRubricIds: [...input.selfCheckRubricIds] }
+          : {}),
+        verdict,
+        verificationStatus: input.verificationStatus ?? 'VERIFIED',
+        countsAsOfficialCorrect: false,
+        countsAsOfficialWrong: false,
+        answerContractVersion: input.answerContractVersion,
+        contentVersion: input.contentVersion,
+        attemptedAt: now,
+        hlc,
+      });
+    },
+  );
+
+  return { progress: savedProgress, draft: savedDraft };
 }
 
 /**

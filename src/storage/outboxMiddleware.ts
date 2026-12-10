@@ -1,4 +1,10 @@
 import {
+  createSubjectRecord,
+  isSubjectId,
+  normalizeDailyMinutes,
+  normalizeExamDates,
+} from '@shared/subjects';
+import {
   MAX_FLASHCARD_REVIEW_LOG,
   MAX_RECENT_ATTEMPT_IDS,
   SUBJECT_IDS,
@@ -80,9 +86,7 @@ const suppressedCoreTxs = new WeakSet<DBCoreTransaction>();
 const txMaxPriority = new WeakMap<DBCoreTransaction, number>();
 const txCompleteHooked = new WeakSet<DBCoreTransaction>();
 
-function isSubjectId(value: unknown): value is SubjectId {
-  return value === 'it3190' || value === 'it3180' || value === 'it3120';
-}
+// `isSubjectId` imported from `@shared/subjects` (configuration-driven SUBJECT_IDS).
 
 export function setRegisteredOutboxListener(
   database: Dexie,
@@ -234,8 +238,8 @@ function makeDefaultAppSettingsReset(hlc: HlcTimestamp, nowMs: number): {
   fieldClocks: NonNullable<SyncEntityMetaEntry['fieldClocks']>;
 } {
   const fieldClocks: NonNullable<SyncEntityMetaEntry['fieldClocks']> = {
-    examDates: { it3190: hlc, it3180: hlc, it3120: hlc },
-    dailyMinutes: { it3190: hlc, it3180: hlc, it3120: hlc },
+    examDates: createSubjectRecord(() => hlc),
+    dailyMinutes: createSubjectRecord(() => hlc),
   };
   const wirePayload = projectAppSettingsForSync({
     examDates: { ...DEFAULT_SHARED_EXAM_DATES },
@@ -459,14 +463,20 @@ export function createOutboxMiddleware(options: OutboxMiddlewareOptions): Middle
                     case 'app_settings': {
                       const nextSettings = nextRow as unknown as AppSettingsRecord;
                       const prevSettings = prevRow as unknown as AppSettingsRecord | undefined;
-                      const baseDates = prevSettings?.examDates ?? DEFAULT_SHARED_EXAM_DATES;
-                      const baseMinutes = prevSettings?.dailyMinutes ?? DEFAULT_SHARED_DAILY_MINUTES;
+                      const nextDates = normalizeExamDates(nextSettings.examDates);
+                      const nextMinutes = normalizeDailyMinutes(nextSettings.dailyMinutes);
+                      const baseDates = prevSettings
+                        ? normalizeExamDates(prevSettings.examDates)
+                        : DEFAULT_SHARED_EXAM_DATES;
+                      const baseMinutes = prevSettings
+                        ? normalizeDailyMinutes(prevSettings.dailyMinutes)
+                        : DEFAULT_SHARED_DAILY_MINUTES;
 
                       const changedDates: SubjectId[] = [];
                       const changedMinutes: SubjectId[] = [];
                       for (const s of SUBJECT_IDS) {
-                        if (nextSettings.examDates[s] !== baseDates[s]) changedDates.push(s);
-                        if (nextSettings.dailyMinutes[s] !== baseMinutes[s]) changedMinutes.push(s);
+                        if (nextDates[s] !== baseDates[s]) changedDates.push(s);
+                        if (nextMinutes[s] !== baseMinutes[s]) changedMinutes.push(s);
                       }
                       if (changedDates.length === 0 && changedMinutes.length === 0) {
                         prevRowMap.set(entityKey, nextRow);
@@ -481,8 +491,8 @@ export function createOutboxMiddleware(options: OutboxMiddlewareOptions): Middle
                       for (const s of changedMinutes) fieldClocks.dailyMinutes[s] = entryHlc;
 
                       wirePayload = projectAppSettingsForSync({
-                        examDates: nextSettings.examDates,
-                        dailyMinutes: nextSettings.dailyMinutes,
+                        examDates: nextDates,
+                        dailyMinutes: nextMinutes,
                         fieldClocks,
                         updatedAt: nextSettings.updatedAt,
                       });
@@ -765,7 +775,10 @@ export function createOutboxMiddleware(options: OutboxMiddlewareOptions): Middle
                       const recentAttemptIds = [...(prevMeta?.recentAttemptIds ?? [])];
 
                       const deltaAttempts = nextProg.attemptCount - (prevProg?.attemptCount ?? 0);
-                      if (deltaAttempts > 0) {
+                      const isSelfCheckVerdict =
+                        typeof nextProg.lastVerdict === 'string' &&
+                        nextProg.lastVerdict.startsWith('self_check');
+                      if (deltaAttempts > 0 && !isSelfCheckVerdict) {
                         const deltaCorrect = Math.max(
                           0,
                           nextProg.correctCount - (prevProg?.correctCount ?? 0),
@@ -795,6 +808,9 @@ export function createOutboxMiddleware(options: OutboxMiddlewareOptions): Middle
                           questionId: nextProg.questionId,
                           source: 'practice',
                           selectedOptionIds: [...nextProg.lastSelectedOptionIds],
+                          ...(nextProg.lastTextAnswer !== undefined
+                            ? { textAnswer: nextProg.lastTextAnswer }
+                            : {}),
                           verdict: nextProg.lastVerdict ?? 'incorrect',
                           verificationStatus: nextProg.lastVerificationStatus ?? 'VERIFIED',
                           countsAsOfficialCorrect,

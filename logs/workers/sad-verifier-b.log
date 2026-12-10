@@ -1,6 +1,6 @@
 # Worker Log: sad-verifier-b (Exam Studio v1.1 Swarm B — IT3120 Partition B)
 - Date: 2026-12-09
-- Worktree: `/Users/huy/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm` (branch `feature/content-completion`, base `498a842`)
+- Worktree: `<USER_HOME>/.gemini/antigravity/worktrees/Exam Web/content_completion_swarm` (branch `feature/content-completion`, base `498a842`)
 - Main repo (strictly read-only): `PTTKHT IT3120/` (`it3120-mat-001..038`), `.work/it3120/texts/`
 - Scope: 95 baseline non-`VERIFIED` IT3120 questions (`it3120-ch-05`: 54 [40P/13U/1C]; `it3120-ch-06`: 41 [22P/14U/5C]) + 1 baseline `VERIFIED` downgrade directed in board #27 (`it3120-q-ck242k5-008`, ref `reviewer-sad` #21) = 96 updates total.
 

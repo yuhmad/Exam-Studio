@@ -1,0 +1,36 @@
+[2026-12-10] legacy-materials — Exam Studio v1.3.0 RC2 Wave R1 (Restore 139 Legacy Baseline PDFs)
+
+ROOT CAUSES (R1.2):
+1. `stage-static-materials.mjs` was not executed after `vite build` (`emptyOutDir: true`) during RC1 build/preview deploy; `package.json` had no `stage:materials`/`build:with-materials` script.
+2. RC1 ran in isolated git worktree (`oop_expansion_it3100`), while raw subject folders and `.sanitized-materials/` live in main repo root; `stage-static-materials.mjs` previously searched `process.cwd()` only.
+3. PO reorganized the 4 raw subject folders into `<main-repo>/Subjects/<folder>`, while manifest `relativePath` uses `<folder>/...` and previous resolver only looked at `<cwd>/<folder>`.
+4. RC1 ran `check-dist-hygiene.mjs` without `--allow-approved-materials` (allowing 0 PDFs), and `--allow-approved-materials` lacked reverse completeness check against `PUBLICATION-MANIFEST.json`.
+
+FILES CREATED / MODIFIED:
+- Created: `scripts/lib/material-roots.mjs` (worktree-aware `--git-common-dir` + CLI/env override + `Subjects/` & flat root discovery + APFS NFD/NFC safe + symlink-proof)
+- Updated: `scripts/stage-static-materials.mjs` (worktree/Subjects root discovery, multi-subject `--subject`, worktree-first `.sanitized-materials` priority for OOP derivatives, strict fail-closed on any missing/corrupt/oversize/unsafe `APPROVED_PUBLIC` entry, `r2ObjectKey` parity guard)
+- Updated: `scripts/check-dist-hygiene.mjs` (reverse 100% completeness check of `APPROVED_PUBLIC` entries in `dist/materials/`, required `PUBLIC-ASSET-MANIFEST.json` under `--allow-approved-materials`, optional `--subject` filter)
+- Updated: `package.json` (added `stage:materials:dry-run`, `stage:materials`, `check:dist:materials`, `build:with-materials`)
+- Created: `docs/v1.3/rc2/LEGACY-PDF-VERIFICATION-RESULTS.json` (139/139 baseline PDF verification records + 2 excluded records)
+- Created: `docs/v1.3/rc2/LEGACY-MATERIALS-RESTORATION-REPORT.md`
+
+VERIFICATION COMMANDS & RESULTS:
+- `npx eslint scripts/lib/material-roots.mjs scripts/stage-static-materials.mjs scripts/check-dist-hygiene.mjs` -> EXIT 0 (0 errors, 0 warnings)
+- `node scripts/stage-static-materials.mjs --out-dir dist --subject it3190,it3180,it3120 --dry-run` -> EXIT 0 (eligible=139, 234.57 MiB, max=17.79 MiB, errors=0)
+- Negative test (CLI `--source-root /tmp/exam-studio-empty-test --sanitized-root /tmp/exam-studio-empty-test --dry-run`) -> EXIT 1 (eligible=0, errors=139, missing IDs & searched locations listed)
+- Negative test (env `EXAM_STUDIO_SOURCE_ROOT=/tmp/nonexistent-root EXAM_STUDIO_SANITIZED_ROOT=/tmp/nonexistent-root`) -> EXIT 1 (eligible=0, errors=139)
+- Pre-staging `node scripts/check-dist-hygiene.mjs --dir dist --allow-approved-materials --subject it3190,it3180,it3120` -> EXIT 1 (approvedPdfs=0/139)
+- Execute staging (`--out-dir dist --subject it3190,it3180,it3120 --clean --execute --confirm-rights`) -> EXIT 0 (139/139 staged: 114 raw_clean + 17 sanitized + 7 redacted + 1 docx_pdf = 234.57 MiB; 139/139 byte-identical to v1.2.0 main dist/materials/)
+- Post-staging `node scripts/check-dist-hygiene.mjs --dir dist --allow-approved-materials --subject it3190,it3180,it3120` -> EXIT 0 (PASS: 879/20000 files, 280.05 MiB total, max=17.79 MiB, approvedPdfs=139/139, 0 warnings, 0 failures)
+- `node scripts/compare-baseline-manifest.mjs` -> EXIT 0 (packFiles=27/27, stableIdsChecked=2186, verifiedAnswersChecked=1507, approvedPdfs=139, failures=0)
+
+BLOCKERS: None. Original files in `Subjects/` and `.sanitized-materials/` untouched. `docs/content/PUBLICATION-MANIFEST.json` untouched.
+
+[2026-12-10] Wave R9.3 Hotfix — Root Cause #5 (`VITE_MATERIALS_BASE_URL` build-time injection)
+- Updated `package.json` `build:with-materials` to prefix `VITE_ENABLE_LOCAL_MATERIALS=false VITE_MATERIALS_BASE_URL=/`.
+- Updated `scripts/check-dist-hygiene.mjs` under `--allow-approved-materials` to inspect `dist/assets/*.js` containing `MATERIALS_HOST_NOT_CONFIGURED` and fail closed if `VITE_MATERIALS_BASE_URL` is missing/empty or `VITE_ENABLE_LOCAL_MATERIALS="true"`.
+- Verified `npx eslint scripts/check-dist-hygiene.mjs` -> EXIT 0.
+- Verified pre-rebuild negative test (`node scripts/check-dist-hygiene.mjs --dir dist --allow-approved-materials`) -> EXIT 1 (caught missing `VITE_MATERIALS_BASE_URL` in `assets/packLoader-DKRyE3Ax.js`).
+- Rebuilt with `VITE_APP_ENV=preview npm run build:with-materials` -> EXIT 0.
+- Verified `dist/assets/packLoader-JXZU6EAx.js` injects `{DEV:!1,VITE_ENABLE_LOCAL_MATERIALS:"false",VITE_MATERIALS_BASE_URL:"/"}`.
+- Verified `npm run check:dist:materials` -> EXIT 0 (`PASS: 916/20000 files, 469.21 MiB total, max=19.17 MiB (materials/it3100/it3100-mat-005-3e7ebf3e.pdf), approvedPdfs=176/176`, 0 warnings, 0 failures).

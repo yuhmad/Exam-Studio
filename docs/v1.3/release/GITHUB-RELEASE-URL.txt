@@ -1,0 +1,1 @@
+PENDING_OWNER_AUTH_SYNC_CONFIRMATION — Wave F5 §8 holds main merge, tag v1.3.0, and GitHub Release until Product Owner confirms live authenticated & cross-device Cloud Sync (or explicitly waives manual gate).

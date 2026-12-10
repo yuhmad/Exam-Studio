@@ -188,3 +188,118 @@ export function computeRemainingSeconds(
   }
   return Math.ceil(diffMs / 1000);
 }
+
+const EXTERNAL_SEMESTER_LABELS: Readonly<Record<string, string>> = {
+  'hust-exercises': 'Bài tập & Slide luyện tập HUST',
+  'external-uet': 'Tham khảo UET-VNU',
+  'external-ptit': 'Tham khảo PTIT',
+  'external-tdtu': 'Tham khảo TDTU',
+  'external-hcmut': 'Tham khảo HCMUT (BKHCM)',
+  'external-uit': 'Tham khảo UIT',
+};
+
+interface ParsedSemesterKey {
+  readonly tier: number;
+  readonly sortScore: number;
+  readonly normalized: string;
+}
+
+function parseSemesterKey(raw: string): ParsedSemesterKey {
+  const trimmed = raw.trim();
+  const lower = trimmed.toLowerCase();
+
+  // Tier 0: Official HUST academic semesters (e.g. `2025.1`, `20242`, `2024.2`, `2020-2021-HK1`)
+  const dotMatch = /^(\d{4})\.(\d)$/.exec(trimmed);
+  if (dotMatch) {
+    const year = Number.parseInt(dotMatch[1]!, 10);
+    const term = Number.parseInt(dotMatch[2]!, 10);
+    return { tier: 0, sortScore: year * 10 + term, normalized: lower };
+  }
+  const compactMatch = /^(\d{4})(\d)$/.exec(trimmed);
+  if (compactMatch) {
+    const year = Number.parseInt(compactMatch[1]!, 10);
+    const term = Number.parseInt(compactMatch[2]!, 10);
+    return { tier: 0, sortScore: year * 10 + term, normalized: lower };
+  }
+  const academicMatch = /^(\d{4})-(\d{4})-hk(\d)$/i.exec(trimmed);
+  if (academicMatch) {
+    const year = Number.parseInt(academicMatch[1]!, 10);
+    const term = Number.parseInt(academicMatch[3]!, 10);
+    return { tier: 0, sortScore: year * 10 + term, normalized: lower };
+  }
+  const yearOnlyMatch = /^(\d{4})$/.exec(trimmed);
+  if (yearOnlyMatch) {
+    const year = Number.parseInt(yearOnlyMatch[1]!, 10);
+    return { tier: 0, sortScore: year * 10, normalized: lower };
+  }
+
+  // Tier 1: HUST exercise decks / non-semester HUST collections
+  if (lower === 'hust-exercises' || lower.startsWith('hust-')) {
+    return { tier: 1, sortScore: 0, normalized: lower };
+  }
+
+  // Tier 2: External university reference sets
+  if (lower.startsWith('external-')) {
+    return { tier: 2, sortScore: 0, normalized: lower };
+  }
+
+  // Tier 3: Other labels (still check if any 4-digit year appears)
+  const fallbackYear = /\b(20\d{2})\b/.exec(trimmed);
+  if (fallbackYear) {
+    return {
+      tier: 0,
+      sortScore: Number.parseInt(fallbackYear[1]!, 10) * 10,
+      normalized: lower,
+    };
+  }
+  return { tier: 3, sortScore: 0, normalized: lower };
+}
+
+/**
+ * Sorts semester identifiers so official HUST semesters appear FIRST (newest to oldest,
+ * e.g. `2025.1` -> `2024.2` -> `2024.1`), followed by HUST exercise decks, followed by
+ * external university reference sets.
+ */
+export function compareSemestersDesc(a: string, b: string): number {
+  const pa = parseSemesterKey(a);
+  const pb = parseSemesterKey(b);
+  if (pa.tier !== pb.tier) {
+    return pa.tier - pb.tier;
+  }
+  if (pa.sortScore !== pb.sortScore) {
+    return pb.sortScore - pa.sortScore;
+  }
+  return pa.normalized.localeCompare(pb.normalized, 'vi');
+}
+
+/**
+ * Formats semester identifiers and non-semester collection slugs into clean Vietnamese UI labels.
+ * Never exposes raw kebab-case slugs like `hust-exercises` or `external-uet`.
+ */
+export function formatSemesterLabel(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  const lower = trimmed.toLowerCase();
+
+  const known = EXTERNAL_SEMESTER_LABELS[lower];
+  if (known) return known;
+
+  if (/^\d{5}$/.test(trimmed)) {
+    return `HK ${trimmed.slice(0, 4)}.${trimmed.slice(4)}`;
+  }
+  if (/^\d{4}\.\d$/.test(trimmed)) {
+    return `HK ${trimmed}`;
+  }
+  const academicMatch = /^(\d{4})-(\d{4})-hk(\d)$/i.exec(trimmed);
+  if (academicMatch) {
+    return `HK${academicMatch[3]} ${academicMatch[1]}–${academicMatch[2]}`;
+  }
+  if (lower.startsWith('external-')) {
+    const school = trimmed.slice('external-'.length).replace(/[-_]+/g, ' ').trim().toUpperCase();
+    return school ? `Tham khảo ${school}` : 'Đề tham khảo trường ngoài';
+  }
+  if (lower.startsWith('hust-')) {
+    return 'Học liệu luyện tập HUST';
+  }
+  return trimmed;
+}
