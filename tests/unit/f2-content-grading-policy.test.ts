@@ -250,7 +250,7 @@ describe('Wave F2 — 16 Legacy Exact Duplicate Pairs & Auto Mock Deduplication'
 
   it('never co-samples exact duplicate pairs or non-VERIFIED questions and meets all 31 mock blueprints', () => {
     const expectedPools: Record<SubjectId, { total: number; rawVerified: number; canonicalVerified: number }> = {
-      it3190: { total: 141, rawVerified: 135, canonicalVerified: 135 },
+      it3190: { total: 286, rawVerified: 231, canonicalVerified: 231 },
       it3180: { total: 1003, rawVerified: 943, canonicalVerified: 937 },
       it3120: { total: 463, rawVerified: 429, canonicalVerified: 419 },
     };

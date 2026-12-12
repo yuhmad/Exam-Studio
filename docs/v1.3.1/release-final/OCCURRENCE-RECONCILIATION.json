@@ -1,0 +1,2675 @@
+{
+  "schemaVersion": "1.0.0",
+  "subjectId": "it3190",
+  "occurrenceCount": 266,
+  "dispositionCounts": {
+    "INTEGRATED_NEW": 145,
+    "REUSE_EXISTING": 112,
+    "EXCLUDE_AMBIGUOUS": 3,
+    "HOLD_WITH_SPECIFIC_EVIDENCE": 4,
+    "EXCLUDE_INCOMPLETE": 2
+  },
+  "orphans": [],
+  "occurrences": [
+    {
+      "occurrenceId": "S01-q01-001",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "1",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s01-001",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s01-001",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q02-002",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "2",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-002",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-002",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q03-003",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "3",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-003",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-003",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q04-004",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "4",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-004",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-004",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q05-005",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "5",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-005",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-005",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q06-006",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "6",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-006",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-006",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q07-007",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "7",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-007",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-007",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q08-008",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "8",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-008",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-008",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q09-009",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "9",
+      "sourceClassification": "CONFLICTING_ANSWER",
+      "proposedCanonicalQuestionId": null,
+      "resolvedCanonicalQuestionId": null,
+      "disposition": "EXCLUDE_AMBIGUOUS",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q10-010",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "10",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-010",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-010",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q11-011",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "11",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-011",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-011",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q12-012",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "12",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-012",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-012",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q13-013",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "13",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-013",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-013",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q14-014",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "14",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-014",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-014",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q15-015",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "15",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-015",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-015",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q16-016",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "16",
+      "sourceClassification": "DISTINCT_VARIANT",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s01-016",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s01-016",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q17-017",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "17",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-017",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-017",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q18-018",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "18",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-018",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-018",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q19-019",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "19",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-019",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-019",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q20-020",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "20",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-020",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-020",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q21-021",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "21",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-021",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-021",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q22-022",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "22",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-022",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-022",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q23-023",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "23",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-023",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-023",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q24-024",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "24",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-024",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-024",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q25-025",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "25",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-025",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-025",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q26-026",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "26",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-026",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-026",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q27-027",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "27",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-027",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-027",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q28-028",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "28",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-028",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-028",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q29-029",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "29",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-029",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-029",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q30-030",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "30",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-030",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-030",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q31-031",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "31",
+      "sourceClassification": "CONFLICTING_ANSWER",
+      "proposedCanonicalQuestionId": null,
+      "resolvedCanonicalQuestionId": null,
+      "disposition": "EXCLUDE_AMBIGUOUS",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q32-032",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "32",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-032",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-032",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q33-033",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "33",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-033",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-033",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q34-034",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "34",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-034",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-034",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q35-035",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "35",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-035",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-035",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q36-036",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "36",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-036",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-036",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q37-037",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "37",
+      "sourceClassification": "DISTINCT_VARIANT",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s01-037",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s01-037",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q38-038",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "38",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-038",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-038",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q39-039",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "39",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-039",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-039",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q40-040",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "40",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-040",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-040",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q41-041",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "41",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-041",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-041",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q42-042",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "42",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-042",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-042",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q43-043",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "43",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-043",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-043",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q44-044",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "44",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-044",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-044",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S01-q45-045",
+      "sectionId": "S01",
+      "sourceQuestionNumber": "45",
+      "sourceClassification": "CONFLICTING_ANSWER",
+      "proposedCanonicalQuestionId": null,
+      "resolvedCanonicalQuestionId": null,
+      "disposition": "EXCLUDE_AMBIGUOUS",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S02-q29-001",
+      "sectionId": "S02",
+      "sourceQuestionNumber": "29",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s02-029",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s02-029",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S02-q30-002",
+      "sectionId": "S02",
+      "sourceQuestionNumber": "30",
+      "sourceClassification": "DISTINCT_VARIANT",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s02-030",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s02-030",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S02-q31-003",
+      "sectionId": "S02",
+      "sourceQuestionNumber": "31",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck212-034",
+      "resolvedCanonicalQuestionId": "it3190-q-ck212-034",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S02-q41-004",
+      "sectionId": "S02",
+      "sourceQuestionNumber": "41",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck212-007",
+      "resolvedCanonicalQuestionId": "it3190-q-ck212-007",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S02-q45-005",
+      "sectionId": "S02",
+      "sourceQuestionNumber": "45",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s02-045",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s02-045",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q01-001",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "1",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-001",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-001",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q02-002",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "2",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-002",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-002",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q03-003",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "3",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-003",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-003",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q04-004",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "4",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-004",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-004",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q05-005",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "5",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-005",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-005",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q06-006",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "6",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-006",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-006",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q07-007",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "7",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-007",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-007",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q08-008",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "8",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-008",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-008",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q09-009",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "9",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-009",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-009",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q10-010",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "10",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-010",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-010",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q11-011",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "11",
+      "sourceClassification": "DISTINCT_VARIANT",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-011",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-011",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q12-012",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "12",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-012",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-012",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q13-013",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "13",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-013",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-013",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q14-014",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "14",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-014",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-014",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q15-015",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "15",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-015",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-015",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q16-016",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "16",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-016",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-016",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q17-017",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "17",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-017",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-017",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q18-018",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "18",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-018",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-018",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q19-019",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "19",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-019",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-019",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q20-020",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "20",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-020",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-020",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q21-021",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "21",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-021",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-021",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q22-022",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "22",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-022",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-022",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q23-023",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "23",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-023",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-023",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q24-024",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "24",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-024",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-024",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q25-025",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "25",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-025",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-025",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q26-026",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "26",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-026",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-026",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q27-027",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "27",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-027",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-027",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q28-028",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "28",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-028",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-028",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q29-029",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "29",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-029",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-029",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q30-030",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "30",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-030",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-030",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q31-031",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "31",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-031",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-031",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q32-032",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "32",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-032",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-032",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q33-033",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "33",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-033",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-033",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q34-034",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "34",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-034",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-034",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q35-035",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "35",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-035",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-035",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q36-036",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "36",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-036",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-036",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q37-037",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "37",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-037",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-037",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q38-038",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "38",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-038",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-038",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q39-039",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "39",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-039",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-039",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q40-040",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "40",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-040",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-040",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q41-041",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "41",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-041",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-041",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q42-042",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "42",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-042",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-042",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q43-043",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "43",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-043",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-043",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q44-044",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "44",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-044",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-044",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S03-q45-045",
+      "sectionId": "S03",
+      "sourceQuestionNumber": "45",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-045",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-045",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q01-001",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "1",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-001",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-001",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q02-002",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "2",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-002",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-002",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q03-003",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "3",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-003",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-003",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q04-004",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "4",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-004",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-004",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q05-005",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "5",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-005",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-005",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q06-006",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "6",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-006",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-006",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q07-007",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "7",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-007",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-007",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q08-008",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "8",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-008",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-008",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q09-009",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "9",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-009",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-009",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q10-010",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "10",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-010",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-010",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q11-011",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "11",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-011",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-011",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q12-012",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "12",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-012",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-012",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q13-013",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "13",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-013",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-013",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q14-014",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "14",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-014",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-014",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q15-015",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "15",
+      "sourceClassification": "DISTINCT_VARIANT",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-015",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-015",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q16-016",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "16",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-016",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-016",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q17-017",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "17",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-017",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-017",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q18-018",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "18",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-018",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-018",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q19-019",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "19",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-019",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-019",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q20-020",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "20",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-020",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-020",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q21-021",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "21",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-021",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-021",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q22-022",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "22",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-022",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-022",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q23-023",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "23",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-023",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-023",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q24-024",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "24",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-024",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-024",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q25-025",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "25",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-025",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-025",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q26-026",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "26",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-026",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-026",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q27-027",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "27",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-027",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-027",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q28-028",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "28",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-034",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-034",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q29-029",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "29",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-029",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-029",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q30-030",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "30",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-030",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-030",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q31-031",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "31",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-031",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-031",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q32-032",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "32",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-033",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-033",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q33-033",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "33",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-033",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-033",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q34-034",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "34",
+      "sourceClassification": "DISTINCT_VARIANT",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-034",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-034",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q35-035",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "35",
+      "sourceClassification": "DISTINCT_VARIANT",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-035",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-035",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q36-036",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "36",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-036",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-036",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q37-037",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "37",
+      "sourceClassification": "DISTINCT_VARIANT",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-037",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-037",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q38-038",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "38",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-038",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-038",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q39-039",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "39",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-039",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-039",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q40-040",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "40",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-040",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-040",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q41-041",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "41",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-041",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-041",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q42-042",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "42",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-041",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-041",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q43-043",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "43",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-043",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-043",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q44-044",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "44",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-044",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-044",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S04-q45-045",
+      "sectionId": "S04",
+      "sourceQuestionNumber": "45",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-045",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-045",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q01-001",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "1",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-001",
+      "resolvedCanonicalQuestionId": null,
+      "disposition": "HOLD_WITH_SPECIFIC_EVIDENCE",
+      "reason": "Source candidate is still held: ambiguous statement, invalid extraction, or insufficiently specified assumptions; see candidate-resolution ledger."
+    },
+    {
+      "occurrenceId": "S05-q02-002",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "2",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-002",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-002",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q03-003",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "3",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-003",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-003",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q04-004",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "4",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-004",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-004",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q05-005",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "5",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-005",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-005",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q06-006",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "6",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-006",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-006",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q07-007",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "7",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-007",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-007",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q08-008",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "8",
+      "sourceClassification": "DISTINCT_VARIANT",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-008",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-008",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q09-009",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "9",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-009",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-009",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q10-010",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "10",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-010",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-010",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q11-011",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "11",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-011",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-011",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q12-012",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "12",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-012",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-012",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q13-013",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "13",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-013",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-013",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q14-014",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "14",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-014",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-014",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q15-015",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "15",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-015",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-015",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q16-016",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "16",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-022",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-022",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q17-017",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "17",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-017",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-017",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q18-018",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "18",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-019",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-019",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q19-019",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "19",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-019",
+      "resolvedCanonicalQuestionId": null,
+      "disposition": "HOLD_WITH_SPECIFIC_EVIDENCE",
+      "reason": "Source candidate is still held: ambiguous statement, invalid extraction, or insufficiently specified assumptions; see candidate-resolution ledger."
+    },
+    {
+      "occurrenceId": "S05-q20-020",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "20",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-020",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-020",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q21-021",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "21",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-021",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-021",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q22-022",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "22",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-022",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-022",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q23-023",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "23",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-023",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-023",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q24-024",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "24",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-025",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-025",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q25-025",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "25",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-025",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-025",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q26-026",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "26",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-026",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-026",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q27-027",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "27",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-029",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-029",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q28-028",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "28",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-030",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-030",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q29-029",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "29",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-029",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-029",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q30-030",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "30",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-033",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-033",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q31-031",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "31",
+      "sourceClassification": "EXACT_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-034",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-034",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q32-032",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "32",
+      "sourceClassification": "EXACT_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-035",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-035",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q33-033",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "33",
+      "sourceClassification": "EXACT_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-037",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-037",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q34-034",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "34",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-034",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-034",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q35-035",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "35",
+      "sourceClassification": "EXACT_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-038",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-038",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q36-036",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "36",
+      "sourceClassification": "REORDERED_OPTIONS_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-onth1-s03-034",
+      "resolvedCanonicalQuestionId": "it3190-q-onth1-s03-034",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q37-037",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "37",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-037",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-037",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q38-038",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "38",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-033",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-033",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q39-039",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "39",
+      "sourceClassification": "EXACT_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-040",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-040",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q40-040",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "40",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-040",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-040",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q41-041",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "41",
+      "sourceClassification": "EXACT_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-041",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-041",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q42-042",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "42",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-043",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-043",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q43-043",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "43",
+      "sourceClassification": "DISTINCT_VARIANT",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-043",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-043",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q44-044",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "44",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s05-044",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s05-044",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S05-q45-045",
+      "sectionId": "S05",
+      "sourceQuestionNumber": "45",
+      "sourceClassification": "EXACT_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-exp-s04-045",
+      "resolvedCanonicalQuestionId": "it3190-q-exp-s04-045",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q01-001",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "1",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck212-022",
+      "resolvedCanonicalQuestionId": "it3190-q-ck212-022",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q02-002",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "2",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-014",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-014",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q03-003",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "3",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck242-009",
+      "resolvedCanonicalQuestionId": "it3190-q-ck242-009",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q04-004",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "4",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-004",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-004",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q05-005",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "5",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck212-039",
+      "resolvedCanonicalQuestionId": "it3190-q-ck212-039",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q06-006",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "6",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-017",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-017",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q07-007",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "7",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck221-001",
+      "resolvedCanonicalQuestionId": "it3190-q-ck221-001",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q08-008",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "8",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-008",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-008",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q09-009",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "9",
+      "sourceClassification": "INCOMPLETE_SOURCE",
+      "proposedCanonicalQuestionId": null,
+      "resolvedCanonicalQuestionId": null,
+      "disposition": "EXCLUDE_INCOMPLETE",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q10-010",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "10",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-013",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-013",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q11-011",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "11",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-011",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-011",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q12-012",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "12",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-012",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-012",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q13-013",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "13",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-013",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-013",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q14-014",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "14",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-014",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-014",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q15-015",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "15",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck242-015",
+      "resolvedCanonicalQuestionId": "it3190-q-ck242-015",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q16-016",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "16",
+      "sourceClassification": "DISTINCT_VARIANT",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-016",
+      "resolvedCanonicalQuestionId": null,
+      "disposition": "HOLD_WITH_SPECIFIC_EVIDENCE",
+      "reason": "Source candidate is still held: ambiguous statement, invalid extraction, or insufficiently specified assumptions; see candidate-resolution ledger."
+    },
+    {
+      "occurrenceId": "S06-q17-017",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "17",
+      "sourceClassification": "DISTINCT_VARIANT",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-017",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-017",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q18-018",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "18",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck212-025",
+      "resolvedCanonicalQuestionId": "it3190-q-ck212-025",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q19-019",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "19",
+      "sourceClassification": "DISTINCT_VARIANT",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-019",
+      "resolvedCanonicalQuestionId": null,
+      "disposition": "HOLD_WITH_SPECIFIC_EVIDENCE",
+      "reason": "Source candidate is still held: ambiguous statement, invalid extraction, or insufficiently specified assumptions; see candidate-resolution ledger."
+    },
+    {
+      "occurrenceId": "S06-q20-020",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "20",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-020",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-020",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q21-021",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "21",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-021",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-021",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q22-022",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "22",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-022",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-022",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q23-023",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "23",
+      "sourceClassification": "DISTINCT_VARIANT",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-023",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-023",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q24-024",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "24",
+      "sourceClassification": "DISTINCT_VARIANT",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-024",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-024",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q25-025",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "25",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-025",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-025",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q26-026",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "26",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-026",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-026",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q27-027",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "27",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-036",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-036",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q28-028",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "28",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-028",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-028",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q29-029",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "29",
+      "sourceClassification": "DISTINCT_VARIANT",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-029",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-029",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q30-030",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "30",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-027",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-027",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q31-031",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "31",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-002",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-002",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q32-032",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "32",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-032",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-032",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q33-033",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "33",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-033",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-033",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q34-034",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "34",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-024",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-024",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q35-035",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "35",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck221-019",
+      "resolvedCanonicalQuestionId": "it3190-q-ck221-019",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q36-036",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "36",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-008",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-008",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q37-037",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "37",
+      "sourceClassification": "DISTINCT_VARIANT",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-037",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-037",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q38-038",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "38",
+      "sourceClassification": "DISTINCT_VARIANT",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-038",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-038",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q39-039",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "39",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-039",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-039",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q40-040",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "40",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls06-040",
+      "resolvedCanonicalQuestionId": "it3190-q-mls06-040",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S06-q41-041",
+      "sectionId": "S06",
+      "sourceQuestionNumber": "41",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-032",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-032",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S07-q01-001",
+      "sectionId": "S07",
+      "sourceQuestionNumber": "1",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-003",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-003",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S07-q02-002",
+      "sectionId": "S07",
+      "sourceQuestionNumber": "2",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck221-007",
+      "resolvedCanonicalQuestionId": "it3190-q-ck221-007",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S07-q03-003",
+      "sectionId": "S07",
+      "sourceQuestionNumber": "3",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-019",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-019",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S07-q04-004",
+      "sectionId": "S07",
+      "sourceQuestionNumber": "4",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-043",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-043",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S07-q05-005",
+      "sectionId": "S07",
+      "sourceQuestionNumber": "5",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck221-001",
+      "resolvedCanonicalQuestionId": "it3190-q-ck221-001",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S07-q06-006",
+      "sectionId": "S07",
+      "sourceQuestionNumber": "6",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck221-003",
+      "resolvedCanonicalQuestionId": "it3190-q-ck221-003",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S07-q07-007",
+      "sectionId": "S07",
+      "sourceQuestionNumber": "7",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-042",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-042",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S07-q08-008",
+      "sectionId": "S07",
+      "sourceQuestionNumber": "8",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls07-008",
+      "resolvedCanonicalQuestionId": "it3190-q-mls07-008",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S07-q09-009",
+      "sectionId": "S07",
+      "sourceQuestionNumber": "9",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls07-009",
+      "resolvedCanonicalQuestionId": "it3190-q-mls07-009",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S07-q10-010",
+      "sectionId": "S07",
+      "sourceQuestionNumber": "10",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck221-001",
+      "resolvedCanonicalQuestionId": "it3190-q-ck221-001",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S08-q01-001",
+      "sectionId": "S08",
+      "sourceQuestionNumber": "1",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck212-006",
+      "resolvedCanonicalQuestionId": "it3190-q-ck212-006",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S08-q02-002",
+      "sectionId": "S08",
+      "sourceQuestionNumber": "2",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-040",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-040",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S08-q03-003",
+      "sectionId": "S08",
+      "sourceQuestionNumber": "3",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-005",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-005",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S08-q04-004",
+      "sectionId": "S08",
+      "sourceQuestionNumber": "4",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-010",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-010",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S08-q05-005",
+      "sectionId": "S08",
+      "sourceQuestionNumber": "5",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-028",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-028",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S08-q06-006",
+      "sectionId": "S08",
+      "sourceQuestionNumber": "6",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-005",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-005",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S08-q07-007",
+      "sectionId": "S08",
+      "sourceQuestionNumber": "7",
+      "sourceClassification": "INCOMPLETE_SOURCE",
+      "proposedCanonicalQuestionId": null,
+      "resolvedCanonicalQuestionId": null,
+      "disposition": "EXCLUDE_INCOMPLETE",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S08-q08-008",
+      "sectionId": "S08",
+      "sourceQuestionNumber": "8",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck221-001",
+      "resolvedCanonicalQuestionId": "it3190-q-ck221-001",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S08-q09-009",
+      "sectionId": "S08",
+      "sourceQuestionNumber": "9",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls08-009",
+      "resolvedCanonicalQuestionId": "it3190-q-mls08-009",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S08-q10-010",
+      "sectionId": "S08",
+      "sourceQuestionNumber": "10",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck221-014",
+      "resolvedCanonicalQuestionId": "it3190-q-ck221-014",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S09-q01-001",
+      "sectionId": "S09",
+      "sourceQuestionNumber": "1",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck212-022",
+      "resolvedCanonicalQuestionId": "it3190-q-ck212-022",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S09-q02-002",
+      "sectionId": "S09",
+      "sourceQuestionNumber": "2",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-004",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-004",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S09-q03-003",
+      "sectionId": "S09",
+      "sourceQuestionNumber": "3",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck221-038",
+      "resolvedCanonicalQuestionId": "it3190-q-ck221-038",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S09-q04-004",
+      "sectionId": "S09",
+      "sourceQuestionNumber": "4",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-032",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-032",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S09-q05-005",
+      "sectionId": "S09",
+      "sourceQuestionNumber": "5",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck221-025",
+      "resolvedCanonicalQuestionId": "it3190-q-ck221-025",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S09-q06-006",
+      "sectionId": "S09",
+      "sourceQuestionNumber": "6",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck221-033",
+      "resolvedCanonicalQuestionId": "it3190-q-ck221-033",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S09-q07-007",
+      "sectionId": "S09",
+      "sourceQuestionNumber": "7",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-040",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-040",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S09-q08-008",
+      "sectionId": "S09",
+      "sourceQuestionNumber": "8",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck221-014",
+      "resolvedCanonicalQuestionId": "it3190-q-ck221-014",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S09-q09-009",
+      "sectionId": "S09",
+      "sourceQuestionNumber": "9",
+      "sourceClassification": "NEW_UNIQUE",
+      "proposedCanonicalQuestionId": "it3190-q-mls09-009",
+      "resolvedCanonicalQuestionId": "it3190-q-mls09-009",
+      "disposition": "INTEGRATED_NEW",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S09-q10-010",
+      "sectionId": "S09",
+      "sourceQuestionNumber": "10",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck221-001",
+      "resolvedCanonicalQuestionId": "it3190-q-ck221-001",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S10-q01-001",
+      "sectionId": "S10",
+      "sourceQuestionNumber": "1",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-029",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-029",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S10-q02-002",
+      "sectionId": "S10",
+      "sourceQuestionNumber": "2",
+      "sourceClassification": "CONFLICTING_ANSWER",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-037",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-037",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S10-q03-003",
+      "sectionId": "S10",
+      "sourceQuestionNumber": "3",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-004",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-004",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S10-q04-004",
+      "sectionId": "S10",
+      "sourceQuestionNumber": "4",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck221-006",
+      "resolvedCanonicalQuestionId": "it3190-q-ck221-006",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S10-q05-005",
+      "sectionId": "S10",
+      "sourceQuestionNumber": "5",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck221-009",
+      "resolvedCanonicalQuestionId": "it3190-q-ck221-009",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S10-q06-006",
+      "sectionId": "S10",
+      "sourceQuestionNumber": "6",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck221-019",
+      "resolvedCanonicalQuestionId": "it3190-q-ck221-019",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S10-q07-007",
+      "sectionId": "S10",
+      "sourceQuestionNumber": "7",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-039",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-039",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S10-q08-008",
+      "sectionId": "S10",
+      "sourceQuestionNumber": "8",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck221-006",
+      "resolvedCanonicalQuestionId": "it3190-q-ck221-006",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S10-q09-009",
+      "sectionId": "S10",
+      "sourceQuestionNumber": "9",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck221-033",
+      "resolvedCanonicalQuestionId": "it3190-q-ck221-033",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    },
+    {
+      "occurrenceId": "S10-q10-010",
+      "sectionId": "S10",
+      "sourceQuestionNumber": "10",
+      "sourceClassification": "NEAR_DUPLICATE",
+      "proposedCanonicalQuestionId": "it3190-q-ck211-040",
+      "resolvedCanonicalQuestionId": "it3190-q-ck211-040",
+      "disposition": "REUSE_EXISTING",
+      "reason": null
+    }
+  ]
+}

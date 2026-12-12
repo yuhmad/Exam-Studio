@@ -413,7 +413,7 @@ describe('sourceViewer engine (Wave F1)', () => {
       }
     }
 
-    expect(totalChecked).toBe(1607);
+    expect(totalChecked).toBe(1752);
   });
 
   it('resolves Wave P3C production edge cases (DUPLICATE_ALIAS, DOCX->PDF derivative, LOCAL_ONLY PII)', () => {

@@ -558,5 +558,32 @@
     "sourceOrigin": "Student-captured HUST IT3190 Microsoft Forms midterm exam",
     "contentNotes": "Stored inside 'Đề thi cuối kì/' folder but confirmed midterm exam (40 MCQs/fill-in, 50 min, 20261 GK). Supplementary concept pool only (Exam Studio v1.0 has no standalone midterm mode). Contains personal form greeting on p1.",
     "licenseEvidenceNote": "No explicit whole-document open license statement found during full-text scan."
+  },
+  {
+    "materialId": "it3190-mat-021",
+    "subjectId": "it3190",
+    "relativePath": "ML&DM IT3190/de-on-tong-hop-1-machine-learning-ml.pdf",
+    "displayTitle": "Ôn tổng hợp ML&DM",
+    "contentClassification": "SAMPLE_EXAM",
+    "relatedCourseCode": "IT3190",
+    "semester": null,
+    "sizeBytes": 250955,
+    "sha256": "27c7a8f67868772444dfd11be21b17ad52e8f69fe5e249cd30c6d9738aab7a54",
+    "extension": "pdf",
+    "sourceOrigin": "Tài liệu ôn tập bên thứ ba",
+    "licenseEvidenceNote": "Product Owner (yuhmad) xác nhận quyền phân phối và phê duyệt công bố công khai bản redacted cho v1.3.1 ngày 2026-12-12; không khẳng định open license.",
+    "piiStatus": "REDACTED_VERIFIED",
+    "publicationStatus": "APPROVED_PUBLIC",
+    "r2ObjectKey": "materials/it3190/it3190-mat-021-27c7a8f6.pdf",
+    "duplicateOf": null,
+    "duplicateAliases": [],
+    "nearDuplicateNote": null,
+    "pageCount": 33,
+    "originalFilename": "de-on-tong-hop-1-machine-learning-ml.pdf",
+    "mimeType": "application/pdf",
+    "textLayerStatus": "PARTIAL_TEXT",
+    "hasAnswers": "COMMUNITY_OR_STUDENT",
+    "publicationNote": "Product Owner (yuhmad) xác nhận quyền phân phối và phê duyệt công bố công khai bản redacted cho v1.3.1 ngày 2026-12-12; không khẳng định open license. Chỉ derivative đã nghiệm thu được staging.",
+    "piiNote": "Bản redacted đã nghiệm thu; privacy audit và visual verification round 2b được tham chiếu trong hồ sơ publication v1.3.1. PDF gốc không được đưa lên public assets."
   }
 ]
