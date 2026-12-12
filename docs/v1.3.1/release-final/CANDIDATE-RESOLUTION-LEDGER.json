@@ -1,0 +1,347 @@
+{
+  "schemaVersion": "1.0.0",
+  "subjectId": "it3190",
+  "candidateCount": 48,
+  "dispositionCounts": {
+    "INTEGRATED_NEW": 44,
+    "HOLD_WITH_SPECIFIC_EVIDENCE": 4
+  },
+  "candidates": [
+    {
+      "occurrenceId": "S04-q01-001",
+      "proposedQuestionId": "it3190-q-exp-s04-001",
+      "resolvedQuestionId": "it3190-q-exp-s04-001",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S04-q05-005",
+      "proposedQuestionId": "it3190-q-exp-s04-005",
+      "resolvedQuestionId": "it3190-q-exp-s04-005",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S04-q09-009",
+      "proposedQuestionId": "it3190-q-exp-s04-009",
+      "resolvedQuestionId": "it3190-q-exp-s04-009",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S04-q10-010",
+      "proposedQuestionId": "it3190-q-exp-s04-010",
+      "resolvedQuestionId": "it3190-q-exp-s04-010",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S04-q14-014",
+      "proposedQuestionId": "it3190-q-exp-s04-014",
+      "resolvedQuestionId": "it3190-q-exp-s04-014",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S04-q17-017",
+      "proposedQuestionId": "it3190-q-exp-s04-017",
+      "resolvedQuestionId": "it3190-q-exp-s04-017",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S04-q18-018",
+      "proposedQuestionId": "it3190-q-exp-s04-018",
+      "resolvedQuestionId": "it3190-q-exp-s04-018",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S04-q20-020",
+      "proposedQuestionId": "it3190-q-exp-s04-020",
+      "resolvedQuestionId": "it3190-q-exp-s04-020",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S04-q23-023",
+      "proposedQuestionId": "it3190-q-exp-s04-023",
+      "resolvedQuestionId": "it3190-q-exp-s04-023",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S04-q24-024",
+      "proposedQuestionId": "it3190-q-exp-s04-024",
+      "resolvedQuestionId": "it3190-q-exp-s04-024",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S04-q31-031",
+      "proposedQuestionId": "it3190-q-exp-s04-031",
+      "resolvedQuestionId": "it3190-q-exp-s04-031",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S04-q41-041",
+      "proposedQuestionId": "it3190-q-exp-s04-041",
+      "resolvedQuestionId": "it3190-q-exp-s04-041",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S04-q44-044",
+      "proposedQuestionId": "it3190-q-exp-s04-044",
+      "resolvedQuestionId": "it3190-q-exp-s04-044",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S05-q01-001",
+      "proposedQuestionId": "it3190-q-exp-s05-001",
+      "resolvedQuestionId": null,
+      "disposition": "HOLD_WITH_SPECIFIC_EVIDENCE",
+      "reason": "Source candidate is still held: ambiguous statement, invalid extraction, or insufficiently specified assumptions; see candidate-resolution ledger."
+    },
+    {
+      "occurrenceId": "S05-q03-003",
+      "proposedQuestionId": "it3190-q-exp-s05-003",
+      "resolvedQuestionId": "it3190-q-exp-s05-003",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S05-q07-007",
+      "proposedQuestionId": "it3190-q-exp-s05-007",
+      "resolvedQuestionId": "it3190-q-exp-s05-007",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S05-q09-009",
+      "proposedQuestionId": "it3190-q-exp-s05-009",
+      "resolvedQuestionId": "it3190-q-exp-s05-009",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S05-q10-010",
+      "proposedQuestionId": "it3190-q-exp-s05-010",
+      "resolvedQuestionId": "it3190-q-exp-s05-010",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S05-q11-011",
+      "proposedQuestionId": "it3190-q-exp-s05-011",
+      "resolvedQuestionId": "it3190-q-exp-s05-011",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S05-q19-019",
+      "proposedQuestionId": "it3190-q-exp-s05-019",
+      "resolvedQuestionId": null,
+      "disposition": "HOLD_WITH_SPECIFIC_EVIDENCE",
+      "reason": "Source candidate is still held: ambiguous statement, invalid extraction, or insufficiently specified assumptions; see candidate-resolution ledger."
+    },
+    {
+      "occurrenceId": "S05-q23-023",
+      "proposedQuestionId": "it3190-q-exp-s05-023",
+      "resolvedQuestionId": "it3190-q-exp-s05-023",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S05-q29-029",
+      "proposedQuestionId": "it3190-q-exp-s05-029",
+      "resolvedQuestionId": "it3190-q-exp-s05-029",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S05-q34-034",
+      "proposedQuestionId": "it3190-q-exp-s05-034",
+      "resolvedQuestionId": "it3190-q-exp-s05-034",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S05-q43-043",
+      "proposedQuestionId": "it3190-q-exp-s05-043",
+      "resolvedQuestionId": "it3190-q-exp-s05-043",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q04-004",
+      "proposedQuestionId": "it3190-q-mls06-004",
+      "resolvedQuestionId": "it3190-q-mls06-004",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q08-008",
+      "proposedQuestionId": "it3190-q-mls06-008",
+      "resolvedQuestionId": "it3190-q-mls06-008",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q11-011",
+      "proposedQuestionId": "it3190-q-mls06-011",
+      "resolvedQuestionId": "it3190-q-mls06-011",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q12-012",
+      "proposedQuestionId": "it3190-q-mls06-012",
+      "resolvedQuestionId": "it3190-q-mls06-012",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q13-013",
+      "proposedQuestionId": "it3190-q-mls06-013",
+      "resolvedQuestionId": "it3190-q-mls06-013",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q14-014",
+      "proposedQuestionId": "it3190-q-mls06-014",
+      "resolvedQuestionId": "it3190-q-mls06-014",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q16-016",
+      "proposedQuestionId": "it3190-q-mls06-016",
+      "resolvedQuestionId": null,
+      "disposition": "HOLD_WITH_SPECIFIC_EVIDENCE",
+      "reason": "Source candidate is still held: ambiguous statement, invalid extraction, or insufficiently specified assumptions; see candidate-resolution ledger."
+    },
+    {
+      "occurrenceId": "S06-q17-017",
+      "proposedQuestionId": "it3190-q-mls06-017",
+      "resolvedQuestionId": "it3190-q-mls06-017",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q19-019",
+      "proposedQuestionId": "it3190-q-mls06-019",
+      "resolvedQuestionId": null,
+      "disposition": "HOLD_WITH_SPECIFIC_EVIDENCE",
+      "reason": "Source candidate is still held: ambiguous statement, invalid extraction, or insufficiently specified assumptions; see candidate-resolution ledger."
+    },
+    {
+      "occurrenceId": "S06-q20-020",
+      "proposedQuestionId": "it3190-q-mls06-020",
+      "resolvedQuestionId": "it3190-q-mls06-020",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q21-021",
+      "proposedQuestionId": "it3190-q-mls06-021",
+      "resolvedQuestionId": "it3190-q-mls06-021",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q22-022",
+      "proposedQuestionId": "it3190-q-mls06-022",
+      "resolvedQuestionId": "it3190-q-mls06-022",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q23-023",
+      "proposedQuestionId": "it3190-q-mls06-023",
+      "resolvedQuestionId": "it3190-q-mls06-023",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q24-024",
+      "proposedQuestionId": "it3190-q-mls06-024",
+      "resolvedQuestionId": "it3190-q-mls06-024",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q25-025",
+      "proposedQuestionId": "it3190-q-mls06-025",
+      "resolvedQuestionId": "it3190-q-mls06-025",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q26-026",
+      "proposedQuestionId": "it3190-q-mls06-026",
+      "resolvedQuestionId": "it3190-q-mls06-026",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q28-028",
+      "proposedQuestionId": "it3190-q-mls06-028",
+      "resolvedQuestionId": "it3190-q-mls06-028",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q29-029",
+      "proposedQuestionId": "it3190-q-mls06-029",
+      "resolvedQuestionId": "it3190-q-mls06-029",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q32-032",
+      "proposedQuestionId": "it3190-q-mls06-032",
+      "resolvedQuestionId": "it3190-q-mls06-032",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q33-033",
+      "proposedQuestionId": "it3190-q-mls06-033",
+      "resolvedQuestionId": "it3190-q-mls06-033",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q37-037",
+      "proposedQuestionId": "it3190-q-mls06-037",
+      "resolvedQuestionId": "it3190-q-mls06-037",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q38-038",
+      "proposedQuestionId": "it3190-q-mls06-038",
+      "resolvedQuestionId": "it3190-q-mls06-038",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q39-039",
+      "proposedQuestionId": "it3190-q-mls06-039",
+      "resolvedQuestionId": "it3190-q-mls06-039",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    },
+    {
+      "occurrenceId": "S06-q40-040",
+      "proposedQuestionId": "it3190-q-mls06-040",
+      "resolvedQuestionId": "it3190-q-mls06-040",
+      "disposition": "INTEGRATED_NEW",
+      "reason": "Integrated to authored canonical question."
+    }
+  ]
+}

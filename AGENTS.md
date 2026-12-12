@@ -70,10 +70,10 @@ ID được tạo tất định (deterministic), chỉ dùng chữ thường ASC
 ## 5. Content & Answer Verification Rules
 
 - **CẤM bịa đáp án `VERIFIED`.** Mọi câu hỏi phải mang đúng một trong 4 trạng thái:
-  - `VERIFIED`: có đáp án chính thức hoặc chứng minh rõ ràng từ slide/giáo trình gốc và đã qua review độc lập, không có mâu thuẫn.
-  - `PROVISIONAL`: lấy từ 1 nguồn cộng đồng/sinh viên hoặc suy luận hợp lý nhưng thiếu đáp án chính thức. Phải gắn nhãn rõ trong UI.
-  - `CONFLICTING`: nhiều nguồn mâu thuẫn nhau hoặc đáp án cộng đồng trái với slide/công thức gốc. **Không** chọn bừa một đáp án làm chân lý; phải trình bày các nguồn đối chiếu.
-  - `UNVERIFIED`: chưa có đáp án xác nhận hoặc ảnh scan/OCR quá mờ, thiếu hình.
+  - `VERIFIED`: có thể xác lập bằng ít nhất một cơ sở đáng tin cậy: (A) đáp án chính thức phù hợp kiến thức học thuật; (B) nội dung trực tiếp trong slide giảng dạy chính thức; (C) nguồn học thuật hoặc tài liệu kỹ thuật có thẩm quyền; (D) chứng minh toán học đầy đủ, kiểm tra độc lập được; (E) phép tính xác định có thể tái lập bằng công thức hoặc tính toán; hoặc (F) lập luận độc lập đầy đủ cùng bằng chứng học thuật đủ mạnh để loại trừ phương án sai. Điều kiện bắt buộc: đề và phương án đầy đủ/chính xác, giả thiết rõ, evidence hỗ trợ kết luận, không có mâu thuẫn chưa giải quyết. Thiếu answer key trong tài liệu gốc **không tự động** khiến câu thành `PROVISIONAL`.
+  - `PROVISIONAL`: có lời giải hợp lý nhưng evidence chưa đủ mạnh để xác minh chắc chắn, hoặc kết luận còn phụ thuộc cách diễn giải, convention hay giả thiết chưa được xác lập. Gắn nhãn rõ trong UI.
+  - `CONFLICTING`: nhiều nguồn đáng tin cậy mâu thuẫn, nhiều đáp án hợp lý cho câu chỉ nhận một đáp án, hoặc cách diễn đạt/convention tạo kết quả chưa phân giải. **Không** chọn bừa một đáp án làm chân lý; trình bày nguồn đối chiếu.
+  - `UNVERIFIED`: chưa xác định được đáp án có đủ căn cứ, hoặc ảnh scan/OCR quá mờ, thiếu hình.
 - **CẤM auto-grade câu `UNVERIFIED` hoặc `CONFLICTING`** như điểm trừ chính thức trong kỳ thi thử. Báo cáo điểm phải tách bạch số câu đã chấm tự động (`VERIFIED`, và tùy chọn tách riêng `PROVISIONAL`) với số câu chưa xác minh.
 - **Provenance bắt buộc:** mỗi câu hỏi/định nghĩa/hình ảnh phải tham chiếu `materialId` + `page` cụ thể (hoặc `sourceOrigin` từ ledger).
 - **Quyền công bố & PII:** không đưa file PDF chưa được duyệt bản quyền, danh sách MSSV (8 chữ số), email, số điện thoại, token/link LMS nhạy cảm vào Git hoặc bản deploy công khai.

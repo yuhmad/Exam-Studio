@@ -1,8 +1,8 @@
 {
   "name": "exam-studio",
   "private": true,
-  "version": "1.2.0",
-  "description": "Exam Studio v1.2.0 — Cloud Sync Edition (IT3190 ML&DM, IT3180 CNPM, IT3120 PTTKHT)",
+  "version": "1.3.1",
+  "description": "Exam Studio v1.3.1 — Cloud Sync Edition (IT3190 ML&DM, IT3180 CNPM, IT3120 PTTKHT)",
   "type": "module",
   "engines": {
     "node": ">=22.13.0"

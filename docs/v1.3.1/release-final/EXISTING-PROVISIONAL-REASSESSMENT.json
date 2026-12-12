@@ -1,0 +1,15 @@
+{
+  "questionCount": 2,
+  "decisions": [
+    {
+      "questionId": "it3190-q-ck211-045",
+      "decision": "RETAIN_PROVISIONAL",
+      "reason": "Giữ trung thực PROVISIONAL (['opt-a', 'opt-c', 'opt-d']): đã kiểm tra trực tiếp `L6-model-assessment.pdf` (`it3190-mat-010`) tr. 10–14 và 17–19. Chắc chắn opt-a (dùng cho đánh giá & chọn tham số) và opt-c (có thể tốn thời gian) ĐÚNG; opt-b và opt-e SAI. Với opt-d (*'không bị ảnh hưởng xấu từ sự ngẫu nhiên, nghĩa là việc chia tập dữ liệu một cách ngẫu nhiên không làm ảnh hưởng nhiều đến kết quả đánh giá'*): hoàn toàn đúng với LOOCV (`L6` tr. 14: *'no random sub-sampling'*) và đúng theo nghĩa tương đối so với Hold-out 1 lần (`L6` tr. 10, 13; đối xứng với câu `ck211-017` opt-c), nhưng `L6` tr. 13 không phát biểu nguyên văn điều này cho $k$-fold nói chung và về mặt thống kê $k$-fold vẫn còn phương sai nhỏ theo phép chia ngẫu nhiên trên tập dữ liệu bé (ESL §7.10). Thiếu key chính thức để xác nhận 100% giữa `{a,c,d}` và `{a,c}` nên giữ `PROVISIONAL`."
+    },
+    {
+      "questionId": "it3190-q-gk261-011",
+      "decision": "RETAIN_PROVISIONAL",
+      "reason": "Chuyển đổi từ câu điền số GK 20261 Câu 11 (`it3190-mat-020` p.4, đề Microsoft Forms không có bảng chấm chính thức — ô trả lời của sinh viên điền số `5`). Sắp xếp $10$ mẫu phân biệt tăng dần theo $\\text{att}$ cho chuỗi nhãn $[N, Y, Y, Y, N, Y, Y, N, N, N]$, gồm $4$ điểm biên đổi nhãn liền kề ($1.665, 1.730, 1.745, 1.785$) chia miền liên tục thành **$5$ khoảng liên tiếp thuần nhất** cực đại. Giữ trạng thái `PROVISIONAL` (không nâng `VERIFIED`) vì thiếu đáp án chính thức của giảng viên và đề gốc không ghi tường minh tiêu chuẩn dừng: nếu rời rạc hóa nhị phân theo $1$ ngưỡng Information Gain tốt nhất như minh họa ID3/C4.5 (`it3190-mat-012` p.33) tại $v = 1.785$ ($\\text{IG} = 0.3958$ bit) sẽ cho $2$ giá trị; nếu áp dụng tiêu chuẩn dừng Fayyad–Irani MDLP trên $N = 10$, ngưỡng chấp nhận là $0.5704 > 0.3958$ nên không tách khoảng nào."
+    }
+  ]
+}

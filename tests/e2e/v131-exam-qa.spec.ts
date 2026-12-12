@@ -1,0 +1,21 @@
+import { test, expect } from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const exams = JSON.parse(fs.readFileSync(path.join(root,'public/packs/it3190/exams.json'),'utf8')) as Array<{id:string;sourceType:string;questionOrder:string[];actualQuestionCount:number}>;
+const questions = JSON.parse(fs.readFileSync(path.join(root,'public/packs/it3190/questions.json'),'utf8')) as Array<{id:string;verificationStatus:string;options:Array<{id:string}>;correctOptionIds:string[]}>;
+test('RC reconstructed sample exam renders, grades, and reports denominator', async ({page})=>{
+ const exam=exams.find(e=>e.id==='it3190-exam-onth1-de1'); expect(exam?.actualQuestionCount).toBe(42);
+ await page.goto('/subject/it3190/exams/it3190-exam-onth1-de1',{waitUntil:'domcontentloaded'});
+ await expect(page.getByRole('heading',{name:/Đề ôn tổng hợp ML&DM/})).toBeVisible({timeout:30000});
+ await page.screenshot({path:'docs/v1.3.1/ml-expansion/screenshots/07-reconstructed-exam-1.png',fullPage:true});
+ const item=page.locator('.ex-paper-item').first(); const qid=await item.locator('.es-qc').getAttribute('data-question-id');
+ const q=questions.find(x=>x.id===qid); expect(q?.verificationStatus).toBe('VERIFIED');
+ const index=q!.options.findIndex(o=>q!.correctOptionIds.includes(o.id));
+ await item.locator('.es-qc-option-trigger').nth(index).click();
+ await page.getByRole('button',{name:/Kiểm tra đáp án/}).click();
+ await expect(item.locator('.es-qc-verdict--success')).toBeVisible();
+ await expect(page.locator('.ex-detail-header__meta')).toContainText('Đúng 1/1 câu xác minh');
+ await page.screenshot({path:'docs/v1.3.1/ml-expansion/screenshots/08-reconstructed-exam-score.png',fullPage:true});
+});

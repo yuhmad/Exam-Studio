@@ -7,7 +7,7 @@
   "shortName": "ML & DM",
   "description": "Gói ôn thi cuối kỳ môn IT3190 (HUST SoICT), gồm 12 chương (L0–L12), 14 bài giảng trọng tâm, 5 đề thi cuối kỳ gốc đã khử trùng đa học kỳ (20211–20242, gồm IT3191E 20222), ngân hàng bổ trợ GK 20261 và câu luyện tập có chủ đích.",
   "packVersion": "1.1.0",
-  "updatedAt": "2026-12-09T10:09:01Z",
+  "updatedAt": "2026-12-12T08:30:05Z",
   "examDate": null,
   "defaultMockBlueprint": {
     "questionCount": 40,
@@ -31,10 +31,10 @@
     "chapters": 12,
     "topics": 24,
     "lessons": 14,
-    "questions": 141,
+    "questions": 286,
     "questionsByVerification": {
-      "VERIFIED": 135,
-      "PROVISIONAL": 3,
+      "VERIFIED": 231,
+      "PROVISIONAL": 52,
       "CONFLICTING": 2,
       "UNVERIFIED": 1
     },
@@ -42,13 +42,13 @@
       "ORIGINAL_FINAL_EXAM": 103,
       "ORIGINAL_QUIZ": 0,
       "ORIGINAL_OTHER_SOURCE": 15,
-      "ADAPTED_SOURCE": 5,
+      "ADAPTED_SOURCE": 150,
       "GENERATED_PRACTICE": 18
     },
-    "exams": 5,
+    "exams": 15,
     "cheatsheets": 2,
     "flashcards": 77,
-    "materials": 20,
+    "materials": 21,
     "contexts": 3
   },
   "shards": {

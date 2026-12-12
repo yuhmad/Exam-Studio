@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1.0",
-  "generatedAt": "2026-12-10T00:14:07.085Z",
+  "generatedAt": "2026-12-12T08:46:11.666Z",
   "mode": "EXECUTE",
   "hostingStrategy": "cloudflare-workers-static-assets-option-b-plus",
   "limits": {
@@ -8,17 +8,17 @@
     "freePlanMaxFiles": 20000
   },
   "counts": {
-    "totalManifestEntries": 197,
-    "uniqueManifestEntries": 195,
+    "totalManifestEntries": 198,
+    "uniqueManifestEntries": 196,
     "duplicateAliases": 2,
-    "approvedPublicPdfs": 176,
+    "approvedPublicPdfs": 177,
     "rawClean": 132,
     "sanitizedDerivatives": 23,
-    "redactedDerivatives": 11,
+    "redactedDerivatives": 12,
     "docxPdfDerivatives": 1,
     "optimizedDerivatives": 2,
     "imagePdfDerivatives": 7,
-    "redactedOrSanitizedTotal": 34,
+    "redactedOrSanitizedTotal": 35,
     "replaced": 1,
     "officialExternalLinks": 0,
     "localOnly": 9,
@@ -27,8 +27,8 @@
     "redactionRequired": 0,
     "otherNotEligible": 0,
     "refusedByPolicy": 19,
-    "totalStagedBytes": 444307381,
-    "totalStagedMiB": 423.72,
+    "totalStagedBytes": 444558336,
+    "totalStagedMiB": 423.96,
     "largestAssetBytes": 20100736,
     "largestAssetMiB": 19.17,
     "largestAssetMaterialId": "it3100-mat-005"
@@ -2159,6 +2159,18 @@
       "bytes": 178239,
       "sha256": "ba4d006d278734ebd74690afaa7b6c573213bfb506fe0447b036556447b4864f",
       "pageCount": 1
+    },
+    {
+      "materialId": "it3190-mat-021",
+      "subjectId": "it3190",
+      "sourceKind": "redacted_derivative",
+      "publicationStatus": "APPROVED_PUBLIC",
+      "piiStatus": "REDACTED_VERIFIED",
+      "objectKey": "materials/it3190/it3190-mat-021-27c7a8f6.pdf",
+      "publicPath": "/materials/it3190/it3190-mat-021-27c7a8f6.pdf",
+      "bytes": 250955,
+      "sha256": "27c7a8f67868772444dfd11be21b17ad52e8f69fe5e249cd30c6d9738aab7a54",
+      "pageCount": 33
     }
   ]
 }

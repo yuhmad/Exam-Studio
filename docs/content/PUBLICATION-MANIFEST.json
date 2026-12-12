@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "generatedAt": "2026-12-08T20:42:28Z",
-  "updatedAt": "2026-12-10T07:12:05+07:00",
+  "updatedAt": "2026-12-12T15:22:50+07:00",
   "policy": "Explicit Product Owner public release authorization granted 2026-12-09T20:00:00+07:00 for 139 unique privacy-verified PDFs (G1–G6: 114 raw_clean + 25 remediated derivatives) hosted via Cloudflare Workers Static Assets (Option B+, Free Tier, Worker: exam-studio). Original source directories remain strictly read-only and outside Git; raw unredacted sources for all 25 derivatives, LOCAL_ONLY it3120-mat-019, and DUPLICATE_ALIAS it3180-mat-069 are never deployed.",
   "ownerAuthorization": {
     "decision": "APPROVED_PUBLIC_G1_TO_G6",
@@ -27,14 +27,14 @@
     "visualVerificationRound": "2b"
   },
   "summary": {
-    "totalFiles": 141,
-    "uniqueFiles": 140,
+    "totalFiles": 142,
+    "uniqueFiles": 141,
     "duplicateAliases": 1,
-    "approvedPublic": 139,
+    "approvedPublic": 140,
     "approvedPublicRawClean": 114,
-    "approvedPublicRedactedVerified": 25,
+    "approvedPublicRedactedVerified": 26,
     "approvedPublicSanitizedDerivative": 17,
-    "approvedPublicRedactedDerivative": 7,
+    "approvedPublicRedactedDerivative": 8,
     "approvedPublicDocxPdfDerivative": 1,
     "approvedOpenLicense": 0,
     "localOnly": 1,
@@ -44,14 +44,14 @@
     "pendingOwnerReviewNeedsManualPrivacyCheck": 0,
     "holdPrivacy": 0,
     "publicationStatusCounts": {
-      "APPROVED_PUBLIC": 139,
+      "APPROVED_PUBLIC": 140,
       "DUPLICATE_ALIAS": 1,
       "LOCAL_ONLY": 1
     },
     "piiStatusCounts": {
       "CLEAN": 114,
       "NEEDS_MANUAL_REVIEW": 1,
-      "REDACTED_VERIFIED": 25,
+      "REDACTED_VERIFIED": 26,
       "REDACTION_REQUIRED": 1
     },
     "groupCounts": {
@@ -62,12 +62,13 @@
       "G5": 2,
       "G6": 7,
       "G7": 1,
-      "G8": 1
+      "G8": 1,
+      "V1_3_1_OWNER_ATTESTED": 1
     },
     "allUniqueUnder25MiB": true,
     "approvedRawBytes": 252480368,
-    "approvedStagedBytes": 245969066,
-    "approvedStagedMiB": 234.57,
+    "approvedStagedBytes": 246470976,
+    "approvedStagedMiB": 235.05,
     "approvedMaxStagedBytes": 18659256,
     "approvedMaxStagedMiB": 17.79,
     "approvedMaxStagedMaterialId": "it3180-mat-064"
@@ -7737,6 +7738,60 @@
       "approvalGroup": "IT3100_G6_HOLD_THIRD_PARTY_PII",
       "sourceKind": "unapproved_local_source",
       "r2ObjectKey": null
+    },
+    {
+      "materialId": "it3190-mat-021",
+      "subjectId": "it3190",
+      "relativePath": "ML&DM IT3190/de-on-tong-hop-1-machine-learning-ml.pdf",
+      "displayTitle": "Ôn tổng hợp ML&DM",
+      "contentClassification": "SAMPLE_EXAM",
+      "relatedCourseCode": "IT3190",
+      "semester": null,
+      "sizeBytes": 263988,
+      "sha256": "3ac226427365071e27e32dad1479ecf89b8c4efc043e3126f6d45bf16756aa8b",
+      "extension": "pdf",
+      "sourceOrigin": "Tài liệu ôn tập bên thứ ba (Studocu-origin source; sanitized derivative only for public hosting)",
+      "distributionRights": "OWNER_DISTRIBUTION_RIGHTS_CONFIRMED_NO_OPEN_LICENSE",
+      "licenseEvidenceNote": "Product Owner yuhmad explicitly attested distribution rights for this material for public Exam Studio hosting on 2026-12-12; no open-license claim or third-party license document asserted.",
+      "piiStatus": "REDACTED_VERIFIED",
+      "piiFlagTypes": [
+        "student_email_hust_sis",
+        "student_id_mssv_8digit",
+        "studocu_downloader_footer",
+        "studocu_watermark_id"
+      ],
+      "piiSummary": "Accepted redacted derivative reused from privacy review; SHA-256, 33-page PDF, prior OCR/redaction and visual verification references preserved. Original unredacted source is excluded from public assets.",
+      "publicationStatus": "APPROVED_PUBLIC",
+      "reason": "Material-specific public release authorized by Product Owner on 2026-12-12; sanitized derivative only, no open-license claim.",
+      "plannedR2ObjectKey": "materials/it3190/it3190-mat-021-27c7a8f6.pdf",
+      "cloudflareWorkersStaticEligible": true,
+      "duplicateOf": null,
+      "duplicateAliases": [],
+      "nearDuplicateNote": null,
+      "approvalGroup": "V1_3_1_OWNER_ATTESTED",
+      "sourceKind": "redacted_derivative",
+      "sanitizedAssetPath": ".sanitized-materials/it3190/it3190-mat-021-redacted.pdf",
+      "sanitizedSha256": "27c7a8f67868772444dfd11be21b17ad52e8f69fe5e249cd30c6d9738aab7a54",
+      "sanitizedBytes": 250955,
+      "pageCount": 33,
+      "r2ObjectKey": "materials/it3190/it3190-mat-021-27c7a8f6.pdf",
+      "ownerAuthorization": {
+        "decision": "APPROVED_PUBLIC",
+        "confirmationStatus": "OWNER_DISTRIBUTION_RIGHTS_CONFIRMED",
+        "openLicenseClaim": false,
+        "decidedBy": "Product Owner (yuhmad)",
+        "decidedAt": "2026-12-12",
+        "basis": "OWNER_EXPLICIT_MATERIAL_SPECIFIC_PUBLIC_RELEASE_AUTHORIZATION_NO_OPEN_LICENSE",
+        "publicationScope": "PUBLIC_EXAM_STUDIO_V1_3_1_STATIC_ASSETS",
+        "approvedDerivativeSha256": "27c7a8f67868772444dfd11be21b17ad52e8f69fe5e249cd30c6d9738aab7a54",
+        "group": "V1_3_1_OWNER_ATTESTED"
+      },
+      "visualVerification": {
+        "status": "VISUAL_PASS",
+        "round": "2b",
+        "pageCount": 33,
+        "privacyReviewReference": "docs/v1.3.1/pdf-publication/PDF-PRIVACY-AUDIT.md"
+      }
     }
   ],
   "it3100AddedAt": "2026-12-09T19:40:19Z",
@@ -7847,5 +7902,17 @@
     "targetPlatform": "Cloudflare Workers Static Assets (Option B+, Free Tier, Worker: exam-studio)",
     "publicationScope": "PUBLIC_EXAM_STUDIO_V1_3_0_STATIC_ASSETS",
     "basis": "OWNER_EXPLICIT_PUBLIC_RELEASE_AUTHORIZATION_NO_OPEN_LICENSE"
+  },
+  "v131OwnerAuthorization": {
+    "decision": "APPROVED_PUBLIC_IT3190_MAT_021_ONLY",
+    "approvedMaterials": [
+      "it3190-mat-021"
+    ],
+    "decidedBy": "Product Owner (yuhmad)",
+    "decidedAt": "2026-12-12",
+    "basis": "OWNER_EXPLICIT_MATERIAL_SPECIFIC_PUBLIC_RELEASE_AUTHORIZATION_NO_OPEN_LICENSE",
+    "approvedDerivativeSha256": "27c7a8f67868772444dfd11be21b17ad52e8f69fe5e249cd30c6d9738aab7a54",
+    "note": "This v1.3.1 authorization is additive and material-specific. Existing ownerAuthorization G1-G6 scope remains unchanged. The owner attestation is recorded as attestation, not as an independent open license or rights-holder document.",
+    "publicAssetImpact": "Adds one redacted derivative; prior G1-G6 authorization remains unchanged."
   }
 }

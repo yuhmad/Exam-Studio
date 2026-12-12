@@ -255,16 +255,16 @@ describe('Swarm B content completion regressions (v1.1)', () => {
       /^materials\/it3100\/it3100-mat-\d{3}-[0-9a-f]{8}\.pdf$/;
 
     expect(manifest.ownerAuthorization?.decidedAt).toBe('2026-12-09T20:00:00+07:00');
-    expect(manifest.materials.length).toBe(197);
+    expect(manifest.materials.length).toBe(198);
 
     // 1. Strict non-regression assertions for the 3 baseline subjects (141 total, 139 APPROVED_PUBLIC)
     const baselineMaterials = manifest.materials.filter((m) => m.subjectId !== 'it3100');
-    expect(baselineMaterials.length).toBe(141);
+    expect(baselineMaterials.length).toBe(142);
 
     const approvedBaseline = baselineMaterials.filter(
       (m) => m.publicationStatus === 'APPROVED_PUBLIC',
     );
-    expect(approvedBaseline.length).toBe(139);
+    expect(approvedBaseline.length).toBe(140);
 
     const invalidBaselineApproved: string[] = [];
     for (const m of approvedBaseline) {
@@ -283,7 +283,7 @@ describe('Swarm B content completion regressions (v1.1)', () => {
     expect(invalidBaselineApproved).toEqual([]);
 
     const redactedBaseline = approvedBaseline.filter((m) => m.piiStatus === 'REDACTED_VERIFIED');
-    expect(redactedBaseline.length).toBe(25);
+    expect(redactedBaseline.length).toBe(26);
     const invalidRedactedBaseline = redactedBaseline
       .filter(
         (m) =>
